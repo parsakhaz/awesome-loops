@@ -2,7 +2,7 @@
 
 > Production-tested /goal, /loop, /schedule, Ralph, context-ablation, and unattended PR shipping/babysitting workflows.
 
-**27 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**33 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -33,6 +33,12 @@
 - [Pi-to-Pi: Flat Peer-to-Peer Cross-Machine Agent Orchestration](#indydevdan-pi-to-pi-p2p-mesh) — Skip corporate hierarchies — let equal terminal agents on dev and prod/Mac Mini machines message each other directly (`list_agents` / `send_command`) to reproduce and verify fixes.
 - [Loop Engineering → Graph Engineering & Dedicated Swarm Coordination](#loop-to-graph-and-swarm-coordination) — Graduate from single linear loops to directed control-flow graphs with dedicated inter-agent coordination channels (instead of noisy GitHub PR comments).
 - [Peter Steinberger's 'Ship Code I Don't Read' Multi-Terminal Loop](#steinberger-multi-terminal-blast-radius) — Run 5–10 parallel local agent terminals over clean modular boundaries with fast CLI self-verification, spending human energy on architecture & product feel rather than reading diffs line-by-line.
+- [Steve Yegge's Gas Town & Beads — 20–30 Agent Git-Backed Fleet](#steve-yegge-gas-town-beads-fleet) — Scale past the 4–10 agent chaos wall with a Git-backed task memory ledger (`Beads`) and specialized roles: Mayor, Polecats, Witness watchdog, and Refinery merge queue.
+- [Mitchell Hashimoto's 'Engineer the Harness' & End-of-Day Background Loop](#mitchell-hashimoto-engineer-the-harness) — Every time an agent makes a mistake, permanently fix the environment so it can never recur — and kick off non-urgent background agent loops at the end of every workday.
+- [Subagent-Driven Development: 'Rulings, Not Stalls' + Two-Stage Review](#obra-superpowers-subagent-driven-dev) — Dispatch one fresh-context implementer subagent per plan task, run spec-compliance + code-quality review after EACH task, and log explicit rulings instead of stalling on human check-ins.
+- [Airbnb's 3,500-File Per-File State-Machine Migration Loop (6 Weeks vs 1.5 Years)](#airbnb-3500-file-state-machine-migration) — Model massive migrations as a parallelizable per-file state machine (Refactor → Jest → Lint/TS → Done) with error-feedback retry loops and 40k–100k token rich context.
+- [Vercel Labs `ralph-loop-agent`: Programmable Outer/Inner Autonomy SDK](#vercel-ralph-loop-agent-sdk) — Embed Ralph loops directly in TypeScript/AI SDK apps with custom `verifyCompletion` evaluators, feedback injection, Vercel Sandboxes, Playwright, and Postgres.
+- [Block Goose — Model-Agnostic MCP Autonomous Recipe Loops](#block-goose-mcp-recipe-loop) — Package repeatable autonomous workflows as portable, model-agnostic YAML/Markdown recipes wired to local & enterprise MCP servers.
 
 ---
 
@@ -594,5 +600,134 @@ Parallel orchestrator workflow across 5–10 scoped worktrees:
 - **Verifier / Stop Signal:** Fast local CLI build/test suite + live runtime verification per worktree before landing.
 - **Observed Outcome / Receipts:** 1.36M views (Lex Fridman) + 533k views (Pragmatic Engineer) + 1.01M views (YC); built viral OpenClaw and popularized the 'design loops that prompt your agents' paradigm.
 - **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=8lF7HmQ_RgY) · [receipt 2](https://www.youtube.com/watch?v=YFjfBk8HI5o) · [receipt 3](https://github.com/openclaw/openclaw)
+
+---
+
+<a id="steve-yegge-gas-town-beads-fleet"></a>
+## Steve Yegge's Gas Town & Beads — 20–30 Agent Git-Backed Fleet
+
+*Scale past the 4–10 agent chaos wall with a Git-backed task memory ledger (`Beads`) and specialized roles: Mayor, Polecats, Witness watchdog, and Refinery merge queue.*
+
+- **Author / Source:** Steve Yegge (gastownhall/gastown & gastownhall/beads) — [https://github.com/gastownhall/gastown](https://github.com/gastownhall/gastown)
+- **Ambition:** `moonshot` · **Runtimes:** `Swarm`, `Claude Code`, `Codex`, `Multi-Model` · **Discovery Channels:** `oss-forensics`, `x-grok`
+
+```text
+Scale multi-agent fleets (20–30 concurrent agents) using Gas Town roles + Beads persistent ledger:
+- Beads (`bd`): persist every task, dependency, and handoff state in Git-backed hooks so zero work is lost when an agent crashes or restarts.
+- Mayor: central coordinator translating human Overseer goals into scoped beads.
+- Polecats: ephemeral workers in isolated git worktrees claiming beads and submitting MRs.
+- Witness: dedicated watchdog agent detecting stalled workers and unsticking them.
+- Refinery: serialized merge queue validating and landing verified changes.
+```
+
+- **Verifier / Stop Signal:** Git-backed Beads ledger state + Witness liveness recovery + Refinery CI merge gate.
+- **Observed Outcome / Receipts:** gastownhall/beads (29.5k★) and gastownhall/gastown (19k★) — one of the most starred open-source multi-agent workspace & memory architectures.
+- **Primary Links:** [receipt 1](https://github.com/gastownhall/gastown) · [receipt 2](https://github.com/gastownhall/beads)
+
+---
+
+<a id="mitchell-hashimoto-engineer-the-harness"></a>
+## Mitchell Hashimoto's 'Engineer the Harness' & End-of-Day Background Loop
+
+*Every time an agent makes a mistake, permanently fix the environment so it can never recur — and kick off non-urgent background agent loops at the end of every workday.*
+
+- **Author / Source:** Mitchell Hashimoto (Ghostty / HashiCorp) — [https://mitchellh.com/writing/my-ai-adoption-journey](https://mitchellh.com/writing/my-ai-adoption-journey)
+- **Ambition:** `production` · **Runtimes:** `Claude Code`, `Codex`, `Any Agent` · **Discovery Channels:** `company-blog`
+
+```text
+Two compounding habits for long-horizon agent engineering:
+1. 'Engineer the Harness' rule: Whenever an agent makes a mistake on a real task, DO NOT just correct it in chat — stop and engineer a permanent environmental fix (linter, test, tool wrapper, or concise AGENTS.md rule) so NO future agent can ever make that mistake again.
+2. End-of-day background loop: In the last 30 minutes of your day, spin up 1–3 well-scoped background agents (issue reproduction, deep research, or low-risk refactors) so verified drafts/findings are waiting in the morning.
+```
+
+- **Verifier / Stop Signal:** Zero repeat occurrences of fixed failure classes + morning review of completed background branches.
+- **Observed Outcome / Receipts:** Viral Feb 2026 essay ('My AI Adoption Journey') that cemented 'engineer the harness' as standard senior engineering practice on Ghostty and beyond.
+- **Primary Links:** [receipt 1](https://mitchellh.com/writing/my-ai-adoption-journey)
+
+---
+
+<a id="obra-superpowers-subagent-driven-dev"></a>
+## Subagent-Driven Development: 'Rulings, Not Stalls' + Two-Stage Review
+
+*Dispatch one fresh-context implementer subagent per plan task, run spec-compliance + code-quality review after EACH task, and log explicit rulings instead of stalling on human check-ins.*
+
+- **Author / Source:** Jesse Vincent (obra/superpowers) — [https://github.com/obra/superpowers/blob/main/skills/subagent-driven-development/SKILL.md](https://github.com/obra/superpowers/blob/main/skills/subagent-driven-development/SKILL.md)
+- **Ambition:** `production` · **Runtimes:** `Claude Code`, `Codex`, `Multi-Model` · **Discovery Channels:** `oss-forensics`, `existing-directory`
+
+```text
+Execute an implementation plan continuously via fresh-context subagents:
+1. Never let a subagent inherit your noisy session history — construct minimal, exact task instructions per step.
+2. After EACH task: run a two-stage review (Stage 1: strict spec compliance; Stage 2: code quality & architecture) before moving to the next task.
+3. 'Rulings, not stalls': do not pause between tasks for minor ambiguities — decide using the spec as binding authority, log `Ruling: <decision> — <why> — <cost if wrong>`, and keep moving. Stop ONLY for destructive actions, security boundaries, external pushes/merges, or a fundamentally broken plan.
+4. Run a broad whole-branch review once all tasks complete.
+```
+
+- **Verifier / Stop Signal:** Per-task spec + quality review passes + explicit rulings ledger + whole-branch final review.
+- **Observed Outcome / Receipts:** Core execution engine of `obra/superpowers`, widely adopted across Claude Code and Codex harnesses.
+- **Primary Links:** [receipt 1](https://github.com/obra/superpowers/blob/main/skills/subagent-driven-development/SKILL.md)
+
+---
+
+<a id="airbnb-3500-file-state-machine-migration"></a>
+## Airbnb's 3,500-File Per-File State-Machine Migration Loop (6 Weeks vs 1.5 Years)
+
+*Model massive migrations as a parallelizable per-file state machine (Refactor → Jest → Lint/TS → Done) with error-feedback retry loops and 40k–100k token rich context.*
+
+- **Author / Source:** Airbnb Engineering — [https://medium.com/airbnb-engineering](https://medium.com/airbnb-engineering)
+- **Ambition:** `moonshot` · **Runtimes:** `Enterprise Harness`, `Claude Code`, `Codex` · **Discovery Channels:** `company-blog`
+
+```text
+Large-scale automated migration state-machine loop (per file in parallel):
+1. Assemble rich context (target file, component source, sibling migrated examples, imports, and curated few-shot patterns — up to 40k–100k tokens for complex files).
+2. State 1 (Refactor): rewrite legacy API/test pattern (e.g. Enzyme → React Testing Library).
+3. State 2 (Test Gate): run Jest/test runner; if failing, feed exact failure output back into a bounded retry loop until green.
+4. State 3 (Static Gate): run ESLint + TypeScript compiler; loop on error output until clean.
+5. State 4 (Complete): mark file done and open batched reviewable PRs; isolate only the stubborn 3–10% long tail for human finish.
+```
+
+- **Verifier / Stop Signal:** Per-file Jest + ESLint + TypeScript compiler exit 0 before advancing state.
+- **Observed Outcome / Receipts:** Migrated ~3,500 React test files from Enzyme to RTL in 6 weeks (vs 1.5 years estimated manual effort), cleanly automating 75%–97% end-to-end.
+
+---
+
+<a id="vercel-ralph-loop-agent-sdk"></a>
+## Vercel Labs `ralph-loop-agent`: Programmable Outer/Inner Autonomy SDK
+
+*Embed Ralph loops directly in TypeScript/AI SDK apps with custom `verifyCompletion` evaluators, feedback injection, Vercel Sandboxes, Playwright, and Postgres.*
+
+- **Author / Source:** Vercel Labs (vercel-labs/ralph-loop-agent) — [https://github.com/vercel-labs/ralph-loop-agent](https://github.com/vercel-labs/ralph-loop-agent)
+- **Ambition:** `production` · **Runtimes:** `Ralph`, `AI SDK`, `Claude Code` · **Discovery Channels:** `oss-forensics`
+
+```text
+// Programmatic Ralph Loop via `npm install ralph-loop-agent ai zod`
+// Outer Ralph Loop wraps an inner AI SDK tool loop:
+// 1. Inner loop runs LLM <-> tools (Vercel Sandbox, Playwright, Postgres, GitHub) until the model stops.
+// 2. Deterministic `verifyCompletion` callback checks whether the objective is ACTUALLY met.
+// 3. If not met -> inject structured failure feedback -> launch next outer iteration until pass or maxIterations.
+```
+
+- **Verifier / Stop Signal:** Programmatic `verifyCompletion` TypeScript predicate + sandboxed Playwright/DB assertions + iteration cap.
+- **Observed Outcome / Receipts:** Official Vercel Labs reference package bringing continuous Ralph autonomy into production TypeScript applications and cloud sandboxes.
+- **Primary Links:** [receipt 1](https://github.com/vercel-labs/ralph-loop-agent)
+
+---
+
+<a id="block-goose-mcp-recipe-loop"></a>
+## Block Goose — Model-Agnostic MCP Autonomous Recipe Loops
+
+*Package repeatable autonomous workflows as portable, model-agnostic YAML/Markdown recipes wired to local & enterprise MCP servers.*
+
+- **Author / Source:** Block Engineering (block/goose) — [https://github.com/block/goose](https://github.com/block/goose)
+- **Ambition:** `production` · **Runtimes:** `Goose`, `Any Agent` · **Discovery Channels:** `oss-forensics`, `company-blog`
+
+```text
+Define a portable, model-agnostic Goose recipe:
+- Declare required MCP extensions (git, issue tracker, CI, DB read-only), scoped parameters, and explicit instructions.
+- Run headless in CI or on a schedule (`goose run --recipe <recipe.yaml>`) with deterministic verification commands and exit criteria — swappable across Claude, Gemini, OpenAI, or local open-weight models.
+```
+
+- **Verifier / Stop Signal:** Deterministic recipe step checks + portable execution across multiple model providers.
+- **Observed Outcome / Receipts:** Open-source flagship model-agnostic CLI agent by Block; proves loop recipes shouldn't be locked to a single model vendor.
+- **Primary Links:** [receipt 1](https://github.com/block/goose)
 
 ---

@@ -2212,6 +2212,252 @@ Expose the policy layer's own source code and runtime logs to the agent so it ca
         ],
         "tags": ["parallel-terminals", "openclaw", "steipete", "orchestration", "youtube"]
     },
+
+    # =========================================================================
+    # SCOUR ROUND 2 — DEEP OSS FORENSICS, DARK FACTORIES & COMPANY BLOGS
+    # =========================================================================
+    {
+        "id": "strongdm-dark-factory-dtu-holdouts",
+        "title": "StrongDM 'Dark Factory' — NLSpecs, Digital Twin Universe & Holdout Scenarios",
+        "tagline": "Level-5 autonomous factory where humans neither write nor review code: agents build against behavioral clones of SaaS APIs (DTU) and are graded strictly against hidden holdout scenarios.",
+        "category": "04-verification-and-security",
+        "ambition": "moonshot",
+        "runtimes": ["Autonomous Harness", "Claude Code", "Codex"],
+        "channels": ["oss-forensics", "company-blog"],
+        "author": "StrongDM (Justin McCarthy · strongdm/attractor)",
+        "source_url": "https://github.com/strongdm/attractor",
+        "prompt": """# Bootstrap your own software factory from NLSpecs:
+Implement Attractor as described by https://github.com/strongdm/attractor
+
+# Dark Factory Operating Contract:
+1. Write meticulous Natural Language Specs (NLSpecs) — never hand-edit implementation code.
+2. Stand up a Digital Twin Universe (DTU): local behavioral clones of third-party APIs (Okta, Slack, Jira, Stripe, etc.) so agents run thousands of integration tests per hour safely.
+3. Store end-to-end Holdout Scenarios OUTSIDE the repo where coding agents cannot see or reward-hack them.
+4. Compute probabilistic satisfaction scores via independent judge harnesses against the holdout scenarios before automated promotion.""",
+        "verifier": "Independent satisfaction-score evaluation against hidden external holdout scenarios running on a Digital Twin Universe.",
+        "outcome": "strongdm/attractor (1,371★) ships pure NLSpecs with zero source code; defined the industry's Level-5 'Dark Factory' standard eliminating Goodharting of in-repo tests.",
+        "receipts": ["https://github.com/strongdm/attractor"],
+        "tags": ["dark-factory", "strongdm", "digital-twin", "holdout-scenarios", "nlspec", "anti-goodhart"]
+    },
+    {
+        "id": "cloudflare-vinext-1100-framework-rewrite",
+        "title": "Cloudflare `vinext` — Clean-Room Framework Reimplementation in 1 Week ($1,100)",
+        "tagline": "Use an upstream framework's public API & test suite as a machine-readable spec to clean-room reimplement Next.js on Vite across ~800 coding sessions.",
+        "category": "02-performance-swarms",
+        "ambition": "moonshot",
+        "runtimes": ["Claude Code", "Autonomous Harness"],
+        "channels": ["oss-forensics", "company-blog"],
+        "author": "Steve Faulkner (Cloudflare · cloudflare/vinext)",
+        "source_url": "https://github.com/cloudflare/vinext",
+        "prompt": """/goal Clean-room reimplement the target framework's public API surface on a modern faster core (e.g., Next.js App/Pages Router on Vite):
+1. Treat the upstream framework's public API contract and test fixtures as the authoritative specification.
+2. Build module by module (routing, SSR/RSC, server actions, middleware, caching), writing compatibility tests for every API surface before moving on.
+3. Run the full compatibility suite + real production sample apps after every batch; maintain an explicit 'Known Gaps' matrix so progress is brutally transparent.""",
+        "verifier": "Thousands of compatibility unit & integration tests + real upstream sample apps building and deploying cleanly.",
+        "outcome": "cloudflare/vinext (9,465★): built in ~1 week across ~800 AI coding sessions by 1 engineering director for ~$1,100 in tokens; faster builds, smaller bundles, native Workers deployment.",
+        "receipts": [
+            "https://github.com/cloudflare/vinext",
+            "https://blog.cloudflare.com/vinext/"
+        ],
+        "tags": ["cloudflare", "vinext", "clean-room", "rewrite", "vite", "nextjs"]
+    },
+    {
+        "id": "langchain-precompletion-loopdetection-harness",
+        "title": "LangChain Harness Middleware: PreCompletionChecklist + LoopDetection",
+        "tagline": "Jump the exact same model from outside Top 30 to Top 5 on Terminal-Bench 2.0 (52.8% → 66.5%) purely via two deterministic loop middlewares.",
+        "category": "04-verification-and-security",
+        "ambition": "production",
+        "runtimes": ["Enterprise Harness", "Codex", "Claude Code"],
+        "channels": ["company-blog", "oss-forensics"],
+        "author": "LangChain Engineering",
+        "source_url": "https://blog.langchain.com",
+        "prompt": """Wrap every autonomous coding agent in two deterministic runtime middlewares:
+1. `PreCompletionChecklistMiddleware`: intercept every agent termination attempt and force a fresh verification pass (re-read requirements, run actual test scripts, inspect full exit output) before allowing exit — eliminating self-confirmation bias.
+2. `LoopDetectionMiddleware`: monitor tool-call & file-edit history; if the agent edits the same file or repeats the same failing command N times without metric progress, inject a mandatory step-back prompt forcing an alternative hypothesis.""",
+        "verifier": "Terminal-Bench 2.0 / internal eval accuracy lift on fixed base model weights.",
+        "outcome": "Raised `gpt-5.2-codex` accuracy on Terminal-Bench 2.0 from 52.8% (outside Top 30) to 66.5% (Top 5) with zero model weight changes.",
+        "tags": ["langchain", "middleware", "loop-detection", "precompletion", "harness-engineering"]
+    },
+    {
+        "id": "steve-yegge-gas-town-beads-fleet",
+        "title": "Steve Yegge's Gas Town & Beads — 20–30 Agent Git-Backed Fleet",
+        "tagline": "Scale past the 4–10 agent chaos wall with a Git-backed task memory ledger (`Beads`) and specialized roles: Mayor, Polecats, Witness watchdog, and Refinery merge queue.",
+        "category": "06-shipping-and-ci-loops",
+        "ambition": "moonshot",
+        "runtimes": ["Swarm", "Claude Code", "Codex", "Multi-Model"],
+        "channels": ["oss-forensics", "x-grok"],
+        "author": "Steve Yegge (gastownhall/gastown & gastownhall/beads)",
+        "source_url": "https://github.com/gastownhall/gastown",
+        "prompt": """Scale multi-agent fleets (20–30 concurrent agents) using Gas Town roles + Beads persistent ledger:
+- Beads (`bd`): persist every task, dependency, and handoff state in Git-backed hooks so zero work is lost when an agent crashes or restarts.
+- Mayor: central coordinator translating human Overseer goals into scoped beads.
+- Polecats: ephemeral workers in isolated git worktrees claiming beads and submitting MRs.
+- Witness: dedicated watchdog agent detecting stalled workers and unsticking them.
+- Refinery: serialized merge queue validating and landing verified changes.""",
+        "verifier": "Git-backed Beads ledger state + Witness liveness recovery + Refinery CI merge gate.",
+        "outcome": "gastownhall/beads (29.5k★) and gastownhall/gastown (19k★) — one of the most starred open-source multi-agent workspace & memory architectures.",
+        "receipts": [
+            "https://github.com/gastownhall/gastown",
+            "https://github.com/gastownhall/beads"
+        ],
+        "tags": ["gastown", "beads", "steve-yegge", "multi-agent", "worktrees", "fleet"]
+    },
+    {
+        "id": "mitchell-hashimoto-engineer-the-harness",
+        "title": "Mitchell Hashimoto's 'Engineer the Harness' & End-of-Day Background Loop",
+        "tagline": "Every time an agent makes a mistake, permanently fix the environment so it can never recur — and kick off non-urgent background agent loops at the end of every workday.",
+        "category": "06-shipping-and-ci-loops",
+        "ambition": "production",
+        "runtimes": ["Claude Code", "Codex", "Any Agent"],
+        "channels": ["company-blog"],
+        "author": "Mitchell Hashimoto (Ghostty / HashiCorp)",
+        "source_url": "https://mitchellh.com/writing/my-ai-adoption-journey",
+        "prompt": """Two compounding habits for long-horizon agent engineering:
+1. 'Engineer the Harness' rule: Whenever an agent makes a mistake on a real task, DO NOT just correct it in chat — stop and engineer a permanent environmental fix (linter, test, tool wrapper, or concise AGENTS.md rule) so NO future agent can ever make that mistake again.
+2. End-of-day background loop: In the last 30 minutes of your day, spin up 1–3 well-scoped background agents (issue reproduction, deep research, or low-risk refactors) so verified drafts/findings are waiting in the morning.""",
+        "verifier": "Zero repeat occurrences of fixed failure classes + morning review of completed background branches.",
+        "outcome": "Viral Feb 2026 essay ('My AI Adoption Journey') that cemented 'engineer the harness' as standard senior engineering practice on Ghostty and beyond.",
+        "receipts": ["https://mitchellh.com/writing/my-ai-adoption-journey"],
+        "tags": ["harness-engineering", "ghostty", "mitchell-hashimoto", "end-of-day", "compounding"]
+    },
+    {
+        "id": "obra-superpowers-subagent-driven-dev",
+        "title": "Subagent-Driven Development: 'Rulings, Not Stalls' + Two-Stage Review",
+        "tagline": "Dispatch one fresh-context implementer subagent per plan task, run spec-compliance + code-quality review after EACH task, and log explicit rulings instead of stalling on human check-ins.",
+        "category": "06-shipping-and-ci-loops",
+        "ambition": "production",
+        "runtimes": ["Claude Code", "Codex", "Multi-Model"],
+        "channels": ["oss-forensics", "existing-directory"],
+        "author": "Jesse Vincent (obra/superpowers)",
+        "source_url": "https://github.com/obra/superpowers/blob/main/skills/subagent-driven-development/SKILL.md",
+        "prompt": """Execute an implementation plan continuously via fresh-context subagents:
+1. Never let a subagent inherit your noisy session history — construct minimal, exact task instructions per step.
+2. After EACH task: run a two-stage review (Stage 1: strict spec compliance; Stage 2: code quality & architecture) before moving to the next task.
+3. 'Rulings, not stalls': do not pause between tasks for minor ambiguities — decide using the spec as binding authority, log `Ruling: <decision> — <why> — <cost if wrong>`, and keep moving. Stop ONLY for destructive actions, security boundaries, external pushes/merges, or a fundamentally broken plan.
+4. Run a broad whole-branch review once all tasks complete.""",
+        "verifier": "Per-task spec + quality review passes + explicit rulings ledger + whole-branch final review.",
+        "outcome": "Core execution engine of `obra/superpowers`, widely adopted across Claude Code and Codex harnesses.",
+        "receipts": ["https://github.com/obra/superpowers/blob/main/skills/subagent-driven-development/SKILL.md"],
+        "tags": ["superpowers", "subagents", "two-stage-review", "rulings", "fresh-context"]
+    },
+    {
+        "id": "obra-iron-law-verification-before-completion",
+        "title": "The Iron Law: Verification Before Completion Gate",
+        "tagline": "Zero completion claims without fresh, full command output read in the current turn — banishing 'should pass', stale runs, and agent self-delusion.",
+        "category": "04-verification-and-security",
+        "ambition": "everyday",
+        "runtimes": ["Any Agent", "Claude Code", "Codex"],
+        "channels": ["oss-forensics"],
+        "author": "Jesse Vincent (obra/superpowers)",
+        "source_url": "https://github.com/obra/superpowers/blob/main/skills/verification-before-completion/SKILL.md",
+        "prompt": """IRON LAW: NO COMPLETION CLAIMS WITHOUT FRESH VERIFICATION EVIDENCE.
+Before claiming tests pass, lint is clean, a bug is fixed, or a PR is ready:
+1. IDENTIFY the exact command that proves the claim.
+2. RUN the FULL command fresh (never cite an earlier run or partial subset).
+3. READ the complete stdout/stderr and exit code; count failures.
+4. ONLY if output confirms 0 failures may you state the claim — WITH the observed evidence. Never use 'should', 'probably', or 'seems to'.""",
+        "verifier": "Fresh command execution output & exit code 0 present in the same turn as every completion claim.",
+        "outcome": "Eliminates premature agent victory declarations across single-turn and multi-hour autonomous loops.",
+        "receipts": ["https://github.com/obra/superpowers/blob/main/skills/verification-before-completion/SKILL.md"],
+        "tags": ["verification", "iron-law", "superpowers", "anti-hallucination", "guardrail"]
+    },
+    {
+        "id": "airbnb-3500-file-state-machine-migration",
+        "title": "Airbnb's 3,500-File Per-File State-Machine Migration Loop (6 Weeks vs 1.5 Years)",
+        "tagline": "Model massive migrations as a parallelizable per-file state machine (Refactor → Jest → Lint/TS → Done) with error-feedback retry loops and 40k–100k token rich context.",
+        "category": "06-shipping-and-ci-loops",
+        "ambition": "moonshot",
+        "runtimes": ["Enterprise Harness", "Claude Code", "Codex"],
+        "channels": ["company-blog"],
+        "author": "Airbnb Engineering",
+        "source_url": "https://medium.com/airbnb-engineering",
+        "prompt": """Large-scale automated migration state-machine loop (per file in parallel):
+1. Assemble rich context (target file, component source, sibling migrated examples, imports, and curated few-shot patterns — up to 40k–100k tokens for complex files).
+2. State 1 (Refactor): rewrite legacy API/test pattern (e.g. Enzyme → React Testing Library).
+3. State 2 (Test Gate): run Jest/test runner; if failing, feed exact failure output back into a bounded retry loop until green.
+4. State 3 (Static Gate): run ESLint + TypeScript compiler; loop on error output until clean.
+5. State 4 (Complete): mark file done and open batched reviewable PRs; isolate only the stubborn 3–10% long tail for human finish.""",
+        "verifier": "Per-file Jest + ESLint + TypeScript compiler exit 0 before advancing state.",
+        "outcome": "Migrated ~3,500 React test files from Enzyme to RTL in 6 weeks (vs 1.5 years estimated manual effort), cleanly automating 75%–97% end-to-end.",
+        "tags": ["airbnb", "migration", "state-machine", "retry-loop", "enterprise"]
+    },
+    {
+        "id": "vercel-ralph-loop-agent-sdk",
+        "title": "Vercel Labs `ralph-loop-agent`: Programmable Outer/Inner Autonomy SDK",
+        "tagline": "Embed Ralph loops directly in TypeScript/AI SDK apps with custom `verifyCompletion` evaluators, feedback injection, Vercel Sandboxes, Playwright, and Postgres.",
+        "category": "06-shipping-and-ci-loops",
+        "ambition": "production",
+        "runtimes": ["Ralph", "AI SDK", "Claude Code"],
+        "channels": ["oss-forensics"],
+        "author": "Vercel Labs (vercel-labs/ralph-loop-agent)",
+        "source_url": "https://github.com/vercel-labs/ralph-loop-agent",
+        "prompt": """// Programmatic Ralph Loop via `npm install ralph-loop-agent ai zod`
+// Outer Ralph Loop wraps an inner AI SDK tool loop:
+// 1. Inner loop runs LLM <-> tools (Vercel Sandbox, Playwright, Postgres, GitHub) until the model stops.
+// 2. Deterministic `verifyCompletion` callback checks whether the objective is ACTUALLY met.
+// 3. If not met -> inject structured failure feedback -> launch next outer iteration until pass or maxIterations.""",
+        "verifier": "Programmatic `verifyCompletion` TypeScript predicate + sandboxed Playwright/DB assertions + iteration cap.",
+        "outcome": "Official Vercel Labs reference package bringing continuous Ralph autonomy into production TypeScript applications and cloud sandboxes.",
+        "receipts": ["https://github.com/vercel-labs/ralph-loop-agent"],
+        "tags": ["vercel", "ralph", "ai-sdk", "typescript", "sandbox", "playwright"]
+    },
+    {
+        "id": "simon-willison-agentic-tdd-and-walkthroughs",
+        "title": "Simon Willison's Red/Green Agentic TDD & Linear Walkthrough Loops",
+        "tagline": "Force red-before-green test discipline to stop agents skipping assertions, then generate interactive linear code walkthroughs to eliminate comprehension debt.",
+        "category": "04-verification-and-security",
+        "ambition": "everyday",
+        "runtimes": ["Any Agent", "Claude Code", "Codex"],
+        "channels": ["company-blog"],
+        "author": "Simon Willison (Agentic Engineering Patterns)",
+        "source_url": "https://simonwillison.net/guides/agentic-engineering-patterns/",
+        "prompt": """1. Red/Green Agentic TDD Loop:
+"Use red/green TDD for this feature. First write failing tests that prove the missing behavior and RUN them to confirm they fail for the expected reason. Only then implement the minimal code to turn them green, refactor cleanly, and re-run the full suite."
+
+2. Zero-Comprehension-Debt Walkthrough:
+"Now write a linear, step-by-step walkthrough (or interactive HTML explainer) tracing how this feature executes end-to-end across every modified file so I can audit every design decision in 5 minutes." """,
+        "verifier": "Observed failing test output (red) prior to implementation + passing test suite (green) + concise linear walkthrough.",
+        "outcome": "Core patterns from Simon Willison's 2026 'Agentic Engineering Patterns' guide tackling both test reliability and human comprehension debt.",
+        "receipts": ["https://simonwillison.net/guides/agentic-engineering-patterns/"],
+        "tags": ["tdd", "red-green", "comprehension", "simon-willison", "patterns"]
+    },
+    {
+        "id": "spacexai-durable-harness-three-pillars",
+        "title": "Post-'Peak Harness' Loop Design: Runtime, Scoped Credentials & Cost Control",
+        "tagline": "Strip away brittle model-trick scaffolding (frontier models absorbed it) and invest harness engineering strictly in cloud runtimes, scoped secret isolation, and token/cache economics.",
+        "category": "04-verification-and-security",
+        "ambition": "production",
+        "runtimes": ["Enterprise Harness", "Cloud Routine", "Any Agent"],
+        "channels": ["youtube"],
+        "author": "Jediah Katz (SpaceXAI, ex-Cursor · AI Engineer)",
+        "source_url": "https://www.youtube.com/watch?v=7Y4sbZgBdnc",
+        "prompt": """Audit your agent harness against the 3 durable pillars that models CANNOT absorb:
+1. Delete clever prompt/editing hacks meant to patch older models — let the frontier model use clean native tools.
+2. Move multi-hour loops off laptops onto crash-resilient cloud/sandbox runtimes.
+3. Isolate credentials and permissions completely outside the model's context window (brokered secrets/leases) and enforce hard spend, caching, and latency governors.""",
+        "verifier": "Zero raw secrets in agent context + resilient resumable runtime + hard per-run cost/latency cap.",
+        "outcome": "449k+ YouTube views ('Is the Agent Harness Dead?' at AI Engineer); clarifies where harness engineering yields lasting leverage vs wasted scaffolding.",
+        "receipts": ["https://www.youtube.com/watch?v=7Y4sbZgBdnc"],
+        "tags": ["harness", "credentials", "cloud-runtime", "cost-control", "youtube"]
+    },
+    {
+        "id": "block-goose-mcp-recipe-loop",
+        "title": "Block Goose — Model-Agnostic MCP Autonomous Recipe Loops",
+        "tagline": "Package repeatable autonomous workflows as portable, model-agnostic YAML/Markdown recipes wired to local & enterprise MCP servers.",
+        "category": "06-shipping-and-ci-loops",
+        "ambition": "production",
+        "runtimes": ["Goose", "Any Agent"],
+        "channels": ["oss-forensics", "company-blog"],
+        "author": "Block Engineering (block/goose)",
+        "source_url": "https://github.com/block/goose",
+        "prompt": """Define a portable, model-agnostic Goose recipe:
+- Declare required MCP extensions (git, issue tracker, CI, DB read-only), scoped parameters, and explicit instructions.
+- Run headless in CI or on a schedule (`goose run --recipe <recipe.yaml>`) with deterministic verification commands and exit criteria — swappable across Claude, Gemini, OpenAI, or local open-weight models.""",
+        "verifier": "Deterministic recipe step checks + portable execution across multiple model providers.",
+        "outcome": "Open-source flagship model-agnostic CLI agent by Block; proves loop recipes shouldn't be locked to a single model vendor.",
+        "receipts": ["https://github.com/block/goose"],
+        "tags": ["goose", "block", "mcp", "model-agnostic", "recipes"]
+    },
 ]
 
 def main():
