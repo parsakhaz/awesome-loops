@@ -1,106 +1,97 @@
-# `loop-hunter`: The Model-Agnostic Meta-Loop for Discovering More Loops
+# `loop-hunter`: A Model-Agnostic Strategy for Finding More Great Loops
 
-> **A self-contained, model-agnostic operating loop designed from the best patterns across all 89+ loops in `awesome-loops`** — combining Anthropic's *Ownership Unlock* & *Maker–Checker Evaluator*, Karpathy's *append-only ledger*, Theo's *campaign PR tagging & measurement-first swarms*, `@poteto`'s *anti-slop pruning bar*, and Stripe's *deterministic validation gates*.
+> **A high-level, platform-by-platform hunting playbook for humans and AI agents alike** — distilled from how we uncovered 122+ real, ambitious loops across X, Grok, YouTube, GitHub OSS PRs, company engineering sitemaps, and Readwise.
 >
-> **Works on any agent or model:** Gemini 4 Neon / Antigravity, Claude Code (Opus / Fable / Sonnet), OpenAI Codex / GPT, Cursor, OpenCode, Pi, or local models with CLI access.
+> **Model-agnostic by design:** No rigid harness, test boilerplate, or vendor lock-in. Hand this to Gemini 4 Neon, Claude Code, Codex, Cursor, Pi, or read it yourself as a human researcher.
 
 [← Back to README](../README.md) · [Discovery Ledger](discovery-ledger.tsv) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ---
 
-## Copy-Paste Meta-Loop Prompt (Model-Agnostic)
+## Copy-Paste Meta-Loop Prompt (Any Model, Any Harness)
 
 ```text
-This repository (awesome-loops) is yours: what belongs here and how cleanly it is curated are your call, and you will keep building on it.
+Your job is to hunt for genuinely ambitious, mind-blowing AI loops — useful prompts, multi-hour goals, swarms, and autonomous systems that someone can kick off and walk away from — and add the best ones to this directory.
 
-OBJECTIVE
-Discover genuinely ambitious, receipt-backed, kick-off-and-walk-away AI loops across YouTube transcripts, GitHub OSS repositories, engineering blogs, and X/web discourse — and ship verified additions to `awesome-loops` in clean, incremental commits on a campaign PR titled `[LOOP-HUNTER] ...`.
+WHAT YOU ARE HUNTING FOR (INTENT & TASTE)
+Skip generic prompt-engineering advice and basic "fix lint / write unit tests" snippets. You are looking for loops that make an experienced AI builder stop scrolling and say "wait — you can actually ask an agent to do THAT?"
 
-NON-NEGOTIABLE QUALITY BAR (ANTI-SLOP FILTER)
-Reject generic "fix lint" or vague blog advice. A candidate loop earns entry into `catalog.json` ONLY if it has ALL FOUR:
-1. Runnable Prompt / Contract: exact or faithful copy-paste prompt, slash-command, or harness contract.
-2. Concrete Verifier / Stop Signal: how completion is proven without vibes (exit code, benchmark, TLA+/Lean, differential oracle, test suite, or separate judge).
-3. Verifiable Primary Receipt: direct URL to a GitHub PR/repo, YouTube video timestamp/transcript, X status URL, or engineering post with concrete outcomes (hours run, % speedup, LOC deleted, PRs merged, vulnerabilities found, etc.).
-4. Novelty vs Existing Catalog: NOT already covered in `catalog.json` or `meta/discovery-ledger.tsv`.
+Look for four qualities:
+1. High ambition or sharp framing — "delusional" targets (cut wire bytes 50%, delete half the tests, rewrite a framework in a week, find a dwarf planet) OR ultra-dense single-sentence vectors ("find all implicit state machines", "recover minimal semantic model", "stabilitymaxxing").
+2. Real convergence mechanics — why the loop actually works instead of spinning or hallucinating (a benchmark built first, an ungameable oracle, shadow traffic, holdout scenarios, a separate reviewer/council, or fresh context on disk).
+3. Real-world receipts — someone actually ran it and reported what happened (a merged PR, hours run, % speedup, LOC deleted, vulnerabilities found, experiments logged, or revenue earned).
+4. Genuine novelty — not already in our catalog or a thin paraphrase of an existing entry.
 
-LOOP ARCHITECTURE (REPEAT PER CHANNEL BATCH, MAX 10 ITERATIONS OR 4 HOURS)
+WHERE TO HUNT, HOW TO LOOK, AND WHY EACH PLATFORM WORKS
 
-Phase 1 — Orient & Deduplicate (Filesystem as Memory)
-- Read `catalog.json` (existing IDs, source URLs, authors, titles) and `meta/discovery-ledger.tsv` (already-checked sources and dead trails). Never re-investigate a logged source.
-- Pick ONE under-explored discovery channel per batch (rotate so you don't overfit one source):
-  (a) YouTube transcripts (`yt-dlp --skip-download --write-auto-sub --sub-lang en`) from AI coding builders, AI Engineer / conference talks, and deep technical walkthroughs.
-  (b) GitHub OSS PR forensics (`gh search prs` / `gh pr list`) — find massive perf, refactor, test-purge, migration, or security PR bursts on high-signal public repos and work backwards to the loop that produced them.
-  (c) Engineering blog sitemaps (Anthropic, OpenAI, Google DeepMind, Stripe, Cursor, Ramp, Shopify, Cloudflare, Vercel, Factory, Cognition, Spotify, Uber, Meta, Jane Street, etc.).
-  (d) X / community threads & newly emerging awesome-loop repos, checking replies and quote-tweets where practitioners drop verbatim prompts and benchmark receipts.
+1. X / Twitter + Grok (Fastest signal for raw, unpolished breakthroughs)
+   - WHY: Builders post raw "I just let this run overnight and..." prompts months before anyone writes a blog post or builds a tool.
+   - WHERE TO LOOK: Don't just search generic phrases like "AI loops" (noisy engagement bait). Instead:
+     * Mine REPLIES and QUOTE-TWEETS under viral seed posts (e.g. @poteto, @steveruizok, @PatrickToulme, @theo, @karpathy, @bcherny, @steipete, @tobi, @KingBootoshi, @mattpocockuk, @hvnsen). People drop their own mutated prompts and real benchmark screenshots in the replies.
+     * Search by OUTCOME SIGNATURES rather than buzzwords: `"ran for" hours`, `"while I slept"`, `"% faster"`, `"reduction"`, `"PRs"`, `"/goal"`, `"/loop"`, `"swarm"`, `"overnight"`, `"keep or revert"`.
+     * Use Grok iteratively in escalating waves: first broad, then explicitly EXCLUDE every example you already have to force deep-tail threads, then seed it with 5–10 verbatim examples of your exact taste ("find 20 more prompts with this exact density and ambition").
+     * Always open the original status URL to capture the verbatim prompt rather than trusting a summary.
 
-Phase 2 — Parallel Fan-Out & Extraction
-- If your runtime supports parallel subagents/swarms, fan out 3–6 scoped scouts (one per creator, repo, or company blog). Otherwise run sequentially in small, bounded batches (5–10 sources per cycle).
-- For every candidate, extract: exact prompt/contract, verifier, measurable outcome, primary URL(s), runtime(s), ambition tier (`delusional` | `moonshot` | `production` | `everyday`), and category (`01`..`07`).
+2. YouTube Transcripts & Conference Talks (Where builders leak their real setups)
+   - WHY: On video, engineers casually walk through their live terminals, exact skills, token/model handoffs (e.g. switching from Fable → Opus → Neon mid-run), failed attempts, and specific PR numbers they never tweeted.
+   - WHERE TO LOOK:
+     * Practitioner screen-shares (e.g. Theo t3.gg, Matt Pocock, IndyDevDan, Geoffrey Huntley, Nick Saraev, Simon Willison).
+     * Engineering talks & podcasts (AI Engineer Summit, Latent Space, The Pragmatic Engineer, Lenny's Podcast, Y Combinator, No Priors, Lex Fridman, How I AI).
+     * Official lab & engineering channels (Claude, OpenAI DevDay, Stripe Developers, Google DeepMind).
+   - HOW TO LOOK: Pull full transcripts (e.g. `yt-dlp --skip-download --write-auto-sub --sub-lang en`), skip intros and sponsor reads, and hunt for casual concrete clues: specific PR numbers, skill/repo names, duration claims ("ran for 12 hours"), and exact phrases people typed into their agent. Follow every clue directly to GitHub.
 
-Phase 3 — Independent Skeptic Pass (Maker–Checker)
-- Before adding any candidate to `scripts/build_catalog.py`, challenge it adversarially (ideally with a separate model or fresh-context pass):
-  - Does this prompt actually say *how* to loop/verify, or is it just hype?
-  - Is the primary receipt URL real and specific (not a generic homepage when a PR/post/video URL exists)?
-  - Would an engineer who already read Theo's NBR, Karpathy's autoresearch, and @poteto's delusional prompts say "holy shit, I'm running this tonight"?
-- Discard weak candidates and log them as `discard` in `meta/discovery-ledger.tsv` so future runs never waste tokens re-checking them.
+3. Large Open-Source Repositories (Work backwards from real PRs & repo configs)
+   - WHY: Git histories and merged PRs don't lie. You can reverse-engineer massive autonomous loops that teams never wrote a thread about.
+   - WHERE TO LOOK: High-velocity, AI-native public repos (e.g. `pingdotgg/t3code`, `pingdotgg/ts-rust`, `Shopify/liquid`, `cloudflare/vinext`, `openclaw/openclaw`, `karpathy/autoresearch`, `gastownhall/gastown`, `strongdm/attractor`, `anthropics/*`, `vercel-labs/*`, `NVlabs/*`, plus personal skill repos like `t3dotgg/tstack`, `mattpocock/skills`, `obra/superpowers`).
+   - HOW TO LOOK:
+     * Scan merged PRs for campaign bursts: bracketed title prefixes (`[NBR]`), 15–50 PR spikes by one author in a single day, huge negative-LOC purges (e.g. -250k to -424k LOC test snaps), and PR descriptions containing benchmark tables or "reviewed with..." footers.
+     * Inspect agent-facing folders and files: `AGENTS.md`, `CLAUDE.md`, `.claude/`, `.agents/`, `skills/`, `custodian-skills/`, `program.md`, `GOAL.md`, `evals/`, and `.github/workflows/`. Teams store their actual daily loops right there.
 
-Phase 4 — Deterministic Gate, Commit & Push as You Go
-1. Add accepted loops to `scripts/build_catalog.py` and run:
-   `python3 scripts/build_catalog.py`
-2. Run deterministic verification checks:
-   - JSON parity (`catalog.json` == `docs/catalog.json`) & unique IDs
-   - Zero broken relative Markdown links across all `.md` files
-   - Zero leaked secrets/tokens
-   - JS syntax check (`node --check`) if `docs/index.html` changed
-3. Append every evaluated source (`keep` or `discard` + reason) to `meta/discovery-ledger.tsv`.
-4. Commit the verified batch with a clear message (`feat(loops): add N verified loops from <channel>`) and push to the `[LOOP-HUNTER]` PR branch. Never force-push blindly and never auto-merge — leave the PR merge-ready for human review.
+4. AI Lab & Company Engineering Blogs (Crawl sitemaps, not just trending feeds)
+   - WHY: Frontier labs and elite engineering orgs publish landmark autonomous loops (scientific discovery, compilers, migrations, security fleets, dark factories) that often sit quietly under `/research/` or `/engineering/`.
+   - WHERE TO LOOK: Anthropic (`anthropic.com/sitemap.xml` & `claude.com/blog`), OpenAI (`openai.com/index`), Google DeepMind, Stripe (`stripe.dev`), Cursor (`cursor.com/blog`), Ramp (`builders.ramp.com`), Cloudflare (`blog.cloudflare.com`), Shopify (`shopify.engineering`), Spotify (`engineering.atspotify.com`), LangChain (`blog.langchain.com`), Airbnb, Block, Factory, Augment, plus solo builder blogs (Mitchell Hashimoto, Simon Willison, Geoffrey Huntley, Addy Osmani).
+   - HOW TO LOOK: Pull full sitemaps or archives rather than relying on homepage feeds so you catch non-obvious gems (astronomy, physics, hardware PCB, shadow-traffic rewrites, offline memory "dreaming", security zero-days).
 
-STOP CONDITIONS
-- Stop when the iteration cap (10 batches) or time/token budget is reached.
-- Stop early if 2 consecutive discovery batches yield fewer than 2 net-new loops that pass the skeptic bar (diminishing returns).
-- Produce a concise final receipt summarizing: sources scanned, candidates evaluated, loops kept vs discarded, and top 3 standout finds.
+5. Personal Knowledge Vaults & Existing Directories (Calibrate taste, then push past the floor)
+   - WHY: Personal bookmarks (e.g. Readwise `loops` tag) define your taste vector; existing awesome-lists (`serenakeyitan/awesome-agent-loops`, `loops.elorm.xyz`, `webfuse-com/awesome-autoresearch`, `invincible04/awesome-loop-engineering`, `snwfdhmp/awesome-ralph`, `mrsarac/awesome-agentic-loops`, `agentloophub.com`) establish the known baseline so you immediately focus your energy on what they missed.
+
+6. Cross-Platform Snowballing & Non-Coding Frontiers (The secret multiplier)
+   - Chain platforms together: a Readwise tweet links a GitHub skill → the repo links a YouTube talk → the transcript drops a PR number → the PR reveals the exact multi-pass swarm rubric → search X for replies to that author.
+   - Deliberately hunt OUTSIDE standard CRUD coding by asking: "Where does a clear, hard-to-game feedback signal exist in another domain?" (astronomy archives, Lean math proofs, GPU/Metal kernels, game decompilation byte-matching, security red-teaming, hardware J-Link/PCB DRC, cold email/ads/paid pre-orders, personal machine hygiene & monitoring).
+
+HOW TO DOCUMENT & ITERATE
+- Before exploring, skim `catalog.json` and `meta/discovery-ledger.tsv` so you don't repeat covered ground.
+- For each genuinely strong loop you keep, capture:
+  * The verbatim or faithful runnable prompt / strategy
+  * Why it works / how it knows when to stop
+  * The real observed outcome and primary source URL(s) (exact tweet, PR, video, or blog post)
+- Drop hype or weak repeats quickly and note dead trails in `meta/discovery-ledger.tsv` so future hunts stay sharp.
+- Commit and push curated batches to a PR as you go, and stop once a platform stops yielding genuinely surprising new loops.
 ```
 
 ---
 
-## How to Run `loop-hunter` on Any Harness
+## Why This Strategy Works Across Platforms
 
-### Gemini 4 Neon / Antigravity
-```text
-/goal Follow meta/loop-hunter.md using a swarm to discover 15+ new verified loops from YouTube transcripts and OSS PR forensics. Commit and push batches to a [LOOP-HUNTER] PR as you go; stop after 6 batches or once 15+ verified loops pass all checks.
-```
+Different platforms surface completely different **species** of loops — relying on just one gives you a blind spot:
 
-### Claude Code (`/goal` or `/loop` or `/schedule`)
-```text
-/goal Execute meta/loop-hunter.md for 4 discovery batches focused on recent company engineering blogs and GitHub OSS PR forensics; run scripts/build_catalog.py and all checks after each batch, and push incremental commits to the PR branch.
-```
-Or as a weekly cloud Routine:
-```text
-/schedule every Monday at 9am run one batch of meta/loop-hunter.md scanning the past 7 days of YouTube transcripts, engineering blogs, and GitHub releases; if >=2 new loops clear the skeptic bar, open a [LOOP-HUNTER] PR.
-```
-
-### OpenAI Codex (`/goal`)
-```text
-/goal Read meta/loop-hunter.md and run 3 bounded batches targeting GitHub OSS repos and conference talk transcripts; verify via python3 scripts/build_catalog.py and push commits to a feature branch PR.
-```
-
-### Ralph Loop (Fresh Context Every Turn)
-```bash
-# Run up to 8 fresh-context iterations; meta/discovery-ledger.tsv carries memory on disk
-for i in $(seq 1 8); do
-  cat meta/loop-hunter.md | claude -p --allowedTools "Bash,Read,Edit,Write"
-done
-```
-
----
-
-## Design Principles Borrowed From the Catalog
-
-| Pattern | Borrowed From | How `loop-hunter` Uses It |
+| Platform | Species of Loop It Surfaces Best | Blind Spot If Used Alone |
 |---|---|---|
-| **Ownership Unlock** | Anthropic Fable 5.2 (`anthropic-ownership-unlock`) | Opens with *"This repository is yours..."* to prevent timid, low-agency curation |
-| **Append-Only Ledger** | Karpathy `autoresearch` (`results.tsv`) | `meta/discovery-ledger.tsv` logs both `keep` and `discard` trails so fresh runs never repeat dead ends |
-| **Maker–Checker Skeptic** | Anthropic Evaluator / Theo `sol-loop` | Forces every candidate through an adversarial hype/receipt filter before entry |
-| **Deterministic Build Gate** | Stripe Blueprints / OpenAI Harness Engineering | `build_catalog.py` + link/JSON/secret checks gate every single commit |
-| **Campaign Tagging** | Theo's `[NBR]` swarm | `[LOOP-HUNTER]` PR prefix + incremental commits make bulk review or revert trivial |
-| **Diminishing-Returns Stop** | Agentic Loop Atlas (`mrsarac`) | Stops automatically after 2 low-yield batches or the iteration cap so it never burns tokens idly |
+| **X / Twitter + Grok** | Ultra-dense "delusional" one-liners, overnight swarm screenshots, reply-thread mutations | Often omits full setup details, failure modes, or exact PR diffs |
+| **YouTube Transcripts** | Real terminal workflows, cross-model handoffs (e.g. Fable → Opus → Neon), candid stories of what failed, casual PR/repo pointers | Buried inside 30–90 minute videos unless mined via transcripts |
+| **GitHub OSS Forensics** | Hard receipts: exact merged PRs, line counts, AST/voting rubrics, verbatim `SKILL.md` / `AGENTS.md` / `program.md` files | Misses private/internal loops and non-coding personal/business loops |
+| **Company Engineering Blogs** | Production-scale architectures (Dark Factories, shadow-traffic rewrites, 1,300 PR/wk blueprints, scientific discovery) | Months behind the bleeding-edge solo hacks on X |
+| **Personal Vaults (Readwise)** | Sharpest possible taste anchor for what *you* personally find mind-blowing | Small starting set — great seed, never the ceiling |
+
+The real leverage comes from **snowballing across all five**: use Readwise and X to catch raw creative sparks, YouTube transcripts to hear *how* builders actually run them, GitHub PRs to grab verbatim prompts and hard receipts, and company sitemaps to capture production-scale patterns.
+
+---
+
+## Example Ways to Kick Off `loop-hunter`
+
+- **On a single platform:**
+  > *"Follow `meta/loop-hunter.md` and do a deep snowball hunt across YouTube transcripts from AI Engineer / Latent Space / builder channels we haven't mined yet. Follow every repo or PR mentioned in the transcripts and push the best new loops to a PR."*
+- **Working backwards from a specific OSS org:**
+  > *"Follow `meta/loop-hunter.md` on `vercel/*`, `oven-sh/bun`, and `openai/codex`: inspect PR bursts, `AGENTS.md`, skills, and workflows to reverse-engineer the biggest loops those teams run."*
+- **Non-coding frontier hunt:**
+  > *"Follow `meta/loop-hunter.md` using X/Grok and YouTube to hunt exclusively for ambitious loops OUTSIDE software engineering — science, finance/quant, growth/marketing, hardware, design, and personal life automation."*
