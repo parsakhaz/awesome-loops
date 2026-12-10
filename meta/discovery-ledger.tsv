@@ -6,3 +6,4 @@ date	channel	source_id	status	loops_added	notes
 2026-12-09	company-blog	industry-eng-blogs-2026	keep	7	OpenAI Harness, Stripe Minions/Gru, Cursor FastRender, Ramp Inspect, Spotify Honk, Shopify, Cloudflare
 2026-12-09	existing-directory	7-existing-loop-catalogs	keep	21	serenakeyitan, loops.elorm.xyz (42), awesome-autoresearch, invincible04, ChaoYue0307, awesome-ralph, agentloophub, mrsarac
 2026-12-09	meta	meta-loop-hunter-v1	keep	1	Created model-agnostic loop-hunter meta-loop synthesizing patterns across all 89 initial loops
+2026-12-09	youtube	yt-batch1-8-transcripts-and-mattpocock-skills	keep	10	Mined 8 downloaded transcripts (rmvDxxNubIg, 4Cb_l2LJAW8, J5B9UGTuNoM, am_oeAoUhew, eSP7PLTXNy8, 4Nna09dG_c0, DlTCu_pNDHE, EJyuu6zlQCg) + mattpocock/skills (loop-me, implement-spec, retro, improve-codebase-architecture, perfect-docs)

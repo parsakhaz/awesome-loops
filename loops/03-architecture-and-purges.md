@@ -2,7 +2,7 @@
 
 > Ruthless codebase diets: Thanos-snap test purges, whole-repo rewrites (nanolize), dead-code/comment ratchets, and implicit state-machine extraction.
 
-**13 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**14 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -19,6 +19,7 @@
 - [Fewer, Deeper Modules & Smaller Interfaces (Ousterhout Loop)](#fewer-deeper-modules) — Collapse shallow wrappers, validate data once at the boundary, inline one-off helpers, and strip defensive try/catch noise.
 - [De-Sloppify Pass (Post-Agent Diff Polish)](#de-sloppify-pass) — Strip debug statements, dead branches, and awkward names from an agent-written diff in <=4 bounded turns.
 - [Proof-First Legacy Code & Obsolete Test Purge](#emanuele-deep-test-legacy-purge) — Fan out subagents to prove code and tests are genuinely obsolete before deleting, while fixing real bugs instead of hiding them.
+- [Deepening-Opportunities Architecture Loop (/improve-codebase-architecture)](#matt-pocock-deepen-architecture-report) — Scan a codebase for shallow wrappers and leaky seams, render an interactive HTML report of deepening refactors, then grill & execute your pick.
 
 ---
 
@@ -271,5 +272,28 @@ Run a deep test audit to find unused legacy code, using subagents where helpful.
 
 - **Verifier / Stop Signal:** Reference proofs of obsoleteness + green checks + preserved meaningful coverage.
 - **Observed Outcome / Receipts:** 1,812 bookmarks on X; massive cleanup achieved for ~5% of a weekly token limit.
+
+---
+
+<a id="matt-pocock-deepen-architecture-report"></a>
+## Deepening-Opportunities Architecture Loop (/improve-codebase-architecture)
+
+*Scan a codebase for shallow wrappers and leaky seams, render an interactive HTML report of deepening refactors, then grill & execute your pick.*
+
+- **Author / Source:** Matt Pocock (mattpocock/skills) — [https://github.com/mattpocock/skills/blob/main/skills/engineering/improve-codebase-architecture/SKILL.md](https://github.com/mattpocock/skills/blob/main/skills/engineering/improve-codebase-architecture/SKILL.md)
+- **Ambition:** `production` · **Runtimes:** `Claude Code`, `Codex` · **Discovery Channels:** `youtube`, `oss-forensics`
+
+```text
+Scan this codebase for architectural friction and propose "deepening opportunities" — refactors that collapse shallow pass-through modules into deep, testable, AI-navigable modules.
+Apply strict criteria:
+- The deletion test & "the interface is the test surface"
+- "One adapter = hypothetical seam (inline it); two = real seam (keep it)"
+- Honor existing ADRs in `docs/adr/` so settled decisions aren't re-litigated.
+Output a visual HTML report ranking the top deepening refactors by leverage, then grill me on the one I pick before implementing it with full test verification.
+```
+
+- **Verifier / Stop Signal:** Visual HTML refactor report + passing test suite at the new deeper module boundary.
+- **Observed Outcome / Receipts:** Turns Ousterhout's 'deep modules' philosophy into a repeatable, AI-navigability audit loop.
+- **Primary Links:** [receipt 1](https://github.com/mattpocock/skills/blob/main/skills/engineering/improve-codebase-architecture/SKILL.md) · [receipt 2](https://www.youtube.com/watch?v=M6mYodf0dJM)
 
 ---

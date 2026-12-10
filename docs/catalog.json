@@ -2,7 +2,7 @@
   "name": "awesome-loops",
   "repository": "https://github.com/parsakhaz/awesome-loops",
   "updated_at": "2026-12-09",
-  "total_loops": 90,
+  "total_loops": 100,
   "categories": [
     {
       "id": "01-delusional-mega-prompts",
@@ -2588,6 +2588,319 @@
         "skills",
         "evals",
         "token-savings"
+      ]
+    },
+    {
+      "id": "humanlayer-rpi-intentional-compaction",
+      "title": "Frequent Intentional Compaction (RPI: Research → Plan → Implement)",
+      "tagline": "Stay below the 40% context 'dumb zone' on complex brownfield repos by compacting Research and Plan into reviewable Markdown artifacts before fresh-context implementation.",
+      "category": "06-shipping-and-ci-loops",
+      "ambition": "production",
+      "runtimes": [
+        "Claude Code",
+        "Codex",
+        "Any Agent"
+      ],
+      "channels": [
+        "youtube",
+        "oss-forensics"
+      ],
+      "author": "Dex Horthy (HumanLayer · AI Engineer)",
+      "source_url": "https://www.youtube.com/watch?v=rmvDxxNubIg",
+      "prompt": "Three-phase brownfield loop keeping every agent strictly under 40% context utilization:\nPhase 1 — RESEARCH: Spawn parallel read-only scouts to map exact files, call graphs, and constraints for the task. Intentionally compact findings into `research.md` (with file:line pointers, zero speculation) and end the session.\nPhase 2 — PLAN: In a fresh context reading ONLY `research.md`, write a step-by-step `plan.md` with exact files to touch and verification commands. Human reviews/edits `plan.md` (highest-leverage checkpoint).\nPhase 3 — IMPLEMENT: In a fresh context reading `plan.md`, execute one slice at a time, compacting progress back to disk whenever context approaches ~40%.",
+      "verifier": "Human-reviewed `plan.md` + deterministic tests/lints after every implementation slice + context stayed <40%.",
+      "outcome": "706k+ YouTube views at AI Engineer ('No Vibes Allowed'); widely adopted across brownfield enterprise codebases to eliminate AI rework churn.",
+      "receipts": [
+        "https://www.youtube.com/watch?v=rmvDxxNubIg",
+        "https://github.com/humanlayer/advanced-context-engineering-for-coding-agents"
+      ],
+      "tags": [
+        "rpi",
+        "context-compaction",
+        "brownfield",
+        "humanlayer",
+        "youtube"
+      ]
+    },
+    {
+      "id": "matt-pocock-implement-spec-dag",
+      "title": "Task-Graph Frontier Subagent Loop (/implement-spec)",
+      "tagline": "Turn a spec into a dependency DAG of tickets and continuously dispatch fresh-context background subagents along the unblocked frontier using sparse context pointers.",
+      "category": "06-shipping-and-ci-loops",
+      "ambition": "delusional",
+      "runtimes": [
+        "Claude Code",
+        "Codex",
+        "Multi-Model"
+      ],
+      "channels": [
+        "youtube",
+        "oss-forensics"
+      ],
+      "author": "Matt Pocock (mattpocock/skills)",
+      "source_url": "https://www.youtube.com/watch?v=jVBlkOF8sHk",
+      "prompt": "/goal Implement the entire spec on one integration branch until every ticket in the dependency graph is closed:\n1. Treat tickets as a DAG with explicit blocking relationships — continuously identify the ready frontier (unblocked tickets).\n2. Delegate ALL hands-on coding and debugging to background implementer subagents, each starting with a fresh context window.\n3. Keep inter-agent messages sparse: pass ONLY context pointers (spec path, ticket ID, research notes, prior commit SHAs) — never duplicate prose.\n4. Verify and merge each completed frontier ticket onto the integration branch, recompute the unblocked frontier, and repeat until the DAG is empty.",
+      "verifier": "Every ticket in the spec DAG closed + full integration branch tests/typecheck/build passing.",
+      "outcome": "469k+ views ('Watch me ship a 21,000-line feature with mattpocock/skills') + 955k views on the complete mattpocock/skills walkthrough.",
+      "receipts": [
+        "https://www.youtube.com/watch?v=jVBlkOF8sHk",
+        "https://github.com/mattpocock/skills/blob/main/skills/engineering/implement-spec/SKILL.md"
+      ],
+      "tags": [
+        "dag",
+        "task-graph",
+        "subagents",
+        "matt-pocock",
+        "skills",
+        "youtube"
+      ]
+    },
+    {
+      "id": "matt-pocock-loop-me-life-workflows",
+      "title": "Loop-Me: Relentless Interview to Turn Recurring Life/Work Patterns Into Specs",
+      "tagline": "Use a 'loop lens' to grill yourself on repeatable daily/weekly activities and compile them into concrete delegable `workflows/*.md` specs.",
+      "category": "07-growth-ops-and-personal",
+      "ambition": "everyday",
+      "runtimes": [
+        "Claude Code",
+        "Any Agent"
+      ],
+      "channels": [
+        "youtube",
+        "oss-forensics"
+      ],
+      "author": "Matt Pocock (mattpocock/skills)",
+      "source_url": "https://github.com/mattpocock/skills/blob/main/skills/in-progress/loop-me/SKILL.md",
+      "prompt": "Run a stateful grilling session aimed at discovering and specifying recurring loops in my work and life:\n- Apply the \"loop lens\": inspect my weekly/daily recurring tasks (career, engineering, content, ops, admin) and propose predictable loops I haven't noticed yet.\n- Ask one sharp round of questions at a time, attaching a recommended answer to each.\n- For every loop we lock down, write/update a crisp executable spec in `workflows/<name>.md` naming trigger, inputs, steps, verifier, and human approval gate.",
+      "verifier": "Concrete, unambiguous `workflows/*.md` specs ready for cron/schedule/agent execution.",
+      "outcome": "Part of mattpocock/skills; shifts people from ad-hoc prompting to discovering hidden delegable loops across their week.",
+      "receipts": [
+        "https://github.com/mattpocock/skills/blob/main/skills/in-progress/loop-me/SKILL.md",
+        "https://www.youtube.com/watch?v=EJyuu6zlQCg"
+      ],
+      "tags": [
+        "loop-discovery",
+        "grilling",
+        "workflows",
+        "personal-ops",
+        "matt-pocock"
+      ]
+    },
+    {
+      "id": "matt-pocock-session-retro-loop",
+      "title": "Post-Session Environment Retro Loop (/retro)",
+      "tagline": "Read raw agent session logs after every tough run and upgrade the repo's navigation pointers, linters, and checks so future loops fly.",
+      "category": "06-shipping-and-ci-loops",
+      "ambition": "production",
+      "runtimes": [
+        "Claude Code",
+        "Codex",
+        "Any Agent"
+      ],
+      "channels": [
+        "youtube",
+        "oss-forensics"
+      ],
+      "author": "Matt Pocock (mattpocock/skills)",
+      "source_url": "https://www.youtube.com/watch?v=BsJGo1wFTvQ",
+      "prompt": "Conduct a retrospective on my recent coding agent session logs to improve the agent's ENVIRONMENT (not just one-off chat tips):\n1. Read the primary session transcript(s) and pinpoint where the agent wasted turns searching, misread hidden dependencies, or made repeatable errors.\n2. Propose concrete environment upgrades in two buckets:\n   - Navigation pointers: minimal pointers in AGENTS.md / docs where file discovery stalled.\n   - Automated checks: new lint rules, type checks, filesystem linters, or fast unit tests that mechanically catch the exact mistakes observed.\n3. Implement the approved checks and verify they catch the historical failure mode.",
+      "verifier": "New automated lint/test check demonstrably catches the logged failure + concise navigation pointer diff.",
+      "outcome": "384k+ YouTube views; turns every painful agent run into permanent compounding repository leverage.",
+      "receipts": [
+        "https://www.youtube.com/watch?v=BsJGo1wFTvQ",
+        "https://github.com/mattpocock/skills/blob/main/skills/engineering/retro/SKILL.md"
+      ],
+      "tags": [
+        "retro",
+        "harness-improvement",
+        "session-logs",
+        "matt-pocock",
+        "youtube"
+      ]
+    },
+    {
+      "id": "matt-pocock-deepen-architecture-report",
+      "title": "Deepening-Opportunities Architecture Loop (/improve-codebase-architecture)",
+      "tagline": "Scan a codebase for shallow wrappers and leaky seams, render an interactive HTML report of deepening refactors, then grill & execute your pick.",
+      "category": "03-architecture-and-purges",
+      "ambition": "production",
+      "runtimes": [
+        "Claude Code",
+        "Codex"
+      ],
+      "channels": [
+        "youtube",
+        "oss-forensics"
+      ],
+      "author": "Matt Pocock (mattpocock/skills)",
+      "source_url": "https://github.com/mattpocock/skills/blob/main/skills/engineering/improve-codebase-architecture/SKILL.md",
+      "prompt": "Scan this codebase for architectural friction and propose \"deepening opportunities\" — refactors that collapse shallow pass-through modules into deep, testable, AI-navigable modules.\nApply strict criteria:\n- The deletion test & \"the interface is the test surface\"\n- \"One adapter = hypothetical seam (inline it); two = real seam (keep it)\"\n- Honor existing ADRs in `docs/adr/` so settled decisions aren't re-litigated.\nOutput a visual HTML report ranking the top deepening refactors by leverage, then grill me on the one I pick before implementing it with full test verification.",
+      "verifier": "Visual HTML refactor report + passing test suite at the new deeper module boundary.",
+      "outcome": "Turns Ousterhout's 'deep modules' philosophy into a repeatable, AI-navigability audit loop.",
+      "receipts": [
+        "https://github.com/mattpocock/skills/blob/main/skills/engineering/improve-codebase-architecture/SKILL.md",
+        "https://www.youtube.com/watch?v=M6mYodf0dJM"
+      ],
+      "tags": [
+        "architecture",
+        "deep-modules",
+        "html-report",
+        "matt-pocock",
+        "youtube"
+      ]
+    },
+    {
+      "id": "matt-pocock-perfect-docs-target-loop",
+      "title": "Perfect-Docs Target-State Verification Loop",
+      "tagline": "Measure a library's docs site against a strict target state (learning-graph order, every code snippet compiled against source, every export covered) until zero gaps remain.",
+      "category": "06-shipping-and-ci-loops",
+      "ambition": "production",
+      "runtimes": [
+        "Claude Code",
+        "Codex",
+        "Any Agent"
+      ],
+      "channels": [
+        "youtube",
+        "oss-forensics"
+      ],
+      "author": "Matt Pocock (mattpocock/skills)",
+      "source_url": "https://github.com/mattpocock/skills/blob/main/skills/in-progress/perfect-docs/SKILL.md",
+      "prompt": "/goal Audit and upgrade our documentation site until it meets the Perfect Docs target state:\n1. Structure: Quick Starts per mode, Learn (concepts in strict learning-graph order), Guides, and Reference — with exactly ONE canonical home per fact.\n2. Mechanical verification: every code example typechecks/runs against real library source, every public export is documented, zero broken cross-links, and redirects exist for every moved URL.\n3. Add automated CI checks guaranteeing each invariant stays enforced on future PRs.",
+      "verifier": "Automated snippet typecheck/test runner + public-export coverage check + link/redirect checker exiting 0.",
+      "outcome": "Converts docs maintenance from subjective writing into a deterministic, machine-verified loop.",
+      "receipts": [
+        "https://github.com/mattpocock/skills/blob/main/skills/in-progress/perfect-docs/SKILL.md"
+      ],
+      "tags": [
+        "docs",
+        "verification",
+        "exports",
+        "matt-pocock"
+      ]
+    },
+    {
+      "id": "nick-saraev-cold-email-ad-autoresearch",
+      "title": "24×/Day Cold-Email & Ad-Creative Autoresearch Loop",
+      "tagline": "Adapt Karpathy's keep-or-revert loop (`orchestrator.py`) to live outbound & ad APIs so an agent tests new copy/campaigns hourly and hill-climbs reply & conversion rates.",
+      "category": "07-growth-ops-and-personal",
+      "ambition": "delusional",
+      "runtimes": [
+        "Autoresearch",
+        "Claude Code",
+        "Cloud Routine"
+      ],
+      "channels": [
+        "youtube"
+      ],
+      "author": "Nick Saraev",
+      "source_url": "https://www.youtube.com/watch?v=4Cb_l2LJAW8",
+      "prompt": "Apply Karpathy's autoresearch pattern to outbound / ad creatives via an hourly orchestrator loop:\n1. Lock the primary revenue metric queried via API (e.g. positive reply rate in Instantly, or CPA / conversion rate via ad API) with minimum sample-size guards and spend caps.\n2. Each cycle: read `results.tsv` of past experiments, hypothesize ONE copy/subject/angle mutation, launch a bounded split test via API, wait for statistical signal, and record keep/discard.\n3. Promote winning variants into the control baseline and archive losing angles so the agent never repeats dead copy. Require human approval before raising spend caps.",
+      "verifier": "Live API reply/conversion rate with minimum sample size + hard spend cap + append-only `results.tsv`.",
+      "outcome": "181k+ YouTube views ('Claude Code + Karpathy Autoresearch = The New Meta'); demonstrates applying fixed-cadence keep-or-revert loops directly to revenue metrics.",
+      "receipts": [
+        "https://www.youtube.com/watch?v=4Cb_l2LJAW8"
+      ],
+      "tags": [
+        "growth",
+        "cold-email",
+        "ads",
+        "autoresearch",
+        "revenue",
+        "youtube"
+      ]
+    },
+    {
+      "id": "indydevdan-hooks-safety-observability-loop",
+      "title": "Pre-Tool-Use Guard + Stop-Hook Transcript Observability Loop",
+      "tagline": "Make unattended YOLO loops safe and observable: deterministically block destructive commands (`rm -rf`), announce completion via TTS, and log full transcripts on every Stop hook.",
+      "category": "04-verification-and-security",
+      "ambition": "production",
+      "runtimes": [
+        "Claude Code",
+        "Any Agent"
+      ],
+      "channels": [
+        "youtube"
+      ],
+      "author": "IndyDevDan",
+      "source_url": "https://www.youtube.com/watch?v=J5B9UGTuNoM",
+      "prompt": "Configure deterministic lifecycle hooks around every unattended agent loop:\n1. `PreToolUse` hook: inspect every shell command before execution and hard-block destructive patterns (`rm -rf`, prod DB commands, force-push to main, credential exfiltration) — returning a clear denial reason so the agent self-corrects.\n2. `Stop` & `SubagentStop` hooks: capture the full session `transcript_path` into a structured observability log, run deterministic post-turn verifiers, and trigger a concise audio/push notification when human input is needed.",
+      "verifier": "Simulated `rm -rf` command deterministically blocked by `PreToolUse` + complete JSONL transcript archived on `Stop`.",
+      "outcome": "125k+ YouTube views ('I'm HOOKED on Claude Code Hooks'); foundational safety & observability harness for running unattended autonomous loops.",
+      "receipts": [
+        "https://www.youtube.com/watch?v=J5B9UGTuNoM"
+      ],
+      "tags": [
+        "hooks",
+        "safety",
+        "observability",
+        "transcripts",
+        "indydevdan",
+        "youtube"
+      ]
+    },
+    {
+      "id": "openai-beyond-code-ops-loops",
+      "title": "Token-Billionaire Operational Loops: PII Log Sweep, Runbooks → Code & Vibes Triage",
+      "tagline": "Once coding is delegated, point autonomous loops at the 'squishy' half of engineering: hunting PII leaks in prod logs, triaging pages, and turning ops runbooks into permanent code fixes.",
+      "category": "07-growth-ops-and-personal",
+      "ambition": "production",
+      "runtimes": [
+        "Codex",
+        "Claude Code",
+        "Cloud Routine"
+      ],
+      "channels": [
+        "youtube",
+        "company-blog"
+      ],
+      "author": "Ryan Lopopolo (OpenAI · AI Engineer London)",
+      "source_url": "https://www.youtube.com/watch?v=am_oeAoUhew",
+      "prompt": "/schedule daily operational hygiene & runbook-elimination loop:\n1. Scan recent production log schemas and telemetry pipelines for any accidental PII leakage; open a blocking fix PR if found.\n2. Triage the past 24h of user feedback, social mentions, and on-call pages; group recurring user-ops incidents.\n3. Pick the highest-volume recurring runbook item and implement a permanent code fix + regression test so ops staff never have to run that manual mitigation again.",
+      "verifier": "Zero PII regex/classifier matches in logs + regression test proving the recurring ops incident is now prevented in code.",
+      "outcome": "271k+ YouTube views at AI Engineer London; details how a 'token billionaire' team running 100% agent-written code shifts human leverage to operational & acceptance-criteria loops.",
+      "receipts": [
+        "https://www.youtube.com/watch?v=am_oeAoUhew"
+      ],
+      "tags": [
+        "ops",
+        "pii",
+        "runbooks",
+        "triage",
+        "openai",
+        "youtube"
+      ]
+    },
+    {
+      "id": "anthropic-cross-repo-docs-routine",
+      "title": "Anthropic's Cross-Repo Code-vs-Docs Weekly Cloud Routine",
+      "tagline": "Connect a cloud `/schedule` routine to BOTH your source repo and your separate docs repo so weekly merged changes automatically become docs PRs.",
+      "category": "06-shipping-and-ci-loops",
+      "ambition": "everyday",
+      "runtimes": [
+        "Claude Code",
+        "Cloud Routine"
+      ],
+      "channels": [
+        "youtube",
+        "anthropic"
+      ],
+      "author": "Anthropic (Claude Official Walkthrough)",
+      "source_url": "https://www.youtube.com/watch?v=eSP7PLTXNy8",
+      "prompt": "/schedule once a week (connected to both `source-repo` and `docs-repo`):\nReview all commits merged to `main` in `source-repo` over the last 7 days, compare every user-facing CLI flag, API, and behavior change against `docs-repo`, and open a clean PR in `docs-repo` updating drifted pages with exact references to the originating commits.",
+      "verifier": "Cross-repo diff cites exact merged commit SHAs + docs site build & link check passes.",
+      "outcome": "421k+ YouTube views on Claude's official channel; exact internal workflow used by Anthropic's documentation team to keep Claude Code docs synced with rapid code velocity.",
+      "receipts": [
+        "https://www.youtube.com/watch?v=eSP7PLTXNy8"
+      ],
+      "tags": [
+        "routines",
+        "cross-repo",
+        "docs",
+        "anthropic",
+        "schedule",
+        "youtube"
       ]
     }
   ]

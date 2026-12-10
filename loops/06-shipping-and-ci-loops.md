@@ -2,7 +2,7 @@
 
 > Production-tested /goal, /loop, /schedule, Ralph, context-ablation, and unattended PR shipping/babysitting workflows.
 
-**18 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**23 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -24,6 +24,11 @@
 - [Spotify Honk — Dependency-Graph Fleet Migration Loop](#spotify-honk-fleet-migrations) — Drop coding agents directly onto existing Backstage/Fleet Management rails with upstream dependency-graph context.
 - [Multi-PR Watchdog / Babysitter Loop](#pr-babysitter-multi-pr) — Keep every labeled open PR green, rebased against main, and moving through review on a 15-minute cadence.
 - [Bounded Test Coverage Target /goal (High-Signal Only)](#coverage-threshold-bounded-goal) — Drive test coverage on critical modules to a numeric threshold by targeting the least-covered behavior paths — with anti-slop rules.
+- [Frequent Intentional Compaction (RPI: Research → Plan → Implement)](#humanlayer-rpi-intentional-compaction) — Stay below the 40% context 'dumb zone' on complex brownfield repos by compacting Research and Plan into reviewable Markdown artifacts before fresh-context implementation.
+- [Task-Graph Frontier Subagent Loop (/implement-spec)](#matt-pocock-implement-spec-dag) — Turn a spec into a dependency DAG of tickets and continuously dispatch fresh-context background subagents along the unblocked frontier using sparse context pointers.
+- [Post-Session Environment Retro Loop (/retro)](#matt-pocock-session-retro-loop) — Read raw agent session logs after every tough run and upgrade the repo's navigation pointers, linters, and checks so future loops fly.
+- [Perfect-Docs Target-State Verification Loop](#matt-pocock-perfect-docs-target-loop) — Measure a library's docs site against a strict target state (learning-graph order, every code snippet compiled against source, every export covered) until zero gaps remain.
+- [Anthropic's Cross-Repo Code-vs-Docs Weekly Cloud Routine](#anthropic-cross-repo-docs-routine) — Connect a cloud `/schedule` routine to BOTH your source repo and your separate docs repo so weekly merged changes automatically become docs PRs.
 
 ---
 
@@ -397,5 +402,111 @@ Fleet migration loop:
 
 - **Verifier / Stop Signal:** Coverage tool reports >=80% on `src/core/` + all tests exit 0.
 - **Observed Outcome / Receipts:** Clean numeric exit condition with a hard turn governor and anti-slop test quality constraint.
+
+---
+
+<a id="humanlayer-rpi-intentional-compaction"></a>
+## Frequent Intentional Compaction (RPI: Research → Plan → Implement)
+
+*Stay below the 40% context 'dumb zone' on complex brownfield repos by compacting Research and Plan into reviewable Markdown artifacts before fresh-context implementation.*
+
+- **Author / Source:** Dex Horthy (HumanLayer · AI Engineer) — [https://www.youtube.com/watch?v=rmvDxxNubIg](https://www.youtube.com/watch?v=rmvDxxNubIg)
+- **Ambition:** `production` · **Runtimes:** `Claude Code`, `Codex`, `Any Agent` · **Discovery Channels:** `youtube`, `oss-forensics`
+
+```text
+Three-phase brownfield loop keeping every agent strictly under 40% context utilization:
+Phase 1 — RESEARCH: Spawn parallel read-only scouts to map exact files, call graphs, and constraints for the task. Intentionally compact findings into `research.md` (with file:line pointers, zero speculation) and end the session.
+Phase 2 — PLAN: In a fresh context reading ONLY `research.md`, write a step-by-step `plan.md` with exact files to touch and verification commands. Human reviews/edits `plan.md` (highest-leverage checkpoint).
+Phase 3 — IMPLEMENT: In a fresh context reading `plan.md`, execute one slice at a time, compacting progress back to disk whenever context approaches ~40%.
+```
+
+- **Verifier / Stop Signal:** Human-reviewed `plan.md` + deterministic tests/lints after every implementation slice + context stayed <40%.
+- **Observed Outcome / Receipts:** 706k+ YouTube views at AI Engineer ('No Vibes Allowed'); widely adopted across brownfield enterprise codebases to eliminate AI rework churn.
+- **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=rmvDxxNubIg) · [receipt 2](https://github.com/humanlayer/advanced-context-engineering-for-coding-agents)
+
+---
+
+<a id="matt-pocock-implement-spec-dag"></a>
+## Task-Graph Frontier Subagent Loop (/implement-spec)
+
+*Turn a spec into a dependency DAG of tickets and continuously dispatch fresh-context background subagents along the unblocked frontier using sparse context pointers.*
+
+- **Author / Source:** Matt Pocock (mattpocock/skills) — [https://www.youtube.com/watch?v=jVBlkOF8sHk](https://www.youtube.com/watch?v=jVBlkOF8sHk)
+- **Ambition:** `delusional` · **Runtimes:** `Claude Code`, `Codex`, `Multi-Model` · **Discovery Channels:** `youtube`, `oss-forensics`
+
+```text
+/goal Implement the entire spec on one integration branch until every ticket in the dependency graph is closed:
+1. Treat tickets as a DAG with explicit blocking relationships — continuously identify the ready frontier (unblocked tickets).
+2. Delegate ALL hands-on coding and debugging to background implementer subagents, each starting with a fresh context window.
+3. Keep inter-agent messages sparse: pass ONLY context pointers (spec path, ticket ID, research notes, prior commit SHAs) — never duplicate prose.
+4. Verify and merge each completed frontier ticket onto the integration branch, recompute the unblocked frontier, and repeat until the DAG is empty.
+```
+
+- **Verifier / Stop Signal:** Every ticket in the spec DAG closed + full integration branch tests/typecheck/build passing.
+- **Observed Outcome / Receipts:** 469k+ views ('Watch me ship a 21,000-line feature with mattpocock/skills') + 955k views on the complete mattpocock/skills walkthrough.
+- **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=jVBlkOF8sHk) · [receipt 2](https://github.com/mattpocock/skills/blob/main/skills/engineering/implement-spec/SKILL.md)
+
+---
+
+<a id="matt-pocock-session-retro-loop"></a>
+## Post-Session Environment Retro Loop (/retro)
+
+*Read raw agent session logs after every tough run and upgrade the repo's navigation pointers, linters, and checks so future loops fly.*
+
+- **Author / Source:** Matt Pocock (mattpocock/skills) — [https://www.youtube.com/watch?v=BsJGo1wFTvQ](https://www.youtube.com/watch?v=BsJGo1wFTvQ)
+- **Ambition:** `production` · **Runtimes:** `Claude Code`, `Codex`, `Any Agent` · **Discovery Channels:** `youtube`, `oss-forensics`
+
+```text
+Conduct a retrospective on my recent coding agent session logs to improve the agent's ENVIRONMENT (not just one-off chat tips):
+1. Read the primary session transcript(s) and pinpoint where the agent wasted turns searching, misread hidden dependencies, or made repeatable errors.
+2. Propose concrete environment upgrades in two buckets:
+   - Navigation pointers: minimal pointers in AGENTS.md / docs where file discovery stalled.
+   - Automated checks: new lint rules, type checks, filesystem linters, or fast unit tests that mechanically catch the exact mistakes observed.
+3. Implement the approved checks and verify they catch the historical failure mode.
+```
+
+- **Verifier / Stop Signal:** New automated lint/test check demonstrably catches the logged failure + concise navigation pointer diff.
+- **Observed Outcome / Receipts:** 384k+ YouTube views; turns every painful agent run into permanent compounding repository leverage.
+- **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=BsJGo1wFTvQ) · [receipt 2](https://github.com/mattpocock/skills/blob/main/skills/engineering/retro/SKILL.md)
+
+---
+
+<a id="matt-pocock-perfect-docs-target-loop"></a>
+## Perfect-Docs Target-State Verification Loop
+
+*Measure a library's docs site against a strict target state (learning-graph order, every code snippet compiled against source, every export covered) until zero gaps remain.*
+
+- **Author / Source:** Matt Pocock (mattpocock/skills) — [https://github.com/mattpocock/skills/blob/main/skills/in-progress/perfect-docs/SKILL.md](https://github.com/mattpocock/skills/blob/main/skills/in-progress/perfect-docs/SKILL.md)
+- **Ambition:** `production` · **Runtimes:** `Claude Code`, `Codex`, `Any Agent` · **Discovery Channels:** `youtube`, `oss-forensics`
+
+```text
+/goal Audit and upgrade our documentation site until it meets the Perfect Docs target state:
+1. Structure: Quick Starts per mode, Learn (concepts in strict learning-graph order), Guides, and Reference — with exactly ONE canonical home per fact.
+2. Mechanical verification: every code example typechecks/runs against real library source, every public export is documented, zero broken cross-links, and redirects exist for every moved URL.
+3. Add automated CI checks guaranteeing each invariant stays enforced on future PRs.
+```
+
+- **Verifier / Stop Signal:** Automated snippet typecheck/test runner + public-export coverage check + link/redirect checker exiting 0.
+- **Observed Outcome / Receipts:** Converts docs maintenance from subjective writing into a deterministic, machine-verified loop.
+- **Primary Links:** [receipt 1](https://github.com/mattpocock/skills/blob/main/skills/in-progress/perfect-docs/SKILL.md)
+
+---
+
+<a id="anthropic-cross-repo-docs-routine"></a>
+## Anthropic's Cross-Repo Code-vs-Docs Weekly Cloud Routine
+
+*Connect a cloud `/schedule` routine to BOTH your source repo and your separate docs repo so weekly merged changes automatically become docs PRs.*
+
+- **Author / Source:** Anthropic (Claude Official Walkthrough) — [https://www.youtube.com/watch?v=eSP7PLTXNy8](https://www.youtube.com/watch?v=eSP7PLTXNy8)
+- **Ambition:** `everyday` · **Runtimes:** `Claude Code`, `Cloud Routine` · **Discovery Channels:** `youtube`, `anthropic`
+
+```text
+/schedule once a week (connected to both `source-repo` and `docs-repo`):
+Review all commits merged to `main` in `source-repo` over the last 7 days, compare every user-facing CLI flag, API, and behavior change against `docs-repo`, and open a clean PR in `docs-repo` updating drifted pages with exact references to the originating commits.
+```
+
+- **Verifier / Stop Signal:** Cross-repo diff cites exact merged commit SHAs + docs site build & link check passes.
+- **Observed Outcome / Receipts:** 421k+ YouTube views on Claude's official channel; exact internal workflow used by Anthropic's documentation team to keep Claude Code docs synced with rapid code velocity.
+- **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=eSP7PLTXNy8)
 
 ---

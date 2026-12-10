@@ -2,7 +2,7 @@
 
 > Adversarial review loops, formal TLA+ golden-path locks, 24/7 security scanners, autonomous red-teaming, and stabilitymaxxing.
 
-**11 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**12 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -17,6 +17,7 @@
 - [Shopify's Agentic Security & Test-Oracle Harness](#shopify-security-test-oracle) — Discover vulnerabilities in a massive Rails monolith, prove each one by writing an automated test case, and open a tuned fix PR.
 - [A11y & Visual Regression Until Clean Loop](#a11y-and-visual-regression-loop) — Run axe/Playwright accessibility and visual diff checks across changed routes until zero serious violations remain.
 - [Safe One-by-One Dependency & Vulnerability Upgrade Loop](#npm-audit-one-by-one-loop) — Upgrade vulnerable or outdated packages one at a time, running full build + tests after each bump, reverting breakages automatically.
+- [Pre-Tool-Use Guard + Stop-Hook Transcript Observability Loop](#indydevdan-hooks-safety-observability-loop) — Make unattended YOLO loops safe and observable: deterministically block destructive commands (`rm -rf`), announce completion via TTS, and log full transcripts on every Stop hook.
 
 ---
 
@@ -251,5 +252,25 @@ Security oracle loop:
 
 - **Verifier / Stop Signal:** `npm audit` shows 0 high/critical + full test & build suite green per commit.
 - **Observed Outcome / Receipts:** Safer, bisectable alternative to blind `npm audit fix --force`.
+
+---
+
+<a id="indydevdan-hooks-safety-observability-loop"></a>
+## Pre-Tool-Use Guard + Stop-Hook Transcript Observability Loop
+
+*Make unattended YOLO loops safe and observable: deterministically block destructive commands (`rm -rf`), announce completion via TTS, and log full transcripts on every Stop hook.*
+
+- **Author / Source:** IndyDevDan — [https://www.youtube.com/watch?v=J5B9UGTuNoM](https://www.youtube.com/watch?v=J5B9UGTuNoM)
+- **Ambition:** `production` · **Runtimes:** `Claude Code`, `Any Agent` · **Discovery Channels:** `youtube`
+
+```text
+Configure deterministic lifecycle hooks around every unattended agent loop:
+1. `PreToolUse` hook: inspect every shell command before execution and hard-block destructive patterns (`rm -rf`, prod DB commands, force-push to main, credential exfiltration) — returning a clear denial reason so the agent self-corrects.
+2. `Stop` & `SubagentStop` hooks: capture the full session `transcript_path` into a structured observability log, run deterministic post-turn verifiers, and trigger a concise audio/push notification when human input is needed.
+```
+
+- **Verifier / Stop Signal:** Simulated `rm -rf` command deterministically blocked by `PreToolUse` + complete JSONL transcript archived on `Stop`.
+- **Observed Outcome / Receipts:** 125k+ YouTube views ('I'm HOOKED on Claude Code Hooks'); foundational safety & observability harness for running unattended autonomous loops.
+- **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=J5B9UGTuNoM)
 
 ---
