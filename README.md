@@ -6,7 +6,7 @@
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 [![Interactive Site](https://img.shields.io/badge/Interactive_Directory-GitHub_Pages-4ee1b3?style=flat-square)](https://parsakhaz.github.io/awesome-loops/)
-[![Loops](https://img.shields.io/badge/Curated_Loops-166-7c9cff?style=flat-square)](catalog.json)
+[![Loops](https://img.shields.io/badge/Curated_Loops-168-7c9cff?style=flat-square)](catalog.json)
 [![Auto-Updated](https://img.shields.io/badge/Pane_Loop-Every_3_Days-f5b963?style=flat-square)](meta/pane-loop-prompt.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-9aa6be?style=flat-square)](LICENSE)
 
@@ -53,14 +53,14 @@ runpane loops create \
 
 ---
 
-## Directory Map (166 Curated Loops)
+## Directory Map (168 Curated Loops)
 
 | Category | Count | Highlights |
 |---|---:|---|
 | [**01 · Delusional & God-Tier Mega-Prompts**](loops/01-delusional-mega-prompts.md) | 11 | **`loop-hunter` OSINT Search-Expert Meta-Loop**, `@poteto` delusional manifesto, `@gabriel1` Master Prompt, `@hvnsen` $100M Finish-Line Orchestrator, `@infinterenders` Minimal Semantic Model, `@hooeem` Delusional Maxxing, Anthropic Fable 5.2 Ownership Unlock, `@alexalbert__`, `@anthonyriera`, Boris Cherny's elegance pass |
 | [**02 · Performance & Optimization Swarms**](loops/02-performance-swarms.md) | 24 | **Agentic Algorithm Engineering (`$aae`, 13th DIMACS)**, **`@arvidkahl` SSH GPU-VPS 4.37× Transcription Loop**, **Tobi Lütke's DGX Station Autoresearch (500 tok/s)**, **50ms Non-Colocated Polymarket HFT**, **M2 Ultra 7× Metal Kernels**, **AutoKernel Triton**, **Evo**, **Depyler**, **wevm Uphill**, `[NBR]` (-69% to -77%), Cloudflare `vinext`, Theo 12h Swarm (-86%), `ts-rust`, Shopify Liquid `#2056` |
 | [**03 · Architecture, Simplification & Codebase Purges**](loops/03-architecture-and-purges.md) | 19 | **Microsoft `Freehand` 200-Word Single-Bash Harness (9.6k★)**, **Anthropic `harness-audit` & `prompt-audit` Unhobbling**, **Amp Trestle Graph Migration Loop**, **Weekly Codebase Gardener**, `@steveruizok` Implicit State Machines + TLA+, Theo Thanos Snap v1 & v2 (-258k & -424k LOC), Boris Cherny 80% Prompt Wipe, NVIDIA `nanolize`, `@mattpocockuk` Comment Ratchet, `@pontusab` Dead-Weight Purge |
-| [**04 · Verification, Formal Methods & Security Loops**](loops/04-verification-and-security.md) | 25 | **Cloudflare `security-audit-skill` v2 (84k★, CI Baseline + 6-Phase Sandbox)**, **Tom Osman 183-Story QA**, **Ratchet Pre-Execution Rule Typechecker**, **RELAI `agent-eval-loop` (`verdict`)**, **`find-cve-agent`**, **REA Ghidra MCP**, StrongDM Dark Factory, LangChain Middleware (+13.7%), `obra/superpowers`, Simon Willison TDD, Anthropic Shadow-Traffic, Firefox & Glasswing (10k+ vulns) |
+| [**04 · Verification, Formal Methods & Security Loops**](loops/04-verification-and-security.md) | 27 | **Anomaly `tear` Deterministic Simulation & Model-Based Testing**, **`@0xblacklight` Lintmaxxing (PR Comments → AST + Decision Lints)**, **Cloudflare `security-audit-skill` v2 (84k★)**, **Tom Osman 183-Story QA**, **Ratchet Pre-Execution Rule Typechecker**, **RELAI `agent-eval-loop` (`verdict`)**, **`find-cve-agent`**, **REA Ghidra MCP**, StrongDM Dark Factory, LangChain Middleware (+13.7%), `obra/superpowers`, Simon Willison TDD, Anthropic Shadow-Traffic, Firefox & Glasswing (10k+ vulns) |
 | [**05 · Autoresearch & Scientific Discovery Loops**](loops/05-autoresearch-and-science.md) | 28 | **Google Research `Harness²` (27.8k★)**, **Weco `AIDE²` 8-Day Recursive Self-Improvement**, **AutoZyme Bioinformatics (Up to 1,482× CPU)**, **Interpretable Weight-Space Programming (`iWSP`)**, **Kryptos K4 Scrambled-Null Ledger**, **Auto-Arch RV32IM FPGA**, **AlphaEvolve / OpenEvolve**, **Darwin.skill v3 (7.2k★)**, **46h 89-Agent ML Swarm**, **Game Autoresearch Bench**, Karpathy `autoresearch`, Stanford Meta-Harness, Anthropic Dwarf Planet & Nine Loops |
 | [**06 · Shipping, CI & Daily Engineering Loops**](loops/06-shipping-and-ci-loops.md) | 39 | **`@jumperz` Adaptive 6-Phase Neon `/swarm`**, **Anthropic Cloud Routines + Stepping Out of the Loop (30k changes/day)**, **2anki Live Overnight Issue-to-Deploy**, **Self-Driving L1–L5 Bedtime `/goal`**, **5-Day Codex `/goal` Marathon**, **Continuous Claude & Ralphex**, Steve Yegge Gas Town & Beads, Airbnb 3.5k-File Migration, Mitchell Hashimoto, `obra/superpowers`, Vercel `ralph-loop-agent`, OpenAI Harness, Stripe Minions, Cursor FastRender, Ramp Inspect, Spotify Honk |
 | [**07 · Growth, Ops, Hardware & Wild Moonshots**](loops/07-growth-ops-and-personal.md) | 20 | **PostHog Built-In `products/autoresearch` (41.5k★)**, **OpenROAD Ibex RISC-V ASIC**, **Pollen Robotics Microduck Sim2Real RL (3k★)**, **Nunchi Hyperliquid Quant Loop**, **Ole Lehmann Marketing Autoresearch (56%→92%)**, Nick Saraev 24×/Day Cold-Email, OpenClaw $100→$8.4k MRR, OpenAI PII-Sweep, Matt Pocock `/loop-me`, Theo 18h UI `council`, J-Link Firmware, Diode PCB |

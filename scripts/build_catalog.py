@@ -3479,6 +3479,53 @@ Core principles: Evidence over confidence · Simplicity over unnecessary complex
         ],
         "tags": ["weight-space-programming", "interpretability", "neuroscience", "no-backprop", "microsoft-research"]
     },
+    {
+        "id": "anomalyco-tear-deterministic-simulation",
+        "title": "Anomaly `tear` — Agent-Native Deterministic Simulation & Model-Based Bug Hunting",
+        "tagline": "Point your agent at `anomalyco/tear` to drive your real app across thousands of async interleavings & fault conditions, shrink failing traces, and emit exact `tpbt1_...` replay tokens.",
+        "category": "04-verification-and-security",
+        "ambition": "delusional",
+        "runtimes": ["Any Agent", "Claude Code", "Codex", "Neon Swarm"],
+        "channels": ["x-grok", "oss-forensics"],
+        "author": "Anomaly (`@anomalyco` · `anomalyco/tear`)",
+        "source_url": "https://github.com/anomalyco/tear",
+        "prompt": """Read https://raw.githubusercontent.com/anomalyco/tear/dev/skills/tear/SKILL.md and follow it. Look for concurrency, state, and protocol bugs in this repo by writing Tear models against the REAL application/modules (no mocking internal logic):
+1. Focus on writing quick, high-leverage models — only track state in a model when necessary.
+2. Validate every model with `--plant-bug` first so you prove the model actually catches a failure before trusting green runs.
+3. Let Tear run actions concurrently and control async task/network/clock interleavings to surface check-then-act races, lost updates, double claims, and reconnect/teardown bugs.
+4. For every real bug found, capture the shrunk minimal sequence and exact `tpbt1_...` replay token, fix the root cause, and lock it with a deterministic regression test.""",
+        "verifier": "`--plant-bug` sanity check + deterministic multi-interleaving simulation + shrunk failing action sequence & exact `tpbt1_...` replay token.",
+        "outcome": "Open-sourced by `@anomalyco` (587★ & 1,316 likes within 4 hours of launch); supports TypeScript, Rust, and Swift with native Vitest/Bun/Jest/Cargo/Swift Testing integration and interactive `tear view` replay inspection.",
+        "receipts": [
+            "https://github.com/anomalyco/tear",
+            "https://x.com/anomalyco/status/2131079724319506701"
+        ],
+        "tags": ["deterministic-simulation", "model-based-testing", "concurrency", "property-testing", "tear", "shrinking"]
+    },
+    {
+        "id": "blacklight-lintmaxxing-pr-comments-to-lints",
+        "title": "Lintmaxxing — Mine Historical PR Review Comments Into Two-Tier AST & Decision-Model Lints",
+        "tagline": "Escape the doom loop of adversarial PR review re-catching the same mistakes a hundred times: compile recurring PR comments into deterministic AST lints plus fast system-1 decision-model lints.",
+        "category": "04-verification-and-security",
+        "ambition": "high",
+        "runtimes": ["Any Agent", "Claude Code", "Codex", "Neon Swarm"],
+        "channels": ["x-grok"],
+        "author": "Kyle Mistele (`@0xblacklight`) & Adam Rankin (`@rankintweets`)",
+        "source_url": "https://x.com/0xblacklight/status/2131000988819505276",
+        "prompt": """Escape the adversarial-review doom loop by lintmaxxing your codebase from historical PR review comments:
+1. Mine the last 100–200 merged PRs' review threads (human + automated Codex/Claude reviewer comments) and cluster every recurring mistake or nitpick that has been caught more than once.
+2. Partition recurring review comments into TWO tiers:
+   - Tier 1 (Deterministic AST / Static Lints): anything statically expressible becomes a blocking custom lint rule (e.g., custom `oxlint` / ESLint JS plugin rule, `golangci-lint` / `go/analysis` analyzer, or structural guard test) with zero LLM cost and instant feedback on edit/CI.
+   - Tier 2 (Fast Decision-Model Lints): for non-deterministically-verifiable comments too semantic for AST rules (copy/jargon leakage, missing error context, clinical/domain safety invariants), package each recurring rule as a narrow, single-purpose fast decision-model lint check rather than waiting for slow full-PR adversarial reviewers.
+3. Verify every new Tier-1 rule against the existing codebase (fixing or ratcheting violations cleanly) so subagents and teammates literally cannot write that bad code again.""",
+        "verifier": "Historical PR review-comment cluster coverage + blocking Tier-1 custom lint rules passing CI + narrow Tier-2 decision-model lint specs.",
+        "outcome": "Popularized by `@0xblacklight` & `@rankintweets` ('It needs to be impossible for subagents to write bad code'); upgrades one-off cleanup gardening into systematic two-tier PR-comment compilation.",
+        "receipts": [
+            "https://x.com/0xblacklight/status/2131000988819505276",
+            "https://x.com/rankintweets/status/2130992841728176360"
+        ],
+        "tags": ["lintmaxxing", "custom-lints", "oxlint", "pr-comments", "decision-model", "harness-engineering"]
+    },
 ]
 
 def main():
