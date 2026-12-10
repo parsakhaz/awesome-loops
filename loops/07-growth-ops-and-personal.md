@@ -2,7 +2,7 @@
 
 > Loops beyond standard CRUD: autonomous SEO, stackable deal radars, machine hygiene, 3D visual critique, and hardware firmware/PCB loops.
 
-**14 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**15 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -20,6 +20,7 @@
 - [Loop-Me: Relentless Interview to Turn Recurring Life/Work Patterns Into Specs](#matt-pocock-loop-me-life-workflows) — Use a 'loop lens' to grill yourself on repeatable daily/weekly activities and compile them into concrete delegable `workflows/*.md` specs.
 - [24×/Day Cold-Email & Ad-Creative Autoresearch Loop](#nick-saraev-cold-email-ad-autoresearch) — Adapt Karpathy's keep-or-revert loop (`orchestrator.py`) to live outbound & ad APIs so an agent tests new copy/campaigns hourly and hill-climbs reply & conversion rates.
 - [Token-Billionaire Operational Loops: PII Log Sweep, Runbooks → Code & Vibes Triage](#openai-beyond-code-ops-loops) — Once coding is delegated, point autonomous loops at the 'squishy' half of engineering: hunting PII leaks in prod logs, triaging pages, and turning ops runbooks into permanent code fixes.
+- [The '$100 Budget → Real Revenue' Autonomous Business Loop](#openclaw-100-dollar-autonomous-business) — Give an autonomous agent $100, market research tools, and a hard validation gate ($10 paid pre-orders before building) to stand up a profitable business.
 
 ---
 
@@ -306,5 +307,27 @@ Apply Karpathy's autoresearch pattern to outbound / ad creatives via an hourly o
 - **Verifier / Stop Signal:** Zero PII regex/classifier matches in logs + regression test proving the recurring ops incident is now prevented in code.
 - **Observed Outcome / Receipts:** 271k+ YouTube views at AI Engineer London; details how a 'token billionaire' team running 100% agent-written code shifts human leverage to operational & acceptance-criteria loops.
 - **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=am_oeAoUhew)
+
+---
+
+<a id="openclaw-100-dollar-autonomous-business"></a>
+## The '$100 Budget → Real Revenue' Autonomous Business Loop
+
+*Give an autonomous agent $100, market research tools, and a hard validation gate ($10 paid pre-orders before building) to stand up a profitable business.*
+
+- **Author / Source:** Chris Koerner Podcast (OpenClaw Experiment) — [https://www.youtube.com/watch?v=l0Vqm0ZIySc](https://www.youtube.com/watch?v=l0Vqm0ZIySc)
+- **Ambition:** `delusional` · **Runtimes:** `OpenClaw`, `Personal Agent`, `Claude Code` · **Discovery Channels:** `youtube`
+
+```text
+Autonomous business validation loop (human acts strictly as payment/legal liaison):
+- Budget: $100 hard ceiling. Target: $20,000 net profit.
+1. Research underserved pain points, propose 3 concrete offers, and pick the highest-signal wedge.
+2. Demand-proof gate: DO NOT build the product until real customers pay a $10 refundable pre-order deposit (eliminate free 'tire-kicker' signups).
+3. Iterate landing page, distribution scripts, and offer copy daily based on actual paid conversion data; double down only on channels generating cash.
+```
+
+- **Verifier / Stop Signal:** Real Stripe/checkout paid deposits ($10 pre-orders) + monthly net profit ledger under $100 initial budget.
+- **Observed Outcome / Receipts:** 1.24M+ YouTube views; non-coder operator hit 600 paid $10 pre-orders ($6k) before building and reached $8,374 MRR (~$6k/mo net profit) in 13 days.
+- **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=l0Vqm0ZIySc)
 
 ---

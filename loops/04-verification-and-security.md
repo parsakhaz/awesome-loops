@@ -2,7 +2,7 @@
 
 > Adversarial review loops, formal TLA+ golden-path locks, 24/7 security scanners, autonomous red-teaming, and stabilitymaxxing.
 
-**12 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**14 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -18,6 +18,8 @@
 - [A11y & Visual Regression Until Clean Loop](#a11y-and-visual-regression-loop) — Run axe/Playwright accessibility and visual diff checks across changed routes until zero serious violations remain.
 - [Safe One-by-One Dependency & Vulnerability Upgrade Loop](#npm-audit-one-by-one-loop) — Upgrade vulnerable or outdated packages one at a time, running full build + tests after each bump, reverting breakages automatically.
 - [Pre-Tool-Use Guard + Stop-Hook Transcript Observability Loop](#indydevdan-hooks-safety-observability-loop) — Make unattended YOLO loops safe and observable: deterministically block destructive commands (`rm -rf`), announce completion via TTS, and log full transcripts on every Stop hook.
+- [Event-Classifier → Durable On-Call Agent Loop (Jev + Pi Durable)](#indydevdan-jev-proactive-oncall-pi) — Watch live production logs 24/7 with a cheap event classifier; when a real incident fires, wake a crash-resilient durable agent to root-cause, patch, and pause for human approval.
+- [Shadow-Traffic Differential Replay + Classifier-Routed PR Loop](#anthropic-shadow-traffic-and-classifier-ops) — Anthropic's 2026 platform engineering loop: replay live prod traffic against legacy and new services in parallel while automated classifiers route PRs and AI handles first-responder on-call.
 
 ---
 
@@ -272,5 +274,47 @@ Configure deterministic lifecycle hooks around every unattended agent loop:
 - **Verifier / Stop Signal:** Simulated `rm -rf` command deterministically blocked by `PreToolUse` + complete JSONL transcript archived on `Stop`.
 - **Observed Outcome / Receipts:** 125k+ YouTube views ('I'm HOOKED on Claude Code Hooks'); foundational safety & observability harness for running unattended autonomous loops.
 - **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=J5B9UGTuNoM)
+
+---
+
+<a id="indydevdan-jev-proactive-oncall-pi"></a>
+## Event-Classifier → Durable On-Call Agent Loop (Jev + Pi Durable)
+
+*Watch live production logs 24/7 with a cheap event classifier; when a real incident fires, wake a crash-resilient durable agent to root-cause, patch, and pause for human approval.*
+
+- **Author / Source:** IndyDevDan (disler/durable-pi) — [https://www.youtube.com/watch?v=DNDYYHsypZg](https://www.youtube.com/watch?v=DNDYYHsypZg)
+- **Ambition:** `production` · **Runtimes:** `Pi`, `Autonomous Harness`, `Claude Code` · **Discovery Channels:** `youtube`, `oss-forensics`
+
+```text
+Proactive 'Near-the-Loop' On-Call Architecture:
+1. Run a lightweight event classifier (`Jev`) streaming production error logs / alerts to filter noise from actionable incidents.
+2. On a real incident, trigger a durable, SQLite-checkpointed coding agent (`durable-pi` / cloud sandbox) that survives restarts and network drops.
+3. The agent reproduces the error, writes a failing regression test, drafts a minimal patch PR, attaches evidence, and pauses at a human approval gate before deploy.
+```
+
+- **Verifier / Stop Signal:** Reproduced incident test fails before patch and passes after + human sign-off gate.
+- **Observed Outcome / Receipts:** 87k+ YouTube views; flagship example of moving from Class 1 ('In the Loop') to Class 2 ('Near the Loop') proactive engineering.
+- **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=DNDYYHsypZg) · [receipt 2](https://www.youtube.com/watch?v=52JX83rGPLc)
+
+---
+
+<a id="anthropic-shadow-traffic-and-classifier-ops"></a>
+## Shadow-Traffic Differential Replay + Classifier-Routed PR Loop
+
+*Anthropic's 2026 platform engineering loop: replay live prod traffic against legacy and new services in parallel while automated classifiers route PRs and AI handles first-responder on-call.*
+
+- **Author / Source:** Katelyn Lesse (Head of Platform Engineering, Anthropic · Pragmatic Engineer) — [https://www.youtube.com/watch?v=9oNvKMd7xJo](https://www.youtube.com/watch?v=9oNvKMd7xJo)
+- **Ambition:** `moonshot` · **Runtimes:** `Enterprise Harness`, `Claude Code` · **Discovery Channels:** `youtube`, `anthropic`
+
+```text
+Production-scale rewrite & shipping loop:
+1. Mirror live production traffic asynchronously to both the legacy service and the agent-built replacement (discarding replacement responses from user-facing output).
+2. Diff every status code, payload field, header, and tail-latency spike; feed clustered mismatches directly back into coding agents to self-correct.
+3. Route low-risk PRs through automated verification classifiers while escalating auth, security, and schema-risk PRs to human reviewers; deploy AI agents as on-call first responders.
+```
+
+- **Verifier / Stop Signal:** Zero shadow-traffic semantic divergence across real production distribution + classifier risk gate.
+- **Observed Outcome / Receipts:** 321k+ YouTube views; enabled a small team of non-Rust engineers at Anthropic to rewrite their core Python API monolith to Rust in 5–6 months.
+- **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=9oNvKMd7xJo) · [receipt 2](https://www.anthropic.com/research/migrating-api-to-rust)
 
 ---

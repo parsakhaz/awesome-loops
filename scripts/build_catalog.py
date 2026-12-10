@@ -2001,6 +2001,217 @@ Review all commits merged to `main` in `source-repo` over the last 7 days, compa
         "receipts": ["https://www.youtube.com/watch?v=eSP7PLTXNy8"],
         "tags": ["routines", "cross-repo", "docs", "anthropic", "schedule", "youtube"]
     },
+
+    # =========================================================================
+    # YOUTUBE TRANSCRIPT SCOUR — BATCH 2 (Meta-Harnesses, Self-Improving Factories,
+    # Proactive Durable Agents, Blank-Slate Pruning & Autonomous Revenue)
+    # =========================================================================
+    {
+        "id": "stanford-meta-harness-raw-trace-loop",
+        "title": "Stanford Meta-Harness: 10M-Token Raw-Trace Outer Optimization Loop",
+        "tagline": "Give an outer-loop coding agent filesystem access to raw harness source code + full execution traces (not scalar summaries) to bridge up to a 6× performance gap on the exact same model.",
+        "category": "05-autoresearch-and-science",
+        "ambition": "moonshot",
+        "runtimes": ["Autoresearch", "Claude Code", "Codex"],
+        "channels": ["youtube", "oss-forensics"],
+        "author": "Stanford IRIS Lab (via Prompt Engineering)",
+        "source_url": "https://www.youtube.com/watch?v=141biWM1mlE",
+        "prompt": """Outer-loop Meta-Harness optimization:
+1. Store every prior candidate harness's complete source code, benchmark scores, and FULL raw execution traces on disk (never compress failures down to 1-line summaries).
+2. Point a coding agent at the filesystem: inspect failing traces directly to diagnose the exact retrieval, memory, prompt, or tool-calling decision that caused failure.
+3. Propose a targeted code edit to the harness (retrieval, context packing, retry logic, tool descriptions), evaluate on the benchmark suite, and keep only verified score improvements.""",
+        "verifier": "Held-out agent benchmark suite (e.g., TerminalBench-2 / task eval set) + complete trace archive.",
+        "outcome": "Demonstrated up to a 6× performance gap from harness design alone on identical model weights, outperforming hand-engineered harnesses across coding, math, and classification.",
+        "receipts": ["https://www.youtube.com/watch?v=141biWM1mlE"],
+        "tags": ["meta-harness", "stanford", "traces", "outer-loop", "optimization", "youtube"]
+    },
+    {
+        "id": "exo-os-split-self-improving-harness",
+        "title": "Exo: OS-Split Recursive Self-Improving Harness (Protected Kernel + Evolvable Policy)",
+        "tagline": "Split your agent harness into an immutable mechanism kernel and an evolvable policy layer so the agent reads its own code and logs to rewrite its tools and prompts live.",
+        "category": "05-autoresearch-and-science",
+        "ambition": "moonshot",
+        "runtimes": ["Autonomous Harness", "Claude Code", "Any Agent"],
+        "channels": ["youtube"],
+        "author": "Alex Krentsel (UC Berkeley / Google Research · Latent Space)",
+        "source_url": "https://www.youtube.com/watch?v=5lFD-34dhqE",
+        "prompt": """Architect your long-running agent harness with an OS-style separation:
+- Protected Mechanism Layer (read-only to agent): durable state storage, execution history, sandboxing, and safety invariants.
+- Evolvable Policy Layer (agent-writable): system prompts, context-routing rules, tool wrappers, and retry heuristics.
+Expose the policy layer's own source code and runtime logs to the agent so it can inspect friction during real tasks, propose policy patches, validate against regression traces, and roll back cleanly if metrics regress.""",
+        "verifier": "Protected mechanism invariants untouched + rollback-safe policy regression suite.",
+        "outcome": "Featured on Latent Space ('Exo: Harnesses should see their own code and logs'); collapses offline optimization into safe online self-improvement.",
+        "receipts": ["https://www.youtube.com/watch?v=5lFD-34dhqE"],
+        "tags": ["exo", "self-improving", "harness", "berkeley", "latent-space", "youtube"]
+    },
+    {
+        "id": "boris-6month-blank-slate-prompt-wipe",
+        "title": "The 6-Month Blank-Slate Prompt & Harness Wipe Loop",
+        "tagline": "Every time a new frontier model lands, wipe 80%+ of your legacy system prompts, CLAUDE.md band-aids, and scaffolding — re-adding rules ONLY when the new model demonstrably fails.",
+        "category": "03-architecture-and-purges",
+        "ambition": "production",
+        "runtimes": ["Claude Code", "Codex", "Any Agent"],
+        "channels": ["youtube", "anthropic"],
+        "author": "Boris Cherny & Lydia Hallie (Anthropic · YC & AI Engineer)",
+        "source_url": "https://www.youtube.com/watch?v=qyPCVqFUyDo",
+        "prompt": """/goal Run a blank-slate prompt & instruction ablation every major model generation:
+1. Back up current `CLAUDE.md`, `AGENTS.md`, system prompts, and custom defensive hooks.
+2. Start from a near-empty slate containing ONLY what the model physically cannot discover by reading the repo (undocumented legacy services, hidden external dependencies, hard safety boundaries).
+3. Run your representative real-task eval suite on the new frontier model; re-introduce an instruction line-by-line ONLY when an observed failure proves the model still needs it.""",
+        "verifier": "Task eval pass rate equal or higher with dramatically smaller prompt/instruction token footprint.",
+        "outcome": "Anthropic cut >80% of Claude Code's system prompt on Opus 5 with zero capability loss (410k views on YC + 1.36M views on Lydia Hallie's AI Engineer talk).",
+        "receipts": [
+            "https://www.youtube.com/watch?v=qyPCVqFUyDo",
+            "https://www.youtube.com/watch?v=vlfCjWuv4es"
+        ],
+        "tags": ["prompt-pruning", "ablation", "bitter-lesson", "anthropic", "boris-cherny", "youtube"]
+    },
+    {
+        "id": "warp-self-improving-software-factory",
+        "title": "Warp's Self-Improving Cloud Software Factory (Inner + Outer Loop)",
+        "tagline": "Pair an inner cloud SDLC loop (triage → spec → code → review) with an outer-loop optimizer that grades past runs and continuously patches the factory's own skills.",
+        "category": "06-shipping-and-ci-loops",
+        "ambition": "moonshot",
+        "runtimes": ["Enterprise Harness", "Cloud Routine"],
+        "channels": ["youtube", "company-blog"],
+        "author": "Zach Lloyd (Warp · AI Engineer)",
+        "source_url": "https://www.youtube.com/watch?v=nKjPBAw_N_0",
+        "prompt": """Two-loop Cloud Software Factory architecture:
+- Inner Loop (per ticket/PR in cloud sandbox): triage → spec → implement → automated verification → review.
+- Outer Loop (scheduled weekly over factory telemetry): grade past inner-loop runs using LLM judges + deterministic merge/revert metrics, identify recurring failure clusters, and open PRs patching the factory's own skills, prompts, and sandbox tooling.""",
+        "verifier": "Inner-loop merge success rate & revert rate tracked before/after outer-loop skill patches.",
+        "outcome": "223k+ YouTube views at AI Engineer ('How to Build a Software Factory That Improves Itself').",
+        "receipts": ["https://www.youtube.com/watch?v=nKjPBAw_N_0"],
+        "tags": ["software-factory", "warp", "outer-loop", "self-improving", "youtube"]
+    },
+    {
+        "id": "indydevdan-jev-proactive-oncall-pi",
+        "title": "Event-Classifier → Durable On-Call Agent Loop (Jev + Pi Durable)",
+        "tagline": "Watch live production logs 24/7 with a cheap event classifier; when a real incident fires, wake a crash-resilient durable agent to root-cause, patch, and pause for human approval.",
+        "category": "04-verification-and-security",
+        "ambition": "production",
+        "runtimes": ["Pi", "Autonomous Harness", "Claude Code"],
+        "channels": ["youtube", "oss-forensics"],
+        "author": "IndyDevDan (disler/durable-pi)",
+        "source_url": "https://www.youtube.com/watch?v=DNDYYHsypZg",
+        "prompt": """Proactive 'Near-the-Loop' On-Call Architecture:
+1. Run a lightweight event classifier (`Jev`) streaming production error logs / alerts to filter noise from actionable incidents.
+2. On a real incident, trigger a durable, SQLite-checkpointed coding agent (`durable-pi` / cloud sandbox) that survives restarts and network drops.
+3. The agent reproduces the error, writes a failing regression test, drafts a minimal patch PR, attaches evidence, and pauses at a human approval gate before deploy.""",
+        "verifier": "Reproduced incident test fails before patch and passes after + human sign-off gate.",
+        "outcome": "87k+ YouTube views; flagship example of moving from Class 1 ('In the Loop') to Class 2 ('Near the Loop') proactive engineering.",
+        "receipts": [
+            "https://www.youtube.com/watch?v=DNDYYHsypZg",
+            "https://www.youtube.com/watch?v=52JX83rGPLc"
+        ],
+        "tags": ["proactive", "on-call", "durable-pi", "event-driven", "indydevdan", "youtube"]
+    },
+    {
+        "id": "indydevdan-pi-to-pi-p2p-mesh",
+        "title": "Pi-to-Pi: Flat Peer-to-Peer Cross-Machine Agent Orchestration",
+        "tagline": "Skip corporate hierarchies — let equal terminal agents on dev and prod/Mac Mini machines message each other directly (`list_agents` / `send_command`) to reproduce and verify fixes.",
+        "category": "06-shipping-and-ci-loops",
+        "ambition": "production",
+        "runtimes": ["Pi", "Multi-Model / Council"],
+        "channels": ["youtube"],
+        "author": "IndyDevDan",
+        "source_url": "https://www.youtube.com/watch?v=PIdETjcXNIk",
+        "prompt": """Connect specialized peer agents across machines over a lightweight socket/RPC bus exposing `list_agents` and `send_command`:
+- Agent A (prod/staging observer on Mac Mini): has read-only access to live logs/metrics, zero write access to code.
+- Agent B (dev builder on workstation): writes code & tests, queries Agent A to verify schema/log traces and confirm staging parity without ever touching prod credentials.""",
+        "verifier": "Cross-environment reproduction & verification confirmed via structured peer messages with clean privilege separation.",
+        "outcome": "72k+ YouTube views; replaces brittle top-down hierarchy with clean privilege-separated peer collaboration.",
+        "receipts": ["https://www.youtube.com/watch?v=PIdETjcXNIk"],
+        "tags": ["p2p", "multi-machine", "pi", "orchestration", "indydevdan", "youtube"]
+    },
+    {
+        "id": "openclaw-100-dollar-autonomous-business",
+        "title": "The '$100 Budget → Real Revenue' Autonomous Business Loop",
+        "tagline": "Give an autonomous agent $100, market research tools, and a hard validation gate ($10 paid pre-orders before building) to stand up a profitable business.",
+        "category": "07-growth-ops-and-personal",
+        "ambition": "delusional",
+        "runtimes": ["OpenClaw", "Personal Agent", "Claude Code"],
+        "channels": ["youtube"],
+        "author": "Chris Koerner Podcast (OpenClaw Experiment)",
+        "source_url": "https://www.youtube.com/watch?v=l0Vqm0ZIySc",
+        "prompt": """Autonomous business validation loop (human acts strictly as payment/legal liaison):
+- Budget: $100 hard ceiling. Target: $20,000 net profit.
+1. Research underserved pain points, propose 3 concrete offers, and pick the highest-signal wedge.
+2. Demand-proof gate: DO NOT build the product until real customers pay a $10 refundable pre-order deposit (eliminate free 'tire-kicker' signups).
+3. Iterate landing page, distribution scripts, and offer copy daily based on actual paid conversion data; double down only on channels generating cash.""",
+        "verifier": "Real Stripe/checkout paid deposits ($10 pre-orders) + monthly net profit ledger under $100 initial budget.",
+        "outcome": "1.24M+ YouTube views; non-coder operator hit 600 paid $10 pre-orders ($6k) before building and reached $8,374 MRR (~$6k/mo net profit) in 13 days.",
+        "receipts": ["https://www.youtube.com/watch?v=l0Vqm0ZIySc"],
+        "tags": ["business", "revenue", "openclaw", "pre-orders", "growth", "youtube"]
+    },
+    {
+        "id": "anthropic-shadow-traffic-and-classifier-ops",
+        "title": "Shadow-Traffic Differential Replay + Classifier-Routed PR Loop",
+        "tagline": "Anthropic's 2026 platform engineering loop: replay live prod traffic against legacy and new services in parallel while automated classifiers route PRs and AI handles first-responder on-call.",
+        "category": "04-verification-and-security",
+        "ambition": "moonshot",
+        "runtimes": ["Enterprise Harness", "Claude Code"],
+        "channels": ["youtube", "anthropic"],
+        "author": "Katelyn Lesse (Head of Platform Engineering, Anthropic · Pragmatic Engineer)",
+        "source_url": "https://www.youtube.com/watch?v=9oNvKMd7xJo",
+        "prompt": """Production-scale rewrite & shipping loop:
+1. Mirror live production traffic asynchronously to both the legacy service and the agent-built replacement (discarding replacement responses from user-facing output).
+2. Diff every status code, payload field, header, and tail-latency spike; feed clustered mismatches directly back into coding agents to self-correct.
+3. Route low-risk PRs through automated verification classifiers while escalating auth, security, and schema-risk PRs to human reviewers; deploy AI agents as on-call first responders.""",
+        "verifier": "Zero shadow-traffic semantic divergence across real production distribution + classifier risk gate.",
+        "outcome": "321k+ YouTube views; enabled a small team of non-Rust engineers at Anthropic to rewrite their core Python API monolith to Rust in 5–6 months.",
+        "receipts": [
+            "https://www.youtube.com/watch?v=9oNvKMd7xJo",
+            "https://www.anthropic.com/research/migrating-api-to-rust"
+        ],
+        "tags": ["shadow-traffic", "anthropic", "rust", "classifiers", "on-call", "youtube"]
+    },
+    {
+        "id": "loop-to-graph-and-swarm-coordination",
+        "title": "Loop Engineering → Graph Engineering & Dedicated Swarm Coordination",
+        "tagline": "Graduate from single linear loops to directed control-flow graphs with dedicated inter-agent coordination channels (instead of noisy GitHub PR comments).",
+        "category": "06-shipping-and-ci-loops",
+        "ambition": "moonshot",
+        "runtimes": ["Swarm", "Enterprise Harness", "Multi-Model"],
+        "channels": ["youtube"],
+        "author": "Lou Bichard (Ona · AI Engineer) · OpenAI DevDay 2026 · SuonRym",
+        "source_url": "https://www.youtube.com/watch?v=5Sui_OnSRlY",
+        "prompt": """Upgrade multi-agent workflows from flat loops to a directed coordination graph:
+1. Define explicit nodes (discover, implement, verify, security-check, benchmark) and conditional routing edges (pass → merge-queue; flaky → quarantine; architecture-conflict → planner).
+2. Provide a first-class machine-readable coordination bus (shared state board / message ledger / worktree locks) rather than forcing agents to coordinate through human-centric PR comments.
+3. Bound every cycle edge with retry caps and circuit breakers.""",
+        "verifier": "Explicit graph state transitions logged + zero deadlock/infinite-edge cycles + deterministic milestone checks.",
+        "outcome": "Highlighted across AI Engineer ('The Missing Primitive for Agent Swarms'), OpenAI DevDay 2026 ('What Comes After Loops?', 76k views), and 'Loop Engineering to Graph Engineering' (37k views).",
+        "receipts": [
+            "https://www.youtube.com/watch?v=5Sui_OnSRlY",
+            "https://www.youtube.com/watch?v=nAubbmlhPfI",
+            "https://www.youtube.com/watch?v=BOOfy3Yshtw"
+        ],
+        "tags": ["graph-engineering", "coordination", "swarm", "openai-devday", "youtube"]
+    },
+    {
+        "id": "steinberger-multi-terminal-blast-radius",
+        "title": "Peter Steinberger's 'Ship Code I Don't Read' Multi-Terminal Loop",
+        "tagline": "Run 5–10 parallel local agent terminals over clean modular boundaries with fast CLI self-verification, spending human energy on architecture & product feel rather than reading diffs line-by-line.",
+        "category": "06-shipping-and-ci-loops",
+        "ambition": "delusional",
+        "runtimes": ["Claude Code", "Codex", "OpenClaw"],
+        "channels": ["youtube", "oss-forensics"],
+        "author": "Peter Steinberger (@steipete · OpenClaw)",
+        "source_url": "https://www.youtube.com/watch?v=8lF7HmQ_RgY",
+        "prompt": """Parallel orchestrator workflow across 5–10 scoped worktrees:
+1. Decompose work into non-overlapping modular slices so parallel agents never collide.
+2. Give every agent a fast, deterministic CLI verification loop (compile + targeted tests + live app smoke check) so it proves its own work end-to-end.
+3. Steer conversationally on architecture, UX feel, and edge cases; keep `AGENTS.md` crisp and let agents run custodian cleanup passes between feature bursts.""",
+        "verifier": "Fast local CLI build/test suite + live runtime verification per worktree before landing.",
+        "outcome": "1.36M views (Lex Fridman) + 533k views (Pragmatic Engineer) + 1.01M views (YC); built viral OpenClaw and popularized the 'design loops that prompt your agents' paradigm.",
+        "receipts": [
+            "https://www.youtube.com/watch?v=8lF7HmQ_RgY",
+            "https://www.youtube.com/watch?v=YFjfBk8HI5o",
+            "https://github.com/openclaw/openclaw"
+        ],
+        "tags": ["parallel-terminals", "openclaw", "steipete", "orchestration", "youtube"]
+    },
 ]
 
 def main():

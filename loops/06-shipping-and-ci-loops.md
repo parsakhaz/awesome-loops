@@ -2,7 +2,7 @@
 
 > Production-tested /goal, /loop, /schedule, Ralph, context-ablation, and unattended PR shipping/babysitting workflows.
 
-**23 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**27 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -29,6 +29,10 @@
 - [Post-Session Environment Retro Loop (/retro)](#matt-pocock-session-retro-loop) — Read raw agent session logs after every tough run and upgrade the repo's navigation pointers, linters, and checks so future loops fly.
 - [Perfect-Docs Target-State Verification Loop](#matt-pocock-perfect-docs-target-loop) — Measure a library's docs site against a strict target state (learning-graph order, every code snippet compiled against source, every export covered) until zero gaps remain.
 - [Anthropic's Cross-Repo Code-vs-Docs Weekly Cloud Routine](#anthropic-cross-repo-docs-routine) — Connect a cloud `/schedule` routine to BOTH your source repo and your separate docs repo so weekly merged changes automatically become docs PRs.
+- [Warp's Self-Improving Cloud Software Factory (Inner + Outer Loop)](#warp-self-improving-software-factory) — Pair an inner cloud SDLC loop (triage → spec → code → review) with an outer-loop optimizer that grades past runs and continuously patches the factory's own skills.
+- [Pi-to-Pi: Flat Peer-to-Peer Cross-Machine Agent Orchestration](#indydevdan-pi-to-pi-p2p-mesh) — Skip corporate hierarchies — let equal terminal agents on dev and prod/Mac Mini machines message each other directly (`list_agents` / `send_command`) to reproduce and verify fixes.
+- [Loop Engineering → Graph Engineering & Dedicated Swarm Coordination](#loop-to-graph-and-swarm-coordination) — Graduate from single linear loops to directed control-flow graphs with dedicated inter-agent coordination channels (instead of noisy GitHub PR comments).
+- [Peter Steinberger's 'Ship Code I Don't Read' Multi-Terminal Loop](#steinberger-multi-terminal-blast-radius) — Run 5–10 parallel local agent terminals over clean modular boundaries with fast CLI self-verification, spending human energy on architecture & product feel rather than reading diffs line-by-line.
 
 ---
 
@@ -508,5 +512,87 @@ Review all commits merged to `main` in `source-repo` over the last 7 days, compa
 - **Verifier / Stop Signal:** Cross-repo diff cites exact merged commit SHAs + docs site build & link check passes.
 - **Observed Outcome / Receipts:** 421k+ YouTube views on Claude's official channel; exact internal workflow used by Anthropic's documentation team to keep Claude Code docs synced with rapid code velocity.
 - **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=eSP7PLTXNy8)
+
+---
+
+<a id="warp-self-improving-software-factory"></a>
+## Warp's Self-Improving Cloud Software Factory (Inner + Outer Loop)
+
+*Pair an inner cloud SDLC loop (triage → spec → code → review) with an outer-loop optimizer that grades past runs and continuously patches the factory's own skills.*
+
+- **Author / Source:** Zach Lloyd (Warp · AI Engineer) — [https://www.youtube.com/watch?v=nKjPBAw_N_0](https://www.youtube.com/watch?v=nKjPBAw_N_0)
+- **Ambition:** `moonshot` · **Runtimes:** `Enterprise Harness`, `Cloud Routine` · **Discovery Channels:** `youtube`, `company-blog`
+
+```text
+Two-loop Cloud Software Factory architecture:
+- Inner Loop (per ticket/PR in cloud sandbox): triage → spec → implement → automated verification → review.
+- Outer Loop (scheduled weekly over factory telemetry): grade past inner-loop runs using LLM judges + deterministic merge/revert metrics, identify recurring failure clusters, and open PRs patching the factory's own skills, prompts, and sandbox tooling.
+```
+
+- **Verifier / Stop Signal:** Inner-loop merge success rate & revert rate tracked before/after outer-loop skill patches.
+- **Observed Outcome / Receipts:** 223k+ YouTube views at AI Engineer ('How to Build a Software Factory That Improves Itself').
+- **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=nKjPBAw_N_0)
+
+---
+
+<a id="indydevdan-pi-to-pi-p2p-mesh"></a>
+## Pi-to-Pi: Flat Peer-to-Peer Cross-Machine Agent Orchestration
+
+*Skip corporate hierarchies — let equal terminal agents on dev and prod/Mac Mini machines message each other directly (`list_agents` / `send_command`) to reproduce and verify fixes.*
+
+- **Author / Source:** IndyDevDan — [https://www.youtube.com/watch?v=PIdETjcXNIk](https://www.youtube.com/watch?v=PIdETjcXNIk)
+- **Ambition:** `production` · **Runtimes:** `Pi`, `Multi-Model / Council` · **Discovery Channels:** `youtube`
+
+```text
+Connect specialized peer agents across machines over a lightweight socket/RPC bus exposing `list_agents` and `send_command`:
+- Agent A (prod/staging observer on Mac Mini): has read-only access to live logs/metrics, zero write access to code.
+- Agent B (dev builder on workstation): writes code & tests, queries Agent A to verify schema/log traces and confirm staging parity without ever touching prod credentials.
+```
+
+- **Verifier / Stop Signal:** Cross-environment reproduction & verification confirmed via structured peer messages with clean privilege separation.
+- **Observed Outcome / Receipts:** 72k+ YouTube views; replaces brittle top-down hierarchy with clean privilege-separated peer collaboration.
+- **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=PIdETjcXNIk)
+
+---
+
+<a id="loop-to-graph-and-swarm-coordination"></a>
+## Loop Engineering → Graph Engineering & Dedicated Swarm Coordination
+
+*Graduate from single linear loops to directed control-flow graphs with dedicated inter-agent coordination channels (instead of noisy GitHub PR comments).*
+
+- **Author / Source:** Lou Bichard (Ona · AI Engineer) · OpenAI DevDay 2026 · SuonRym — [https://www.youtube.com/watch?v=5Sui_OnSRlY](https://www.youtube.com/watch?v=5Sui_OnSRlY)
+- **Ambition:** `moonshot` · **Runtimes:** `Swarm`, `Enterprise Harness`, `Multi-Model` · **Discovery Channels:** `youtube`
+
+```text
+Upgrade multi-agent workflows from flat loops to a directed coordination graph:
+1. Define explicit nodes (discover, implement, verify, security-check, benchmark) and conditional routing edges (pass → merge-queue; flaky → quarantine; architecture-conflict → planner).
+2. Provide a first-class machine-readable coordination bus (shared state board / message ledger / worktree locks) rather than forcing agents to coordinate through human-centric PR comments.
+3. Bound every cycle edge with retry caps and circuit breakers.
+```
+
+- **Verifier / Stop Signal:** Explicit graph state transitions logged + zero deadlock/infinite-edge cycles + deterministic milestone checks.
+- **Observed Outcome / Receipts:** Highlighted across AI Engineer ('The Missing Primitive for Agent Swarms'), OpenAI DevDay 2026 ('What Comes After Loops?', 76k views), and 'Loop Engineering to Graph Engineering' (37k views).
+- **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=5Sui_OnSRlY) · [receipt 2](https://www.youtube.com/watch?v=nAubbmlhPfI) · [receipt 3](https://www.youtube.com/watch?v=BOOfy3Yshtw)
+
+---
+
+<a id="steinberger-multi-terminal-blast-radius"></a>
+## Peter Steinberger's 'Ship Code I Don't Read' Multi-Terminal Loop
+
+*Run 5–10 parallel local agent terminals over clean modular boundaries with fast CLI self-verification, spending human energy on architecture & product feel rather than reading diffs line-by-line.*
+
+- **Author / Source:** Peter Steinberger (@steipete · OpenClaw) — [https://www.youtube.com/watch?v=8lF7HmQ_RgY](https://www.youtube.com/watch?v=8lF7HmQ_RgY)
+- **Ambition:** `delusional` · **Runtimes:** `Claude Code`, `Codex`, `OpenClaw` · **Discovery Channels:** `youtube`, `oss-forensics`
+
+```text
+Parallel orchestrator workflow across 5–10 scoped worktrees:
+1. Decompose work into non-overlapping modular slices so parallel agents never collide.
+2. Give every agent a fast, deterministic CLI verification loop (compile + targeted tests + live app smoke check) so it proves its own work end-to-end.
+3. Steer conversationally on architecture, UX feel, and edge cases; keep `AGENTS.md` crisp and let agents run custodian cleanup passes between feature bursts.
+```
+
+- **Verifier / Stop Signal:** Fast local CLI build/test suite + live runtime verification per worktree before landing.
+- **Observed Outcome / Receipts:** 1.36M views (Lex Fridman) + 533k views (Pragmatic Engineer) + 1.01M views (YC); built viral OpenClaw and popularized the 'design loops that prompt your agents' paradigm.
+- **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=8lF7HmQ_RgY) · [receipt 2](https://www.youtube.com/watch?v=YFjfBk8HI5o) · [receipt 3](https://github.com/openclaw/openclaw)
 
 ---
