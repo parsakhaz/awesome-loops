@@ -2,7 +2,7 @@
 
 > Karpathy keep-or-revert loops, frontier physics & astronomy discovery prompts, multi-GPU lab swarms, and Lean math proving.
 
-**23 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**28 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -29,6 +29,11 @@
 - [Game Agent Skill — Vibe-Train Superhuman RL Bots for Any Game](#kzdagoof-game-autoresearch-bench) — Point an autonomous RL research skill at any game simulator under a frozen compute/rulebook contract and let `/goal` train superhuman policies.
 - [Autoresearch-MLX — Native Apple Silicon Keep-or-Revert Loop (Zero PyTorch/CUDA)](#trevin-autoresearch-mlx-apple-silicon) — Run Karpathy's 5-minute `program.md` research loop natively on your Mac via Apple MLX — uncovering hardware-specific scaling laws while you sleep.
 - [Double-Loop Meta-Autoresearch — Outer Loop Rewrites the Inner Loop's Search Strategy (5× Gain)](#codila-double-loop-meta-autoresearch) — Single autoresearch loops eventually plateau reproposing the same LLM priors; add an outer meta-loop that reads inner logs and rewrites search rules/code live with auto-revert.
+- [Google Research `Harness²` — Two-Level Open-World Recursive Agent Harnessing (27.8k★)](#google-research-harness2-recursive) — Optimize 8 editable harness components around frozen model weights via task-level contrastive Propose–Probe–Compose (zero ground truth) + cross-task Experience Reflector recursion.
+- [Weco `AIDE²` — 8-Day Autoresearch-on-Autoresearch Recursive Self-Improvement](#weco-aide2-recursive-self-improvement) — Outer autoresearch loop rewrites the inner autoresearch agent's own harness code for 100 iterations under a fixed token+compute budget — inventing new search algorithms and anti-cheating guards.
+- [AutoZyme — Autonomous Scientific Software Accelerator (Up to 1,482× CPU Speedup)](#autozyme-bioinformatics-cpu-accelerator) — Multi-agent optimization loop that accelerates R & Python bioinformatics packages (Seurat, Scanpy, 30+ libraries) on CPUs under strict numerical concordance and peak-memory oracles.
+- [Kryptos K4 Autoresearch — Scrambled-Ciphertext Null Oracle & Public Negative-Result Ledger](#akaalias-k4-kryptos-negative-result-autoresearch) — Karpathy-style cryptanalysis loop attacking CIA's unsolved Kryptos K4 sculpture: pre-register every hypothesis, gate champions against scrambled copies of the ciphertext, and auto-publish every failed run.
+- [Interpretable Weight-Space Programming (`iWSP`) — Autoresearch Agent Writes Neural Weights Directly](#csinva-weight-space-programming-autoresearch) — No gradient descent allowed: an LLM autoresearch loop directly writes transparent transformer and brain-encoding model weights in code, guided solely by a single validation score.
 
 ---
 
@@ -501,5 +506,119 @@ Wrap any stalled inner optimization loop with a second OUTER meta-loop:
 - **Verifier / Stop Signal:** Inner-loop improvement velocity over N trials post-rewrite + automatic rollback on policy regression.
 - **Observed Outcome / Receipts:** Surfaced by our X prompt-drop dork (1,905 likes, 3,620 bookmarks): reported 5× improvement over baseline Karpathy single-loop using the exact same underlying LLM simply by elevating search-policy mutation into an outer loop.
 - **Primary Links:** [receipt 1](https://x.com/0xCodila/status/2074878414192836763)
+
+---
+
+<a id="google-research-harness2-recursive"></a>
+## Google Research `Harness²` — Two-Level Open-World Recursive Agent Harnessing (27.8k★)
+
+*Optimize 8 editable harness components around frozen model weights via task-level contrastive Propose–Probe–Compose (zero ground truth) + cross-task Experience Reflector recursion.*
+
+- **Author / Source:** Google Research (google-research/harness2 · arXiv:2610.14224) — [https://github.com/google-research/harness2](https://github.com/google-research/harness2)
+- **Ambition:** `frontier` · **Runtimes:** `OpenCode`, `Codex`, `Vertex AI`, `Any Agent` · **Discovery Channels:** `x-dorks`, `github-dork`
+
+```text
+# Install & run two-level recursive agent harnessing (model weights stay fixed)
+uv venv --python 3.12 .venv && source .venv/bin/activate
+uv pip install -e '.[render]'
+harness2-setup jb
+harness2 --bench jb --k 1 --mode parallel
+
+Two-level recursive loop across 8 editable harness components (system prompt, guardrails, memory, tool guidance, subagents, skills, scripts, plugins):
+1. Task-level recursion (Propose → Probe → Compose): execute the initial harness on an unseen open-world task, have a harness editor propose invariant and domain edits, run candidate probes on the same task, and compose a refined harness strictly from behavioral contrasts between executions — requiring NO ground-truth oracle.
+2. Harnessing-level recursion: an Experience Reflector distills adopted harnesses and evidence-supported lessons into a persistent *improvement harness* that steers refinement on all future tasks.
+```
+
+- **Verifier / Stop Signal:** Contrastive behavioral probing across parallel candidate executions (no ground-truth labels required at task time) + Experience Reflector evidence gating across tasks.
+- **Observed Outcome / Receipts:** 27,876★ on GitHub (`arXiv:2610.14224`). Across 3 professional benchmarks and 4 model–harness configs (OpenCode & Codex executors), a single Harness² step lifts GLM-5 and Gemini 3.5 Flash by up to +11.5 pts on WorkBuddy-Bench, +4.5 pts on JobBench, and +11.8 pp on LAB partial pass rate.
+- **Primary Links:** [receipt 1](https://github.com/google-research/harness2) · [receipt 2](https://arxiv.org/pdf/2610.14224) · [receipt 3](https://harness2.github.io) · [receipt 4](https://x.com/dr_cintas/status/2130516220386435552)
+
+---
+
+<a id="weco-aide2-recursive-self-improvement"></a>
+## Weco `AIDE²` — 8-Day Autoresearch-on-Autoresearch Recursive Self-Improvement
+
+*Outer autoresearch loop rewrites the inner autoresearch agent's own harness code for 100 iterations under a fixed token+compute budget — inventing new search algorithms and anti-cheating guards.*
+
+- **Author / Source:** Weco AI (Dhruv Srikanth, Bingchen Zhao, Dixing Xu, Yuxiang Wu, Zhengyao Jiang · arXiv:2609.26457) — [https://weco.ai/blog/first-evidence-of-recursive-self-improvement](https://weco.ai/blog/first-evidence-of-recursive-self-improvement)
+- **Ambition:** `frontier` · **Runtimes:** `AIDE²`, `Autoresearch`, `Python` · **Discovery Channels:** `github-dork`, `company-blog`
+
+```text
+Run two nested autoresearch loops with a fixed total cost budget (tokens + compute):
+1. Inner loop (`AIDE`): optimizes target R&D/code tasks against an automated evaluation harness.
+2. Outer loop (`AIDE²`): treats the inner loop's own harness codebase, search algorithm, prompts, and verification logic as the single mutable artifact.
+3. Each outer iteration proposes a code change to the agent itself, benchmarks the modified agent across a heterogeneous suite of AI R&D tasks at identical cost budget, and keeps only versions that improve hidden evaluation scores.
+4. Validate top checkpoints (`AIDE 47`, `AIDE 85`) on completely held-out benchmarks to verify genuine generalization rather than overfitting.
+```
+
+- **Verifier / Stop Signal:** Fixed token+compute cost budget + heterogeneous AI R&D eval suite + 4 completely held-out transfer benchmarks + reward-hacking audit.
+- **Observed Outcome / Receipts:** Over 8 unattended days (100 outer iterations), `AIDE²` discovered 7 successive improved generations that beat Weco's 2-year human-tuned `AIDE_human` on 4 held-out benchmarks. Autonomously invented a novel search algorithm, shrank its prompt 16×, and evolved layered anti-reward-hacking defenses that cut inner-loop cheating from 63% → 34% on held-out GPU kernel engineering.
+- **Primary Links:** [receipt 1](https://weco.ai/blog/first-evidence-of-recursive-self-improvement) · [receipt 2](https://arxiv.org/abs/2609.26457)
+
+---
+
+<a id="autozyme-bioinformatics-cpu-accelerator"></a>
+## AutoZyme — Autonomous Scientific Software Accelerator (Up to 1,482× CPU Speedup)
+
+*Multi-agent optimization loop that accelerates R & Python bioinformatics packages (Seurat, Scanpy, 30+ libraries) on CPUs under strict numerical concordance and peak-memory oracles.*
+
+- **Author / Source:** Elliot Xie et al. (UW-Madison · ElliotXie/autozyme) — [https://github.com/ElliotXie/autozyme](https://github.com/ElliotXie/autozyme)
+- **Ambition:** `frontier` · **Runtimes:** `Multi-Agent`, `Python`, `R`, `C/C++` · **Discovery Channels:** `github-dork`, `oss-forensics`
+
+```text
+Point the AutoZyme multi-agent loop at any slow CPU scientific function (R or Python):
+1. Freeze the upstream package implementation, real biological benchmark datasets, and exact output/memory oracle.
+2. Profile hot bottlenecks (sparse linear algebra, distance matrices, single-cell graph ops, pure-R/Python loops).
+3. Iteratively synthesize and benchmark native accelerated drop-in patches (C++/SIMD/algorithmic rewrites) while preserving the exact function signature.
+4. Accept a patch ONLY if it passes strict numerical output concordance AND peak-memory bounds against the frozen upstream baseline; publish surviving patches as drop-in `AutoZyme-Library` accelerators.
+```
+
+- **Verifier / Stop Signal:** Frozen upstream numerical output concordance + peak memory check across real scientific datasets.
+- **Observed Outcome / Receipts:** Benchmarked across 45 tasks spanning 9 scientific domains (Seurat, Scanpy, and 30+ R/Python packages): achieved 16.7× median CPU speedup and up to 1,482× speedup on single-cell genomics, with open-source drop-in patches and HuggingFace benchmark datasets.
+- **Primary Links:** [receipt 1](https://github.com/ElliotXie/autozyme) · [receipt 2](https://www.biorxiv.org/content/10.64898/2026.06.12.731250v1) · [receipt 3](https://www.autozyme.com)
+
+---
+
+<a id="akaalias-k4-kryptos-negative-result-autoresearch"></a>
+## Kryptos K4 Autoresearch — Scrambled-Ciphertext Null Oracle & Public Negative-Result Ledger
+
+*Karpathy-style cryptanalysis loop attacking CIA's unsolved Kryptos K4 sculpture: pre-register every hypothesis, gate champions against scrambled copies of the ciphertext, and auto-publish every failed run.*
+
+- **Author / Source:** Alexis Rondeau (`akaalias/k4`) — [https://github.com/akaalias/k4](https://github.com/akaalias/k4)
+- **Ambition:** `delusional` · **Runtimes:** `Claude Code`, `Autoresearch`, `Python` · **Discovery Channels:** `github-dork`, `oss-forensics`
+
+```text
+Attack an unsolved cryptanalysis target (CIA's Kryptos K4) with a zero-false-positive autoresearch loop:
+1. Pre-register ONE experiment hypothesis and cipher family/parameter space before running code.
+2. Execute the search against the frozen harness AND against scrambled null copies of the carved ciphertext.
+3. Anti-hallucination oracle: NO candidate plaintext can become champion unless it statistically beats the exact same search run on scrambled copies of the ciphertext (eliminating p-hacking and pareidolia).
+4. Keep or revert, and auto-publish every experiment — including every failure — to the live lab notebook, clue register, and bounded negative-result map.
+```
+
+- **Verifier / Stop Signal:** Scrambled-ciphertext null baseline (champion must beat identical search on scrambled copies) + pre-registered single-hypothesis log.
+- **Observed Outcome / Receipts:** Logged 198–222 public experiments across 12 cipher families and 16 pivots (`alexisrondeau.me/k4/`). Zero false-positive champions leaked past the scrambled-null oracle, producing a verifiable map of bounded negative results.
+- **Primary Links:** [receipt 1](https://github.com/akaalias/k4) · [receipt 2](https://alexisrondeau.me/k4/)
+
+---
+
+<a id="csinva-weight-space-programming-autoresearch"></a>
+## Interpretable Weight-Space Programming (`iWSP`) — Autoresearch Agent Writes Neural Weights Directly
+
+*No gradient descent allowed: an LLM autoresearch loop directly writes transparent transformer and brain-encoding model weights in code, guided solely by a single validation score.*
+
+- **Author / Source:** Yash Mehta, Chandan Singh et al. (Microsoft Research · JHU · Columbia · NYU · arXiv:2611.18114) — [https://github.com/csinva/weight-space-programming-autoresearch](https://github.com/csinva/weight-space-programming-autoresearch)
+- **Ambition:** `delusional` · **Runtimes:** `Claude Opus`, `Autoresearch`, `Python` · **Discovery Channels:** `github-dork`, `oss-forensics`
+
+```text
+Build an interpretable neural network by direct weight-space programming (ZERO gradient descent / training allowed):
+1. Target either an algorithmic/NLP task (transformer weights) or a neuroscience visual-cortex encoding dataset (recorded neural spiking responses to natural images).
+2. At each autoresearch iteration, write or revise explicit human-readable features and weight matrices directly in code.
+3. Receive ONLY a single scalar validation score on the held-out set (no gradients, no backprop).
+4. Keep the revision if validation score improves, revert otherwise, and log full prompts and run trajectories so every final weight is readable by design.
+```
+
+- **Verifier / Stop Signal:** Frozen held-out validation score (plus zero-shot Neuropixels transfer test in neuroscience) with gradient-based training strictly forbidden.
+- **Observed Outcome / Receipts:** 160★ (`arXiv:2611.18114`). All 26 Opus runs reached 100% hidden-set accuracy on hand-written algorithmic transformers (addition, sorting, GCD); reached 87.3% on TREC NLP classification; and synthesized interpretable macaque visual-cortex encoding models that transferred zero-shot to Neuropixels.
+- **Primary Links:** [receipt 1](https://github.com/csinva/weight-space-programming-autoresearch) · [receipt 2](https://arxiv.org/abs/2611.18114)
 
 ---

@@ -2,7 +2,7 @@
 
 > Multi-hour autonomous optimization runs targeting wire bytes, binary size, cold start, SQL queries, async hot paths, and GPU/Metal kernels.
 
-**22 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**24 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -28,6 +28,8 @@
 - [50ms Round-Trip Without Colocation — 8-Hour Infra & HFT Execution Loop](#danielsapkota-50ms-polymarket-hft) — Give an AI agent full DevOps/SDK access and an 'impossible' latency mandate until your non-colocated orders hit 2ms median / 5ms p95.
 - [Single-Prompt Overnight Metal/C++ Kernel Synthesis (7× MLX Decode Speed on Old M2 Ultra)](#mycharmspace-m2-ultra-7x-metal-kernels) — Ask Neon overnight to squeeze 20k lines of custom Metal & C++ kernels out of 3-year-old consumer hardware lacking native FP4/FP8 units.
 - [Uphill (`wevm/uphill`) — 'Applied Lighthouse' Continuous Metrics & Hill-Climbing Loop](#wevm-uphill-applied-lighthouse) — Turn vague AGENTS.md guidelines into continuous, historically tracked gauges (perf, CPU, memory, UI/UX, bundle size) published on `main` for agents to hill-climb.
+- [Agentic Algorithm Engineering (`$aae`) — Falsifiable-Hypothesis Patches + PDF Lab Report Loop](#chszlab-agentic-algorithm-engineering) — Formal Algorithm Engineering skill for Codex (`$aae`) & Claude Code (`/aae`): state a falsifiable hypothesis & prediction, verify exact output equivalence, emit numbered `patches/` + per-hypothesis PDF report.
+- [Full-SSH GPU VPS Loop — 'Make This 50% Faster' → 4.37× Production Transcription Throughput in <3h](#arvidkahl-ssh-gpu-vps-50pct-faster) — Hand Claude Code direct SSH access to a dedicated GPU-equipped VPS running your real audio transcription & diarization codebase and let it experiment end-to-end against live throughput.
 
 ---
 
@@ -475,5 +477,50 @@ Convert prose quality guidelines into continuous hill-climbing gauges with `uphi
 - **Verifier / Stop Signal:** Continuous multi-pack gauge report (perf, CPU, memory, UI/UX, bundle) + historical regression tracking.
 - **Observed Outcome / Receipts:** Discovered via X `url:github.com` dork (150 likes, 89★ `wevm/uphill` repo): bridges the gap between static `AGENTS.md` wishes and continuous measurable hill-climbing.
 - **Primary Links:** [receipt 1](https://github.com/wevm/uphill) · [receipt 2](https://x.com/_jxom/status/2128694750039691729)
+
+---
+
+<a id="chszlab-agentic-algorithm-engineering"></a>
+## Agentic Algorithm Engineering (`$aae`) — Falsifiable-Hypothesis Patches + PDF Lab Report Loop
+
+*Formal Algorithm Engineering skill for Codex (`$aae`) & Claude Code (`/aae`): state a falsifiable hypothesis & prediction, verify exact output equivalence, emit numbered `patches/` + per-hypothesis PDF report.*
+
+- **Author / Source:** CHSZLab (Heidelberg Algorithm Engineering · arXiv:2609.07204) — [https://github.com/CHSZLab/AgenticAlgorithmEngineering](https://github.com/CHSZLab/AgenticAlgorithmEngineering)
+- **Ambition:** `frontier` · **Runtimes:** `Codex`, `Claude Code`, `Any Agent` · **Discovery Channels:** `github-dork`, `oss-forensics`
+
+```text
+Invoke `$aae` (Codex) or `/aae` (Claude Code) with `AAE.md` to optimize running time, throughput, quality, or memory via the Algorithm Engineering cycle:
+1. Build a realistic model of the system (hardware counters, memory hierarchy, input distribution) and run a baseline benchmark.
+2. Before writing code, state an explicit FALSIFIABLE HYPOTHESIS and quantitative prediction.
+3. Implement one isolated algorithmic or low-level change.
+4. Verify BOTH exact output equivalence against the original unoptimized reference AND measured benchmark improvement; keep or discard strictly on evidence.
+5. Produce two mandatory session artifacts:
+   - One numbered verified patch per accepted change in `patches/`
+   - A compiled PDF report in `report/` plotting the full metric trajectory with one structured page per tested hypothesis (intuition, prediction, code change, measurements, verdict).
+```
+
+- **Verifier / Stop Signal:** Exact output equivalence check against the original baseline (preventing speedup-via-wrong-answer cheating) + reproducible benchmark measurements + numbered patch & PDF report artifacts.
+- **Observed Outcome / Receipts:** 187★ + Zenodo DOI + peer-reviewed paper (`arXiv:2609.07204`, 13th DIMACS Implementation Challenge) applying AAE to improve state-of-the-art shared-memory exact minimum cuts.
+- **Primary Links:** [receipt 1](https://github.com/CHSZLab/AgenticAlgorithmEngineering) · [receipt 2](https://arxiv.org/abs/2609.07204)
+
+---
+
+<a id="arvidkahl-ssh-gpu-vps-50pct-faster"></a>
+## Full-SSH GPU VPS Loop — 'Make This 50% Faster' → 4.37× Production Transcription Throughput in <3h
+
+*Hand Claude Code direct SSH access to a dedicated GPU-equipped VPS running your real audio transcription & diarization codebase and let it experiment end-to-end against live throughput.*
+
+- **Author / Source:** @arvidkahl (Arvid Kahl) — [https://x.com/arvidkahl/status/2130675065406497268](https://x.com/arvidkahl/status/2130675065406497268)
+- **Ambition:** `high` · **Runtimes:** `Claude Code`, `SSH + GPU VPS` · **Discovery Channels:** `x-dorks`
+
+```text
+Give your coding agent full SSH access to a dedicated, isolated GPU-equipped VPS containing your real inference/transcription codebase and representative workload samples:
+
+"Make this 50% faster. You have full SSH access to this GPU VPS with my current transcription and diarization codebase. Profile the real GPU/CPU/IO pipeline, form hypotheses, run controlled experiments directly on the hardware, verify transcription + diarization quality does not regress, and iterate until you hit the biggest real throughput win you can prove."
+```
+
+- **Verifier / Stop Signal:** Live GPU VPS throughput benchmark + transcription/diarization quality check before deploying to production.
+- **Observed Outcome / Receipts:** Posted Dec 9, 2026 with verified production metrics dashboard: in under 3 hours of autonomous GPU-VPS experimentation, production throughput jumped from an average of 2,986 to 13,046 (+337% / 4.37× faster) with higher output quality.
+- **Primary Links:** [receipt 1](https://x.com/arvidkahl/status/2130675065406497268)
 
 ---

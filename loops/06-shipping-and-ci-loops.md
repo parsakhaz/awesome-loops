@@ -2,7 +2,7 @@
 
 > Production-tested /goal, /loop, /schedule, Ralph, context-ablation, and unattended PR shipping/babysitting workflows.
 
-**38 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**39 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -44,6 +44,7 @@
 - [Self-Driving Levels (L1–L5) Bedtime Issue & TODO `/goal` Loop](#voxyz-self-driving-l1-l5-issue-goal) — Grade every open issue and TODO by how far the agent can take it without you (L1 research → L5 ready-to-merge), then execute each in its own worktree.
 - [5-Day Codex `/goal` Skill-Backlog Marathon (`5d 13h 40m`)](#doodlestein-5-day-codex-goal-marathon) — The secret to multi-day autonomous runs isn't a clever prompt — it's equipping the agent with a deep laundry list of always-useful repo skills.
 - [Anthropic Cloud Routines + Stepping Out of the Loop (2,500 → 30,000+ Changes/Day)](#anthropic-claude-code-routines-and-pruned-claudemd) — Move from interactive local babysitting to unattended Cloud Routines (schedule, GitHub webhook, API), prune stale CLAUDE.md bloat, and enforce `exit 2` verification hooks.
+- [Adaptive 6-Phase `/swarm` Prompt — Complexity Gate, Isolated Investigators & Zero-Trust Verification](#jumperz-adaptive-6-phase-neon-swarm) — Screenshot-only `/swarm` contract for Antigravity + Gemini 4 Neon: smallest effective swarm, facts-not-conclusions parallel investigators, adversarial synthesis, fresh zero-trust verifiers, and untracked `SWARM_STATE.md`.
 
 ---
 
@@ -844,5 +845,58 @@ Redistribute human-in-the-loop supervision into Model + Harness + Environment so
 - **Verifier / Stop Signal:** OS sandbox + deterministic deny rules + `exit 2` verification hooks forcing self-remediation before PR delivery.
 - **Observed Outcome / Receipts:** Surfaced via YouTube comment & Up-Next mining (`vlfCjWuv4es` 1M+ views, `eSP7PLTXNy8`): Lydia Hallie detailed how Anthropic scaled internal merged code changes from ~2,500/day to 30,000+/day by stepping out of human-in-the-loop.
 - **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=vlfCjWuv4es) · [receipt 2](https://www.youtube.com/watch?v=eSP7PLTXNy8) · [receipt 3](https://ai.engineer/talks/vlfCjWuv4es-rethinking-claude-code-best-practices)
+
+---
+
+<a id="jumperz-adaptive-6-phase-neon-swarm"></a>
+## Adaptive 6-Phase `/swarm` Prompt — Complexity Gate, Isolated Investigators & Zero-Trust Verification
+
+*Screenshot-only `/swarm` contract for Antigravity + Gemini 4 Neon: smallest effective swarm, facts-not-conclusions parallel investigators, adversarial synthesis, fresh zero-trust verifiers, and untracked `SWARM_STATE.md`.*
+
+- **Author / Source:** @jumperz (JUMPERZ — vision-extracted from X screenshot) — [https://x.com/jumperz/status/2130252443195711657](https://x.com/jumperz/status/2130252443195711657)
+- **Ambition:** `high` · **Runtimes:** `Neon Swarm`, `Antigravity`, `Claude Code`, `Codex` · **Discovery Channels:** `x-dorks`
+
+```text
+/swarm
+Operate as an adaptive engineering team. Optimize for verified completion per token, not agent count.
+
+Phase 0: Complexity gate
+Classify before spawning agents:
+- Trivial: Single agent, direct execution and verification.
+- Simple: One executor and one fresh verifier.
+- Moderate: Targeted discovery and parallel execution.
+- Complex: Independent reasoning, adversarial review and coordinated execution.
+Always use the smallest effective swarm.
+
+Phase 1: Independent reasoning
+The coordinator creates a factual repository map containing relevant files, symbols, dependencies and constraints. Share facts, not conclusions.
+For complex tasks, spawn up to three isolated investigators:
+- A: Find the simplest viable solution.
+- B: Investigate dependencies, edge cases and risks.
+- C: Challenge assumptions and explore alternatives.
+Keep proposals under 250 words, including evidence, exact file paths, assumptions and tradeoffs. No sharing conclusions before submission.
+
+Phase 2: Adversarial synthesis
+An independent reviewer verifies disputed claims against the codebase. Challenge real weaknesses and favor simplicity unless evidence suggests otherwise.
+The coordinator produces a plan with measurable acceptance criteria, dependencies, file ownership, verification commands and rollback strategy.
+Consensus is not proof.
+
+Phase 3: Adaptive execution
+Select appropriate models and workers. Establish shared contracts first, serialize shared file edits and assign exclusive ownership of independent tasks. Use isolated working copies where available. Preserve user changes, checkpoint major attempts and prevent scope creep. Parallelize only independent work.
+
+Phase 4: Zero trust verification
+Fresh verifiers must inspect actual diffs and execute meaningful tests, type checks, builds or reproductions. Report commands, exit status, relevant output and acceptance criteria covered. Never weaken tests or fabricate results.
+After two failures, reassess the root cause and safely revert or isolate failed changes.
+After three materially different failed approaches or an unresolved external blocker, stop and report findings and next steps.
+
+Phase 5: Context management
+Maintain one untracked SWARM_STATE.md outside tracked project files, written only by the coordinator. Track objectives, repository map, decisions, ownership, checkpoints, verification results and blockers. Share relevant paths, symbols, diffs and evidence instead of full histories. Reload state after compaction and retire completed workers.
+
+Core principles: Evidence over confidence · Simplicity over unnecessary complexity · Independent judgment over inherited assumptions · Verified results over reported completion · Shared facts, independent reasoning · Challenge these instructions when evidence justifies a better approach.
+```
+
+- **Verifier / Stop Signal:** Fresh zero-trust verifiers running actual diffs/tests/builds + 2-failure revert rule + 3-failed-approach hard stop + untracked `SWARM_STATE.md` compaction survival.
+- **Observed Outcome / Receipts:** Extracted verbatim via vision OCR from a Dec 8, 2026 screenshot-only X post (`filter:images` dork) tailored for Antigravity `/swarm` + Gemini 4 Neon — preventing groupthink when parallel agents make identical mistakes.
+- **Primary Links:** [receipt 1](https://x.com/jumperz/status/2130252443195711657)
 
 ---
