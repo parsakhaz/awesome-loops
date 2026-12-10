@@ -2,7 +2,7 @@
 
 > Ruthless codebase diets: Thanos-snap test purges, whole-repo rewrites (nanolize), dead-code/comment ratchets, and implicit state-machine extraction.
 
-**17 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**19 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -23,6 +23,8 @@
 - [The 6-Month Blank-Slate Prompt & Harness Wipe Loop](#boris-6month-blank-slate-prompt-wipe) — Every time a new frontier model lands, wipe 80%+ of your legacy system prompts, CLAUDE.md band-aids, and scaffolding — re-adding rules ONLY when the new model demonstrably fails.
 - [Amp Trestle — Extract → Resolve → Survey Graph-Driven Migration Loop](#ampcode-trestle-extract-resolve-survey) — Sourcegraph Amp's checked-in migration skill: materialize your codebase into a disposable Cypher graph and let the ranked unresolved-population survey choose every iteration.
 - [Weekly Codebase Gardener — PR-Scoped Weed Patrol That Converts Fixes Into Loud Rules](#paarangat-weekly-codebase-gardener) — Run once a week on only newly merged PRs: identify dead code & repeated AI mistakes, fix approved weeds, and turn every fix into a loud automated rule so it never returns.
+- [Microsoft `Freehand` — The Bitter-Lesson 200-Word Single-Bash Agent Harness (9.6k★)](#microsoft-freehand-bitter-lesson-harness) — Strip preset workflows and tool wrappers down to ~200 words, one `bash` tool, self-managed context, and a cost/time/context meter — beating every first-party harness on score, cost, and speed.
+- [Anthropic `harness-audit` & `prompt-audit` — Unhobbling Stale Agent Scaffolding](#anthropic-unhobbling-harness-prompt-audit) — Treat every harness guard and prompt rule as a per-model expiring artifact: produce a file:line audit report and a measurement-backed diff stripping obsolete scaffolding.
 
 ---
 
@@ -367,5 +369,54 @@ You're my codebase gardener. Run weekly on newly merged PRs:
 - **Verifier / Stop Signal:** Human-approved cleanup PR + permanent loud enforcement rule (lint, test, or type check) per weed.
 - **Observed Outcome / Receipts:** Surfaced via X prompt-drop dork (133 likes, 191 bookmarks): pairs low-blast-radius weekly gardening with permanent mechanical prevention of AI-slop drift.
 - **Primary Links:** [receipt 1](https://x.com/paarangatrai/status/2129329894807236856)
+
+---
+
+<a id="microsoft-freehand-bitter-lesson-harness"></a>
+## Microsoft `Freehand` — The Bitter-Lesson 200-Word Single-Bash Agent Harness (9.6k★)
+
+*Strip preset workflows and tool wrappers down to ~200 words, one `bash` tool, self-managed context, and a cost/time/context meter — beating every first-party harness on score, cost, and speed.*
+
+- **Author / Source:** Microsoft Research AgentOpt (microsoft/FreeHand · arXiv:2612.02442) — [https://github.com/microsoft/FreeHand](https://github.com/microsoft/FreeHand)
+- **Ambition:** `delusional` · **Runtimes:** `Freehand`, `GPT-6 Astra`, `Claude Opus 5.5`, `Frontier Models` · **Discovery Channels:** `x-dorks`, `github-dork`
+
+```text
+Apply the Bitter Lesson directly to your agent harness (for frontier models only — run inside an isolated container/VM):
+1. Delete preset multi-stage workflows, rigid tool catalogs, and defensive orchestration scaffolding that were patches for weaker models.
+2. Give the model ONLY:
+   - A ~200-word runtime description
+   - One single tool: `bash`
+   - Direct ownership over its own context file/state
+   - Live telemetry meters for remaining context, dollar cost, and wall-clock time
+3. Let the frontier model plan, script, verify, and compact its own workspace autonomously via bash.
+```
+
+- **Verifier / Stop Signal:** End-to-end task benchmark suite + live context/cost/time meter inside container/VM isolation.
+- **Observed Outcome / Receipts:** 9,677★ (`arXiv:2612.02442`, Dec 2026). Evaluated across 5 benchmarks with GPT-6-Astra and Claude Opus 5.5 against Codex, Claude Code, Gemini CLI, OpenCode, Pi, and DeepSeek Harness: Freehand achieved the highest mean score (63.2%), lowest mean cost ($3.41/task), and fastest mean normalized time (31.7 min).
+- **Primary Links:** [receipt 1](https://github.com/microsoft/FreeHand) · [receipt 2](https://arxiv.org/abs/2612.02442) · [receipt 3](https://x.com/0xAsm0d3us/status/2129522023676403901)
+
+---
+
+<a id="anthropic-unhobbling-harness-prompt-audit"></a>
+## Anthropic `harness-audit` & `prompt-audit` — Unhobbling Stale Agent Scaffolding
+
+*Treat every harness guard and prompt rule as a per-model expiring artifact: produce a file:line audit report and a measurement-backed diff stripping obsolete scaffolding.*
+
+- **Author / Source:** Anthropic (Lance Martin · `anthropics/skills` `harness-audit` & `prompt-audit`) — [https://platform.claude.com/docs/en/build-with-claude/unhobbling-agent-harnesses](https://platform.claude.com/docs/en/build-with-claude/unhobbling-agent-harnesses)
+- **Ambition:** `production` · **Runtimes:** `Claude Code`, `Claude API`, `Any Agent` · **Discovery Channels:** `anthropic`, `x-dorks`, `github-dork`
+
+```text
+Run `/claude-api harness-audit` and `/claude-api prompt-audit` against your agent repo:
+
+Prime directive: a harness setting is a per-model artifact. A component that is dead weight on today's model may have been load-bearing on the previous generation.
+1. Inventory all harness components (loops, per-tool-call reviewers, forced `think` scaffolds, tight token countdowns, ALL-CAPS boosters, narrow single-purpose tools, sub-agent handoffs).
+2. For each finding, record `file:line`, the anti-pattern family it matches, the older model generation it was tuned for, and confidence level.
+3. Never delete effort, `max_tokens`, caps, timeouts, budgets, or compaction thresholds blindly — turn every removal into a falsifiable A/B hypothesis to measure against your eval suite.
+4. Deliver two artifacts: (a) the full Audit Report, and (b) a Proposed Diff (never auto-applied without user consent). Frame: "Every token earns its place", not "make it short".
+```
+
+- **Verifier / Stop Signal:** Before/after eval suite measuring accuracy, token spend, and latency on each hypothesized removal (no blind deletions).
+- **Observed Outcome / Receipts:** Published Dec 8, 2026 alongside live skills in `anthropics/skills`: Anthropic reported per-tool-call reviewers adding +89% cost with 0% accuracy gain on their support benchmark; Claude Code stripped 80%+ of its system prompt with zero coding-eval regression; Fermat's Last Theorem run swapped a custom platform for git + SQL letting Fable coordinate 1,000 agents faster on 1/3 the output tokens.
+- **Primary Links:** [receipt 1](https://platform.claude.com/docs/en/build-with-claude/unhobbling-agent-harnesses) · [receipt 2](https://github.com/anthropics/skills/blob/main/skills/claude-api/shared/harness-audit.md) · [receipt 3](https://github.com/anthropics/skills/blob/main/skills/claude-api/shared/prompt-audit.md) · [receipt 4](https://x.com/kirisando/status/2130379105887752352)
 
 ---

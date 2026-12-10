@@ -2,7 +2,7 @@
 
 > Loops beyond standard CRUD: autonomous SEO, stackable deal radars, machine hygiene, 3D visual critique, and hardware firmware/PCB loops.
 
-**19 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**20 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -25,6 +25,7 @@
 - [Nunchi Auto-ResearchTrading — 103-Experiment Autonomous Quant Backtest Loop](#nunchi-hyperliquid-autoresearch) — Apply Karpathy's single-file autoresearch loop to Hyperliquid perpetual futures strategies with locked historical data and zero human intervention.
 - [Microduck Sim2Real Robotics RL Loop (`mjlab` MuJoCo Warp → Real Bipedal Hardware)](#pollen-microduck-sim2real-rl-loop) — Train bipedal robot policies at 50 Hz in GPU-accelerated MuJoCo Warp with actuator physics & domain randomization, export ONNX, and deploy straight to physical hardware.
 - [Marketing Copy & Claude Skill Autoresearch — 56% → 92% Pass Rate Overnight](#ole-lehmann-marketing-skill-autoresearch) — Apply Karpathy's keep-or-revert loop outside code to landing-page copy, ad campaigns, and non-engineering Claude skills using binary rubric evals.
+- [PostHog Built-In `products/autoresearch` — Holdout-AUC Predictive Modeling Inside SaaS Analytics](#posthog-builtin-autoresearch-product) — Karpathy's keep-or-revert loop shipped natively inside PostHog (41.5k★): user picks target event, population, and horizon; sandboxed agent iterates feature sets + model specs against holdout AUC and scores live users.
 
 ---
 
@@ -417,5 +418,28 @@ Optimize any marketing skill or landing-page copy generator overnight using a bi
 - **Verifier / Stop Signal:** Deterministic + binary-rubric checklist pass rate across a fixed multi-prompt test suite.
 - **Observed Outcome / Receipts:** Surfaced by our non-coding frontier X dork (3,771 likes, 10,169 bookmarks, 1.05M views): Ole Lehmann pushed a landing-page copy skill from 56% → 92% pass rate overnight with zero manual tweaking.
 - **Primary Links:** [receipt 1](https://x.com/shannholmberg/status/2036461256006357409)
+
+---
+
+<a id="posthog-builtin-autoresearch-product"></a>
+## PostHog Built-In `products/autoresearch` — Holdout-AUC Predictive Modeling Inside SaaS Analytics
+
+*Karpathy's keep-or-revert loop shipped natively inside PostHog (41.5k★): user picks target event, population, and horizon; sandboxed agent iterates feature sets + model specs against holdout AUC and scores live users.*
+
+- **Author / Source:** PostHog `team-self-driving` (PostHog/posthog PR #88464) — [https://github.com/PostHog/posthog/tree/master/products/autoresearch](https://github.com/PostHog/posthog/tree/master/products/autoresearch)
+- **Ambition:** `production` · **Runtimes:** `PostHog Tasks Sandbox`, `Autoresearch`, `Python` · **Discovery Channels:** `github-dork`, `oss-forensics`
+
+```text
+Embed Karpathy's keep-or-revert loop directly into a product analytics data model:
+1. User declares an `AutoresearchPipeline`: `(target_event, population, horizon, cadence)` — e.g. "who will download a file / churn / convert in the next 30 days?"
+2. Launch an `AutoresearchTrainingRun` inside an isolated Tasks sandbox.
+3. On each `AutoresearchIteration`, the agent proposes ONE edit to `(feature_set + model_spec)` (optionally seeded by human or agent `AutoresearchSuggestion` hypotheses), trains on the labeled population, and evaluates on a frozen holdout AUC split.
+4. Keep the candidate if holdout AUC improves; discard otherwise; repeat until the stop rule fires.
+5. Promote only a beating `challenger` to `champion` (`AutoresearchModel`), then run scheduled `AutoresearchRun` scoring across the live population and write predictions back as `autoresearch_prediction` events.
+```
+
+- **Verifier / Stop Signal:** Frozen holdout AUC on labeled historical population inside isolated Tasks sandbox + strict `champion` / `challenger` promotion gate before live scoring.
+- **Observed Outcome / Receipts:** Shipped directly in `PostHog/posthog` (41,476★, `products/autoresearch/`, PR #88464) by PostHog's `team-self-driving` — turning Karpathy's single-file `autoresearch` loop into a production multi-tenant predictive analytics product.
+- **Primary Links:** [receipt 1](https://github.com/PostHog/posthog/tree/master/products/autoresearch) · [receipt 2](https://github.com/PostHog/posthog/pull/88464)
 
 ---

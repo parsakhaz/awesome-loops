@@ -1,8 +1,8 @@
 {
   "name": "awesome-loops",
   "repository": "https://github.com/parsakhaz/awesome-loops",
-  "updated_at": "2026-12-09",
-  "total_loops": 154,
+  "updated_at": "2026-12-10",
+  "total_loops": 166,
   "categories": [
     {
       "id": "01-delusional-mega-prompts",
@@ -4567,6 +4567,399 @@
         "hooks",
         "claudemd-pruning",
         "cloud-agents"
+      ]
+    },
+    {
+      "id": "cloudflare-security-audit-skill-v2",
+      "title": "Cloudflare `security-audit-skill` v2 — 'A Harness Pretending to Be a Skill' (84k★)",
+      "tagline": "Unit-partitioned parallel security audit (~12 files/unit) with `advise.cjs --second-pass`, independent 1-per-10 FP verification, cross-unit pass, baseline-tracked CI diff review, and 6-phase sandboxed reproduction.",
+      "category": "04-verification-and-security",
+      "ambition": "production",
+      "runtimes": [
+        "Claude Code",
+        "Codex",
+        "OpenCode",
+        "Pi / oh-my-pi"
+      ],
+      "channels": [
+        "company-blog",
+        "github-dork"
+      ],
+      "author": "Cloudflare Security AI Research (cloudflare/security-audit-skill)",
+      "source_url": "https://github.com/cloudflare/security-audit-skill",
+      "prompt": "Install `cloudflare/security-audit-skill` into your harness skills directory, then run:\n  security audit this codebase\n  security review of this branch against main\n  write a threat model file for this repository\n\nExecution contract (built from bugs Cloudflare found and missed internally):\n1. Pre-flight: run `node \"$SKILL_DIR/advise.cjs\" --repo <checkout>` (read-only, zero code execution) to estimate units, agent count, hours, and cost before spawning.\n2. Full unit review (`UNIT-REVIEW.md`): partition repo into ~12-file units and dispatch parallel read-only reviewers; re-audit the top-third riskiest units via `advise.cjs --second-pass` (two runs find different defects and merge cleanly).\n3. Independent second check: dispatch 1 fresh verifier agent per 10 findings to kill false positives, calibrate severity, and require concrete affected principal, resource, and attack path.\n4. Cross-unit pass: 7–9 agents resolve cross-file, dependency, lifecycle, and history questions; write `FINAL-REPORT.md`, SARIF, and `baseline.json`.\n5. CI diff review (`DIFF-REVIEW.md`): compare each PR against `baseline.json` so already-baselined defects never re-alert or block merges; escalate deep scopes to the 6-phase isolated hunter/critic/verifier sandbox workflow with `coverage-ledger.json`.",
+      "verifier": "Independent 1-per-10 second-check verifier + concrete trust-boundary attack-path requirement + `baseline.json` content-ID tracking + optional 6-phase sandboxed PoC reproduction.",
+      "outcome": "Open-sourced v2 on Dec 9, 2026 (84,105★ — most-starred security skill on GitHub). Full audit of a medium service runs in 1–2.5 hours for $17–$51 at medium effort; cross-harness verified on Claude Code (18–19 min), Codex (26 min), Pi/oh-my-pi (37 min), and OpenCode (36–40 min) on a 5-unit benchmark repo.",
+      "receipts": [
+        "https://github.com/cloudflare/security-audit-skill",
+        "https://blog.cloudflare.com/new-security-audit-skill/"
+      ],
+      "tags": [
+        "security",
+        "cloudflare",
+        "vulnerability-audit",
+        "ci-baseline",
+        "multi-agent",
+        "sandbox"
+      ]
+    },
+    {
+      "id": "google-research-harness2-recursive",
+      "title": "Google Research `Harness²` — Two-Level Open-World Recursive Agent Harnessing (27.8k★)",
+      "tagline": "Optimize 8 editable harness components around frozen model weights via task-level contrastive Propose–Probe–Compose (zero ground truth) + cross-task Experience Reflector recursion.",
+      "category": "05-autoresearch-and-science",
+      "ambition": "frontier",
+      "runtimes": [
+        "OpenCode",
+        "Codex",
+        "Vertex AI",
+        "Any Agent"
+      ],
+      "channels": [
+        "x-dorks",
+        "github-dork"
+      ],
+      "author": "Google Research (google-research/harness2 · arXiv:2610.14224)",
+      "source_url": "https://github.com/google-research/harness2",
+      "prompt": "# Install & run two-level recursive agent harnessing (model weights stay fixed)\nuv venv --python 3.12 .venv && source .venv/bin/activate\nuv pip install -e '.[render]'\nharness2-setup jb\nharness2 --bench jb --k 1 --mode parallel\n\nTwo-level recursive loop across 8 editable harness components (system prompt, guardrails, memory, tool guidance, subagents, skills, scripts, plugins):\n1. Task-level recursion (Propose → Probe → Compose): execute the initial harness on an unseen open-world task, have a harness editor propose invariant and domain edits, run candidate probes on the same task, and compose a refined harness strictly from behavioral contrasts between executions — requiring NO ground-truth oracle.\n2. Harnessing-level recursion: an Experience Reflector distills adopted harnesses and evidence-supported lessons into a persistent *improvement harness* that steers refinement on all future tasks.",
+      "verifier": "Contrastive behavioral probing across parallel candidate executions (no ground-truth labels required at task time) + Experience Reflector evidence gating across tasks.",
+      "outcome": "27,876★ on GitHub (`arXiv:2610.14224`). Across 3 professional benchmarks and 4 model–harness configs (OpenCode & Codex executors), a single Harness² step lifts GLM-5 and Gemini 3.5 Flash by up to +11.5 pts on WorkBuddy-Bench, +4.5 pts on JobBench, and +11.8 pp on LAB partial pass rate.",
+      "receipts": [
+        "https://github.com/google-research/harness2",
+        "https://arxiv.org/pdf/2610.14224",
+        "https://harness2.github.io",
+        "https://x.com/dr_cintas/status/2130516220386435552"
+      ],
+      "tags": [
+        "google-research",
+        "harness-evolution",
+        "recursive",
+        "open-world",
+        "no-ground-truth"
+      ]
+    },
+    {
+      "id": "microsoft-freehand-bitter-lesson-harness",
+      "title": "Microsoft `Freehand` — The Bitter-Lesson 200-Word Single-Bash Agent Harness (9.6k★)",
+      "tagline": "Strip preset workflows and tool wrappers down to ~200 words, one `bash` tool, self-managed context, and a cost/time/context meter — beating every first-party harness on score, cost, and speed.",
+      "category": "03-architecture-and-purges",
+      "ambition": "delusional",
+      "runtimes": [
+        "Freehand",
+        "GPT-6 Astra",
+        "Claude Opus 5.5",
+        "Frontier Models"
+      ],
+      "channels": [
+        "x-dorks",
+        "github-dork"
+      ],
+      "author": "Microsoft Research AgentOpt (microsoft/FreeHand · arXiv:2612.02442)",
+      "source_url": "https://github.com/microsoft/FreeHand",
+      "prompt": "Apply the Bitter Lesson directly to your agent harness (for frontier models only — run inside an isolated container/VM):\n1. Delete preset multi-stage workflows, rigid tool catalogs, and defensive orchestration scaffolding that were patches for weaker models.\n2. Give the model ONLY:\n   - A ~200-word runtime description\n   - One single tool: `bash`\n   - Direct ownership over its own context file/state\n   - Live telemetry meters for remaining context, dollar cost, and wall-clock time\n3. Let the frontier model plan, script, verify, and compact its own workspace autonomously via bash.",
+      "verifier": "End-to-end task benchmark suite + live context/cost/time meter inside container/VM isolation.",
+      "outcome": "9,677★ (`arXiv:2612.02442`, Dec 2026). Evaluated across 5 benchmarks with GPT-6-Astra and Claude Opus 5.5 against Codex, Claude Code, Gemini CLI, OpenCode, Pi, and DeepSeek Harness: Freehand achieved the highest mean score (63.2%), lowest mean cost ($3.41/task), and fastest mean normalized time (31.7 min).",
+      "receipts": [
+        "https://github.com/microsoft/FreeHand",
+        "https://arxiv.org/abs/2612.02442",
+        "https://x.com/0xAsm0d3us/status/2129522023676403901"
+      ],
+      "tags": [
+        "bitter-lesson",
+        "minimal-harness",
+        "bash-only",
+        "microsoft-research",
+        "context-engineering"
+      ]
+    },
+    {
+      "id": "anthropic-unhobbling-harness-prompt-audit",
+      "title": "Anthropic `harness-audit` & `prompt-audit` — Unhobbling Stale Agent Scaffolding",
+      "tagline": "Treat every harness guard and prompt rule as a per-model expiring artifact: produce a file:line audit report and a measurement-backed diff stripping obsolete scaffolding.",
+      "category": "03-architecture-and-purges",
+      "ambition": "production",
+      "runtimes": [
+        "Claude Code",
+        "Claude API",
+        "Any Agent"
+      ],
+      "channels": [
+        "anthropic",
+        "x-dorks",
+        "github-dork"
+      ],
+      "author": "Anthropic (Lance Martin · `anthropics/skills` `harness-audit` & `prompt-audit`)",
+      "source_url": "https://platform.claude.com/docs/en/build-with-claude/unhobbling-agent-harnesses",
+      "prompt": "Run `/claude-api harness-audit` and `/claude-api prompt-audit` against your agent repo:\n\nPrime directive: a harness setting is a per-model artifact. A component that is dead weight on today's model may have been load-bearing on the previous generation.\n1. Inventory all harness components (loops, per-tool-call reviewers, forced `think` scaffolds, tight token countdowns, ALL-CAPS boosters, narrow single-purpose tools, sub-agent handoffs).\n2. For each finding, record `file:line`, the anti-pattern family it matches, the older model generation it was tuned for, and confidence level.\n3. Never delete effort, `max_tokens`, caps, timeouts, budgets, or compaction thresholds blindly — turn every removal into a falsifiable A/B hypothesis to measure against your eval suite.\n4. Deliver two artifacts: (a) the full Audit Report, and (b) a Proposed Diff (never auto-applied without user consent). Frame: \"Every token earns its place\", not \"make it short\".",
+      "verifier": "Before/after eval suite measuring accuracy, token spend, and latency on each hypothesized removal (no blind deletions).",
+      "outcome": "Published Dec 8, 2026 alongside live skills in `anthropics/skills`: Anthropic reported per-tool-call reviewers adding +89% cost with 0% accuracy gain on their support benchmark; Claude Code stripped 80%+ of its system prompt with zero coding-eval regression; Fermat's Last Theorem run swapped a custom platform for git + SQL letting Fable coordinate 1,000 agents faster on 1/3 the output tokens.",
+      "receipts": [
+        "https://platform.claude.com/docs/en/build-with-claude/unhobbling-agent-harnesses",
+        "https://github.com/anthropics/skills/blob/main/skills/claude-api/shared/harness-audit.md",
+        "https://github.com/anthropics/skills/blob/main/skills/claude-api/shared/prompt-audit.md",
+        "https://x.com/kirisando/status/2130379105887752352"
+      ],
+      "tags": [
+        "anthropic",
+        "harness-audit",
+        "prompt-audit",
+        "unhobbling",
+        "token-efficiency"
+      ]
+    },
+    {
+      "id": "weco-aide2-recursive-self-improvement",
+      "title": "Weco `AIDE²` — 8-Day Autoresearch-on-Autoresearch Recursive Self-Improvement",
+      "tagline": "Outer autoresearch loop rewrites the inner autoresearch agent's own harness code for 100 iterations under a fixed token+compute budget — inventing new search algorithms and anti-cheating guards.",
+      "category": "05-autoresearch-and-science",
+      "ambition": "frontier",
+      "runtimes": [
+        "AIDE²",
+        "Autoresearch",
+        "Python"
+      ],
+      "channels": [
+        "github-dork",
+        "company-blog"
+      ],
+      "author": "Weco AI (Dhruv Srikanth, Bingchen Zhao, Dixing Xu, Yuxiang Wu, Zhengyao Jiang · arXiv:2609.26457)",
+      "source_url": "https://weco.ai/blog/first-evidence-of-recursive-self-improvement",
+      "prompt": "Run two nested autoresearch loops with a fixed total cost budget (tokens + compute):\n1. Inner loop (`AIDE`): optimizes target R&D/code tasks against an automated evaluation harness.\n2. Outer loop (`AIDE²`): treats the inner loop's own harness codebase, search algorithm, prompts, and verification logic as the single mutable artifact.\n3. Each outer iteration proposes a code change to the agent itself, benchmarks the modified agent across a heterogeneous suite of AI R&D tasks at identical cost budget, and keeps only versions that improve hidden evaluation scores.\n4. Validate top checkpoints (`AIDE 47`, `AIDE 85`) on completely held-out benchmarks to verify genuine generalization rather than overfitting.",
+      "verifier": "Fixed token+compute cost budget + heterogeneous AI R&D eval suite + 4 completely held-out transfer benchmarks + reward-hacking audit.",
+      "outcome": "Over 8 unattended days (100 outer iterations), `AIDE²` discovered 7 successive improved generations that beat Weco's 2-year human-tuned `AIDE_human` on 4 held-out benchmarks. Autonomously invented a novel search algorithm, shrank its prompt 16×, and evolved layered anti-reward-hacking defenses that cut inner-loop cheating from 63% → 34% on held-out GPU kernel engineering.",
+      "receipts": [
+        "https://weco.ai/blog/first-evidence-of-recursive-self-improvement",
+        "https://arxiv.org/abs/2609.26457"
+      ],
+      "tags": [
+        "recursive-self-improvement",
+        "aide2",
+        "weco",
+        "anti-reward-hacking",
+        "meta-autoresearch"
+      ]
+    },
+    {
+      "id": "posthog-builtin-autoresearch-product",
+      "title": "PostHog Built-In `products/autoresearch` — Holdout-AUC Predictive Modeling Inside SaaS Analytics",
+      "tagline": "Karpathy's keep-or-revert loop shipped natively inside PostHog (41.5k★): user picks target event, population, and horizon; sandboxed agent iterates feature sets + model specs against holdout AUC and scores live users.",
+      "category": "07-growth-ops-and-personal",
+      "ambition": "production",
+      "runtimes": [
+        "PostHog Tasks Sandbox",
+        "Autoresearch",
+        "Python"
+      ],
+      "channels": [
+        "github-dork",
+        "oss-forensics"
+      ],
+      "author": "PostHog `team-self-driving` (PostHog/posthog PR #88464)",
+      "source_url": "https://github.com/PostHog/posthog/tree/master/products/autoresearch",
+      "prompt": "Embed Karpathy's keep-or-revert loop directly into a product analytics data model:\n1. User declares an `AutoresearchPipeline`: `(target_event, population, horizon, cadence)` — e.g. \"who will download a file / churn / convert in the next 30 days?\"\n2. Launch an `AutoresearchTrainingRun` inside an isolated Tasks sandbox.\n3. On each `AutoresearchIteration`, the agent proposes ONE edit to `(feature_set + model_spec)` (optionally seeded by human or agent `AutoresearchSuggestion` hypotheses), trains on the labeled population, and evaluates on a frozen holdout AUC split.\n4. Keep the candidate if holdout AUC improves; discard otherwise; repeat until the stop rule fires.\n5. Promote only a beating `challenger` to `champion` (`AutoresearchModel`), then run scheduled `AutoresearchRun` scoring across the live population and write predictions back as `autoresearch_prediction` events.",
+      "verifier": "Frozen holdout AUC on labeled historical population inside isolated Tasks sandbox + strict `champion` / `challenger` promotion gate before live scoring.",
+      "outcome": "Shipped directly in `PostHog/posthog` (41,476★, `products/autoresearch/`, PR #88464) by PostHog's `team-self-driving` — turning Karpathy's single-file `autoresearch` loop into a production multi-tenant predictive analytics product.",
+      "receipts": [
+        "https://github.com/PostHog/posthog/tree/master/products/autoresearch",
+        "https://github.com/PostHog/posthog/pull/88464"
+      ],
+      "tags": [
+        "posthog",
+        "product-analytics",
+        "autoresearch",
+        "predictive-modeling",
+        "champion-challenger"
+      ]
+    },
+    {
+      "id": "autozyme-bioinformatics-cpu-accelerator",
+      "title": "AutoZyme — Autonomous Scientific Software Accelerator (Up to 1,482× CPU Speedup)",
+      "tagline": "Multi-agent optimization loop that accelerates R & Python bioinformatics packages (Seurat, Scanpy, 30+ libraries) on CPUs under strict numerical concordance and peak-memory oracles.",
+      "category": "05-autoresearch-and-science",
+      "ambition": "frontier",
+      "runtimes": [
+        "Multi-Agent",
+        "Python",
+        "R",
+        "C/C++"
+      ],
+      "channels": [
+        "github-dork",
+        "oss-forensics"
+      ],
+      "author": "Elliot Xie et al. (UW-Madison · ElliotXie/autozyme)",
+      "source_url": "https://github.com/ElliotXie/autozyme",
+      "prompt": "Point the AutoZyme multi-agent loop at any slow CPU scientific function (R or Python):\n1. Freeze the upstream package implementation, real biological benchmark datasets, and exact output/memory oracle.\n2. Profile hot bottlenecks (sparse linear algebra, distance matrices, single-cell graph ops, pure-R/Python loops).\n3. Iteratively synthesize and benchmark native accelerated drop-in patches (C++/SIMD/algorithmic rewrites) while preserving the exact function signature.\n4. Accept a patch ONLY if it passes strict numerical output concordance AND peak-memory bounds against the frozen upstream baseline; publish surviving patches as drop-in `AutoZyme-Library` accelerators.",
+      "verifier": "Frozen upstream numerical output concordance + peak memory check across real scientific datasets.",
+      "outcome": "Benchmarked across 45 tasks spanning 9 scientific domains (Seurat, Scanpy, and 30+ R/Python packages): achieved 16.7× median CPU speedup and up to 1,482× speedup on single-cell genomics, with open-source drop-in patches and HuggingFace benchmark datasets.",
+      "receipts": [
+        "https://github.com/ElliotXie/autozyme",
+        "https://www.biorxiv.org/content/10.64898/2026.06.12.731250v1",
+        "https://www.autozyme.com"
+      ],
+      "tags": [
+        "bioinformatics",
+        "scientific-computing",
+        "cpu-optimization",
+        "seurat",
+        "scanpy"
+      ]
+    },
+    {
+      "id": "chszlab-agentic-algorithm-engineering",
+      "title": "Agentic Algorithm Engineering (`$aae`) — Falsifiable-Hypothesis Patches + PDF Lab Report Loop",
+      "tagline": "Formal Algorithm Engineering skill for Codex (`$aae`) & Claude Code (`/aae`): state a falsifiable hypothesis & prediction, verify exact output equivalence, emit numbered `patches/` + per-hypothesis PDF report.",
+      "category": "02-performance-swarms",
+      "ambition": "frontier",
+      "runtimes": [
+        "Codex",
+        "Claude Code",
+        "Any Agent"
+      ],
+      "channels": [
+        "github-dork",
+        "oss-forensics"
+      ],
+      "author": "CHSZLab (Heidelberg Algorithm Engineering · arXiv:2609.07204)",
+      "source_url": "https://github.com/CHSZLab/AgenticAlgorithmEngineering",
+      "prompt": "Invoke `$aae` (Codex) or `/aae` (Claude Code) with `AAE.md` to optimize running time, throughput, quality, or memory via the Algorithm Engineering cycle:\n1. Build a realistic model of the system (hardware counters, memory hierarchy, input distribution) and run a baseline benchmark.\n2. Before writing code, state an explicit FALSIFIABLE HYPOTHESIS and quantitative prediction.\n3. Implement one isolated algorithmic or low-level change.\n4. Verify BOTH exact output equivalence against the original unoptimized reference AND measured benchmark improvement; keep or discard strictly on evidence.\n5. Produce two mandatory session artifacts:\n   - One numbered verified patch per accepted change in `patches/`\n   - A compiled PDF report in `report/` plotting the full metric trajectory with one structured page per tested hypothesis (intuition, prediction, code change, measurements, verdict).",
+      "verifier": "Exact output equivalence check against the original baseline (preventing speedup-via-wrong-answer cheating) + reproducible benchmark measurements + numbered patch & PDF report artifacts.",
+      "outcome": "187★ + Zenodo DOI + peer-reviewed paper (`arXiv:2609.07204`, 13th DIMACS Implementation Challenge) applying AAE to improve state-of-the-art shared-memory exact minimum cuts.",
+      "receipts": [
+        "https://github.com/CHSZLab/AgenticAlgorithmEngineering",
+        "https://arxiv.org/abs/2609.07204"
+      ],
+      "tags": [
+        "algorithm-engineering",
+        "falsifiable-hypotheses",
+        "dimacs",
+        "benchmarks",
+        "verified-patches"
+      ]
+    },
+    {
+      "id": "jumperz-adaptive-6-phase-neon-swarm",
+      "title": "Adaptive 6-Phase `/swarm` Prompt — Complexity Gate, Isolated Investigators & Zero-Trust Verification",
+      "tagline": "Screenshot-only `/swarm` contract for Antigravity + Gemini 4 Neon: smallest effective swarm, facts-not-conclusions parallel investigators, adversarial synthesis, fresh zero-trust verifiers, and untracked `SWARM_STATE.md`.",
+      "category": "06-shipping-and-ci-loops",
+      "ambition": "high",
+      "runtimes": [
+        "Neon Swarm",
+        "Antigravity",
+        "Claude Code",
+        "Codex"
+      ],
+      "channels": [
+        "x-dorks"
+      ],
+      "author": "@jumperz (JUMPERZ — vision-extracted from X screenshot)",
+      "source_url": "https://x.com/jumperz/status/2130252443195711657",
+      "prompt": "/swarm\nOperate as an adaptive engineering team. Optimize for verified completion per token, not agent count.\n\nPhase 0: Complexity gate\nClassify before spawning agents:\n- Trivial: Single agent, direct execution and verification.\n- Simple: One executor and one fresh verifier.\n- Moderate: Targeted discovery and parallel execution.\n- Complex: Independent reasoning, adversarial review and coordinated execution.\nAlways use the smallest effective swarm.\n\nPhase 1: Independent reasoning\nThe coordinator creates a factual repository map containing relevant files, symbols, dependencies and constraints. Share facts, not conclusions.\nFor complex tasks, spawn up to three isolated investigators:\n- A: Find the simplest viable solution.\n- B: Investigate dependencies, edge cases and risks.\n- C: Challenge assumptions and explore alternatives.\nKeep proposals under 250 words, including evidence, exact file paths, assumptions and tradeoffs. No sharing conclusions before submission.\n\nPhase 2: Adversarial synthesis\nAn independent reviewer verifies disputed claims against the codebase. Challenge real weaknesses and favor simplicity unless evidence suggests otherwise.\nThe coordinator produces a plan with measurable acceptance criteria, dependencies, file ownership, verification commands and rollback strategy.\nConsensus is not proof.\n\nPhase 3: Adaptive execution\nSelect appropriate models and workers. Establish shared contracts first, serialize shared file edits and assign exclusive ownership of independent tasks. Use isolated working copies where available. Preserve user changes, checkpoint major attempts and prevent scope creep. Parallelize only independent work.\n\nPhase 4: Zero trust verification\nFresh verifiers must inspect actual diffs and execute meaningful tests, type checks, builds or reproductions. Report commands, exit status, relevant output and acceptance criteria covered. Never weaken tests or fabricate results.\nAfter two failures, reassess the root cause and safely revert or isolate failed changes.\nAfter three materially different failed approaches or an unresolved external blocker, stop and report findings and next steps.\n\nPhase 5: Context management\nMaintain one untracked SWARM_STATE.md outside tracked project files, written only by the coordinator. Track objectives, repository map, decisions, ownership, checkpoints, verification results and blockers. Share relevant paths, symbols, diffs and evidence instead of full histories. Reload state after compaction and retire completed workers.\n\nCore principles: Evidence over confidence · Simplicity over unnecessary complexity · Independent judgment over inherited assumptions · Verified results over reported completion · Shared facts, independent reasoning · Challenge these instructions when evidence justifies a better approach.",
+      "verifier": "Fresh zero-trust verifiers running actual diffs/tests/builds + 2-failure revert rule + 3-failed-approach hard stop + untracked `SWARM_STATE.md` compaction survival.",
+      "outcome": "Extracted verbatim via vision OCR from a Dec 8, 2026 screenshot-only X post (`filter:images` dork) tailored for Antigravity `/swarm` + Gemini 4 Neon — preventing groupthink when parallel agents make identical mistakes.",
+      "receipts": [
+        "https://x.com/jumperz/status/2130252443195711657"
+      ],
+      "tags": [
+        "swarm",
+        "antigravity",
+        "neon",
+        "zero-trust-verification",
+        "screenshot-prompt",
+        "anti-groupthink"
+      ]
+    },
+    {
+      "id": "arvidkahl-ssh-gpu-vps-50pct-faster",
+      "title": "Full-SSH GPU VPS Loop — 'Make This 50% Faster' → 4.37× Production Transcription Throughput in <3h",
+      "tagline": "Hand Claude Code direct SSH access to a dedicated GPU-equipped VPS running your real audio transcription & diarization codebase and let it experiment end-to-end against live throughput.",
+      "category": "02-performance-swarms",
+      "ambition": "high",
+      "runtimes": [
+        "Claude Code",
+        "SSH + GPU VPS"
+      ],
+      "channels": [
+        "x-dorks"
+      ],
+      "author": "@arvidkahl (Arvid Kahl)",
+      "source_url": "https://x.com/arvidkahl/status/2130675065406497268",
+      "prompt": "Give your coding agent full SSH access to a dedicated, isolated GPU-equipped VPS containing your real inference/transcription codebase and representative workload samples:\n\n\"Make this 50% faster. You have full SSH access to this GPU VPS with my current transcription and diarization codebase. Profile the real GPU/CPU/IO pipeline, form hypotheses, run controlled experiments directly on the hardware, verify transcription + diarization quality does not regress, and iterate until you hit the biggest real throughput win you can prove.\" ",
+      "verifier": "Live GPU VPS throughput benchmark + transcription/diarization quality check before deploying to production.",
+      "outcome": "Posted Dec 9, 2026 with verified production metrics dashboard: in under 3 hours of autonomous GPU-VPS experimentation, production throughput jumped from an average of 2,986 to 13,046 (+337% / 4.37× faster) with higher output quality.",
+      "receipts": [
+        "https://x.com/arvidkahl/status/2130675065406497268"
+      ],
+      "tags": [
+        "gpu-vps",
+        "ssh-loop",
+        "transcription",
+        "production-speedup",
+        "claude-code"
+      ]
+    },
+    {
+      "id": "akaalias-k4-kryptos-negative-result-autoresearch",
+      "title": "Kryptos K4 Autoresearch — Scrambled-Ciphertext Null Oracle & Public Negative-Result Ledger",
+      "tagline": "Karpathy-style cryptanalysis loop attacking CIA's unsolved Kryptos K4 sculpture: pre-register every hypothesis, gate champions against scrambled copies of the ciphertext, and auto-publish every failed run.",
+      "category": "05-autoresearch-and-science",
+      "ambition": "delusional",
+      "runtimes": [
+        "Claude Code",
+        "Autoresearch",
+        "Python"
+      ],
+      "channels": [
+        "github-dork",
+        "oss-forensics"
+      ],
+      "author": "Alexis Rondeau (`akaalias/k4`)",
+      "source_url": "https://github.com/akaalias/k4",
+      "prompt": "Attack an unsolved cryptanalysis target (CIA's Kryptos K4) with a zero-false-positive autoresearch loop:\n1. Pre-register ONE experiment hypothesis and cipher family/parameter space before running code.\n2. Execute the search against the frozen harness AND against scrambled null copies of the carved ciphertext.\n3. Anti-hallucination oracle: NO candidate plaintext can become champion unless it statistically beats the exact same search run on scrambled copies of the ciphertext (eliminating p-hacking and pareidolia).\n4. Keep or revert, and auto-publish every experiment — including every failure — to the live lab notebook, clue register, and bounded negative-result map.",
+      "verifier": "Scrambled-ciphertext null baseline (champion must beat identical search on scrambled copies) + pre-registered single-hypothesis log.",
+      "outcome": "Logged 198–222 public experiments across 12 cipher families and 16 pivots (`alexisrondeau.me/k4/`). Zero false-positive champions leaked past the scrambled-null oracle, producing a verifiable map of bounded negative results.",
+      "receipts": [
+        "https://github.com/akaalias/k4",
+        "https://alexisrondeau.me/k4/"
+      ],
+      "tags": [
+        "cryptanalysis",
+        "kryptos",
+        "negative-results",
+        "null-baseline",
+        "anti-hallucination"
+      ]
+    },
+    {
+      "id": "csinva-weight-space-programming-autoresearch",
+      "title": "Interpretable Weight-Space Programming (`iWSP`) — Autoresearch Agent Writes Neural Weights Directly",
+      "tagline": "No gradient descent allowed: an LLM autoresearch loop directly writes transparent transformer and brain-encoding model weights in code, guided solely by a single validation score.",
+      "category": "05-autoresearch-and-science",
+      "ambition": "delusional",
+      "runtimes": [
+        "Claude Opus",
+        "Autoresearch",
+        "Python"
+      ],
+      "channels": [
+        "github-dork",
+        "oss-forensics"
+      ],
+      "author": "Yash Mehta, Chandan Singh et al. (Microsoft Research · JHU · Columbia · NYU · arXiv:2611.18114)",
+      "source_url": "https://github.com/csinva/weight-space-programming-autoresearch",
+      "prompt": "Build an interpretable neural network by direct weight-space programming (ZERO gradient descent / training allowed):\n1. Target either an algorithmic/NLP task (transformer weights) or a neuroscience visual-cortex encoding dataset (recorded neural spiking responses to natural images).\n2. At each autoresearch iteration, write or revise explicit human-readable features and weight matrices directly in code.\n3. Receive ONLY a single scalar validation score on the held-out set (no gradients, no backprop).\n4. Keep the revision if validation score improves, revert otherwise, and log full prompts and run trajectories so every final weight is readable by design.",
+      "verifier": "Frozen held-out validation score (plus zero-shot Neuropixels transfer test in neuroscience) with gradient-based training strictly forbidden.",
+      "outcome": "160★ (`arXiv:2611.18114`). All 26 Opus runs reached 100% hidden-set accuracy on hand-written algorithmic transformers (addition, sorting, GCD); reached 87.3% on TREC NLP classification; and synthesized interpretable macaque visual-cortex encoding models that transferred zero-shot to Neuropixels.",
+      "receipts": [
+        "https://github.com/csinva/weight-space-programming-autoresearch",
+        "https://arxiv.org/abs/2611.18114"
+      ],
+      "tags": [
+        "weight-space-programming",
+        "interpretability",
+        "neuroscience",
+        "no-backprop",
+        "microsoft-research"
       ]
     }
   ]

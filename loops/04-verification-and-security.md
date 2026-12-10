@@ -2,7 +2,7 @@
 
 > Adversarial review loops, formal TLA+ golden-path locks, 24/7 security scanners, autonomous red-teaming, and stabilitymaxxing.
 
-**24 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**25 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -30,6 +30,7 @@
 - [Ratchet — Compile `CLAUDE.md` / `AGENTS.md` / `SKILL.md` Into Pre-Execution Hard Blocks](#ratchet-typecheck-agent-guardrails) — Stop hoping models remember markdown guidelines at hour 4: typecheck your agent rules into a ~4MB Rust gate that intercepts and blocks bad tool calls BEFORE they run.
 - [RELAI `agent-eval-loop` (`verdict`) — Build Evals From Real Traces & Benchmark Agents on Your Repo](#relai-verdict-agent-eval-loop) — Stop guessing whether Claude Code, Codex, or Antigravity is best for your repo: auto-generate evals from real coding sessions and run a continuous discover → eval → improve loop.
 - [REA Reverse Engineering Studio — Single MCP + Ghidra Autonomous Binary Analysis Loop](#morluto-rea-ghidra-re-loop) — Connect your coding agent to Ghidra + reverse-engineering MCP tools so it can inspect apps, games, and native binaries, prove how features work, and build clean-room equivalents.
+- [Cloudflare `security-audit-skill` v2 — 'A Harness Pretending to Be a Skill' (84k★)](#cloudflare-security-audit-skill-v2) — Unit-partitioned parallel security audit (~12 files/unit) with `advise.cjs --second-pass`, independent 1-per-10 FP verification, cross-unit pass, baseline-tracked CI diff review, and 6-phase sandboxed reproduction.
 
 ---
 
@@ -544,5 +545,33 @@ Connect your agent to REA MCP + Ghidra on an authorized target binary/app:
 - **Verifier / Stop Signal:** Binary address/decompilation evidence + clean-room input/output behavioral reproduction tests.
 - **Observed Outcome / Receipts:** Surfaced by our X `url:github.com` dork (3,946 likes, 5,569 bookmarks on `@0xDeniAi`'s breakdown): packages Ghidra + binary RE tools behind one agent-native MCP skill (`morluto/rea`).
 - **Primary Links:** [receipt 1](https://github.com/morluto/rea) · [receipt 2](https://x.com/0xDeniAi/status/2114847015091794206)
+
+---
+
+<a id="cloudflare-security-audit-skill-v2"></a>
+## Cloudflare `security-audit-skill` v2 — 'A Harness Pretending to Be a Skill' (84k★)
+
+*Unit-partitioned parallel security audit (~12 files/unit) with `advise.cjs --second-pass`, independent 1-per-10 FP verification, cross-unit pass, baseline-tracked CI diff review, and 6-phase sandboxed reproduction.*
+
+- **Author / Source:** Cloudflare Security AI Research (cloudflare/security-audit-skill) — [https://github.com/cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill)
+- **Ambition:** `production` · **Runtimes:** `Claude Code`, `Codex`, `OpenCode`, `Pi / oh-my-pi` · **Discovery Channels:** `company-blog`, `github-dork`
+
+```text
+Install `cloudflare/security-audit-skill` into your harness skills directory, then run:
+  security audit this codebase
+  security review of this branch against main
+  write a threat model file for this repository
+
+Execution contract (built from bugs Cloudflare found and missed internally):
+1. Pre-flight: run `node "$SKILL_DIR/advise.cjs" --repo <checkout>` (read-only, zero code execution) to estimate units, agent count, hours, and cost before spawning.
+2. Full unit review (`UNIT-REVIEW.md`): partition repo into ~12-file units and dispatch parallel read-only reviewers; re-audit the top-third riskiest units via `advise.cjs --second-pass` (two runs find different defects and merge cleanly).
+3. Independent second check: dispatch 1 fresh verifier agent per 10 findings to kill false positives, calibrate severity, and require concrete affected principal, resource, and attack path.
+4. Cross-unit pass: 7–9 agents resolve cross-file, dependency, lifecycle, and history questions; write `FINAL-REPORT.md`, SARIF, and `baseline.json`.
+5. CI diff review (`DIFF-REVIEW.md`): compare each PR against `baseline.json` so already-baselined defects never re-alert or block merges; escalate deep scopes to the 6-phase isolated hunter/critic/verifier sandbox workflow with `coverage-ledger.json`.
+```
+
+- **Verifier / Stop Signal:** Independent 1-per-10 second-check verifier + concrete trust-boundary attack-path requirement + `baseline.json` content-ID tracking + optional 6-phase sandboxed PoC reproduction.
+- **Observed Outcome / Receipts:** Open-sourced v2 on Dec 9, 2026 (84,105★ — most-starred security skill on GitHub). Full audit of a medium service runs in 1–2.5 hours for $17–$51 at medium effort; cross-harness verified on Claude Code (18–19 min), Codex (26 min), Pi/oh-my-pi (37 min), and OpenCode (36–40 min) on a 5-unit benchmark repo.
+- **Primary Links:** [receipt 1](https://github.com/cloudflare/security-audit-skill) · [receipt 2](https://blog.cloudflare.com/new-security-audit-skill/)
 
 ---
