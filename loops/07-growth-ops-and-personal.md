@@ -2,7 +2,7 @@
 
 > Loops beyond standard CRUD: autonomous SEO, stackable deal radars, machine hygiene, 3D visual critique, and hardware firmware/PCB loops.
 
-**15 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**17 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -21,6 +21,8 @@
 - [24×/Day Cold-Email & Ad-Creative Autoresearch Loop](#nick-saraev-cold-email-ad-autoresearch) — Adapt Karpathy's keep-or-revert loop (`orchestrator.py`) to live outbound & ad APIs so an agent tests new copy/campaigns hourly and hill-climbs reply & conversion rates.
 - [Token-Billionaire Operational Loops: PII Log Sweep, Runbooks → Code & Vibes Triage](#openai-beyond-code-ops-loops) — Once coding is delegated, point autonomous loops at the 'squishy' half of engineering: hunting PII leaks in prod logs, triaging pages, and turning ops runbooks into permanent code fixes.
 - [The '$100 Budget → Real Revenue' Autonomous Business Loop](#openclaw-100-dollar-autonomous-business) — Give an autonomous agent $100, market research tools, and a hard validation gate ($10 paid pre-orders before building) to stand up a profitable business.
+- [OpenROAD Autoresearch — Physical RTL-to-GDSII ASIC PPA Loop (Ibex RISC-V)](#openroad-autoresearch-ibex-asic) — Karpathy-style physical chip design loop optimizing SkyWater 130nm ASIC Power-Performance-Area with a scout-promote Global Routing filter.
+- [Nunchi Auto-ResearchTrading — 103-Experiment Autonomous Quant Backtest Loop](#nunchi-hyperliquid-autoresearch) — Apply Karpathy's single-file autoresearch loop to Hyperliquid perpetual futures strategies with locked historical data and zero human intervention.
 
 ---
 
@@ -329,5 +331,47 @@ Autonomous business validation loop (human acts strictly as payment/legal liaiso
 - **Verifier / Stop Signal:** Real Stripe/checkout paid deposits ($10 pre-orders) + monthly net profit ledger under $100 initial budget.
 - **Observed Outcome / Receipts:** 1.24M+ YouTube views; non-coder operator hit 600 paid $10 pre-orders ($6k) before building and reached $8,374 MRR (~$6k/mo net profit) in 13 days.
 - **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=l0Vqm0ZIySc)
+
+---
+
+<a id="openroad-autoresearch-ibex-asic"></a>
+## OpenROAD Autoresearch — Physical RTL-to-GDSII ASIC PPA Loop (Ibex RISC-V)
+
+*Karpathy-style physical chip design loop optimizing SkyWater 130nm ASIC Power-Performance-Area with a scout-promote Global Routing filter.*
+
+- **Author / Source:** maxjohannn (openroad-autoresearch-ibex) — [https://github.com/maxjohannn/openroad-autoresearch-ibex](https://github.com/maxjohannn/openroad-autoresearch-ibex)
+- **Ambition:** `delusional` · **Runtimes:** `Any Agent`, `Autoresearch` · **Discovery Channels:** `oss-forensics`
+
+```text
+Run a closed-loop OpenROAD RTL-to-GDSII design-space exploration on the 32-bit Ibex RISC-V CPU (SkyWater 130nm `sky130hd` PDK):
+1. Propose one physical-synthesis / floorplan / placement / clock-tree / routing knob change.
+2. Scout-Promote Acceleration: run fast Global Routing (`grt`) first to estimate congestion & timing feasibility; immediately abort hopeless candidates instead of burning full detailed-routing runs.
+3. For promising scouts, run full RTL-to-GDSII OpenROAD flow, extract PPA (Power, Performance, Area) and DRC violations, and keep only DRC-clean Pareto improvements in git.
+```
+
+- **Verifier / Stop Signal:** OpenROAD global-routing scout filter + full RTL-to-GDSII SkyWater 130nm PPA & DRC checks.
+- **Observed Outcome / Receipts:** Demonstrates scout-promote loop acceleration for real physical ASIC tape-out flows, skipping wasted full ORFS runs while tracking normalized all-history PPA progress.
+- **Primary Links:** [receipt 1](https://github.com/maxjohannn/openroad-autoresearch-ibex)
+
+---
+
+<a id="nunchi-hyperliquid-autoresearch"></a>
+## Nunchi Auto-ResearchTrading — 103-Experiment Autonomous Quant Backtest Loop
+
+*Apply Karpathy's single-file autoresearch loop to Hyperliquid perpetual futures strategies with locked historical data and zero human intervention.*
+
+- **Author / Source:** Nunchi Trade (Nunchi-trade/auto-researchtrading) — [https://github.com/Nunchi-trade/auto-researchtrading](https://github.com/Nunchi-trade/auto-researchtrading)
+- **Ambition:** `high` · **Runtimes:** `Claude Code`, `Any Agent`, `Autoresearch` · **Discovery Channels:** `oss-forensics`
+
+```text
+Run an autonomous quant strategy research loop against locked historical perpetual-futures data:
+- Keep `prepare.py` (data split, slippage, funding fees, out-of-sample walk-forward evaluator) strictly read-only.
+- Allow the agent to edit ONLY `strategy.py` (signals, regime filters, sizing, risk stops).
+- Every iteration: propose a concrete market-microstructure hypothesis → run walk-forward backtest → evaluate composite Sharpe / drawdown / log-wealth score → keep only improvements that survive out-of-sample checks, git-revert regressions, log every hypothesis in `results.tsv`.
+```
+
+- **Verifier / Stop Signal:** Read-only historical/walk-forward backtester with funding & slippage modeling + Sharpe/drawdown acceptance gate.
+- **Observed Outcome / Receipts:** 729★ open-source quant autoresearch repo demonstrating 103 consecutive autonomous trading strategy experiments on Hyperliquid perpetuals with zero human intervention.
+- **Primary Links:** [receipt 1](https://github.com/Nunchi-trade/auto-researchtrading)
 
 ---

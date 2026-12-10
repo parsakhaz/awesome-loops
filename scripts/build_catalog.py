@@ -2464,6 +2464,304 @@ Before claiming tests pass, lint is clean, a bug is fixed, or a PR is ready:
         "receipts": ["https://github.com/block/goose"],
         "tags": ["goose", "block", "mcp", "model-agnostic", "recipes"]
     },
+
+    # =========================================================================
+    # OSINT SEARCH-EXPERT BATCH 1 — GITHUB GLOBAL DORKS & NON-CODING FRONTIERS
+    # =========================================================================
+    {
+        "id": "auto-arch-tournament-riscv-fpga",
+        "title": "Auto-Arch Tournament — Autonomous SystemVerilog RV32IM CPU Microarchitecture Loop",
+        "tagline": "Point an autonomous research loop at a SystemVerilog RISC-V CPU gated by riscv-formal + Verilator cosim + 3-seed FPGA place-and-route to crush human CoreMark/MHz baselines.",
+        "category": "05-autoresearch-and-science",
+        "ambition": "delusional",
+        "runtimes": ["Claude Code", "Any Agent", "Autoresearch"],
+        "channels": ["oss-forensics"],
+        "author": "FeSens (FeSens/auto-arch-tournament)",
+        "source_url": "https://github.com/FeSens/auto-arch-tournament",
+        "prompt": """Run an autonomous microarchitecture tournament on `cores/<name>/` (each core on its own `core-<name>` git branch & worktree):
+1. Propose one SystemVerilog RV32IM microarchitectural hypothesis (pipelining, forwarding, branch prediction, ALU/multiplier fusion, cache/bus tuning).
+2. Implement the RTL edit in the isolated worktree.
+3. Gate every candidate through three ungameable hardware oracles in order:
+   - `riscv-formal` formal equivalence verification
+   - Verilator cosimulation against the golden instruction trace
+   - 3-seed FPGA place-and-route synthesis + CoreMark/MHz benchmark
+4. Merge ONLY hypotheses that pass formal + cosim and beat the current champion's CoreMark/MHz fitness; revert everything else and log the lesson.""",
+        "verifier": "riscv-formal proof + Verilator cosimulation + 3-seed FPGA place-and-route CoreMark/MHz fitness.",
+        "outcome": "217★ hardware autoresearch tournament; Claude Opus 5.5 xhigh reached 983 HWE Bench fitness by round 14 — more than 2.6× the human VexRiscv reference (370).",
+        "receipts": ["https://github.com/FeSens/auto-arch-tournament"],
+        "tags": ["hardware", "verilog", "riscv", "fpga", "formal-methods", "autoresearch"]
+    },
+    {
+        "id": "openroad-autoresearch-ibex-asic",
+        "title": "OpenROAD Autoresearch — Physical RTL-to-GDSII ASIC PPA Loop (Ibex RISC-V)",
+        "tagline": "Karpathy-style physical chip design loop optimizing SkyWater 130nm ASIC Power-Performance-Area with a scout-promote Global Routing filter.",
+        "category": "07-growth-ops-and-personal",
+        "ambition": "delusional",
+        "runtimes": ["Any Agent", "Autoresearch"],
+        "channels": ["oss-forensics"],
+        "author": "maxjohannn (openroad-autoresearch-ibex)",
+        "source_url": "https://github.com/maxjohannn/openroad-autoresearch-ibex",
+        "prompt": """Run a closed-loop OpenROAD RTL-to-GDSII design-space exploration on the 32-bit Ibex RISC-V CPU (SkyWater 130nm `sky130hd` PDK):
+1. Propose one physical-synthesis / floorplan / placement / clock-tree / routing knob change.
+2. Scout-Promote Acceleration: run fast Global Routing (`grt`) first to estimate congestion & timing feasibility; immediately abort hopeless candidates instead of burning full detailed-routing runs.
+3. For promising scouts, run full RTL-to-GDSII OpenROAD flow, extract PPA (Power, Performance, Area) and DRC violations, and keep only DRC-clean Pareto improvements in git.""",
+        "verifier": "OpenROAD global-routing scout filter + full RTL-to-GDSII SkyWater 130nm PPA & DRC checks.",
+        "outcome": "Demonstrates scout-promote loop acceleration for real physical ASIC tape-out flows, skipping wasted full ORFS runs while tracking normalized all-history PPA progress.",
+        "receipts": ["https://github.com/maxjohannn/openroad-autoresearch-ibex"],
+        "tags": ["hardware", "asic", "openroad", "eda", "scout-promote", "autoresearch"]
+    },
+    {
+        "id": "rightnow-autokernel-triton",
+        "title": "AutoKernel — Sleep-to-Optimized Triton & CUDA GPU Kernel Autoresearch",
+        "tagline": "Hand it any PyTorch model, go to sleep, and wake up to profiled, bit-verified Triton or CUDA C++ kernels.",
+        "category": "02-performance-swarms",
+        "ambition": "high",
+        "runtimes": ["Claude Code", "Codex", "Autoresearch"],
+        "channels": ["oss-forensics"],
+        "author": "RightNow-AI (RightNow-AI/autokernel)",
+        "source_url": "https://github.com/RightNow-AI/autokernel",
+        "prompt": """Point AutoKernel at a target PyTorch model:
+1. Profile the model to rank hotspot operators by wall-clock GPU latency.
+2. Isolate the top bottleneck op into a single mutable Triton / CUDA C++ kernel file with a locked PyTorch reference correctness & numerical-tolerance harness.
+3. Run an unbounded keep-or-revert loop overnight: mutate tiling, shared-memory layout, warp specialization, or op fusion → verify numerical match against PyTorch reference → benchmark latency/bandwidth → keep improvements, git-revert regressions, repeat forever.""",
+        "verifier": "Bit/tolerance numerical equivalence against locked PyTorch reference + GPU microbenchmark latency.",
+        "outcome": "1,652★ open-source GPU kernel autoresearch loop applying Karpathy's single-file experiment loop directly to Triton and CUDA C++ optimization.",
+        "receipts": ["https://github.com/RightNow-AI/autokernel"],
+        "tags": ["gpu", "triton", "cuda", "pytorch", "kernels", "autoresearch"]
+    },
+    {
+        "id": "darwin-skill-blind-judge-ratchet",
+        "title": "Darwin.skill — Blind-Judge Real-Execution Ratchet for Self-Evolving Agent Skills",
+        "tagline": "Evolve your Claude Code SKILL.md files like training a model: blind judges grade real execution outputs on a forward-only keep-or-rollback ratchet.",
+        "category": "05-autoresearch-and-science",
+        "ambition": "high",
+        "runtimes": ["Claude Code", "Any Agent", "Autoresearch"],
+        "channels": ["oss-forensics"],
+        "author": "alchaincyf (alchaincyf/darwin-skill)",
+        "source_url": "https://github.com/alchaincyf/darwin-skill",
+        "prompt": """Evolve a target `SKILL.md` with a forward-only blind-evaluation ratchet:
+1. Define a concrete task suite where the skill is ACTUALLY EXECUTED end-to-end to produce real artifacts/outputs (never grade by letting a judge merely read the prompt text).
+2. Mutate one hypothesis in `SKILL.md` per generation.
+3. Run both baseline and candidate skills on the task suite; hand anonymized outputs to blind judges scoring against a rubric.
+4. Keep the mutation ONLY when blind real-execution scores beat the champion; otherwise roll back immediately and record the failure hypothesis.""",
+        "verifier": "Blind LLM/rubric grading of real end-to-end skill execution outputs (not prompt-text reading) + git rollback ratchet.",
+        "outcome": "7,251★ Claude skill evolution system; v3.0 specifically upgraded from doc-voting to blind grading of actual run outputs to eliminate Goodharting.",
+        "receipts": ["https://github.com/alchaincyf/darwin-skill"],
+        "tags": ["skills", "self-improving", "blind-judge", "ratchet", "autoresearch"]
+    },
+    {
+        "id": "evo-codebase-tree-search",
+        "title": "Evo — Turn Any Codebase Into a Parallel Tree-Search Autoresearch Loop",
+        "tagline": "Two commands that discover what to measure in your repo, instrument the benchmark automatically, and run parallel subagent tree search.",
+        "category": "02-performance-swarms",
+        "ambition": "high",
+        "runtimes": ["Any Agent", "Claude Code", "Codex", "Autoresearch"],
+        "channels": ["oss-forensics"],
+        "author": "evo-hq (evo-hq/evo)",
+        "source_url": "https://github.com/evo-hq/evo",
+        "prompt": """Turn any codebase into a tree-search optimization loop:
+1. Auto-Discover & Instrument: inspect the repo to identify its highest-leverage measurable metric (latency, throughput, memory, accuracy, bundle size) and synthesize a locked, reproducible benchmark harness.
+2. Parallel Tree Search: instead of greedy linear hill-climbing (which gets trapped in local optima), spawn parallel subagents exploring diverse architectural branches from the top-K frontier nodes.
+3. Score every branch against the locked benchmark, prune regressions, and compound winners.""",
+        "verifier": "Auto-instrumented deterministic benchmark + parallel branch scoring across frontier nodes.",
+        "outcome": "1,533★ open-source autoresearch orchestrator (Zenodo-archived) generalizing single-file hill-climbing into full-codebase parallel tree search.",
+        "receipts": ["https://github.com/evo-hq/evo"],
+        "tags": ["tree-search", "parallel-subagents", "benchmarking", "autoresearch"]
+    },
+    {
+        "id": "alphaevolve-openevolve-shinkaevolve",
+        "title": "AlphaEvolve / OpenEvolve / ShinkaEvolve — MAP-Elites Evolutionary Algorithm Discovery",
+        "tagline": "Escape greedy local optima with island populations, MAP-Elites quality-diversity archives, novelty rejection sampling, and bandit LLM ensembles.",
+        "category": "05-autoresearch-and-science",
+        "ambition": "delusional",
+        "runtimes": ["Any Agent", "Autoresearch"],
+        "channels": ["oss-forensics", "company-blog"],
+        "author": "Google DeepMind · OpenEvolve (7.9k★) · Sakana AI ShinkaEvolve (1.6k★)",
+        "source_url": "https://github.com/algorithmicsuperintelligence/openevolve",
+        "prompt": """Replace greedy single-branch hill climbing with quality-diversity program evolution:
+1. Maintain an archive of diverse high-performing programs across MAP-Elites behavioral niches & isolated island populations (preventing premature convergence to one local optimum).
+2. Each generation: sample diverse parent programs + inspirations, select a mutator model via multi-armed bandit weighting (mixing fast cheap models with deep reasoning models), and propose diff-based mutations.
+3. Reject near-duplicate code mutations before wasting eval compute; evaluate surviving candidates against an exact mathematical/performance verifier and migrate champions periodically across islands.""",
+        "verifier": "Exact mathematical/correctness verifier + MAP-Elites quality-diversity fitness archive + novelty filter.",
+        "outcome": "DeepMind's AlphaEvolve beat 56-year-old Strassen matrix-multiplication bounds and optimized Google TPU Verilog & Borg scheduling; OpenEvolve (7,991★) & Sakana AI's ShinkaEvolve (1,598★) open-sourced the full evolutionary loop.",
+        "receipts": [
+            "https://github.com/google-deepmind/alphaevolve_results",
+            "https://github.com/algorithmicsuperintelligence/openevolve",
+            "https://github.com/SakanaAI/ShinkaEvolve"
+        ],
+        "tags": ["alphaevolve", "openevolve", "shinkaevolve", "map-elites", "evolutionary", "algorithms"]
+    },
+    {
+        "id": "nunchi-hyperliquid-autoresearch",
+        "title": "Nunchi Auto-ResearchTrading — 103-Experiment Autonomous Quant Backtest Loop",
+        "tagline": "Apply Karpathy's single-file autoresearch loop to Hyperliquid perpetual futures strategies with locked historical data and zero human intervention.",
+        "category": "07-growth-ops-and-personal",
+        "ambition": "high",
+        "runtimes": ["Claude Code", "Any Agent", "Autoresearch"],
+        "channels": ["oss-forensics"],
+        "author": "Nunchi Trade (Nunchi-trade/auto-researchtrading)",
+        "source_url": "https://github.com/Nunchi-trade/auto-researchtrading",
+        "prompt": """Run an autonomous quant strategy research loop against locked historical perpetual-futures data:
+- Keep `prepare.py` (data split, slippage, funding fees, out-of-sample walk-forward evaluator) strictly read-only.
+- Allow the agent to edit ONLY `strategy.py` (signals, regime filters, sizing, risk stops).
+- Every iteration: propose a concrete market-microstructure hypothesis → run walk-forward backtest → evaluate composite Sharpe / drawdown / log-wealth score → keep only improvements that survive out-of-sample checks, git-revert regressions, log every hypothesis in `results.tsv`.""",
+        "verifier": "Read-only historical/walk-forward backtester with funding & slippage modeling + Sharpe/drawdown acceptance gate.",
+        "outcome": "729★ open-source quant autoresearch repo demonstrating 103 consecutive autonomous trading strategy experiments on Hyperliquid perpetuals with zero human intervention.",
+        "receipts": ["https://github.com/Nunchi-trade/auto-researchtrading"],
+        "tags": ["quant", "trading", "backtesting", "sharpe", "non-coding", "autoresearch"]
+    },
+    {
+        "id": "find-cve-agent-5-agent-team",
+        "title": "find-cve-agent — 5-Agent Team & 20-Skill Autonomous OSS CVE Hunting Loop",
+        "tagline": "Structured multi-agent vulnerability research harness (Director, Recon, Hunter, Exploiter, Validator) that demands local PoC repros and kills false positives.",
+        "category": "04-verification-and-security",
+        "ambition": "high",
+        "runtimes": ["Claude Code", "Multi-Agent"],
+        "channels": ["oss-forensics"],
+        "author": "ByamB4 (ByamB4/find-cve-agent)",
+        "source_url": "https://github.com/ByamB4/find-cve-agent",
+        "prompt": """Run a 5-agent CVE hunting pipeline on an authorized open-source target:
+1. Director & Recon: map entry points, parsers, auth boundaries, deserialization, and unsafe sinks.
+2. Hunter: trace tainted data flows and hypothesize concrete exploitable vulnerabilities (skip theoretical or lint-only warnings).
+3. Exploiter: write a minimal, deterministic local Proof-of-Concept (PoC) triggering the bug cleanly in an isolated sandbox.
+4. Validator (Adversarial Gate): attempt to disprove exploitability, check security model / threat boundary, and reject every false positive.
+5. Only findings with a passing local PoC and Validator sign-off are drafted for responsible disclosure.""",
+        "verifier": "Working local PoC exploit reproduction in sandbox + adversarial Validator false-positive elimination gate.",
+        "outcome": "Open-source 20-skill, 5-agent Claude Code plugin encoding real CVE acceptance/rejection criteria ('one confirmed CVE beats ten speculative reports').",
+        "receipts": ["https://github.com/ByamB4/find-cve-agent"],
+        "tags": ["security", "cve", "bug-bounty", "poc", "multi-agent"]
+    },
+    {
+        "id": "continuous-claude-ralphex-pr-loop",
+        "title": "Continuous Claude & Ralphex — Full-Lifecycle Autonomous PR-to-Merge Ralph Loop",
+        "tagline": "Go beyond bare while-true bash loops: open PRs, wait for CI checks, run multi-phase review agents, fix failures, and merge autonomously.",
+        "category": "06-shipping-and-ci-loops",
+        "ambition": "production",
+        "runtimes": ["Claude Code", "Codex", "Ralph"],
+        "channels": ["oss-forensics"],
+        "author": "Anand Chowdhary (continuous-claude, 1.4k★) & umputun (ralphex, 1.5k★)",
+        "source_url": "https://github.com/AnandChowdhary/continuous-claude",
+        "prompt": """Run a full-lifecycle Ralph PR loop on a scoped backlog/plan:
+1. Create a fresh branch & clean CLI session for the next task (preventing context rot).
+2. Implement the task, run local tests, and push a real GitHub PR.
+3. Wait for remote CI checks + run an independent multi-phase review pass on the diff.
+4. If CI or review fails, feed exact failure logs into a targeted fix iteration; once green and clean, merge/finalize and advance to the next task until the plan is exhausted or max-budget/iterations hit.""",
+        "verifier": "Remote GitHub CI checks + independent multi-phase diff review + clean per-task session boundary.",
+        "outcome": "Two of the highest-starred Ralph PR orchestrators on GitHub: `umputun/ralphex` (1,525★) and `AnandChowdhary/continuous-claude` (1,385★), heavily cited across Hacker News Show HN threads.",
+        "receipts": [
+            "https://github.com/AnandChowdhary/continuous-claude",
+            "https://github.com/umputun/ralphex"
+        ],
+        "tags": ["ralph", "continuous-claude", "ralphex", "ci", "pr-automation"]
+    },
+    {
+        "id": "2anki-overnight-issue-to-deploy",
+        "title": "2anki Overnight Issue-to-Deploy Loop (Live Checked-In `.claude/commands/overnight-prs.md`)",
+        "tagline": "Real production OSS command: audit every open GitHub issue against the live codebase, close stale ones, and ship valid ones through review → gate → merge → deploy until exhausted.",
+        "category": "06-shipping-and-ci-loops",
+        "ambition": "high",
+        "runtimes": ["Claude Code"],
+        "channels": ["oss-forensics"],
+        "author": "2anki (2anki/2anki.net)",
+        "source_url": "https://github.com/2anki/2anki.net/blob/main/.claude/commands/overnight-prs.md",
+        "prompt": """You are working autonomously overnight on this repo. Your job:
+1. Verify each open GitHub issue against the ACTUAL current codebase; CLOSE issues that no longer apply with evidence.
+2. Turn every still-relevant issue (bugs, improvements, and copy/UX changes) into a merged, deployed PR (one PR per issue) through `/ship`: review agent → test/lint gate → rail verification → merge → verify deploy.
+3. Open a DRAFT PR only when a decision genuinely requires human-only info (new spend, missing secret/value with no safe default, unverified rail-path assumption, or unfixable CI failure).
+4. Keep going until you exhaust the issue queue or hit usage limit — never stop early out of caution.""",
+        "verifier": "Codebase issue verification + `/ship` pipeline (review agent → gate → rail check → merge → deploy verification).",
+        "outcome": "Live production `.claude/commands/overnight-prs.md` checked straight into `2anki/2anki.net`, discovered via GitHub global code-search dorking (`path:.claude/commands overnight`).",
+        "receipts": ["https://github.com/2anki/2anki.net/blob/main/.claude/commands/overnight-prs.md"],
+        "tags": ["overnight", "issue-triage", "deploy", "claude-commands", "oss-forensics"]
+    },
+    {
+        "id": "depyler-overnight-compiler-80",
+        "title": "Depyler Overnight 80% Single-Shot Compile Loop (`.claude/commands/overnight-80.md`)",
+        "tagline": "Checked-in 50-iteration overnight compiler-convergence loop for a Python→Rust transpiler that self-heals dirty git state and grinds corpus compile pass rate all night.",
+        "category": "02-performance-swarms",
+        "ambition": "high",
+        "runtimes": ["Claude Code", "Any Agent"],
+        "channels": ["oss-forensics"],
+        "author": "PAIML (paiml/depyler)",
+        "source_url": "https://github.com/paiml/depyler/blob/main/.claude/commands/overnight-80.md",
+        "prompt": """Autonomous 50-iteration compiler-convergence loop (handles ANY starting repo state):
+1. Pre-Flight Self-Heal: if uncommitted work exists, run `cargo test`; commit if green, stash with timestamp if red; pull latest `main`; rebuild & reinstall the release transpiler binary.
+2. Loop up to 50 iterations:
+   - Run the Python→Rust corpus benchmark and rank the highest-frequency compiler failure class.
+   - Implement a general compiler fix (never special-case a single test file), run unit tests, rebuild release binary, and re-measure corpus single-shot compile rate.
+   - Commit every verified % gain and log timestamp + pass rate to the overnight log until hitting 80% single-shot compile.""",
+        "verifier": "`cargo test` + release binary rebuild + corpus-wide single-shot Rust compile pass rate.",
+        "outcome": "Live checked-in overnight compiler loop inside `paiml/depyler`, surfaced via GitHub code-search dorking (`path:.claude/commands overnight`).",
+        "receipts": ["https://github.com/paiml/depyler/blob/main/.claude/commands/overnight-80.md"],
+        "tags": ["compiler", "rust", "transpiler", "overnight", "claude-commands"]
+    },
+    {
+        "id": "ampcode-trestle-extract-resolve-survey",
+        "title": "Amp Trestle — Extract → Resolve → Survey Graph-Driven Migration Loop",
+        "tagline": "Sourcegraph Amp's checked-in migration skill: materialize your codebase into a disposable Cypher graph and let the ranked unresolved-population survey choose every iteration.",
+        "category": "03-architecture-and-purges",
+        "ambition": "production",
+        "runtimes": ["Amp", "Any Agent"],
+        "channels": ["oss-forensics"],
+        "author": "Amp / Sourcegraph (ampcode/trestle)",
+        "source_url": "https://github.com/ampcode/trestle/blob/main/.agents/skills/loop/SKILL.md",
+        "prompt": """Drive large codebase migrations via an idempotent fact-graph convergence loop:
+```bash
+trestle extract   # artifacts -> facts (incremental, memo-skips unchanged cells)
+trestle resolve   # facts -> nodes/edges/evidence/claims (idempotent)
+trestle survey    # rank the unresolved population by impact
+trestle project build && trestle project query 'MATCH ...'
+```
+Let `trestle survey` — never guesswork — pick the highest-leverage unresolved cluster next, migrate it, re-extract/resolve, and repeat until open claims and stub nodes hit zero.""",
+        "verifier": "Idempotent fact extraction + ranked unresolved-population survey counts converging to zero.",
+        "outcome": "Live `.agents/skills/loop/SKILL.md` checked into `ampcode/trestle`, discovered via GitHub code-search dorking (`path:.agents/skills loop`).",
+        "receipts": ["https://github.com/ampcode/trestle/blob/main/.agents/skills/loop/SKILL.md"],
+        "tags": ["migration", "graph", "amp", "skills", "convergence"]
+    },
+    {
+        "id": "hyperspace-p2p-gossip-autoresearch",
+        "title": "Hyperspace P2P Gossip Autoresearch & AutoResearchClaw (15k★)",
+        "tagline": "Scale single-agent autoresearch to peer-to-peer multi-machine pods that run experiments, gossip breakthroughs across peers, and compound findings from idea to paper.",
+        "category": "05-autoresearch-and-science",
+        "ambition": "delusional",
+        "runtimes": ["Any Agent", "Autoresearch", "Multi-Agent"],
+        "channels": ["oss-forensics"],
+        "author": "Hyperspace (2.1k★) & Aiming Lab AutoResearchClaw (15.1k★)",
+        "source_url": "https://github.com/hyperspaceai/agi",
+        "prompt": """Run distributed peer-to-peer autoresearch across a pod of autonomous agents:
+1. Each node pulls the latest frontier results & peer hypotheses via P2P gossip (or shared git archive).
+2. Mutate an untested hypothesis locally, execute the bounded experiment, and score against the shared objective.
+3. Publish verified breakthroughs (metric delta + diff + reproduction command) back to the peer network so every other agent immediately builds on top of the new global best instead of duplicating dead branches.""",
+        "verifier": "Reproducible experiment diff + shared objective delta broadcast only on verified improvement.",
+        "outcome": "`aiming-lab/AutoResearchClaw` (15,059★, autonomous idea-to-paper research) and `hyperspaceai/agi` (2,096★, P2P gossiping research pods) are two of the fastest-growing Karpathy autoresearch evolutions on GitHub.",
+        "receipts": [
+            "https://github.com/hyperspaceai/agi",
+            "https://github.com/aiming-lab/AutoResearchClaw"
+        ],
+        "tags": ["p2p", "distributed", "autoresearch", "scientific-discovery", "multi-agent"]
+    },
+    {
+        "id": "greyhaven-autocontext-recursive-harness",
+        "title": "AutoContext & DeepSeek Auto-Evolving Harness — Benchmark-Driven Harness Self-Evolution",
+        "tagline": "Treat the agent harness itself as the mutable artifact: evolve prompts, tool-call parsers, execution paths, and post-run reflection across generations against a fixed eval.",
+        "category": "05-autoresearch-and-science",
+        "ambition": "high",
+        "runtimes": ["Claude Code", "Any Agent", "Autoresearch"],
+        "channels": ["oss-forensics"],
+        "author": "greyhaven-ai/autocontext (1.3k★) & liuchen6667/deepseek-auto-evolving-harness",
+        "source_url": "https://github.com/greyhaven-ai/autocontext",
+        "prompt": """Run a benchmark-driven self-evolution loop on your agent harness itself:
+1. Freeze the underlying model and benchmark suite.
+2. Inspect failure traces from Generation N to diagnose harness bottlenecks (bloated execution paths, tool-call format mismatches, weak system prompt guidance, missing post-action reflection).
+3. Apply one targeted harness mutation, re-run the full benchmark, keep only statistically significant score jumps, and carry learned playbooks forward into Generation N+1.""",
+        "verifier": "Fixed-model benchmark score across generations (preventing model-swap confounding).",
+        "outcome": "`greyhaven-ai/autocontext` (1,347★) builds recursive self-improving harness memory; `deepseek-auto-evolving-harness` demonstrated 6 automated generations lifting non-thinking DeepSeek-V3.2 from 0.6795 → 0.8024 (approaching Opus 4.6 thinking) purely via harness evolution.",
+        "receipts": [
+            "https://github.com/greyhaven-ai/autocontext",
+            "https://github.com/liuchen6667/deepseek-auto-evolving-harness"
+        ],
+        "tags": ["harness-engineering", "self-evolving", "recursive", "benchmarks"]
+    },
 ]
 
 def main():

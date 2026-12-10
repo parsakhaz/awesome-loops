@@ -2,7 +2,7 @@
 
 > Production-tested /goal, /loop, /schedule, Ralph, context-ablation, and unattended PR shipping/babysitting workflows.
 
-**33 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**35 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -39,6 +39,8 @@
 - [Airbnb's 3,500-File Per-File State-Machine Migration Loop (6 Weeks vs 1.5 Years)](#airbnb-3500-file-state-machine-migration) — Model massive migrations as a parallelizable per-file state machine (Refactor → Jest → Lint/TS → Done) with error-feedback retry loops and 40k–100k token rich context.
 - [Vercel Labs `ralph-loop-agent`: Programmable Outer/Inner Autonomy SDK](#vercel-ralph-loop-agent-sdk) — Embed Ralph loops directly in TypeScript/AI SDK apps with custom `verifyCompletion` evaluators, feedback injection, Vercel Sandboxes, Playwright, and Postgres.
 - [Block Goose — Model-Agnostic MCP Autonomous Recipe Loops](#block-goose-mcp-recipe-loop) — Package repeatable autonomous workflows as portable, model-agnostic YAML/Markdown recipes wired to local & enterprise MCP servers.
+- [Continuous Claude & Ralphex — Full-Lifecycle Autonomous PR-to-Merge Ralph Loop](#continuous-claude-ralphex-pr-loop) — Go beyond bare while-true bash loops: open PRs, wait for CI checks, run multi-phase review agents, fix failures, and merge autonomously.
+- [2anki Overnight Issue-to-Deploy Loop (Live Checked-In `.claude/commands/overnight-prs.md`)](#2anki-overnight-issue-to-deploy) — Real production OSS command: audit every open GitHub issue against the live codebase, close stale ones, and ship valid ones through review → gate → merge → deploy until exhausted.
 
 ---
 
@@ -729,5 +731,49 @@ Define a portable, model-agnostic Goose recipe:
 - **Verifier / Stop Signal:** Deterministic recipe step checks + portable execution across multiple model providers.
 - **Observed Outcome / Receipts:** Open-source flagship model-agnostic CLI agent by Block; proves loop recipes shouldn't be locked to a single model vendor.
 - **Primary Links:** [receipt 1](https://github.com/block/goose)
+
+---
+
+<a id="continuous-claude-ralphex-pr-loop"></a>
+## Continuous Claude & Ralphex — Full-Lifecycle Autonomous PR-to-Merge Ralph Loop
+
+*Go beyond bare while-true bash loops: open PRs, wait for CI checks, run multi-phase review agents, fix failures, and merge autonomously.*
+
+- **Author / Source:** Anand Chowdhary (continuous-claude, 1.4k★) & umputun (ralphex, 1.5k★) — [https://github.com/AnandChowdhary/continuous-claude](https://github.com/AnandChowdhary/continuous-claude)
+- **Ambition:** `production` · **Runtimes:** `Claude Code`, `Codex`, `Ralph` · **Discovery Channels:** `oss-forensics`
+
+```text
+Run a full-lifecycle Ralph PR loop on a scoped backlog/plan:
+1. Create a fresh branch & clean CLI session for the next task (preventing context rot).
+2. Implement the task, run local tests, and push a real GitHub PR.
+3. Wait for remote CI checks + run an independent multi-phase review pass on the diff.
+4. If CI or review fails, feed exact failure logs into a targeted fix iteration; once green and clean, merge/finalize and advance to the next task until the plan is exhausted or max-budget/iterations hit.
+```
+
+- **Verifier / Stop Signal:** Remote GitHub CI checks + independent multi-phase diff review + clean per-task session boundary.
+- **Observed Outcome / Receipts:** Two of the highest-starred Ralph PR orchestrators on GitHub: `umputun/ralphex` (1,525★) and `AnandChowdhary/continuous-claude` (1,385★), heavily cited across Hacker News Show HN threads.
+- **Primary Links:** [receipt 1](https://github.com/AnandChowdhary/continuous-claude) · [receipt 2](https://github.com/umputun/ralphex)
+
+---
+
+<a id="2anki-overnight-issue-to-deploy"></a>
+## 2anki Overnight Issue-to-Deploy Loop (Live Checked-In `.claude/commands/overnight-prs.md`)
+
+*Real production OSS command: audit every open GitHub issue against the live codebase, close stale ones, and ship valid ones through review → gate → merge → deploy until exhausted.*
+
+- **Author / Source:** 2anki (2anki/2anki.net) — [https://github.com/2anki/2anki.net/blob/main/.claude/commands/overnight-prs.md](https://github.com/2anki/2anki.net/blob/main/.claude/commands/overnight-prs.md)
+- **Ambition:** `high` · **Runtimes:** `Claude Code` · **Discovery Channels:** `oss-forensics`
+
+```text
+You are working autonomously overnight on this repo. Your job:
+1. Verify each open GitHub issue against the ACTUAL current codebase; CLOSE issues that no longer apply with evidence.
+2. Turn every still-relevant issue (bugs, improvements, and copy/UX changes) into a merged, deployed PR (one PR per issue) through `/ship`: review agent → test/lint gate → rail verification → merge → verify deploy.
+3. Open a DRAFT PR only when a decision genuinely requires human-only info (new spend, missing secret/value with no safe default, unverified rail-path assumption, or unfixable CI failure).
+4. Keep going until you exhaust the issue queue or hit usage limit — never stop early out of caution.
+```
+
+- **Verifier / Stop Signal:** Codebase issue verification + `/ship` pipeline (review agent → gate → rail check → merge → deploy verification).
+- **Observed Outcome / Receipts:** Live production `.claude/commands/overnight-prs.md` checked straight into `2anki/2anki.net`, discovered via GitHub global code-search dorking (`path:.claude/commands overnight`).
+- **Primary Links:** [receipt 1](https://github.com/2anki/2anki.net/blob/main/.claude/commands/overnight-prs.md)
 
 ---

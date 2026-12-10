@@ -2,7 +2,7 @@
 
 > Multi-hour autonomous optimization runs targeting wire bytes, binary size, cold start, SQL queries, async hot paths, and GPU/Metal kernels.
 
-**15 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**18 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -21,6 +21,9 @@
 - [Anthropic: Live-Traffic Python → Rust Migration Loop](#anthropic-messages-api-rust-migration) — How to loop on migrating a mission-critical production API when verifying edge-case parity is harder than writing the Rust code.
 - [Proof-of-Possibility Cross-Model Handoff Loop (Neon → Opus/Fable)](#proof-of-possibility-cross-model) — Let Gemini Neon go wild for hours to prove an 'impossible' speedup, then hand its diff to Claude Opus/Fable to re-engineer cleanly.
 - [Cloudflare `vinext` — Clean-Room Framework Reimplementation in 1 Week ($1,100)](#cloudflare-vinext-1100-framework-rewrite) — Use an upstream framework's public API & test suite as a machine-readable spec to clean-room reimplement Next.js on Vite across ~800 coding sessions.
+- [AutoKernel — Sleep-to-Optimized Triton & CUDA GPU Kernel Autoresearch](#rightnow-autokernel-triton) — Hand it any PyTorch model, go to sleep, and wake up to profiled, bit-verified Triton or CUDA C++ kernels.
+- [Evo — Turn Any Codebase Into a Parallel Tree-Search Autoresearch Loop](#evo-codebase-tree-search) — Two commands that discover what to measure in your repo, instrument the benchmark automatically, and run parallel subagent tree search.
+- [Depyler Overnight 80% Single-Shot Compile Loop (`.claude/commands/overnight-80.md`)](#depyler-overnight-compiler-80) — Checked-in 50-iteration overnight compiler-convergence loop for a Python→Rust transpiler that self-heals dirty git state and grinds corpus compile pass rate all night.
 
 ---
 
@@ -318,5 +321,70 @@ Phase 2 (Craftsman — Claude Opus / Fable):
 - **Verifier / Stop Signal:** Thousands of compatibility unit & integration tests + real upstream sample apps building and deploying cleanly.
 - **Observed Outcome / Receipts:** cloudflare/vinext (9,465★): built in ~1 week across ~800 AI coding sessions by 1 engineering director for ~$1,100 in tokens; faster builds, smaller bundles, native Workers deployment.
 - **Primary Links:** [receipt 1](https://github.com/cloudflare/vinext) · [receipt 2](https://blog.cloudflare.com/vinext/)
+
+---
+
+<a id="rightnow-autokernel-triton"></a>
+## AutoKernel — Sleep-to-Optimized Triton & CUDA GPU Kernel Autoresearch
+
+*Hand it any PyTorch model, go to sleep, and wake up to profiled, bit-verified Triton or CUDA C++ kernels.*
+
+- **Author / Source:** RightNow-AI (RightNow-AI/autokernel) — [https://github.com/RightNow-AI/autokernel](https://github.com/RightNow-AI/autokernel)
+- **Ambition:** `high` · **Runtimes:** `Claude Code`, `Codex`, `Autoresearch` · **Discovery Channels:** `oss-forensics`
+
+```text
+Point AutoKernel at a target PyTorch model:
+1. Profile the model to rank hotspot operators by wall-clock GPU latency.
+2. Isolate the top bottleneck op into a single mutable Triton / CUDA C++ kernel file with a locked PyTorch reference correctness & numerical-tolerance harness.
+3. Run an unbounded keep-or-revert loop overnight: mutate tiling, shared-memory layout, warp specialization, or op fusion → verify numerical match against PyTorch reference → benchmark latency/bandwidth → keep improvements, git-revert regressions, repeat forever.
+```
+
+- **Verifier / Stop Signal:** Bit/tolerance numerical equivalence against locked PyTorch reference + GPU microbenchmark latency.
+- **Observed Outcome / Receipts:** 1,652★ open-source GPU kernel autoresearch loop applying Karpathy's single-file experiment loop directly to Triton and CUDA C++ optimization.
+- **Primary Links:** [receipt 1](https://github.com/RightNow-AI/autokernel)
+
+---
+
+<a id="evo-codebase-tree-search"></a>
+## Evo — Turn Any Codebase Into a Parallel Tree-Search Autoresearch Loop
+
+*Two commands that discover what to measure in your repo, instrument the benchmark automatically, and run parallel subagent tree search.*
+
+- **Author / Source:** evo-hq (evo-hq/evo) — [https://github.com/evo-hq/evo](https://github.com/evo-hq/evo)
+- **Ambition:** `high` · **Runtimes:** `Any Agent`, `Claude Code`, `Codex`, `Autoresearch` · **Discovery Channels:** `oss-forensics`
+
+```text
+Turn any codebase into a tree-search optimization loop:
+1. Auto-Discover & Instrument: inspect the repo to identify its highest-leverage measurable metric (latency, throughput, memory, accuracy, bundle size) and synthesize a locked, reproducible benchmark harness.
+2. Parallel Tree Search: instead of greedy linear hill-climbing (which gets trapped in local optima), spawn parallel subagents exploring diverse architectural branches from the top-K frontier nodes.
+3. Score every branch against the locked benchmark, prune regressions, and compound winners.
+```
+
+- **Verifier / Stop Signal:** Auto-instrumented deterministic benchmark + parallel branch scoring across frontier nodes.
+- **Observed Outcome / Receipts:** 1,533★ open-source autoresearch orchestrator (Zenodo-archived) generalizing single-file hill-climbing into full-codebase parallel tree search.
+- **Primary Links:** [receipt 1](https://github.com/evo-hq/evo)
+
+---
+
+<a id="depyler-overnight-compiler-80"></a>
+## Depyler Overnight 80% Single-Shot Compile Loop (`.claude/commands/overnight-80.md`)
+
+*Checked-in 50-iteration overnight compiler-convergence loop for a Python→Rust transpiler that self-heals dirty git state and grinds corpus compile pass rate all night.*
+
+- **Author / Source:** PAIML (paiml/depyler) — [https://github.com/paiml/depyler/blob/main/.claude/commands/overnight-80.md](https://github.com/paiml/depyler/blob/main/.claude/commands/overnight-80.md)
+- **Ambition:** `high` · **Runtimes:** `Claude Code`, `Any Agent` · **Discovery Channels:** `oss-forensics`
+
+```text
+Autonomous 50-iteration compiler-convergence loop (handles ANY starting repo state):
+1. Pre-Flight Self-Heal: if uncommitted work exists, run `cargo test`; commit if green, stash with timestamp if red; pull latest `main`; rebuild & reinstall the release transpiler binary.
+2. Loop up to 50 iterations:
+   - Run the Python→Rust corpus benchmark and rank the highest-frequency compiler failure class.
+   - Implement a general compiler fix (never special-case a single test file), run unit tests, rebuild release binary, and re-measure corpus single-shot compile rate.
+   - Commit every verified % gain and log timestamp + pass rate to the overnight log until hitting 80% single-shot compile.
+```
+
+- **Verifier / Stop Signal:** `cargo test` + release binary rebuild + corpus-wide single-shot Rust compile pass rate.
+- **Observed Outcome / Receipts:** Live checked-in overnight compiler loop inside `paiml/depyler`, surfaced via GitHub code-search dorking (`path:.claude/commands overnight`).
+- **Primary Links:** [receipt 1](https://github.com/paiml/depyler/blob/main/.claude/commands/overnight-80.md)
 
 ---

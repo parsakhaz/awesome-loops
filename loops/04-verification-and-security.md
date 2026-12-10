@@ -2,7 +2,7 @@
 
 > Adversarial review loops, formal TLA+ golden-path locks, 24/7 security scanners, autonomous red-teaming, and stabilitymaxxing.
 
-**19 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**20 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -25,6 +25,7 @@
 - [The Iron Law: Verification Before Completion Gate](#obra-iron-law-verification-before-completion) — Zero completion claims without fresh, full command output read in the current turn — banishing 'should pass', stale runs, and agent self-delusion.
 - [Simon Willison's Red/Green Agentic TDD & Linear Walkthrough Loops](#simon-willison-agentic-tdd-and-walkthroughs) — Force red-before-green test discipline to stop agents skipping assertions, then generate interactive linear code walkthroughs to eliminate comprehension debt.
 - [Post-'Peak Harness' Loop Design: Runtime, Scoped Credentials & Cost Control](#spacexai-durable-harness-three-pillars) — Strip away brittle model-trick scaffolding (frontier models absorbed it) and invest harness engineering strictly in cloud runtimes, scoped secret isolation, and token/cache economics.
+- [find-cve-agent — 5-Agent Team & 20-Skill Autonomous OSS CVE Hunting Loop](#find-cve-agent-5-agent-team) — Structured multi-agent vulnerability research harness (Director, Recon, Hunter, Exploiter, Validator) that demands local PoC repros and kills false positives.
 
 ---
 
@@ -431,5 +432,28 @@ Audit your agent harness against the 3 durable pillars that models CANNOT absorb
 - **Verifier / Stop Signal:** Zero raw secrets in agent context + resilient resumable runtime + hard per-run cost/latency cap.
 - **Observed Outcome / Receipts:** 449k+ YouTube views ('Is the Agent Harness Dead?' at AI Engineer); clarifies where harness engineering yields lasting leverage vs wasted scaffolding.
 - **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=7Y4sbZgBdnc)
+
+---
+
+<a id="find-cve-agent-5-agent-team"></a>
+## find-cve-agent — 5-Agent Team & 20-Skill Autonomous OSS CVE Hunting Loop
+
+*Structured multi-agent vulnerability research harness (Director, Recon, Hunter, Exploiter, Validator) that demands local PoC repros and kills false positives.*
+
+- **Author / Source:** ByamB4 (ByamB4/find-cve-agent) — [https://github.com/ByamB4/find-cve-agent](https://github.com/ByamB4/find-cve-agent)
+- **Ambition:** `high` · **Runtimes:** `Claude Code`, `Multi-Agent` · **Discovery Channels:** `oss-forensics`
+
+```text
+Run a 5-agent CVE hunting pipeline on an authorized open-source target:
+1. Director & Recon: map entry points, parsers, auth boundaries, deserialization, and unsafe sinks.
+2. Hunter: trace tainted data flows and hypothesize concrete exploitable vulnerabilities (skip theoretical or lint-only warnings).
+3. Exploiter: write a minimal, deterministic local Proof-of-Concept (PoC) triggering the bug cleanly in an isolated sandbox.
+4. Validator (Adversarial Gate): attempt to disprove exploitability, check security model / threat boundary, and reject every false positive.
+5. Only findings with a passing local PoC and Validator sign-off are drafted for responsible disclosure.
+```
+
+- **Verifier / Stop Signal:** Working local PoC exploit reproduction in sandbox + adversarial Validator false-positive elimination gate.
+- **Observed Outcome / Receipts:** Open-source 20-skill, 5-agent Claude Code plugin encoding real CVE acceptance/rejection criteria ('one confirmed CVE beats ten speculative reports').
+- **Primary Links:** [receipt 1](https://github.com/ByamB4/find-cve-agent)
 
 ---

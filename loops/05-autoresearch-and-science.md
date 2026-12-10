@@ -2,7 +2,7 @@
 
 > Karpathy keep-or-revert loops, frontier physics & astronomy discovery prompts, multi-GPU lab swarms, and Lean math proving.
 
-**14 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**19 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -20,6 +20,11 @@
 - [Scientific Swarms: Vesuvius Scroll Ink & Airloom Genetic Aircraft](#vesuvius-and-airloom-scientific-swarms) — Combine genetic/evolutionary simulation loops with headless coding agents reading traces to break scientific bottlenecks.
 - [Stanford Meta-Harness: 10M-Token Raw-Trace Outer Optimization Loop](#stanford-meta-harness-raw-trace-loop) — Give an outer-loop coding agent filesystem access to raw harness source code + full execution traces (not scalar summaries) to bridge up to a 6× performance gap on the exact same model.
 - [Exo: OS-Split Recursive Self-Improving Harness (Protected Kernel + Evolvable Policy)](#exo-os-split-self-improving-harness) — Split your agent harness into an immutable mechanism kernel and an evolvable policy layer so the agent reads its own code and logs to rewrite its tools and prompts live.
+- [Auto-Arch Tournament — Autonomous SystemVerilog RV32IM CPU Microarchitecture Loop](#auto-arch-tournament-riscv-fpga) — Point an autonomous research loop at a SystemVerilog RISC-V CPU gated by riscv-formal + Verilator cosim + 3-seed FPGA place-and-route to crush human CoreMark/MHz baselines.
+- [Darwin.skill — Blind-Judge Real-Execution Ratchet for Self-Evolving Agent Skills](#darwin-skill-blind-judge-ratchet) — Evolve your Claude Code SKILL.md files like training a model: blind judges grade real execution outputs on a forward-only keep-or-rollback ratchet.
+- [AlphaEvolve / OpenEvolve / ShinkaEvolve — MAP-Elites Evolutionary Algorithm Discovery](#alphaevolve-openevolve-shinkaevolve) — Escape greedy local optima with island populations, MAP-Elites quality-diversity archives, novelty rejection sampling, and bandit LLM ensembles.
+- [Hyperspace P2P Gossip Autoresearch & AutoResearchClaw (15k★)](#hyperspace-p2p-gossip-autoresearch) — Scale single-agent autoresearch to peer-to-peer multi-machine pods that run experiments, gossip breakthroughs across peers, and compound findings from idea to paper.
+- [AutoContext & DeepSeek Auto-Evolving Harness — Benchmark-Driven Harness Self-Evolution](#greyhaven-autocontext-recursive-harness) — Treat the agent harness itself as the mutable artifact: evolve prompts, tool-call parsers, execution paths, and post-run reflection across generations against a fixed eval.
 
 ---
 
@@ -297,5 +302,115 @@ Expose the policy layer's own source code and runtime logs to the agent so it ca
 - **Verifier / Stop Signal:** Protected mechanism invariants untouched + rollback-safe policy regression suite.
 - **Observed Outcome / Receipts:** Featured on Latent Space ('Exo: Harnesses should see their own code and logs'); collapses offline optimization into safe online self-improvement.
 - **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=5lFD-34dhqE)
+
+---
+
+<a id="auto-arch-tournament-riscv-fpga"></a>
+## Auto-Arch Tournament — Autonomous SystemVerilog RV32IM CPU Microarchitecture Loop
+
+*Point an autonomous research loop at a SystemVerilog RISC-V CPU gated by riscv-formal + Verilator cosim + 3-seed FPGA place-and-route to crush human CoreMark/MHz baselines.*
+
+- **Author / Source:** FeSens (FeSens/auto-arch-tournament) — [https://github.com/FeSens/auto-arch-tournament](https://github.com/FeSens/auto-arch-tournament)
+- **Ambition:** `delusional` · **Runtimes:** `Claude Code`, `Any Agent`, `Autoresearch` · **Discovery Channels:** `oss-forensics`
+
+```text
+Run an autonomous microarchitecture tournament on `cores/<name>/` (each core on its own `core-<name>` git branch & worktree):
+1. Propose one SystemVerilog RV32IM microarchitectural hypothesis (pipelining, forwarding, branch prediction, ALU/multiplier fusion, cache/bus tuning).
+2. Implement the RTL edit in the isolated worktree.
+3. Gate every candidate through three ungameable hardware oracles in order:
+   - `riscv-formal` formal equivalence verification
+   - Verilator cosimulation against the golden instruction trace
+   - 3-seed FPGA place-and-route synthesis + CoreMark/MHz benchmark
+4. Merge ONLY hypotheses that pass formal + cosim and beat the current champion's CoreMark/MHz fitness; revert everything else and log the lesson.
+```
+
+- **Verifier / Stop Signal:** riscv-formal proof + Verilator cosimulation + 3-seed FPGA place-and-route CoreMark/MHz fitness.
+- **Observed Outcome / Receipts:** 217★ hardware autoresearch tournament; Claude Opus 5.5 xhigh reached 983 HWE Bench fitness by round 14 — more than 2.6× the human VexRiscv reference (370).
+- **Primary Links:** [receipt 1](https://github.com/FeSens/auto-arch-tournament)
+
+---
+
+<a id="darwin-skill-blind-judge-ratchet"></a>
+## Darwin.skill — Blind-Judge Real-Execution Ratchet for Self-Evolving Agent Skills
+
+*Evolve your Claude Code SKILL.md files like training a model: blind judges grade real execution outputs on a forward-only keep-or-rollback ratchet.*
+
+- **Author / Source:** alchaincyf (alchaincyf/darwin-skill) — [https://github.com/alchaincyf/darwin-skill](https://github.com/alchaincyf/darwin-skill)
+- **Ambition:** `high` · **Runtimes:** `Claude Code`, `Any Agent`, `Autoresearch` · **Discovery Channels:** `oss-forensics`
+
+```text
+Evolve a target `SKILL.md` with a forward-only blind-evaluation ratchet:
+1. Define a concrete task suite where the skill is ACTUALLY EXECUTED end-to-end to produce real artifacts/outputs (never grade by letting a judge merely read the prompt text).
+2. Mutate one hypothesis in `SKILL.md` per generation.
+3. Run both baseline and candidate skills on the task suite; hand anonymized outputs to blind judges scoring against a rubric.
+4. Keep the mutation ONLY when blind real-execution scores beat the champion; otherwise roll back immediately and record the failure hypothesis.
+```
+
+- **Verifier / Stop Signal:** Blind LLM/rubric grading of real end-to-end skill execution outputs (not prompt-text reading) + git rollback ratchet.
+- **Observed Outcome / Receipts:** 7,251★ Claude skill evolution system; v3.0 specifically upgraded from doc-voting to blind grading of actual run outputs to eliminate Goodharting.
+- **Primary Links:** [receipt 1](https://github.com/alchaincyf/darwin-skill)
+
+---
+
+<a id="alphaevolve-openevolve-shinkaevolve"></a>
+## AlphaEvolve / OpenEvolve / ShinkaEvolve — MAP-Elites Evolutionary Algorithm Discovery
+
+*Escape greedy local optima with island populations, MAP-Elites quality-diversity archives, novelty rejection sampling, and bandit LLM ensembles.*
+
+- **Author / Source:** Google DeepMind · OpenEvolve (7.9k★) · Sakana AI ShinkaEvolve (1.6k★) — [https://github.com/algorithmicsuperintelligence/openevolve](https://github.com/algorithmicsuperintelligence/openevolve)
+- **Ambition:** `delusional` · **Runtimes:** `Any Agent`, `Autoresearch` · **Discovery Channels:** `oss-forensics`, `company-blog`
+
+```text
+Replace greedy single-branch hill climbing with quality-diversity program evolution:
+1. Maintain an archive of diverse high-performing programs across MAP-Elites behavioral niches & isolated island populations (preventing premature convergence to one local optimum).
+2. Each generation: sample diverse parent programs + inspirations, select a mutator model via multi-armed bandit weighting (mixing fast cheap models with deep reasoning models), and propose diff-based mutations.
+3. Reject near-duplicate code mutations before wasting eval compute; evaluate surviving candidates against an exact mathematical/performance verifier and migrate champions periodically across islands.
+```
+
+- **Verifier / Stop Signal:** Exact mathematical/correctness verifier + MAP-Elites quality-diversity fitness archive + novelty filter.
+- **Observed Outcome / Receipts:** DeepMind's AlphaEvolve beat 56-year-old Strassen matrix-multiplication bounds and optimized Google TPU Verilog & Borg scheduling; OpenEvolve (7,991★) & Sakana AI's ShinkaEvolve (1,598★) open-sourced the full evolutionary loop.
+- **Primary Links:** [receipt 1](https://github.com/google-deepmind/alphaevolve_results) · [receipt 2](https://github.com/algorithmicsuperintelligence/openevolve) · [receipt 3](https://github.com/SakanaAI/ShinkaEvolve)
+
+---
+
+<a id="hyperspace-p2p-gossip-autoresearch"></a>
+## Hyperspace P2P Gossip Autoresearch & AutoResearchClaw (15k★)
+
+*Scale single-agent autoresearch to peer-to-peer multi-machine pods that run experiments, gossip breakthroughs across peers, and compound findings from idea to paper.*
+
+- **Author / Source:** Hyperspace (2.1k★) & Aiming Lab AutoResearchClaw (15.1k★) — [https://github.com/hyperspaceai/agi](https://github.com/hyperspaceai/agi)
+- **Ambition:** `delusional` · **Runtimes:** `Any Agent`, `Autoresearch`, `Multi-Agent` · **Discovery Channels:** `oss-forensics`
+
+```text
+Run distributed peer-to-peer autoresearch across a pod of autonomous agents:
+1. Each node pulls the latest frontier results & peer hypotheses via P2P gossip (or shared git archive).
+2. Mutate an untested hypothesis locally, execute the bounded experiment, and score against the shared objective.
+3. Publish verified breakthroughs (metric delta + diff + reproduction command) back to the peer network so every other agent immediately builds on top of the new global best instead of duplicating dead branches.
+```
+
+- **Verifier / Stop Signal:** Reproducible experiment diff + shared objective delta broadcast only on verified improvement.
+- **Observed Outcome / Receipts:** `aiming-lab/AutoResearchClaw` (15,059★, autonomous idea-to-paper research) and `hyperspaceai/agi` (2,096★, P2P gossiping research pods) are two of the fastest-growing Karpathy autoresearch evolutions on GitHub.
+- **Primary Links:** [receipt 1](https://github.com/hyperspaceai/agi) · [receipt 2](https://github.com/aiming-lab/AutoResearchClaw)
+
+---
+
+<a id="greyhaven-autocontext-recursive-harness"></a>
+## AutoContext & DeepSeek Auto-Evolving Harness — Benchmark-Driven Harness Self-Evolution
+
+*Treat the agent harness itself as the mutable artifact: evolve prompts, tool-call parsers, execution paths, and post-run reflection across generations against a fixed eval.*
+
+- **Author / Source:** greyhaven-ai/autocontext (1.3k★) & liuchen6667/deepseek-auto-evolving-harness — [https://github.com/greyhaven-ai/autocontext](https://github.com/greyhaven-ai/autocontext)
+- **Ambition:** `high` · **Runtimes:** `Claude Code`, `Any Agent`, `Autoresearch` · **Discovery Channels:** `oss-forensics`
+
+```text
+Run a benchmark-driven self-evolution loop on your agent harness itself:
+1. Freeze the underlying model and benchmark suite.
+2. Inspect failure traces from Generation N to diagnose harness bottlenecks (bloated execution paths, tool-call format mismatches, weak system prompt guidance, missing post-action reflection).
+3. Apply one targeted harness mutation, re-run the full benchmark, keep only statistically significant score jumps, and carry learned playbooks forward into Generation N+1.
+```
+
+- **Verifier / Stop Signal:** Fixed-model benchmark score across generations (preventing model-swap confounding).
+- **Observed Outcome / Receipts:** `greyhaven-ai/autocontext` (1,347★) builds recursive self-improving harness memory; `deepseek-auto-evolving-harness` demonstrated 6 automated generations lifting non-thinking DeepSeek-V3.2 from 0.6795 → 0.8024 (approaching Opus 4.6 thinking) purely via harness evolution.
+- **Primary Links:** [receipt 1](https://github.com/greyhaven-ai/autocontext) · [receipt 2](https://github.com/liuchen6667/deepseek-auto-evolving-harness)
 
 ---
