@@ -2,14 +2,15 @@
 
 # Awesome Loops
 
-**A curated, receipt-backed directory of ambitious, kick-off-and-walk-away AI loops** — spanning Gemini 4 Neon `/goal` swarms, Claude Code `/goal` · `/loop` · `/schedule`, Codex `/goal`, Ralph loops, Karpathy autoresearch, "delusional" god-tier mega-prompts, and real production harnesses from Anthropic, OpenAI, Stripe, Cursor, Ramp, Spotify, Shopify, and T3.
+**A curated, receipt-backed, self-updating directory of ambitious, kick-off-and-walk-away AI loops** — spanning Gemini 4 Neon `/goal` swarms, Claude Code `/goal` · `/loop` · `/schedule` · Cloud Routines, Codex `/goal`, Ralph loops, Karpathy autoresearch, "delusional" god-tier mega-prompts, and real production harnesses from Anthropic, OpenAI, Stripe, Cursor, Ramp, Spotify, Shopify, Cloudflare, StrongDM, and T3.
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 [![Interactive Site](https://img.shields.io/badge/Interactive_Directory-GitHub_Pages-4ee1b3?style=flat-square)](https://parsakhaz.github.io/awesome-loops/)
 [![Loops](https://img.shields.io/badge/Curated_Loops-154-7c9cff?style=flat-square)](catalog.json)
-[![License: MIT](https://img.shields.io/badge/License-MIT-f5b963?style=flat-square)](LICENSE)
+[![Auto-Updated](https://img.shields.io/badge/Pane_Loop-Every_3_Days-f5b963?style=flat-square)](meta/pane-loop-prompt.md)
+[![License: MIT](https://img.shields.io/badge/License-MIT-9aa6be?style=flat-square)](LICENSE)
 
-[**Browse Interactive Site →**](https://parsakhaz.github.io/awesome-loops/) · [**Meta-Loop (`loop-hunter`)**](meta/loop-hunter.md) · [**YouTube Scour (160 Videos)**](youtube/README.md) · [**Theo & T3 Loops**](theo/README.md) · [**Anthropic Loops**](companies/anthropic.md) · [**Industry & OSS Forensics**](companies/industry-and-oss.md) · [**Loop Anatomy**](patterns/anatomy-of-a-loop.md) · [**Methodology**](METHODOLOGY.md)
+[**Browse Interactive Site →**](https://parsakhaz.github.io/awesome-loops/) · [**Meta-Loop (`loop-hunter`)**](meta/loop-hunter.md) · [**3-Day Pane Loop**](meta/pane-loop-prompt.md) · [**YouTube Scour (160 Videos)**](youtube/README.md) · [**Theo & T3 Loops**](theo/README.md) · [**Anthropic Loops**](companies/anthropic.md) · [**Industry & OSS Forensics**](companies/industry-and-oss.md) · [**Loop Anatomy**](patterns/anatomy-of-a-loop.md) · [**Methodology**](METHODOLOGY.md)
 
 </div>
 
@@ -23,20 +24,43 @@
 
 ## Why This Directory Exists
 
-Most existing loop lists collect basic lint/test cron snippets. **`awesome-loops`** focuses on **high-leverage, ambitious loops that actually shipped** — every entry includes a **copy-paste prompt or contract**, a **concrete verifier / stop signal**, and **primary receipts** (PR numbers, measured speedups, benchmark tables, or published engineering reports).
+Most loop lists collect basic lint/test cron snippets. **`awesome-loops`** focuses strictly on **high-leverage, ambitious loops that actually shipped** — every entry includes a **copy-paste prompt or contract**, a **real convergence mechanism / stop signal**, and **primary receipts** (PR numbers, measured speedups, benchmark tables, silicon PPA/CoreMark results, or published engineering reports).
 
-Every loop is stored in [`catalog.json`](catalog.json), rendered into categorized Markdown under [`loops/`](loops/), and searchable with 1-click copy on the [**interactive GitHub Pages site**](https://parsakhaz.github.io/awesome-loops/).
+Every loop lives in [`catalog.json`](catalog.json), renders into categorized Markdown under [`loops/`](loops/), and is searchable with 1-click copy on the [**interactive GitHub Pages directory**](https://parsakhaz.github.io/awesome-loops/).
+
+---
+
+## Self-Updating via `loop-hunter` & Pane Loops
+
+This repository doesn't just catalog loops — **it runs its own recurring discovery loop** to stay fresh:
+
+1. **The OSINT Meta-Loop ([`meta/loop-hunter.md`](meta/loop-hunter.md)):** A model-agnostic, search-expert hunting strategy covering X advanced dorks (`min_faves:`, `url:github.com`, `quoted_tweet_id:`, `filter:images` screenshot OCR), YouTube "Up Next" graphs + description/comment/transcript mining, GitHub global code & PR forensics (`filename:program.md`, `path:.claude/commands`, `path:.agents/skills`), Google HN/Reddit/Substack dorks, and non-coding frontiers (silicon/ASIC, quant, robotics, security/CVE, science).
+2. **The Scheduled 3-Day Pane Loop ([`meta/pane-loop-prompt.md`](meta/pane-loop-prompt.md)):** Runs every 3 days at 9:00 AM (`0 9 */3 * *`) inside a fresh isolated git worktree via [Pane](https://runpane.com), hunting only what's new since the last tick in [`meta/discovery-ledger.tsv`](meta/discovery-ledger.tsv), opening a validated PR when genuine breakthroughs qualify, and pinging Approvals with a self-contained HTML run summary (staying quiet when nothing clears the taste bar).
+
+Want to run the same self-updating loop on your own fork with Pane?
+
+```bash
+runpane loops create \
+  --repo /path/to/awesome-loops \
+  --name awesome-loops-hunter \
+  --cron "0 9 */3 * *" \
+  --worktree-name "loop-awesome-loops" \
+  --tool-command 'agy --dangerously-skip-permissions --model gemini-4-neon-high -i "Read and follow meta/pane-loop-prompt.md for today'\''s scheduled 3-day awesome-loops OSINT hunt."' \
+  --yes --json
+```
+
+*(Works equally well with `--agent claude`, `--agent codex`, or `--agent cursor` + `--prompt-file meta/pane-loop-prompt.md`.)*
 
 ---
 
 ## Directory Map (154 Curated Loops)
 
-| Category | Count | What's Inside |
+| Category | Count | Highlights |
 |---|---:|---|
 | [**01 · Delusional & God-Tier Mega-Prompts**](loops/01-delusional-mega-prompts.md) | 11 | **`loop-hunter` OSINT Search-Expert Meta-Loop**, `@poteto` delusional manifesto, `@gabriel1` Master Prompt, `@hvnsen` $100M Finish-Line Orchestrator, `@infinterenders` Minimal Semantic Model, `@hooeem` Delusional Maxxing, Anthropic Fable 5.2 Ownership Unlock, `@alexalbert__`, `@anthonyriera`, Boris Cherny's elegance pass |
-| [**02 · Performance & Optimization Swarms**](loops/02-performance-swarms.md) | 22 | **Tobi Lütke's DGX Station Autoresearch (500 tok/s, 50% faster than vLLM)**, **50ms Polymarket HFT Loop (2ms median)**, **M2 Ultra 7× Metal Kernel Synthesis**, **AutoKernel Triton**, **Evo Tree-Search**, **Depyler Overnight 80% Compiler**, **wevm Uphill**, `[NBR]` Neon Byte Reduction (-69% to -77%), Cloudflare `vinext`, Theo 12h Mobile Swarm (-86%), `ts-rust`, Shopify Liquid `#2056` |
-| [**03 · Architecture, Simplification & Codebase Purges**](loops/03-architecture-and-purges.md) | 17 | **Amp Trestle Graph Migration Loop**, **Weekly Codebase Gardener**, `@steveruizok` Implicit State Machines + TLA+, Theo Thanos Snap v1 & v2 (-258k & -424k LOC), Boris Cherny 80% Blank-Slate Wipe, NVIDIA `nanolize`, `@mattpocockuk` Comment Ratchet & Deepening, `@pontusab` Dead-Weight Purge, `/untangle-codebase` |
-| [**04 · Verification, Formal Methods & Security Loops**](loops/04-verification-and-security.md) | 24 | **Tom Osman Canonical User-Story Spreadsheet QA (183 stories)**, **Ratchet Pre-Execution Rule Typechecker**, **RELAI `agent-eval-loop` (`verdict`)**, **`find-cve-agent` 5-Agent CVE Team**, **REA Ghidra Reverse-Engineering MCP**, StrongDM Dark Factory, LangChain Middleware (+13.7%), `obra/superpowers`, Simon Willison TDD, Anthropic Shadow-Traffic, Firefox & Glasswing |
+| [**02 · Performance & Optimization Swarms**](loops/02-performance-swarms.md) | 22 | **Tobi Lütke's DGX Station Autoresearch (500 tok/s, 50%+ faster than vLLM)**, **50ms Non-Colocated Polymarket HFT (2ms median)**, **M2 Ultra 7× Overnight Metal Kernels**, **AutoKernel Triton**, **Evo Tree-Search**, **Depyler Overnight 80% Compiler**, **wevm Uphill**, `[NBR]` Neon Byte Reduction (-69% to -77%), Cloudflare `vinext`, Theo 12h Mobile Swarm (-86%), `ts-rust`, Shopify Liquid `#2056` |
+| [**03 · Architecture, Simplification & Codebase Purges**](loops/03-architecture-and-purges.md) | 17 | **Amp Trestle Graph Migration Loop**, **Weekly Codebase Gardener**, `@steveruizok` Implicit State Machines + TLA+, Theo Thanos Snap v1 & v2 (-258k & -424k LOC), Boris Cherny 80% Blank-Slate Prompt Wipe, NVIDIA `nanolize`, `@mattpocockuk` Comment Ratchet & Deepening HTML Report, `@pontusab` Dead-Weight Purge, `/untangle-codebase` |
+| [**04 · Verification, Formal Methods & Security Loops**](loops/04-verification-and-security.md) | 24 | **Tom Osman Canonical User-Story Spreadsheet QA (183 stories)**, **Ratchet Pre-Execution Rule Typechecker**, **RELAI `agent-eval-loop` (`verdict`)**, **`find-cve-agent` 5-Agent CVE Team**, **REA Ghidra Reverse-Engineering MCP**, StrongDM Dark Factory, LangChain Middleware (+13.7%), `obra/superpowers`, Simon Willison TDD, Anthropic Shadow-Traffic, Firefox & Glasswing (10k+ vulns) |
 | [**05 · Autoresearch & Scientific Discovery Loops**](loops/05-autoresearch-and-science.md) | 23 | **Auto-Arch RV32IM FPGA CPU Tournament (983 vs 370 VexRiscv)**, **AlphaEvolve / OpenEvolve (8k★) / ShinkaEvolve**, **Darwin.skill v3 Blind-Judge Ratchet (7.2k★)**, **46h 89-Member Antigravity ML Swarm**, **Double-Loop Meta-Autoresearch (5×)**, **Game Autoresearch Bench**, **Autoresearch-MLX**, **Hyperspace P2P & AutoResearchClaw (15k★)**, **AutoContext**, Karpathy `autoresearch`, Stanford Meta-Harness, UC Berkeley Exo, Anthropic Dwarf Planet & Nine Loops |
 | [**06 · Shipping, CI & Daily Engineering Loops**](loops/06-shipping-and-ci-loops.md) | 38 | **Anthropic Cloud Routines + Stepping Out of the Loop (30k changes/day)**, **2anki Live Overnight Issue-to-Deploy**, **Self-Driving L1–L5 Bedtime `/goal`**, **5-Day Codex `/goal` Marathon**, **Continuous Claude & Ralphex**, Steve Yegge Gas Town & Beads, Airbnb 3.5k-File Migration, Mitchell Hashimoto, `obra/superpowers`, Vercel `ralph-loop-agent`, Block Goose, OpenAI Harness, Stripe Minions, Cursor FastRender, Ramp Inspect, Spotify Honk |
 | [**07 · Growth, Ops, Hardware & Wild Moonshots**](loops/07-growth-ops-and-personal.md) | 19 | **OpenROAD Ibex RISC-V Physical ASIC RTL-to-GDSII**, **Pollen Robotics Microduck Sim2Real RL (3k★)**, **Nunchi Hyperliquid 103-Exp Quant Loop**, **Ole Lehmann Marketing Skill Autoresearch (56%→92%)**, Nick Saraev 24×/Day Cold-Email, OpenClaw $100→$8.4k MRR, OpenAI PII-Sweep, Matt Pocock `/loop-me`, Theo 18h UI `council`, J-Link Firmware, Diode PCB |
@@ -54,20 +78,18 @@ Worked backwards directly from **`pingdotgg/t3code`** (52,000+ PRs), **`pingdotg
 
 ### 2. [Anthropic's Landmark Loops & Research](companies/anthropic.md)
 Full index across Anthropic's 2025–2026 research & engineering canon:
-- **Frontier Science**: *New Dwarf Planet Hidden in Public Data* (Dec 2026), *Yes, Claude Can Do Nine Loops*, *Black Hole Open Problems*, *Claude-Shaped Science (BootLoops)*, *Diode Computers Electronics PCB*.
-- **Long-Running Engineering**: *16 Parallel Claudes Building a 100k-LOC C Compiler*, *Effective Harnesses for Long-Running Agents*, *Harness Design for Long-Running Apps (Planner/Generator/Evaluator)*, *The Components of Agent Memory ("Dreaming")*, *Migrating Messages API to Rust*, *Parallel Bug-Hunter + Voting + Blocking Security PR Review* (16% → 54% substantive review), *Mozilla Firefox Security* & *Project Glasswing* (10k+ vulns), *Auto Mode*, *Managed Agents*, and the *Fable 5.2 Ownership Prompt Finding* (<10% → ~50% proactive cleanup).
+- **Frontier Science:** *New Dwarf Planet Hidden in Public Data* (Dec 2026), *Yes, Claude Can Do Nine Loops*, *Black Hole Open Problems*, *Claude-Shaped Science (BootLoops)*, *Diode Computers Electronics PCB*.
+- **Long-Running Engineering & Production Scale:** *Cloud Routines + Stepping Out of the Loop* (2,500 → **30,000+ changes/day**), *16 Parallel Claudes Building a 100k-LOC C Compiler*, *Effective Harnesses for Long-Running Agents*, *Planner/Generator/Evaluator*, *Agent Memory ("Dreaming")*, *Migrating Messages API to Rust*, *Parallel Bug-Hunter + Voting + Blocking Security PR Review* (16% → 54% substantive review), *Mozilla Firefox Security* & *Project Glasswing* (10k+ vulns), *Auto Mode*, *Managed Agents*, and the *Fable 5.2 Ownership Prompt Finding* (<10% → ~50% proactive cleanup).
 
 ### 3. [Industry & Large OSS Forensics](companies/industry-and-oss.md)
-Production loops with real receipts from **OpenAI** (Harness Engineering, 1M LOC), **Stripe** (Minions, Blueprints & Gru, 1,300+ PRs/week), **Cursor** (FastRender 3M LOC hierarchical swarm + Cloud Agents), **Ramp** (Inspect, ~75% of merged PRs), **Spotify** (Honk fleet migrations), **Shopify** (Liquid PR `#2056` + Rails security test oracle), **Google/DeepMind**, **Cloudflare**, **Augment**, **Factory**, **NVIDIA Labs** (`nanolize`), **Vercel Labs** (`deepsec`), and **OpenClaw**.
+Production loops with hard receipts from **OpenAI** (Harness Engineering, 1M LOC), **Stripe** (Minions, Blueprints & Gru, 1,300+ PRs/week), **Cursor** (FastRender 3M LOC hierarchical swarm + Cloud Agents), **Ramp** (Inspect, ~75% of merged PRs), **Spotify** (Honk fleet migrations), **Shopify** (Liquid PR `#2056` + Tobi Lütke's 500 tok/s DGX Station Rust/CUDA inference engine), **Cloudflare** (`vinext`), **StrongDM** (Dark Factory), **LangChain**, **Airbnb**, **Google/DeepMind** (AlphaEvolve), **NVIDIA Labs** (`nanolize`), **Vercel Labs**, **Block** (`goose`), and **OpenClaw**.
 
 ### 4. [Anatomy of a Loop & Failure Modes](patterns/anatomy-of-a-loop.md)
-The 7 canonical architectures, the 5 fatal failure modes with real cautionary receipts (OpenClaw $1.3M bill, GPUMode reward hacking, Replit prod DB wipe, `nx` `s1ngularity`, guest-mentality timidity), and a pre-flight checklist before walking away.
+The 7 canonical architectures, the **6 fatal failure modes** with real cautionary receipts (OpenClaw $1.3M bill, GPUMode reward hacking, Replit prod DB wipe, `nx` `s1ngularity`, guest-mentality timidity, and self-approval / unstoppable `/goal` loops), and a pre-flight checklist before walking away.
 
 ---
 
 ## Companion Directories & Related Awesome Lists
-
-This repo builds on and credits the broader loop-engineering ecosystem:
 
 - [**serenakeyitan/awesome-agent-loops**](https://github.com/serenakeyitan/awesome-agent-loops) — Copy-paste `/loop`, `/goal`, and `/schedule` commands sourced from X power users.
 - [**loops.elorm.xyz/loops**](https://loops.elorm.xyz/loops) — Searchable web catalog of 40+ structured loops for Claude Code, Cursor, and Codex.
@@ -83,8 +105,8 @@ This repo builds on and credits the broader loop-engineering ecosystem:
 
 ## How This Repo Was Built
 
-Read [**METHODOLOGY.md**](METHODOLOGY.md) for the complete breakdown of our 6-channel discovery and verification pipeline (Readwise `loops` baseline + 3 Grok/X sweeps across 258 sources + 18 Theo YouTube transcripts + `pingdotgg/t3code` & OSS PR forensics + Anthropic sitemap & company engineering blog crawl + synthesis of 7 existing directories).
+Read [**METHODOLOGY.md**](METHODOLOGY.md) and [**meta/loop-hunter.md**](meta/loop-hunter.md) for our complete OSINT discovery & verification pipeline (Readwise `loops` taste baseline + Grok/X sweeps + 8 surgical X advanced dorks & quote-tweet graphs + 160 YouTube videos, Up-Next graphs & comment mining + GitHub global code/repo & PR forensics + Anthropic sitemap & company engineering blogs + synthesis of 7 existing directories).
 
 ## Contributing & License
 
-Got a battle-tested loop with a concrete verifier and receipt? See [**CONTRIBUTING.md**](CONTRIBUTING.md). Licensed under [**MIT**](LICENSE).
+Got a battle-tested loop with a concrete convergence mechanism and primary receipt? See [**CONTRIBUTING.md**](CONTRIBUTING.md). Licensed under [**MIT**](LICENSE).
