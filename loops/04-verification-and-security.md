@@ -2,7 +2,7 @@
 
 > Adversarial review loops, formal TLA+ golden-path locks, 24/7 security scanners, autonomous red-teaming, and stabilitymaxxing.
 
-**19 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**24 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -25,6 +25,11 @@
 - [The Iron Law: Verification Before Completion Gate](#obra-iron-law-verification-before-completion) — Zero completion claims without fresh, full command output read in the current turn — banishing 'should pass', stale runs, and agent self-delusion.
 - [Simon Willison's Red/Green Agentic TDD & Linear Walkthrough Loops](#simon-willison-agentic-tdd-and-walkthroughs) — Force red-before-green test discipline to stop agents skipping assertions, then generate interactive linear code walkthroughs to eliminate comprehension debt.
 - [Post-'Peak Harness' Loop Design: Runtime, Scoped Credentials & Cost Control](#spacexai-durable-harness-three-pillars) — Strip away brittle model-trick scaffolding (frontier models absorbed it) and invest harness engineering strictly in cloud runtimes, scoped secret isolation, and token/cache economics.
+- [find-cve-agent — 5-Agent Team & 20-Skill Autonomous OSS CVE Hunting Loop](#find-cve-agent-5-agent-team) — Structured multi-agent vulnerability research harness (Director, Recon, Hunter, Exploiter, Validator) that demands local PoC repros and kills false positives.
+- [Canonical User-Story Spreadsheet QA & Fix Loop (Codex `/goal`)](#tomosman-canonical-user-story-qa-loop) — Auto-derive a user story for every feature from the codebase, track status in one canonical spreadsheet, test all of them, fix every logic/UX bug, and re-test post-fix.
+- [Ratchet — Compile `CLAUDE.md` / `AGENTS.md` / `SKILL.md` Into Pre-Execution Hard Blocks](#ratchet-typecheck-agent-guardrails) — Stop hoping models remember markdown guidelines at hour 4: typecheck your agent rules into a ~4MB Rust gate that intercepts and blocks bad tool calls BEFORE they run.
+- [RELAI `agent-eval-loop` (`verdict`) — Build Evals From Real Traces & Benchmark Agents on Your Repo](#relai-verdict-agent-eval-loop) — Stop guessing whether Claude Code, Codex, or Antigravity is best for your repo: auto-generate evals from real coding sessions and run a continuous discover → eval → improve loop.
+- [REA Reverse Engineering Studio — Single MCP + Ghidra Autonomous Binary Analysis Loop](#morluto-rea-ghidra-re-loop) — Connect your coding agent to Ghidra + reverse-engineering MCP tools so it can inspect apps, games, and native binaries, prove how features work, and build clean-room equivalents.
 
 ---
 
@@ -431,5 +436,113 @@ Audit your agent harness against the 3 durable pillars that models CANNOT absorb
 - **Verifier / Stop Signal:** Zero raw secrets in agent context + resilient resumable runtime + hard per-run cost/latency cap.
 - **Observed Outcome / Receipts:** 449k+ YouTube views ('Is the Agent Harness Dead?' at AI Engineer); clarifies where harness engineering yields lasting leverage vs wasted scaffolding.
 - **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=7Y4sbZgBdnc)
+
+---
+
+<a id="find-cve-agent-5-agent-team"></a>
+## find-cve-agent — 5-Agent Team & 20-Skill Autonomous OSS CVE Hunting Loop
+
+*Structured multi-agent vulnerability research harness (Director, Recon, Hunter, Exploiter, Validator) that demands local PoC repros and kills false positives.*
+
+- **Author / Source:** ByamB4 (ByamB4/find-cve-agent) — [https://github.com/ByamB4/find-cve-agent](https://github.com/ByamB4/find-cve-agent)
+- **Ambition:** `high` · **Runtimes:** `Claude Code`, `Multi-Agent` · **Discovery Channels:** `oss-forensics`
+
+```text
+Run a 5-agent CVE hunting pipeline on an authorized open-source target:
+1. Director & Recon: map entry points, parsers, auth boundaries, deserialization, and unsafe sinks.
+2. Hunter: trace tainted data flows and hypothesize concrete exploitable vulnerabilities (skip theoretical or lint-only warnings).
+3. Exploiter: write a minimal, deterministic local Proof-of-Concept (PoC) triggering the bug cleanly in an isolated sandbox.
+4. Validator (Adversarial Gate): attempt to disprove exploitability, check security model / threat boundary, and reject every false positive.
+5. Only findings with a passing local PoC and Validator sign-off are drafted for responsible disclosure.
+```
+
+- **Verifier / Stop Signal:** Working local PoC exploit reproduction in sandbox + adversarial Validator false-positive elimination gate.
+- **Observed Outcome / Receipts:** Open-source 20-skill, 5-agent Claude Code plugin encoding real CVE acceptance/rejection criteria ('one confirmed CVE beats ten speculative reports').
+- **Primary Links:** [receipt 1](https://github.com/ByamB4/find-cve-agent)
+
+---
+
+<a id="tomosman-canonical-user-story-qa-loop"></a>
+## Canonical User-Story Spreadsheet QA & Fix Loop (Codex `/goal`)
+
+*Auto-derive a user story for every feature from the codebase, track status in one canonical spreadsheet, test all of them, fix every logic/UX bug, and re-test post-fix.*
+
+- **Author / Source:** Tom Osman (@tomosman) — [https://x.com/tomosman/status/2068692611334893582](https://x.com/tomosman/status/2068692611334893582)
+- **Ambition:** `high` · **Runtimes:** `Codex`, `Claude Code`, `Any Agent` · **Discovery Channels:** `x-grok`
+
+```text
+/goal go over every single feature in this app, create a user story with expected behaviour based on the code, and keep a single canonical spreadsheet tracking every feature's status:
+- Phase 1: Enumerate every route & feature into the canonical user-story spreadsheet.
+- Phase 2: Switch loop to testing every user story end-to-end and documenting all errors.
+- Phase 3: Fix every logical error or UX error discovered.
+- Phase 4: Re-test every user behaviour again post-fix until the canonical spreadsheet is 100% passing.
+```
+
+- **Verifier / Stop Signal:** Single canonical user-story spreadsheet where every route/feature reaches Verified-Post-Fix status.
+- **Observed Outcome / Receipts:** Discovered via `filter:images` X dork (5,318 likes, 12,580 bookmarks): autonomously walked, tested, fixed, and re-verified 183 user stories across 105 app routes.
+- **Primary Links:** [receipt 1](https://x.com/tomosman/status/2068692611334893582)
+
+---
+
+<a id="ratchet-typecheck-agent-guardrails"></a>
+## Ratchet — Compile `CLAUDE.md` / `AGENTS.md` / `SKILL.md` Into Pre-Execution Hard Blocks
+
+*Stop hoping models remember markdown guidelines at hour 4: typecheck your agent rules into a ~4MB Rust gate that intercepts and blocks bad tool calls BEFORE they run.*
+
+- **Author / Source:** itsthecsguy (itsthecsguy/ratchet) — [https://github.com/itsthecsguy/ratchet](https://github.com/itsthecsguy/ratchet)
+- **Ambition:** `production` · **Runtimes:** `Claude Code`, `Codex`, `Any Agent` · **Discovery Channels:** `x-grok`, `oss-forensics`
+
+```text
+Upgrade soft markdown instructions into deterministic pre-execution loop guardrails:
+1. Audit your `CLAUDE.md`, `AGENTS.md`, and `SKILL.md` for every "NEVER do X" or "ALWAYS verify Y before Z" invariant.
+2. Compile those invariants into Ratchet deterministic policy rules hooked into your coding agent's pre-tool-call boundary.
+3. Whenever a long-running agent drifts and attempts a forbidden command or unverified write, Ratchet blocks the call deterministically and returns the exact corrective rule before damage occurs.
+```
+
+- **Verifier / Stop Signal:** Deterministic pre-tool-call Rust policy engine intercepting violations before execution.
+- **Observed Outcome / Receipts:** Discovered via X `url:github.com` dork (493★ Rust repo): closes the gap between probabilistic prompt rules and hard safety guarantees during unattended runs.
+- **Primary Links:** [receipt 1](https://github.com/itsthecsguy/ratchet) · [receipt 2](https://x.com/dahaozi130/status/2129006822153699473)
+
+---
+
+<a id="relai-verdict-agent-eval-loop"></a>
+## RELAI `agent-eval-loop` (`verdict`) — Build Evals From Real Traces & Benchmark Agents on Your Repo
+
+*Stop guessing whether Claude Code, Codex, or Antigravity is best for your repo: auto-generate evals from real coding sessions and run a continuous discover → eval → improve loop.*
+
+- **Author / Source:** Prof. Soheil Feizi & RELAI (relai-ai/agent-eval-loop) — [https://github.com/relai-ai/agent-eval-loop](https://github.com/relai-ai/agent-eval-loop)
+- **Ambition:** `production` · **Runtimes:** `Claude Code`, `Codex`, `Antigravity`, `Any Agent` · **Discovery Channels:** `x-grok`, `oss-forensics`
+
+```text
+Run the `discover → eval → improve → repeat` loop on your own codebase:
+1. `discover`: mine real coding traces, git history, and recurring bugs to map actual repo failure modes.
+2. `eval`: synthesize executable, repo-native eval tasks & graders (no synthetic toy benchmarks).
+3. `verdict` / `improve`: benchmark competing agents/models/harnesses head-to-head on your eval suite, keep only prompt/skill/harness changes that raise your repo's pass rate, and repeat.
+```
+
+- **Verifier / Stop Signal:** Trace-derived repo-native executable eval suite comparing agents/models/harnesses head-to-head.
+- **Observed Outcome / Receipts:** Discovered via X `url:github.com` dork (513 likes, 224★ repo): tested across 50 real tasks from 20 OSS repos, showing different agents/models win on different codebases — making repo-native eval loops essential.
+- **Primary Links:** [receipt 1](https://github.com/relai-ai/agent-eval-loop) · [receipt 2](https://x.com/FeiziSoheil/status/2130346920128479425)
+
+---
+
+<a id="morluto-rea-ghidra-re-loop"></a>
+## REA Reverse Engineering Studio — Single MCP + Ghidra Autonomous Binary Analysis Loop
+
+*Connect your coding agent to Ghidra + reverse-engineering MCP tools so it can inspect apps, games, and native binaries, prove how features work, and build clean-room equivalents.*
+
+- **Author / Source:** REA Tools (morluto/rea) — [https://github.com/morluto/rea](https://github.com/morluto/rea)
+- **Ambition:** `high` · **Runtimes:** `Claude Code`, `Codex`, `Any Agent` · **Discovery Channels:** `x-grok`, `oss-forensics`
+
+```text
+Connect your agent to REA MCP + Ghidra on an authorized target binary/app:
+1. Map entry points, symbols, strings, and dynamic call traces for the target feature.
+2. Decompile and cross-reference functions iteratively until you can explain the exact algorithm/protocol with concrete binary evidence (addresses, structs, state transitions).
+3. Verify understanding by writing a clean-room test harness reproducing observed behavior against inputs/outputs.
+```
+
+- **Verifier / Stop Signal:** Binary address/decompilation evidence + clean-room input/output behavioral reproduction tests.
+- **Observed Outcome / Receipts:** Surfaced by our X `url:github.com` dork (3,946 likes, 5,569 bookmarks on `@0xDeniAi`'s breakdown): packages Ghidra + binary RE tools behind one agent-native MCP skill (`morluto/rea`).
+- **Primary Links:** [receipt 1](https://github.com/morluto/rea) · [receipt 2](https://x.com/0xDeniAi/status/2114847015091794206)
 
 ---

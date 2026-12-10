@@ -2,7 +2,7 @@
   "name": "awesome-loops",
   "repository": "https://github.com/parsakhaz/awesome-loops",
   "updated_at": "2026-12-09",
-  "total_loops": 122,
+  "total_loops": 154,
   "categories": [
     {
       "id": "01-delusional-mega-prompts",
@@ -43,8 +43,8 @@
   "loops": [
     {
       "id": "meta-loop-hunter",
-      "title": "Loop Hunter — Model-Agnostic Strategy for Finding More Great Loops",
-      "tagline": "High-level, platform-by-platform hunting playbook (X/Grok replies & outcome signatures, YouTube transcripts, GitHub OSS PR forensics, company sitemaps, and cross-platform snowballing) for humans or any AI model to discover genuinely ambitious loops.",
+      "title": "Loop Hunter — OSINT & Search-Expert Strategy for Finding Great Loops",
+      "tagline": "Model-agnostic search-expert playbook combining X advanced dorks, screenshot-prompt vision reading, quote-tweet/reply graphs, YouTube Up-Next & comment mining, GitHub-wide code/gist dorks, and HN/Reddit/Substack Google dorks.",
       "category": "01-delusional-mega-prompts",
       "ambition": "delusional",
       "runtimes": [
@@ -62,9 +62,9 @@
       ],
       "author": "parsakhaz/awesome-loops (Meta-Loop)",
       "source_url": "https://github.com/parsakhaz/awesome-loops/blob/main/meta/loop-hunter.md",
-      "prompt": "Hunt for genuinely ambitious, mind-blowing AI loops — prompts, multi-hour goals, swarms, and autonomous systems someone can kick off and walk away from — and add only the highest-signal ones to this directory.\n\nINTENT & TASTE BAR (skip generic \"fix lint\" & prompt-engineering hype):\nLook for loops with (1) delusional ambition or ultra-dense framing, (2) real convergence mechanics (why it doesn't spin or hallucinate), (3) primary real-world receipts (PRs, hours run, % gains, vulns, discoveries, revenue), and (4) novelty vs our existing catalog.\n\nPLATFORM-BY-PLATFORM HUNTING STRATEGY (WHERE, HOW & WHY):\n1. X / Twitter + Grok (raw bleeding-edge sparks):\n   - Don't just search \"AI loops\". Mine REPLIES & QUOTE-TWEETS of viral builders (@poteto, @steveruizok, @PatrickToulme, @theo, @karpathy, @bcherny, @steipete, @tobi, @KingBootoshi, @mattpocockuk, @hvnsen).\n   - Search outcome signatures (\"ran for hours\", \"while I slept\", \"% faster\", \"/goal\", \"swarm\", \"keep or revert\").\n   - Run Grok in escalating waves: exclude everything already found, and seed it with 5–10 verbatim examples of your exact taste. Always fetch the original status URL verbatim.\n2. YouTube Transcripts & Talks (where builders leak real setups):\n   - Pull full transcripts (`yt-dlp`) from practitioner screen-shares (Theo, Matt Pocock, IndyDevDan, Geoffrey Huntley, Nick Saraev), engineering podcasts (AI Engineer, Latent Space, Pragmatic Engineer, Lenny, YC, No Priors), and lab channels (Claude, OpenAI DevDay, Stripe).\n   - Mine casual asides for PR numbers, skill repos, and model handoffs — then follow every trail directly to GitHub.\n3. Large OSS Repos (work backwards from Git histories):\n   - Scan high-velocity AI-native repos for campaign PR bursts (`[NBR]`, 15–50 PR days, huge negative-LOC test purges, benchmark tables) and inspect `AGENTS.md`, `CLAUDE.md`, `skills/`, `program.md`, `evals/`, and builder skill repos (`tstack`, `mattpocock/skills`, `superpowers`).\n4. Company Engineering Blogs (crawl sitemaps, not just trending feeds):\n   - Pull full `sitemap.xml` archives from Anthropic, OpenAI, DeepMind, Stripe, Cursor, Ramp, Cloudflare, Shopify, Spotify, LangChain, Airbnb, Block, plus solo builders (Hashimoto, Willison, Huntley) to catch quiet frontier gems.\n5. Cross-Platform Snowballing & Non-Coding Frontiers:\n   - Chain discoveries across platforms (Readwise → GitHub skill → YouTube transcript → PR receipt → X replies) and deliberately hunt non-CRUD domains with hard feedback signals (science, Lean math, GPU/Metal kernels, game decomp, security red-teaming, hardware PCB/J-Link, growth/revenue, personal ops).\n\nDocument each keep with the verbatim/faithful prompt, why it converges, real outcome, and primary URL; log dead trails in `meta/discovery-ledger.tsv` and push curated batches to a PR as you go.\n\nFull platform playbook & examples: meta/loop-hunter.md",
-      "verifier": "Every kept loop clears the human taste bar with a verbatim/faithful prompt, real convergence mechanism, primary source receipt URL, and novelty over `catalog.json` / `meta/discovery-ledger.tsv`.",
-      "outcome": "High-level, model-agnostic discovery strategy that uncovered 122+ verified loops across Readwise, X/Grok, 160 YouTube videos, OSS PR forensics, and company sitemaps — equally runnable by a human researcher or any AI model.",
+      "prompt": "Hunt like an elite OSINT / search expert for genuinely ambitious, mind-blowing AI loops — prompts, multi-hour goals, swarms, and autonomous systems someone can kick off and walk away from. Assume every great loop you miss costs thousands of dollars and thousands of hours.\n\nINTENT & TASTE BAR (skip generic \"fix lint\" & prompt-engineering fluff):\nLook for (1) delusional ambition or ultra-dense framing, (2) real convergence mechanics (why it doesn't spin or hallucinate), (3) primary real-world receipts (PRs, hours run, % gains, CVEs, discoveries, revenue), and (4) novelty vs `catalog.json`.\n\nSEARCH-EXPERT DORK & GRAPH PLAYBOOK:\n1. X / Twitter + Grok (Native Dorks + Graph + Screenshot OCR):\n   - Outcome + floor: (\"ran for\" OR \"while I slept\" OR \"overnight\") (\"/goal\" OR \"claude code\" OR \"codex\" OR \"neon\" OR \"swarm\") min_faves:50 -filter:replies\n   - Receipt-backed GitHub drops: (\"loop\" OR \"/goal\" OR \"autoresearch\" OR \"AGENTS.md\") url:github.com min_faves:30\n   - Screenshot-only prompts (huge blind spot of text search!): (\"woke up to\" OR \"ran overnight\" OR \"/goal\" OR \"prompt\") (\"claude\" OR \"neon\" OR \"codex\") filter:images min_faves:50 → read images with vision!\n   - Quote-tweet & reply graph: quoted_tweet_id:<id> and conversation_id:<id> min_faves:10 under viral seeds.\n   - Temporal slicing (`since:`/`until:`) + escalating Grok exclusion/taste-seeded waves.\n2. YouTube (Up-Next Recommendation Graph + Descriptions & Top Comments + Transcripts):\n   - Walk 1–2 hops of YouTube's \"Up Next\" sidebar from top seed videos to uncover small practitioner channels keyword search never ranks.\n   - Mine video descriptions & pinned/top comments first (zero 429s; packed with repos, gists, viewer loops), plus Google `site:youtube.com/watch` dorks and full transcripts.\n3. GitHub Global Code, Gist & PR Forensics:\n   - Code dorks: `filename:program.md \"keep or revert\"`, `filename:GOAL.md`, `path:.claude/commands`, `path:.agents/skills`, `filename:AGENTS.md (\"benchmark\" OR \"rollback\")`, plus `site:gist.github.com` dorks and merged PR burst analysis across high-velocity AI-native orgs.\n4. Google Advanced Dorks (HN, Reddit, Substacks, Sitemaps):\n   - `site:news.ycombinator.com`, `site:reddit.com/r/ClaudeAI` / `r/codex` / `r/LocalLLaMA`, `site:substack.com`, `site:lesswrong.com`, `site:arxiv.org`, `intitle:\"awesome\" \"loops\"`, and full `sitemap.xml` crawls of top AI lab & company eng blogs.\n5. Non-Coding Frontiers & 3-Way Snowballing:\n   - Hunt hard-oracle domains outside CRUD (security/CTF/bug-bounty, quant backtesting, hardware/RTL/FPGA/PCB, bio/physics/Lean 4, growth/revenue oracles, 24/7 personal ops). Pivot every hit 3 ways: author's other work, cited links/repos, and replies/comments. Stop a vector only after 3 consecutive refined queries hit saturation.\n\nFull OSINT playbook & examples: meta/loop-hunter.md",
+      "verifier": "Every kept loop clears the human taste bar with a verbatim/faithful prompt, real convergence mechanism, primary source receipt URL, and logged dork/query lineage in `meta/discovery-ledger.tsv`.",
+      "outcome": "Search-expert, model-agnostic discovery strategy combining X/GitHub/Google dorks, screenshot vision reading, YouTube Up-Next & comment graphs, and cross-platform snowballing — runnable by a human or any AI model.",
       "receipts": [
         "https://github.com/parsakhaz/awesome-loops/blob/main/meta/loop-hunter.md",
         "https://github.com/parsakhaz/awesome-loops/blob/main/meta/discovery-ledger.tsv"
@@ -73,6 +73,7 @@
         "meta-loop",
         "model-agnostic",
         "loop-hunter",
+        "osint-dorks",
         "discovery-strategy",
         "youtube",
         "oss-forensics"
@@ -3583,6 +3584,989 @@
         "mcp",
         "model-agnostic",
         "recipes"
+      ]
+    },
+    {
+      "id": "auto-arch-tournament-riscv-fpga",
+      "title": "Auto-Arch Tournament — Autonomous SystemVerilog RV32IM CPU Microarchitecture Loop",
+      "tagline": "Point an autonomous research loop at a SystemVerilog RISC-V CPU gated by riscv-formal + Verilator cosim + 3-seed FPGA place-and-route to crush human CoreMark/MHz baselines.",
+      "category": "05-autoresearch-and-science",
+      "ambition": "delusional",
+      "runtimes": [
+        "Claude Code",
+        "Any Agent",
+        "Autoresearch"
+      ],
+      "channels": [
+        "oss-forensics"
+      ],
+      "author": "FeSens (FeSens/auto-arch-tournament)",
+      "source_url": "https://github.com/FeSens/auto-arch-tournament",
+      "prompt": "Run an autonomous microarchitecture tournament on `cores/<name>/` (each core on its own `core-<name>` git branch & worktree):\n1. Propose one SystemVerilog RV32IM microarchitectural hypothesis (pipelining, forwarding, branch prediction, ALU/multiplier fusion, cache/bus tuning).\n2. Implement the RTL edit in the isolated worktree.\n3. Gate every candidate through three ungameable hardware oracles in order:\n   - `riscv-formal` formal equivalence verification\n   - Verilator cosimulation against the golden instruction trace\n   - 3-seed FPGA place-and-route synthesis + CoreMark/MHz benchmark\n4. Merge ONLY hypotheses that pass formal + cosim and beat the current champion's CoreMark/MHz fitness; revert everything else and log the lesson.",
+      "verifier": "riscv-formal proof + Verilator cosimulation + 3-seed FPGA place-and-route CoreMark/MHz fitness.",
+      "outcome": "217★ hardware autoresearch tournament; Claude Opus 5.5 xhigh reached 983 HWE Bench fitness by round 14 — more than 2.6× the human VexRiscv reference (370).",
+      "receipts": [
+        "https://github.com/FeSens/auto-arch-tournament"
+      ],
+      "tags": [
+        "hardware",
+        "verilog",
+        "riscv",
+        "fpga",
+        "formal-methods",
+        "autoresearch"
+      ]
+    },
+    {
+      "id": "openroad-autoresearch-ibex-asic",
+      "title": "OpenROAD Autoresearch — Physical RTL-to-GDSII ASIC PPA Loop (Ibex RISC-V)",
+      "tagline": "Karpathy-style physical chip design loop optimizing SkyWater 130nm ASIC Power-Performance-Area with a scout-promote Global Routing filter.",
+      "category": "07-growth-ops-and-personal",
+      "ambition": "delusional",
+      "runtimes": [
+        "Any Agent",
+        "Autoresearch"
+      ],
+      "channels": [
+        "oss-forensics"
+      ],
+      "author": "maxjohannn (openroad-autoresearch-ibex)",
+      "source_url": "https://github.com/maxjohannn/openroad-autoresearch-ibex",
+      "prompt": "Run a closed-loop OpenROAD RTL-to-GDSII design-space exploration on the 32-bit Ibex RISC-V CPU (SkyWater 130nm `sky130hd` PDK):\n1. Propose one physical-synthesis / floorplan / placement / clock-tree / routing knob change.\n2. Scout-Promote Acceleration: run fast Global Routing (`grt`) first to estimate congestion & timing feasibility; immediately abort hopeless candidates instead of burning full detailed-routing runs.\n3. For promising scouts, run full RTL-to-GDSII OpenROAD flow, extract PPA (Power, Performance, Area) and DRC violations, and keep only DRC-clean Pareto improvements in git.",
+      "verifier": "OpenROAD global-routing scout filter + full RTL-to-GDSII SkyWater 130nm PPA & DRC checks.",
+      "outcome": "Demonstrates scout-promote loop acceleration for real physical ASIC tape-out flows, skipping wasted full ORFS runs while tracking normalized all-history PPA progress.",
+      "receipts": [
+        "https://github.com/maxjohannn/openroad-autoresearch-ibex"
+      ],
+      "tags": [
+        "hardware",
+        "asic",
+        "openroad",
+        "eda",
+        "scout-promote",
+        "autoresearch"
+      ]
+    },
+    {
+      "id": "rightnow-autokernel-triton",
+      "title": "AutoKernel — Sleep-to-Optimized Triton & CUDA GPU Kernel Autoresearch",
+      "tagline": "Hand it any PyTorch model, go to sleep, and wake up to profiled, bit-verified Triton or CUDA C++ kernels.",
+      "category": "02-performance-swarms",
+      "ambition": "high",
+      "runtimes": [
+        "Claude Code",
+        "Codex",
+        "Autoresearch"
+      ],
+      "channels": [
+        "oss-forensics"
+      ],
+      "author": "RightNow-AI (RightNow-AI/autokernel)",
+      "source_url": "https://github.com/RightNow-AI/autokernel",
+      "prompt": "Point AutoKernel at a target PyTorch model:\n1. Profile the model to rank hotspot operators by wall-clock GPU latency.\n2. Isolate the top bottleneck op into a single mutable Triton / CUDA C++ kernel file with a locked PyTorch reference correctness & numerical-tolerance harness.\n3. Run an unbounded keep-or-revert loop overnight: mutate tiling, shared-memory layout, warp specialization, or op fusion → verify numerical match against PyTorch reference → benchmark latency/bandwidth → keep improvements, git-revert regressions, repeat forever.",
+      "verifier": "Bit/tolerance numerical equivalence against locked PyTorch reference + GPU microbenchmark latency.",
+      "outcome": "1,652★ open-source GPU kernel autoresearch loop applying Karpathy's single-file experiment loop directly to Triton and CUDA C++ optimization.",
+      "receipts": [
+        "https://github.com/RightNow-AI/autokernel"
+      ],
+      "tags": [
+        "gpu",
+        "triton",
+        "cuda",
+        "pytorch",
+        "kernels",
+        "autoresearch"
+      ]
+    },
+    {
+      "id": "darwin-skill-blind-judge-ratchet",
+      "title": "Darwin.skill — Blind-Judge Real-Execution Ratchet for Self-Evolving Agent Skills",
+      "tagline": "Evolve your Claude Code SKILL.md files like training a model: blind judges grade real execution outputs on a forward-only keep-or-rollback ratchet.",
+      "category": "05-autoresearch-and-science",
+      "ambition": "high",
+      "runtimes": [
+        "Claude Code",
+        "Any Agent",
+        "Autoresearch"
+      ],
+      "channels": [
+        "oss-forensics"
+      ],
+      "author": "alchaincyf (alchaincyf/darwin-skill)",
+      "source_url": "https://github.com/alchaincyf/darwin-skill",
+      "prompt": "Evolve a target `SKILL.md` with a forward-only blind-evaluation ratchet:\n1. Define a concrete task suite where the skill is ACTUALLY EXECUTED end-to-end to produce real artifacts/outputs (never grade by letting a judge merely read the prompt text).\n2. Mutate one hypothesis in `SKILL.md` per generation.\n3. Run both baseline and candidate skills on the task suite; hand anonymized outputs to blind judges scoring against a rubric.\n4. Keep the mutation ONLY when blind real-execution scores beat the champion; otherwise roll back immediately and record the failure hypothesis.",
+      "verifier": "Blind LLM/rubric grading of real end-to-end skill execution outputs (not prompt-text reading) + git rollback ratchet.",
+      "outcome": "7,251★ Claude skill evolution system; v3.0 specifically upgraded from doc-voting to blind grading of actual run outputs to eliminate Goodharting.",
+      "receipts": [
+        "https://github.com/alchaincyf/darwin-skill"
+      ],
+      "tags": [
+        "skills",
+        "self-improving",
+        "blind-judge",
+        "ratchet",
+        "autoresearch"
+      ]
+    },
+    {
+      "id": "evo-codebase-tree-search",
+      "title": "Evo — Turn Any Codebase Into a Parallel Tree-Search Autoresearch Loop",
+      "tagline": "Two commands that discover what to measure in your repo, instrument the benchmark automatically, and run parallel subagent tree search.",
+      "category": "02-performance-swarms",
+      "ambition": "high",
+      "runtimes": [
+        "Any Agent",
+        "Claude Code",
+        "Codex",
+        "Autoresearch"
+      ],
+      "channels": [
+        "oss-forensics"
+      ],
+      "author": "evo-hq (evo-hq/evo)",
+      "source_url": "https://github.com/evo-hq/evo",
+      "prompt": "Turn any codebase into a tree-search optimization loop:\n1. Auto-Discover & Instrument: inspect the repo to identify its highest-leverage measurable metric (latency, throughput, memory, accuracy, bundle size) and synthesize a locked, reproducible benchmark harness.\n2. Parallel Tree Search: instead of greedy linear hill-climbing (which gets trapped in local optima), spawn parallel subagents exploring diverse architectural branches from the top-K frontier nodes.\n3. Score every branch against the locked benchmark, prune regressions, and compound winners.",
+      "verifier": "Auto-instrumented deterministic benchmark + parallel branch scoring across frontier nodes.",
+      "outcome": "1,533★ open-source autoresearch orchestrator (Zenodo-archived) generalizing single-file hill-climbing into full-codebase parallel tree search.",
+      "receipts": [
+        "https://github.com/evo-hq/evo"
+      ],
+      "tags": [
+        "tree-search",
+        "parallel-subagents",
+        "benchmarking",
+        "autoresearch"
+      ]
+    },
+    {
+      "id": "alphaevolve-openevolve-shinkaevolve",
+      "title": "AlphaEvolve / OpenEvolve / ShinkaEvolve — MAP-Elites Evolutionary Algorithm Discovery",
+      "tagline": "Escape greedy local optima with island populations, MAP-Elites quality-diversity archives, novelty rejection sampling, and bandit LLM ensembles.",
+      "category": "05-autoresearch-and-science",
+      "ambition": "delusional",
+      "runtimes": [
+        "Any Agent",
+        "Autoresearch"
+      ],
+      "channels": [
+        "oss-forensics",
+        "company-blog"
+      ],
+      "author": "Google DeepMind · OpenEvolve (7.9k★) · Sakana AI ShinkaEvolve (1.6k★)",
+      "source_url": "https://github.com/algorithmicsuperintelligence/openevolve",
+      "prompt": "Replace greedy single-branch hill climbing with quality-diversity program evolution:\n1. Maintain an archive of diverse high-performing programs across MAP-Elites behavioral niches & isolated island populations (preventing premature convergence to one local optimum).\n2. Each generation: sample diverse parent programs + inspirations, select a mutator model via multi-armed bandit weighting (mixing fast cheap models with deep reasoning models), and propose diff-based mutations.\n3. Reject near-duplicate code mutations before wasting eval compute; evaluate surviving candidates against an exact mathematical/performance verifier and migrate champions periodically across islands.",
+      "verifier": "Exact mathematical/correctness verifier + MAP-Elites quality-diversity fitness archive + novelty filter.",
+      "outcome": "DeepMind's AlphaEvolve beat 56-year-old Strassen matrix-multiplication bounds and optimized Google TPU Verilog & Borg scheduling; OpenEvolve (7,991★) & Sakana AI's ShinkaEvolve (1,598★) open-sourced the full evolutionary loop.",
+      "receipts": [
+        "https://github.com/google-deepmind/alphaevolve_results",
+        "https://github.com/algorithmicsuperintelligence/openevolve",
+        "https://github.com/SakanaAI/ShinkaEvolve"
+      ],
+      "tags": [
+        "alphaevolve",
+        "openevolve",
+        "shinkaevolve",
+        "map-elites",
+        "evolutionary",
+        "algorithms"
+      ]
+    },
+    {
+      "id": "nunchi-hyperliquid-autoresearch",
+      "title": "Nunchi Auto-ResearchTrading — 103-Experiment Autonomous Quant Backtest Loop",
+      "tagline": "Apply Karpathy's single-file autoresearch loop to Hyperliquid perpetual futures strategies with locked historical data and zero human intervention.",
+      "category": "07-growth-ops-and-personal",
+      "ambition": "high",
+      "runtimes": [
+        "Claude Code",
+        "Any Agent",
+        "Autoresearch"
+      ],
+      "channels": [
+        "oss-forensics"
+      ],
+      "author": "Nunchi Trade (Nunchi-trade/auto-researchtrading)",
+      "source_url": "https://github.com/Nunchi-trade/auto-researchtrading",
+      "prompt": "Run an autonomous quant strategy research loop against locked historical perpetual-futures data:\n- Keep `prepare.py` (data split, slippage, funding fees, out-of-sample walk-forward evaluator) strictly read-only.\n- Allow the agent to edit ONLY `strategy.py` (signals, regime filters, sizing, risk stops).\n- Every iteration: propose a concrete market-microstructure hypothesis → run walk-forward backtest → evaluate composite Sharpe / drawdown / log-wealth score → keep only improvements that survive out-of-sample checks, git-revert regressions, log every hypothesis in `results.tsv`.",
+      "verifier": "Read-only historical/walk-forward backtester with funding & slippage modeling + Sharpe/drawdown acceptance gate.",
+      "outcome": "729★ open-source quant autoresearch repo demonstrating 103 consecutive autonomous trading strategy experiments on Hyperliquid perpetuals with zero human intervention.",
+      "receipts": [
+        "https://github.com/Nunchi-trade/auto-researchtrading"
+      ],
+      "tags": [
+        "quant",
+        "trading",
+        "backtesting",
+        "sharpe",
+        "non-coding",
+        "autoresearch"
+      ]
+    },
+    {
+      "id": "find-cve-agent-5-agent-team",
+      "title": "find-cve-agent — 5-Agent Team & 20-Skill Autonomous OSS CVE Hunting Loop",
+      "tagline": "Structured multi-agent vulnerability research harness (Director, Recon, Hunter, Exploiter, Validator) that demands local PoC repros and kills false positives.",
+      "category": "04-verification-and-security",
+      "ambition": "high",
+      "runtimes": [
+        "Claude Code",
+        "Multi-Agent"
+      ],
+      "channels": [
+        "oss-forensics"
+      ],
+      "author": "ByamB4 (ByamB4/find-cve-agent)",
+      "source_url": "https://github.com/ByamB4/find-cve-agent",
+      "prompt": "Run a 5-agent CVE hunting pipeline on an authorized open-source target:\n1. Director & Recon: map entry points, parsers, auth boundaries, deserialization, and unsafe sinks.\n2. Hunter: trace tainted data flows and hypothesize concrete exploitable vulnerabilities (skip theoretical or lint-only warnings).\n3. Exploiter: write a minimal, deterministic local Proof-of-Concept (PoC) triggering the bug cleanly in an isolated sandbox.\n4. Validator (Adversarial Gate): attempt to disprove exploitability, check security model / threat boundary, and reject every false positive.\n5. Only findings with a passing local PoC and Validator sign-off are drafted for responsible disclosure.",
+      "verifier": "Working local PoC exploit reproduction in sandbox + adversarial Validator false-positive elimination gate.",
+      "outcome": "Open-source 20-skill, 5-agent Claude Code plugin encoding real CVE acceptance/rejection criteria ('one confirmed CVE beats ten speculative reports').",
+      "receipts": [
+        "https://github.com/ByamB4/find-cve-agent"
+      ],
+      "tags": [
+        "security",
+        "cve",
+        "bug-bounty",
+        "poc",
+        "multi-agent"
+      ]
+    },
+    {
+      "id": "continuous-claude-ralphex-pr-loop",
+      "title": "Continuous Claude & Ralphex — Full-Lifecycle Autonomous PR-to-Merge Ralph Loop",
+      "tagline": "Go beyond bare while-true bash loops: open PRs, wait for CI checks, run multi-phase review agents, fix failures, and merge autonomously.",
+      "category": "06-shipping-and-ci-loops",
+      "ambition": "production",
+      "runtimes": [
+        "Claude Code",
+        "Codex",
+        "Ralph"
+      ],
+      "channels": [
+        "oss-forensics"
+      ],
+      "author": "Anand Chowdhary (continuous-claude, 1.4k★) & umputun (ralphex, 1.5k★)",
+      "source_url": "https://github.com/AnandChowdhary/continuous-claude",
+      "prompt": "Run a full-lifecycle Ralph PR loop on a scoped backlog/plan:\n1. Create a fresh branch & clean CLI session for the next task (preventing context rot).\n2. Implement the task, run local tests, and push a real GitHub PR.\n3. Wait for remote CI checks + run an independent multi-phase review pass on the diff.\n4. If CI or review fails, feed exact failure logs into a targeted fix iteration; once green and clean, merge/finalize and advance to the next task until the plan is exhausted or max-budget/iterations hit.",
+      "verifier": "Remote GitHub CI checks + independent multi-phase diff review + clean per-task session boundary.",
+      "outcome": "Two of the highest-starred Ralph PR orchestrators on GitHub: `umputun/ralphex` (1,525★) and `AnandChowdhary/continuous-claude` (1,385★), heavily cited across Hacker News Show HN threads.",
+      "receipts": [
+        "https://github.com/AnandChowdhary/continuous-claude",
+        "https://github.com/umputun/ralphex"
+      ],
+      "tags": [
+        "ralph",
+        "continuous-claude",
+        "ralphex",
+        "ci",
+        "pr-automation"
+      ]
+    },
+    {
+      "id": "2anki-overnight-issue-to-deploy",
+      "title": "2anki Overnight Issue-to-Deploy Loop (Live Checked-In `.claude/commands/overnight-prs.md`)",
+      "tagline": "Real production OSS command: audit every open GitHub issue against the live codebase, close stale ones, and ship valid ones through review → gate → merge → deploy until exhausted.",
+      "category": "06-shipping-and-ci-loops",
+      "ambition": "high",
+      "runtimes": [
+        "Claude Code"
+      ],
+      "channels": [
+        "oss-forensics"
+      ],
+      "author": "2anki (2anki/2anki.net)",
+      "source_url": "https://github.com/2anki/2anki.net/blob/main/.claude/commands/overnight-prs.md",
+      "prompt": "You are working autonomously overnight on this repo. Your job:\n1. Verify each open GitHub issue against the ACTUAL current codebase; CLOSE issues that no longer apply with evidence.\n2. Turn every still-relevant issue (bugs, improvements, and copy/UX changes) into a merged, deployed PR (one PR per issue) through `/ship`: review agent → test/lint gate → rail verification → merge → verify deploy.\n3. Open a DRAFT PR only when a decision genuinely requires human-only info (new spend, missing secret/value with no safe default, unverified rail-path assumption, or unfixable CI failure).\n4. Keep going until you exhaust the issue queue or hit usage limit — never stop early out of caution.",
+      "verifier": "Codebase issue verification + `/ship` pipeline (review agent → gate → rail check → merge → deploy verification).",
+      "outcome": "Live production `.claude/commands/overnight-prs.md` checked straight into `2anki/2anki.net`, discovered via GitHub global code-search dorking (`path:.claude/commands overnight`).",
+      "receipts": [
+        "https://github.com/2anki/2anki.net/blob/main/.claude/commands/overnight-prs.md"
+      ],
+      "tags": [
+        "overnight",
+        "issue-triage",
+        "deploy",
+        "claude-commands",
+        "oss-forensics"
+      ]
+    },
+    {
+      "id": "depyler-overnight-compiler-80",
+      "title": "Depyler Overnight 80% Single-Shot Compile Loop (`.claude/commands/overnight-80.md`)",
+      "tagline": "Checked-in 50-iteration overnight compiler-convergence loop for a Python→Rust transpiler that self-heals dirty git state and grinds corpus compile pass rate all night.",
+      "category": "02-performance-swarms",
+      "ambition": "high",
+      "runtimes": [
+        "Claude Code",
+        "Any Agent"
+      ],
+      "channels": [
+        "oss-forensics"
+      ],
+      "author": "PAIML (paiml/depyler)",
+      "source_url": "https://github.com/paiml/depyler/blob/main/.claude/commands/overnight-80.md",
+      "prompt": "Autonomous 50-iteration compiler-convergence loop (handles ANY starting repo state):\n1. Pre-Flight Self-Heal: if uncommitted work exists, run `cargo test`; commit if green, stash with timestamp if red; pull latest `main`; rebuild & reinstall the release transpiler binary.\n2. Loop up to 50 iterations:\n   - Run the Python→Rust corpus benchmark and rank the highest-frequency compiler failure class.\n   - Implement a general compiler fix (never special-case a single test file), run unit tests, rebuild release binary, and re-measure corpus single-shot compile rate.\n   - Commit every verified % gain and log timestamp + pass rate to the overnight log until hitting 80% single-shot compile.",
+      "verifier": "`cargo test` + release binary rebuild + corpus-wide single-shot Rust compile pass rate.",
+      "outcome": "Live checked-in overnight compiler loop inside `paiml/depyler`, surfaced via GitHub code-search dorking (`path:.claude/commands overnight`).",
+      "receipts": [
+        "https://github.com/paiml/depyler/blob/main/.claude/commands/overnight-80.md"
+      ],
+      "tags": [
+        "compiler",
+        "rust",
+        "transpiler",
+        "overnight",
+        "claude-commands"
+      ]
+    },
+    {
+      "id": "ampcode-trestle-extract-resolve-survey",
+      "title": "Amp Trestle — Extract → Resolve → Survey Graph-Driven Migration Loop",
+      "tagline": "Sourcegraph Amp's checked-in migration skill: materialize your codebase into a disposable Cypher graph and let the ranked unresolved-population survey choose every iteration.",
+      "category": "03-architecture-and-purges",
+      "ambition": "production",
+      "runtimes": [
+        "Amp",
+        "Any Agent"
+      ],
+      "channels": [
+        "oss-forensics"
+      ],
+      "author": "Amp / Sourcegraph (ampcode/trestle)",
+      "source_url": "https://github.com/ampcode/trestle/blob/main/.agents/skills/loop/SKILL.md",
+      "prompt": "Drive large codebase migrations via an idempotent fact-graph convergence loop:\n```bash\ntrestle extract   # artifacts -> facts (incremental, memo-skips unchanged cells)\ntrestle resolve   # facts -> nodes/edges/evidence/claims (idempotent)\ntrestle survey    # rank the unresolved population by impact\ntrestle project build && trestle project query 'MATCH ...'\n```\nLet `trestle survey` — never guesswork — pick the highest-leverage unresolved cluster next, migrate it, re-extract/resolve, and repeat until open claims and stub nodes hit zero.",
+      "verifier": "Idempotent fact extraction + ranked unresolved-population survey counts converging to zero.",
+      "outcome": "Live `.agents/skills/loop/SKILL.md` checked into `ampcode/trestle`, discovered via GitHub code-search dorking (`path:.agents/skills loop`).",
+      "receipts": [
+        "https://github.com/ampcode/trestle/blob/main/.agents/skills/loop/SKILL.md"
+      ],
+      "tags": [
+        "migration",
+        "graph",
+        "amp",
+        "skills",
+        "convergence"
+      ]
+    },
+    {
+      "id": "hyperspace-p2p-gossip-autoresearch",
+      "title": "Hyperspace P2P Gossip Autoresearch & AutoResearchClaw (15k★)",
+      "tagline": "Scale single-agent autoresearch to peer-to-peer multi-machine pods that run experiments, gossip breakthroughs across peers, and compound findings from idea to paper.",
+      "category": "05-autoresearch-and-science",
+      "ambition": "delusional",
+      "runtimes": [
+        "Any Agent",
+        "Autoresearch",
+        "Multi-Agent"
+      ],
+      "channels": [
+        "oss-forensics"
+      ],
+      "author": "Hyperspace (2.1k★) & Aiming Lab AutoResearchClaw (15.1k★)",
+      "source_url": "https://github.com/hyperspaceai/agi",
+      "prompt": "Run distributed peer-to-peer autoresearch across a pod of autonomous agents:\n1. Each node pulls the latest frontier results & peer hypotheses via P2P gossip (or shared git archive).\n2. Mutate an untested hypothesis locally, execute the bounded experiment, and score against the shared objective.\n3. Publish verified breakthroughs (metric delta + diff + reproduction command) back to the peer network so every other agent immediately builds on top of the new global best instead of duplicating dead branches.",
+      "verifier": "Reproducible experiment diff + shared objective delta broadcast only on verified improvement.",
+      "outcome": "`aiming-lab/AutoResearchClaw` (15,059★, autonomous idea-to-paper research) and `hyperspaceai/agi` (2,096★, P2P gossiping research pods) are two of the fastest-growing Karpathy autoresearch evolutions on GitHub.",
+      "receipts": [
+        "https://github.com/hyperspaceai/agi",
+        "https://github.com/aiming-lab/AutoResearchClaw"
+      ],
+      "tags": [
+        "p2p",
+        "distributed",
+        "autoresearch",
+        "scientific-discovery",
+        "multi-agent"
+      ]
+    },
+    {
+      "id": "greyhaven-autocontext-recursive-harness",
+      "title": "AutoContext & DeepSeek Auto-Evolving Harness — Benchmark-Driven Harness Self-Evolution",
+      "tagline": "Treat the agent harness itself as the mutable artifact: evolve prompts, tool-call parsers, execution paths, and post-run reflection across generations against a fixed eval.",
+      "category": "05-autoresearch-and-science",
+      "ambition": "high",
+      "runtimes": [
+        "Claude Code",
+        "Any Agent",
+        "Autoresearch"
+      ],
+      "channels": [
+        "oss-forensics"
+      ],
+      "author": "greyhaven-ai/autocontext (1.3k★) & liuchen6667/deepseek-auto-evolving-harness",
+      "source_url": "https://github.com/greyhaven-ai/autocontext",
+      "prompt": "Run a benchmark-driven self-evolution loop on your agent harness itself:\n1. Freeze the underlying model and benchmark suite.\n2. Inspect failure traces from Generation N to diagnose harness bottlenecks (bloated execution paths, tool-call format mismatches, weak system prompt guidance, missing post-action reflection).\n3. Apply one targeted harness mutation, re-run the full benchmark, keep only statistically significant score jumps, and carry learned playbooks forward into Generation N+1.",
+      "verifier": "Fixed-model benchmark score across generations (preventing model-swap confounding).",
+      "outcome": "`greyhaven-ai/autocontext` (1,347★) builds recursive self-improving harness memory; `deepseek-auto-evolving-harness` demonstrated 6 automated generations lifting non-thinking DeepSeek-V3.2 from 0.6795 → 0.8024 (approaching Opus 4.6 thinking) purely via harness evolution.",
+      "receipts": [
+        "https://github.com/greyhaven-ai/autocontext",
+        "https://github.com/liuchen6667/deepseek-auto-evolving-harness"
+      ],
+      "tags": [
+        "harness-engineering",
+        "self-evolving",
+        "recursive",
+        "benchmarks"
+      ]
+    },
+    {
+      "id": "tobi-dgx-station-autoresearch-500toks",
+      "title": "Tobi Lütke's DGX Station Autoresearch — Scratch-Built Rust + SM103 CUDA Inference Engine",
+      "tagline": "No portability layer, no model zoo: let Gemini 4 Neon + autoresearch build a hardware-specialized Rust/CUDA serving engine from scratch for ~$500 of tokens.",
+      "category": "02-performance-swarms",
+      "ambition": "delusional",
+      "runtimes": [
+        "Neon Swarm",
+        "Autoresearch"
+      ],
+      "channels": [
+        "x-grok",
+        "oss-forensics"
+      ],
+      "author": "Tobi Lütke (@tobi, Shopify CEO)",
+      "source_url": "https://x.com/tobi/status/2127894467030253948",
+      "prompt": "Build a hardware-specialized Rust + CUDA LLM inference engine from scratch targeting ONE fixed machine (zero hardware configuration, zero portability layer, zero alternate-machine support):\n- Optimize both single-stream interactive latency and concurrent coding-agent throughput without sacrificing numerical correctness or model quality.\n- Benchmark every candidate head-to-head against native expert-tuned vLLM on identical precision/context/temperature settings.\n- Loop autonomously (modify kernels/runtime → verify exactness → benchmark decode tok/s & cold startup → keep improvements, revert regressions).",
+      "verifier": "Head-to-head numerical equivalence & throughput/startup benchmark vs native vLLM on fixed DGX Station GB300 hardware.",
+      "outcome": "Open-sourced at `tobi/dgx-station-autoresearch` (186★, 2,009 likes on X): ~$500 of tokens produced a scratch Rust+SM103 CUDA engine running 50%+ faster than expert-tuned vLLM, 50× faster startup, and 500 tok/s output.",
+      "receipts": [
+        "https://x.com/tobi/status/2127894467030253948",
+        "https://github.com/tobi/dgx-station-autoresearch"
+      ],
+      "tags": [
+        "inference",
+        "cuda",
+        "rust",
+        "neon",
+        "autoresearch",
+        "shopify"
+      ]
+    },
+    {
+      "id": "danielsapkota-50ms-polymarket-hft",
+      "title": "50ms Round-Trip Without Colocation — 8-Hour Infra & HFT Execution Loop",
+      "tagline": "Give an AI agent full DevOps/SDK access and an 'impossible' latency mandate until your non-colocated orders hit 2ms median / 5ms p95.",
+      "category": "02-performance-swarms",
+      "ambition": "delusional",
+      "runtimes": [
+        "Any Agent",
+        "Neon Swarm",
+        "Claude Code"
+      ],
+      "channels": [
+        "x-grok"
+      ],
+      "author": "Daniel Sapkota (@danielsapkota)",
+      "source_url": "https://x.com/danielsapkota/status/2129975495286738959",
+      "prompt": "Keep going until you achieve a <50ms round-trip order latency from exchange price update to order submission WITHOUT colocation.\nYou have full access to our DevOps infrastructure, networking topology, and signing SDK.\n- Measure end-to-end median and p95 latency on every iteration.\n- Attack EVERY layer: geographic region placement, cross-region internal cloud UDP relay, protocol framing, and cryptographic order-signing overhead.\n- Never stop at incremental 10% wins; re-architect until the latency floor is physically bounded by speed-of-light.",
+      "verifier": "Live end-to-end exchange-tick-to-order median & p95 millisecond telemetry.",
+      "outcome": "Discovered via `quoted_tweet_id:` dork on `@poteto` (1,980 likes): in an 8-hour autonomous run, AI spun up AWS internal-network UDP listeners in `ap-northeast-1` + `us-east-1` feeding an `eu-west-1` sender and cut SDK signing from 48ms → 0.02ms, dropping total latency from ~200ms to 2ms (5ms p95) — 283 trades at 75% win rate.",
+      "receipts": [
+        "https://x.com/danielsapkota/status/2129975495286738959"
+      ],
+      "tags": [
+        "latency",
+        "hft",
+        "quant",
+        "devops",
+        "delusional",
+        "networking"
+      ]
+    },
+    {
+      "id": "mycharmspace-m2-ultra-7x-metal-kernels",
+      "title": "Single-Prompt Overnight Metal/C++ Kernel Synthesis (7× MLX Decode Speed on Old M2 Ultra)",
+      "tagline": "Ask Neon overnight to squeeze 20k lines of custom Metal & C++ kernels out of 3-year-old consumer hardware lacking native FP4/FP8 units.",
+      "category": "02-performance-swarms",
+      "ambition": "delusional",
+      "runtimes": [
+        "Neon Swarm",
+        "Antigravity"
+      ],
+      "channels": [
+        "x-grok"
+      ],
+      "author": "Tianyi Zhang (@mycharmspace)",
+      "source_url": "https://x.com/mycharmspace/status/2129810052353823104",
+      "prompt": "Optimize local serving of this looped-MoE model on my 64GB M2 Ultra Mac Studio (no native FP4/FP8 hardware).\n- Build a locked numerical correctness verification suite first so zero optimizations silently degrade output quality.\n- Run autonomous profiling & kernel-synthesis experiments overnight targeting maximum decode tok/s: custom Metal/C++ in-register dequantization, load-balanced MoE scheduling, and zero-CPU-roundtrip speculative decoding.\n- Keep only verified speedups against stock MLX/Ollama baselines.",
+      "verifier": "Locked numerical correctness suite + live decode tok/s microbenchmarks on target hardware.",
+      "outcome": "Single prompt overnight in Antigravity (Gemini 4 Neon) wrote ~20k LOC of custom Metal & C++ kernels from scratch (128-bit in-register NVFP4/MXFP8 dequant, 4-queue LPT indirect MoE scheduling, native Metal DFlash 2 speculative decoding) hitting 140–180 tok/s — 7× stock MLX and >2.2× oMLX+MTP.",
+      "receipts": [
+        "https://x.com/mycharmspace/status/2129810052353823104"
+      ],
+      "tags": [
+        "metal",
+        "apple-silicon",
+        "kernels",
+        "neon",
+        "antigravity",
+        "overnight"
+      ]
+    },
+    {
+      "id": "tomosman-canonical-user-story-qa-loop",
+      "title": "Canonical User-Story Spreadsheet QA & Fix Loop (Codex `/goal`)",
+      "tagline": "Auto-derive a user story for every feature from the codebase, track status in one canonical spreadsheet, test all of them, fix every logic/UX bug, and re-test post-fix.",
+      "category": "04-verification-and-security",
+      "ambition": "high",
+      "runtimes": [
+        "Codex",
+        "Claude Code",
+        "Any Agent"
+      ],
+      "channels": [
+        "x-grok"
+      ],
+      "author": "Tom Osman (@tomosman)",
+      "source_url": "https://x.com/tomosman/status/2068692611334893582",
+      "prompt": "/goal go over every single feature in this app, create a user story with expected behaviour based on the code, and keep a single canonical spreadsheet tracking every feature's status:\n- Phase 1: Enumerate every route & feature into the canonical user-story spreadsheet.\n- Phase 2: Switch loop to testing every user story end-to-end and documenting all errors.\n- Phase 3: Fix every logical error or UX error discovered.\n- Phase 4: Re-test every user behaviour again post-fix until the canonical spreadsheet is 100% passing.",
+      "verifier": "Single canonical user-story spreadsheet where every route/feature reaches Verified-Post-Fix status.",
+      "outcome": "Discovered via `filter:images` X dork (5,318 likes, 12,580 bookmarks): autonomously walked, tested, fixed, and re-verified 183 user stories across 105 app routes.",
+      "receipts": [
+        "https://x.com/tomosman/status/2068692611334893582"
+      ],
+      "tags": [
+        "qa",
+        "user-stories",
+        "spreadsheet",
+        "codex",
+        "goal",
+        "e2e"
+      ]
+    },
+    {
+      "id": "scarletkc-46h-89-agent-ml-swarm",
+      "title": "46-Hour, 89-Member Antigravity ML Training Swarm With Overnight Oversight Agent",
+      "tagline": "Push `/swarm` to the limit: 89 agents and 580+ messages orchestrating 7 parallel ablation rounds across multi-node GPUs while a dedicated oversight agent watches checkpoints.",
+      "category": "05-autoresearch-and-science",
+      "ambition": "delusional",
+      "runtimes": [
+        "Antigravity",
+        "Neon Swarm",
+        "Multi-Agent"
+      ],
+      "channels": [
+        "x-grok"
+      ],
+      "author": "KC (@ScarletKc)",
+      "source_url": "https://x.com/ScarletKc/status/2130364869648191783",
+      "prompt": "Lead a full end-to-end model retraining `/swarm` across all available GPU nodes:\n1. Spawn specialist workers for environment setup, data cleaning, cross-model review, parallel ablation sweeps, sandbox unit tests, blind evaluation, sharded merging, imatrix calibration quantization, and release validation.\n2. Assign a dedicated OVERSIGHT AGENT to monitor key checkpoints overnight while the human sleeps — halting bad runs early and preparing a concise morning decision summary.\n3. Log full inter-agent topology and evaluation deltas before every stage transition.",
+      "verifier": "Sandbox unit tests + blind evaluation harness + release validation + dedicated checkpoint oversight agent.",
+      "outcome": "Discovered via `filter:images` X dork (762 likes, 96k views): 46h 38m single conversation with Gemini 4 Neon as lead, 89 swarm members, 580+ messages, 7 parallel ablation rounds across 2 DGX Spark GB10s + Colab A100.",
+      "receipts": [
+        "https://x.com/ScarletKc/status/2130364869648191783"
+      ],
+      "tags": [
+        "swarm",
+        "antigravity",
+        "neon",
+        "ml-training",
+        "oversight",
+        "multi-agent"
+      ]
+    },
+    {
+      "id": "voxyz-self-driving-l1-l5-issue-goal",
+      "title": "Self-Driving Levels (L1–L5) Bedtime Issue & TODO `/goal` Loop",
+      "tagline": "Grade every open issue and TODO by how far the agent can take it without you (L1 research → L5 ready-to-merge), then execute each in its own worktree.",
+      "category": "06-shipping-and-ci-loops",
+      "ambition": "high",
+      "runtimes": [
+        "Claude Code",
+        "Codex",
+        "Any Agent"
+      ],
+      "channels": [
+        "x-grok"
+      ],
+      "author": "Vox (@Voxyz_ai)",
+      "source_url": "https://x.com/Voxyz_ai/status/2118689868016713934",
+      "prompt": "/goal Go through every open issue and TODO in this repo. Grade each one like self-driving levels, by how far you can take it without me, then take it that far:\n→ L1: get the full story, find the relevant code\n→ L2: write a plan, down to which files change\n→ L3: do the parts you can decide, stop where I need to pick a direction\n→ L4: finish everything except the one step that's my call\n→ L5: done, tested, ready to merge\n\nAnything that changes code gets its own git worktree, and it isn't done until tests pass. Never publish, spend money, delete data, or push irreversible changes — stop at L4 for those.",
+      "verifier": "Per-issue git worktree isolation + passing test suite + explicit L1–L5 risk boundary.",
+      "outcome": "Cleanest autonomy-calibration bedtime `/goal` prompt surfaced by our X outcome-floor dork (207 likes, 312 bookmarks): lets agents make maximum safe progress on every ticket without silently crossing irreversible lines.",
+      "receipts": [
+        "https://x.com/Voxyz_ai/status/2118689868016713934"
+      ],
+      "tags": [
+        "autonomy-levels",
+        "worktree",
+        "issues",
+        "bedtime",
+        "goal"
+      ]
+    },
+    {
+      "id": "doodlestein-5-day-codex-goal-marathon",
+      "title": "5-Day Codex `/goal` Skill-Backlog Marathon (`5d 13h 40m`)",
+      "tagline": "The secret to multi-day autonomous runs isn't a clever prompt — it's equipping the agent with a deep laundry list of always-useful repo skills.",
+      "category": "06-shipping-and-ci-loops",
+      "ambition": "delusional",
+      "runtimes": [
+        "Codex",
+        "Claude Code"
+      ],
+      "channels": [
+        "x-grok"
+      ],
+      "author": "Jeffrey Emanuel (@doodlestein)",
+      "source_url": "https://x.com/doodlestein/status/2054246107316634057",
+      "prompt": "Sustain multi-day `/goal` runs without stalling by supplying a deep, composable library of always-useful engineering skills (profiling, fuzzing, edge-case hardening, dead-code pruning, test-coverage expansion, documentation sync, regression verification).\nDirect the `/goal` agent to cycle methodically through the skill catalog whenever a primary feature milestone completes, keeping every change verified and committed cleanly.",
+      "verifier": "Continuous per-skill verification checks + sustained unattended progress across multi-day horizon.",
+      "outcome": "Verified via `filter:images` X dork (415 likes): documented a single Codex `gpt-5.5 xhigh` `/goal` marathon reaching `Goal achieved (5d 13h 40m)` on `storage_ballast_helper`, following an earlier 40h+ run.",
+      "receipts": [
+        "https://x.com/doodlestein/status/2054246107316634057",
+        "https://x.com/doodlestein/status/2051375114445336785"
+      ],
+      "tags": [
+        "codex",
+        "goal",
+        "marathon",
+        "multi-day",
+        "skills"
+      ]
+    },
+    {
+      "id": "kzdagoof-game-autoresearch-bench",
+      "title": "Game Agent Skill — Vibe-Train Superhuman RL Bots for Any Game",
+      "tagline": "Point an autonomous RL research skill at any game simulator under a frozen compute/rulebook contract and let `/goal` train superhuman policies.",
+      "category": "05-autoresearch-and-science",
+      "ambition": "high",
+      "runtimes": [
+        "Any Agent",
+        "Claude Code",
+        "Codex",
+        "Autoresearch"
+      ],
+      "channels": [
+        "x-grok",
+        "oss-forensics"
+      ],
+      "author": "Kevin Z (@kzdagoof · Game Autoresearch Bench)",
+      "source_url": "https://github.com/gameautoresearch/gameautoresearch.github.io",
+      "prompt": "Point `.agents/skills/game-autoresearch` at a target game simulator under a frozen hardware & compute contract:\n1. Read the machine-readable game contract, rulebook, and minimal RL starter.\n2. Run iterative policy-training experiments (reward shaping, observation encoding, architecture, curriculum, self-play opponents) inside the fixed compute budget.\n3. Evaluate every candidate against benchmark opponents/replays, keep Elo/win-rate champions, and revert regressions.",
+      "verifier": "Frozen hardware/compute contract + deterministic match-replay Elo & win-rate evaluation.",
+      "outcome": "Discovered via X `url:github.com` dork (2,706 likes, 3,981 bookmarks; 502★ repo): open autonomous RL benchmark across 7 games including Polytopia.",
+      "receipts": [
+        "https://x.com/kzdagoof/status/2128260314898866671",
+        "https://github.com/gameautoresearch/gameautoresearch.github.io"
+      ],
+      "tags": [
+        "rl",
+        "games",
+        "polytopia",
+        "autoresearch",
+        "skills"
+      ]
+    },
+    {
+      "id": "pollen-microduck-sim2real-rl-loop",
+      "title": "Microduck Sim2Real Robotics RL Loop (`mjlab` MuJoCo Warp → Real Bipedal Hardware)",
+      "tagline": "Train bipedal robot policies at 50 Hz in GPU-accelerated MuJoCo Warp with actuator physics & domain randomization, export ONNX, and deploy straight to physical hardware.",
+      "category": "07-growth-ops-and-personal",
+      "ambition": "delusional",
+      "runtimes": [
+        "Any Agent",
+        "Autoresearch"
+      ],
+      "channels": [
+        "x-grok",
+        "oss-forensics"
+      ],
+      "author": "Pollen Robotics (pollen-robotics/microduck_rl)",
+      "source_url": "https://github.com/pollen-robotics/microduck_rl",
+      "prompt": "Close the Sim2Real robotics optimization loop on `pollen-robotics/microduck_rl`:\n1. Modify reward weights, domain randomization ranges, or PPO policy parameters in `mjlab` (MuJoCo Warp).\n2. Train 50 Hz locomotion/trick policies (walking, standup, roulade, skating) under realistic BAM actuator physics.\n3. Verify sim stability metrics across randomized friction/mass perturbations, export ONNX, and deploy directly to the physical ~800g bipedal Microduck runtime.",
+      "verifier": "Domain-randomized MuJoCo Warp physics stability + real-robot ONNX deployment verification.",
+      "outcome": "Discovered via X `url:github.com` dork (2,546 likes; 3,024★ GitHub repo): complete open-source Sim2Real RL loop bridging virtual physics simulators to physical robots.",
+      "receipts": [
+        "https://x.com/pollenrobotics/status/2093035817241661639",
+        "https://github.com/pollen-robotics/microduck_rl"
+      ],
+      "tags": [
+        "robotics",
+        "sim2real",
+        "mujoco",
+        "rl",
+        "hardware",
+        "non-coding"
+      ]
+    },
+    {
+      "id": "trevin-autoresearch-mlx-apple-silicon",
+      "title": "Autoresearch-MLX — Native Apple Silicon Keep-or-Revert Loop (Zero PyTorch/CUDA)",
+      "tagline": "Run Karpathy's 5-minute `program.md` research loop natively on your Mac via Apple MLX — uncovering hardware-specific scaling laws while you sleep.",
+      "category": "05-autoresearch-and-science",
+      "ambition": "high",
+      "runtimes": [
+        "Claude Code",
+        "Codex",
+        "Autoresearch"
+      ],
+      "channels": [
+        "x-grok",
+        "oss-forensics"
+      ],
+      "author": "Trevin Peterson (@TrevinPeterson)",
+      "source_url": "https://github.com/trevin-creator/autoresearch-mlx",
+      "prompt": "Run a native Apple Silicon MLX autoresearch loop (`uv run prepare.py` once, then loop `uv run train.py` under a strict 5-minute wall-clock budget):\n- Edit ONLY `train.py` guided by `program.md`.\n- Score every 5-minute run on `val_bpb` (validation bits-per-byte).\n- Keep commits that lower `val_bpb`, `git reset` regressions, and let the agent discover Apple-Silicon-specific compute/depth/batch trade-offs automatically.",
+      "verifier": "Fixed 5-minute wall-clock budget + `val_bpb` validation metric + git keep-or-revert.",
+      "outcome": "1,911★ GitHub repo & 1,110 likes on X: the autonomous loop discovered on an M4 Max that `depth=4` beats `depth=8` because more optimizer steps outweigh extra parameters within a 5-minute budget.",
+      "receipts": [
+        "https://x.com/TrevinPeterson/status/2030611877198221458",
+        "https://github.com/trevin-creator/autoresearch-mlx"
+      ],
+      "tags": [
+        "mlx",
+        "apple-silicon",
+        "autoresearch",
+        "local-ai"
+      ]
+    },
+    {
+      "id": "codila-double-loop-meta-autoresearch",
+      "title": "Double-Loop Meta-Autoresearch — Outer Loop Rewrites the Inner Loop's Search Strategy (5× Gain)",
+      "tagline": "Single autoresearch loops eventually plateau reproposing the same LLM priors; add an outer meta-loop that reads inner logs and rewrites search rules/code live with auto-revert.",
+      "category": "05-autoresearch-and-science",
+      "ambition": "delusional",
+      "runtimes": [
+        "Any Agent",
+        "Autoresearch",
+        "Multi-Agent"
+      ],
+      "channels": [
+        "x-grok"
+      ],
+      "author": "Double-Loop Autoresearch (surfaced by @0xCodila)",
+      "source_url": "https://x.com/0xCodila/status/2074878414192836763",
+      "prompt": "Wrap any stalled inner optimization loop with a second OUTER meta-loop:\n1. Inner Loop: runs normal hypothesis → execute → score → keep/revert iterations and logs every attempt + score trajectory.\n2. Outer Meta-Loop (triggered on plateau): reads the inner loop's full experiment log and code to diagnose *why* it is stuck repeating the same priors.\n3. Rewrite the inner loop's search strategy, mutation heuristics, skill rules, or Python orchestration logic live — NOT just retrying the task.\n4. Auto-revert any outer-loop rewrite if the next N inner iterations underperform the prior search policy.",
+      "verifier": "Inner-loop improvement velocity over N trials post-rewrite + automatic rollback on policy regression.",
+      "outcome": "Surfaced by our X prompt-drop dork (1,905 likes, 3,620 bookmarks): reported 5× improvement over baseline Karpathy single-loop using the exact same underlying LLM simply by elevating search-policy mutation into an outer loop.",
+      "receipts": [
+        "https://x.com/0xCodila/status/2074878414192836763"
+      ],
+      "tags": [
+        "meta-loop",
+        "double-loop",
+        "autoresearch",
+        "self-improving"
+      ]
+    },
+    {
+      "id": "ole-lehmann-marketing-skill-autoresearch",
+      "title": "Marketing Copy & Claude Skill Autoresearch — 56% → 92% Pass Rate Overnight",
+      "tagline": "Apply Karpathy's keep-or-revert loop outside code to landing-page copy, ad campaigns, and non-engineering Claude skills using binary rubric evals.",
+      "category": "07-growth-ops-and-personal",
+      "ambition": "high",
+      "runtimes": [
+        "Claude Code",
+        "Any Agent",
+        "Autoresearch"
+      ],
+      "channels": [
+        "x-grok"
+      ],
+      "author": "Ole Lehmann (@itsolelehmann) & Shann (@shannholmberg)",
+      "source_url": "https://x.com/shannholmberg/status/2036461256006357409",
+      "prompt": "Optimize any marketing skill or landing-page copy generator overnight using a binary-rubric autoresearch loop:\n1. Build 10–20 realistic test prompts + a strict binary checklist of 5–8 concrete pass/fail criteria (hook clarity, specific proof, zero AI clichés, clear CTA, word-count discipline).\n2. Measure baseline pass rate across all criteria.\n3. Loop overnight: mutate ONE rule in the skill/prompt → re-run the test suite → score binary pass rate → keep only strictly higher pass rates, revert everything else, and log every experiment.",
+      "verifier": "Deterministic + binary-rubric checklist pass rate across a fixed multi-prompt test suite.",
+      "outcome": "Surfaced by our non-coding frontier X dork (3,771 likes, 10,169 bookmarks, 1.05M views): Ole Lehmann pushed a landing-page copy skill from 56% → 92% pass rate overnight with zero manual tweaking.",
+      "receipts": [
+        "https://x.com/shannholmberg/status/2036461256006357409"
+      ],
+      "tags": [
+        "marketing",
+        "copywriting",
+        "skills",
+        "non-coding",
+        "autoresearch"
+      ]
+    },
+    {
+      "id": "ratchet-typecheck-agent-guardrails",
+      "title": "Ratchet — Compile `CLAUDE.md` / `AGENTS.md` / `SKILL.md` Into Pre-Execution Hard Blocks",
+      "tagline": "Stop hoping models remember markdown guidelines at hour 4: typecheck your agent rules into a ~4MB Rust gate that intercepts and blocks bad tool calls BEFORE they run.",
+      "category": "04-verification-and-security",
+      "ambition": "production",
+      "runtimes": [
+        "Claude Code",
+        "Codex",
+        "Any Agent"
+      ],
+      "channels": [
+        "x-grok",
+        "oss-forensics"
+      ],
+      "author": "itsthecsguy (itsthecsguy/ratchet)",
+      "source_url": "https://github.com/itsthecsguy/ratchet",
+      "prompt": "Upgrade soft markdown instructions into deterministic pre-execution loop guardrails:\n1. Audit your `CLAUDE.md`, `AGENTS.md`, and `SKILL.md` for every \"NEVER do X\" or \"ALWAYS verify Y before Z\" invariant.\n2. Compile those invariants into Ratchet deterministic policy rules hooked into your coding agent's pre-tool-call boundary.\n3. Whenever a long-running agent drifts and attempts a forbidden command or unverified write, Ratchet blocks the call deterministically and returns the exact corrective rule before damage occurs.",
+      "verifier": "Deterministic pre-tool-call Rust policy engine intercepting violations before execution.",
+      "outcome": "Discovered via X `url:github.com` dork (493★ Rust repo): closes the gap between probabilistic prompt rules and hard safety guarantees during unattended runs.",
+      "receipts": [
+        "https://github.com/itsthecsguy/ratchet",
+        "https://x.com/dahaozi130/status/2129006822153699473"
+      ],
+      "tags": [
+        "guardrails",
+        "hooks",
+        "rust",
+        "agents-md",
+        "safety"
+      ]
+    },
+    {
+      "id": "relai-verdict-agent-eval-loop",
+      "title": "RELAI `agent-eval-loop` (`verdict`) — Build Evals From Real Traces & Benchmark Agents on Your Repo",
+      "tagline": "Stop guessing whether Claude Code, Codex, or Antigravity is best for your repo: auto-generate evals from real coding sessions and run a continuous discover → eval → improve loop.",
+      "category": "04-verification-and-security",
+      "ambition": "production",
+      "runtimes": [
+        "Claude Code",
+        "Codex",
+        "Antigravity",
+        "Any Agent"
+      ],
+      "channels": [
+        "x-grok",
+        "oss-forensics"
+      ],
+      "author": "Prof. Soheil Feizi & RELAI (relai-ai/agent-eval-loop)",
+      "source_url": "https://github.com/relai-ai/agent-eval-loop",
+      "prompt": "Run the `discover → eval → improve → repeat` loop on your own codebase:\n1. `discover`: mine real coding traces, git history, and recurring bugs to map actual repo failure modes.\n2. `eval`: synthesize executable, repo-native eval tasks & graders (no synthetic toy benchmarks).\n3. `verdict` / `improve`: benchmark competing agents/models/harnesses head-to-head on your eval suite, keep only prompt/skill/harness changes that raise your repo's pass rate, and repeat.",
+      "verifier": "Trace-derived repo-native executable eval suite comparing agents/models/harnesses head-to-head.",
+      "outcome": "Discovered via X `url:github.com` dork (513 likes, 224★ repo): tested across 50 real tasks from 20 OSS repos, showing different agents/models win on different codebases — making repo-native eval loops essential.",
+      "receipts": [
+        "https://github.com/relai-ai/agent-eval-loop",
+        "https://x.com/FeiziSoheil/status/2130346920128479425"
+      ],
+      "tags": [
+        "evals",
+        "benchmarking",
+        "traces",
+        "model-selection"
+      ]
+    },
+    {
+      "id": "wevm-uphill-applied-lighthouse",
+      "title": "Uphill (`wevm/uphill`) — 'Applied Lighthouse' Continuous Metrics & Hill-Climbing Loop",
+      "tagline": "Turn vague AGENTS.md guidelines into continuous, historically tracked gauges (perf, CPU, memory, UI/UX, bundle size) published on `main` for agents to hill-climb.",
+      "category": "02-performance-swarms",
+      "ambition": "production",
+      "runtimes": [
+        "Any Agent",
+        "Claude Code",
+        "Codex"
+      ],
+      "channels": [
+        "x-grok",
+        "oss-forensics"
+      ],
+      "author": "jxom / wevm (@_jxom · wevm/uphill)",
+      "source_url": "https://github.com/wevm/uphill",
+      "prompt": "Convert prose quality guidelines into continuous hill-climbing gauges with `uphill`:\n1. Define executable metric packs (performance, CPU, memory, UI/UX, bundle size) that emit a single composite score + visual HTML gauge report on every commit/PR.\n2. Track historical trends on `main` via GitHub Actions.\n3. Point your autonomous optimization agent at the weakest gauge and loop until the composite score climbs without regressing any sibling pack.",
+      "verifier": "Continuous multi-pack gauge report (perf, CPU, memory, UI/UX, bundle) + historical regression tracking.",
+      "outcome": "Discovered via X `url:github.com` dork (150 likes, 89★ `wevm/uphill` repo): bridges the gap between static `AGENTS.md` wishes and continuous measurable hill-climbing.",
+      "receipts": [
+        "https://github.com/wevm/uphill",
+        "https://x.com/_jxom/status/2128694750039691729"
+      ],
+      "tags": [
+        "metrics",
+        "hill-climbing",
+        "lighthouse",
+        "ci",
+        "performance"
+      ]
+    },
+    {
+      "id": "paarangat-weekly-codebase-gardener",
+      "title": "Weekly Codebase Gardener — PR-Scoped Weed Patrol That Converts Fixes Into Loud Rules",
+      "tagline": "Run once a week on only newly merged PRs: identify dead code & repeated AI mistakes, fix approved weeds, and turn every fix into a loud automated rule so it never returns.",
+      "category": "03-architecture-and-purges",
+      "ambition": "production",
+      "runtimes": [
+        "Claude Code",
+        "Cursor",
+        "Any Agent"
+      ],
+      "channels": [
+        "x-grok"
+      ],
+      "author": "Paarangat (@paarangatrai)",
+      "source_url": "https://x.com/paarangatrai/status/2129329894807236856",
+      "prompt": "You're my codebase gardener. Run weekly on newly merged PRs:\n1. Read this repo and any new PRs since last week. Don't change anything yet.\n2. List the weeds: dead code, duplicated logic, sloppy patterns, and mistakes AI agents keep repeating.\n3. Wait for my ok before fixing, then fix them in a clean PR for me to review.\n4. Turn EVERY fix into a rule so it can't come back: a lint rule, a test, a stricter type, or a line in `AGENTS.md` — prefer rules that fail loudly over prose docs.\n5. Next week, check ONLY the new PRs. If nothing's new, say so.",
+      "verifier": "Human-approved cleanup PR + permanent loud enforcement rule (lint, test, or type check) per weed.",
+      "outcome": "Surfaced via X prompt-drop dork (133 likes, 191 bookmarks): pairs low-blast-radius weekly gardening with permanent mechanical prevention of AI-slop drift.",
+      "receipts": [
+        "https://x.com/paarangatrai/status/2129329894807236856"
+      ],
+      "tags": [
+        "gardening",
+        "cleanup",
+        "lint-rules",
+        "weekly",
+        "slop-prevention"
+      ]
+    },
+    {
+      "id": "morluto-rea-ghidra-re-loop",
+      "title": "REA Reverse Engineering Studio — Single MCP + Ghidra Autonomous Binary Analysis Loop",
+      "tagline": "Connect your coding agent to Ghidra + reverse-engineering MCP tools so it can inspect apps, games, and native binaries, prove how features work, and build clean-room equivalents.",
+      "category": "04-verification-and-security",
+      "ambition": "high",
+      "runtimes": [
+        "Claude Code",
+        "Codex",
+        "Any Agent"
+      ],
+      "channels": [
+        "x-grok",
+        "oss-forensics"
+      ],
+      "author": "REA Tools (morluto/rea)",
+      "source_url": "https://github.com/morluto/rea",
+      "prompt": "Connect your agent to REA MCP + Ghidra on an authorized target binary/app:\n1. Map entry points, symbols, strings, and dynamic call traces for the target feature.\n2. Decompile and cross-reference functions iteratively until you can explain the exact algorithm/protocol with concrete binary evidence (addresses, structs, state transitions).\n3. Verify understanding by writing a clean-room test harness reproducing observed behavior against inputs/outputs.",
+      "verifier": "Binary address/decompilation evidence + clean-room input/output behavioral reproduction tests.",
+      "outcome": "Surfaced by our X `url:github.com` dork (3,946 likes, 5,569 bookmarks on `@0xDeniAi`'s breakdown): packages Ghidra + binary RE tools behind one agent-native MCP skill (`morluto/rea`).",
+      "receipts": [
+        "https://github.com/morluto/rea",
+        "https://x.com/0xDeniAi/status/2114847015091794206"
+      ],
+      "tags": [
+        "reverse-engineering",
+        "ghidra",
+        "mcp",
+        "binary-analysis",
+        "security"
+      ]
+    },
+    {
+      "id": "anthropic-claude-code-routines-and-pruned-claudemd",
+      "title": "Anthropic Cloud Routines + Stepping Out of the Loop (2,500 → 30,000+ Changes/Day)",
+      "tagline": "Move from interactive local babysitting to unattended Cloud Routines (schedule, GitHub webhook, API), prune stale CLAUDE.md bloat, and enforce `exit 2` verification hooks.",
+      "category": "06-shipping-and-ci-loops",
+      "ambition": "production",
+      "runtimes": [
+        "Claude Code",
+        "Cloud Routines"
+      ],
+      "channels": [
+        "anthropic",
+        "youtube"
+      ],
+      "author": "Anthropic (Lydia Hallie — AI Engineer 1M+ views & Claude Code Routines)",
+      "source_url": "https://www.youtube.com/watch?v=vlfCjWuv4es",
+      "prompt": "Redistribute human-in-the-loop supervision into Model + Harness + Environment so sessions run unattended in Cloud Routines (`claude.ai/code/routines` / `/schedule`):\n1. Prune `CLAUDE.md` ruthlessly: delete every rule written for yesterday's weaker models or anything discoverable by reading the repo; keep ONLY hidden tribal knowledge & non-obvious deployment constraints.\n2. Replace probabilistic trust with hard boundaries: OS sandboxing + deterministic deny rules for irreversible commands + Auto Mode classifier for routine ops.\n3. Wire verification hooks returning `exit 2` on test/lint failure so Claude is mechanically forced to loop back and fix its own work before opening/updating a PR.\n4. Trigger proactively via schedule, GitHub PR webhooks, or HTTP API while your laptop is closed.",
+      "verifier": "OS sandbox + deterministic deny rules + `exit 2` verification hooks forcing self-remediation before PR delivery.",
+      "outcome": "Surfaced via YouTube comment & Up-Next mining (`vlfCjWuv4es` 1M+ views, `eSP7PLTXNy8`): Lydia Hallie detailed how Anthropic scaled internal merged code changes from ~2,500/day to 30,000+/day by stepping out of human-in-the-loop.",
+      "receipts": [
+        "https://www.youtube.com/watch?v=vlfCjWuv4es",
+        "https://www.youtube.com/watch?v=eSP7PLTXNy8",
+        "https://ai.engineer/talks/vlfCjWuv4es-rethinking-claude-code-best-practices"
+      ],
+      "tags": [
+        "anthropic",
+        "claude-code-routines",
+        "hooks",
+        "claudemd-pruning",
+        "cloud-agents"
       ]
     }
   ]

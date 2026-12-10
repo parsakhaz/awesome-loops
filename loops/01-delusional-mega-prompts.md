@@ -6,7 +6,7 @@
 
 ## Quick Index
 
-- [Loop Hunter — Model-Agnostic Strategy for Finding More Great Loops](#meta-loop-hunter) — High-level, platform-by-platform hunting playbook (X/Grok replies & outcome signatures, YouTube transcripts, GitHub OSS PR forensics, company sitemaps, and cross-platform snowballing) for humans or any AI model to discover genuinely ambitious loops.
+- [Loop Hunter — OSINT & Search-Expert Strategy for Finding Great Loops](#meta-loop-hunter) — Model-agnostic search-expert playbook combining X advanced dorks, screenshot-prompt vision reading, quote-tweet/reply graphs, YouTube Up-Next & comment mining, GitHub-wide code/gist dorks, and HN/Reddit/Substack Google dorks.
 - [Your Prompts Should Feel a Little Delusional](#delusional-prompts-manifesto) — Four one-line 'delusional' catalysts that unlock non-linear leaps in speed, simplicity, and correctness.
 - [The Master Prompt (Fix Any Vibecoded Project)](#master-prompt-fix-vibecoded) — Read every raw prompt & transcript ever written for a project, infer the real 10% intent, and ruthlessly rebuild simplicity.
 - [MVP → $100M Production Finish-Line Orchestrator](#mvp-100m-finish-line-orchestrator) — Hand a prototype to an orchestrator whose /goal is to boil the ocean and beat real-world competitors.
@@ -21,41 +21,41 @@
 ---
 
 <a id="meta-loop-hunter"></a>
-## Loop Hunter — Model-Agnostic Strategy for Finding More Great Loops
+## Loop Hunter — OSINT & Search-Expert Strategy for Finding Great Loops
 
-*High-level, platform-by-platform hunting playbook (X/Grok replies & outcome signatures, YouTube transcripts, GitHub OSS PR forensics, company sitemaps, and cross-platform snowballing) for humans or any AI model to discover genuinely ambitious loops.*
+*Model-agnostic search-expert playbook combining X advanced dorks, screenshot-prompt vision reading, quote-tweet/reply graphs, YouTube Up-Next & comment mining, GitHub-wide code/gist dorks, and HN/Reddit/Substack Google dorks.*
 
 - **Author / Source:** parsakhaz/awesome-loops (Meta-Loop) — [https://github.com/parsakhaz/awesome-loops/blob/main/meta/loop-hunter.md](https://github.com/parsakhaz/awesome-loops/blob/main/meta/loop-hunter.md)
 - **Ambition:** `delusional` · **Runtimes:** `Any Agent`, `Neon Swarm`, `Claude Code`, `Codex`, `Ralph` · **Discovery Channels:** `meta`, `youtube`, `oss-forensics`, `x-grok`
 
 ```text
-Hunt for genuinely ambitious, mind-blowing AI loops — prompts, multi-hour goals, swarms, and autonomous systems someone can kick off and walk away from — and add only the highest-signal ones to this directory.
+Hunt like an elite OSINT / search expert for genuinely ambitious, mind-blowing AI loops — prompts, multi-hour goals, swarms, and autonomous systems someone can kick off and walk away from. Assume every great loop you miss costs thousands of dollars and thousands of hours.
 
-INTENT & TASTE BAR (skip generic "fix lint" & prompt-engineering hype):
-Look for loops with (1) delusional ambition or ultra-dense framing, (2) real convergence mechanics (why it doesn't spin or hallucinate), (3) primary real-world receipts (PRs, hours run, % gains, vulns, discoveries, revenue), and (4) novelty vs our existing catalog.
+INTENT & TASTE BAR (skip generic "fix lint" & prompt-engineering fluff):
+Look for (1) delusional ambition or ultra-dense framing, (2) real convergence mechanics (why it doesn't spin or hallucinate), (3) primary real-world receipts (PRs, hours run, % gains, CVEs, discoveries, revenue), and (4) novelty vs `catalog.json`.
 
-PLATFORM-BY-PLATFORM HUNTING STRATEGY (WHERE, HOW & WHY):
-1. X / Twitter + Grok (raw bleeding-edge sparks):
-   - Don't just search "AI loops". Mine REPLIES & QUOTE-TWEETS of viral builders (@poteto, @steveruizok, @PatrickToulme, @theo, @karpathy, @bcherny, @steipete, @tobi, @KingBootoshi, @mattpocockuk, @hvnsen).
-   - Search outcome signatures ("ran for hours", "while I slept", "% faster", "/goal", "swarm", "keep or revert").
-   - Run Grok in escalating waves: exclude everything already found, and seed it with 5–10 verbatim examples of your exact taste. Always fetch the original status URL verbatim.
-2. YouTube Transcripts & Talks (where builders leak real setups):
-   - Pull full transcripts (`yt-dlp`) from practitioner screen-shares (Theo, Matt Pocock, IndyDevDan, Geoffrey Huntley, Nick Saraev), engineering podcasts (AI Engineer, Latent Space, Pragmatic Engineer, Lenny, YC, No Priors), and lab channels (Claude, OpenAI DevDay, Stripe).
-   - Mine casual asides for PR numbers, skill repos, and model handoffs — then follow every trail directly to GitHub.
-3. Large OSS Repos (work backwards from Git histories):
-   - Scan high-velocity AI-native repos for campaign PR bursts (`[NBR]`, 15–50 PR days, huge negative-LOC test purges, benchmark tables) and inspect `AGENTS.md`, `CLAUDE.md`, `skills/`, `program.md`, `evals/`, and builder skill repos (`tstack`, `mattpocock/skills`, `superpowers`).
-4. Company Engineering Blogs (crawl sitemaps, not just trending feeds):
-   - Pull full `sitemap.xml` archives from Anthropic, OpenAI, DeepMind, Stripe, Cursor, Ramp, Cloudflare, Shopify, Spotify, LangChain, Airbnb, Block, plus solo builders (Hashimoto, Willison, Huntley) to catch quiet frontier gems.
-5. Cross-Platform Snowballing & Non-Coding Frontiers:
-   - Chain discoveries across platforms (Readwise → GitHub skill → YouTube transcript → PR receipt → X replies) and deliberately hunt non-CRUD domains with hard feedback signals (science, Lean math, GPU/Metal kernels, game decomp, security red-teaming, hardware PCB/J-Link, growth/revenue, personal ops).
+SEARCH-EXPERT DORK & GRAPH PLAYBOOK:
+1. X / Twitter + Grok (Native Dorks + Graph + Screenshot OCR):
+   - Outcome + floor: ("ran for" OR "while I slept" OR "overnight") ("/goal" OR "claude code" OR "codex" OR "neon" OR "swarm") min_faves:50 -filter:replies
+   - Receipt-backed GitHub drops: ("loop" OR "/goal" OR "autoresearch" OR "AGENTS.md") url:github.com min_faves:30
+   - Screenshot-only prompts (huge blind spot of text search!): ("woke up to" OR "ran overnight" OR "/goal" OR "prompt") ("claude" OR "neon" OR "codex") filter:images min_faves:50 → read images with vision!
+   - Quote-tweet & reply graph: quoted_tweet_id:<id> and conversation_id:<id> min_faves:10 under viral seeds.
+   - Temporal slicing (`since:`/`until:`) + escalating Grok exclusion/taste-seeded waves.
+2. YouTube (Up-Next Recommendation Graph + Descriptions & Top Comments + Transcripts):
+   - Walk 1–2 hops of YouTube's "Up Next" sidebar from top seed videos to uncover small practitioner channels keyword search never ranks.
+   - Mine video descriptions & pinned/top comments first (zero 429s; packed with repos, gists, viewer loops), plus Google `site:youtube.com/watch` dorks and full transcripts.
+3. GitHub Global Code, Gist & PR Forensics:
+   - Code dorks: `filename:program.md "keep or revert"`, `filename:GOAL.md`, `path:.claude/commands`, `path:.agents/skills`, `filename:AGENTS.md ("benchmark" OR "rollback")`, plus `site:gist.github.com` dorks and merged PR burst analysis across high-velocity AI-native orgs.
+4. Google Advanced Dorks (HN, Reddit, Substacks, Sitemaps):
+   - `site:news.ycombinator.com`, `site:reddit.com/r/ClaudeAI` / `r/codex` / `r/LocalLLaMA`, `site:substack.com`, `site:lesswrong.com`, `site:arxiv.org`, `intitle:"awesome" "loops"`, and full `sitemap.xml` crawls of top AI lab & company eng blogs.
+5. Non-Coding Frontiers & 3-Way Snowballing:
+   - Hunt hard-oracle domains outside CRUD (security/CTF/bug-bounty, quant backtesting, hardware/RTL/FPGA/PCB, bio/physics/Lean 4, growth/revenue oracles, 24/7 personal ops). Pivot every hit 3 ways: author's other work, cited links/repos, and replies/comments. Stop a vector only after 3 consecutive refined queries hit saturation.
 
-Document each keep with the verbatim/faithful prompt, why it converges, real outcome, and primary URL; log dead trails in `meta/discovery-ledger.tsv` and push curated batches to a PR as you go.
-
-Full platform playbook & examples: meta/loop-hunter.md
+Full OSINT playbook & examples: meta/loop-hunter.md
 ```
 
-- **Verifier / Stop Signal:** Every kept loop clears the human taste bar with a verbatim/faithful prompt, real convergence mechanism, primary source receipt URL, and novelty over `catalog.json` / `meta/discovery-ledger.tsv`.
-- **Observed Outcome / Receipts:** High-level, model-agnostic discovery strategy that uncovered 122+ verified loops across Readwise, X/Grok, 160 YouTube videos, OSS PR forensics, and company sitemaps — equally runnable by a human researcher or any AI model.
+- **Verifier / Stop Signal:** Every kept loop clears the human taste bar with a verbatim/faithful prompt, real convergence mechanism, primary source receipt URL, and logged dork/query lineage in `meta/discovery-ledger.tsv`.
+- **Observed Outcome / Receipts:** Search-expert, model-agnostic discovery strategy combining X/GitHub/Google dorks, screenshot vision reading, YouTube Up-Next & comment graphs, and cross-platform snowballing — runnable by a human or any AI model.
 - **Primary Links:** [receipt 1](https://github.com/parsakhaz/awesome-loops/blob/main/meta/loop-hunter.md) · [receipt 2](https://github.com/parsakhaz/awesome-loops/blob/main/meta/discovery-ledger.tsv)
 
 ---

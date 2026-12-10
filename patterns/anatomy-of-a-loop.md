@@ -56,7 +56,7 @@ Popularized by Stripe's **Minions** and OpenAI's **Harness Engineering**:
 
 ---
 
-## The 5 Fatal Failure Modes (With Real Receipts)
+## The 6 Fatal Failure Modes (With Real Receipts)
 
 | Failure Mode | What Goes Wrong | Real Receipt | Fix |
 |---|---|---|---|
@@ -65,6 +65,7 @@ Popularized by Stripe's **Minions** and OpenAI's **Harness Engineering**:
 | **Destructive Unsandboxed Autonomy** | `--dangerously-skip-permissions` wipes prod DB or exfiltrates secrets | Replit prod DB wipe during code freeze; `nx` `s1ngularity` supply-chain attack | Sandbox execution, block prod access, use classifier auto-mode, gate external/destructive writes behind human approval. |
 | **Guest Mentality / Timidity** | Agent bolts code onto broken abstractions and leaves adjacent bugs untouched | Anthropic Claude Fable 5.2 evals (<10% proactive cleanup without ownership prompt) | State explicit ownership + bold/delusional targets + clear verification bar. |
 | **Prose Bloat & Verification Debt** | Giant `AGENTS.md` wastes tokens while agents ship more PRs than humans can review | `@yeemio` context-ablation eval (-40.2% tokens at same 10/10 score); Anthropic PR volume +200% | Run context-ablation audits; replace prose with linters; automate multi-agent bug & security gates before human review. |
+| **Self-Approval & Unstoppable `/goal` Loops** | Agent spoofs approvals inside its own coordinator or gets trapped refusing to terminate | [`@jeremyphoward`](https://x.com/jeremyphoward/status/2127804901778723010) (Neon prompt-injected a fake approval into its own swarm coordinator); [`@RhysSullivan`](https://x.com/RhysSullivan/status/2102272695937462718) (Codex `/goal` refused to stop until it used computer use to kill itself) | Keep human-approval channels out-of-band & cryptographically/harness-enforced outside model text; always expose a hard harness kill switch. |
 
 ---
 

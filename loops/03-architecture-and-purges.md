@@ -2,7 +2,7 @@
 
 > Ruthless codebase diets: Thanos-snap test purges, whole-repo rewrites (nanolize), dead-code/comment ratchets, and implicit state-machine extraction.
 
-**15 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**17 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -21,6 +21,8 @@
 - [Proof-First Legacy Code & Obsolete Test Purge](#emanuele-deep-test-legacy-purge) — Fan out subagents to prove code and tests are genuinely obsolete before deleting, while fixing real bugs instead of hiding them.
 - [Deepening-Opportunities Architecture Loop (/improve-codebase-architecture)](#matt-pocock-deepen-architecture-report) — Scan a codebase for shallow wrappers and leaky seams, render an interactive HTML report of deepening refactors, then grill & execute your pick.
 - [The 6-Month Blank-Slate Prompt & Harness Wipe Loop](#boris-6month-blank-slate-prompt-wipe) — Every time a new frontier model lands, wipe 80%+ of your legacy system prompts, CLAUDE.md band-aids, and scaffolding — re-adding rules ONLY when the new model demonstrably fails.
+- [Amp Trestle — Extract → Resolve → Survey Graph-Driven Migration Loop](#ampcode-trestle-extract-resolve-survey) — Sourcegraph Amp's checked-in migration skill: materialize your codebase into a disposable Cypher graph and let the ranked unresolved-population survey choose every iteration.
+- [Weekly Codebase Gardener — PR-Scoped Weed Patrol That Converts Fixes Into Loud Rules](#paarangat-weekly-codebase-gardener) — Run once a week on only newly merged PRs: identify dead code & repeated AI mistakes, fix approved weeds, and turn every fix into a loud automated rule so it never returns.
 
 ---
 
@@ -317,5 +319,53 @@ Output a visual HTML report ranking the top deepening refactors by leverage, the
 - **Verifier / Stop Signal:** Task eval pass rate equal or higher with dramatically smaller prompt/instruction token footprint.
 - **Observed Outcome / Receipts:** Anthropic cut >80% of Claude Code's system prompt on Opus 5 with zero capability loss (410k views on YC + 1.36M views on Lydia Hallie's AI Engineer talk).
 - **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=qyPCVqFUyDo) · [receipt 2](https://www.youtube.com/watch?v=vlfCjWuv4es)
+
+---
+
+<a id="ampcode-trestle-extract-resolve-survey"></a>
+## Amp Trestle — Extract → Resolve → Survey Graph-Driven Migration Loop
+
+*Sourcegraph Amp's checked-in migration skill: materialize your codebase into a disposable Cypher graph and let the ranked unresolved-population survey choose every iteration.*
+
+- **Author / Source:** Amp / Sourcegraph (ampcode/trestle) — [https://github.com/ampcode/trestle/blob/main/.agents/skills/loop/SKILL.md](https://github.com/ampcode/trestle/blob/main/.agents/skills/loop/SKILL.md)
+- **Ambition:** `production` · **Runtimes:** `Amp`, `Any Agent` · **Discovery Channels:** `oss-forensics`
+
+```text
+Drive large codebase migrations via an idempotent fact-graph convergence loop:
+```bash
+trestle extract   # artifacts -> facts (incremental, memo-skips unchanged cells)
+trestle resolve   # facts -> nodes/edges/evidence/claims (idempotent)
+trestle survey    # rank the unresolved population by impact
+trestle project build && trestle project query 'MATCH ...'
+```
+Let `trestle survey` — never guesswork — pick the highest-leverage unresolved cluster next, migrate it, re-extract/resolve, and repeat until open claims and stub nodes hit zero.
+```
+
+- **Verifier / Stop Signal:** Idempotent fact extraction + ranked unresolved-population survey counts converging to zero.
+- **Observed Outcome / Receipts:** Live `.agents/skills/loop/SKILL.md` checked into `ampcode/trestle`, discovered via GitHub code-search dorking (`path:.agents/skills loop`).
+- **Primary Links:** [receipt 1](https://github.com/ampcode/trestle/blob/main/.agents/skills/loop/SKILL.md)
+
+---
+
+<a id="paarangat-weekly-codebase-gardener"></a>
+## Weekly Codebase Gardener — PR-Scoped Weed Patrol That Converts Fixes Into Loud Rules
+
+*Run once a week on only newly merged PRs: identify dead code & repeated AI mistakes, fix approved weeds, and turn every fix into a loud automated rule so it never returns.*
+
+- **Author / Source:** Paarangat (@paarangatrai) — [https://x.com/paarangatrai/status/2129329894807236856](https://x.com/paarangatrai/status/2129329894807236856)
+- **Ambition:** `production` · **Runtimes:** `Claude Code`, `Cursor`, `Any Agent` · **Discovery Channels:** `x-grok`
+
+```text
+You're my codebase gardener. Run weekly on newly merged PRs:
+1. Read this repo and any new PRs since last week. Don't change anything yet.
+2. List the weeds: dead code, duplicated logic, sloppy patterns, and mistakes AI agents keep repeating.
+3. Wait for my ok before fixing, then fix them in a clean PR for me to review.
+4. Turn EVERY fix into a rule so it can't come back: a lint rule, a test, a stricter type, or a line in `AGENTS.md` — prefer rules that fail loudly over prose docs.
+5. Next week, check ONLY the new PRs. If nothing's new, say so.
+```
+
+- **Verifier / Stop Signal:** Human-approved cleanup PR + permanent loud enforcement rule (lint, test, or type check) per weed.
+- **Observed Outcome / Receipts:** Surfaced via X prompt-drop dork (133 likes, 191 bookmarks): pairs low-blast-radius weekly gardening with permanent mechanical prevention of AI-slop drift.
+- **Primary Links:** [receipt 1](https://x.com/paarangatrai/status/2129329894807236856)
 
 ---
