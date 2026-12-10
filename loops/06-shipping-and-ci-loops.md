@@ -2,7 +2,7 @@
 
 > Production-tested /goal, /loop, /schedule, Ralph, context-ablation, and unattended PR shipping/babysitting workflows.
 
-**35 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**38 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -41,6 +41,9 @@
 - [Block Goose — Model-Agnostic MCP Autonomous Recipe Loops](#block-goose-mcp-recipe-loop) — Package repeatable autonomous workflows as portable, model-agnostic YAML/Markdown recipes wired to local & enterprise MCP servers.
 - [Continuous Claude & Ralphex — Full-Lifecycle Autonomous PR-to-Merge Ralph Loop](#continuous-claude-ralphex-pr-loop) — Go beyond bare while-true bash loops: open PRs, wait for CI checks, run multi-phase review agents, fix failures, and merge autonomously.
 - [2anki Overnight Issue-to-Deploy Loop (Live Checked-In `.claude/commands/overnight-prs.md`)](#2anki-overnight-issue-to-deploy) — Real production OSS command: audit every open GitHub issue against the live codebase, close stale ones, and ship valid ones through review → gate → merge → deploy until exhausted.
+- [Self-Driving Levels (L1–L5) Bedtime Issue & TODO `/goal` Loop](#voxyz-self-driving-l1-l5-issue-goal) — Grade every open issue and TODO by how far the agent can take it without you (L1 research → L5 ready-to-merge), then execute each in its own worktree.
+- [5-Day Codex `/goal` Skill-Backlog Marathon (`5d 13h 40m`)](#doodlestein-5-day-codex-goal-marathon) — The secret to multi-day autonomous runs isn't a clever prompt — it's equipping the agent with a deep laundry list of always-useful repo skills.
+- [Anthropic Cloud Routines + Stepping Out of the Loop (2,500 → 30,000+ Changes/Day)](#anthropic-claude-code-routines-and-pruned-claudemd) — Move from interactive local babysitting to unattended Cloud Routines (schedule, GitHub webhook, API), prune stale CLAUDE.md bloat, and enforce `exit 2` verification hooks.
 
 ---
 
@@ -775,5 +778,71 @@ You are working autonomously overnight on this repo. Your job:
 - **Verifier / Stop Signal:** Codebase issue verification + `/ship` pipeline (review agent → gate → rail check → merge → deploy verification).
 - **Observed Outcome / Receipts:** Live production `.claude/commands/overnight-prs.md` checked straight into `2anki/2anki.net`, discovered via GitHub global code-search dorking (`path:.claude/commands overnight`).
 - **Primary Links:** [receipt 1](https://github.com/2anki/2anki.net/blob/main/.claude/commands/overnight-prs.md)
+
+---
+
+<a id="voxyz-self-driving-l1-l5-issue-goal"></a>
+## Self-Driving Levels (L1–L5) Bedtime Issue & TODO `/goal` Loop
+
+*Grade every open issue and TODO by how far the agent can take it without you (L1 research → L5 ready-to-merge), then execute each in its own worktree.*
+
+- **Author / Source:** Vox (@Voxyz_ai) — [https://x.com/Voxyz_ai/status/2118689868016713934](https://x.com/Voxyz_ai/status/2118689868016713934)
+- **Ambition:** `high` · **Runtimes:** `Claude Code`, `Codex`, `Any Agent` · **Discovery Channels:** `x-grok`
+
+```text
+/goal Go through every open issue and TODO in this repo. Grade each one like self-driving levels, by how far you can take it without me, then take it that far:
+→ L1: get the full story, find the relevant code
+→ L2: write a plan, down to which files change
+→ L3: do the parts you can decide, stop where I need to pick a direction
+→ L4: finish everything except the one step that's my call
+→ L5: done, tested, ready to merge
+
+Anything that changes code gets its own git worktree, and it isn't done until tests pass. Never publish, spend money, delete data, or push irreversible changes — stop at L4 for those.
+```
+
+- **Verifier / Stop Signal:** Per-issue git worktree isolation + passing test suite + explicit L1–L5 risk boundary.
+- **Observed Outcome / Receipts:** Cleanest autonomy-calibration bedtime `/goal` prompt surfaced by our X outcome-floor dork (207 likes, 312 bookmarks): lets agents make maximum safe progress on every ticket without silently crossing irreversible lines.
+- **Primary Links:** [receipt 1](https://x.com/Voxyz_ai/status/2118689868016713934)
+
+---
+
+<a id="doodlestein-5-day-codex-goal-marathon"></a>
+## 5-Day Codex `/goal` Skill-Backlog Marathon (`5d 13h 40m`)
+
+*The secret to multi-day autonomous runs isn't a clever prompt — it's equipping the agent with a deep laundry list of always-useful repo skills.*
+
+- **Author / Source:** Jeffrey Emanuel (@doodlestein) — [https://x.com/doodlestein/status/2054246107316634057](https://x.com/doodlestein/status/2054246107316634057)
+- **Ambition:** `delusional` · **Runtimes:** `Codex`, `Claude Code` · **Discovery Channels:** `x-grok`
+
+```text
+Sustain multi-day `/goal` runs without stalling by supplying a deep, composable library of always-useful engineering skills (profiling, fuzzing, edge-case hardening, dead-code pruning, test-coverage expansion, documentation sync, regression verification).
+Direct the `/goal` agent to cycle methodically through the skill catalog whenever a primary feature milestone completes, keeping every change verified and committed cleanly.
+```
+
+- **Verifier / Stop Signal:** Continuous per-skill verification checks + sustained unattended progress across multi-day horizon.
+- **Observed Outcome / Receipts:** Verified via `filter:images` X dork (415 likes): documented a single Codex `gpt-5.5 xhigh` `/goal` marathon reaching `Goal achieved (5d 13h 40m)` on `storage_ballast_helper`, following an earlier 40h+ run.
+- **Primary Links:** [receipt 1](https://x.com/doodlestein/status/2054246107316634057) · [receipt 2](https://x.com/doodlestein/status/2051375114445336785)
+
+---
+
+<a id="anthropic-claude-code-routines-and-pruned-claudemd"></a>
+## Anthropic Cloud Routines + Stepping Out of the Loop (2,500 → 30,000+ Changes/Day)
+
+*Move from interactive local babysitting to unattended Cloud Routines (schedule, GitHub webhook, API), prune stale CLAUDE.md bloat, and enforce `exit 2` verification hooks.*
+
+- **Author / Source:** Anthropic (Lydia Hallie — AI Engineer 1M+ views & Claude Code Routines) — [https://www.youtube.com/watch?v=vlfCjWuv4es](https://www.youtube.com/watch?v=vlfCjWuv4es)
+- **Ambition:** `production` · **Runtimes:** `Claude Code`, `Cloud Routines` · **Discovery Channels:** `anthropic`, `youtube`
+
+```text
+Redistribute human-in-the-loop supervision into Model + Harness + Environment so sessions run unattended in Cloud Routines (`claude.ai/code/routines` / `/schedule`):
+1. Prune `CLAUDE.md` ruthlessly: delete every rule written for yesterday's weaker models or anything discoverable by reading the repo; keep ONLY hidden tribal knowledge & non-obvious deployment constraints.
+2. Replace probabilistic trust with hard boundaries: OS sandboxing + deterministic deny rules for irreversible commands + Auto Mode classifier for routine ops.
+3. Wire verification hooks returning `exit 2` on test/lint failure so Claude is mechanically forced to loop back and fix its own work before opening/updating a PR.
+4. Trigger proactively via schedule, GitHub PR webhooks, or HTTP API while your laptop is closed.
+```
+
+- **Verifier / Stop Signal:** OS sandbox + deterministic deny rules + `exit 2` verification hooks forcing self-remediation before PR delivery.
+- **Observed Outcome / Receipts:** Surfaced via YouTube comment & Up-Next mining (`vlfCjWuv4es` 1M+ views, `eSP7PLTXNy8`): Lydia Hallie detailed how Anthropic scaled internal merged code changes from ~2,500/day to 30,000+/day by stepping out of human-in-the-loop.
+- **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=vlfCjWuv4es) · [receipt 2](https://www.youtube.com/watch?v=eSP7PLTXNy8) · [receipt 3](https://ai.engineer/talks/vlfCjWuv4es-rethinking-claude-code-best-practices)
 
 ---

@@ -2,7 +2,7 @@
 
 > Loops beyond standard CRUD: autonomous SEO, stackable deal radars, machine hygiene, 3D visual critique, and hardware firmware/PCB loops.
 
-**17 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**19 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -23,6 +23,8 @@
 - [The '$100 Budget → Real Revenue' Autonomous Business Loop](#openclaw-100-dollar-autonomous-business) — Give an autonomous agent $100, market research tools, and a hard validation gate ($10 paid pre-orders before building) to stand up a profitable business.
 - [OpenROAD Autoresearch — Physical RTL-to-GDSII ASIC PPA Loop (Ibex RISC-V)](#openroad-autoresearch-ibex-asic) — Karpathy-style physical chip design loop optimizing SkyWater 130nm ASIC Power-Performance-Area with a scout-promote Global Routing filter.
 - [Nunchi Auto-ResearchTrading — 103-Experiment Autonomous Quant Backtest Loop](#nunchi-hyperliquid-autoresearch) — Apply Karpathy's single-file autoresearch loop to Hyperliquid perpetual futures strategies with locked historical data and zero human intervention.
+- [Microduck Sim2Real Robotics RL Loop (`mjlab` MuJoCo Warp → Real Bipedal Hardware)](#pollen-microduck-sim2real-rl-loop) — Train bipedal robot policies at 50 Hz in GPU-accelerated MuJoCo Warp with actuator physics & domain randomization, export ONNX, and deploy straight to physical hardware.
+- [Marketing Copy & Claude Skill Autoresearch — 56% → 92% Pass Rate Overnight](#ole-lehmann-marketing-skill-autoresearch) — Apply Karpathy's keep-or-revert loop outside code to landing-page copy, ad campaigns, and non-engineering Claude skills using binary rubric evals.
 
 ---
 
@@ -373,5 +375,47 @@ Run an autonomous quant strategy research loop against locked historical perpetu
 - **Verifier / Stop Signal:** Read-only historical/walk-forward backtester with funding & slippage modeling + Sharpe/drawdown acceptance gate.
 - **Observed Outcome / Receipts:** 729★ open-source quant autoresearch repo demonstrating 103 consecutive autonomous trading strategy experiments on Hyperliquid perpetuals with zero human intervention.
 - **Primary Links:** [receipt 1](https://github.com/Nunchi-trade/auto-researchtrading)
+
+---
+
+<a id="pollen-microduck-sim2real-rl-loop"></a>
+## Microduck Sim2Real Robotics RL Loop (`mjlab` MuJoCo Warp → Real Bipedal Hardware)
+
+*Train bipedal robot policies at 50 Hz in GPU-accelerated MuJoCo Warp with actuator physics & domain randomization, export ONNX, and deploy straight to physical hardware.*
+
+- **Author / Source:** Pollen Robotics (pollen-robotics/microduck_rl) — [https://github.com/pollen-robotics/microduck_rl](https://github.com/pollen-robotics/microduck_rl)
+- **Ambition:** `delusional` · **Runtimes:** `Any Agent`, `Autoresearch` · **Discovery Channels:** `x-grok`, `oss-forensics`
+
+```text
+Close the Sim2Real robotics optimization loop on `pollen-robotics/microduck_rl`:
+1. Modify reward weights, domain randomization ranges, or PPO policy parameters in `mjlab` (MuJoCo Warp).
+2. Train 50 Hz locomotion/trick policies (walking, standup, roulade, skating) under realistic BAM actuator physics.
+3. Verify sim stability metrics across randomized friction/mass perturbations, export ONNX, and deploy directly to the physical ~800g bipedal Microduck runtime.
+```
+
+- **Verifier / Stop Signal:** Domain-randomized MuJoCo Warp physics stability + real-robot ONNX deployment verification.
+- **Observed Outcome / Receipts:** Discovered via X `url:github.com` dork (2,546 likes; 3,024★ GitHub repo): complete open-source Sim2Real RL loop bridging virtual physics simulators to physical robots.
+- **Primary Links:** [receipt 1](https://x.com/pollenrobotics/status/2093035817241661639) · [receipt 2](https://github.com/pollen-robotics/microduck_rl)
+
+---
+
+<a id="ole-lehmann-marketing-skill-autoresearch"></a>
+## Marketing Copy & Claude Skill Autoresearch — 56% → 92% Pass Rate Overnight
+
+*Apply Karpathy's keep-or-revert loop outside code to landing-page copy, ad campaigns, and non-engineering Claude skills using binary rubric evals.*
+
+- **Author / Source:** Ole Lehmann (@itsolelehmann) & Shann (@shannholmberg) — [https://x.com/shannholmberg/status/2036461256006357409](https://x.com/shannholmberg/status/2036461256006357409)
+- **Ambition:** `high` · **Runtimes:** `Claude Code`, `Any Agent`, `Autoresearch` · **Discovery Channels:** `x-grok`
+
+```text
+Optimize any marketing skill or landing-page copy generator overnight using a binary-rubric autoresearch loop:
+1. Build 10–20 realistic test prompts + a strict binary checklist of 5–8 concrete pass/fail criteria (hook clarity, specific proof, zero AI clichés, clear CTA, word-count discipline).
+2. Measure baseline pass rate across all criteria.
+3. Loop overnight: mutate ONE rule in the skill/prompt → re-run the test suite → score binary pass rate → keep only strictly higher pass rates, revert everything else, and log every experiment.
+```
+
+- **Verifier / Stop Signal:** Deterministic + binary-rubric checklist pass rate across a fixed multi-prompt test suite.
+- **Observed Outcome / Receipts:** Surfaced by our non-coding frontier X dork (3,771 likes, 10,169 bookmarks, 1.05M views): Ole Lehmann pushed a landing-page copy skill from 56% → 92% pass rate overnight with zero manual tweaking.
+- **Primary Links:** [receipt 1](https://x.com/shannholmberg/status/2036461256006357409)
 
 ---

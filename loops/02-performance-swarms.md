@@ -2,7 +2,7 @@
 
 > Multi-hour autonomous optimization runs targeting wire bytes, binary size, cold start, SQL queries, async hot paths, and GPU/Metal kernels.
 
-**18 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**22 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -24,6 +24,10 @@
 - [AutoKernel — Sleep-to-Optimized Triton & CUDA GPU Kernel Autoresearch](#rightnow-autokernel-triton) — Hand it any PyTorch model, go to sleep, and wake up to profiled, bit-verified Triton or CUDA C++ kernels.
 - [Evo — Turn Any Codebase Into a Parallel Tree-Search Autoresearch Loop](#evo-codebase-tree-search) — Two commands that discover what to measure in your repo, instrument the benchmark automatically, and run parallel subagent tree search.
 - [Depyler Overnight 80% Single-Shot Compile Loop (`.claude/commands/overnight-80.md`)](#depyler-overnight-compiler-80) — Checked-in 50-iteration overnight compiler-convergence loop for a Python→Rust transpiler that self-heals dirty git state and grinds corpus compile pass rate all night.
+- [Tobi Lütke's DGX Station Autoresearch — Scratch-Built Rust + SM103 CUDA Inference Engine](#tobi-dgx-station-autoresearch-500toks) — No portability layer, no model zoo: let Gemini 4 Neon + autoresearch build a hardware-specialized Rust/CUDA serving engine from scratch for ~$500 of tokens.
+- [50ms Round-Trip Without Colocation — 8-Hour Infra & HFT Execution Loop](#danielsapkota-50ms-polymarket-hft) — Give an AI agent full DevOps/SDK access and an 'impossible' latency mandate until your non-colocated orders hit 2ms median / 5ms p95.
+- [Single-Prompt Overnight Metal/C++ Kernel Synthesis (7× MLX Decode Speed on Old M2 Ultra)](#mycharmspace-m2-ultra-7x-metal-kernels) — Ask Neon overnight to squeeze 20k lines of custom Metal & C++ kernels out of 3-year-old consumer hardware lacking native FP4/FP8 units.
+- [Uphill (`wevm/uphill`) — 'Applied Lighthouse' Continuous Metrics & Hill-Climbing Loop](#wevm-uphill-applied-lighthouse) — Turn vague AGENTS.md guidelines into continuous, historically tracked gauges (perf, CPU, memory, UI/UX, bundle size) published on `main` for agents to hill-climb.
 
 ---
 
@@ -386,5 +390,90 @@ Autonomous 50-iteration compiler-convergence loop (handles ANY starting repo sta
 - **Verifier / Stop Signal:** `cargo test` + release binary rebuild + corpus-wide single-shot Rust compile pass rate.
 - **Observed Outcome / Receipts:** Live checked-in overnight compiler loop inside `paiml/depyler`, surfaced via GitHub code-search dorking (`path:.claude/commands overnight`).
 - **Primary Links:** [receipt 1](https://github.com/paiml/depyler/blob/main/.claude/commands/overnight-80.md)
+
+---
+
+<a id="tobi-dgx-station-autoresearch-500toks"></a>
+## Tobi Lütke's DGX Station Autoresearch — Scratch-Built Rust + SM103 CUDA Inference Engine
+
+*No portability layer, no model zoo: let Gemini 4 Neon + autoresearch build a hardware-specialized Rust/CUDA serving engine from scratch for ~$500 of tokens.*
+
+- **Author / Source:** Tobi Lütke (@tobi, Shopify CEO) — [https://x.com/tobi/status/2127894467030253948](https://x.com/tobi/status/2127894467030253948)
+- **Ambition:** `delusional` · **Runtimes:** `Neon Swarm`, `Autoresearch` · **Discovery Channels:** `x-grok`, `oss-forensics`
+
+```text
+Build a hardware-specialized Rust + CUDA LLM inference engine from scratch targeting ONE fixed machine (zero hardware configuration, zero portability layer, zero alternate-machine support):
+- Optimize both single-stream interactive latency and concurrent coding-agent throughput without sacrificing numerical correctness or model quality.
+- Benchmark every candidate head-to-head against native expert-tuned vLLM on identical precision/context/temperature settings.
+- Loop autonomously (modify kernels/runtime → verify exactness → benchmark decode tok/s & cold startup → keep improvements, revert regressions).
+```
+
+- **Verifier / Stop Signal:** Head-to-head numerical equivalence & throughput/startup benchmark vs native vLLM on fixed DGX Station GB300 hardware.
+- **Observed Outcome / Receipts:** Open-sourced at `tobi/dgx-station-autoresearch` (186★, 2,009 likes on X): ~$500 of tokens produced a scratch Rust+SM103 CUDA engine running 50%+ faster than expert-tuned vLLM, 50× faster startup, and 500 tok/s output.
+- **Primary Links:** [receipt 1](https://x.com/tobi/status/2127894467030253948) · [receipt 2](https://github.com/tobi/dgx-station-autoresearch)
+
+---
+
+<a id="danielsapkota-50ms-polymarket-hft"></a>
+## 50ms Round-Trip Without Colocation — 8-Hour Infra & HFT Execution Loop
+
+*Give an AI agent full DevOps/SDK access and an 'impossible' latency mandate until your non-colocated orders hit 2ms median / 5ms p95.*
+
+- **Author / Source:** Daniel Sapkota (@danielsapkota) — [https://x.com/danielsapkota/status/2129975495286738959](https://x.com/danielsapkota/status/2129975495286738959)
+- **Ambition:** `delusional` · **Runtimes:** `Any Agent`, `Neon Swarm`, `Claude Code` · **Discovery Channels:** `x-grok`
+
+```text
+Keep going until you achieve a <50ms round-trip order latency from exchange price update to order submission WITHOUT colocation.
+You have full access to our DevOps infrastructure, networking topology, and signing SDK.
+- Measure end-to-end median and p95 latency on every iteration.
+- Attack EVERY layer: geographic region placement, cross-region internal cloud UDP relay, protocol framing, and cryptographic order-signing overhead.
+- Never stop at incremental 10% wins; re-architect until the latency floor is physically bounded by speed-of-light.
+```
+
+- **Verifier / Stop Signal:** Live end-to-end exchange-tick-to-order median & p95 millisecond telemetry.
+- **Observed Outcome / Receipts:** Discovered via `quoted_tweet_id:` dork on `@poteto` (1,980 likes): in an 8-hour autonomous run, AI spun up AWS internal-network UDP listeners in `ap-northeast-1` + `us-east-1` feeding an `eu-west-1` sender and cut SDK signing from 48ms → 0.02ms, dropping total latency from ~200ms to 2ms (5ms p95) — 283 trades at 75% win rate.
+- **Primary Links:** [receipt 1](https://x.com/danielsapkota/status/2129975495286738959)
+
+---
+
+<a id="mycharmspace-m2-ultra-7x-metal-kernels"></a>
+## Single-Prompt Overnight Metal/C++ Kernel Synthesis (7× MLX Decode Speed on Old M2 Ultra)
+
+*Ask Neon overnight to squeeze 20k lines of custom Metal & C++ kernels out of 3-year-old consumer hardware lacking native FP4/FP8 units.*
+
+- **Author / Source:** Tianyi Zhang (@mycharmspace) — [https://x.com/mycharmspace/status/2129810052353823104](https://x.com/mycharmspace/status/2129810052353823104)
+- **Ambition:** `delusional` · **Runtimes:** `Neon Swarm`, `Antigravity` · **Discovery Channels:** `x-grok`
+
+```text
+Optimize local serving of this looped-MoE model on my 64GB M2 Ultra Mac Studio (no native FP4/FP8 hardware).
+- Build a locked numerical correctness verification suite first so zero optimizations silently degrade output quality.
+- Run autonomous profiling & kernel-synthesis experiments overnight targeting maximum decode tok/s: custom Metal/C++ in-register dequantization, load-balanced MoE scheduling, and zero-CPU-roundtrip speculative decoding.
+- Keep only verified speedups against stock MLX/Ollama baselines.
+```
+
+- **Verifier / Stop Signal:** Locked numerical correctness suite + live decode tok/s microbenchmarks on target hardware.
+- **Observed Outcome / Receipts:** Single prompt overnight in Antigravity (Gemini 4 Neon) wrote ~20k LOC of custom Metal & C++ kernels from scratch (128-bit in-register NVFP4/MXFP8 dequant, 4-queue LPT indirect MoE scheduling, native Metal DFlash 2 speculative decoding) hitting 140–180 tok/s — 7× stock MLX and >2.2× oMLX+MTP.
+- **Primary Links:** [receipt 1](https://x.com/mycharmspace/status/2129810052353823104)
+
+---
+
+<a id="wevm-uphill-applied-lighthouse"></a>
+## Uphill (`wevm/uphill`) — 'Applied Lighthouse' Continuous Metrics & Hill-Climbing Loop
+
+*Turn vague AGENTS.md guidelines into continuous, historically tracked gauges (perf, CPU, memory, UI/UX, bundle size) published on `main` for agents to hill-climb.*
+
+- **Author / Source:** jxom / wevm (@_jxom · wevm/uphill) — [https://github.com/wevm/uphill](https://github.com/wevm/uphill)
+- **Ambition:** `production` · **Runtimes:** `Any Agent`, `Claude Code`, `Codex` · **Discovery Channels:** `x-grok`, `oss-forensics`
+
+```text
+Convert prose quality guidelines into continuous hill-climbing gauges with `uphill`:
+1. Define executable metric packs (performance, CPU, memory, UI/UX, bundle size) that emit a single composite score + visual HTML gauge report on every commit/PR.
+2. Track historical trends on `main` via GitHub Actions.
+3. Point your autonomous optimization agent at the weakest gauge and loop until the composite score climbs without regressing any sibling pack.
+```
+
+- **Verifier / Stop Signal:** Continuous multi-pack gauge report (perf, CPU, memory, UI/UX, bundle) + historical regression tracking.
+- **Observed Outcome / Receipts:** Discovered via X `url:github.com` dork (150 likes, 89★ `wevm/uphill` repo): bridges the gap between static `AGENTS.md` wishes and continuous measurable hill-climbing.
+- **Primary Links:** [receipt 1](https://github.com/wevm/uphill) · [receipt 2](https://x.com/_jxom/status/2128694750039691729)
 
 ---

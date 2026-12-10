@@ -2,7 +2,7 @@
 
 > Karpathy keep-or-revert loops, frontier physics & astronomy discovery prompts, multi-GPU lab swarms, and Lean math proving.
 
-**19 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**23 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -25,6 +25,10 @@
 - [AlphaEvolve / OpenEvolve / ShinkaEvolve — MAP-Elites Evolutionary Algorithm Discovery](#alphaevolve-openevolve-shinkaevolve) — Escape greedy local optima with island populations, MAP-Elites quality-diversity archives, novelty rejection sampling, and bandit LLM ensembles.
 - [Hyperspace P2P Gossip Autoresearch & AutoResearchClaw (15k★)](#hyperspace-p2p-gossip-autoresearch) — Scale single-agent autoresearch to peer-to-peer multi-machine pods that run experiments, gossip breakthroughs across peers, and compound findings from idea to paper.
 - [AutoContext & DeepSeek Auto-Evolving Harness — Benchmark-Driven Harness Self-Evolution](#greyhaven-autocontext-recursive-harness) — Treat the agent harness itself as the mutable artifact: evolve prompts, tool-call parsers, execution paths, and post-run reflection across generations against a fixed eval.
+- [46-Hour, 89-Member Antigravity ML Training Swarm With Overnight Oversight Agent](#scarletkc-46h-89-agent-ml-swarm) — Push `/swarm` to the limit: 89 agents and 580+ messages orchestrating 7 parallel ablation rounds across multi-node GPUs while a dedicated oversight agent watches checkpoints.
+- [Game Agent Skill — Vibe-Train Superhuman RL Bots for Any Game](#kzdagoof-game-autoresearch-bench) — Point an autonomous RL research skill at any game simulator under a frozen compute/rulebook contract and let `/goal` train superhuman policies.
+- [Autoresearch-MLX — Native Apple Silicon Keep-or-Revert Loop (Zero PyTorch/CUDA)](#trevin-autoresearch-mlx-apple-silicon) — Run Karpathy's 5-minute `program.md` research loop natively on your Mac via Apple MLX — uncovering hardware-specific scaling laws while you sleep.
+- [Double-Loop Meta-Autoresearch — Outer Loop Rewrites the Inner Loop's Search Strategy (5× Gain)](#codila-double-loop-meta-autoresearch) — Single autoresearch loops eventually plateau reproposing the same LLM priors; add an outer meta-loop that reads inner logs and rewrites search rules/code live with auto-revert.
 
 ---
 
@@ -412,5 +416,90 @@ Run a benchmark-driven self-evolution loop on your agent harness itself:
 - **Verifier / Stop Signal:** Fixed-model benchmark score across generations (preventing model-swap confounding).
 - **Observed Outcome / Receipts:** `greyhaven-ai/autocontext` (1,347★) builds recursive self-improving harness memory; `deepseek-auto-evolving-harness` demonstrated 6 automated generations lifting non-thinking DeepSeek-V3.2 from 0.6795 → 0.8024 (approaching Opus 4.6 thinking) purely via harness evolution.
 - **Primary Links:** [receipt 1](https://github.com/greyhaven-ai/autocontext) · [receipt 2](https://github.com/liuchen6667/deepseek-auto-evolving-harness)
+
+---
+
+<a id="scarletkc-46h-89-agent-ml-swarm"></a>
+## 46-Hour, 89-Member Antigravity ML Training Swarm With Overnight Oversight Agent
+
+*Push `/swarm` to the limit: 89 agents and 580+ messages orchestrating 7 parallel ablation rounds across multi-node GPUs while a dedicated oversight agent watches checkpoints.*
+
+- **Author / Source:** KC (@ScarletKc) — [https://x.com/ScarletKc/status/2130364869648191783](https://x.com/ScarletKc/status/2130364869648191783)
+- **Ambition:** `delusional` · **Runtimes:** `Antigravity`, `Neon Swarm`, `Multi-Agent` · **Discovery Channels:** `x-grok`
+
+```text
+Lead a full end-to-end model retraining `/swarm` across all available GPU nodes:
+1. Spawn specialist workers for environment setup, data cleaning, cross-model review, parallel ablation sweeps, sandbox unit tests, blind evaluation, sharded merging, imatrix calibration quantization, and release validation.
+2. Assign a dedicated OVERSIGHT AGENT to monitor key checkpoints overnight while the human sleeps — halting bad runs early and preparing a concise morning decision summary.
+3. Log full inter-agent topology and evaluation deltas before every stage transition.
+```
+
+- **Verifier / Stop Signal:** Sandbox unit tests + blind evaluation harness + release validation + dedicated checkpoint oversight agent.
+- **Observed Outcome / Receipts:** Discovered via `filter:images` X dork (762 likes, 96k views): 46h 38m single conversation with Gemini 4 Neon as lead, 89 swarm members, 580+ messages, 7 parallel ablation rounds across 2 DGX Spark GB10s + Colab A100.
+- **Primary Links:** [receipt 1](https://x.com/ScarletKc/status/2130364869648191783)
+
+---
+
+<a id="kzdagoof-game-autoresearch-bench"></a>
+## Game Agent Skill — Vibe-Train Superhuman RL Bots for Any Game
+
+*Point an autonomous RL research skill at any game simulator under a frozen compute/rulebook contract and let `/goal` train superhuman policies.*
+
+- **Author / Source:** Kevin Z (@kzdagoof · Game Autoresearch Bench) — [https://github.com/gameautoresearch/gameautoresearch.github.io](https://github.com/gameautoresearch/gameautoresearch.github.io)
+- **Ambition:** `high` · **Runtimes:** `Any Agent`, `Claude Code`, `Codex`, `Autoresearch` · **Discovery Channels:** `x-grok`, `oss-forensics`
+
+```text
+Point `.agents/skills/game-autoresearch` at a target game simulator under a frozen hardware & compute contract:
+1. Read the machine-readable game contract, rulebook, and minimal RL starter.
+2. Run iterative policy-training experiments (reward shaping, observation encoding, architecture, curriculum, self-play opponents) inside the fixed compute budget.
+3. Evaluate every candidate against benchmark opponents/replays, keep Elo/win-rate champions, and revert regressions.
+```
+
+- **Verifier / Stop Signal:** Frozen hardware/compute contract + deterministic match-replay Elo & win-rate evaluation.
+- **Observed Outcome / Receipts:** Discovered via X `url:github.com` dork (2,706 likes, 3,981 bookmarks; 502★ repo): open autonomous RL benchmark across 7 games including Polytopia.
+- **Primary Links:** [receipt 1](https://x.com/kzdagoof/status/2128260314898866671) · [receipt 2](https://github.com/gameautoresearch/gameautoresearch.github.io)
+
+---
+
+<a id="trevin-autoresearch-mlx-apple-silicon"></a>
+## Autoresearch-MLX — Native Apple Silicon Keep-or-Revert Loop (Zero PyTorch/CUDA)
+
+*Run Karpathy's 5-minute `program.md` research loop natively on your Mac via Apple MLX — uncovering hardware-specific scaling laws while you sleep.*
+
+- **Author / Source:** Trevin Peterson (@TrevinPeterson) — [https://github.com/trevin-creator/autoresearch-mlx](https://github.com/trevin-creator/autoresearch-mlx)
+- **Ambition:** `high` · **Runtimes:** `Claude Code`, `Codex`, `Autoresearch` · **Discovery Channels:** `x-grok`, `oss-forensics`
+
+```text
+Run a native Apple Silicon MLX autoresearch loop (`uv run prepare.py` once, then loop `uv run train.py` under a strict 5-minute wall-clock budget):
+- Edit ONLY `train.py` guided by `program.md`.
+- Score every 5-minute run on `val_bpb` (validation bits-per-byte).
+- Keep commits that lower `val_bpb`, `git reset` regressions, and let the agent discover Apple-Silicon-specific compute/depth/batch trade-offs automatically.
+```
+
+- **Verifier / Stop Signal:** Fixed 5-minute wall-clock budget + `val_bpb` validation metric + git keep-or-revert.
+- **Observed Outcome / Receipts:** 1,911★ GitHub repo & 1,110 likes on X: the autonomous loop discovered on an M4 Max that `depth=4` beats `depth=8` because more optimizer steps outweigh extra parameters within a 5-minute budget.
+- **Primary Links:** [receipt 1](https://x.com/TrevinPeterson/status/2030611877198221458) · [receipt 2](https://github.com/trevin-creator/autoresearch-mlx)
+
+---
+
+<a id="codila-double-loop-meta-autoresearch"></a>
+## Double-Loop Meta-Autoresearch — Outer Loop Rewrites the Inner Loop's Search Strategy (5× Gain)
+
+*Single autoresearch loops eventually plateau reproposing the same LLM priors; add an outer meta-loop that reads inner logs and rewrites search rules/code live with auto-revert.*
+
+- **Author / Source:** Double-Loop Autoresearch (surfaced by @0xCodila) — [https://x.com/0xCodila/status/2074878414192836763](https://x.com/0xCodila/status/2074878414192836763)
+- **Ambition:** `delusional` · **Runtimes:** `Any Agent`, `Autoresearch`, `Multi-Agent` · **Discovery Channels:** `x-grok`
+
+```text
+Wrap any stalled inner optimization loop with a second OUTER meta-loop:
+1. Inner Loop: runs normal hypothesis → execute → score → keep/revert iterations and logs every attempt + score trajectory.
+2. Outer Meta-Loop (triggered on plateau): reads the inner loop's full experiment log and code to diagnose *why* it is stuck repeating the same priors.
+3. Rewrite the inner loop's search strategy, mutation heuristics, skill rules, or Python orchestration logic live — NOT just retrying the task.
+4. Auto-revert any outer-loop rewrite if the next N inner iterations underperform the prior search policy.
+```
+
+- **Verifier / Stop Signal:** Inner-loop improvement velocity over N trials post-rewrite + automatic rollback on policy regression.
+- **Observed Outcome / Receipts:** Surfaced by our X prompt-drop dork (1,905 likes, 3,620 bookmarks): reported 5× improvement over baseline Karpathy single-loop using the exact same underlying LLM simply by elevating search-policy mutation into an outer loop.
+- **Primary Links:** [receipt 1](https://x.com/0xCodila/status/2074878414192836763)
 
 ---
