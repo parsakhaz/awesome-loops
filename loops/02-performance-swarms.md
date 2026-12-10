@@ -2,7 +2,7 @@
 
 > Multi-hour autonomous optimization runs targeting wire bytes, binary size, cold start, SQL queries, async hot paths, and GPU/Metal kernels.
 
-**14 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**15 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -20,6 +20,7 @@
 - [Frontend Bundle Size Budget Loop](#bundle-size-budget-loop) — Iteratively tree-shake, lazy-load, and replace heavy dependencies until the production bundle sits under a hard KB ceiling.
 - [Anthropic: Live-Traffic Python → Rust Migration Loop](#anthropic-messages-api-rust-migration) — How to loop on migrating a mission-critical production API when verifying edge-case parity is harder than writing the Rust code.
 - [Proof-of-Possibility Cross-Model Handoff Loop (Neon → Opus/Fable)](#proof-of-possibility-cross-model) — Let Gemini Neon go wild for hours to prove an 'impossible' speedup, then hand its diff to Claude Opus/Fable to re-engineer cleanly.
+- [Cloudflare `vinext` — Clean-Room Framework Reimplementation in 1 Week ($1,100)](#cloudflare-vinext-1100-framework-rewrite) — Use an upstream framework's public API & test suite as a machine-readable spec to clean-room reimplement Next.js on Vite across ~800 coding sessions.
 
 ---
 
@@ -296,5 +297,26 @@ Phase 2 (Craftsman — Claude Opus / Fable):
 
 - **Verifier / Stop Signal:** Preserved benchmark speedup from Phase 1 + clean, minimal, review-approved architecture in Phase 2.
 - **Observed Outcome / Receipts:** Theo's signature multi-model workflow combining Neon's relentless multi-hour performance hunting with Claude's code elegance.
+
+---
+
+<a id="cloudflare-vinext-1100-framework-rewrite"></a>
+## Cloudflare `vinext` — Clean-Room Framework Reimplementation in 1 Week ($1,100)
+
+*Use an upstream framework's public API & test suite as a machine-readable spec to clean-room reimplement Next.js on Vite across ~800 coding sessions.*
+
+- **Author / Source:** Steve Faulkner (Cloudflare · cloudflare/vinext) — [https://github.com/cloudflare/vinext](https://github.com/cloudflare/vinext)
+- **Ambition:** `moonshot` · **Runtimes:** `Claude Code`, `Autonomous Harness` · **Discovery Channels:** `oss-forensics`, `company-blog`
+
+```text
+/goal Clean-room reimplement the target framework's public API surface on a modern faster core (e.g., Next.js App/Pages Router on Vite):
+1. Treat the upstream framework's public API contract and test fixtures as the authoritative specification.
+2. Build module by module (routing, SSR/RSC, server actions, middleware, caching), writing compatibility tests for every API surface before moving on.
+3. Run the full compatibility suite + real production sample apps after every batch; maintain an explicit 'Known Gaps' matrix so progress is brutally transparent.
+```
+
+- **Verifier / Stop Signal:** Thousands of compatibility unit & integration tests + real upstream sample apps building and deploying cleanly.
+- **Observed Outcome / Receipts:** cloudflare/vinext (9,465★): built in ~1 week across ~800 AI coding sessions by 1 engineering director for ~$1,100 in tokens; faster builds, smaller bundles, native Workers deployment.
+- **Primary Links:** [receipt 1](https://github.com/cloudflare/vinext) · [receipt 2](https://blog.cloudflare.com/vinext/)
 
 ---

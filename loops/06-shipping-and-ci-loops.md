@@ -2,7 +2,7 @@
 
 > Production-tested /goal, /loop, /schedule, Ralph, context-ablation, and unattended PR shipping/babysitting workflows.
 
-**18 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**33 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -24,6 +24,21 @@
 - [Spotify Honk — Dependency-Graph Fleet Migration Loop](#spotify-honk-fleet-migrations) — Drop coding agents directly onto existing Backstage/Fleet Management rails with upstream dependency-graph context.
 - [Multi-PR Watchdog / Babysitter Loop](#pr-babysitter-multi-pr) — Keep every labeled open PR green, rebased against main, and moving through review on a 15-minute cadence.
 - [Bounded Test Coverage Target /goal (High-Signal Only)](#coverage-threshold-bounded-goal) — Drive test coverage on critical modules to a numeric threshold by targeting the least-covered behavior paths — with anti-slop rules.
+- [Frequent Intentional Compaction (RPI: Research → Plan → Implement)](#humanlayer-rpi-intentional-compaction) — Stay below the 40% context 'dumb zone' on complex brownfield repos by compacting Research and Plan into reviewable Markdown artifacts before fresh-context implementation.
+- [Task-Graph Frontier Subagent Loop (/implement-spec)](#matt-pocock-implement-spec-dag) — Turn a spec into a dependency DAG of tickets and continuously dispatch fresh-context background subagents along the unblocked frontier using sparse context pointers.
+- [Post-Session Environment Retro Loop (/retro)](#matt-pocock-session-retro-loop) — Read raw agent session logs after every tough run and upgrade the repo's navigation pointers, linters, and checks so future loops fly.
+- [Perfect-Docs Target-State Verification Loop](#matt-pocock-perfect-docs-target-loop) — Measure a library's docs site against a strict target state (learning-graph order, every code snippet compiled against source, every export covered) until zero gaps remain.
+- [Anthropic's Cross-Repo Code-vs-Docs Weekly Cloud Routine](#anthropic-cross-repo-docs-routine) — Connect a cloud `/schedule` routine to BOTH your source repo and your separate docs repo so weekly merged changes automatically become docs PRs.
+- [Warp's Self-Improving Cloud Software Factory (Inner + Outer Loop)](#warp-self-improving-software-factory) — Pair an inner cloud SDLC loop (triage → spec → code → review) with an outer-loop optimizer that grades past runs and continuously patches the factory's own skills.
+- [Pi-to-Pi: Flat Peer-to-Peer Cross-Machine Agent Orchestration](#indydevdan-pi-to-pi-p2p-mesh) — Skip corporate hierarchies — let equal terminal agents on dev and prod/Mac Mini machines message each other directly (`list_agents` / `send_command`) to reproduce and verify fixes.
+- [Loop Engineering → Graph Engineering & Dedicated Swarm Coordination](#loop-to-graph-and-swarm-coordination) — Graduate from single linear loops to directed control-flow graphs with dedicated inter-agent coordination channels (instead of noisy GitHub PR comments).
+- [Peter Steinberger's 'Ship Code I Don't Read' Multi-Terminal Loop](#steinberger-multi-terminal-blast-radius) — Run 5–10 parallel local agent terminals over clean modular boundaries with fast CLI self-verification, spending human energy on architecture & product feel rather than reading diffs line-by-line.
+- [Steve Yegge's Gas Town & Beads — 20–30 Agent Git-Backed Fleet](#steve-yegge-gas-town-beads-fleet) — Scale past the 4–10 agent chaos wall with a Git-backed task memory ledger (`Beads`) and specialized roles: Mayor, Polecats, Witness watchdog, and Refinery merge queue.
+- [Mitchell Hashimoto's 'Engineer the Harness' & End-of-Day Background Loop](#mitchell-hashimoto-engineer-the-harness) — Every time an agent makes a mistake, permanently fix the environment so it can never recur — and kick off non-urgent background agent loops at the end of every workday.
+- [Subagent-Driven Development: 'Rulings, Not Stalls' + Two-Stage Review](#obra-superpowers-subagent-driven-dev) — Dispatch one fresh-context implementer subagent per plan task, run spec-compliance + code-quality review after EACH task, and log explicit rulings instead of stalling on human check-ins.
+- [Airbnb's 3,500-File Per-File State-Machine Migration Loop (6 Weeks vs 1.5 Years)](#airbnb-3500-file-state-machine-migration) — Model massive migrations as a parallelizable per-file state machine (Refactor → Jest → Lint/TS → Done) with error-feedback retry loops and 40k–100k token rich context.
+- [Vercel Labs `ralph-loop-agent`: Programmable Outer/Inner Autonomy SDK](#vercel-ralph-loop-agent-sdk) — Embed Ralph loops directly in TypeScript/AI SDK apps with custom `verifyCompletion` evaluators, feedback injection, Vercel Sandboxes, Playwright, and Postgres.
+- [Block Goose — Model-Agnostic MCP Autonomous Recipe Loops](#block-goose-mcp-recipe-loop) — Package repeatable autonomous workflows as portable, model-agnostic YAML/Markdown recipes wired to local & enterprise MCP servers.
 
 ---
 
@@ -397,5 +412,322 @@ Fleet migration loop:
 
 - **Verifier / Stop Signal:** Coverage tool reports >=80% on `src/core/` + all tests exit 0.
 - **Observed Outcome / Receipts:** Clean numeric exit condition with a hard turn governor and anti-slop test quality constraint.
+
+---
+
+<a id="humanlayer-rpi-intentional-compaction"></a>
+## Frequent Intentional Compaction (RPI: Research → Plan → Implement)
+
+*Stay below the 40% context 'dumb zone' on complex brownfield repos by compacting Research and Plan into reviewable Markdown artifacts before fresh-context implementation.*
+
+- **Author / Source:** Dex Horthy (HumanLayer · AI Engineer) — [https://www.youtube.com/watch?v=rmvDxxNubIg](https://www.youtube.com/watch?v=rmvDxxNubIg)
+- **Ambition:** `production` · **Runtimes:** `Claude Code`, `Codex`, `Any Agent` · **Discovery Channels:** `youtube`, `oss-forensics`
+
+```text
+Three-phase brownfield loop keeping every agent strictly under 40% context utilization:
+Phase 1 — RESEARCH: Spawn parallel read-only scouts to map exact files, call graphs, and constraints for the task. Intentionally compact findings into `research.md` (with file:line pointers, zero speculation) and end the session.
+Phase 2 — PLAN: In a fresh context reading ONLY `research.md`, write a step-by-step `plan.md` with exact files to touch and verification commands. Human reviews/edits `plan.md` (highest-leverage checkpoint).
+Phase 3 — IMPLEMENT: In a fresh context reading `plan.md`, execute one slice at a time, compacting progress back to disk whenever context approaches ~40%.
+```
+
+- **Verifier / Stop Signal:** Human-reviewed `plan.md` + deterministic tests/lints after every implementation slice + context stayed <40%.
+- **Observed Outcome / Receipts:** 706k+ YouTube views at AI Engineer ('No Vibes Allowed'); widely adopted across brownfield enterprise codebases to eliminate AI rework churn.
+- **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=rmvDxxNubIg) · [receipt 2](https://github.com/humanlayer/advanced-context-engineering-for-coding-agents)
+
+---
+
+<a id="matt-pocock-implement-spec-dag"></a>
+## Task-Graph Frontier Subagent Loop (/implement-spec)
+
+*Turn a spec into a dependency DAG of tickets and continuously dispatch fresh-context background subagents along the unblocked frontier using sparse context pointers.*
+
+- **Author / Source:** Matt Pocock (mattpocock/skills) — [https://www.youtube.com/watch?v=jVBlkOF8sHk](https://www.youtube.com/watch?v=jVBlkOF8sHk)
+- **Ambition:** `delusional` · **Runtimes:** `Claude Code`, `Codex`, `Multi-Model` · **Discovery Channels:** `youtube`, `oss-forensics`
+
+```text
+/goal Implement the entire spec on one integration branch until every ticket in the dependency graph is closed:
+1. Treat tickets as a DAG with explicit blocking relationships — continuously identify the ready frontier (unblocked tickets).
+2. Delegate ALL hands-on coding and debugging to background implementer subagents, each starting with a fresh context window.
+3. Keep inter-agent messages sparse: pass ONLY context pointers (spec path, ticket ID, research notes, prior commit SHAs) — never duplicate prose.
+4. Verify and merge each completed frontier ticket onto the integration branch, recompute the unblocked frontier, and repeat until the DAG is empty.
+```
+
+- **Verifier / Stop Signal:** Every ticket in the spec DAG closed + full integration branch tests/typecheck/build passing.
+- **Observed Outcome / Receipts:** 469k+ views ('Watch me ship a 21,000-line feature with mattpocock/skills') + 955k views on the complete mattpocock/skills walkthrough.
+- **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=jVBlkOF8sHk) · [receipt 2](https://github.com/mattpocock/skills/blob/main/skills/engineering/implement-spec/SKILL.md)
+
+---
+
+<a id="matt-pocock-session-retro-loop"></a>
+## Post-Session Environment Retro Loop (/retro)
+
+*Read raw agent session logs after every tough run and upgrade the repo's navigation pointers, linters, and checks so future loops fly.*
+
+- **Author / Source:** Matt Pocock (mattpocock/skills) — [https://www.youtube.com/watch?v=BsJGo1wFTvQ](https://www.youtube.com/watch?v=BsJGo1wFTvQ)
+- **Ambition:** `production` · **Runtimes:** `Claude Code`, `Codex`, `Any Agent` · **Discovery Channels:** `youtube`, `oss-forensics`
+
+```text
+Conduct a retrospective on my recent coding agent session logs to improve the agent's ENVIRONMENT (not just one-off chat tips):
+1. Read the primary session transcript(s) and pinpoint where the agent wasted turns searching, misread hidden dependencies, or made repeatable errors.
+2. Propose concrete environment upgrades in two buckets:
+   - Navigation pointers: minimal pointers in AGENTS.md / docs where file discovery stalled.
+   - Automated checks: new lint rules, type checks, filesystem linters, or fast unit tests that mechanically catch the exact mistakes observed.
+3. Implement the approved checks and verify they catch the historical failure mode.
+```
+
+- **Verifier / Stop Signal:** New automated lint/test check demonstrably catches the logged failure + concise navigation pointer diff.
+- **Observed Outcome / Receipts:** 384k+ YouTube views; turns every painful agent run into permanent compounding repository leverage.
+- **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=BsJGo1wFTvQ) · [receipt 2](https://github.com/mattpocock/skills/blob/main/skills/engineering/retro/SKILL.md)
+
+---
+
+<a id="matt-pocock-perfect-docs-target-loop"></a>
+## Perfect-Docs Target-State Verification Loop
+
+*Measure a library's docs site against a strict target state (learning-graph order, every code snippet compiled against source, every export covered) until zero gaps remain.*
+
+- **Author / Source:** Matt Pocock (mattpocock/skills) — [https://github.com/mattpocock/skills/blob/main/skills/in-progress/perfect-docs/SKILL.md](https://github.com/mattpocock/skills/blob/main/skills/in-progress/perfect-docs/SKILL.md)
+- **Ambition:** `production` · **Runtimes:** `Claude Code`, `Codex`, `Any Agent` · **Discovery Channels:** `youtube`, `oss-forensics`
+
+```text
+/goal Audit and upgrade our documentation site until it meets the Perfect Docs target state:
+1. Structure: Quick Starts per mode, Learn (concepts in strict learning-graph order), Guides, and Reference — with exactly ONE canonical home per fact.
+2. Mechanical verification: every code example typechecks/runs against real library source, every public export is documented, zero broken cross-links, and redirects exist for every moved URL.
+3. Add automated CI checks guaranteeing each invariant stays enforced on future PRs.
+```
+
+- **Verifier / Stop Signal:** Automated snippet typecheck/test runner + public-export coverage check + link/redirect checker exiting 0.
+- **Observed Outcome / Receipts:** Converts docs maintenance from subjective writing into a deterministic, machine-verified loop.
+- **Primary Links:** [receipt 1](https://github.com/mattpocock/skills/blob/main/skills/in-progress/perfect-docs/SKILL.md)
+
+---
+
+<a id="anthropic-cross-repo-docs-routine"></a>
+## Anthropic's Cross-Repo Code-vs-Docs Weekly Cloud Routine
+
+*Connect a cloud `/schedule` routine to BOTH your source repo and your separate docs repo so weekly merged changes automatically become docs PRs.*
+
+- **Author / Source:** Anthropic (Claude Official Walkthrough) — [https://www.youtube.com/watch?v=eSP7PLTXNy8](https://www.youtube.com/watch?v=eSP7PLTXNy8)
+- **Ambition:** `everyday` · **Runtimes:** `Claude Code`, `Cloud Routine` · **Discovery Channels:** `youtube`, `anthropic`
+
+```text
+/schedule once a week (connected to both `source-repo` and `docs-repo`):
+Review all commits merged to `main` in `source-repo` over the last 7 days, compare every user-facing CLI flag, API, and behavior change against `docs-repo`, and open a clean PR in `docs-repo` updating drifted pages with exact references to the originating commits.
+```
+
+- **Verifier / Stop Signal:** Cross-repo diff cites exact merged commit SHAs + docs site build & link check passes.
+- **Observed Outcome / Receipts:** 421k+ YouTube views on Claude's official channel; exact internal workflow used by Anthropic's documentation team to keep Claude Code docs synced with rapid code velocity.
+- **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=eSP7PLTXNy8)
+
+---
+
+<a id="warp-self-improving-software-factory"></a>
+## Warp's Self-Improving Cloud Software Factory (Inner + Outer Loop)
+
+*Pair an inner cloud SDLC loop (triage → spec → code → review) with an outer-loop optimizer that grades past runs and continuously patches the factory's own skills.*
+
+- **Author / Source:** Zach Lloyd (Warp · AI Engineer) — [https://www.youtube.com/watch?v=nKjPBAw_N_0](https://www.youtube.com/watch?v=nKjPBAw_N_0)
+- **Ambition:** `moonshot` · **Runtimes:** `Enterprise Harness`, `Cloud Routine` · **Discovery Channels:** `youtube`, `company-blog`
+
+```text
+Two-loop Cloud Software Factory architecture:
+- Inner Loop (per ticket/PR in cloud sandbox): triage → spec → implement → automated verification → review.
+- Outer Loop (scheduled weekly over factory telemetry): grade past inner-loop runs using LLM judges + deterministic merge/revert metrics, identify recurring failure clusters, and open PRs patching the factory's own skills, prompts, and sandbox tooling.
+```
+
+- **Verifier / Stop Signal:** Inner-loop merge success rate & revert rate tracked before/after outer-loop skill patches.
+- **Observed Outcome / Receipts:** 223k+ YouTube views at AI Engineer ('How to Build a Software Factory That Improves Itself').
+- **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=nKjPBAw_N_0)
+
+---
+
+<a id="indydevdan-pi-to-pi-p2p-mesh"></a>
+## Pi-to-Pi: Flat Peer-to-Peer Cross-Machine Agent Orchestration
+
+*Skip corporate hierarchies — let equal terminal agents on dev and prod/Mac Mini machines message each other directly (`list_agents` / `send_command`) to reproduce and verify fixes.*
+
+- **Author / Source:** IndyDevDan — [https://www.youtube.com/watch?v=PIdETjcXNIk](https://www.youtube.com/watch?v=PIdETjcXNIk)
+- **Ambition:** `production` · **Runtimes:** `Pi`, `Multi-Model / Council` · **Discovery Channels:** `youtube`
+
+```text
+Connect specialized peer agents across machines over a lightweight socket/RPC bus exposing `list_agents` and `send_command`:
+- Agent A (prod/staging observer on Mac Mini): has read-only access to live logs/metrics, zero write access to code.
+- Agent B (dev builder on workstation): writes code & tests, queries Agent A to verify schema/log traces and confirm staging parity without ever touching prod credentials.
+```
+
+- **Verifier / Stop Signal:** Cross-environment reproduction & verification confirmed via structured peer messages with clean privilege separation.
+- **Observed Outcome / Receipts:** 72k+ YouTube views; replaces brittle top-down hierarchy with clean privilege-separated peer collaboration.
+- **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=PIdETjcXNIk)
+
+---
+
+<a id="loop-to-graph-and-swarm-coordination"></a>
+## Loop Engineering → Graph Engineering & Dedicated Swarm Coordination
+
+*Graduate from single linear loops to directed control-flow graphs with dedicated inter-agent coordination channels (instead of noisy GitHub PR comments).*
+
+- **Author / Source:** Lou Bichard (Ona · AI Engineer) · OpenAI DevDay 2026 · SuonRym — [https://www.youtube.com/watch?v=5Sui_OnSRlY](https://www.youtube.com/watch?v=5Sui_OnSRlY)
+- **Ambition:** `moonshot` · **Runtimes:** `Swarm`, `Enterprise Harness`, `Multi-Model` · **Discovery Channels:** `youtube`
+
+```text
+Upgrade multi-agent workflows from flat loops to a directed coordination graph:
+1. Define explicit nodes (discover, implement, verify, security-check, benchmark) and conditional routing edges (pass → merge-queue; flaky → quarantine; architecture-conflict → planner).
+2. Provide a first-class machine-readable coordination bus (shared state board / message ledger / worktree locks) rather than forcing agents to coordinate through human-centric PR comments.
+3. Bound every cycle edge with retry caps and circuit breakers.
+```
+
+- **Verifier / Stop Signal:** Explicit graph state transitions logged + zero deadlock/infinite-edge cycles + deterministic milestone checks.
+- **Observed Outcome / Receipts:** Highlighted across AI Engineer ('The Missing Primitive for Agent Swarms'), OpenAI DevDay 2026 ('What Comes After Loops?', 76k views), and 'Loop Engineering to Graph Engineering' (37k views).
+- **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=5Sui_OnSRlY) · [receipt 2](https://www.youtube.com/watch?v=nAubbmlhPfI) · [receipt 3](https://www.youtube.com/watch?v=BOOfy3Yshtw)
+
+---
+
+<a id="steinberger-multi-terminal-blast-radius"></a>
+## Peter Steinberger's 'Ship Code I Don't Read' Multi-Terminal Loop
+
+*Run 5–10 parallel local agent terminals over clean modular boundaries with fast CLI self-verification, spending human energy on architecture & product feel rather than reading diffs line-by-line.*
+
+- **Author / Source:** Peter Steinberger (@steipete · OpenClaw) — [https://www.youtube.com/watch?v=8lF7HmQ_RgY](https://www.youtube.com/watch?v=8lF7HmQ_RgY)
+- **Ambition:** `delusional` · **Runtimes:** `Claude Code`, `Codex`, `OpenClaw` · **Discovery Channels:** `youtube`, `oss-forensics`
+
+```text
+Parallel orchestrator workflow across 5–10 scoped worktrees:
+1. Decompose work into non-overlapping modular slices so parallel agents never collide.
+2. Give every agent a fast, deterministic CLI verification loop (compile + targeted tests + live app smoke check) so it proves its own work end-to-end.
+3. Steer conversationally on architecture, UX feel, and edge cases; keep `AGENTS.md` crisp and let agents run custodian cleanup passes between feature bursts.
+```
+
+- **Verifier / Stop Signal:** Fast local CLI build/test suite + live runtime verification per worktree before landing.
+- **Observed Outcome / Receipts:** 1.36M views (Lex Fridman) + 533k views (Pragmatic Engineer) + 1.01M views (YC); built viral OpenClaw and popularized the 'design loops that prompt your agents' paradigm.
+- **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=8lF7HmQ_RgY) · [receipt 2](https://www.youtube.com/watch?v=YFjfBk8HI5o) · [receipt 3](https://github.com/openclaw/openclaw)
+
+---
+
+<a id="steve-yegge-gas-town-beads-fleet"></a>
+## Steve Yegge's Gas Town & Beads — 20–30 Agent Git-Backed Fleet
+
+*Scale past the 4–10 agent chaos wall with a Git-backed task memory ledger (`Beads`) and specialized roles: Mayor, Polecats, Witness watchdog, and Refinery merge queue.*
+
+- **Author / Source:** Steve Yegge (gastownhall/gastown & gastownhall/beads) — [https://github.com/gastownhall/gastown](https://github.com/gastownhall/gastown)
+- **Ambition:** `moonshot` · **Runtimes:** `Swarm`, `Claude Code`, `Codex`, `Multi-Model` · **Discovery Channels:** `oss-forensics`, `x-grok`
+
+```text
+Scale multi-agent fleets (20–30 concurrent agents) using Gas Town roles + Beads persistent ledger:
+- Beads (`bd`): persist every task, dependency, and handoff state in Git-backed hooks so zero work is lost when an agent crashes or restarts.
+- Mayor: central coordinator translating human Overseer goals into scoped beads.
+- Polecats: ephemeral workers in isolated git worktrees claiming beads and submitting MRs.
+- Witness: dedicated watchdog agent detecting stalled workers and unsticking them.
+- Refinery: serialized merge queue validating and landing verified changes.
+```
+
+- **Verifier / Stop Signal:** Git-backed Beads ledger state + Witness liveness recovery + Refinery CI merge gate.
+- **Observed Outcome / Receipts:** gastownhall/beads (29.5k★) and gastownhall/gastown (19k★) — one of the most starred open-source multi-agent workspace & memory architectures.
+- **Primary Links:** [receipt 1](https://github.com/gastownhall/gastown) · [receipt 2](https://github.com/gastownhall/beads)
+
+---
+
+<a id="mitchell-hashimoto-engineer-the-harness"></a>
+## Mitchell Hashimoto's 'Engineer the Harness' & End-of-Day Background Loop
+
+*Every time an agent makes a mistake, permanently fix the environment so it can never recur — and kick off non-urgent background agent loops at the end of every workday.*
+
+- **Author / Source:** Mitchell Hashimoto (Ghostty / HashiCorp) — [https://mitchellh.com/writing/my-ai-adoption-journey](https://mitchellh.com/writing/my-ai-adoption-journey)
+- **Ambition:** `production` · **Runtimes:** `Claude Code`, `Codex`, `Any Agent` · **Discovery Channels:** `company-blog`
+
+```text
+Two compounding habits for long-horizon agent engineering:
+1. 'Engineer the Harness' rule: Whenever an agent makes a mistake on a real task, DO NOT just correct it in chat — stop and engineer a permanent environmental fix (linter, test, tool wrapper, or concise AGENTS.md rule) so NO future agent can ever make that mistake again.
+2. End-of-day background loop: In the last 30 minutes of your day, spin up 1–3 well-scoped background agents (issue reproduction, deep research, or low-risk refactors) so verified drafts/findings are waiting in the morning.
+```
+
+- **Verifier / Stop Signal:** Zero repeat occurrences of fixed failure classes + morning review of completed background branches.
+- **Observed Outcome / Receipts:** Viral Feb 2026 essay ('My AI Adoption Journey') that cemented 'engineer the harness' as standard senior engineering practice on Ghostty and beyond.
+- **Primary Links:** [receipt 1](https://mitchellh.com/writing/my-ai-adoption-journey)
+
+---
+
+<a id="obra-superpowers-subagent-driven-dev"></a>
+## Subagent-Driven Development: 'Rulings, Not Stalls' + Two-Stage Review
+
+*Dispatch one fresh-context implementer subagent per plan task, run spec-compliance + code-quality review after EACH task, and log explicit rulings instead of stalling on human check-ins.*
+
+- **Author / Source:** Jesse Vincent (obra/superpowers) — [https://github.com/obra/superpowers/blob/main/skills/subagent-driven-development/SKILL.md](https://github.com/obra/superpowers/blob/main/skills/subagent-driven-development/SKILL.md)
+- **Ambition:** `production` · **Runtimes:** `Claude Code`, `Codex`, `Multi-Model` · **Discovery Channels:** `oss-forensics`, `existing-directory`
+
+```text
+Execute an implementation plan continuously via fresh-context subagents:
+1. Never let a subagent inherit your noisy session history — construct minimal, exact task instructions per step.
+2. After EACH task: run a two-stage review (Stage 1: strict spec compliance; Stage 2: code quality & architecture) before moving to the next task.
+3. 'Rulings, not stalls': do not pause between tasks for minor ambiguities — decide using the spec as binding authority, log `Ruling: <decision> — <why> — <cost if wrong>`, and keep moving. Stop ONLY for destructive actions, security boundaries, external pushes/merges, or a fundamentally broken plan.
+4. Run a broad whole-branch review once all tasks complete.
+```
+
+- **Verifier / Stop Signal:** Per-task spec + quality review passes + explicit rulings ledger + whole-branch final review.
+- **Observed Outcome / Receipts:** Core execution engine of `obra/superpowers`, widely adopted across Claude Code and Codex harnesses.
+- **Primary Links:** [receipt 1](https://github.com/obra/superpowers/blob/main/skills/subagent-driven-development/SKILL.md)
+
+---
+
+<a id="airbnb-3500-file-state-machine-migration"></a>
+## Airbnb's 3,500-File Per-File State-Machine Migration Loop (6 Weeks vs 1.5 Years)
+
+*Model massive migrations as a parallelizable per-file state machine (Refactor → Jest → Lint/TS → Done) with error-feedback retry loops and 40k–100k token rich context.*
+
+- **Author / Source:** Airbnb Engineering — [https://medium.com/airbnb-engineering](https://medium.com/airbnb-engineering)
+- **Ambition:** `moonshot` · **Runtimes:** `Enterprise Harness`, `Claude Code`, `Codex` · **Discovery Channels:** `company-blog`
+
+```text
+Large-scale automated migration state-machine loop (per file in parallel):
+1. Assemble rich context (target file, component source, sibling migrated examples, imports, and curated few-shot patterns — up to 40k–100k tokens for complex files).
+2. State 1 (Refactor): rewrite legacy API/test pattern (e.g. Enzyme → React Testing Library).
+3. State 2 (Test Gate): run Jest/test runner; if failing, feed exact failure output back into a bounded retry loop until green.
+4. State 3 (Static Gate): run ESLint + TypeScript compiler; loop on error output until clean.
+5. State 4 (Complete): mark file done and open batched reviewable PRs; isolate only the stubborn 3–10% long tail for human finish.
+```
+
+- **Verifier / Stop Signal:** Per-file Jest + ESLint + TypeScript compiler exit 0 before advancing state.
+- **Observed Outcome / Receipts:** Migrated ~3,500 React test files from Enzyme to RTL in 6 weeks (vs 1.5 years estimated manual effort), cleanly automating 75%–97% end-to-end.
+
+---
+
+<a id="vercel-ralph-loop-agent-sdk"></a>
+## Vercel Labs `ralph-loop-agent`: Programmable Outer/Inner Autonomy SDK
+
+*Embed Ralph loops directly in TypeScript/AI SDK apps with custom `verifyCompletion` evaluators, feedback injection, Vercel Sandboxes, Playwright, and Postgres.*
+
+- **Author / Source:** Vercel Labs (vercel-labs/ralph-loop-agent) — [https://github.com/vercel-labs/ralph-loop-agent](https://github.com/vercel-labs/ralph-loop-agent)
+- **Ambition:** `production` · **Runtimes:** `Ralph`, `AI SDK`, `Claude Code` · **Discovery Channels:** `oss-forensics`
+
+```text
+// Programmatic Ralph Loop via `npm install ralph-loop-agent ai zod`
+// Outer Ralph Loop wraps an inner AI SDK tool loop:
+// 1. Inner loop runs LLM <-> tools (Vercel Sandbox, Playwright, Postgres, GitHub) until the model stops.
+// 2. Deterministic `verifyCompletion` callback checks whether the objective is ACTUALLY met.
+// 3. If not met -> inject structured failure feedback -> launch next outer iteration until pass or maxIterations.
+```
+
+- **Verifier / Stop Signal:** Programmatic `verifyCompletion` TypeScript predicate + sandboxed Playwright/DB assertions + iteration cap.
+- **Observed Outcome / Receipts:** Official Vercel Labs reference package bringing continuous Ralph autonomy into production TypeScript applications and cloud sandboxes.
+- **Primary Links:** [receipt 1](https://github.com/vercel-labs/ralph-loop-agent)
+
+---
+
+<a id="block-goose-mcp-recipe-loop"></a>
+## Block Goose — Model-Agnostic MCP Autonomous Recipe Loops
+
+*Package repeatable autonomous workflows as portable, model-agnostic YAML/Markdown recipes wired to local & enterprise MCP servers.*
+
+- **Author / Source:** Block Engineering (block/goose) — [https://github.com/block/goose](https://github.com/block/goose)
+- **Ambition:** `production` · **Runtimes:** `Goose`, `Any Agent` · **Discovery Channels:** `oss-forensics`, `company-blog`
+
+```text
+Define a portable, model-agnostic Goose recipe:
+- Declare required MCP extensions (git, issue tracker, CI, DB read-only), scoped parameters, and explicit instructions.
+- Run headless in CI or on a schedule (`goose run --recipe <recipe.yaml>`) with deterministic verification commands and exit criteria — swappable across Claude, Gemini, OpenAI, or local open-weight models.
+```
+
+- **Verifier / Stop Signal:** Deterministic recipe step checks + portable execution across multiple model providers.
+- **Observed Outcome / Receipts:** Open-source flagship model-agnostic CLI agent by Block; proves loop recipes shouldn't be locked to a single model vendor.
+- **Primary Links:** [receipt 1](https://github.com/block/goose)
 
 ---

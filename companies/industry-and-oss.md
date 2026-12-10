@@ -57,9 +57,14 @@
   - **Gemini 4 Neon Swarms (Antigravity):** native coordinator + isolated worktrees + parallel workers driving 3h–24h autonomous optimization runs (NBR wire bytes, TS-Rust binary size, mobile latency, Lean math).
 
 ### Cloudflare, Augment & Factory
-- **Cloudflare:** GitLab CI AI Code Reviewer + automatic `AGENTS.md` drift synchronization alongside code changes (`blog.cloudflare.com`).
+- **Cloudflare (`vinext` & CI Reviewer):** Engineering director Steve Faulkner rebuilt the Next.js API surface on Vite in **1 week (~800 coding sessions, ~$1,100 in tokens)** ([`cloudflare/vinext`](https://github.com/cloudflare/vinext), 9.4k★, [blog](https://blog.cloudflare.com/vinext/)); Cloudflare also runs an AI Code Reviewer in GitLab CI keeping `AGENTS.md` synced alongside code changes.
+- **StrongDM (*Dark Factory* & `attractor`):** Operationalized Dan Shapiro's Level-5 Dark Factory — *"Code must not be written by humans. Code must not be reviewed by humans."* Uses a **Digital Twin Universe** (local clones of Okta, Jira, Slack, Google Workspace) plus **Holdout Scenarios** stored *outside* the repo so agents cannot reward-hack tests ([`strongdm/attractor`](https://github.com/strongdm/attractor), pure NLSpecs).
+- **LangChain (*Improving Deep Agents with Harness Engineering*):** Boosted the exact same base model (`gpt-5.2-codex`) on **Terminal-Bench 2.0** from **52.8% (outside Top 30) → 66.5% (Top 5)** purely via `PreCompletionChecklistMiddleware` (stopping premature exit) and `LoopDetectionMiddleware` (breaking doom loops).
+- **Airbnb (*Accelerating Large-Scale Test Migration with LLMs*):** Migrated **~3,500 React test files** from Enzyme to React Testing Library in **6 weeks** (vs 1.5 years estimated) using a per-file state-machine pipeline (`Refactor → Jest → Lint/TS → Done`) with error-feedback retry loops and 40k–100k token rich context.
+- **Mitchell Hashimoto (*Ghostty*):** *"My AI Adoption Journey"* Step 5 ("Engineer the Harness") — every agent mistake gets a permanent environmental fix so it can never recur, paired with end-of-day background agent loops.
 - **Augment Code (Cosmos):** cut large-PR review from **6–7 hours → 45 minutes**, time-to-first-RCA **30m → 6m**, handling **81.3%** of incidents (`augmentcode.com/blog`).
 - **Factory (Factory 2.0):** "AI Software Factories" pulling issues from backlogs into sandboxed implementation → independent review → human approval pipelines.
+- **Block (`block/goose`):** Open-source, model-agnostic MCP CLI agent packaging repeatable autonomous loops as portable recipes.
 
 ---
 
@@ -78,3 +83,8 @@ Working backwards from public repositories shows how real teams operationalize l
 | [`vercel-labs/deepsec`](https://github.com/vercel-labs/deepsec) | — | Resumable `.deepsec/` state folder + `--max-cost-usd` / `--max-duration` + `revalidate` pass | Durable on-disk state + explicit cost/time caps make 24/7 security loops safe and resumable. |
 | [`anthropics/claude-plugins-official`](https://github.com/anthropics/claude-plugins-official) | — | `ralph-loop` Stop-hook plugin, `code-simplifier`, `code-modernization`, `claude-security`, `math-proof` | Stop hooks turn single-session agents into self-referential loops without external bash wrappers. |
 | [`openclaw/openclaw`](https://github.com/openclaw/openclaw) | — | `AGENTS.md`, `custodian-skills/`, `.ci-policy.md` | Peter Steinberger's repo demonstrating custodian automation skills & explicit CI policy contracts. |
+| [`cloudflare/vinext`](https://github.com/cloudflare/vinext) | 9.4k+ | Clean-room Next.js API on Vite (~800 sessions, ~$1,100) | Upstream public APIs + compatibility test suites act as complete specs for clean-room rewrites. |
+| [`strongdm/attractor`](https://github.com/strongdm/attractor) | 1.3k+ | Pure NLSpecs (zero source code) for a Dark Factory agent | Distributing software factories as executable natural-language specs + hidden holdout scenarios. |
+| [`gastownhall/gastown`](https://github.com/gastownhall/gastown) & [`beads`](https://github.com/gastownhall/beads) | 19k / 29.5k | Mayor/Polecats/Witness/Refinery + Git-backed Beads ledger | Persistent Git-backed work memory & watchdog roles scale fleets from 4–10 to 20–30 concurrent agents. |
+| [`obra/superpowers`](https://github.com/obra/superpowers) | — | `subagent-driven-development`, `verification-before-completion` | "Rulings, not stalls" + two-stage per-task review + Iron Law of fresh verification evidence. |
+| [`vercel-labs/ralph-loop-agent`](https://github.com/vercel-labs/ralph-loop-agent) | — | Programmable AI SDK outer/inner Ralph loop + Sandbox | Brings `verifyCompletion` feedback injection directly into TypeScript applications. |

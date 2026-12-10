@@ -2,10 +2,11 @@
 
 > High-leverage, single-shot or multi-hour audit prompts that challenge every assumption, recover formal semantics, and push models to do things that feel impossible.
 
-**10 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**11 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
+- [Loop Hunter — Model-Agnostic Strategy for Finding More Great Loops](#meta-loop-hunter) — High-level, platform-by-platform hunting playbook (X/Grok replies & outcome signatures, YouTube transcripts, GitHub OSS PR forensics, company sitemaps, and cross-platform snowballing) for humans or any AI model to discover genuinely ambitious loops.
 - [Your Prompts Should Feel a Little Delusional](#delusional-prompts-manifesto) — Four one-line 'delusional' catalysts that unlock non-linear leaps in speed, simplicity, and correctness.
 - [The Master Prompt (Fix Any Vibecoded Project)](#master-prompt-fix-vibecoded) — Read every raw prompt & transcript ever written for a project, infer the real 10% intent, and ruthlessly rebuild simplicity.
 - [MVP → $100M Production Finish-Line Orchestrator](#mvp-100m-finish-line-orchestrator) — Hand a prototype to an orchestrator whose /goal is to boil the ocean and beat real-world competitors.
@@ -16,6 +17,46 @@
 - [Delete → Simplify → Optimize → Automate Hierarchy Audit](#prefer-deleting-over-simplifying) — Force the model to challenge weak assumptions and prioritize deletion above all else.
 - [Scrap & Implement the Elegant Solution (+ Grill & Diff-Proof)](#boris-scrap-and-implement-elegant) — Three high-leverage follow-up prompts popularized by Claude Code's creators to turn working drafts into pristine code.
 - [Theo's Boldness Suffix & Psychosis-Check Calibration](#theo-bold-recommendations-suffix) — Push models past timid incrementalism — while asking them to push back if an idea is truly unhinged.
+
+---
+
+<a id="meta-loop-hunter"></a>
+## Loop Hunter — Model-Agnostic Strategy for Finding More Great Loops
+
+*High-level, platform-by-platform hunting playbook (X/Grok replies & outcome signatures, YouTube transcripts, GitHub OSS PR forensics, company sitemaps, and cross-platform snowballing) for humans or any AI model to discover genuinely ambitious loops.*
+
+- **Author / Source:** parsakhaz/awesome-loops (Meta-Loop) — [https://github.com/parsakhaz/awesome-loops/blob/main/meta/loop-hunter.md](https://github.com/parsakhaz/awesome-loops/blob/main/meta/loop-hunter.md)
+- **Ambition:** `delusional` · **Runtimes:** `Any Agent`, `Neon Swarm`, `Claude Code`, `Codex`, `Ralph` · **Discovery Channels:** `meta`, `youtube`, `oss-forensics`, `x-grok`
+
+```text
+Hunt for genuinely ambitious, mind-blowing AI loops — prompts, multi-hour goals, swarms, and autonomous systems someone can kick off and walk away from — and add only the highest-signal ones to this directory.
+
+INTENT & TASTE BAR (skip generic "fix lint" & prompt-engineering hype):
+Look for loops with (1) delusional ambition or ultra-dense framing, (2) real convergence mechanics (why it doesn't spin or hallucinate), (3) primary real-world receipts (PRs, hours run, % gains, vulns, discoveries, revenue), and (4) novelty vs our existing catalog.
+
+PLATFORM-BY-PLATFORM HUNTING STRATEGY (WHERE, HOW & WHY):
+1. X / Twitter + Grok (raw bleeding-edge sparks):
+   - Don't just search "AI loops". Mine REPLIES & QUOTE-TWEETS of viral builders (@poteto, @steveruizok, @PatrickToulme, @theo, @karpathy, @bcherny, @steipete, @tobi, @KingBootoshi, @mattpocockuk, @hvnsen).
+   - Search outcome signatures ("ran for hours", "while I slept", "% faster", "/goal", "swarm", "keep or revert").
+   - Run Grok in escalating waves: exclude everything already found, and seed it with 5–10 verbatim examples of your exact taste. Always fetch the original status URL verbatim.
+2. YouTube Transcripts & Talks (where builders leak real setups):
+   - Pull full transcripts (`yt-dlp`) from practitioner screen-shares (Theo, Matt Pocock, IndyDevDan, Geoffrey Huntley, Nick Saraev), engineering podcasts (AI Engineer, Latent Space, Pragmatic Engineer, Lenny, YC, No Priors), and lab channels (Claude, OpenAI DevDay, Stripe).
+   - Mine casual asides for PR numbers, skill repos, and model handoffs — then follow every trail directly to GitHub.
+3. Large OSS Repos (work backwards from Git histories):
+   - Scan high-velocity AI-native repos for campaign PR bursts (`[NBR]`, 15–50 PR days, huge negative-LOC test purges, benchmark tables) and inspect `AGENTS.md`, `CLAUDE.md`, `skills/`, `program.md`, `evals/`, and builder skill repos (`tstack`, `mattpocock/skills`, `superpowers`).
+4. Company Engineering Blogs (crawl sitemaps, not just trending feeds):
+   - Pull full `sitemap.xml` archives from Anthropic, OpenAI, DeepMind, Stripe, Cursor, Ramp, Cloudflare, Shopify, Spotify, LangChain, Airbnb, Block, plus solo builders (Hashimoto, Willison, Huntley) to catch quiet frontier gems.
+5. Cross-Platform Snowballing & Non-Coding Frontiers:
+   - Chain discoveries across platforms (Readwise → GitHub skill → YouTube transcript → PR receipt → X replies) and deliberately hunt non-CRUD domains with hard feedback signals (science, Lean math, GPU/Metal kernels, game decomp, security red-teaming, hardware PCB/J-Link, growth/revenue, personal ops).
+
+Document each keep with the verbatim/faithful prompt, why it converges, real outcome, and primary URL; log dead trails in `meta/discovery-ledger.tsv` and push curated batches to a PR as you go.
+
+Full platform playbook & examples: meta/loop-hunter.md
+```
+
+- **Verifier / Stop Signal:** Every kept loop clears the human taste bar with a verbatim/faithful prompt, real convergence mechanism, primary source receipt URL, and novelty over `catalog.json` / `meta/discovery-ledger.tsv`.
+- **Observed Outcome / Receipts:** High-level, model-agnostic discovery strategy that uncovered 122+ verified loops across Readwise, X/Grok, 160 YouTube videos, OSS PR forensics, and company sitemaps — equally runnable by a human researcher or any AI model.
+- **Primary Links:** [receipt 1](https://github.com/parsakhaz/awesome-loops/blob/main/meta/loop-hunter.md) · [receipt 2](https://github.com/parsakhaz/awesome-loops/blob/main/meta/discovery-ledger.tsv)
 
 ---
 

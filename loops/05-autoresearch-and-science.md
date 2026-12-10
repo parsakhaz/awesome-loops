@@ -2,7 +2,7 @@
 
 > Karpathy keep-or-revert loops, frontier physics & astronomy discovery prompts, multi-GPU lab swarms, and Lean math proving.
 
-**12 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**14 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -18,6 +18,8 @@
 - [Cryptography, Bitcoin SHRINCS & Anti-Goodhart ZK Loops](#bitcoin-shrincs-and-zk-loops) — Harness-owned keep/revert decisions optimizing cryptographic & ZK proof circuits with byte-identical proof verification.
 - [Overnight Model Behavior / Steering Adapter Autoresearch](#auto-steering-adapter-overnight) — Build a tiny 1.9 MB runtime steering adapter overnight that shifts refusal behavior while keeping normal traffic bit-identical.
 - [Scientific Swarms: Vesuvius Scroll Ink & Airloom Genetic Aircraft](#vesuvius-and-airloom-scientific-swarms) — Combine genetic/evolutionary simulation loops with headless coding agents reading traces to break scientific bottlenecks.
+- [Stanford Meta-Harness: 10M-Token Raw-Trace Outer Optimization Loop](#stanford-meta-harness-raw-trace-loop) — Give an outer-loop coding agent filesystem access to raw harness source code + full execution traces (not scalar summaries) to bridge up to a 6× performance gap on the exact same model.
+- [Exo: OS-Split Recursive Self-Improving Harness (Protected Kernel + Evolvable Policy)](#exo-os-split-self-improving-harness) — Split your agent harness into an immutable mechanism kernel and an evolvable policy layer so the agent reads its own code and logs to rewrite its tools and prompts live.
 
 ---
 
@@ -253,5 +255,47 @@ Simulation-backed evolutionary agent loop:
 
 - **Verifier / Stop Signal:** Cross-scroll generalization score / simulated Wh/km under harsh weather.
 - **Observed Outcome / Receipts:** Demonstrated real breakthroughs in ancient Herculaneum scroll ink detection and autonomous aircraft geometry optimization.
+
+---
+
+<a id="stanford-meta-harness-raw-trace-loop"></a>
+## Stanford Meta-Harness: 10M-Token Raw-Trace Outer Optimization Loop
+
+*Give an outer-loop coding agent filesystem access to raw harness source code + full execution traces (not scalar summaries) to bridge up to a 6× performance gap on the exact same model.*
+
+- **Author / Source:** Stanford IRIS Lab (via Prompt Engineering) — [https://www.youtube.com/watch?v=141biWM1mlE](https://www.youtube.com/watch?v=141biWM1mlE)
+- **Ambition:** `moonshot` · **Runtimes:** `Autoresearch`, `Claude Code`, `Codex` · **Discovery Channels:** `youtube`, `oss-forensics`
+
+```text
+Outer-loop Meta-Harness optimization:
+1. Store every prior candidate harness's complete source code, benchmark scores, and FULL raw execution traces on disk (never compress failures down to 1-line summaries).
+2. Point a coding agent at the filesystem: inspect failing traces directly to diagnose the exact retrieval, memory, prompt, or tool-calling decision that caused failure.
+3. Propose a targeted code edit to the harness (retrieval, context packing, retry logic, tool descriptions), evaluate on the benchmark suite, and keep only verified score improvements.
+```
+
+- **Verifier / Stop Signal:** Held-out agent benchmark suite (e.g., TerminalBench-2 / task eval set) + complete trace archive.
+- **Observed Outcome / Receipts:** Demonstrated up to a 6× performance gap from harness design alone on identical model weights, outperforming hand-engineered harnesses across coding, math, and classification.
+- **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=141biWM1mlE)
+
+---
+
+<a id="exo-os-split-self-improving-harness"></a>
+## Exo: OS-Split Recursive Self-Improving Harness (Protected Kernel + Evolvable Policy)
+
+*Split your agent harness into an immutable mechanism kernel and an evolvable policy layer so the agent reads its own code and logs to rewrite its tools and prompts live.*
+
+- **Author / Source:** Alex Krentsel (UC Berkeley / Google Research · Latent Space) — [https://www.youtube.com/watch?v=5lFD-34dhqE](https://www.youtube.com/watch?v=5lFD-34dhqE)
+- **Ambition:** `moonshot` · **Runtimes:** `Autonomous Harness`, `Claude Code`, `Any Agent` · **Discovery Channels:** `youtube`
+
+```text
+Architect your long-running agent harness with an OS-style separation:
+- Protected Mechanism Layer (read-only to agent): durable state storage, execution history, sandboxing, and safety invariants.
+- Evolvable Policy Layer (agent-writable): system prompts, context-routing rules, tool wrappers, and retry heuristics.
+Expose the policy layer's own source code and runtime logs to the agent so it can inspect friction during real tasks, propose policy patches, validate against regression traces, and roll back cleanly if metrics regress.
+```
+
+- **Verifier / Stop Signal:** Protected mechanism invariants untouched + rollback-safe policy regression suite.
+- **Observed Outcome / Receipts:** Featured on Latent Space ('Exo: Harnesses should see their own code and logs'); collapses offline optimization into safe online self-improvement.
+- **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=5lFD-34dhqE)
 
 ---

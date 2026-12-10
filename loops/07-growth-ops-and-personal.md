@@ -2,7 +2,7 @@
 
 > Loops beyond standard CRUD: autonomous SEO, stackable deal radars, machine hygiene, 3D visual critique, and hardware firmware/PCB loops.
 
-**11 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**15 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -17,6 +17,10 @@
 - [Proof-Grade Research-to-Public-Artifact & Competitor Delta Loops](#research-to-public-artifact-loop) — Turn bounded web/market research into claim-checked, source-mapped public artifacts with an explicit no-auto-post approval gate.
 - [Agent Cost Budget Watch & Mesh Health Loop](#cost-budget-and-mesh-health-loop) — Monitor runaway token spend, provider outages, and stuck agent fleets — turning quota chaos into crisp human decisions.
 - [Overnight Prompt/Skill Self-Optimization & Hallucination-Cut Loop](#self-improving-client-delivery-loop) — Replay failed delivery traces overnight to evolve skills, cut hallucinations, and shrink token spend.
+- [Loop-Me: Relentless Interview to Turn Recurring Life/Work Patterns Into Specs](#matt-pocock-loop-me-life-workflows) — Use a 'loop lens' to grill yourself on repeatable daily/weekly activities and compile them into concrete delegable `workflows/*.md` specs.
+- [24×/Day Cold-Email & Ad-Creative Autoresearch Loop](#nick-saraev-cold-email-ad-autoresearch) — Adapt Karpathy's keep-or-revert loop (`orchestrator.py`) to live outbound & ad APIs so an agent tests new copy/campaigns hourly and hill-climbs reply & conversion rates.
+- [Token-Billionaire Operational Loops: PII Log Sweep, Runbooks → Code & Vibes Triage](#openai-beyond-code-ops-loops) — Once coding is delegated, point autonomous loops at the 'squishy' half of engineering: hunting PII leaks in prod logs, triaging pages, and turning ops runbooks into permanent code fixes.
+- [The '$100 Budget → Real Revenue' Autonomous Business Loop](#openclaw-100-dollar-autonomous-business) — Give an autonomous agent $100, market research tools, and a hard validation gate ($10 paid pre-orders before building) to stand up a profitable business.
 
 ---
 
@@ -240,5 +244,90 @@ Overnight skill evolution loop (GEPA / Darwin-skill pattern):
 - **Verifier / Stop Signal:** Held-out task regression benchmark measuring accuracy, hallucination score, and token count.
 - **Observed Outcome / Receipts:** Practitioners report cutting hallucination scores sharply (e.g., 0.31 → 0.04) and trimming token bills by ~2/3; backed by ICLR 2026 Oral GEPA reflective prompt evolution.
 - **Primary Links:** [receipt 1](https://github.com/gepa-ai/gepa) · [receipt 2](https://github.com/alchaincyf/darwin-skill) · [receipt 3](https://github.com/sentient-agi/EvoSkill)
+
+---
+
+<a id="matt-pocock-loop-me-life-workflows"></a>
+## Loop-Me: Relentless Interview to Turn Recurring Life/Work Patterns Into Specs
+
+*Use a 'loop lens' to grill yourself on repeatable daily/weekly activities and compile them into concrete delegable `workflows/*.md` specs.*
+
+- **Author / Source:** Matt Pocock (mattpocock/skills) — [https://github.com/mattpocock/skills/blob/main/skills/in-progress/loop-me/SKILL.md](https://github.com/mattpocock/skills/blob/main/skills/in-progress/loop-me/SKILL.md)
+- **Ambition:** `everyday` · **Runtimes:** `Claude Code`, `Any Agent` · **Discovery Channels:** `youtube`, `oss-forensics`
+
+```text
+Run a stateful grilling session aimed at discovering and specifying recurring loops in my work and life:
+- Apply the "loop lens": inspect my weekly/daily recurring tasks (career, engineering, content, ops, admin) and propose predictable loops I haven't noticed yet.
+- Ask one sharp round of questions at a time, attaching a recommended answer to each.
+- For every loop we lock down, write/update a crisp executable spec in `workflows/<name>.md` naming trigger, inputs, steps, verifier, and human approval gate.
+```
+
+- **Verifier / Stop Signal:** Concrete, unambiguous `workflows/*.md` specs ready for cron/schedule/agent execution.
+- **Observed Outcome / Receipts:** Part of mattpocock/skills; shifts people from ad-hoc prompting to discovering hidden delegable loops across their week.
+- **Primary Links:** [receipt 1](https://github.com/mattpocock/skills/blob/main/skills/in-progress/loop-me/SKILL.md) · [receipt 2](https://www.youtube.com/watch?v=EJyuu6zlQCg)
+
+---
+
+<a id="nick-saraev-cold-email-ad-autoresearch"></a>
+## 24×/Day Cold-Email & Ad-Creative Autoresearch Loop
+
+*Adapt Karpathy's keep-or-revert loop (`orchestrator.py`) to live outbound & ad APIs so an agent tests new copy/campaigns hourly and hill-climbs reply & conversion rates.*
+
+- **Author / Source:** Nick Saraev — [https://www.youtube.com/watch?v=4Cb_l2LJAW8](https://www.youtube.com/watch?v=4Cb_l2LJAW8)
+- **Ambition:** `delusional` · **Runtimes:** `Autoresearch`, `Claude Code`, `Cloud Routine` · **Discovery Channels:** `youtube`
+
+```text
+Apply Karpathy's autoresearch pattern to outbound / ad creatives via an hourly orchestrator loop:
+1. Lock the primary revenue metric queried via API (e.g. positive reply rate in Instantly, or CPA / conversion rate via ad API) with minimum sample-size guards and spend caps.
+2. Each cycle: read `results.tsv` of past experiments, hypothesize ONE copy/subject/angle mutation, launch a bounded split test via API, wait for statistical signal, and record keep/discard.
+3. Promote winning variants into the control baseline and archive losing angles so the agent never repeats dead copy. Require human approval before raising spend caps.
+```
+
+- **Verifier / Stop Signal:** Live API reply/conversion rate with minimum sample size + hard spend cap + append-only `results.tsv`.
+- **Observed Outcome / Receipts:** 181k+ YouTube views ('Claude Code + Karpathy Autoresearch = The New Meta'); demonstrates applying fixed-cadence keep-or-revert loops directly to revenue metrics.
+- **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=4Cb_l2LJAW8)
+
+---
+
+<a id="openai-beyond-code-ops-loops"></a>
+## Token-Billionaire Operational Loops: PII Log Sweep, Runbooks → Code & Vibes Triage
+
+*Once coding is delegated, point autonomous loops at the 'squishy' half of engineering: hunting PII leaks in prod logs, triaging pages, and turning ops runbooks into permanent code fixes.*
+
+- **Author / Source:** Ryan Lopopolo (OpenAI · AI Engineer London) — [https://www.youtube.com/watch?v=am_oeAoUhew](https://www.youtube.com/watch?v=am_oeAoUhew)
+- **Ambition:** `production` · **Runtimes:** `Codex`, `Claude Code`, `Cloud Routine` · **Discovery Channels:** `youtube`, `company-blog`
+
+```text
+/schedule daily operational hygiene & runbook-elimination loop:
+1. Scan recent production log schemas and telemetry pipelines for any accidental PII leakage; open a blocking fix PR if found.
+2. Triage the past 24h of user feedback, social mentions, and on-call pages; group recurring user-ops incidents.
+3. Pick the highest-volume recurring runbook item and implement a permanent code fix + regression test so ops staff never have to run that manual mitigation again.
+```
+
+- **Verifier / Stop Signal:** Zero PII regex/classifier matches in logs + regression test proving the recurring ops incident is now prevented in code.
+- **Observed Outcome / Receipts:** 271k+ YouTube views at AI Engineer London; details how a 'token billionaire' team running 100% agent-written code shifts human leverage to operational & acceptance-criteria loops.
+- **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=am_oeAoUhew)
+
+---
+
+<a id="openclaw-100-dollar-autonomous-business"></a>
+## The '$100 Budget → Real Revenue' Autonomous Business Loop
+
+*Give an autonomous agent $100, market research tools, and a hard validation gate ($10 paid pre-orders before building) to stand up a profitable business.*
+
+- **Author / Source:** Chris Koerner Podcast (OpenClaw Experiment) — [https://www.youtube.com/watch?v=l0Vqm0ZIySc](https://www.youtube.com/watch?v=l0Vqm0ZIySc)
+- **Ambition:** `delusional` · **Runtimes:** `OpenClaw`, `Personal Agent`, `Claude Code` · **Discovery Channels:** `youtube`
+
+```text
+Autonomous business validation loop (human acts strictly as payment/legal liaison):
+- Budget: $100 hard ceiling. Target: $20,000 net profit.
+1. Research underserved pain points, propose 3 concrete offers, and pick the highest-signal wedge.
+2. Demand-proof gate: DO NOT build the product until real customers pay a $10 refundable pre-order deposit (eliminate free 'tire-kicker' signups).
+3. Iterate landing page, distribution scripts, and offer copy daily based on actual paid conversion data; double down only on channels generating cash.
+```
+
+- **Verifier / Stop Signal:** Real Stripe/checkout paid deposits ($10 pre-orders) + monthly net profit ledger under $100 initial budget.
+- **Observed Outcome / Receipts:** 1.24M+ YouTube views; non-coder operator hit 600 paid $10 pre-orders ($6k) before building and reached $8,374 MRR (~$6k/mo net profit) in 13 days.
+- **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=l0Vqm0ZIySc)
 
 ---
