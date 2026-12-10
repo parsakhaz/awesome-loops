@@ -2,10 +2,11 @@
 
 > High-leverage, single-shot or multi-hour audit prompts that challenge every assumption, recover formal semantics, and push models to do things that feel impossible.
 
-**10 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**11 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
+- [Loop Hunter — The Model-Agnostic Meta-Loop That Finds More Loops](#meta-loop-hunter) — Synthesizes the best patterns from this entire catalog (Ownership Unlock, Karpathy ledger, Maker-Checker skeptic, deterministic build gates) into one portable loop that discovers and ships new verified loops on any model.
 - [Your Prompts Should Feel a Little Delusional](#delusional-prompts-manifesto) — Four one-line 'delusional' catalysts that unlock non-linear leaps in speed, simplicity, and correctness.
 - [The Master Prompt (Fix Any Vibecoded Project)](#master-prompt-fix-vibecoded) — Read every raw prompt & transcript ever written for a project, infer the real 10% intent, and ruthlessly rebuild simplicity.
 - [MVP → $100M Production Finish-Line Orchestrator](#mvp-100m-finish-line-orchestrator) — Hand a prototype to an orchestrator whose /goal is to boil the ocean and beat real-world competitors.
@@ -16,6 +17,40 @@
 - [Delete → Simplify → Optimize → Automate Hierarchy Audit](#prefer-deleting-over-simplifying) — Force the model to challenge weak assumptions and prioritize deletion above all else.
 - [Scrap & Implement the Elegant Solution (+ Grill & Diff-Proof)](#boris-scrap-and-implement-elegant) — Three high-leverage follow-up prompts popularized by Claude Code's creators to turn working drafts into pristine code.
 - [Theo's Boldness Suffix & Psychosis-Check Calibration](#theo-bold-recommendations-suffix) — Push models past timid incrementalism — while asking them to push back if an idea is truly unhinged.
+
+---
+
+<a id="meta-loop-hunter"></a>
+## Loop Hunter — The Model-Agnostic Meta-Loop That Finds More Loops
+
+*Synthesizes the best patterns from this entire catalog (Ownership Unlock, Karpathy ledger, Maker-Checker skeptic, deterministic build gates) into one portable loop that discovers and ships new verified loops on any model.*
+
+- **Author / Source:** parsakhaz/awesome-loops (Meta-Loop) — [https://github.com/parsakhaz/awesome-loops/blob/main/meta/loop-hunter.md](https://github.com/parsakhaz/awesome-loops/blob/main/meta/loop-hunter.md)
+- **Ambition:** `delusional` · **Runtimes:** `Any Agent`, `Neon Swarm`, `Claude Code`, `Codex`, `Ralph` · **Discovery Channels:** `meta`, `youtube`, `oss-forensics`, `x-grok`
+
+```text
+This repository (awesome-loops) is yours: what belongs here and how cleanly it is curated are your call, and you will keep building on it.
+
+OBJECTIVE: Discover genuinely ambitious, receipt-backed, kick-off-and-walk-away AI loops across YouTube transcripts, GitHub OSS PR forensics, engineering blogs, and X/web discourse — and push verified batches to a `[LOOP-HUNTER]` PR as you go.
+
+ANTI-SLOP BAR (ALL 4 REQUIRED):
+1. Runnable verbatim/faithful prompt or contract
+2. Concrete verifier / stop signal (not vibes)
+3. Verifiable primary receipt URL (GitHub PR/repo, YouTube transcript, X status, or engineering blog) with real outcomes
+4. Novelty vs `catalog.json` and `meta/discovery-ledger.tsv`
+
+LOOP (max 10 batches or 4h; stop early after 2 low-yield batches):
+1. Orient & Deduplicate: read `catalog.json` + `meta/discovery-ledger.tsv`; pick one under-explored channel.
+2. Parallel Fan-Out: scout 5–10 sources (YouTube via `yt-dlp`, GitHub PR bursts via `gh`, company sitemaps, or X threads).
+3. Skeptic Pass (Maker-Checker): challenge each candidate adversarially; discard hype and log `discard` in `meta/discovery-ledger.tsv`.
+4. Deterministic Gate & Ship: add kept loops to `scripts/build_catalog.py`, run `python3 scripts/build_catalog.py`, verify JSON parity + zero broken links + zero leaked secrets, append ledger, commit and push to the `[LOOP-HUNTER]` PR (never auto-merge).
+
+Full contract & per-harness launch commands: meta/loop-hunter.md
+```
+
+- **Verifier / Stop Signal:** `python3 scripts/build_catalog.py` exits 0 + unique IDs + JSON parity + zero broken relative links + zero leaked secrets + independent skeptic pass + updated `meta/discovery-ledger.tsv`.
+- **Observed Outcome / Receipts:** Meta-loop powering continuous self-expansion of parsakhaz/awesome-loops across YouTube transcripts, OSS PRs, engineering blogs, and X — works identically on Gemini 4 Neon, Claude Code, Codex, Cursor, Pi, or Ralph.
+- **Primary Links:** [receipt 1](https://github.com/parsakhaz/awesome-loops/blob/main/meta/loop-hunter.md) · [receipt 2](https://github.com/parsakhaz/awesome-loops/blob/main/meta/discovery-ledger.tsv)
 
 ---
 

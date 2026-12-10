@@ -1,0 +1,8 @@
+date	channel	source_id	status	loops_added	notes
+2026-12-09	readwise	readwise-v3-loops-tag	keep	27	Initial 29 Reader docs tagged loops/loop (consolidated to 27 unique loop entries)
+2026-12-09	x-grok	grok-sweep-1-2-3	keep	36	3 Grok sweeps across 258 X sources + direct X DOM verbatim checks
+2026-12-09	theo-t3	t3dotgg-18-videos-and-t3code-prs	keep	13	18 YouTube transcripts + 500 pingdotgg/t3code PRs + ts-rust + t3dotgg/tstack
+2026-12-09	anthropic	anthropic-sitemap-518-urls	keep	12	Full sitemap crawl: dwarf planet, 9-loops, black holes, BootLoops, C compiler, dreaming, Rust migration, Glasswing
+2026-12-09	company-blog	industry-eng-blogs-2026	keep	7	OpenAI Harness, Stripe Minions/Gru, Cursor FastRender, Ramp Inspect, Spotify Honk, Shopify, Cloudflare
+2026-12-09	existing-directory	7-existing-loop-catalogs	keep	21	serenakeyitan, loops.elorm.xyz (42), awesome-autoresearch, invincible04, ChaoYue0307, awesome-ralph, agentloophub, mrsarac
+2026-12-09	meta	meta-loop-hunter-v1	keep	1	Created model-agnostic loop-hunter meta-loop synthesizing patterns across all 89 initial loops

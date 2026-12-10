@@ -9,7 +9,7 @@
 [![Loops](https://img.shields.io/badge/Curated_Loops-89-7c9cff?style=flat-square)](catalog.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-f5b963?style=flat-square)](LICENSE)
 
-[**Browse Interactive Site →**](https://parsakhaz.github.io/awesome-loops/) · [**Theo & T3 Loops**](theo/README.md) · [**Anthropic Loops**](companies/anthropic.md) · [**Industry & OSS Forensics**](companies/industry-and-oss.md) · [**Loop Anatomy**](patterns/anatomy-of-a-loop.md) · [**Methodology**](METHODOLOGY.md)
+[**Browse Interactive Site →**](https://parsakhaz.github.io/awesome-loops/) · [**Meta-Loop (`loop-hunter`)**](meta/loop-hunter.md) · [**Theo & T3 Loops**](theo/README.md) · [**Anthropic Loops**](companies/anthropic.md) · [**Industry & OSS Forensics**](companies/industry-and-oss.md) · [**Loop Anatomy**](patterns/anatomy-of-a-loop.md) · [**Methodology**](METHODOLOGY.md)
 
 </div>
 

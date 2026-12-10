@@ -21,6 +21,45 @@ CATEGORIES = [
 
 LOOPS = [
     # =========================================================================
+    # 00 — FLAGSHIP MODEL-AGNOSTIC META-LOOP
+    # =========================================================================
+    {
+        "id": "meta-loop-hunter",
+        "title": "Loop Hunter — The Model-Agnostic Meta-Loop That Finds More Loops",
+        "tagline": "Synthesizes the best patterns from this entire catalog (Ownership Unlock, Karpathy ledger, Maker-Checker skeptic, deterministic build gates) into one portable loop that discovers and ships new verified loops on any model.",
+        "category": "01-delusional-mega-prompts",
+        "ambition": "delusional",
+        "runtimes": ["Any Agent", "Neon Swarm", "Claude Code", "Codex", "Ralph"],
+        "channels": ["meta", "youtube", "oss-forensics", "x-grok"],
+        "author": "parsakhaz/awesome-loops (Meta-Loop)",
+        "source_url": "https://github.com/parsakhaz/awesome-loops/blob/main/meta/loop-hunter.md",
+        "prompt": """This repository (awesome-loops) is yours: what belongs here and how cleanly it is curated are your call, and you will keep building on it.
+
+OBJECTIVE: Discover genuinely ambitious, receipt-backed, kick-off-and-walk-away AI loops across YouTube transcripts, GitHub OSS PR forensics, engineering blogs, and X/web discourse — and push verified batches to a `[LOOP-HUNTER]` PR as you go.
+
+ANTI-SLOP BAR (ALL 4 REQUIRED):
+1. Runnable verbatim/faithful prompt or contract
+2. Concrete verifier / stop signal (not vibes)
+3. Verifiable primary receipt URL (GitHub PR/repo, YouTube transcript, X status, or engineering blog) with real outcomes
+4. Novelty vs `catalog.json` and `meta/discovery-ledger.tsv`
+
+LOOP (max 10 batches or 4h; stop early after 2 low-yield batches):
+1. Orient & Deduplicate: read `catalog.json` + `meta/discovery-ledger.tsv`; pick one under-explored channel.
+2. Parallel Fan-Out: scout 5–10 sources (YouTube via `yt-dlp`, GitHub PR bursts via `gh`, company sitemaps, or X threads).
+3. Skeptic Pass (Maker-Checker): challenge each candidate adversarially; discard hype and log `discard` in `meta/discovery-ledger.tsv`.
+4. Deterministic Gate & Ship: add kept loops to `scripts/build_catalog.py`, run `python3 scripts/build_catalog.py`, verify JSON parity + zero broken links + zero leaked secrets, append ledger, commit and push to the `[LOOP-HUNTER]` PR (never auto-merge).
+
+Full contract & per-harness launch commands: meta/loop-hunter.md""",
+        "verifier": "`python3 scripts/build_catalog.py` exits 0 + unique IDs + JSON parity + zero broken relative links + zero leaked secrets + independent skeptic pass + updated `meta/discovery-ledger.tsv`.",
+        "outcome": "Meta-loop powering continuous self-expansion of parsakhaz/awesome-loops across YouTube transcripts, OSS PRs, engineering blogs, and X — works identically on Gemini 4 Neon, Claude Code, Codex, Cursor, Pi, or Ralph.",
+        "receipts": [
+            "https://github.com/parsakhaz/awesome-loops/blob/main/meta/loop-hunter.md",
+            "https://github.com/parsakhaz/awesome-loops/blob/main/meta/discovery-ledger.tsv"
+        ],
+        "tags": ["meta-loop", "model-agnostic", "loop-hunter", "self-expanding", "youtube", "oss-forensics"]
+    },
+
+    # =========================================================================
     # 01 — DELUSIONAL & GOD-TIER MEGA-PROMPTS
     # =========================================================================
     {
