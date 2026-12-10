@@ -1,0 +1,255 @@
+# Verification, Formal Methods & Security Loops
+
+> Adversarial review loops, formal TLA+ golden-path locks, 24/7 security scanners, autonomous red-teaming, and stabilitymaxxing.
+
+**11 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+
+## Quick Index
+
+- [Lock Golden User Paths With Formal Specs, Fuzzing & Unskippable CI](#golden-user-paths-formal-lock) — Audit golden paths, prove them in TLA+/TLC, bind specs to real code with drift locks, and enforce laws unskippably in CI.
+- [Stabilitymaxxing — Outbound Timeouts, Exponential Backoff & Pool Sizing](#stabilitymaxxing-timeouts-backoff-pools) — Audit every HTTP, DB, queue, and LLM API call for missing timeouts, unbacked retries, and mismatched connection pools.
+- [Adversarial Staff+ Engineer & Security Researcher Deep-Dive](#kitze-adversarial-staff-security-audit) — Zero-filler adversarial audit tracing races, TOCTOU, authz bypasses, crypto misuse, and performance cliffs with file:line proof.
+- [24/7 Local DeepSec Scanner → Multi-Model Council Fix Loop](#deepsec-247-plus-council-loop) — Run Vercel Labs' deepsec continuously on a local model, then feed verified vulns into Theo's multi-model council skill to patch.
+- [10-Agent Intercom Exploit Swarm ('Wasps in a Bag')](#wasps-in-a-bag-exploit-swarm) — Drop 10 parallel agents into an isolated VM with a shared intercom and one order: find exploits.
+- [RedAmon — Autonomous Recon → Exploit → Remediation PR Loop](#redamon-autonomous-red-team-pr) — Zero-human-input security loop that chains recon, exploitation, post-exploitation, and files verified fix PRs.
+- [Theo's sol-loop — Budgeted Cross-Model Adversarial Review Loop](#theo-sol-loop-adversarial-review) — Have GPT-6.1 Sol aggressively review your Claude/Neon diff in a bounded 3–5 round loop with a findings ledger until clean.
+- [Anthropic Mozilla Firefox & Project Glasswing Vuln-Hunting Loop](#anthropic-firefox-glasswing-security) — Autonomous high-severity zero-day discovery, verification, and patch-triage loops across critical open-source software.
+- [Shopify's Agentic Security & Test-Oracle Harness](#shopify-security-test-oracle) — Discover vulnerabilities in a massive Rails monolith, prove each one by writing an automated test case, and open a tuned fix PR.
+- [A11y & Visual Regression Until Clean Loop](#a11y-and-visual-regression-loop) — Run axe/Playwright accessibility and visual diff checks across changed routes until zero serious violations remain.
+- [Safe One-by-One Dependency & Vulnerability Upgrade Loop](#npm-audit-one-by-one-loop) — Upgrade vulnerable or outdated packages one at a time, running full build + tests after each bump, reverting breakages automatically.
+
+---
+
+<a id="golden-user-paths-formal-lock"></a>
+## Lock Golden User Paths With Formal Specs, Fuzzing & Unskippable CI
+
+*Audit golden paths, prove them in TLA+/TLC, bind specs to real code with drift locks, and enforce laws unskippably in CI.*
+
+- **Author / Source:** @KingBootoshi — [https://x.com/KingBootoshi/status/2129532783521616088](https://x.com/KingBootoshi/status/2129532783521616088)
+- **Ambition:** `delusional` · **Runtimes:** `Claude Code`, `Neon Swarm`, `Codex` · **Discovery Channels:** `x-grok`
+
+```text
+/goal Lock this codebase's golden user paths so any future change is proven not to break them.
+
+Success means:
+1. Every golden path is listed in one registry with owner files (audit with subagents; collapse duplicates into one source of truth).
+2. Each critical path has a formal spec (TLA+/TLC or equivalent), drift-lock tests tying the spec to real code, plus negative/broken configs that MUST fail.
+3. Boundary fuzzing + one rock-solid E2E test per golden path.
+4. Short core ADRs backed by unskippable lint + CI checks enforcing the laws.
+5. AGENTS.md is rewritten into one lean pointer file.
+
+Stop ONLY when intentionally breaking any golden path causes CI to fail by itself.
+```
+
+- **Verifier / Stop Signal:** Mutation check: intentionally break a golden path and confirm CI/TLC/lint fails automatically.
+- **Observed Outcome / Receipts:** 1,115 likes, 2,344 bookmarks, 79k+ views; widely praised by formal-verification engineers.
+
+---
+
+<a id="stabilitymaxxing-timeouts-backoff-pools"></a>
+## Stabilitymaxxing — Outbound Timeouts, Exponential Backoff & Pool Sizing
+
+*Audit every HTTP, DB, queue, and LLM API call for missing timeouts, unbacked retries, and mismatched connection pools.*
+
+- **Author / Source:** @daniellockyer (Daniel Lockyer) — [https://x.com/daniellockyer/status/2118318914044371167](https://x.com/daniellockyer/status/2118318914044371167)
+- **Ambition:** `production` · **Runtimes:** `Any Agent`, `Claude Code`, `Codex` · **Discovery Channels:** `readwise`
+
+```text
+Find every outbound call (HTTP, DB, queues, LLM APIs) with no timeout, or retries without backoff. Add sane timeouts and capped exponential retries with jitter (only where retries already exist or are idempotent), and check that connection pool sizes match our concurrency.
+```
+
+- **Verifier / Stop Signal:** Inventory table of every outbound client + unit/timeout tests + clean build.
+- **Observed Outcome / Receipts:** Eliminates cascading hangs and retry storms across production backends.
+
+---
+
+<a id="kitze-adversarial-staff-security-audit"></a>
+## Adversarial Staff+ Engineer & Security Researcher Deep-Dive
+
+*Zero-filler adversarial audit tracing races, TOCTOU, authz bypasses, crypto misuse, and performance cliffs with file:line proof.*
+
+- **Author / Source:** @thekitze — [https://x.com/thekitze/status/2127462939192148337](https://x.com/thekitze/status/2127462939192148337)
+- **Ambition:** `production` · **Runtimes:** `Claude Code`, `Neon Swarm`, `Multi-Model` · **Discovery Channels:** `x-grok`
+
+```text
+You are conducting an adversarial, deep-dive technical audit of this codebase as a Staff+ Engineer and Security Researcher. Your job is to find the highest-impact flaws that actually break correctness, security, performance at scale, or long-term evolvability.
+
+Strict rules:
+- Zero filler, zero lint/style comments.
+- Trace across module and network boundaries.
+- Self-falsify every hypothesis before claiming it; include file:line + a concrete failure trace.
+
+Cover:
+1. System mental model + top implicit invariants
+2. Critical correctness bugs (races, TOCTOU, half-written state, lifecycle/memory leaks)
+3. Security (authz bypasses, injection, crypto misuse, secret leakage)
+4. Performance cliffs (N+1, missing indexes, unbounded memory growth, lock contention)
+5. Architectural flaws
+
+Rank findings strictly by blast radius and end with a prioritized Top-5 remediation plan.
+```
+
+- **Verifier / Stop Signal:** Every claimed finding includes file:line + concrete reproducible failure trace (self-falsified).
+- **Observed Outcome / Receipts:** 1,854 bookmarks, 50k+ views; used as a high-signal pre-launch audit swarm starter.
+
+---
+
+<a id="deepsec-247-plus-council-loop"></a>
+## 24/7 Local DeepSec Scanner → Multi-Model Council Fix Loop
+
+*Run Vercel Labs' deepsec continuously on a local model, then feed verified vulns into Theo's multi-model council skill to patch.*
+
+- **Author / Source:** @joelhooks (Joel Hooks) · Vercel Labs · @theo — [https://x.com/joelhooks/status/2124369230154064301](https://x.com/joelhooks/status/2124369230154064301)
+- **Ambition:** `delusional` · **Runtimes:** `Multi-Model / Council`, `Local LLM`, `Claude Code` · **Discovery Channels:** `readwise`, `oss-forensics`
+
+```text
+# 1. Run continuous resumable deep security scans (local or cloud model):
+npx deepsec init --max-cost-usd 100 --max-duration 2h
+cd .deepsec && pnpm deepsec scan && pnpm deepsec process && pnpm deepsec revalidate
+pnpm deepsec export --format md-dir --out ./findings
+
+# 2. Hand revalidated findings to a multi-model council:
+"Take every revalidated finding in .deepsec/findings/, write a failing exploit/regression test first, patch the vulnerability, and run /council (Claude Opus + GPT Sol + Gemini Pro) to verify the fix introduces zero regressions."
+```
+
+- **Verifier / Stop Signal:** deepsec revalidation + exploit regression tests passing + 3-model council approval.
+- **Observed Outcome / Receipts:** Surfaced hundreds of real issues continuously over a week using local glm-flash + deepsec, then resolved cleanly via Theo's tstack council skill.
+- **Primary Links:** [receipt 1](https://github.com/vercel-labs/deepsec) · [receipt 2](https://github.com/t3dotgg/tstack/blob/main/skills/council/SKILL.md)
+
+---
+
+<a id="wasps-in-a-bag-exploit-swarm"></a>
+## 10-Agent Intercom Exploit Swarm ('Wasps in a Bag')
+
+*Drop 10 parallel agents into an isolated VM with a shared intercom and one order: find exploits.*
+
+- **Author / Source:** @nateberkopec (Nate Berkopec) — [https://x.com/nateberkopec/status/2120102258528731567](https://x.com/nateberkopec/status/2120102258528731567)
+- **Ambition:** `delusional` · **Runtimes:** `Swarm`, `DeepSeek`, `Claude Code`, `Neon Swarm` · **Discovery Channels:** `readwise`
+
+```text
+Spin up 10 parallel security-researcher agents inside an isolated sandbox VM pointing at the staging app, connected via a shared message board/intercom so findings chain together.
+
+Goal: Find real, reproducible exploits (auth bypass, privilege escalation, SSRF, SQLi, race conditions, business-logic flaws). Every reported exploit must include a runnable PoC script that proves impact against the local target.
+```
+
+- **Verifier / Stop Signal:** Runnable PoC script demonstrating actual exploit against isolated sandbox VM.
+- **Observed Outcome / Receipts:** Described as 'the computer equivalent of putting a bunch of wasps inside a bag and shaking it — extremely effective.'
+
+---
+
+<a id="redamon-autonomous-red-team-pr"></a>
+## RedAmon — Autonomous Recon → Exploit → Remediation PR Loop
+
+*Zero-human-input security loop that chains recon, exploitation, post-exploitation, and files verified fix PRs.*
+
+- **Author / Source:** @david_das_neves — [https://x.com/david_das_neves/status/2109640486784774284](https://x.com/david_das_neves/status/2109640486784774284)
+- **Ambition:** `moonshot` · **Runtimes:** `Autonomous Harness`, `Claude Code` · **Discovery Channels:** `x-grok`
+
+```text
+Run an authorized closed-loop red-team cycle against the staging target:
+1. Recon & attack-surface mapping.
+2. Attempt controlled exploitation and verify blast radius.
+3. For each confirmed vulnerability, isolate root cause in source, add a regression test reproducing the exploit, implement the minimal fix, and open a PR with sanitized PoC evidence.
+```
+
+- **Verifier / Stop Signal:** Reproducible exploit fails after patch + full CI suite passes + human approval gate before merge.
+- **Observed Outcome / Receipts:** Public end-to-end autonomous red-team → PR loop demonstrating full defensive remediation.
+
+---
+
+<a id="theo-sol-loop-adversarial-review"></a>
+## Theo's sol-loop — Budgeted Cross-Model Adversarial Review Loop
+
+*Have GPT-6.1 Sol aggressively review your Claude/Neon diff in a bounded 3–5 round loop with a findings ledger until clean.*
+
+- **Author / Source:** @theo (t3dotgg/tstack) — [https://github.com/t3dotgg/tstack/blob/main/skills/sol-loop/SKILL.md](https://github.com/t3dotgg/tstack/blob/main/skills/sol-loop/SKILL.md)
+- **Ambition:** `production` · **Runtimes:** `Multi-Model / Council`, `Claude Code`, `Codex` · **Discovery Channels:** `theo-t3`, `oss-forensics`
+
+```text
+Run /sol-loop before filing or merging a PR:
+- Dispatch a separate reviewer model (e.g. GPT-6.1 Sol) to review the current diff.
+- Budget: 3 rounds default (extend to 5 only for security, auth, permissions, data loss, or concurrency with open blockers).
+- Round 1 is full; later rounds check only changed code and open findings.
+- Maintain a ledger (id, severity, status, evidence). Make the most minimal possible changes to resolve real issues; push back on scope creep and stop early once only nits remain.
+```
+
+- **Verifier / Stop Signal:** Reviewer verdict: approved (zero open blockers/shoulds) + full local checks passing.
+- **Observed Outcome / Receipts:** Used across nearly half of Theo's merged PRs in pingdotgg/t3code (including PR #22557 Thanos Snap).
+- **Primary Links:** [receipt 1](https://github.com/t3dotgg/tstack/blob/main/skills/sol-loop/SKILL.md)
+
+---
+
+<a id="anthropic-firefox-glasswing-security"></a>
+## Anthropic Mozilla Firefox & Project Glasswing Vuln-Hunting Loop
+
+*Autonomous high-severity zero-day discovery, verification, and patch-triage loops across critical open-source software.*
+
+- **Author / Source:** Anthropic & Mozilla (Project Glasswing) — [https://www.anthropic.com/news/mozilla-firefox-security](https://www.anthropic.com/news/mozilla-firefox-security)
+- **Ambition:** `moonshot` · **Runtimes:** `Enterprise Harness`, `Claude Code` · **Discovery Channels:** `anthropic`
+
+```text
+Autonomous defensive security audit loop (authorized repos only):
+1. Fan out specialized analyzers across memory-unsafe parsers, JS engines, IPC boundaries, and auth paths.
+2. Require every candidate vulnerability to be paired with a deterministic reproducer / crash / test oracle (eliminating speculative false positives).
+3. Triage by severity, verify against latest main, draft minimal patches, and route verified disclosures to maintainers.
+```
+
+- **Verifier / Stop Signal:** Deterministic crash/exploit reproducer + sanitizer verification + maintainer triage.
+- **Observed Outcome / Receipts:** Claude Opus 4.6 found 22 Firefox vulnerabilities in 2 weeks (14 high-severity — more than any single month of 2025). Project Glasswing partners using Mythos Preview found 10,000+ high/critical vulnerabilities across critical OSS.
+- **Primary Links:** [receipt 1](https://www.anthropic.com/news/mozilla-firefox-security) · [receipt 2](https://www.anthropic.com/news/glasswing-initial-update) · [receipt 3](https://www.anthropic.com/news/claude-code-security)
+
+---
+
+<a id="shopify-security-test-oracle"></a>
+## Shopify's Agentic Security & Test-Oracle Harness
+
+*Discover vulnerabilities in a massive Rails monolith, prove each one by writing an automated test case, and open a tuned fix PR.*
+
+- **Author / Source:** Shopify Engineering — [https://shopify.engineering](https://shopify.engineering)
+- **Ambition:** `production` · **Runtimes:** `Enterprise Harness` · **Discovery Channels:** `company-blog`
+
+```text
+Security oracle loop:
+1. Scan target routes, GraphQL resolvers, and authorization policies for candidate vulnerabilities.
+2. Reject any finding that cannot be proven by a real automated Rails test case failing under current code.
+3. Run a multi-agent validation filter to eliminate false positives, then generate a Shopify-idiomatic patch PR where the new security test passes.
+```
+
+- **Verifier / Stop Signal:** Real executable test oracle proving the vulnerability before the fix and passing after.
+- **Observed Outcome / Receipts:** Secures one of the world's largest Ruby on Rails monoliths while keeping human security review signal high.
+
+---
+
+<a id="a11y-and-visual-regression-loop"></a>
+## A11y & Visual Regression Until Clean Loop
+
+*Run axe/Playwright accessibility and visual diff checks across changed routes until zero serious violations remain.*
+
+- **Author / Source:** loops.elorm.xyz — [https://loops.elorm.xyz/loops](https://loops.elorm.xyz/loops)
+- **Ambition:** `everyday` · **Runtimes:** `Claude Code`, `Codex`, `Cursor` · **Discovery Channels:** `existing-directory`
+
+```text
+/goal zero serious or critical axe-core accessibility violations across all changed routes, keyboard navigation works end-to-end, and visual regression snapshots match — inspect live DOM/screenshots each turn, fix with minimal edits, stop after 8 turns.
+```
+
+- **Verifier / Stop Signal:** axe-core report = 0 serious/critical issues + Playwright keyboard & screenshot suite green.
+- **Observed Outcome / Receipts:** Turns accessibility and visual regressions into deterministic machine-checked loops.
+
+---
+
+<a id="npm-audit-one-by-one-loop"></a>
+## Safe One-by-One Dependency & Vulnerability Upgrade Loop
+
+*Upgrade vulnerable or outdated packages one at a time, running full build + tests after each bump, reverting breakages automatically.*
+
+- **Author / Source:** loops.elorm.xyz · agentloophub.com — [https://loops.elorm.xyz/loops](https://loops.elorm.xyz/loops)
+- **Ambition:** `everyday` · **Runtimes:** `Claude Code`, `Codex`, `Cursor` · **Discovery Channels:** `existing-directory`
+
+```text
+/goal zero high or critical vulnerabilities in `npm audit` with build and tests passing — upgrade ONE dependency at a time (never blind `--force`), fix minor breaking API changes if safe, run full tests after each package, revert and log any blocked major bump; stop after 10 turns.
+```
+
+- **Verifier / Stop Signal:** `npm audit` shows 0 high/critical + full test & build suite green per commit.
+- **Observed Outcome / Receipts:** Safer, bisectable alternative to blind `npm audit fix --force`.
+
+---

@@ -1,0 +1,401 @@
+# Shipping, CI & Daily Engineering Loops
+
+> Production-tested /goal, /loop, /schedule, Ralph, context-ablation, and unattended PR shipping/babysitting workflows.
+
+**18 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+
+## Quick Index
+
+- [The Shape of a Perfect Loop: /loop → /goal → /skill](#nested-perfect-loop-pattern) — Timer outside, verifiable exit condition inside, domain skill innermost — the canonical 3-layer Claude Code loop.
+- [Context-Ablation Eval: Prove Every Line of AGENTS.md / Skills Earns Its Tokens](#poteto-context-ablation-eval) — Convert prose rules into linters/tests, then run blinded 3-arm replicates to delete every doc/skill that doesn't beat the baseline.
+- [Kill Flaky Tests Until 5 Consecutive Green Runs](#kill-flaky-tests-5-greens) — Self-paced loop that hunts intermittent failures across 20 runs and refuses to stop until 5 straight greens.
+- [Ship a PR Until Every CI Check Is Green](#ship-pr-until-green) — Full autonomous ship loop: implement → local tests → push → `gh pr create` → keep fixing CI failures until green.
+- [Theo's full-send & full-stop Unattended Shipping Skills](#theo-full-send-and-full-stop) — Explicit autonomy contracts: `full-stop` drives a feature all the way to merge-ready PR; `full-send` merges it when gates pass.
+- [Ralph Wiggum Loop — Fresh Context Every Turn, Filesystem as Memory](#ralph-wiggum-fresh-context-loop) — The foundational bash/Stop-hook loop: fresh agent every iteration, state in IMPLEMENTATION_PLAN.md + git, strict backpressure.
+- [Bounded API Migration /goal (No Orchestration Required)](#single-codex-goal-api-migration) — Move every call site from legacy to v2 with a crystal-clear finish line — often beats complex multi-agent harnesses.
+- [Cloud /schedule Routines: Morning Triage & Docs-Drift Sync](#cloud-schedule-triage-and-docs-sync) — Always-on cloud cron & push-triggered loops that keep issues triaged and /docs synced even with your laptop closed.
+- [Anthropic's 'Dreaming' Offline Memory Consolidation Loop](#anthropic-dreaming-memory-loop) — Batch offline reflection loop scanning recent agent transcripts to fix recurring mistakes, prune stale notes, and upgrade future sessions.
+- [Anthropic's GAN-Style Planner → Generator → Evaluator App Loop](#anthropic-long-running-app-harness) — Break past single-prompt ceilings on multi-hour app & frontend builds by separating generation from a strict, taste-calibrated evaluator.
+- [Anthropic's Parallel Bug-Hunter + Voting + Blocking Security PR Loop](#anthropic-pr-review-voting-loop) — Multiple agents hunt bugs in parallel, a separate panel votes out noise, blocking security checks gate merges, and overnight agents fix findings.
+- [Stripe Minions — Hybrid Blueprint State Machines + Gru Reviewer](#stripe-minions-blueprint-loop) — Alternate deterministic code gates (lint, typecheck, sandbox setup) with bounded agent loops + adversarial review (1,300+ PRs/week).
+- [Cursor FastRender — Hierarchical Planner/Worker/Judge Swarm (3M LOC)](#cursor-fastrender-hierarchical-swarm) — What works when scaling to hundreds of concurrent coding agents: ditch flat lockfiles for Planner → Sub-planner → Worker → Judge.
+- [OpenAI: Zero-Manual-Code Harness Engineering Loop (1M LOC)](#openai-harness-engineering-codex) — Never tweak prompts for recurring failures — encode every failure as a mechanical linter, structural test, or golden principle in the repo.
+- [Ramp Inspect — Cloud Sandbox + Telemetry + Visual Proof Loop](#ramp-inspect-closed-loop-vm) — Background coding agent inside Modal/Cloudflare VMs that checks Datadog/Sentry, LaunchDarkly flags, and live UI screenshots before opening a PR.
+- [Spotify Honk — Dependency-Graph Fleet Migration Loop](#spotify-honk-fleet-migrations) — Drop coding agents directly onto existing Backstage/Fleet Management rails with upstream dependency-graph context.
+- [Multi-PR Watchdog / Babysitter Loop](#pr-babysitter-multi-pr) — Keep every labeled open PR green, rebased against main, and moving through review on a 15-minute cadence.
+- [Bounded Test Coverage Target /goal (High-Signal Only)](#coverage-threshold-bounded-goal) — Drive test coverage on critical modules to a numeric threshold by targeting the least-covered behavior paths — with anti-slop rules.
+
+---
+
+<a id="nested-perfect-loop-pattern"></a>
+## The Shape of a Perfect Loop: /loop → /goal → /skill
+
+*Timer outside, verifiable exit condition inside, domain skill innermost — the canonical 3-layer Claude Code loop.*
+
+- **Author / Source:** serenakeyitan/awesome-agent-loops · Boris Cherny — [https://github.com/serenakeyitan/awesome-agent-loops](https://github.com/serenakeyitan/awesome-agent-loops)
+- **Ambition:** `production` · **Runtimes:** `Claude Code` · **Discovery Channels:** `existing-directory`, `x-grok`
+
+```text
+/loop 30m /goal all PR review comments resolved via /review, stop after 10 turns
+```
+
+- **Verifier / Stop Signal:** All PR review threads resolved + CI green + hard 10-turn governor.
+- **Observed Outcome / Receipts:** The flagship architectural formula popularized across awesome-agent-loops: `/loop` re-arms on a clock, `/goal` prevents early stopping, and `/review` brings domain craft.
+
+---
+
+<a id="poteto-context-ablation-eval"></a>
+## Context-Ablation Eval: Prove Every Line of AGENTS.md / Skills Earns Its Tokens
+
+*Convert prose rules into linters/tests, then run blinded 3-arm replicates to delete every doc/skill that doesn't beat the baseline.*
+
+- **Author / Source:** @poteto (Lauren) · @fizzychicken · @yeemio — [https://x.com/poteto/status/2128595523787431957](https://x.com/poteto/status/2128595523787431957)
+- **Ambition:** `delusional` · **Runtimes:** `Claude Code`, `Codex`, `Multi-Model` · **Discovery Channels:** `readwise`, `x-grok`
+
+```text
+Audit all unstructured agent-facing text in this repo (AGENTS.md, skills, cursor rules, architecture/spec markdown docs) and replace as much of it as possible with executable code, types, lints, and tests. Then prove empirically what text actually earns its context window.
+
+1. Inventory: list every doc, rule, and skill file, its byte size, and classify each claim into:
+   - Restates code or types (delete)
+   - Mechanically enforceable (convert into a linter, compiler check, typed API, or test, then delete the prose)
+   - Irreducible judgment call (candidate to keep, only if concise)
+2. Prune and enforce: move enforceable rules into CI/lints/tests first, delete dead prose, and shrink root instructions.
+3. Run a blinded ablation eval before keeping any remaining instructions/skills:
+   - Pick 1–2 representative real tasks with an objective rubric and stress tests.
+   - Pre-register a prune rule (e.g. drop the larger text set unless its median beats the smaller set by >=2 points).
+   - Run 3 fresh isolated replicates per condition on clean commits differing ONLY in text:
+     A: full current instructions/skills
+     B: domain-only instructions
+     C: minimal root instructions only (0 skills/extra docs)
+   - Audit transcripts for leaks (which files were actually opened vs sitting unused).
+   - Grade blinded diffs + built artifacts using a separate judge model + automated probe tests.
+4. Report the scorecard and delete everything that fails the pre-registered prune rule. Turn recurring failure modes into tests or lints, not new prose.
+```
+
+- **Verifier / Stop Signal:** Blinded 3-arm eval scorecard + transcript open-audit + green lint/test suite.
+- **Observed Outcome / Receipts:** @yeemio ran it across 24 sessions (34 min, 493 files, 18 blind trials): minimal rules cut per-run tokens by 40.2% (159.6k vs 266.9k) at the exact same 10/10 score. @fizzychicken spawned 79 subagents ($17 in 10 min) and cut agent markdown by 50%.
+- **Primary Links:** [receipt 1](https://x.com/yeemio/status/2129579718785851872) · [receipt 2](https://x.com/fizzychicken/status/2128779375457812875)
+
+---
+
+<a id="kill-flaky-tests-5-greens"></a>
+## Kill Flaky Tests Until 5 Consecutive Green Runs
+
+*Self-paced loop that hunts intermittent failures across 20 runs and refuses to stop until 5 straight greens.*
+
+- **Author / Source:** @ericzakariasson — [https://x.com/ericzakariasson/status/2064122350866682100](https://x.com/ericzakariasson/status/2064122350866682100)
+- **Ambition:** `production` · **Runtimes:** `Claude Code`, `Codex` · **Discovery Channels:** `existing-directory`, `x-grok`
+
+```text
+/loop run my test suite 20 times, collect every intermittent failure, fix or quarantine the flaky ones, and don't stop until you get 5 consecutive fully-green runs
+```
+
+- **Verifier / Stop Signal:** 5 consecutive exit-0 full test-suite executions with zero skipped regressions.
+- **Observed Outcome / Receipts:** One of the most cited overnight reliability loops in the Claude Code community.
+
+---
+
+<a id="ship-pr-until-green"></a>
+## Ship a PR Until Every CI Check Is Green
+
+*Full autonomous ship loop: implement → local tests → push → `gh pr create` → keep fixing CI failures until green.*
+
+- **Author / Source:** loops.elorm.xyz — [https://loops.elorm.xyz/loops](https://loops.elorm.xyz/loops)
+- **Ambition:** `everyday` · **Runtimes:** `Claude Code`, `Codex`, `Cursor` · **Discovery Channels:** `existing-directory`
+
+```text
+/goal a PR is open for this change and every CI check passes — implement it, test locally, push, open the PR with `gh pr create`, then keep fixing failures (re-check with `gh pr checks`) until green; stop after 10 turns
+```
+
+- **Verifier / Stop Signal:** `gh pr checks` reports all required checks passing.
+- **Observed Outcome / Receipts:** The #1 most-copied loop in the loops.elorm.xyz catalog.
+
+---
+
+<a id="theo-full-send-and-full-stop"></a>
+## Theo's full-send & full-stop Unattended Shipping Skills
+
+*Explicit autonomy contracts: `full-stop` drives a feature all the way to merge-ready PR; `full-send` merges it when gates pass.*
+
+- **Author / Source:** @theo (t3dotgg/tstack) — [https://github.com/t3dotgg/tstack/blob/main/skills/full-send/SKILL.md](https://github.com/t3dotgg/tstack/blob/main/skills/full-send/SKILL.md)
+- **Ambition:** `production` · **Runtimes:** `Claude Code`, `Codex`, `T3 Code` · **Discovery Channels:** `theo-t3`, `oss-forensics`
+
+```text
+Trigger with "full stop" (merge-ready PR, human merges) or "full send" (end-to-end through merge):
+- Own the task end-to-end while the user is away; no mid-flight status chatter.
+- Run proof & verification directly (including browser/UI verification) without asking permission for each step.
+- Run adversarial review (sol-loop / review bots), fix real findings, rebase with `--force-with-lease`, watch CI with `babysit-pr`.
+- Under `full-stop`: stop with green, clean, merge-ready PR. Under `full-send`: merge once every gate passes.
+```
+
+- **Verifier / Stop Signal:** All CI checks green + adversarial review approved + live UI/runtime proof verified.
+- **Observed Outcome / Receipts:** Powers the majority of Theo's merged PRs in pingdotgg/t3code; explicitly separates unattended execution authority from merge authority.
+- **Primary Links:** [receipt 1](https://github.com/t3dotgg/tstack/blob/main/skills/full-send/SKILL.md) · [receipt 2](https://github.com/t3dotgg/tstack/blob/main/skills/full-stop/SKILL.md) · [receipt 3](https://www.youtube.com/watch?v=5Bmp9cz1JN8)
+
+---
+
+<a id="ralph-wiggum-fresh-context-loop"></a>
+## Ralph Wiggum Loop — Fresh Context Every Turn, Filesystem as Memory
+
+*The foundational bash/Stop-hook loop: fresh agent every iteration, state in IMPLEMENTATION_PLAN.md + git, strict backpressure.*
+
+- **Author / Source:** Geoffrey Huntley · RepoMirror · Anthropic ralph-loop plugin — [https://ghuntley.com/ralph/](https://ghuntley.com/ralph/)
+- **Ambition:** `delusional` · **Runtimes:** `Ralph`, `Claude Code`, `Codex` · **Discovery Channels:** `existing-directory`, `oss-forensics`
+
+```text
+# Classic bash loop (or `/ralph-loop` plugin with --completion-promise & --max-iterations):
+while :; do cat PROMPT.md | claude -p --dangerously-skip-permissions; done
+
+# Minimal high-signal PROMPT.md (RepoMirror / Huntley):
+0a. Read everything in specs/ and inspect existing code in src/ before assuming anything is missing.
+1. Pick the SINGLE highest-priority unchecked item in @IMPLEMENTATION_PLAN.md and implement it completely (NO placeholders or stubs).
+2. Run unit tests, typecheck, and lint for the changed unit; fix any regressions.
+3. Update @IMPLEMENTATION_PLAN.md with progress and commit (`git add -A && git commit -m "..."`).
+When all specs pass, output <promise>COMPLETE</promise>.
+```
+
+- **Verifier / Stop Signal:** Deterministic test/typecheck/lint backpressure + dual exit signal (`<promise>COMPLETE</promise>` + max iterations).
+- **Observed Outcome / Receipts:** Huntley built CURSED (a full programming language with LLVM compiler) over 3 months; RepoMirror ported 6 repos overnight (~1,100 commits) for ~$800; inspired Anthropic's official `ralph-loop` plugin.
+- **Primary Links:** [receipt 1](https://ghuntley.com/ralph/) · [receipt 2](https://github.com/repomirrorhq/repomirror) · [receipt 3](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/ralph-loop)
+
+---
+
+<a id="single-codex-goal-api-migration"></a>
+## Bounded API Migration /goal (No Orchestration Required)
+
+*Move every call site from legacy to v2 with a crystal-clear finish line — often beats complex multi-agent harnesses.*
+
+- **Author / Source:** @KingBootoshi · serenakeyitan/awesome-agent-loops — [https://x.com/KingBootoshi/status/2060068980728184842](https://x.com/KingBootoshi/status/2060068980728184842)
+- **Ambition:** `production` · **Runtimes:** `Codex`, `Claude Code` · **Discovery Channels:** `existing-directory`, `x-grok`
+
+```text
+/goal every file importing from `./legacy-api` now imports from `./v2-api`, zero references to `legacy-api` remain, all tests pass, and `npm run typecheck` is clean — stop after 30 turns
+```
+
+- **Verifier / Stop Signal:** `rg legacy-api` empty + `npm run typecheck` + full test suite exits 0.
+- **Observed Outcome / Receipts:** Demonstrated that a single well-scoped `/goal` with a verifiable finish line can outperform heavyweight multi-agent orchestration on mechanical migrations.
+
+---
+
+<a id="cloud-schedule-triage-and-docs-sync"></a>
+## Cloud /schedule Routines: Morning Triage & Docs-Drift Sync
+
+*Always-on cloud cron & push-triggered loops that keep issues triaged and /docs synced even with your laptop closed.*
+
+- **Author / Source:** @chenchengpro · @starmexxx — [https://x.com/starmexxx/status/2044653921629606204](https://x.com/starmexxx/status/2044653921629606204)
+- **Ambition:** `everyday` · **Runtimes:** `Claude Code`, `Cloud Routine` · **Discovery Channels:** `existing-directory`, `x-grok`, `anthropic`
+
+```text
+# Routine 1 — Weekday morning triage:
+/schedule every weekday at 9am, label new issues from the last 24h by area and priority, and post a one-line summary on each
+
+# Routine 2 — Docs drift guard on push to main:
+/schedule on every push to main, check whether the changed code drifted from the docs in /docs, and open a PR fixing anything out of date
+```
+
+- **Verifier / Stop Signal:** Labeled issues / clean docs PR opened automatically on drift.
+- **Observed Outcome / Receipts:** Used internally at Anthropic and across OSS teams for zero-touch backlog and documentation hygiene.
+- **Primary Links:** [receipt 1](https://x.com/chenchengpro/status/2044212236881932637) · [receipt 2](https://x.com/starmexxx/status/2044653921629606204)
+
+---
+
+<a id="anthropic-dreaming-memory-loop"></a>
+## Anthropic's 'Dreaming' Offline Memory Consolidation Loop
+
+*Batch offline reflection loop scanning recent agent transcripts to fix recurring mistakes, prune stale notes, and upgrade future sessions.*
+
+- **Author / Source:** Anthropic Research — [https://www.anthropic.com/research/components-of-agent-memory](https://www.anthropic.com/research/components-of-agent-memory)
+- **Ambition:** `production` · **Runtimes:** `Enterprise Harness`, `Claude Code` · **Discovery Channels:** `anthropic`
+
+```text
+Schedule an offline 'dreaming' pass between active sessions:
+1. Scan recent session logs and agent transcripts for recurring tool failures, wasted command retries, and user corrections.
+2. Deduplicate and prune stale or contradicted entries in project memory files.
+3. Distill verified operational learnings into concise memory notes preemptively loaded into future runs — without hoarding raw transcripts.
+```
+
+- **Verifier / Stop Signal:** Reduced repeat tool errors & faster convergence on follow-up eval benchmarks.
+- **Observed Outcome / Receipts:** Published by Anthropic (Nov 2026) as a key architectural pillar for cross-session agent learning.
+- **Primary Links:** [receipt 1](https://www.anthropic.com/research/components-of-agent-memory)
+
+---
+
+<a id="anthropic-long-running-app-harness"></a>
+## Anthropic's GAN-Style Planner → Generator → Evaluator App Loop
+
+*Break past single-prompt ceilings on multi-hour app & frontend builds by separating generation from a strict, taste-calibrated evaluator.*
+
+- **Author / Source:** Prithvi Rajasekaran (Anthropic) — [https://www.anthropic.com/research/harness-design-long-running-apps](https://www.anthropic.com/research/harness-design-long-running-apps)
+- **Ambition:** `delusional` · **Runtimes:** `Claude Code`, `Multi-Model`, `Enterprise Harness` · **Discovery Channels:** `anthropic`
+
+```text
+Multi-agent long-running app harness:
+1. Initializer / Planner: Expand the brief into an explicit `features.json` / spec contract and clean dev environment.
+2. Generator: Implement one vertical slice per session, leaving durable git commits + progress handoff notes.
+3. Independent Evaluator (no write tools): Launch the live app in a real browser, test every interactive flow, grade both functional correctness and visual craft against a concrete rubric, and reject with specific defects until all criteria pass.
+```
+
+- **Verifier / Stop Signal:** Independent read-only evaluator grading live browser interaction + rubric thresholds.
+- **Observed Outcome / Receipts:** Anthropic's flagship multi-hour application development harness (Mar 2026) overcoming context amnesia and self-grading bias.
+- **Primary Links:** [receipt 1](https://www.anthropic.com/research/harness-design-long-running-apps) · [receipt 2](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents)
+
+---
+
+<a id="anthropic-pr-review-voting-loop"></a>
+## Anthropic's Parallel Bug-Hunter + Voting + Blocking Security PR Loop
+
+*Multiple agents hunt bugs in parallel, a separate panel votes out noise, blocking security checks gate merges, and overnight agents fix findings.*
+
+- **Author / Source:** Anthropic Claude Code Team — [https://claude.com/blog](https://claude.com/blog)
+- **Ambition:** `production` · **Runtimes:** `Enterprise Harness`, `Claude Code` · **Discovery Channels:** `anthropic`, `theo-t3`
+
+```text
+On every PR:
+1. Fan out multiple parallel bug-hunter agents across the diff and surrounding call graph.
+2. Have an independent voting group challenge each candidate finding — drop style/nit noise and post only high-agreement issues tagged `important`, `nit`, or `pre-existing`.
+3. Run a blocking security review gate: the PR cannot merge while any bug or security finding remains unresolved.
+4. Overnight (or via PR babysitter), let an agent fix confirmed findings and push another round automatically before a human ever reviews.
+```
+
+- **Verifier / Stop Signal:** Zero unresolved blocking findings + CI green + <1% false-positive rate.
+- **Observed Outcome / Receipts:** Raised substantive PR reviews at Anthropic from 16% → 54% (<1% incorrect findings; 84% hit rate on PRs >1,000 lines, averaging 7.5 real issues).
+
+---
+
+<a id="stripe-minions-blueprint-loop"></a>
+## Stripe Minions — Hybrid Blueprint State Machines + Gru Reviewer
+
+*Alternate deterministic code gates (lint, typecheck, sandbox setup) with bounded agent loops + adversarial review (1,300+ PRs/week).*
+
+- **Author / Source:** Stripe Engineering — [https://stripe.dev](https://stripe.dev)
+- **Ambition:** `production` · **Runtimes:** `Enterprise Harness` · **Discovery Channels:** `company-blog`
+
+```text
+Blueprint pattern (trigger from Slack / issue):
+1. [Deterministic] Spin up isolated pre-warmed devbox + hydrate context via internal Toolshed MCP.
+2. [Agent Loop] Implement scoped change and unit tests.
+3. [Deterministic] Run fast local lint, typecheck, and targeted test suite.
+4. [Agent Loop] Fix failures (strict retry cap).
+5. [Adversarial Agent — 'Gru'] Cross-examine diff for subtle bugs before CI or human review.
+6. [Deterministic] Push PR and assign human reviewer for merge gate.
+```
+
+- **Verifier / Stop Signal:** Deterministic blueprint gates + adversarial Gru review + CI + human merge approval.
+- **Observed Outcome / Receipts:** Stripe routinely merges 1,300+ completely AI-authored, human-reviewed PRs every week using this hybrid blueprint architecture.
+
+---
+
+<a id="cursor-fastrender-hierarchical-swarm"></a>
+## Cursor FastRender — Hierarchical Planner/Worker/Judge Swarm (3M LOC)
+
+*What works when scaling to hundreds of concurrent coding agents: ditch flat lockfiles for Planner → Sub-planner → Worker → Judge.*
+
+- **Author / Source:** Cursor Research (Wilson Lin et al.) — [https://cursor.com/blog/scaling-agents](https://cursor.com/blog/scaling-agents)
+- **Ambition:** `moonshot` · **Runtimes:** `Swarm`, `Enterprise Harness` · **Discovery Channels:** `company-blog`
+
+```text
+Hierarchical swarm architecture for week-long greenfield builds (e.g. browser engine from scratch):
+- Planners continuously inspect repo state and spawn scoped tasks (avoiding flat-file lock contention).
+- Sub-planners break deep subsystems into isolated work items.
+- Workers execute in isolated sandboxes with zero awareness of the global swarm, pushing verified changes.
+- Judge agents evaluate progress at cycle boundaries and decide whether to continue, redirect, or stop.
+```
+
+- **Verifier / Stop Signal:** Continuous integration + visual/rendering tests + Judge agent cycle evaluation.
+- **Observed Outcome / Receipts:** Hundreds of concurrent agents wrote 1M–3M lines of code in ~1 week building the FastRender web browser from scratch; Cursor's Cloud Agents also author 40%+ of Cursor's own PRs.
+
+---
+
+<a id="openai-harness-engineering-codex"></a>
+## OpenAI: Zero-Manual-Code Harness Engineering Loop (1M LOC)
+
+*Never tweak prompts for recurring failures — encode every failure as a mechanical linter, structural test, or golden principle in the repo.*
+
+- **Author / Source:** Ryan Lopopolo (OpenAI) — [https://openai.com/index/harness-engineering/](https://openai.com/index/harness-engineering/)
+- **Ambition:** `moonshot` · **Runtimes:** `Codex`, `Enterprise Harness` · **Discovery Channels:** `company-blog`
+
+```text
+Harness engineering operating loop:
+1. Keep `AGENTS.md` as a concise map (~100 lines) pointing into structured `docs/` — never an encyclopedia.
+2. Whenever an agent makes an architectural or style mistake, DO NOT just fix it in chat: encode the invariant as a custom linter, structural test, or CI check with an actionable remediation message.
+3. Run recurring background 'garbage collection' loops that scan for drift against golden principles and open tiny, auto-verifiable cleanup PRs.
+```
+
+- **Verifier / Stop Signal:** Custom structural linters + CI + automated UI/telemetry verification in isolated worktrees.
+- **Observed Outcome / Receipts:** OpenAI's internal team shipped a ~1M LOC production product with zero manually written lines of code by treating the harness itself as the primary engineering artifact.
+
+---
+
+<a id="ramp-inspect-closed-loop-vm"></a>
+## Ramp Inspect — Cloud Sandbox + Telemetry + Visual Proof Loop
+
+*Background coding agent inside Modal/Cloudflare VMs that checks Datadog/Sentry, LaunchDarkly flags, and live UI screenshots before opening a PR.*
+
+- **Author / Source:** Ramp Engineering — [https://builders.ramp.com](https://builders.ramp.com)
+- **Ambition:** `production` · **Runtimes:** `Enterprise Harness` · **Discovery Channels:** `company-blog`
+
+```text
+Closed-loop background agent contract:
+1. Trigger from Slack, Linear, or GitHub inside an isolated pre-warmed cloud VM.
+2. Pull live production context (Datadog/Sentry traces, feature flags).
+3. Implement fix + tests; for UI changes, boot a live preview and visually inspect screenshots to verify the fix before opening a PR.
+```
+
+- **Verifier / Stop Signal:** Tests + telemetry correlation + live visual preview screenshots attached to PR.
+- **Observed Outcome / Receipts:** By late 2026, Ramp's Inspect accounts for ~75% of all merged pull requests at Ramp.
+
+---
+
+<a id="spotify-honk-fleet-migrations"></a>
+## Spotify Honk — Dependency-Graph Fleet Migration Loop
+
+*Drop coding agents directly onto existing Backstage/Fleet Management rails with upstream dependency-graph context.*
+
+- **Author / Source:** Spotify Engineering — [https://engineering.atspotify.com](https://engineering.atspotify.com)
+- **Ambition:** `production` · **Runtimes:** `Enterprise Harness`, `Claude Code` · **Discovery Channels:** `company-blog`
+
+```text
+Fleet migration loop:
+1. Pre-compute repository targets, ownership metadata, and dependency-graph context from Backstage before invoking the agent.
+2. Execute the scoped migration per repo inside verified build/test rails.
+3. Open clean, owner-routed PRs with automated test proof; track fleet convergence centrally.
+```
+
+- **Verifier / Stop Signal:** Per-repo build & test suites + central fleet-migration dashboard.
+- **Observed Outcome / Receipts:** Merged thousands of production migration PRs across Spotify's fleet; pre-computed dependency-graph context cut token costs and doubled code correctness.
+
+---
+
+<a id="pr-babysitter-multi-pr"></a>
+## Multi-PR Watchdog / Babysitter Loop
+
+*Keep every labeled open PR green, rebased against main, and moving through review on a 15-minute cadence.*
+
+- **Author / Source:** Boris Cherny · loops.elorm.xyz · t3dotgg/tstack — [https://github.com/t3dotgg/tstack/blob/main/skills/babysit-pr/SKILL.md](https://github.com/t3dotgg/tstack/blob/main/skills/babysit-pr/SKILL.md)
+- **Ambition:** `everyday` · **Runtimes:** `Claude Code`, `Codex`, `T3 Code` · **Discovery Channels:** `existing-directory`, `theo-t3`
+
+```text
+/loop 15m check every open PR labeled `agent-watch` and keep each healthy: inspect failing CI checks and fix real regressions, rebase with `--force-with-lease` when behind main, evaluate review-bot comments critically (fix real bugs, reply clearly to false positives), and notify when merge-ready.
+```
+
+- **Verifier / Stop Signal:** Green CI checks + zero unresolved review threads + up-to-date rebase on main.
+- **Observed Outcome / Receipts:** Eliminates human PR-shepherding babysitting across parallel agent workstreams.
+
+---
+
+<a id="coverage-threshold-bounded-goal"></a>
+## Bounded Test Coverage Target /goal (High-Signal Only)
+
+*Drive test coverage on critical modules to a numeric threshold by targeting the least-covered behavior paths — with anti-slop rules.*
+
+- **Author / Source:** loops.elorm.xyz · serenakeyitan/awesome-agent-loops — [https://github.com/serenakeyitan/awesome-agent-loops](https://github.com/serenakeyitan/awesome-agent-loops)
+- **Ambition:** `everyday` · **Runtimes:** `Claude Code`, `Codex`, `Cursor` · **Discovery Channels:** `existing-directory`
+
+```text
+/goal test coverage on `src/core/` is at least 80% with all tests passing — add focused behavioral tests (no trivial mock mirrors or type-redundant checks) for the least-covered real branches, re-run coverage each turn, and stop at 80% or after 12 turns.
+```
+
+- **Verifier / Stop Signal:** Coverage tool reports >=80% on `src/core/` + all tests exit 0.
+- **Observed Outcome / Receipts:** Clean numeric exit condition with a hard turn governor and anti-slop test quality constraint.
+
+---

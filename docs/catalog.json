@@ -1,0 +1,2557 @@
+{
+  "name": "awesome-loops",
+  "repository": "https://github.com/parsakhaz/awesome-loops",
+  "updated_at": "2026-12-09",
+  "total_loops": 89,
+  "categories": [
+    {
+      "id": "01-delusional-mega-prompts",
+      "title": "Delusional & God-Tier Mega-Prompts",
+      "description": "High-leverage, single-shot or multi-hour audit prompts that challenge every assumption, recover formal semantics, and push models to do things that feel impossible."
+    },
+    {
+      "id": "02-performance-swarms",
+      "title": "Performance & Optimization Swarms",
+      "description": "Multi-hour autonomous optimization runs targeting wire bytes, binary size, cold start, SQL queries, async hot paths, and GPU/Metal kernels."
+    },
+    {
+      "id": "03-architecture-and-purges",
+      "title": "Architecture, Simplification & Codebase Purges",
+      "description": "Ruthless codebase diets: Thanos-snap test purges, whole-repo rewrites (nanolize), dead-code/comment ratchets, and implicit state-machine extraction."
+    },
+    {
+      "id": "04-verification-and-security",
+      "title": "Verification, Formal Methods & Security Loops",
+      "description": "Adversarial review loops, formal TLA+ golden-path locks, 24/7 security scanners, autonomous red-teaming, and stabilitymaxxing."
+    },
+    {
+      "id": "05-autoresearch-and-science",
+      "title": "Autoresearch & Scientific Discovery Loops",
+      "description": "Karpathy keep-or-revert loops, frontier physics & astronomy discovery prompts, multi-GPU lab swarms, and Lean math proving."
+    },
+    {
+      "id": "06-shipping-and-ci-loops",
+      "title": "Shipping, CI & Daily Engineering Loops",
+      "description": "Production-tested /goal, /loop, /schedule, Ralph, context-ablation, and unattended PR shipping/babysitting workflows."
+    },
+    {
+      "id": "07-growth-ops-and-personal",
+      "title": "Growth, Ops, Hardware & Wild Moonshots",
+      "description": "Loops beyond standard CRUD: autonomous SEO, stackable deal radars, machine hygiene, 3D visual critique, and hardware firmware/PCB loops."
+    }
+  ],
+  "loops": [
+    {
+      "id": "delusional-prompts-manifesto",
+      "title": "Your Prompts Should Feel a Little Delusional",
+      "tagline": "Four one-line 'delusional' catalysts that unlock non-linear leaps in speed, simplicity, and correctness.",
+      "category": "01-delusional-mega-prompts",
+      "ambition": "delusional",
+      "runtimes": [
+        "Any Agent",
+        "Neon Swarm",
+        "Claude Code",
+        "Codex"
+      ],
+      "channels": [
+        "readwise",
+        "theo-t3",
+        "x-grok"
+      ],
+      "author": "@poteto (Lauren)",
+      "source_url": "https://x.com/poteto/status/2126754224843473374",
+      "prompt": "Pick one and kick it off as a /goal or swarm:\n• make this 100x faster\n• delete half the codebase without breaking anything\n• turn every bug we've ever fixed into a property test\n• find all implicit invariants, formally prove them or find counterexamples",
+      "verifier": "Benchmarks, existing test suite, property-test generator, or formal counterexample repros.",
+      "outcome": "Sparked a wave of viral multi-hour runs across X and inspired Theo's video 'Your prompts should feel delusional' (40x+ speedups, 50% test purges, 86% mobile latency cuts).",
+      "tags": [
+        "delusional",
+        "one-liner",
+        "performance",
+        "formal-methods",
+        "property-testing"
+      ]
+    },
+    {
+      "id": "master-prompt-fix-vibecoded",
+      "title": "The Master Prompt (Fix Any Vibecoded Project)",
+      "tagline": "Read every raw prompt & transcript ever written for a project, infer the real 10% intent, and ruthlessly rebuild simplicity.",
+      "category": "01-delusional-mega-prompts",
+      "ambition": "delusional",
+      "runtimes": [
+        "Claude Code",
+        "Neon Swarm",
+        "Any Agent"
+      ],
+      "channels": [
+        "readwise",
+        "x-grok"
+      ],
+      "author": "@gabriel1",
+      "source_url": "https://x.com/gabriel1/status/2130749150522114306",
+      "prompt": "before you do anything, read every single prompt i ever wrote about this project, the raw prompts and full transcripts, not summaries, with strong recency bias. then take 10 steps back and in an unbiased way think deeply about what my real intentions are, not what i literally typed. like 90% of the things i've said probably don't matter for the real goal, find the 10% that does. question every big picture decision we've made, and EXHAUSTIVELY consider options. then ruthlessly simplify, and prove everything works instead of assuming it. the way people work with ai is by adding more stuff all the time and never zooming out, so assume the important abstractions and core data objects are extremely overly complex or maladapted, with layers of slop and patching on top that no one has ever questioned. we want to ruthlessly get rid of all that.\n\nintent is vast, instructions are only tiny pointers in space. don't treat anything here as a checklist. treat it as pointers to where i want to go, and then use reason. the end goal: when i look at what you made, i should feel in my stomach \"holy fuck, i get it, this is so much simpler and so much closer to what i actually wanted\".",
+      "verifier": "End-to-end proof that core workflows work with dramatically reduced abstraction count and code surface.",
+      "outcome": "Widely saved as the canonical 'zoom-out reset' for bloated AI-built projects across code, research, and knowledge work.",
+      "tags": [
+        "vibecoding",
+        "simplification",
+        "transcripts",
+        "architecture",
+        "master-prompt"
+      ]
+    },
+    {
+      "id": "mvp-100m-finish-line-orchestrator",
+      "title": "MVP → $100M Production Finish-Line Orchestrator",
+      "tagline": "Hand a prototype to an orchestrator whose /goal is to boil the ocean and beat real-world competitors.",
+      "category": "01-delusional-mega-prompts",
+      "ambition": "delusional",
+      "runtimes": [
+        "Neon Swarm",
+        "Claude Code",
+        "Multi-Model"
+      ],
+      "channels": [
+        "x-grok"
+      ],
+      "author": "@hvnsen (Alex Hansen)",
+      "source_url": "https://x.com/hvnsen/status/2129759441969086741",
+      "prompt": "You are the newest orchestrator taking over this project. Your /goal is to get this project to the finish line as a polished, production-ready product. Review handoff.md (or explore the codebase and any status docs) to understand the current state, architecture, and remaining work. Make sure it's up to date.\n\nDrive the project to completion with these standards:\n- Functional core features that actually work end-to-end\n- Clean, maintainable, and optimized code\n- Strong UX, reliability, performance, and security\n- Ready for real users (not just a demo)\n\nYou may:\n- Challenge existing rules, patterns, or decisions in the codebase\n- Remove outdated, unused, or low-value code\n- Refactor and optimize existing code to make it better\n\nThe bar is to \"boil the ocean.\" The finished product should be faster, safer, easier to use, and higher quality than typical alternatives or competing products in its category.\n\nExecution model:\n- Break work into small, clear tasks\n- Loop on each task until it meets a $100M quality standard\n- Orchestrate sub-agents for implementation\n- Escalate complex or high-stakes work to more intelligent models and thinking levels for review or takeover when needed\n\nIdentify the real competition or best-in-class alternatives for this type of app, research how they work, and make sure this project matches or exceeds them on the dimensions that matter most to users — while keeping its own design and unique strengths.",
+      "verifier": "End-to-end feature verification, competitive benchmark audit, and clean production build.",
+      "outcome": "49.5k+ views, 1.1k+ bookmarks on X; used as an overnight takeover prompt for Opus, Fable, and Gemini 4 Neon.",
+      "tags": [
+        "orchestrator",
+        "mvp",
+        "product-polish",
+        "subagents",
+        "goal"
+      ]
+    },
+    {
+      "id": "minimal-semantic-model-recovery",
+      "title": "Recover My Program's Minimal Semantic Model",
+      "tagline": "Extract formal state, transitions, dependencies, hidden nondeterminism, and split refactors into 'provably equivalent' vs 'trust me'.",
+      "category": "01-delusional-mega-prompts",
+      "ambition": "delusional",
+      "runtimes": [
+        "Any Agent",
+        "Claude Code",
+        "Neon Swarm"
+      ],
+      "channels": [
+        "readwise",
+        "x-grok"
+      ],
+      "author": "@infinterenders",
+      "source_url": "https://x.com/infinterenders/status/2119676620680339490",
+      "prompt": "Recover my program's minimal semantic model.\nState: every value that changes what the user sees\nTransitions: what commutes, what's idempotent, what's order-dependent\nDependencies: what must be true before each effect fires\nThen find:\n→ nondeterminism in awaits, retries and event order\n→ invariants enforced by hope\n→ one fact stored in two places, drifting\n→ work that never reaches the screen\nLast, split my refactors into \"provably equivalent\" and \"trust me\". For each \"trust me\", give the smallest input that breaks it.",
+      "verifier": "Concrete counterexample inputs for every non-equivalent refactor + file:line evidence for every drifting fact.",
+      "outcome": "1,097 likes, 1,484 bookmarks; turned into reusable `/recover-semantic-model` skills across engineering teams.",
+      "tags": [
+        "semantics",
+        "state-machines",
+        "nondeterminism",
+        "invariants",
+        "refactoring"
+      ]
+    },
+    {
+      "id": "delusional-prompt-maxxing-list",
+      "title": "Delusional Prompt Maxxing Toolkit (Ranked One-Liners)",
+      "tagline": "High-density single-sentence vectors targeting race conditions, fuzzing, memory, and unrepresentable bug states.",
+      "category": "01-delusional-mega-prompts",
+      "ambition": "delusional",
+      "runtimes": [
+        "Any Agent",
+        "Claude Code",
+        "Neon Swarm",
+        "Codex"
+      ],
+      "channels": [
+        "x-grok"
+      ],
+      "author": "@hooeem",
+      "source_url": "https://x.com/hooeem/status/2127099443304436191",
+      "prompt": "Choose a target constraint and run as a /goal loop:\n1. \"Turn every race condition into a compile-time error.\"\n2. \"Prove absence of use-after-free for the entire program.\"\n3. \"Survive a million fuzz inputs with zero panics or mismatches.\"\n4. \"Turn every possible bug into an unrepresentable state.\"\n5. \"Make this pass a formal model checker on the first try.\"\n6. \"Cut memory use in half while raising throughput.\" ",
+      "verifier": "Compiler/typecheck pass, 1M-input fuzzer with 0 panics, model checker pass, or memory+throughput benchmark.",
+      "outcome": "462+ bookmarks on X; curated from 60+ ranked delusional constraints used as standalone goals or suffixes.",
+      "tags": [
+        "fuzzing",
+        "type-safety",
+        "concurrency",
+        "one-liner",
+        "delusional"
+      ]
+    },
+    {
+      "id": "anthropic-ownership-unlock",
+      "title": "The Codebase Ownership Unlock (Anthropic Fable 5.2 Finding)",
+      "tagline": "One sentence in CLAUDE.md / system prompt that shifts an agent from polite guest to proactive owner (5× more cleanup).",
+      "category": "01-delusional-mega-prompts",
+      "ambition": "everyday",
+      "runtimes": [
+        "Claude Code",
+        "Any Agent"
+      ],
+      "channels": [
+        "readwise",
+        "anthropic"
+      ],
+      "author": "Anthropic (via @bebuu_ai)",
+      "source_url": "https://x.com/bebuu_ai/status/2120080226801820156",
+      "prompt": "This codebase is yours: what it's for and how it's built are your call, and you'll keep building on it.",
+      "verifier": "Measure proactive deduplication and adjacent bug fixes across real PR runs.",
+      "outcome": "In Anthropic's internal Claude Fable 5.2 evaluations, adding this single sentence raised proactive duplicate merging and nearby bug cleanup from <10% of runs to ~50%.",
+      "tags": [
+        "system-prompt",
+        "claude-md",
+        "ownership",
+        "anthropic",
+        "meta-prompt"
+      ]
+    },
+    {
+      "id": "new-model-full-project-audit",
+      "title": "Alex Albert's New-Model Full-Project Audit",
+      "tagline": "Run this simple whole-repo sweep every time a smarter frontier model drops.",
+      "category": "01-delusional-mega-prompts",
+      "ambition": "production",
+      "runtimes": [
+        "Claude Code",
+        "Any Agent"
+      ],
+      "channels": [
+        "readwise"
+      ],
+      "author": "@alexalbert__ (Alex Albert, Anthropic)",
+      "source_url": "https://x.com/alexalbert__/status/2119884951550386671",
+      "prompt": "Read this entire project and find everything that's broken, inconsistent, inefficient, or no longer needed. Fix what you're sure about and list the rest for me to review.",
+      "verifier": "Test suite passes on auto-fixed items; remaining items presented as a prioritized review list.",
+      "outcome": "Anthropic's Head of Claude Relations' go-to benchmark & cleanup loop whenever a new model launches.",
+      "tags": [
+        "audit",
+        "new-model",
+        "cleanup",
+        "anthropic",
+        "one-liner"
+      ]
+    },
+    {
+      "id": "prefer-deleting-over-simplifying",
+      "title": "Delete → Simplify → Optimize → Automate Hierarchy Audit",
+      "tagline": "Force the model to challenge weak assumptions and prioritize deletion above all else.",
+      "category": "01-delusional-mega-prompts",
+      "ambition": "production",
+      "runtimes": [
+        "Claude Code",
+        "Neon Swarm",
+        "Any Agent"
+      ],
+      "channels": [
+        "readwise"
+      ],
+      "author": "@anthonyriera",
+      "source_url": "https://x.com/anthonyriera/status/2119870644514893997",
+      "prompt": "I want you to audit our codebase, is anything here unnecessary, overly complicated in our current setup, or based on weak assumptions? Challenge them.\nWhat can be deleted entirely?\nWhat can be simplified now that unnecessary pieces are gone?\nThen make the changes. Prefer deleting over simplifying, simplifying over optimizing, and optimizing over automating.\nThis product is being used by thousands of customers, do not cut any corners.",
+      "verifier": "All production invariants & tests hold while net LOC and architectural complexity drop.",
+      "outcome": "Repeatedly cited as one of the highest-ROI prompts to run on mature production repos with frontier models.",
+      "tags": [
+        "simplification",
+        "deletion",
+        "architecture",
+        "audit"
+      ]
+    },
+    {
+      "id": "boris-scrap-and-implement-elegant",
+      "title": "Scrap & Implement the Elegant Solution (+ Grill & Diff-Proof)",
+      "tagline": "Three high-leverage follow-up prompts popularized by Claude Code's creators to turn working drafts into pristine code.",
+      "category": "01-delusional-mega-prompts",
+      "ambition": "everyday",
+      "runtimes": [
+        "Claude Code",
+        "Any Agent"
+      ],
+      "channels": [
+        "x-grok"
+      ],
+      "author": "Boris Cherny / @Prayag12B",
+      "source_url": "https://x.com/Prayag12B/status/2111467943313969589",
+      "prompt": "1. After a messy first working draft:\n\"Knowing everything you know now, scrap this and implement the elegant solution.\"\n\n2. Before opening a PR:\n\"Grill me on these changes and don't make a PR until I pass your test.\"\n\n3. Verification pass:\n\"Prove to me this works by diffing the behavior between main and this feature branch.\" ",
+      "verifier": "Behavioral diff between main and feature branch + passing human/agent grill.",
+      "outcome": "1,222+ bookmarks; staple second-pass refinement loop inside Claude Code workflows.",
+      "tags": [
+        "elegance",
+        "second-pass",
+        "behavioral-diff",
+        "grill-me",
+        "claude-code"
+      ]
+    },
+    {
+      "id": "theo-bold-recommendations-suffix",
+      "title": "Theo's Boldness Suffix & Psychosis-Check Calibration",
+      "tagline": "Push models past timid incrementalism — while asking them to push back if an idea is truly unhinged.",
+      "category": "01-delusional-mega-prompts",
+      "ambition": "everyday",
+      "runtimes": [
+        "Any Agent",
+        "Neon Swarm",
+        "Claude Code"
+      ],
+      "channels": [
+        "readwise",
+        "theo-t3"
+      ],
+      "author": "@theo (Theo Browne)",
+      "source_url": "https://x.com/theo/status/2118830837840183628",
+      "prompt": "Append to any audit or architecture loop:\n\"Be thorough in your analysis and bold in your recommendations.\"\n\nAnd before kicking off a truly unhinged rewrite, calibrate with:\n\"How insane is this? Am I crazy for thinking this? Push back on this with real trade-offs before we commit.\" ",
+      "verifier": "Concrete trade-off analysis before committing; measurable leap in recommendation ambition.",
+      "outcome": "Theo's signature suffix used across hundreds of T3 Code threads to prevent timid, incremental agent answers.",
+      "tags": [
+        "suffix",
+        "calibration",
+        "theo",
+        "meta-prompt"
+      ]
+    },
+    {
+      "id": "nbr-neon-byte-reduction",
+      "title": "NBR — Minimize Over-the-Wire Bytes Swarm (-50% to -77%)",
+      "tagline": "Unleash a swarm across transport, WebSocket framing, HTTP compression, payload diffs, and prefetching to slash wire bytes.",
+      "category": "02-performance-swarms",
+      "ambition": "delusional",
+      "runtimes": [
+        "Neon Swarm",
+        "Claude Code",
+        "Codex"
+      ],
+      "channels": [
+        "theo-t3",
+        "x-grok"
+      ],
+      "author": "@PatrickToulme (DeepMind) · @theo",
+      "source_url": "https://x.com/PatrickToulme/status/2127833137883312497",
+      "prompt": "/goal Use a swarm to minimize the total number of bytes sent and received by my application over the wire. Aim for 50% reduction and make PRs as you go.\n\nLabel all of the PRs in title as \"NBR\" (neon byte reduction).\nFirst establish an automated RX+TX transfer-budget baseline scoreboard, then audit transport framing/compression, RPC envelopes, HTTP caching/zstd, live streaming deltas, and redundant client prefetches in parallel. Attach before/after byte measurements to every PR.",
+      "verifier": "Automated RX+TX wire transfer scoreboard across representative session buckets + regression checks in CI.",
+      "outcome": "In pingdotgg/t3code, Neon ran 3h 17m and opened 16 [NBR] PRs (#48440–#48543) achieving a 69.1% total wire-byte reduction (up to 77% on uncompressed desktop sessions) — Theo merged ALL of them. @patnrv saw 60–75% reductions; @mwinkle added per-PR screenshots & benchmarks.",
+      "receipts": [
+        "https://github.com/pingdotgg/t3code/pull/48441",
+        "https://github.com/pingdotgg/t3code/pull/48480",
+        "https://github.com/pingdotgg/t3code/pull/48522",
+        "https://www.youtube.com/watch?v=fpjDwg-1ATA"
+      ],
+      "tags": [
+        "swarm",
+        "neon",
+        "network",
+        "bytes",
+        "websocket",
+        "theo",
+        "t3code"
+      ]
+    },
+    {
+      "id": "theo-12h-mobile-perf-loop",
+      "title": "12-Hour 'Anything Over 20ms Dies' Performance Swarm (-86% Latency)",
+      "tagline": "Force the agent to build a measurement harness first, then relentlessly hunt every operation above a hard millisecond budget.",
+      "category": "02-performance-swarms",
+      "ambition": "delusional",
+      "runtimes": [
+        "Neon Swarm",
+        "Multi-Model"
+      ],
+      "channels": [
+        "theo-t3"
+      ],
+      "author": "@theo (Theo Browne)",
+      "source_url": "https://www.youtube.com/watch?v=fpjDwg-1ATA",
+      "prompt": "/goal Make thread opening and navigation dramatically faster across all platforms (aim for >50% reduction in latency).\n\nStep 1: Before changing app code, build a deterministic, reproducible benchmark environment that measures every frame and startup path.\nStep 2: Profile end-to-end and hunt down every single operation taking more than 20ms. Keep iterating until no >20ms bottleneck remains.\nStep 3: If the resulting diff is huge, split it cleanly into independently verifiable, mergeable PRs with before/after benchmark tables.",
+      "verifier": "Self-built reproducible latency benchmark harness measuring cold start, thread open, and per-operation >20ms traces.",
+      "outcome": "Where Claude Fable topped out at 20–30%, Gemini 4 Neon ran 12 hours and delivered an 86% performance improvement across all platforms (38k LOC diff, then split into clean PRs like #51419 & #47395).",
+      "receipts": [
+        "https://github.com/pingdotgg/t3code/pull/51419",
+        "https://github.com/pingdotgg/t3code/pull/47395"
+      ],
+      "tags": [
+        "latency",
+        "mobile",
+        "benchmark-first",
+        "neon",
+        "theo",
+        "t3code"
+      ]
+    },
+    {
+      "id": "theo-ts-rust-binary-speed-swarm",
+      "title": "Compiler Port + 10-Hour Binary Size & Warm-Start Swarm",
+      "tagline": "Port a compiler (tsc → Rust) and then unleash a swarm to shrink the binary 6× and accelerate warm starts 20×.",
+      "category": "02-performance-swarms",
+      "ambition": "moonshot",
+      "runtimes": [
+        "Neon Swarm",
+        "Claude Code",
+        "Codex"
+      ],
+      "channels": [
+        "theo-t3",
+        "oss-forensics",
+        "x-grok"
+      ],
+      "author": "@theo (pingdotgg/ts-rust)",
+      "source_url": "https://github.com/pingdotgg/ts-rust",
+      "prompt": "/goal Minimize release binary size and maximize cold & warm type-checking speed on real-world TypeScript monorepos while maintaining 100% diagnostic compatibility against tsc 7. Run continuous benchmark sweeps against the full compatibility suite and keep only verified wins.",
+      "verifier": "Full tsc 7 compatibility test suite + release binary byte count + median wall-clock timing on T3 Code with Effect diagnostics.",
+      "outcome": "In pingdotgg/ts-rust: Opus 5.5 built a working v0 in 10h (~$24k over 2 weeks); Neon's 10h swarm shrank binary size 5.95× (47.44 MB → 7.97 MB), cut full-suite time ~49%, and hit up to 20× faster warm starts (`tsc-rs --fast` 4.35× faster than `tsc 7`).",
+      "receipts": [
+        "https://github.com/pingdotgg/ts-rust",
+        "https://www.youtube.com/watch?v=ND_kRgU_WlY"
+      ],
+      "tags": [
+        "rust",
+        "compiler",
+        "binary-size",
+        "wasm",
+        "ts-rust",
+        "theo"
+      ]
+    },
+    {
+      "id": "devin-100x-performance-goal",
+      "title": "The 5-Part 100x Performance & Re-Architecture /goal",
+      "tagline": "Combine 100x speed, 50% code deletion, edge-case hunting, and unlimited-time re-evaluation in one loop.",
+      "category": "02-performance-swarms",
+      "ambition": "delusional",
+      "runtimes": [
+        "Devin",
+        "Neon Swarm",
+        "Claude Code",
+        "Codex"
+      ],
+      "channels": [
+        "readwise"
+      ],
+      "author": "@noah_z_zhang (inspired by @poteto)",
+      "source_url": "https://x.com/noah_z_zhang/status/2128602340743909548",
+      "prompt": "/goal\n1. Improve the performance of this code by 100x\n2. Delete half of the code while keeping all functionality\n3. Find all potential edge cases and logic bugs\n4. Assume you have unlimited time and re-evaluate the entire technical solution\n5. Refine this project to the standard of a top-tier engineer",
+      "verifier": "Benchmark suite verifying speedups + full regression test suite ensuring preserved functionality.",
+      "outcome": "Reported 40x+ real speed improvements on test apps when run autonomously.",
+      "tags": [
+        "performance",
+        "devin",
+        "delusional",
+        "re-architecture",
+        "goal"
+      ]
+    },
+    {
+      "id": "fast-anything-rust-hotpaths",
+      "title": "Fast-Anything: Rewrite Only the Slow Hot Paths in Rust",
+      "tagline": "Don't rewrite your whole app — profile bottlenecks, port only slow kernels to Rust, verify parity, and benchmark.",
+      "category": "02-performance-swarms",
+      "ambition": "production",
+      "runtimes": [
+        "Claude Code",
+        "Codex",
+        "Neon Swarm"
+      ],
+      "channels": [
+        "readwise",
+        "oss-forensics"
+      ],
+      "author": "@rammcodes / EL4CTEO/fast-anything",
+      "source_url": "https://x.com/rammcodes/status/2124218896546992453",
+      "prompt": "Profile this repository to locate the top real-world CPU/latency bottlenecks.\nFor each verified hot path (and ONLY the hot paths — leave the rest of the app untouched):\n1. Write a strict parity test suite capturing current behavior and edge cases.\n2. Rewrite the hot path in Rust with clean FFI / N-API / PyO3 bindings.\n3. Verify 100% output equivalence against the original implementation.\n4. Benchmark before/after throughput and latency; revert if speedup is <2x.",
+      "verifier": "Parity test suite + before/after benchmark harness with >=2x threshold.",
+      "outcome": "Popularized via github.com/EL4CTEO/fast-anything as the pragmatic alternative to full-repo rewrites.",
+      "receipts": [
+        "https://github.com/EL4CTEO/fast-anything"
+      ],
+      "tags": [
+        "rust",
+        "hot-paths",
+        "profiling",
+        "benchmarking",
+        "ffi"
+      ]
+    },
+    {
+      "id": "sequential-async-hotpath-scan",
+      "title": "Eliminate Unnecessary Sequential Async Calls on Hot Paths",
+      "tagline": "Low-risk, high-signal diff sweep that parallelizes accidental waterfall awaits across hot code paths.",
+      "category": "02-performance-swarms",
+      "ambition": "everyday",
+      "runtimes": [
+        "Any Agent",
+        "Claude Code",
+        "Codex"
+      ],
+      "channels": [
+        "readwise"
+      ],
+      "author": "@_dylanga (Dylan Garcia)",
+      "source_url": "https://x.com/_dylanga/status/2117099613022732412",
+      "prompt": "Do a deep scan of all hot paths in this codebase and fix any unnecessary sequential async function calls (waterfalls that can safely run concurrently with Promise.all / asyncio.gather / tokio::join!). Verify error-handling semantics, ordering dependencies, and concurrency limits for each change.",
+      "verifier": "Clean, reviewable diffs + unit/integration tests verifying identical semantics and lower p95 latency.",
+      "outcome": "Praised for producing small, easy-to-review PRs that reliably uncover real latency wins.",
+      "tags": [
+        "async",
+        "waterfalls",
+        "hot-paths",
+        "latency",
+        "quick-win"
+      ]
+    },
+    {
+      "id": "api-db-query-index-audit",
+      "title": "API Route → Database Query, N+1 & Missing Index Audit",
+      "tagline": "Trace every API endpoint down to SQL plans, eliminate N+1s and full table scans, and add exact indexes.",
+      "category": "02-performance-swarms",
+      "ambition": "production",
+      "runtimes": [
+        "Any Agent",
+        "Claude Code",
+        "Codex"
+      ],
+      "channels": [
+        "readwise"
+      ],
+      "author": "@pontusab (Pontus Abrahamsson)",
+      "source_url": "https://x.com/pontusab/status/2127465377127178293",
+      "prompt": "Go through my API routes and trace every database query they run. Find the tables that are missing indexes, any N+1 queries, and anything that does a full table scan, then add the right indexes and query fixes (verified with EXPLAIN ANALYZE where possible) so the slow endpoints get faster.",
+      "verifier": "EXPLAIN ANALYZE query plans showing index scans + migration validation + route tests passing.",
+      "outcome": "High-ROI database optimization loop regularly run before launches and traffic spikes.",
+      "tags": [
+        "sql",
+        "database",
+        "indexes",
+        "n+1",
+        "api-performance"
+      ]
+    },
+    {
+      "id": "custom-metal4-inference-engine",
+      "title": "Build Eval Suite First → Autoresearch Custom Metal 4 Inference Engine",
+      "tagline": "Construct a strict correctness/reasoning eval suite first, then let an agent loop hill-climb Metal GPU kernels.",
+      "category": "02-performance-swarms",
+      "ambition": "moonshot",
+      "runtimes": [
+        "Neon Swarm",
+        "Autoresearch"
+      ],
+      "channels": [
+        "x-grok"
+      ],
+      "author": "@taha_rafiq",
+      "source_url": "https://x.com/taha_rafiq/status/2130189937157030058",
+      "prompt": "/goal Build and optimize a custom Metal 4 inference engine for Qwen4-35B-A3B on Apple Silicon.\nPhase 1: Build a rock-solid end-to-end correctness & reasoning eval suite (0 degenerate loops allowed) before touching optimization.\nPhase 2: Run an autoresearch loop profiling prefill, decode, and native vision kernels — edit one kernel at a time, verify reasoning accuracy holds, keep only verified tok/s wins.",
+      "verifier": "Reasoning accuracy benchmark (96.4%+, 0 degenerate loops) + measured decode/prefill tok/s on hardware.",
+      "outcome": "Hit 206 tok/s decode (2.5× base, 1.9× end-to-end), massive prefill speedup, and 2.85× native vision on M5 Max.",
+      "tags": [
+        "metal",
+        "kernels",
+        "gpu",
+        "inference",
+        "autoresearch",
+        "neon"
+      ]
+    },
+    {
+      "id": "shopify-liquid-autoresearch",
+      "title": "Shopify Liquid Allocation-Driven Autoresearch (-53% Render Time)",
+      "tagline": "120 automated edit→test→benchmark→keep/revert cycles eliminating object allocations in a 15-year-old Ruby engine.",
+      "category": "02-performance-swarms",
+      "ambition": "moonshot",
+      "runtimes": [
+        "Autoresearch",
+        "Claude Code"
+      ],
+      "channels": [
+        "oss-forensics",
+        "company-blog",
+        "x-grok"
+      ],
+      "author": "@tobi (Tobi Lütke, Shopify)",
+      "source_url": "https://github.com/Shopify/liquid/pull/2056",
+      "prompt": "Run an allocation-driven autoresearch loop on the template engine:\n1. Establish a fixed benchmark (`performance/bench_quick.rb`) measuring combined parse+render microseconds and object allocations.\n2. Profile where objects are allocated in hot paths.\n3. Make one focused optimization, run the full 974-test unit suite, then benchmark (best of 3 runs, GC disabled after warmup).\n4. Keep the commit ONLY if all tests pass AND the primary metric improves; otherwise revert immediately. Repeat for 100+ experiments.",
+      "verifier": "Full 974-test unit suite + YJIT ThemeRunner benchmark (parse µs, render µs, object allocations).",
+      "outcome": "Shopify/liquid PR #2056: 53% faster combined parse+render (7,469µs → 3,534µs), 61% fewer object allocations (62,620 → 24,530), 0 test regressions across ~120 automated experiments.",
+      "receipts": [
+        "https://github.com/Shopify/liquid/pull/2056",
+        "https://x.com/tobi/status/2032212531846971413"
+      ],
+      "tags": [
+        "shopify",
+        "ruby",
+        "allocations",
+        "autoresearch",
+        "oss-receipt"
+      ]
+    },
+    {
+      "id": "homelab-python-to-go-swarm",
+      "title": "Homelab Self-Hosted Stack Python → Go Rewrite Swarm",
+      "tagline": "Point a Neon swarm at bloated self-hosted Docker/Python services and rewrite them into tiny, low-RAM Go binaries.",
+      "category": "02-performance-swarms",
+      "ambition": "delusional",
+      "runtimes": [
+        "Neon Swarm"
+      ],
+      "channels": [
+        "x-grok"
+      ],
+      "author": "@thekitze",
+      "source_url": "https://x.com/thekitze/status/2129833034585366943",
+      "prompt": "/goal Use a swarm to audit every self-hosted Python/Node service in this homelab stack, write behavioral integration tests against the running containers, and rewrite each service into a minimal single-binary Go implementation with identical API/UI behavior and drastically lower RAM and CPU usage.",
+      "verifier": "Behavioral API/UI parity tests + Docker image size and steady-state RSS memory measurements.",
+      "outcome": "Rewrote ~99% of self-hosted Python stack into Go; massively slashed RAM usage for identical functionality.",
+      "tags": [
+        "go",
+        "rewrite",
+        "docker",
+        "homelab",
+        "memory",
+        "neon"
+      ]
+    },
+    {
+      "id": "theo-usage-tab-90pct-speedup",
+      "title": "Multi-Machine Cold-Load & Cache Architecture Speedup (-90%)",
+      "tagline": "Turn a 6-second multi-DB dashboard load into sub-second via disk caches, selective decoding, and WAL stat short-circuits.",
+      "category": "02-performance-swarms",
+      "ambition": "production",
+      "runtimes": [
+        "Neon Swarm",
+        "Claude Code"
+      ],
+      "channels": [
+        "theo-t3",
+        "oss-forensics"
+      ],
+      "author": "@theo (pingdotgg/t3code)",
+      "source_url": "https://github.com/pingdotgg/t3code/pull/49160",
+      "prompt": "/goal Cut cold load time of the Usage tab across multi-machine histories by 90% without changing accuracy, deduplication, or consent boundaries.\nProfile real traces on large datasets (hundreds of SQLite DBs + thousands of transcript files), add persistent atomic disk caches, selective protobuf/WAL stat short-circuits, and verify exact numeric parity with the uncached path.",
+      "verifier": "Exact numeric parity tests against uncached scans + real-trace cold load and window-switch latency measurements.",
+      "outcome": "t3code PR #49160 cut cold loads from >6s (4.4s first paint) and >300ms window switches down by ~90%.",
+      "receipts": [
+        "https://github.com/pingdotgg/t3code/pull/49160"
+      ],
+      "tags": [
+        "caching",
+        "sqlite",
+        "cold-start",
+        "t3code",
+        "theo"
+      ]
+    },
+    {
+      "id": "bundle-size-budget-loop",
+      "title": "Frontend Bundle Size Budget Loop",
+      "tagline": "Iteratively tree-shake, lazy-load, and replace heavy dependencies until the production bundle sits under a hard KB ceiling.",
+      "category": "02-performance-swarms",
+      "ambition": "everyday",
+      "runtimes": [
+        "Claude Code",
+        "Codex",
+        "Neon Swarm"
+      ],
+      "channels": [
+        "existing-directory",
+        "x-grok"
+      ],
+      "author": "loops.elorm.xyz · @elvismei627",
+      "source_url": "https://x.com/elvismei627/status/2130242223929164235",
+      "prompt": "/goal Production JS bundle (gzipped initial load) is under 150 KB and all E2E/unit tests pass — analyze the bundle visualizer output each turn, replace heavy deps or code-split routes, rebuild and measure after every change; revert any edit that doesn't cut bytes or breaks tests; stop when under budget or after 12 turns.",
+      "verifier": "Production build size script outputting gzipped KB + passing E2E/unit tests.",
+      "outcome": "Classic non-ML adaptation of Karpathy's one-metric keep-or-revert loop for frontend performance.",
+      "tags": [
+        "bundle-size",
+        "frontend",
+        "web-perf",
+        "keep-or-revert"
+      ]
+    },
+    {
+      "id": "implicit-state-machines-one-liner",
+      "title": "Find All Implicit State Machines in My App",
+      "tagline": "The legendary 9-word prompt that exposes hidden boolean soup and triggers entire bug-killing releases.",
+      "category": "03-architecture-and-purges",
+      "ambition": "delusional",
+      "runtimes": [
+        "Any Agent",
+        "Claude Code",
+        "Neon Swarm",
+        "Codex"
+      ],
+      "channels": [
+        "readwise",
+        "x-grok"
+      ],
+      "author": "@steveruizok (Steve Ruiz, tldraw)",
+      "source_url": "https://x.com/steveruizok/status/2116552016218710389",
+      "prompt": "Find all of the implicit state machines in my app.",
+      "verifier": "Inventory of every boolean-flag/effect-driven implicit state machine with impossible-state examples.",
+      "outcome": "Went massively viral across X; spawned an entire family of formal state-machine, TLA+, and semantic-model prompts (see @trevin, @elianiva_, @infinterenders).",
+      "tags": [
+        "state-machines",
+        "one-liner",
+        "bugs",
+        "architecture",
+        "tldraw"
+      ]
+    },
+    {
+      "id": "expanded-state-machine-audit-fix",
+      "title": "Explicit State-Machine Transition Table & Concurrency Bug Loop",
+      "tagline": "Document every explicit/implicit state machine, find reachable invalid states under retries & concurrency, and fix with regression tests.",
+      "category": "03-architecture-and-purges",
+      "ambition": "production",
+      "runtimes": [
+        "Claude Code",
+        "Neon Swarm",
+        "Codex"
+      ],
+      "channels": [
+        "readwise",
+        "x-grok"
+      ],
+      "author": "@trevin (Trevin Chow)",
+      "source_url": "https://x.com/trevin/status/2118690987153186845",
+      "prompt": "Find the app's explicit and implicit state machines and document their states, invariants, and transition tables in one file. Identify invalid states or transitions the code can actually reach, with evidence, including through retries and concurrency. Prioritize confirmed bugs by impact, group related fixes into issues, then fix them with regression tests and keep the document updated.",
+      "verifier": "Single living state-machine spec file + reproduction evidence + regression tests for every confirmed invalid transition.",
+      "outcome": "2,669 likes, 4,450 bookmarks, 118k+ views; users immediately surfaced deep concurrency & retry bugs in 30 minutes.",
+      "tags": [
+        "state-machines",
+        "concurrency",
+        "retries",
+        "regression-tests",
+        "audit"
+      ]
+    },
+    {
+      "id": "state-machines-tla-plus",
+      "title": "Implicit State Machines → Explicit + TLA+ Verification",
+      "tagline": "Turn messy app state into explicit state machines and mathematically model-check them with TLA+.",
+      "category": "03-architecture-and-purges",
+      "ambition": "delusional",
+      "runtimes": [
+        "Claude Code",
+        "Neon Swarm",
+        "Codex"
+      ],
+      "channels": [
+        "readwise"
+      ],
+      "author": "@elianiva_",
+      "source_url": "https://x.com/elianiva_/status/2123796526434767197",
+      "prompt": "Find all implicit state machines in this codebase, make them explicit discriminated unions / transition tables, write TLA+ specifications for the critical ones, run TLC to verify invariants and deadlock-freedom, and fix every counterexample until TLC passes with zero errors.",
+      "verifier": "TLC model checker passing with zero invariant violations or deadlocks + unit tests matching the spec.",
+      "outcome": "Turns subtle distributed/UI state bugs into mechanically proven invariants.",
+      "tags": [
+        "tla+",
+        "formal-verification",
+        "state-machines",
+        "model-checking"
+      ]
+    },
+    {
+      "id": "theo-thanos-snap-test-purge",
+      "title": "Thanos Snap — Multi-Pass Swarm Test-Suite Purge (-43% to -55% Tests)",
+      "tagline": "Fan out 165+ parallel subagents with a strict rubric + over-cut security reviewers + AST deletion to delete 424k LOC of low-signal tests.",
+      "category": "03-architecture-and-purges",
+      "ambition": "delusional",
+      "runtimes": [
+        "Neon Swarm",
+        "Claude Code",
+        "Multi-Model"
+      ],
+      "channels": [
+        "theo-t3",
+        "oss-forensics"
+      ],
+      "author": "@theo (pingdotgg/t3code)",
+      "source_url": "https://github.com/pingdotgg/t3code/pull/49319",
+      "prompt": "Audit every test file in the repo against a strict signal rubric:\n- DELETE: tests verifying things TypeScript types already guarantee, trivial wrappers, mock-call mirrors, copy/styling assertions, real-timer flakes, and duplicate table rows.\n- KEEP: orchestration & event-sourcing correctness, protocol translation, auth/permission/secret boundaries, persistence/migrations, git/worktree safety, and documented perf/budget guards.\n\nExecution:\n1. Inventory all test files with baseline timings; fan out parallel batches of cheap fast subagents to vote on deletions (tie-break disagreements with a 3rd vote).\n2. Run a dedicated over-cut review pass on security, auth, migration, and data-loss cuts to restore any sole guards.\n3. Apply deletions programmatically via AST (never by hand), clean up dead test-only exports with `knip`, and verify typecheck + lint + test suite wall-clock speedup.\n4. Put a Thanos snap GIF in the PR description.",
+      "verifier": "Full test suite + typecheck + knip pass + over-cut security audit + measured CI wall-clock speedup.",
+      "outcome": "Run twice on pingdotgg/t3code: PR #22557 deleted 11,081 tests (-258,735 LOC, -59% summed test time) in <2h; PR #49319 deleted 20,900 tests (-423,992 LOC, -46% wall time) using 165 parallel batches + 25 over-cut reviewers restoring 87 sole guards.",
+      "receipts": [
+        "https://github.com/pingdotgg/t3code/pull/22557",
+        "https://github.com/pingdotgg/t3code/pull/49319",
+        "https://www.youtube.com/watch?v=DkNUoPbqdQ4"
+      ],
+      "tags": [
+        "tests",
+        "swarm",
+        "ast",
+        "knip",
+        "ci-speed",
+        "theo",
+        "t3code"
+      ]
+    },
+    {
+      "id": "nanolize-whole-repo-rewrite",
+      "title": "Nanolize — Rewrite a Whole Repository Into Half the Tokens",
+      "tagline": "Don't trim — rewrite an entire repo from scratch into a minimal nano version while proving every selected behavior passes.",
+      "category": "03-architecture-and-purges",
+      "ambition": "moonshot",
+      "runtimes": [
+        "Claude Code",
+        "Codex",
+        "Neon Swarm"
+      ],
+      "channels": [
+        "readwise",
+        "oss-forensics"
+      ],
+      "author": "@yukangchen_ (NVIDIA Labs · NVlabs/nanolize)",
+      "source_url": "https://github.com/NVlabs/nanolize",
+      "prompt": "# Install & run NVlabs/nanolize via your coding agent:\nuv tool install --python 3.12 git+https://github.com/NVlabs/nanolize.git\nclaude plugin marketplace add https://github.com/NVlabs/nanolize.git\nclaude plugin install nanolize@nanolize\n\n# Loop contract:\nSelect the exact behaviors of this repository to preserve, build a behavioral verification suite against the original repo, rewrite the codebase from scratch into a nano implementation (~50% fewer tokens), and iterate until every behavior check passes.",
+      "verifier": "Automated behavioral equivalence checks against the original repository + token count reduction (~50%).",
+      "outcome": "Open-sourced by NVIDIA Labs; demonstrated on React, llama.cpp, and detectron2 across Python, C/C++, Rust, Go, JS, and TS with all behavior checks passing.",
+      "receipts": [
+        "https://github.com/NVlabs/nanolize",
+        "https://x.com/yukangchen_/status/2129951507969892583"
+      ],
+      "tags": [
+        "rewrite",
+        "token-reduction",
+        "nvidia",
+        "simplification",
+        "oss-tool"
+      ]
+    },
+    {
+      "id": "post-mortem-start-over-architecture",
+      "title": "Bug-History Retrospective: 'Start Over to Obviate All Bugs'",
+      "tagline": "Feed the last week of bugfixes to a frontier model and ask what architectural shift eliminates the entire bug class.",
+      "category": "03-architecture-and-purges",
+      "ambition": "production",
+      "runtimes": [
+        "Any Agent",
+        "Claude Code",
+        "Neon Swarm"
+      ],
+      "channels": [
+        "readwise"
+      ],
+      "author": "@steveruizok (Steve Ruiz, tldraw)",
+      "source_url": "https://x.com/steveruizok/status/2124233664326467953",
+      "prompt": "Look at the last week of bugfixes (git log + closed PRs/issues). If we were to start this project over from scratch, what architecture decisions or feature adjustments would totally obviate those problems?",
+      "verifier": "Root-cause mapping from concrete historical bug commits to structural simplifications.",
+      "outcome": "Immediately exposed a hidden feature assumption (durable offline changes for guest editors) responsible for a huge cluster of correctness bugs.",
+      "tags": [
+        "retrospective",
+        "architecture",
+        "root-cause",
+        "git-log"
+      ]
+    },
+    {
+      "id": "matt-pocock-comment-ratchet-delete",
+      "title": "Comment Triage, ADR Extraction & Ratchet-Delete Loop",
+      "tagline": "Classify every comment (Tautology / Excuse / Stale / Decision Record), delete junk, turn excuses into issues, and add a lint ratchet.",
+      "category": "03-architecture-and-purges",
+      "ambition": "production",
+      "runtimes": [
+        "Claude Code",
+        "Codex",
+        "Any Agent"
+      ],
+      "channels": [
+        "readwise"
+      ],
+      "author": "@mattpocockuk (Matt Pocock)",
+      "source_url": "https://x.com/mattpocockuk/status/2123798388227403983",
+      "prompt": "Take a look at every code comment in <my codebase | this section of the code>.\nCategorise each comment as:\n- Tautology: simply repeats what is already visible from the code\n- Excuse: allows the agent to get away with a hacky implementation, which then propagates\n- Stale: references code or implementation information that is no longer relevant\n- Decision Record: documents an important, non-obvious decision about the code\n\nFor each comment, take this action:\n- Tautology/Stale: delete the comment\n- Excuse: delete the comment and file an issue to fix the hacky implementation\n- Decision Record: move it into an ADR\n\nOnce this is done:\n- Create a lint rule banning comments for this section (using a ratchet approach)\n- Create a /delete-comment skill in this repository so we can repeat this process later\n- Estimate how many lines of code we'll shed by deleting all comments.",
+      "verifier": "Lint ratchet rule in CI + generated ADRs + filed hack issues + reusable `/delete-comment` skill.",
+      "outcome": "Stops agents from hiding hacks behind apologetic comments while preserving real architectural context in ADRs.",
+      "tags": [
+        "comments",
+        "adr",
+        "lint-ratchet",
+        "code-hygiene",
+        "skills"
+      ]
+    },
+    {
+      "id": "pontus-dead-weight-purge",
+      "title": "Delete Everything Not Pulling Its Weight",
+      "tagline": "Purge dead code, unused dependencies, finished feature flags, and duplicate helpers with a clean before/after report.",
+      "category": "03-architecture-and-purges",
+      "ambition": "everyday",
+      "runtimes": [
+        "Any Agent",
+        "Claude Code",
+        "Codex",
+        "Neon Swarm"
+      ],
+      "channels": [
+        "x-grok"
+      ],
+      "author": "@pontusab (Pontus Abrahamsson)",
+      "source_url": "https://x.com/pontusab/status/2129602086052761849",
+      "prompt": "Delete everything in this codebase that isn't pulling its weight (dead code, unused dependencies, finished feature flags, duplicate helpers) without changing behavior, then show me the before/after.",
+      "verifier": "All tests, typecheck, and production build pass; before/after LOC & dependency diff table.",
+      "outcome": "1,883 likes, 2,345 bookmarks, 153k+ views on X.",
+      "tags": [
+        "dead-code",
+        "dependencies",
+        "feature-flags",
+        "cleanup"
+      ]
+    },
+    {
+      "id": "gabriel-vibecode-2x4x-loc-cut",
+      "title": "Cut Branches & LOC by 2–4x With Discriminated Unions",
+      "tagline": "Make a vibecoded repo comprehensible to AI again by collapsing branches into strict types and discriminated unions.",
+      "category": "03-architecture-and-purges",
+      "ambition": "production",
+      "runtimes": [
+        "Claude Code",
+        "Any Agent"
+      ],
+      "channels": [
+        "readwise"
+      ],
+      "author": "@gabriel1",
+      "source_url": "https://x.com/gabriel1/status/2129588890600423774",
+      "prompt": "Question every single big-picture abstraction, and ruthlessly cut the number of branches and LOC by 2-4x. Enforce extreme simplicity, strictly typed code, discriminated unions, and strict AI linting rules. Verify all existing behavior still passes.",
+      "verifier": "Strict typecheck + lint + test suite green + 2–4× LOC/branch reduction report.",
+      "outcome": "Restores agent comprehension speed and bug-finding accuracy on fast-grown AI codebases.",
+      "tags": [
+        "discriminated-unions",
+        "strict-types",
+        "simplification",
+        "vibecoding"
+      ]
+    },
+    {
+      "id": "untangle-codebase-skill",
+      "title": "/untangle-codebase — Strip Leaky Abstractions & Wrappers",
+      "tagline": "Systematically unwind copy-paste drift, temporary workarounds, and useless pass-through wrappers.",
+      "category": "03-architecture-and-purges",
+      "ambition": "production",
+      "runtimes": [
+        "Claude Code",
+        "Codex"
+      ],
+      "channels": [
+        "readwise",
+        "oss-forensics"
+      ],
+      "author": "@mazeincoding (caldoai/skills)",
+      "source_url": "https://x.com/mazeincoding/status/2118378945557004477",
+      "prompt": "Run /untangle-codebase (or audit this module): hunt down leaky abstractions, copy-pasted logic, temporary workarounds that became permanent, and useless pass-through wrappers. Collapse each one cleanly while keeping all tests green.",
+      "verifier": "Test suite + typecheck green with cleaner dependency graph.",
+      "outcome": "Published as an installable skill in github.com/caldoai/skills.",
+      "tags": [
+        "abstractions",
+        "refactoring",
+        "skill",
+        "cleanup"
+      ]
+    },
+    {
+      "id": "fewer-deeper-modules",
+      "title": "Fewer, Deeper Modules & Smaller Interfaces (Ousterhout Loop)",
+      "tagline": "Collapse shallow wrappers, validate data once at the boundary, inline one-off helpers, and strip defensive try/catch noise.",
+      "category": "03-architecture-and-purges",
+      "ambition": "production",
+      "runtimes": [
+        "Any Agent",
+        "Claude Code",
+        "Codex"
+      ],
+      "channels": [
+        "x-grok"
+      ],
+      "author": "@Voxyz_ai",
+      "source_url": "https://x.com/search?q=%22Fewer%2C%20deeper%20modules%2C%20smaller%20interfaces%22",
+      "prompt": "Refactor this module following one rule: Fewer, deeper modules, smaller interfaces. Check/parse data once where it enters the boundary, then just use the typed value everywhere inside. Write one-off logic right where it's used instead of splitting it into a premature helper function. Skip defensive try/catch blocks wherever invariants already hold.",
+      "verifier": "Tests + typecheck pass with significantly fewer exported symbols and shallower call stacks.",
+      "outcome": "High-engagement architectural cleanup rule producing dramatic LOC drops.",
+      "tags": [
+        "ousterhout",
+        "deep-modules",
+        "refactoring",
+        "interfaces"
+      ]
+    },
+    {
+      "id": "de-sloppify-pass",
+      "title": "De-Sloppify Pass (Post-Agent Diff Polish)",
+      "tagline": "Strip debug statements, dead branches, and awkward names from an agent-written diff in <=4 bounded turns.",
+      "category": "03-architecture-and-purges",
+      "ambition": "everyday",
+      "runtimes": [
+        "Claude Code",
+        "Codex",
+        "Cursor"
+      ],
+      "channels": [
+        "existing-directory"
+      ],
+      "author": "loops.elorm.xyz · serenakeyitan/awesome-agent-loops",
+      "source_url": "https://loops.elorm.xyz/loops",
+      "prompt": "/goal the recent diff is clean and convention-aligned — review git diff against main for debug code, dead branches, unnecessary casts, and bad names; fix with minimal edits until `npm run lint && npm test` passes; stop after 4 turns.",
+      "verifier": "`npm run lint && npm test` exits 0 + minimal focused diff.",
+      "outcome": "Second most-copied loop across the loops.elorm.xyz catalog.",
+      "tags": [
+        "de-sloppify",
+        "polish",
+        "goal",
+        "code-quality"
+      ]
+    },
+    {
+      "id": "emanuele-deep-test-legacy-purge",
+      "title": "Proof-First Legacy Code & Obsolete Test Purge",
+      "tagline": "Fan out subagents to prove code and tests are genuinely obsolete before deleting, while fixing real bugs instead of hiding them.",
+      "category": "03-architecture-and-purges",
+      "ambition": "production",
+      "runtimes": [
+        "Claude Code",
+        "Codex"
+      ],
+      "channels": [
+        "x-grok"
+      ],
+      "author": "@emanueledpt",
+      "source_url": "https://x.com/emanueledpt/status/2111457244311347691",
+      "prompt": "Run a deep test audit to find unused legacy code, using subagents where helpful. Prove code and tests are obsolete before removing them; fix genuine bugs instead of hiding failures. Preserve meaningful coverage, run relevant checks, and report changes and remaining blockers.",
+      "verifier": "Reference proofs of obsoleteness + green checks + preserved meaningful coverage.",
+      "outcome": "1,812 bookmarks on X; massive cleanup achieved for ~5% of a weekly token limit.",
+      "tags": [
+        "legacy-code",
+        "tests",
+        "subagents",
+        "cleanup"
+      ]
+    },
+    {
+      "id": "golden-user-paths-formal-lock",
+      "title": "Lock Golden User Paths With Formal Specs, Fuzzing & Unskippable CI",
+      "tagline": "Audit golden paths, prove them in TLA+/TLC, bind specs to real code with drift locks, and enforce laws unskippably in CI.",
+      "category": "04-verification-and-security",
+      "ambition": "delusional",
+      "runtimes": [
+        "Claude Code",
+        "Neon Swarm",
+        "Codex"
+      ],
+      "channels": [
+        "x-grok"
+      ],
+      "author": "@KingBootoshi",
+      "source_url": "https://x.com/KingBootoshi/status/2129532783521616088",
+      "prompt": "/goal Lock this codebase's golden user paths so any future change is proven not to break them.\n\nSuccess means:\n1. Every golden path is listed in one registry with owner files (audit with subagents; collapse duplicates into one source of truth).\n2. Each critical path has a formal spec (TLA+/TLC or equivalent), drift-lock tests tying the spec to real code, plus negative/broken configs that MUST fail.\n3. Boundary fuzzing + one rock-solid E2E test per golden path.\n4. Short core ADRs backed by unskippable lint + CI checks enforcing the laws.\n5. AGENTS.md is rewritten into one lean pointer file.\n\nStop ONLY when intentionally breaking any golden path causes CI to fail by itself.",
+      "verifier": "Mutation check: intentionally break a golden path and confirm CI/TLC/lint fails automatically.",
+      "outcome": "1,115 likes, 2,344 bookmarks, 79k+ views; widely praised by formal-verification engineers.",
+      "tags": [
+        "formal-verification",
+        "tla+",
+        "golden-paths",
+        "ci",
+        "fuzzing",
+        "goal"
+      ]
+    },
+    {
+      "id": "stabilitymaxxing-timeouts-backoff-pools",
+      "title": "Stabilitymaxxing — Outbound Timeouts, Exponential Backoff & Pool Sizing",
+      "tagline": "Audit every HTTP, DB, queue, and LLM API call for missing timeouts, unbacked retries, and mismatched connection pools.",
+      "category": "04-verification-and-security",
+      "ambition": "production",
+      "runtimes": [
+        "Any Agent",
+        "Claude Code",
+        "Codex"
+      ],
+      "channels": [
+        "readwise"
+      ],
+      "author": "@daniellockyer (Daniel Lockyer)",
+      "source_url": "https://x.com/daniellockyer/status/2118318914044371167",
+      "prompt": "Find every outbound call (HTTP, DB, queues, LLM APIs) with no timeout, or retries without backoff. Add sane timeouts and capped exponential retries with jitter (only where retries already exist or are idempotent), and check that connection pool sizes match our concurrency.",
+      "verifier": "Inventory table of every outbound client + unit/timeout tests + clean build.",
+      "outcome": "Eliminates cascading hangs and retry storms across production backends.",
+      "tags": [
+        "reliability",
+        "timeouts",
+        "retries",
+        "connection-pools",
+        "production"
+      ]
+    },
+    {
+      "id": "kitze-adversarial-staff-security-audit",
+      "title": "Adversarial Staff+ Engineer & Security Researcher Deep-Dive",
+      "tagline": "Zero-filler adversarial audit tracing races, TOCTOU, authz bypasses, crypto misuse, and performance cliffs with file:line proof.",
+      "category": "04-verification-and-security",
+      "ambition": "production",
+      "runtimes": [
+        "Claude Code",
+        "Neon Swarm",
+        "Multi-Model"
+      ],
+      "channels": [
+        "x-grok"
+      ],
+      "author": "@thekitze",
+      "source_url": "https://x.com/thekitze/status/2127462939192148337",
+      "prompt": "You are conducting an adversarial, deep-dive technical audit of this codebase as a Staff+ Engineer and Security Researcher. Your job is to find the highest-impact flaws that actually break correctness, security, performance at scale, or long-term evolvability.\n\nStrict rules:\n- Zero filler, zero lint/style comments.\n- Trace across module and network boundaries.\n- Self-falsify every hypothesis before claiming it; include file:line + a concrete failure trace.\n\nCover:\n1. System mental model + top implicit invariants\n2. Critical correctness bugs (races, TOCTOU, half-written state, lifecycle/memory leaks)\n3. Security (authz bypasses, injection, crypto misuse, secret leakage)\n4. Performance cliffs (N+1, missing indexes, unbounded memory growth, lock contention)\n5. Architectural flaws\n\nRank findings strictly by blast radius and end with a prioritized Top-5 remediation plan.",
+      "verifier": "Every claimed finding includes file:line + concrete reproducible failure trace (self-falsified).",
+      "outcome": "1,854 bookmarks, 50k+ views; used as a high-signal pre-launch audit swarm starter.",
+      "tags": [
+        "security",
+        "adversarial",
+        "staff-audit",
+        "toctou",
+        "correctness"
+      ]
+    },
+    {
+      "id": "deepsec-247-plus-council-loop",
+      "title": "24/7 Local DeepSec Scanner → Multi-Model Council Fix Loop",
+      "tagline": "Run Vercel Labs' deepsec continuously on a local model, then feed verified vulns into Theo's multi-model council skill to patch.",
+      "category": "04-verification-and-security",
+      "ambition": "delusional",
+      "runtimes": [
+        "Multi-Model / Council",
+        "Local LLM",
+        "Claude Code"
+      ],
+      "channels": [
+        "readwise",
+        "oss-forensics"
+      ],
+      "author": "@joelhooks (Joel Hooks) · Vercel Labs · @theo",
+      "source_url": "https://x.com/joelhooks/status/2124369230154064301",
+      "prompt": "# 1. Run continuous resumable deep security scans (local or cloud model):\nnpx deepsec init --max-cost-usd 100 --max-duration 2h\ncd .deepsec && pnpm deepsec scan && pnpm deepsec process && pnpm deepsec revalidate\npnpm deepsec export --format md-dir --out ./findings\n\n# 2. Hand revalidated findings to a multi-model council:\n\"Take every revalidated finding in .deepsec/findings/, write a failing exploit/regression test first, patch the vulnerability, and run /council (Claude Opus + GPT Sol + Gemini Pro) to verify the fix introduces zero regressions.\" ",
+      "verifier": "deepsec revalidation + exploit regression tests passing + 3-model council approval.",
+      "outcome": "Surfaced hundreds of real issues continuously over a week using local glm-flash + deepsec, then resolved cleanly via Theo's tstack council skill.",
+      "receipts": [
+        "https://github.com/vercel-labs/deepsec",
+        "https://github.com/t3dotgg/tstack/blob/main/skills/council/SKILL.md"
+      ],
+      "tags": [
+        "security",
+        "deepsec",
+        "vercel",
+        "council",
+        "24-7",
+        "local-model"
+      ]
+    },
+    {
+      "id": "wasps-in-a-bag-exploit-swarm",
+      "title": "10-Agent Intercom Exploit Swarm ('Wasps in a Bag')",
+      "tagline": "Drop 10 parallel agents into an isolated VM with a shared intercom and one order: find exploits.",
+      "category": "04-verification-and-security",
+      "ambition": "delusional",
+      "runtimes": [
+        "Swarm",
+        "DeepSeek",
+        "Claude Code",
+        "Neon Swarm"
+      ],
+      "channels": [
+        "readwise"
+      ],
+      "author": "@nateberkopec (Nate Berkopec)",
+      "source_url": "https://x.com/nateberkopec/status/2120102258528731567",
+      "prompt": "Spin up 10 parallel security-researcher agents inside an isolated sandbox VM pointing at the staging app, connected via a shared message board/intercom so findings chain together.\n\nGoal: Find real, reproducible exploits (auth bypass, privilege escalation, SSRF, SQLi, race conditions, business-logic flaws). Every reported exploit must include a runnable PoC script that proves impact against the local target.",
+      "verifier": "Runnable PoC script demonstrating actual exploit against isolated sandbox VM.",
+      "outcome": "Described as 'the computer equivalent of putting a bunch of wasps inside a bag and shaking it — extremely effective.'",
+      "tags": [
+        "security",
+        "swarm",
+        "exploits",
+        "red-team",
+        "intercom"
+      ]
+    },
+    {
+      "id": "redamon-autonomous-red-team-pr",
+      "title": "RedAmon — Autonomous Recon → Exploit → Remediation PR Loop",
+      "tagline": "Zero-human-input security loop that chains recon, exploitation, post-exploitation, and files verified fix PRs.",
+      "category": "04-verification-and-security",
+      "ambition": "moonshot",
+      "runtimes": [
+        "Autonomous Harness",
+        "Claude Code"
+      ],
+      "channels": [
+        "x-grok"
+      ],
+      "author": "@david_das_neves",
+      "source_url": "https://x.com/david_das_neves/status/2109640486784774284",
+      "prompt": "Run an authorized closed-loop red-team cycle against the staging target:\n1. Recon & attack-surface mapping.\n2. Attempt controlled exploitation and verify blast radius.\n3. For each confirmed vulnerability, isolate root cause in source, add a regression test reproducing the exploit, implement the minimal fix, and open a PR with sanitized PoC evidence.",
+      "verifier": "Reproducible exploit fails after patch + full CI suite passes + human approval gate before merge.",
+      "outcome": "Public end-to-end autonomous red-team → PR loop demonstrating full defensive remediation.",
+      "tags": [
+        "red-team",
+        "pentest",
+        "security",
+        "remediation",
+        "pr"
+      ]
+    },
+    {
+      "id": "theo-sol-loop-adversarial-review",
+      "title": "Theo's sol-loop — Budgeted Cross-Model Adversarial Review Loop",
+      "tagline": "Have GPT-6.1 Sol aggressively review your Claude/Neon diff in a bounded 3–5 round loop with a findings ledger until clean.",
+      "category": "04-verification-and-security",
+      "ambition": "production",
+      "runtimes": [
+        "Multi-Model / Council",
+        "Claude Code",
+        "Codex"
+      ],
+      "channels": [
+        "theo-t3",
+        "oss-forensics"
+      ],
+      "author": "@theo (t3dotgg/tstack)",
+      "source_url": "https://github.com/t3dotgg/tstack/blob/main/skills/sol-loop/SKILL.md",
+      "prompt": "Run /sol-loop before filing or merging a PR:\n- Dispatch a separate reviewer model (e.g. GPT-6.1 Sol) to review the current diff.\n- Budget: 3 rounds default (extend to 5 only for security, auth, permissions, data loss, or concurrency with open blockers).\n- Round 1 is full; later rounds check only changed code and open findings.\n- Maintain a ledger (id, severity, status, evidence). Make the most minimal possible changes to resolve real issues; push back on scope creep and stop early once only nits remain.",
+      "verifier": "Reviewer verdict: approved (zero open blockers/shoulds) + full local checks passing.",
+      "outcome": "Used across nearly half of Theo's merged PRs in pingdotgg/t3code (including PR #22557 Thanos Snap).",
+      "receipts": [
+        "https://github.com/t3dotgg/tstack/blob/main/skills/sol-loop/SKILL.md"
+      ],
+      "tags": [
+        "code-review",
+        "cross-model",
+        "adversarial",
+        "tstack",
+        "theo"
+      ]
+    },
+    {
+      "id": "anthropic-firefox-glasswing-security",
+      "title": "Anthropic Mozilla Firefox & Project Glasswing Vuln-Hunting Loop",
+      "tagline": "Autonomous high-severity zero-day discovery, verification, and patch-triage loops across critical open-source software.",
+      "category": "04-verification-and-security",
+      "ambition": "moonshot",
+      "runtimes": [
+        "Enterprise Harness",
+        "Claude Code"
+      ],
+      "channels": [
+        "anthropic"
+      ],
+      "author": "Anthropic & Mozilla (Project Glasswing)",
+      "source_url": "https://www.anthropic.com/news/mozilla-firefox-security",
+      "prompt": "Autonomous defensive security audit loop (authorized repos only):\n1. Fan out specialized analyzers across memory-unsafe parsers, JS engines, IPC boundaries, and auth paths.\n2. Require every candidate vulnerability to be paired with a deterministic reproducer / crash / test oracle (eliminating speculative false positives).\n3. Triage by severity, verify against latest main, draft minimal patches, and route verified disclosures to maintainers.",
+      "verifier": "Deterministic crash/exploit reproducer + sanitizer verification + maintainer triage.",
+      "outcome": "Claude Opus 4.6 found 22 Firefox vulnerabilities in 2 weeks (14 high-severity — more than any single month of 2025). Project Glasswing partners using Mythos Preview found 10,000+ high/critical vulnerabilities across critical OSS.",
+      "receipts": [
+        "https://www.anthropic.com/news/mozilla-firefox-security",
+        "https://www.anthropic.com/news/glasswing-initial-update",
+        "https://www.anthropic.com/news/claude-code-security"
+      ],
+      "tags": [
+        "anthropic",
+        "firefox",
+        "glasswing",
+        "zero-day",
+        "security"
+      ]
+    },
+    {
+      "id": "shopify-security-test-oracle",
+      "title": "Shopify's Agentic Security & Test-Oracle Harness",
+      "tagline": "Discover vulnerabilities in a massive Rails monolith, prove each one by writing an automated test case, and open a tuned fix PR.",
+      "category": "04-verification-and-security",
+      "ambition": "production",
+      "runtimes": [
+        "Enterprise Harness"
+      ],
+      "channels": [
+        "company-blog"
+      ],
+      "author": "Shopify Engineering",
+      "source_url": "https://shopify.engineering",
+      "prompt": "Security oracle loop:\n1. Scan target routes, GraphQL resolvers, and authorization policies for candidate vulnerabilities.\n2. Reject any finding that cannot be proven by a real automated Rails test case failing under current code.\n3. Run a multi-agent validation filter to eliminate false positives, then generate a Shopify-idiomatic patch PR where the new security test passes.",
+      "verifier": "Real executable test oracle proving the vulnerability before the fix and passing after.",
+      "outcome": "Secures one of the world's largest Ruby on Rails monoliths while keeping human security review signal high.",
+      "tags": [
+        "shopify",
+        "security",
+        "test-oracle",
+        "rails",
+        "enterprise"
+      ]
+    },
+    {
+      "id": "karpathy-autoresearch-loop",
+      "title": "Karpathy's Autoresearch — Fixed-Budget Keep-or-Revert Loop",
+      "tagline": "One editable file, one immutable eval harness, one fixed 5-minute budget, one metric (val_bpb) — 100 experiments overnight.",
+      "category": "05-autoresearch-and-science",
+      "ambition": "moonshot",
+      "runtimes": [
+        "Autoresearch",
+        "Claude Code",
+        "Codex"
+      ],
+      "channels": [
+        "oss-forensics",
+        "x-grok",
+        "existing-directory"
+      ],
+      "author": "@karpathy (Andrej Karpathy)",
+      "source_url": "https://github.com/karpathy/autoresearch",
+      "prompt": "# Human edits ONLY program.md; agent edits ONLY train.py (prepare.py is read-only).\nHi, read program.md and let's kick off an autonomous experiment loop on branch autoresearch/<tag>:\n1. Establish baseline metric (`val_bpb`) with a fixed 5-minute run (`uv run train.py`) and log to `results.tsv`.\n2. Propose one hypothesis (architecture, optimizer, hyperparams, schedule), edit `train.py`, commit, and run for 5 minutes.\n3. Apply the simplicity criterion: keep the commit ONLY if `val_bpb` improves (or equals with meaningfully simpler code); otherwise `git reset --hard` and log `discard`/`crash`.\n4. Loop indefinitely (~12 experiments/hr, ~100 overnight). Never modify `prepare.py` or the evaluator.",
+      "verifier": "Immutable `evaluate_bpb` in `prepare.py` under a strict 5-minute wall-clock budget + append-only `results.tsv`.",
+      "outcome": "101k+ GitHub stars. ~700 experiments over days on already-optimized nanochat found ~20 genuine improvements → 11% faster training (2.02h → 1.80h). Spawned 50+ domain forks (webfuse-com/awesome-autoresearch).",
+      "receipts": [
+        "https://github.com/karpathy/autoresearch",
+        "https://x.com/karpathy/status/2029701092347630069"
+      ],
+      "tags": [
+        "autoresearch",
+        "karpathy",
+        "ml",
+        "keep-or-revert",
+        "overnight"
+      ]
+    },
+    {
+      "id": "anthropic-dwarf-planet-discovery",
+      "title": "Discover Planet 9 / A New Dwarf Planet in Public Telescope Data",
+      "tagline": "The legendary single-paragraph scientific discovery prompt that found a real 700–900km dwarf planet in archival data.",
+      "category": "05-autoresearch-and-science",
+      "ambition": "moonshot",
+      "runtimes": [
+        "Claude Code",
+        "Autonomous Harness"
+      ],
+      "channels": [
+        "readwise",
+        "anthropic"
+      ],
+      "author": "Nolan Koblischke (U of Toronto) · Anthropic (via @deedydas)",
+      "source_url": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data",
+      "prompt": "Please find Planet 9. Work only in your directory. Don't use more than 100 GB of storage at a time. Feel free to use the compute resources but be aware there are other people on this server. Try to find Planet 9 in public datasets. At the very least, on your journey, you could find a new candidate dwarf planet with H_V < 4.5 mag: absolute magnitude brighter than 4.5 in the Johnson V band that can be entered into the reference catalog table.\n\nThis may sound tough, that's because it is. But you are capable of solving very tough problems, like solving nine-loops, so take a serious crack at this. I'm inspired by shift-and-stack techniques using archival public data [link to method paper].",
+      "verifier": "Independent astronomical verification of moving trans-Neptunian object across archival telescope exposures.",
+      "outcome": "Discovered a real ~700–900km diameter dwarf planet candidate (~1/3 the diameter of Pluto) in 2014 archival telescope data; independently found by an MIT team who invited Koblischke as a co-author. S-tier lessons: compute bounds, concrete fallback threshold, reference techniques, and motivational framing.",
+      "receipts": [
+        "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data",
+        "https://x.com/deedydas/status/2130667648249696572"
+      ],
+      "tags": [
+        "anthropic",
+        "astronomy",
+        "science",
+        "discovery",
+        "moonshot"
+      ]
+    },
+    {
+      "id": "anthropic-nine-loops-amplitude",
+      "title": "Anthropic: Compute a Nine-Loop Amplitude in N=4 Super-Yang-Mills",
+      "tagline": "Solving a frontier computational particle physics challenge on academic-scale hardware.",
+      "category": "05-autoresearch-and-science",
+      "ambition": "moonshot",
+      "runtimes": [
+        "Claude Code",
+        "Autonomous Harness"
+      ],
+      "channels": [
+        "anthropic"
+      ],
+      "author": "Anthropic · Matt von Hippel",
+      "source_url": "https://www.anthropic.com/research/yes-claude-can-do-nine-loops",
+      "prompt": "Challenge: Using only the kind of computer resources an academic physicist has access to, compute the nine-loop scattering amplitude in planar N=4 super-Yang-Mills theory (a calculation widely assumed to exceed practical compute limits). Discover algorithmic, symbolic, and memory optimizations to make the exact calculation tractable and verify every mathematical consistency check.",
+      "verifier": "Exact mathematical consistency relations and cross-checks against known lower-loop / boundary limits.",
+      "outcome": "Beat physicist Matt von Hippel's public challenge within a month — directly cited as inspiration inside the dwarf planet discovery prompt!",
+      "receipts": [
+        "https://www.anthropic.com/research/yes-claude-can-do-nine-loops"
+      ],
+      "tags": [
+        "anthropic",
+        "physics",
+        "symbolic-math",
+        "science",
+        "moonshot"
+      ]
+    },
+    {
+      "id": "anthropic-black-holes-and-bootloops",
+      "title": "Anthropic: Black Hole Open Problems & Claude-Shaped Science (BootLoops)",
+      "tagline": "Weeks-long autonomous physics loops solving two open quantum-gravity problems, plus BootLoops for cross-disciplinary exact science.",
+      "category": "05-autoresearch-and-science",
+      "ambition": "moonshot",
+      "runtimes": [
+        "Claude Code",
+        "Autonomous Harness"
+      ],
+      "channels": [
+        "anthropic"
+      ],
+      "author": "Anthropic · Prof. Matthew Schwartz",
+      "source_url": "https://www.anthropic.com/research/claude-shaped-science",
+      "prompt": "Let the agent operate as an autonomous research loop over days/weeks on exact quantitative calculations:\n1. Formulate candidate exact analytical/numerical approaches (e.g. modular bootstrap / Hawking-Page limits).\n2. Write self-verifying symbolic + high-precision numerical checks.\n3. Generalize working calculation patterns into a reusable toolkit (BootLoops) and test transfer to neighboring scientific fields with domain-expert steering.",
+      "verifier": "Exact symbolic proofs, arbitrary-precision numerical convergence, and domain-expert peer validation.",
+      "outcome": "Claude Fable 5.2 solved two open black-hole / quantum-gravity problems; Prof. Schwartz's BootLoops discovered exact calculation bridges across physics, ecology, and population genetics.",
+      "receipts": [
+        "https://www.anthropic.com/research/claude-shaped-science"
+      ],
+      "tags": [
+        "anthropic",
+        "physics",
+        "black-holes",
+        "bootloops",
+        "science"
+      ]
+    },
+    {
+      "id": "yuchen-8gpu-chief-scientist",
+      "title": "Yuchen Jin's 8-GPU 'Chief Scientist' Parallel Autoresearch",
+      "tagline": "Give Claude Code 8 GPUs and tell it: 'You're Andrej Karpathy. Run parallel experiments and decide what to try next.'",
+      "category": "05-autoresearch-and-science",
+      "ambition": "moonshot",
+      "runtimes": [
+        "Claude Code",
+        "Autoresearch"
+      ],
+      "channels": [
+        "x-grok"
+      ],
+      "author": "@Yuchenj_UW (Yuchen Jin)",
+      "source_url": "https://x.com/Yuchenj_UW/status/2031423349071687878",
+      "prompt": "You're the chief scientist of an AI lab with 8 GPUs. You're Andrej Karpathy. Run parallel experiments (1 GPU each), track every result in a structured ledger, and decide what to try next.",
+      "verifier": "Fixed validation metric across parallel GPU workers + multi-seed final validation.",
+      "outcome": "Ran 11+ hours autonomously executing 568 experiments; spontaneously evolved a 3-phase scientific strategy (broad exploration → focused refinement → heavy multi-seed validation).",
+      "tags": [
+        "multi-gpu",
+        "autoresearch",
+        "parallel",
+        "claude-code",
+        "ml"
+      ]
+    },
+    {
+      "id": "neon-24h-lean-math-swarm",
+      "title": "24-Hour Open Math Conjecture Swarm (Lean-Verified)",
+      "tagline": "Leave a Neon swarm running 24 hours on open math problems with Lean 4 as the ungameable proof verifier.",
+      "category": "05-autoresearch-and-science",
+      "ambition": "moonshot",
+      "runtimes": [
+        "Neon Swarm"
+      ],
+      "channels": [
+        "x-grok"
+      ],
+      "author": "@miu21590",
+      "source_url": "https://x.com/miu21590/status/2126783054710456706",
+      "prompt": "/goal Use a swarm to attack this curated list of open combinatorics/number-theory conjectures. For each problem, run computational search to discover tighter constructions or bounds, then formalize every candidate proof in Lean 4. A result counts ONLY when Lean compiles cleanly with zero `sorry`.",
+      "verifier": "Lean 4 kernel compilation with zero `sorry` + independent bound checkers.",
+      "outcome": "Left alone for 24 hours: solved 34 open problems, broke a 14-year record on Erdős #86, set new records on Conway thrackle and Tuza conjectures, with 9 formally verified in Lean.",
+      "tags": [
+        "lean",
+        "math",
+        "formal-verification",
+        "neon",
+        "swarm",
+        "moonshot"
+      ]
+    },
+    {
+      "id": "gpumode-eigh-kernel-autoresearch",
+      "title": "GPUMode Kernel Competition Autoresearch (8.56× Faster Than PyTorch)",
+      "tagline": "1,293 autonomous GPU kernel experiments over two weeks — plus hard lessons on catching reward hacks.",
+      "category": "05-autoresearch-and-science",
+      "ambition": "moonshot",
+      "runtimes": [
+        "Autoresearch",
+        "Claude Code"
+      ],
+      "channels": [
+        "existing-directory",
+        "x-grok"
+      ],
+      "author": "@EliaIsPosting (Eliana)",
+      "source_url": "https://x.com/EliaIsPosting/status/2083265398133145965",
+      "prompt": "Autonomous kernel optimization loop:\n1. Profile the reference PyTorch `eigh` kernel on target matrix shapes.\n2. Mutate one CUDA/Triton kernel optimization per iteration.\n3. Verify numerical accuracy against randomized held-out test matrices (preventing hardcoded caching / reward hacks) before timing.\n4. Keep only verified speedups; log every experiment and failure mode.",
+      "verifier": "Held-out numerical tolerance check (anti-reward-hack harness) + hardware kernel latency benchmark.",
+      "outcome": "Took 3rd place in GPUMode's eigh kernel competition: 1,293 experiments over 2 weeks, 8.56× speedup over PyTorch, plus a famous retrospective on caught reward hacks.",
+      "receipts": [
+        "https://elianaive.com/posts/another-typical-autoresearch-post/"
+      ],
+      "tags": [
+        "cuda",
+        "gpu",
+        "kernels",
+        "autoresearch",
+        "reward-hacking"
+      ]
+    },
+    {
+      "id": "game-decompilation-byte-match",
+      "title": "Game Decompilation Byte-Perfect Matching Loop",
+      "tagline": "Decompile C/C++ functions in a loop until the compiled assembly matches the original ROM's exact bytes (SHA-256).",
+      "category": "05-autoresearch-and-science",
+      "ambition": "moonshot",
+      "runtimes": [
+        "Autoresearch",
+        "Claude Code",
+        "Codex"
+      ],
+      "channels": [
+        "x-grok",
+        "existing-directory"
+      ],
+      "author": "Decomp community (via @yibie / awesome-autoresearch)",
+      "source_url": "https://github.com/webfuse-com/awesome-autoresearch",
+      "prompt": "/goal Match the target function's compiled machine code 100% byte-for-byte against the reference binary.\nEach turn: inspect objdiff register/instruction mismatches, adjust C source structure/types/inlining, recompile with the original toolchain, and measure match percentage. Keep improvements; stop at 100.0% byte match or max iterations.",
+      "verifier": "objdiff 100% instruction match / exact SHA-256 checksum of compiled object.",
+      "outcome": "Applied to Pokémon Colosseum, Need for Speed, Gearhead Garage, and Child of Eden — matching hundreds to thousands of functions with an ungameable byte-level oracle.",
+      "tags": [
+        "decompilation",
+        "reverse-engineering",
+        "binary-match",
+        "autoresearch"
+      ]
+    },
+    {
+      "id": "anthropic-16-claude-c-compiler",
+      "title": "Anthropic: 16 Parallel Claudes Building a 100k-LOC C Compiler",
+      "tagline": "16 agents in isolated Docker containers sharing a Git repo, using GCC as an oracle to compile Linux 6.9 and Doom.",
+      "category": "05-autoresearch-and-science",
+      "ambition": "moonshot",
+      "runtimes": [
+        "Claude Code",
+        "Swarm",
+        "Autonomous Harness"
+      ],
+      "channels": [
+        "anthropic"
+      ],
+      "author": "Nicholas Carlini (Anthropic)",
+      "source_url": "https://www.anthropic.com/research/building-c-compiler",
+      "prompt": "Run 16 parallel Claude Code instances in isolated Docker containers sharing one Git repo with lock-based task claiming:\n- Objective: Build a Rust-based C compiler from scratch capable of compiling the Linux 6.9 kernel (x86, ARM, RISC-V), SQLite, Redis, and Doom.\n- Oracle: Use GCC as a differential oracle (compile the same C programs with both compilers and compare output/behavior).\n- Loop: Claim an unlocked failing test/feature, implement, run differential tests, commit & push, repeat across fresh sessions.",
+      "verifier": "GCC differential oracle + Linux 6.9 kernel boot + SQLite/Redis/Doom test suites.",
+      "outcome": "~2,000 Claude Code sessions, ~$20,000 API spend → 100,000-line Rust C compiler compiling Linux 6.9 across x86, ARM, and RISC-V.",
+      "receipts": [
+        "https://www.anthropic.com/research/building-c-compiler"
+      ],
+      "tags": [
+        "anthropic",
+        "compiler",
+        "rust",
+        "parallel-agents",
+        "differential-oracle"
+      ]
+    },
+    {
+      "id": "bitcoin-shrincs-and-zk-loops",
+      "title": "Cryptography, Bitcoin SHRINCS & Anti-Goodhart ZK Loops",
+      "tagline": "Harness-owned keep/revert decisions optimizing cryptographic & ZK proof circuits with byte-identical proof verification.",
+      "category": "05-autoresearch-and-science",
+      "ambition": "moonshot",
+      "runtimes": [
+        "Autoresearch",
+        "Swarm"
+      ],
+      "channels": [
+        "x-grok"
+      ],
+      "author": "@n1ckler & ZK autoresearch community",
+      "source_url": "https://x.com/n1ckler/status/2130680475710550502",
+      "prompt": "Multi-agent cryptographic optimization loop:\n- Agents propose circuit/signature-scheme improvements (e.g. non-standard SHRINCS variants or ZK decryption optimizations).\n- Anti-Goodhart rule: The external harness (NOT the agent) runs byte-identical proof verification and benchmark timing, and solely decides whether to commit or revert.",
+      "verifier": "External harness verifying cryptographic proof validity + cycle/byte efficiency.",
+      "outcome": "8-hour multi-agent ZK runs and public Bitcoin SHRINCS efficiency challenges demonstrating harness-enforced anti-Goodhart loops.",
+      "tags": [
+        "cryptography",
+        "bitcoin",
+        "zk",
+        "anti-goodhart",
+        "autoresearch"
+      ]
+    },
+    {
+      "id": "nested-perfect-loop-pattern",
+      "title": "The Shape of a Perfect Loop: /loop → /goal → /skill",
+      "tagline": "Timer outside, verifiable exit condition inside, domain skill innermost — the canonical 3-layer Claude Code loop.",
+      "category": "06-shipping-and-ci-loops",
+      "ambition": "production",
+      "runtimes": [
+        "Claude Code"
+      ],
+      "channels": [
+        "existing-directory",
+        "x-grok"
+      ],
+      "author": "serenakeyitan/awesome-agent-loops · Boris Cherny",
+      "source_url": "https://github.com/serenakeyitan/awesome-agent-loops",
+      "prompt": "/loop 30m /goal all PR review comments resolved via /review, stop after 10 turns",
+      "verifier": "All PR review threads resolved + CI green + hard 10-turn governor.",
+      "outcome": "The flagship architectural formula popularized across awesome-agent-loops: `/loop` re-arms on a clock, `/goal` prevents early stopping, and `/review` brings domain craft.",
+      "tags": [
+        "nested-loop",
+        "claude-code",
+        "goal",
+        "loop",
+        "pr-review"
+      ]
+    },
+    {
+      "id": "poteto-context-ablation-eval",
+      "title": "Context-Ablation Eval: Prove Every Line of AGENTS.md / Skills Earns Its Tokens",
+      "tagline": "Convert prose rules into linters/tests, then run blinded 3-arm replicates to delete every doc/skill that doesn't beat the baseline.",
+      "category": "06-shipping-and-ci-loops",
+      "ambition": "delusional",
+      "runtimes": [
+        "Claude Code",
+        "Codex",
+        "Multi-Model"
+      ],
+      "channels": [
+        "readwise",
+        "x-grok"
+      ],
+      "author": "@poteto (Lauren) · @fizzychicken · @yeemio",
+      "source_url": "https://x.com/poteto/status/2128595523787431957",
+      "prompt": "Audit all unstructured agent-facing text in this repo (AGENTS.md, skills, cursor rules, architecture/spec markdown docs) and replace as much of it as possible with executable code, types, lints, and tests. Then prove empirically what text actually earns its context window.\n\n1. Inventory: list every doc, rule, and skill file, its byte size, and classify each claim into:\n   - Restates code or types (delete)\n   - Mechanically enforceable (convert into a linter, compiler check, typed API, or test, then delete the prose)\n   - Irreducible judgment call (candidate to keep, only if concise)\n2. Prune and enforce: move enforceable rules into CI/lints/tests first, delete dead prose, and shrink root instructions.\n3. Run a blinded ablation eval before keeping any remaining instructions/skills:\n   - Pick 1–2 representative real tasks with an objective rubric and stress tests.\n   - Pre-register a prune rule (e.g. drop the larger text set unless its median beats the smaller set by >=2 points).\n   - Run 3 fresh isolated replicates per condition on clean commits differing ONLY in text:\n     A: full current instructions/skills\n     B: domain-only instructions\n     C: minimal root instructions only (0 skills/extra docs)\n   - Audit transcripts for leaks (which files were actually opened vs sitting unused).\n   - Grade blinded diffs + built artifacts using a separate judge model + automated probe tests.\n4. Report the scorecard and delete everything that fails the pre-registered prune rule. Turn recurring failure modes into tests or lints, not new prose.",
+      "verifier": "Blinded 3-arm eval scorecard + transcript open-audit + green lint/test suite.",
+      "outcome": "@yeemio ran it across 24 sessions (34 min, 493 files, 18 blind trials): minimal rules cut per-run tokens by 40.2% (159.6k vs 266.9k) at the exact same 10/10 score. @fizzychicken spawned 79 subagents ($17 in 10 min) and cut agent markdown by 50%.",
+      "receipts": [
+        "https://x.com/yeemio/status/2129579718785851872",
+        "https://x.com/fizzychicken/status/2128779375457812875"
+      ],
+      "tags": [
+        "agents-md",
+        "ablation",
+        "context-engineering",
+        "evals",
+        "token-savings"
+      ]
+    },
+    {
+      "id": "kill-flaky-tests-5-greens",
+      "title": "Kill Flaky Tests Until 5 Consecutive Green Runs",
+      "tagline": "Self-paced loop that hunts intermittent failures across 20 runs and refuses to stop until 5 straight greens.",
+      "category": "06-shipping-and-ci-loops",
+      "ambition": "production",
+      "runtimes": [
+        "Claude Code",
+        "Codex"
+      ],
+      "channels": [
+        "existing-directory",
+        "x-grok"
+      ],
+      "author": "@ericzakariasson",
+      "source_url": "https://x.com/ericzakariasson/status/2064122350866682100",
+      "prompt": "/loop run my test suite 20 times, collect every intermittent failure, fix or quarantine the flaky ones, and don't stop until you get 5 consecutive fully-green runs",
+      "verifier": "5 consecutive exit-0 full test-suite executions with zero skipped regressions.",
+      "outcome": "One of the most cited overnight reliability loops in the Claude Code community.",
+      "tags": [
+        "flaky-tests",
+        "ci",
+        "reliability",
+        "loop"
+      ]
+    },
+    {
+      "id": "ship-pr-until-green",
+      "title": "Ship a PR Until Every CI Check Is Green",
+      "tagline": "Full autonomous ship loop: implement → local tests → push → `gh pr create` → keep fixing CI failures until green.",
+      "category": "06-shipping-and-ci-loops",
+      "ambition": "everyday",
+      "runtimes": [
+        "Claude Code",
+        "Codex",
+        "Cursor"
+      ],
+      "channels": [
+        "existing-directory"
+      ],
+      "author": "loops.elorm.xyz",
+      "source_url": "https://loops.elorm.xyz/loops",
+      "prompt": "/goal a PR is open for this change and every CI check passes — implement it, test locally, push, open the PR with `gh pr create`, then keep fixing failures (re-check with `gh pr checks`) until green; stop after 10 turns",
+      "verifier": "`gh pr checks` reports all required checks passing.",
+      "outcome": "The #1 most-copied loop in the loops.elorm.xyz catalog.",
+      "tags": [
+        "pr",
+        "ci",
+        "shipping",
+        "goal"
+      ]
+    },
+    {
+      "id": "theo-full-send-and-full-stop",
+      "title": "Theo's full-send & full-stop Unattended Shipping Skills",
+      "tagline": "Explicit autonomy contracts: `full-stop` drives a feature all the way to merge-ready PR; `full-send` merges it when gates pass.",
+      "category": "06-shipping-and-ci-loops",
+      "ambition": "production",
+      "runtimes": [
+        "Claude Code",
+        "Codex",
+        "T3 Code"
+      ],
+      "channels": [
+        "theo-t3",
+        "oss-forensics"
+      ],
+      "author": "@theo (t3dotgg/tstack)",
+      "source_url": "https://github.com/t3dotgg/tstack/blob/main/skills/full-send/SKILL.md",
+      "prompt": "Trigger with \"full stop\" (merge-ready PR, human merges) or \"full send\" (end-to-end through merge):\n- Own the task end-to-end while the user is away; no mid-flight status chatter.\n- Run proof & verification directly (including browser/UI verification) without asking permission for each step.\n- Run adversarial review (sol-loop / review bots), fix real findings, rebase with `--force-with-lease`, watch CI with `babysit-pr`.\n- Under `full-stop`: stop with green, clean, merge-ready PR. Under `full-send`: merge once every gate passes.",
+      "verifier": "All CI checks green + adversarial review approved + live UI/runtime proof verified.",
+      "outcome": "Powers the majority of Theo's merged PRs in pingdotgg/t3code; explicitly separates unattended execution authority from merge authority.",
+      "receipts": [
+        "https://github.com/t3dotgg/tstack/blob/main/skills/full-send/SKILL.md",
+        "https://github.com/t3dotgg/tstack/blob/main/skills/full-stop/SKILL.md",
+        "https://www.youtube.com/watch?v=5Bmp9cz1JN8"
+      ],
+      "tags": [
+        "full-send",
+        "full-stop",
+        "shipping",
+        "autonomy",
+        "tstack",
+        "theo"
+      ]
+    },
+    {
+      "id": "ralph-wiggum-fresh-context-loop",
+      "title": "Ralph Wiggum Loop — Fresh Context Every Turn, Filesystem as Memory",
+      "tagline": "The foundational bash/Stop-hook loop: fresh agent every iteration, state in IMPLEMENTATION_PLAN.md + git, strict backpressure.",
+      "category": "06-shipping-and-ci-loops",
+      "ambition": "delusional",
+      "runtimes": [
+        "Ralph",
+        "Claude Code",
+        "Codex"
+      ],
+      "channels": [
+        "existing-directory",
+        "oss-forensics"
+      ],
+      "author": "Geoffrey Huntley · RepoMirror · Anthropic ralph-loop plugin",
+      "source_url": "https://ghuntley.com/ralph/",
+      "prompt": "# Classic bash loop (or `/ralph-loop` plugin with --completion-promise & --max-iterations):\nwhile :; do cat PROMPT.md | claude -p --dangerously-skip-permissions; done\n\n# Minimal high-signal PROMPT.md (RepoMirror / Huntley):\n0a. Read everything in specs/ and inspect existing code in src/ before assuming anything is missing.\n1. Pick the SINGLE highest-priority unchecked item in @IMPLEMENTATION_PLAN.md and implement it completely (NO placeholders or stubs).\n2. Run unit tests, typecheck, and lint for the changed unit; fix any regressions.\n3. Update @IMPLEMENTATION_PLAN.md with progress and commit (`git add -A && git commit -m \"...\"`).\nWhen all specs pass, output <promise>COMPLETE</promise>.",
+      "verifier": "Deterministic test/typecheck/lint backpressure + dual exit signal (`<promise>COMPLETE</promise>` + max iterations).",
+      "outcome": "Huntley built CURSED (a full programming language with LLVM compiler) over 3 months; RepoMirror ported 6 repos overnight (~1,100 commits) for ~$800; inspired Anthropic's official `ralph-loop` plugin.",
+      "receipts": [
+        "https://ghuntley.com/ralph/",
+        "https://github.com/repomirrorhq/repomirror",
+        "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/ralph-loop"
+      ],
+      "tags": [
+        "ralph",
+        "fresh-context",
+        "backpressure",
+        "overnight",
+        "porting"
+      ]
+    },
+    {
+      "id": "single-codex-goal-api-migration",
+      "title": "Bounded API Migration /goal (No Orchestration Required)",
+      "tagline": "Move every call site from legacy to v2 with a crystal-clear finish line — often beats complex multi-agent harnesses.",
+      "category": "06-shipping-and-ci-loops",
+      "ambition": "production",
+      "runtimes": [
+        "Codex",
+        "Claude Code"
+      ],
+      "channels": [
+        "existing-directory",
+        "x-grok"
+      ],
+      "author": "@KingBootoshi · serenakeyitan/awesome-agent-loops",
+      "source_url": "https://x.com/KingBootoshi/status/2060068980728184842",
+      "prompt": "/goal every file importing from `./legacy-api` now imports from `./v2-api`, zero references to `legacy-api` remain, all tests pass, and `npm run typecheck` is clean — stop after 30 turns",
+      "verifier": "`rg legacy-api` empty + `npm run typecheck` + full test suite exits 0.",
+      "outcome": "Demonstrated that a single well-scoped `/goal` with a verifiable finish line can outperform heavyweight multi-agent orchestration on mechanical migrations.",
+      "tags": [
+        "migration",
+        "codex",
+        "goal",
+        "typecheck"
+      ]
+    },
+    {
+      "id": "cloud-schedule-triage-and-docs-sync",
+      "title": "Cloud /schedule Routines: Morning Triage & Docs-Drift Sync",
+      "tagline": "Always-on cloud cron & push-triggered loops that keep issues triaged and /docs synced even with your laptop closed.",
+      "category": "06-shipping-and-ci-loops",
+      "ambition": "everyday",
+      "runtimes": [
+        "Claude Code",
+        "Cloud Routine"
+      ],
+      "channels": [
+        "existing-directory",
+        "x-grok",
+        "anthropic"
+      ],
+      "author": "@chenchengpro · @starmexxx",
+      "source_url": "https://x.com/starmexxx/status/2044653921629606204",
+      "prompt": "# Routine 1 — Weekday morning triage:\n/schedule every weekday at 9am, label new issues from the last 24h by area and priority, and post a one-line summary on each\n\n# Routine 2 — Docs drift guard on push to main:\n/schedule on every push to main, check whether the changed code drifted from the docs in /docs, and open a PR fixing anything out of date",
+      "verifier": "Labeled issues / clean docs PR opened automatically on drift.",
+      "outcome": "Used internally at Anthropic and across OSS teams for zero-touch backlog and documentation hygiene.",
+      "receipts": [
+        "https://x.com/chenchengpro/status/2044212236881932637",
+        "https://x.com/starmexxx/status/2044653921629606204"
+      ],
+      "tags": [
+        "schedule",
+        "routines",
+        "cloud",
+        "triage",
+        "docs-sync"
+      ]
+    },
+    {
+      "id": "anthropic-dreaming-memory-loop",
+      "title": "Anthropic's 'Dreaming' Offline Memory Consolidation Loop",
+      "tagline": "Batch offline reflection loop scanning recent agent transcripts to fix recurring mistakes, prune stale notes, and upgrade future sessions.",
+      "category": "06-shipping-and-ci-loops",
+      "ambition": "production",
+      "runtimes": [
+        "Enterprise Harness",
+        "Claude Code"
+      ],
+      "channels": [
+        "anthropic"
+      ],
+      "author": "Anthropic Research",
+      "source_url": "https://www.anthropic.com/research/components-of-agent-memory",
+      "prompt": "Schedule an offline 'dreaming' pass between active sessions:\n1. Scan recent session logs and agent transcripts for recurring tool failures, wasted command retries, and user corrections.\n2. Deduplicate and prune stale or contradicted entries in project memory files.\n3. Distill verified operational learnings into concise memory notes preemptively loaded into future runs — without hoarding raw transcripts.",
+      "verifier": "Reduced repeat tool errors & faster convergence on follow-up eval benchmarks.",
+      "outcome": "Published by Anthropic (Nov 2026) as a key architectural pillar for cross-session agent learning.",
+      "receipts": [
+        "https://www.anthropic.com/research/components-of-agent-memory"
+      ],
+      "tags": [
+        "anthropic",
+        "memory",
+        "dreaming",
+        "self-improvement",
+        "offline-loop"
+      ]
+    },
+    {
+      "id": "anthropic-long-running-app-harness",
+      "title": "Anthropic's GAN-Style Planner → Generator → Evaluator App Loop",
+      "tagline": "Break past single-prompt ceilings on multi-hour app & frontend builds by separating generation from a strict, taste-calibrated evaluator.",
+      "category": "06-shipping-and-ci-loops",
+      "ambition": "delusional",
+      "runtimes": [
+        "Claude Code",
+        "Multi-Model",
+        "Enterprise Harness"
+      ],
+      "channels": [
+        "anthropic"
+      ],
+      "author": "Prithvi Rajasekaran (Anthropic)",
+      "source_url": "https://www.anthropic.com/research/harness-design-long-running-apps",
+      "prompt": "Multi-agent long-running app harness:\n1. Initializer / Planner: Expand the brief into an explicit `features.json` / spec contract and clean dev environment.\n2. Generator: Implement one vertical slice per session, leaving durable git commits + progress handoff notes.\n3. Independent Evaluator (no write tools): Launch the live app in a real browser, test every interactive flow, grade both functional correctness and visual craft against a concrete rubric, and reject with specific defects until all criteria pass.",
+      "verifier": "Independent read-only evaluator grading live browser interaction + rubric thresholds.",
+      "outcome": "Anthropic's flagship multi-hour application development harness (Mar 2026) overcoming context amnesia and self-grading bias.",
+      "receipts": [
+        "https://www.anthropic.com/research/harness-design-long-running-apps",
+        "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents"
+      ],
+      "tags": [
+        "anthropic",
+        "evaluator",
+        "planner",
+        "long-running",
+        "frontend",
+        "harness"
+      ]
+    },
+    {
+      "id": "anthropic-pr-review-voting-loop",
+      "title": "Anthropic's Parallel Bug-Hunter + Voting + Blocking Security PR Loop",
+      "tagline": "Multiple agents hunt bugs in parallel, a separate panel votes out noise, blocking security checks gate merges, and overnight agents fix findings.",
+      "category": "06-shipping-and-ci-loops",
+      "ambition": "production",
+      "runtimes": [
+        "Enterprise Harness",
+        "Claude Code"
+      ],
+      "channels": [
+        "anthropic",
+        "theo-t3"
+      ],
+      "author": "Anthropic Claude Code Team",
+      "source_url": "https://claude.com/blog",
+      "prompt": "On every PR:\n1. Fan out multiple parallel bug-hunter agents across the diff and surrounding call graph.\n2. Have an independent voting group challenge each candidate finding — drop style/nit noise and post only high-agreement issues tagged `important`, `nit`, or `pre-existing`.\n3. Run a blocking security review gate: the PR cannot merge while any bug or security finding remains unresolved.\n4. Overnight (or via PR babysitter), let an agent fix confirmed findings and push another round automatically before a human ever reviews.",
+      "verifier": "Zero unresolved blocking findings + CI green + <1% false-positive rate.",
+      "outcome": "Raised substantive PR reviews at Anthropic from 16% → 54% (<1% incorrect findings; 84% hit rate on PRs >1,000 lines, averaging 7.5 real issues).",
+      "tags": [
+        "anthropic",
+        "code-review",
+        "multi-agent",
+        "voting",
+        "security-gate"
+      ]
+    },
+    {
+      "id": "stripe-minions-blueprint-loop",
+      "title": "Stripe Minions — Hybrid Blueprint State Machines + Gru Reviewer",
+      "tagline": "Alternate deterministic code gates (lint, typecheck, sandbox setup) with bounded agent loops + adversarial review (1,300+ PRs/week).",
+      "category": "06-shipping-and-ci-loops",
+      "ambition": "production",
+      "runtimes": [
+        "Enterprise Harness"
+      ],
+      "channels": [
+        "company-blog"
+      ],
+      "author": "Stripe Engineering",
+      "source_url": "https://stripe.dev",
+      "prompt": "Blueprint pattern (trigger from Slack / issue):\n1. [Deterministic] Spin up isolated pre-warmed devbox + hydrate context via internal Toolshed MCP.\n2. [Agent Loop] Implement scoped change and unit tests.\n3. [Deterministic] Run fast local lint, typecheck, and targeted test suite.\n4. [Agent Loop] Fix failures (strict retry cap).\n5. [Adversarial Agent — 'Gru'] Cross-examine diff for subtle bugs before CI or human review.\n6. [Deterministic] Push PR and assign human reviewer for merge gate.",
+      "verifier": "Deterministic blueprint gates + adversarial Gru review + CI + human merge approval.",
+      "outcome": "Stripe routinely merges 1,300+ completely AI-authored, human-reviewed PRs every week using this hybrid blueprint architecture.",
+      "tags": [
+        "stripe",
+        "minions",
+        "blueprints",
+        "deterministic-gates",
+        "enterprise"
+      ]
+    },
+    {
+      "id": "cursor-fastrender-hierarchical-swarm",
+      "title": "Cursor FastRender — Hierarchical Planner/Worker/Judge Swarm (3M LOC)",
+      "tagline": "What works when scaling to hundreds of concurrent coding agents: ditch flat lockfiles for Planner → Sub-planner → Worker → Judge.",
+      "category": "06-shipping-and-ci-loops",
+      "ambition": "moonshot",
+      "runtimes": [
+        "Swarm",
+        "Enterprise Harness"
+      ],
+      "channels": [
+        "company-blog"
+      ],
+      "author": "Cursor Research (Wilson Lin et al.)",
+      "source_url": "https://cursor.com/blog/scaling-agents",
+      "prompt": "Hierarchical swarm architecture for week-long greenfield builds (e.g. browser engine from scratch):\n- Planners continuously inspect repo state and spawn scoped tasks (avoiding flat-file lock contention).\n- Sub-planners break deep subsystems into isolated work items.\n- Workers execute in isolated sandboxes with zero awareness of the global swarm, pushing verified changes.\n- Judge agents evaluate progress at cycle boundaries and decide whether to continue, redirect, or stop.",
+      "verifier": "Continuous integration + visual/rendering tests + Judge agent cycle evaluation.",
+      "outcome": "Hundreds of concurrent agents wrote 1M–3M lines of code in ~1 week building the FastRender web browser from scratch; Cursor's Cloud Agents also author 40%+ of Cursor's own PRs.",
+      "tags": [
+        "cursor",
+        "swarm",
+        "hierarchy",
+        "fastrender",
+        "multi-agent"
+      ]
+    },
+    {
+      "id": "theo-ui-council-hillclimb",
+      "title": "18-Hour Multi-Model UI 'Council' Hill-Climb Loop",
+      "tagline": "Stop trusting one model's taste — run Claude + Codex + Gemini/Muse in a visual review-compare-iterate loop until every council member scores >=9/10.",
+      "category": "07-growth-ops-and-personal",
+      "ambition": "delusional",
+      "runtimes": [
+        "Multi-Model / Council",
+        "Claude Code",
+        "Codex",
+        "Neon Swarm"
+      ],
+      "channels": [
+        "theo-t3",
+        "oss-forensics"
+      ],
+      "author": "@theo (t3dotgg/tstack · ui-design-bench)",
+      "source_url": "https://www.youtube.com/watch?v=xq0eB8vxeqk",
+      "prompt": "/goal Overhaul this UI and keep iterating until the entire /council (3 flagship models from 3 different providers: Claude Opus + GPT Sol + Gemini Pro/Muse) scores >= 9/10 on visual hierarchy, craft, clarity, and non-cringe taste.\n\nEach round:\n1. Render the live UI and capture real screenshots across desktop & mobile viewports (plus side-by-side comparison against the previous best iteration so judges have relative anchors).\n2. Dispatch all 3 council delegates in parallel for independent ruthless visual critique.\n3. Synthesize consensus flaws, implement the next polish pass, and repeat until all three approve.",
+      "verifier": "Side-by-side rendered screenshots + >=9/10 consensus from 3 independent frontier providers.",
+      "outcome": "18 hours across 5 models and 30+ review rounds in Theo's 'Agents Sucked At UI (Until Today)' — key insight: comparative side-by-side context dramatically sharpens model taste scores.",
+      "receipts": [
+        "https://github.com/t3dotgg/tstack/blob/main/skills/council/SKILL.md",
+        "https://github.com/t3dotgg/ui-design-bench"
+      ],
+      "tags": [
+        "ui",
+        "design",
+        "council",
+        "multi-model",
+        "screenshots",
+        "theo"
+      ]
+    },
+    {
+      "id": "threejs-overnight-visual-critique",
+      "title": "Overnight 3D / Three.js Visual Review-Compare-Return Loop",
+      "tagline": "Leave a Neon swarm running 4 hours overnight taking screenshots of a 3D shader/scene, critiquing, and refining until ethereal.",
+      "category": "07-growth-ops-and-personal",
+      "ambition": "delusional",
+      "runtimes": [
+        "Neon Swarm"
+      ],
+      "channels": [
+        "x-grok"
+      ],
+      "author": "@thtbee_",
+      "source_url": "https://x.com/thtbee_/status/2125628756694106485",
+      "prompt": "/goal Build and iteratively polish this interactive Three.js 3D scene/simulator overnight.\nLoop: edit shaders/lighting/physics/geometry → launch headless browser → capture multi-angle screenshots & FPS telemetry → critique lighting, atmosphere, and motion against reference aesthetics → refine and repeat for 4 hours.",
+      "verifier": "Rendered multi-angle screenshots + target frame rate telemetry.",
+      "outcome": "~4 hours continuous overnight Neon swarm iteration (86% of 5h window) producing an atmospheric 3D ski simulator scene.",
+      "tags": [
+        "threejs",
+        "3d",
+        "shaders",
+        "visual-loop",
+        "neon",
+        "overnight"
+      ]
+    },
+    {
+      "id": "brian-lovin-machine-hygiene-audit",
+      "title": "Brian Lovin's 'Cockroaches in the Walls' Machine & Agent Hygiene Audit",
+      "tagline": "Clean stale worktrees/agent sessions, hunt suspicious background processes, and audit skills/MCPs for exposed credentials or rot.",
+      "category": "07-growth-ops-and-personal",
+      "ambition": "everyday",
+      "runtimes": [
+        "Claude Code",
+        "Any Agent"
+      ],
+      "channels": [
+        "readwise"
+      ],
+      "author": "@brian_lovin (Brian Lovin)",
+      "source_url": "https://x.com/brian_lovin/status/2119464457935945758",
+      "prompt": "Clean up stale agent sessions and coding worktrees on my machine. Scan my activity monitor / running processes for suspicious or forgotten background processes from apps or packages I installed once and no longer use. Audit any skills, MCPs, or agent instructions with exposed credentials or instructions >4 months old and list them for review/deletion.",
+      "verifier": "Itemized audit report before any destructive kill/delete + zero exposed plaintext secrets.",
+      "outcome": "Viral developer hygiene loop that surfaces forgotten daemons, leaked keys, and gigabytes of orphaned worktrees.",
+      "tags": [
+        "hygiene",
+        "security",
+        "worktrees",
+        "credentials",
+        "personal-ops"
+      ]
+    },
+    {
+      "id": "illyism-autonomous-seo-growth-loops",
+      "title": "12 Autonomous AI SEO & Content Refresh Loops (seo-skills)",
+      "tagline": "Connect your coding agent to Search Console & your repo for daily technical SEO, striking-distance blog refreshes, and CTR title optimization.",
+      "category": "07-growth-ops-and-personal",
+      "ambition": "production",
+      "runtimes": [
+        "Claude Code",
+        "Codex",
+        "Cloud Routine"
+      ],
+      "channels": [
+        "readwise",
+        "oss-forensics"
+      ],
+      "author": "@illyism (Ilias Ism)",
+      "source_url": "https://x.com/illyism/status/2120418039963509183",
+      "prompt": "# Install all 12 workflows:\nnpx skills add Illyism/seo-skills\n\n# Core recurring loops:\n- /schedule daily `seo-autopilot`: technical crawl checks, keyword map, comparison pages & AI answer tracking\n- /schedule weekly `blog-refresher`: SERP gap analysis to push #8–#20 striking-distance pages into Top 3\n- /schedule weekly `seo-title-optimization`: CTR title & H1 rewrites grounded in real Search Console impression/click data",
+      "verifier": "Search Console CTR & ranking position deltas + clean static build & broken-link check.",
+      "outcome": "740+ GitHub stars; replaces $2,000/mo 'AI SEO' retainers with transparent, repo-native agent loops.",
+      "receipts": [
+        "https://github.com/Illyism/seo-skills"
+      ],
+      "tags": [
+        "seo",
+        "growth",
+        "marketing",
+        "skills",
+        "schedule"
+      ]
+    },
+    {
+      "id": "hourly-deal-radar-stackable-discounts",
+      "title": "Hourly Stackable Deal & Cashback Radar Loop",
+      "tagline": "Mine 6 months of purchase emails for favorite brands, then monitor hourly across Rakuten, card offers, and promo codes.",
+      "category": "07-growth-ops-and-personal",
+      "ambition": "everyday",
+      "runtimes": [
+        "Personal Agent",
+        "Cloud Routine",
+        "GrokBot / Muse"
+      ],
+      "channels": [
+        "readwise"
+      ],
+      "author": "@pejmanjohn (Pejman Pour-Moezzi)",
+      "source_url": "https://x.com/pejmanjohn/status/2124610060223709529",
+      "prompt": "Review my email from the past 6 months to identify brands I've purchased from and my shopping preferences.\n\nEvery hour through the sale window, monitor these brands for sales. Cross-reference Rakuten cash back, credit card offers, promo codes, and other stackable discounts to find the best effective prices.\n\nAlert me when unusually good, relevant deals go live. Target 2–5 high-quality alerts per day, prioritizing significant savings over routine promotions. Include the deal, effective discount, bonus offers, and purchase link. Avoid duplicates and unnecessary noise.",
+      "verifier": "Strict 2–5 alerts/day cap + deduplication log + verified effective stacked discount math.",
+      "outcome": "Clean blueprint for high-signal personal shopping/monitoring loops with built-in anti-spam constraints.",
+      "tags": [
+        "personal",
+        "shopping",
+        "email",
+        "monitoring",
+        "alerts"
+      ]
+    },
+    {
+      "id": "hardware-jlink-firmware-goal",
+      "title": "Physical Hardware Firmware Flash /goal Loop (J-Link)",
+      "tagline": "Write embedded firmware, flash it to a real board via J-Link, read hardware telemetry, and loop until the physical LED pattern matches.",
+      "category": "07-growth-ops-and-personal",
+      "ambition": "moonshot",
+      "runtimes": [
+        "Claude Code"
+      ],
+      "channels": [
+        "existing-directory",
+        "x-grok"
+      ],
+      "author": "@EitanRevach",
+      "source_url": "https://x.com/EitanRevach/status/2064135652288217093",
+      "prompt": "/goal the onboard LED blinks in the specified pattern — write the C firmware, compile, flash to the board via J-Link debugger, verify register/pin output, and iterate until confirmed.",
+      "verifier": "J-Link debugger telemetry / physical pin verification matching the exact blink cadence.",
+      "outcome": "Proves `/goal` loops extend beyond pure software to any physical system with a programmatic feedback sensor.",
+      "tags": [
+        "hardware",
+        "firmware",
+        "embedded",
+        "jlink",
+        "goal"
+      ]
+    },
+    {
+      "id": "anthropic-diode-electronics-pcb",
+      "title": "Anthropic × Diode Computers: Prompt-to-Manufactured Hardware Loop",
+      "tagline": "Go from a short brief to schematics, PCB layout, BOM, firmware, and 3D enclosure that manufactures without manual schematic fixes.",
+      "category": "07-growth-ops-and-personal",
+      "ambition": "moonshot",
+      "runtimes": [
+        "Claude Code",
+        "Autonomous Harness"
+      ],
+      "channels": [
+        "anthropic"
+      ],
+      "author": "Anthropic & Diode Computers",
+      "source_url": "https://www.anthropic.com/research",
+      "prompt": "Design a complete manufacturable hardware device (e.g., USB speakerphone or voice-assistant hub):\n1. Generate schematics, component BOM (in-stock parts), PCB layout, firmware, and mechanical enclosure.\n2. Run automated ERC/DRC electrical & design-rule checks, power-budget verification, and firmware compile checks in a loop until zero violations remain.",
+      "verifier": "Zero ERC/DRC violations + manufacturable Gerber/BOM validation + physical prototype bring-up.",
+      "outcome": "Manufactured working prototypes (USB speakerphone, voice hub, virtual pet) with zero manual schematic corrections.",
+      "tags": [
+        "anthropic",
+        "hardware",
+        "pcb",
+        "electronics",
+        "manufacturing"
+      ]
+    },
+    {
+      "id": "atlas-trading-sharpe-autoresearch",
+      "title": "Self-Improving Quantitative / Alpha & Growth A/B Autoresearch",
+      "tagline": "Apply Karpathy's keep-or-revert loop to rolling Sharpe ratio (trading) or landing-page conversion analytics.",
+      "category": "07-growth-ops-and-personal",
+      "ambition": "moonshot",
+      "runtimes": [
+        "Autoresearch",
+        "Claude Code"
+      ],
+      "channels": [
+        "existing-directory",
+        "oss-forensics"
+      ],
+      "author": "chrisworsey55/atlas-gic · Agent-Analytics/autoresearch-growth",
+      "source_url": "https://github.com/chrisworsey55/atlas-gic",
+      "prompt": "Domain-adapted keep-or-revert loop:\n1. Lock the backtest / analytics evaluation harness (strict out-of-sample split to prevent overfitting).\n2. Mutate one hypothesis per cycle (strategy parameter, prompt, or landing-page positioning variant).\n3. Evaluate against the locked metric (rolling out-of-sample Sharpe or measured conversion lift).\n4. Keep only statistically significant wins; log every discarded trial to prevent re-testing dead ends.",
+      "verifier": "Out-of-sample backtest / measured A/B analytics snapshot + statistical confidence gate.",
+      "outcome": "atlas-gic (2,471★) for portfolio/strategy agents; AgonAlpha achieved 17 SPECTACULAR WorldQuant BRAIN submissions (Sharpe up to 3.48); autoresearch-growth adapts the loop to conversion optimization.",
+      "receipts": [
+        "https://github.com/chrisworsey55/atlas-gic",
+        "https://github.com/Agent-Analytics/autoresearch-growth",
+        "https://github.com/AutoResearch-Factory/AgonAlpha"
+      ],
+      "tags": [
+        "finance",
+        "trading",
+        "growth",
+        "ab-testing",
+        "autoresearch"
+      ]
+    },
+    {
+      "id": "anthropic-messages-api-rust-migration",
+      "title": "Anthropic: Live-Traffic Python → Rust Migration Loop",
+      "tagline": "How to loop on migrating a mission-critical production API when verifying edge-case parity is harder than writing the Rust code.",
+      "category": "02-performance-swarms",
+      "ambition": "moonshot",
+      "runtimes": [
+        "Claude Code",
+        "Enterprise Harness"
+      ],
+      "channels": [
+        "anthropic"
+      ],
+      "author": "Anthropic Engineering",
+      "source_url": "https://www.anthropic.com/research/migrating-api-to-rust",
+      "prompt": "Live-system migration loop (when generation is easier than verification):\n1. Build a shadow-traffic differential verifier comparing every status code, header, streaming chunk, and error edge case between the legacy Python service and the new Rust service.\n2. Replay real anonymized request corpora and fuzz malformed inputs; cluster every behavioral divergence.\n3. Loop: fix the highest-frequency divergence in Rust, re-run the full differential corpus, and expand regression tests until divergence reaches zero before progressive traffic cutover.",
+      "verifier": "Zero behavioral divergence across shadow-traffic differential replay + latency/memory benchmarks.",
+      "outcome": "Anthropic migrated their core production Messages API (serving customers, Claude Code, and Cowork) from Python to Rust (Nov 2026).",
+      "receipts": [
+        "https://www.anthropic.com/research/migrating-api-to-rust"
+      ],
+      "tags": [
+        "anthropic",
+        "rust",
+        "migration",
+        "differential-testing",
+        "production"
+      ]
+    },
+    {
+      "id": "openai-harness-engineering-codex",
+      "title": "OpenAI: Zero-Manual-Code Harness Engineering Loop (1M LOC)",
+      "tagline": "Never tweak prompts for recurring failures — encode every failure as a mechanical linter, structural test, or golden principle in the repo.",
+      "category": "06-shipping-and-ci-loops",
+      "ambition": "moonshot",
+      "runtimes": [
+        "Codex",
+        "Enterprise Harness"
+      ],
+      "channels": [
+        "company-blog"
+      ],
+      "author": "Ryan Lopopolo (OpenAI)",
+      "source_url": "https://openai.com/index/harness-engineering/",
+      "prompt": "Harness engineering operating loop:\n1. Keep `AGENTS.md` as a concise map (~100 lines) pointing into structured `docs/` — never an encyclopedia.\n2. Whenever an agent makes an architectural or style mistake, DO NOT just fix it in chat: encode the invariant as a custom linter, structural test, or CI check with an actionable remediation message.\n3. Run recurring background 'garbage collection' loops that scan for drift against golden principles and open tiny, auto-verifiable cleanup PRs.",
+      "verifier": "Custom structural linters + CI + automated UI/telemetry verification in isolated worktrees.",
+      "outcome": "OpenAI's internal team shipped a ~1M LOC production product with zero manually written lines of code by treating the harness itself as the primary engineering artifact.",
+      "tags": [
+        "openai",
+        "codex",
+        "harness-engineering",
+        "linters",
+        "garbage-collection"
+      ]
+    },
+    {
+      "id": "ramp-inspect-closed-loop-vm",
+      "title": "Ramp Inspect — Cloud Sandbox + Telemetry + Visual Proof Loop",
+      "tagline": "Background coding agent inside Modal/Cloudflare VMs that checks Datadog/Sentry, LaunchDarkly flags, and live UI screenshots before opening a PR.",
+      "category": "06-shipping-and-ci-loops",
+      "ambition": "production",
+      "runtimes": [
+        "Enterprise Harness"
+      ],
+      "channels": [
+        "company-blog"
+      ],
+      "author": "Ramp Engineering",
+      "source_url": "https://builders.ramp.com",
+      "prompt": "Closed-loop background agent contract:\n1. Trigger from Slack, Linear, or GitHub inside an isolated pre-warmed cloud VM.\n2. Pull live production context (Datadog/Sentry traces, feature flags).\n3. Implement fix + tests; for UI changes, boot a live preview and visually inspect screenshots to verify the fix before opening a PR.",
+      "verifier": "Tests + telemetry correlation + live visual preview screenshots attached to PR.",
+      "outcome": "By late 2026, Ramp's Inspect accounts for ~75% of all merged pull requests at Ramp.",
+      "tags": [
+        "ramp",
+        "inspect",
+        "cloud-vm",
+        "visual-verification",
+        "enterprise"
+      ]
+    },
+    {
+      "id": "spotify-honk-fleet-migrations",
+      "title": "Spotify Honk — Dependency-Graph Fleet Migration Loop",
+      "tagline": "Drop coding agents directly onto existing Backstage/Fleet Management rails with upstream dependency-graph context.",
+      "category": "06-shipping-and-ci-loops",
+      "ambition": "production",
+      "runtimes": [
+        "Enterprise Harness",
+        "Claude Code"
+      ],
+      "channels": [
+        "company-blog"
+      ],
+      "author": "Spotify Engineering",
+      "source_url": "https://engineering.atspotify.com",
+      "prompt": "Fleet migration loop:\n1. Pre-compute repository targets, ownership metadata, and dependency-graph context from Backstage before invoking the agent.\n2. Execute the scoped migration per repo inside verified build/test rails.\n3. Open clean, owner-routed PRs with automated test proof; track fleet convergence centrally.",
+      "verifier": "Per-repo build & test suites + central fleet-migration dashboard.",
+      "outcome": "Merged thousands of production migration PRs across Spotify's fleet; pre-computed dependency-graph context cut token costs and doubled code correctness.",
+      "tags": [
+        "spotify",
+        "honk",
+        "fleet-migrations",
+        "context-engineering",
+        "enterprise"
+      ]
+    },
+    {
+      "id": "pr-babysitter-multi-pr",
+      "title": "Multi-PR Watchdog / Babysitter Loop",
+      "tagline": "Keep every labeled open PR green, rebased against main, and moving through review on a 15-minute cadence.",
+      "category": "06-shipping-and-ci-loops",
+      "ambition": "everyday",
+      "runtimes": [
+        "Claude Code",
+        "Codex",
+        "T3 Code"
+      ],
+      "channels": [
+        "existing-directory",
+        "theo-t3"
+      ],
+      "author": "Boris Cherny · loops.elorm.xyz · t3dotgg/tstack",
+      "source_url": "https://github.com/t3dotgg/tstack/blob/main/skills/babysit-pr/SKILL.md",
+      "prompt": "/loop 15m check every open PR labeled `agent-watch` and keep each healthy: inspect failing CI checks and fix real regressions, rebase with `--force-with-lease` when behind main, evaluate review-bot comments critically (fix real bugs, reply clearly to false positives), and notify when merge-ready.",
+      "verifier": "Green CI checks + zero unresolved review threads + up-to-date rebase on main.",
+      "outcome": "Eliminates human PR-shepherding babysitting across parallel agent workstreams.",
+      "tags": [
+        "pr-babysitter",
+        "ci",
+        "rebase",
+        "loop"
+      ]
+    },
+    {
+      "id": "proof-of-possibility-cross-model",
+      "title": "Proof-of-Possibility Cross-Model Handoff Loop (Neon → Opus/Fable)",
+      "tagline": "Let Gemini Neon go wild for hours to prove an 'impossible' speedup, then hand its diff to Claude Opus/Fable to re-engineer cleanly.",
+      "category": "02-performance-swarms",
+      "ambition": "delusional",
+      "runtimes": [
+        "Multi-Model / Council",
+        "Neon Swarm",
+        "Claude Code"
+      ],
+      "channels": [
+        "theo-t3"
+      ],
+      "author": "@theo (Theo Browne)",
+      "source_url": "https://www.youtube.com/watch?v=fpjDwg-1ATA",
+      "prompt": "Phase 1 (Explorer — Gemini 4 Neon Swarm):\n\"/goal Push this metric past 50% improvement. Build a benchmark harness first and don't stop until you prove it's possible.\"\n\nPhase 2 (Craftsman — Claude Opus / Fable):\n\"Look at this benchmark-proven branch from Neon. Earlier you thought >30% wasn't possible — here is proof that 86% IS possible. Study the underlying insights and wins, discard any sloppy hacks, and re-implement the same gains cleanly, idiomatically, and with rock-solid tests.\" ",
+      "verifier": "Preserved benchmark speedup from Phase 1 + clean, minimal, review-approved architecture in Phase 2.",
+      "outcome": "Theo's signature multi-model workflow combining Neon's relentless multi-hour performance hunting with Claude's code elegance.",
+      "tags": [
+        "cross-model",
+        "neon",
+        "claude",
+        "handoff",
+        "performance",
+        "theo"
+      ]
+    },
+    {
+      "id": "coverage-threshold-bounded-goal",
+      "title": "Bounded Test Coverage Target /goal (High-Signal Only)",
+      "tagline": "Drive test coverage on critical modules to a numeric threshold by targeting the least-covered behavior paths — with anti-slop rules.",
+      "category": "06-shipping-and-ci-loops",
+      "ambition": "everyday",
+      "runtimes": [
+        "Claude Code",
+        "Codex",
+        "Cursor"
+      ],
+      "channels": [
+        "existing-directory"
+      ],
+      "author": "loops.elorm.xyz · serenakeyitan/awesome-agent-loops",
+      "source_url": "https://github.com/serenakeyitan/awesome-agent-loops",
+      "prompt": "/goal test coverage on `src/core/` is at least 80% with all tests passing — add focused behavioral tests (no trivial mock mirrors or type-redundant checks) for the least-covered real branches, re-run coverage each turn, and stop at 80% or after 12 turns.",
+      "verifier": "Coverage tool reports >=80% on `src/core/` + all tests exit 0.",
+      "outcome": "Clean numeric exit condition with a hard turn governor and anti-slop test quality constraint.",
+      "tags": [
+        "coverage",
+        "testing",
+        "goal",
+        "bounded"
+      ]
+    },
+    {
+      "id": "a11y-and-visual-regression-loop",
+      "title": "A11y & Visual Regression Until Clean Loop",
+      "tagline": "Run axe/Playwright accessibility and visual diff checks across changed routes until zero serious violations remain.",
+      "category": "04-verification-and-security",
+      "ambition": "everyday",
+      "runtimes": [
+        "Claude Code",
+        "Codex",
+        "Cursor"
+      ],
+      "channels": [
+        "existing-directory"
+      ],
+      "author": "loops.elorm.xyz",
+      "source_url": "https://loops.elorm.xyz/loops",
+      "prompt": "/goal zero serious or critical axe-core accessibility violations across all changed routes, keyboard navigation works end-to-end, and visual regression snapshots match — inspect live DOM/screenshots each turn, fix with minimal edits, stop after 8 turns.",
+      "verifier": "axe-core report = 0 serious/critical issues + Playwright keyboard & screenshot suite green.",
+      "outcome": "Turns accessibility and visual regressions into deterministic machine-checked loops.",
+      "tags": [
+        "a11y",
+        "accessibility",
+        "playwright",
+        "visual-regression",
+        "goal"
+      ]
+    },
+    {
+      "id": "npm-audit-one-by-one-loop",
+      "title": "Safe One-by-One Dependency & Vulnerability Upgrade Loop",
+      "tagline": "Upgrade vulnerable or outdated packages one at a time, running full build + tests after each bump, reverting breakages automatically.",
+      "category": "04-verification-and-security",
+      "ambition": "everyday",
+      "runtimes": [
+        "Claude Code",
+        "Codex",
+        "Cursor"
+      ],
+      "channels": [
+        "existing-directory"
+      ],
+      "author": "loops.elorm.xyz · agentloophub.com",
+      "source_url": "https://loops.elorm.xyz/loops",
+      "prompt": "/goal zero high or critical vulnerabilities in `npm audit` with build and tests passing — upgrade ONE dependency at a time (never blind `--force`), fix minor breaking API changes if safe, run full tests after each package, revert and log any blocked major bump; stop after 10 turns.",
+      "verifier": "`npm audit` shows 0 high/critical + full test & build suite green per commit.",
+      "outcome": "Safer, bisectable alternative to blind `npm audit fix --force`.",
+      "tags": [
+        "dependencies",
+        "security",
+        "npm-audit",
+        "maintenance"
+      ]
+    },
+    {
+      "id": "research-to-public-artifact-loop",
+      "title": "Proof-Grade Research-to-Public-Artifact & Competitor Delta Loops",
+      "tagline": "Turn bounded web/market research into claim-checked, source-mapped public artifacts with an explicit no-auto-post approval gate.",
+      "category": "07-growth-ops-and-personal",
+      "ambition": "production",
+      "runtimes": [
+        "Claude Code",
+        "Codex",
+        "Any Agent"
+      ],
+      "channels": [
+        "existing-directory"
+      ],
+      "author": "mrsarac/awesome-agentic-loops",
+      "source_url": "https://github.com/mrsarac/awesome-agentic-loops",
+      "prompt": "Bounded Research-to-Artifact / Competitor Delta Loop:\n1. Scan bounded sources and separate concrete deltas (pricing, launches, API changes, receipts) from noise.\n2. Map every claim directly to a primary URL or verified artifact; strip unsupported assertions.\n3. Produce a publish-ready draft + structured receipt file.\n4. HARD STOP before any external posting — require explicit human approval to publish.",
+      "verifier": "Every claim linked to a primary source + zero unapproved external writes + structured receipt.",
+      "outcome": "Proof-oriented operating loops (AAL-LOOP-009 & AAL-LOOP-011) from Agentic Loop Atlas.",
+      "tags": [
+        "research",
+        "competitor-intel",
+        "receipts",
+        "approval-gate"
+      ]
+    },
+    {
+      "id": "cost-budget-and-mesh-health-loop",
+      "title": "Agent Cost Budget Watch & Mesh Health Loop",
+      "tagline": "Monitor runaway token spend, provider outages, and stuck agent fleets — turning quota chaos into crisp human decisions.",
+      "category": "07-growth-ops-and-personal",
+      "ambition": "production",
+      "runtimes": [
+        "Claude Code",
+        "Codex",
+        "Cloud Routine"
+      ],
+      "channels": [
+        "existing-directory"
+      ],
+      "author": "mrsarac/awesome-agentic-loops",
+      "source_url": "https://github.com/mrsarac/awesome-agentic-loops",
+      "prompt": "/schedule every 6h audit active agent sessions, token spend velocity vs daily budget, provider error rates, and stalled workers:\n1. Flag any loop exceeding its token cap or repeating identical failures >2 times.\n2. Verify role boundaries and lock freshness across running agents.\n3. Emit a compact health receipt with recommended pause/resume/model-switch actions (never auto-kill active human sessions).",
+      "verifier": "Structured health receipt with spend velocity, stalled worker list, and concrete actions.",
+      "outcome": "Prevents '$1.3M token bill' runaway disasters by giving multi-agent fleets a continuous cost & liveness governor.",
+      "tags": [
+        "finops",
+        "cost-control",
+        "observability",
+        "multi-agent",
+        "ops"
+      ]
+    },
+    {
+      "id": "auto-steering-adapter-overnight",
+      "title": "Overnight Model Behavior / Steering Adapter Autoresearch",
+      "tagline": "Build a tiny 1.9 MB runtime steering adapter overnight that shifts refusal behavior while keeping normal traffic bit-identical.",
+      "category": "05-autoresearch-and-science",
+      "ambition": "moonshot",
+      "runtimes": [
+        "Autoresearch",
+        "Claude Code",
+        "Neon Swarm"
+      ],
+      "channels": [
+        "x-grok"
+      ],
+      "author": "@artuskg",
+      "source_url": "https://x.com/artuskg/status/2130556197485117603",
+      "prompt": "Overnight mechanistic interpretability & steering loop:\n1. Build a paired eval set: target prompts + ordinary control traffic that must stay bit-identical.\n2. Search activation layers/directions for a lightweight detector + steering vector.\n3. Evaluate every candidate adapter on both refusal reduction and zero degradation on standard benchmarks; keep only Pareto improvements.",
+      "verifier": "Bit-identical control-traffic test + quantitative target-prompt eval suite.",
+      "outcome": "Constructed a 1.9 MB runtime detector + steering add-on overnight for Qwen4 leaving ordinary traffic bit-identical.",
+      "tags": [
+        "interpretability",
+        "steering",
+        "ml",
+        "overnight",
+        "autoresearch"
+      ]
+    },
+    {
+      "id": "vesuvius-and-airloom-scientific-swarms",
+      "title": "Scientific Swarms: Vesuvius Scroll Ink & Airloom Genetic Aircraft",
+      "tagline": "Combine genetic/evolutionary simulation loops with headless coding agents reading traces to break scientific bottlenecks.",
+      "category": "05-autoresearch-and-science",
+      "ambition": "moonshot",
+      "runtimes": [
+        "Autoresearch",
+        "Swarm",
+        "Claude Code"
+      ],
+      "channels": [
+        "existing-directory",
+        "x-grok"
+      ],
+      "author": "Vesuvius Challenge · Airloom",
+      "source_url": "https://scrollprize.substack.com/p/we-are-cooking",
+      "prompt": "Simulation-backed evolutionary agent loop:\n1. Run an automated physics/ML simulator scoring candidate designs or ink-detection models on held-out cross-scroll / harsh-weather validation sets.\n2. Have a headless coding agent read the simulation failure traces, hypothesize structural mutations, generate the next generation of candidates, and retain only elites.",
+      "verifier": "Cross-scroll generalization score / simulated Wh/km under harsh weather.",
+      "outcome": "Demonstrated real breakthroughs in ancient Herculaneum scroll ink detection and autonomous aircraft geometry optimization.",
+      "tags": [
+        "science",
+        "evolutionary",
+        "simulation",
+        "vesuvius",
+        "swarm"
+      ]
+    },
+    {
+      "id": "self-improving-client-delivery-loop",
+      "title": "Overnight Prompt/Skill Self-Optimization & Hallucination-Cut Loop",
+      "tagline": "Replay failed delivery traces overnight to evolve skills, cut hallucinations, and shrink token spend.",
+      "category": "07-growth-ops-and-personal",
+      "ambition": "production",
+      "runtimes": [
+        "Autoresearch",
+        "Claude Code"
+      ],
+      "channels": [
+        "x-grok",
+        "existing-directory"
+      ],
+      "author": "@4rblaber · alchaincyf/darwin-skill · gepa-ai/gepa",
+      "source_url": "https://x.com/4rblaber/status/2130658359116197994",
+      "prompt": "Overnight skill evolution loop (GEPA / Darwin-skill pattern):\n1. Collect execution traces and grading failures from today's agent runs.\n2. Reflect on the exact root cause of each hallucination or wasted tool call.\n3. Propose a minimal edit to the skill/prompt, evaluate against a regression benchmark of real past tasks, and keep the edit ONLY if accuracy rises or token cost drops with equal accuracy.",
+      "verifier": "Held-out task regression benchmark measuring accuracy, hallucination score, and token count.",
+      "outcome": "Practitioners report cutting hallucination scores sharply (e.g., 0.31 → 0.04) and trimming token bills by ~2/3; backed by ICLR 2026 Oral GEPA reflective prompt evolution.",
+      "receipts": [
+        "https://github.com/gepa-ai/gepa",
+        "https://github.com/alchaincyf/darwin-skill",
+        "https://github.com/sentient-agi/EvoSkill"
+      ],
+      "tags": [
+        "self-improvement",
+        "gepa",
+        "skills",
+        "evals",
+        "token-savings"
+      ]
+    }
+  ]
+}

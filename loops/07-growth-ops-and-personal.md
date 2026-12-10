@@ -1,0 +1,244 @@
+# Growth, Ops, Hardware & Wild Moonshots
+
+> Loops beyond standard CRUD: autonomous SEO, stackable deal radars, machine hygiene, 3D visual critique, and hardware firmware/PCB loops.
+
+**11 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+
+## Quick Index
+
+- [18-Hour Multi-Model UI 'Council' Hill-Climb Loop](#theo-ui-council-hillclimb) — Stop trusting one model's taste — run Claude + Codex + Gemini/Muse in a visual review-compare-iterate loop until every council member scores >=9/10.
+- [Overnight 3D / Three.js Visual Review-Compare-Return Loop](#threejs-overnight-visual-critique) — Leave a Neon swarm running 4 hours overnight taking screenshots of a 3D shader/scene, critiquing, and refining until ethereal.
+- [Brian Lovin's 'Cockroaches in the Walls' Machine & Agent Hygiene Audit](#brian-lovin-machine-hygiene-audit) — Clean stale worktrees/agent sessions, hunt suspicious background processes, and audit skills/MCPs for exposed credentials or rot.
+- [12 Autonomous AI SEO & Content Refresh Loops (seo-skills)](#illyism-autonomous-seo-growth-loops) — Connect your coding agent to Search Console & your repo for daily technical SEO, striking-distance blog refreshes, and CTR title optimization.
+- [Hourly Stackable Deal & Cashback Radar Loop](#hourly-deal-radar-stackable-discounts) — Mine 6 months of purchase emails for favorite brands, then monitor hourly across Rakuten, card offers, and promo codes.
+- [Physical Hardware Firmware Flash /goal Loop (J-Link)](#hardware-jlink-firmware-goal) — Write embedded firmware, flash it to a real board via J-Link, read hardware telemetry, and loop until the physical LED pattern matches.
+- [Anthropic × Diode Computers: Prompt-to-Manufactured Hardware Loop](#anthropic-diode-electronics-pcb) — Go from a short brief to schematics, PCB layout, BOM, firmware, and 3D enclosure that manufactures without manual schematic fixes.
+- [Self-Improving Quantitative / Alpha & Growth A/B Autoresearch](#atlas-trading-sharpe-autoresearch) — Apply Karpathy's keep-or-revert loop to rolling Sharpe ratio (trading) or landing-page conversion analytics.
+- [Proof-Grade Research-to-Public-Artifact & Competitor Delta Loops](#research-to-public-artifact-loop) — Turn bounded web/market research into claim-checked, source-mapped public artifacts with an explicit no-auto-post approval gate.
+- [Agent Cost Budget Watch & Mesh Health Loop](#cost-budget-and-mesh-health-loop) — Monitor runaway token spend, provider outages, and stuck agent fleets — turning quota chaos into crisp human decisions.
+- [Overnight Prompt/Skill Self-Optimization & Hallucination-Cut Loop](#self-improving-client-delivery-loop) — Replay failed delivery traces overnight to evolve skills, cut hallucinations, and shrink token spend.
+
+---
+
+<a id="theo-ui-council-hillclimb"></a>
+## 18-Hour Multi-Model UI 'Council' Hill-Climb Loop
+
+*Stop trusting one model's taste — run Claude + Codex + Gemini/Muse in a visual review-compare-iterate loop until every council member scores >=9/10.*
+
+- **Author / Source:** @theo (t3dotgg/tstack · ui-design-bench) — [https://www.youtube.com/watch?v=xq0eB8vxeqk](https://www.youtube.com/watch?v=xq0eB8vxeqk)
+- **Ambition:** `delusional` · **Runtimes:** `Multi-Model / Council`, `Claude Code`, `Codex`, `Neon Swarm` · **Discovery Channels:** `theo-t3`, `oss-forensics`
+
+```text
+/goal Overhaul this UI and keep iterating until the entire /council (3 flagship models from 3 different providers: Claude Opus + GPT Sol + Gemini Pro/Muse) scores >= 9/10 on visual hierarchy, craft, clarity, and non-cringe taste.
+
+Each round:
+1. Render the live UI and capture real screenshots across desktop & mobile viewports (plus side-by-side comparison against the previous best iteration so judges have relative anchors).
+2. Dispatch all 3 council delegates in parallel for independent ruthless visual critique.
+3. Synthesize consensus flaws, implement the next polish pass, and repeat until all three approve.
+```
+
+- **Verifier / Stop Signal:** Side-by-side rendered screenshots + >=9/10 consensus from 3 independent frontier providers.
+- **Observed Outcome / Receipts:** 18 hours across 5 models and 30+ review rounds in Theo's 'Agents Sucked At UI (Until Today)' — key insight: comparative side-by-side context dramatically sharpens model taste scores.
+- **Primary Links:** [receipt 1](https://github.com/t3dotgg/tstack/blob/main/skills/council/SKILL.md) · [receipt 2](https://github.com/t3dotgg/ui-design-bench)
+
+---
+
+<a id="threejs-overnight-visual-critique"></a>
+## Overnight 3D / Three.js Visual Review-Compare-Return Loop
+
+*Leave a Neon swarm running 4 hours overnight taking screenshots of a 3D shader/scene, critiquing, and refining until ethereal.*
+
+- **Author / Source:** @thtbee_ — [https://x.com/thtbee_/status/2125628756694106485](https://x.com/thtbee_/status/2125628756694106485)
+- **Ambition:** `delusional` · **Runtimes:** `Neon Swarm` · **Discovery Channels:** `x-grok`
+
+```text
+/goal Build and iteratively polish this interactive Three.js 3D scene/simulator overnight.
+Loop: edit shaders/lighting/physics/geometry → launch headless browser → capture multi-angle screenshots & FPS telemetry → critique lighting, atmosphere, and motion against reference aesthetics → refine and repeat for 4 hours.
+```
+
+- **Verifier / Stop Signal:** Rendered multi-angle screenshots + target frame rate telemetry.
+- **Observed Outcome / Receipts:** ~4 hours continuous overnight Neon swarm iteration (86% of 5h window) producing an atmospheric 3D ski simulator scene.
+
+---
+
+<a id="brian-lovin-machine-hygiene-audit"></a>
+## Brian Lovin's 'Cockroaches in the Walls' Machine & Agent Hygiene Audit
+
+*Clean stale worktrees/agent sessions, hunt suspicious background processes, and audit skills/MCPs for exposed credentials or rot.*
+
+- **Author / Source:** @brian_lovin (Brian Lovin) — [https://x.com/brian_lovin/status/2119464457935945758](https://x.com/brian_lovin/status/2119464457935945758)
+- **Ambition:** `everyday` · **Runtimes:** `Claude Code`, `Any Agent` · **Discovery Channels:** `readwise`
+
+```text
+Clean up stale agent sessions and coding worktrees on my machine. Scan my activity monitor / running processes for suspicious or forgotten background processes from apps or packages I installed once and no longer use. Audit any skills, MCPs, or agent instructions with exposed credentials or instructions >4 months old and list them for review/deletion.
+```
+
+- **Verifier / Stop Signal:** Itemized audit report before any destructive kill/delete + zero exposed plaintext secrets.
+- **Observed Outcome / Receipts:** Viral developer hygiene loop that surfaces forgotten daemons, leaked keys, and gigabytes of orphaned worktrees.
+
+---
+
+<a id="illyism-autonomous-seo-growth-loops"></a>
+## 12 Autonomous AI SEO & Content Refresh Loops (seo-skills)
+
+*Connect your coding agent to Search Console & your repo for daily technical SEO, striking-distance blog refreshes, and CTR title optimization.*
+
+- **Author / Source:** @illyism (Ilias Ism) — [https://x.com/illyism/status/2120418039963509183](https://x.com/illyism/status/2120418039963509183)
+- **Ambition:** `production` · **Runtimes:** `Claude Code`, `Codex`, `Cloud Routine` · **Discovery Channels:** `readwise`, `oss-forensics`
+
+```text
+# Install all 12 workflows:
+npx skills add Illyism/seo-skills
+
+# Core recurring loops:
+- /schedule daily `seo-autopilot`: technical crawl checks, keyword map, comparison pages & AI answer tracking
+- /schedule weekly `blog-refresher`: SERP gap analysis to push #8–#20 striking-distance pages into Top 3
+- /schedule weekly `seo-title-optimization`: CTR title & H1 rewrites grounded in real Search Console impression/click data
+```
+
+- **Verifier / Stop Signal:** Search Console CTR & ranking position deltas + clean static build & broken-link check.
+- **Observed Outcome / Receipts:** 740+ GitHub stars; replaces $2,000/mo 'AI SEO' retainers with transparent, repo-native agent loops.
+- **Primary Links:** [receipt 1](https://github.com/Illyism/seo-skills)
+
+---
+
+<a id="hourly-deal-radar-stackable-discounts"></a>
+## Hourly Stackable Deal & Cashback Radar Loop
+
+*Mine 6 months of purchase emails for favorite brands, then monitor hourly across Rakuten, card offers, and promo codes.*
+
+- **Author / Source:** @pejmanjohn (Pejman Pour-Moezzi) — [https://x.com/pejmanjohn/status/2124610060223709529](https://x.com/pejmanjohn/status/2124610060223709529)
+- **Ambition:** `everyday` · **Runtimes:** `Personal Agent`, `Cloud Routine`, `GrokBot / Muse` · **Discovery Channels:** `readwise`
+
+```text
+Review my email from the past 6 months to identify brands I've purchased from and my shopping preferences.
+
+Every hour through the sale window, monitor these brands for sales. Cross-reference Rakuten cash back, credit card offers, promo codes, and other stackable discounts to find the best effective prices.
+
+Alert me when unusually good, relevant deals go live. Target 2–5 high-quality alerts per day, prioritizing significant savings over routine promotions. Include the deal, effective discount, bonus offers, and purchase link. Avoid duplicates and unnecessary noise.
+```
+
+- **Verifier / Stop Signal:** Strict 2–5 alerts/day cap + deduplication log + verified effective stacked discount math.
+- **Observed Outcome / Receipts:** Clean blueprint for high-signal personal shopping/monitoring loops with built-in anti-spam constraints.
+
+---
+
+<a id="hardware-jlink-firmware-goal"></a>
+## Physical Hardware Firmware Flash /goal Loop (J-Link)
+
+*Write embedded firmware, flash it to a real board via J-Link, read hardware telemetry, and loop until the physical LED pattern matches.*
+
+- **Author / Source:** @EitanRevach — [https://x.com/EitanRevach/status/2064135652288217093](https://x.com/EitanRevach/status/2064135652288217093)
+- **Ambition:** `moonshot` · **Runtimes:** `Claude Code` · **Discovery Channels:** `existing-directory`, `x-grok`
+
+```text
+/goal the onboard LED blinks in the specified pattern — write the C firmware, compile, flash to the board via J-Link debugger, verify register/pin output, and iterate until confirmed.
+```
+
+- **Verifier / Stop Signal:** J-Link debugger telemetry / physical pin verification matching the exact blink cadence.
+- **Observed Outcome / Receipts:** Proves `/goal` loops extend beyond pure software to any physical system with a programmatic feedback sensor.
+
+---
+
+<a id="anthropic-diode-electronics-pcb"></a>
+## Anthropic × Diode Computers: Prompt-to-Manufactured Hardware Loop
+
+*Go from a short brief to schematics, PCB layout, BOM, firmware, and 3D enclosure that manufactures without manual schematic fixes.*
+
+- **Author / Source:** Anthropic & Diode Computers — [https://www.anthropic.com/research](https://www.anthropic.com/research)
+- **Ambition:** `moonshot` · **Runtimes:** `Claude Code`, `Autonomous Harness` · **Discovery Channels:** `anthropic`
+
+```text
+Design a complete manufacturable hardware device (e.g., USB speakerphone or voice-assistant hub):
+1. Generate schematics, component BOM (in-stock parts), PCB layout, firmware, and mechanical enclosure.
+2. Run automated ERC/DRC electrical & design-rule checks, power-budget verification, and firmware compile checks in a loop until zero violations remain.
+```
+
+- **Verifier / Stop Signal:** Zero ERC/DRC violations + manufacturable Gerber/BOM validation + physical prototype bring-up.
+- **Observed Outcome / Receipts:** Manufactured working prototypes (USB speakerphone, voice hub, virtual pet) with zero manual schematic corrections.
+
+---
+
+<a id="atlas-trading-sharpe-autoresearch"></a>
+## Self-Improving Quantitative / Alpha & Growth A/B Autoresearch
+
+*Apply Karpathy's keep-or-revert loop to rolling Sharpe ratio (trading) or landing-page conversion analytics.*
+
+- **Author / Source:** chrisworsey55/atlas-gic · Agent-Analytics/autoresearch-growth — [https://github.com/chrisworsey55/atlas-gic](https://github.com/chrisworsey55/atlas-gic)
+- **Ambition:** `moonshot` · **Runtimes:** `Autoresearch`, `Claude Code` · **Discovery Channels:** `existing-directory`, `oss-forensics`
+
+```text
+Domain-adapted keep-or-revert loop:
+1. Lock the backtest / analytics evaluation harness (strict out-of-sample split to prevent overfitting).
+2. Mutate one hypothesis per cycle (strategy parameter, prompt, or landing-page positioning variant).
+3. Evaluate against the locked metric (rolling out-of-sample Sharpe or measured conversion lift).
+4. Keep only statistically significant wins; log every discarded trial to prevent re-testing dead ends.
+```
+
+- **Verifier / Stop Signal:** Out-of-sample backtest / measured A/B analytics snapshot + statistical confidence gate.
+- **Observed Outcome / Receipts:** atlas-gic (2,471★) for portfolio/strategy agents; AgonAlpha achieved 17 SPECTACULAR WorldQuant BRAIN submissions (Sharpe up to 3.48); autoresearch-growth adapts the loop to conversion optimization.
+- **Primary Links:** [receipt 1](https://github.com/chrisworsey55/atlas-gic) · [receipt 2](https://github.com/Agent-Analytics/autoresearch-growth) · [receipt 3](https://github.com/AutoResearch-Factory/AgonAlpha)
+
+---
+
+<a id="research-to-public-artifact-loop"></a>
+## Proof-Grade Research-to-Public-Artifact & Competitor Delta Loops
+
+*Turn bounded web/market research into claim-checked, source-mapped public artifacts with an explicit no-auto-post approval gate.*
+
+- **Author / Source:** mrsarac/awesome-agentic-loops — [https://github.com/mrsarac/awesome-agentic-loops](https://github.com/mrsarac/awesome-agentic-loops)
+- **Ambition:** `production` · **Runtimes:** `Claude Code`, `Codex`, `Any Agent` · **Discovery Channels:** `existing-directory`
+
+```text
+Bounded Research-to-Artifact / Competitor Delta Loop:
+1. Scan bounded sources and separate concrete deltas (pricing, launches, API changes, receipts) from noise.
+2. Map every claim directly to a primary URL or verified artifact; strip unsupported assertions.
+3. Produce a publish-ready draft + structured receipt file.
+4. HARD STOP before any external posting — require explicit human approval to publish.
+```
+
+- **Verifier / Stop Signal:** Every claim linked to a primary source + zero unapproved external writes + structured receipt.
+- **Observed Outcome / Receipts:** Proof-oriented operating loops (AAL-LOOP-009 & AAL-LOOP-011) from Agentic Loop Atlas.
+
+---
+
+<a id="cost-budget-and-mesh-health-loop"></a>
+## Agent Cost Budget Watch & Mesh Health Loop
+
+*Monitor runaway token spend, provider outages, and stuck agent fleets — turning quota chaos into crisp human decisions.*
+
+- **Author / Source:** mrsarac/awesome-agentic-loops — [https://github.com/mrsarac/awesome-agentic-loops](https://github.com/mrsarac/awesome-agentic-loops)
+- **Ambition:** `production` · **Runtimes:** `Claude Code`, `Codex`, `Cloud Routine` · **Discovery Channels:** `existing-directory`
+
+```text
+/schedule every 6h audit active agent sessions, token spend velocity vs daily budget, provider error rates, and stalled workers:
+1. Flag any loop exceeding its token cap or repeating identical failures >2 times.
+2. Verify role boundaries and lock freshness across running agents.
+3. Emit a compact health receipt with recommended pause/resume/model-switch actions (never auto-kill active human sessions).
+```
+
+- **Verifier / Stop Signal:** Structured health receipt with spend velocity, stalled worker list, and concrete actions.
+- **Observed Outcome / Receipts:** Prevents '$1.3M token bill' runaway disasters by giving multi-agent fleets a continuous cost & liveness governor.
+
+---
+
+<a id="self-improving-client-delivery-loop"></a>
+## Overnight Prompt/Skill Self-Optimization & Hallucination-Cut Loop
+
+*Replay failed delivery traces overnight to evolve skills, cut hallucinations, and shrink token spend.*
+
+- **Author / Source:** @4rblaber · alchaincyf/darwin-skill · gepa-ai/gepa — [https://x.com/4rblaber/status/2130658359116197994](https://x.com/4rblaber/status/2130658359116197994)
+- **Ambition:** `production` · **Runtimes:** `Autoresearch`, `Claude Code` · **Discovery Channels:** `x-grok`, `existing-directory`
+
+```text
+Overnight skill evolution loop (GEPA / Darwin-skill pattern):
+1. Collect execution traces and grading failures from today's agent runs.
+2. Reflect on the exact root cause of each hallucination or wasted tool call.
+3. Propose a minimal edit to the skill/prompt, evaluate against a regression benchmark of real past tasks, and keep the edit ONLY if accuracy rises or token cost drops with equal accuracy.
+```
+
+- **Verifier / Stop Signal:** Held-out task regression benchmark measuring accuracy, hallucination score, and token count.
+- **Observed Outcome / Receipts:** Practitioners report cutting hallucination scores sharply (e.g., 0.31 → 0.04) and trimming token bills by ~2/3; backed by ICLR 2026 Oral GEPA reflective prompt evolution.
+- **Primary Links:** [receipt 1](https://github.com/gepa-ai/gepa) · [receipt 2](https://github.com/alchaincyf/darwin-skill) · [receipt 3](https://github.com/sentient-agi/EvoSkill)
+
+---

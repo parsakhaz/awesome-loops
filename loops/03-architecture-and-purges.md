@@ -1,0 +1,275 @@
+# Architecture, Simplification & Codebase Purges
+
+> Ruthless codebase diets: Thanos-snap test purges, whole-repo rewrites (nanolize), dead-code/comment ratchets, and implicit state-machine extraction.
+
+**13 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+
+## Quick Index
+
+- [Find All Implicit State Machines in My App](#implicit-state-machines-one-liner) — The legendary 9-word prompt that exposes hidden boolean soup and triggers entire bug-killing releases.
+- [Explicit State-Machine Transition Table & Concurrency Bug Loop](#expanded-state-machine-audit-fix) — Document every explicit/implicit state machine, find reachable invalid states under retries & concurrency, and fix with regression tests.
+- [Implicit State Machines → Explicit + TLA+ Verification](#state-machines-tla-plus) — Turn messy app state into explicit state machines and mathematically model-check them with TLA+.
+- [Thanos Snap — Multi-Pass Swarm Test-Suite Purge (-43% to -55% Tests)](#theo-thanos-snap-test-purge) — Fan out 165+ parallel subagents with a strict rubric + over-cut security reviewers + AST deletion to delete 424k LOC of low-signal tests.
+- [Nanolize — Rewrite a Whole Repository Into Half the Tokens](#nanolize-whole-repo-rewrite) — Don't trim — rewrite an entire repo from scratch into a minimal nano version while proving every selected behavior passes.
+- [Bug-History Retrospective: 'Start Over to Obviate All Bugs'](#post-mortem-start-over-architecture) — Feed the last week of bugfixes to a frontier model and ask what architectural shift eliminates the entire bug class.
+- [Comment Triage, ADR Extraction & Ratchet-Delete Loop](#matt-pocock-comment-ratchet-delete) — Classify every comment (Tautology / Excuse / Stale / Decision Record), delete junk, turn excuses into issues, and add a lint ratchet.
+- [Delete Everything Not Pulling Its Weight](#pontus-dead-weight-purge) — Purge dead code, unused dependencies, finished feature flags, and duplicate helpers with a clean before/after report.
+- [Cut Branches & LOC by 2–4x With Discriminated Unions](#gabriel-vibecode-2x4x-loc-cut) — Make a vibecoded repo comprehensible to AI again by collapsing branches into strict types and discriminated unions.
+- [/untangle-codebase — Strip Leaky Abstractions & Wrappers](#untangle-codebase-skill) — Systematically unwind copy-paste drift, temporary workarounds, and useless pass-through wrappers.
+- [Fewer, Deeper Modules & Smaller Interfaces (Ousterhout Loop)](#fewer-deeper-modules) — Collapse shallow wrappers, validate data once at the boundary, inline one-off helpers, and strip defensive try/catch noise.
+- [De-Sloppify Pass (Post-Agent Diff Polish)](#de-sloppify-pass) — Strip debug statements, dead branches, and awkward names from an agent-written diff in <=4 bounded turns.
+- [Proof-First Legacy Code & Obsolete Test Purge](#emanuele-deep-test-legacy-purge) — Fan out subagents to prove code and tests are genuinely obsolete before deleting, while fixing real bugs instead of hiding them.
+
+---
+
+<a id="implicit-state-machines-one-liner"></a>
+## Find All Implicit State Machines in My App
+
+*The legendary 9-word prompt that exposes hidden boolean soup and triggers entire bug-killing releases.*
+
+- **Author / Source:** @steveruizok (Steve Ruiz, tldraw) — [https://x.com/steveruizok/status/2116552016218710389](https://x.com/steveruizok/status/2116552016218710389)
+- **Ambition:** `delusional` · **Runtimes:** `Any Agent`, `Claude Code`, `Neon Swarm`, `Codex` · **Discovery Channels:** `readwise`, `x-grok`
+
+```text
+Find all of the implicit state machines in my app.
+```
+
+- **Verifier / Stop Signal:** Inventory of every boolean-flag/effect-driven implicit state machine with impossible-state examples.
+- **Observed Outcome / Receipts:** Went massively viral across X; spawned an entire family of formal state-machine, TLA+, and semantic-model prompts (see @trevin, @elianiva_, @infinterenders).
+
+---
+
+<a id="expanded-state-machine-audit-fix"></a>
+## Explicit State-Machine Transition Table & Concurrency Bug Loop
+
+*Document every explicit/implicit state machine, find reachable invalid states under retries & concurrency, and fix with regression tests.*
+
+- **Author / Source:** @trevin (Trevin Chow) — [https://x.com/trevin/status/2118690987153186845](https://x.com/trevin/status/2118690987153186845)
+- **Ambition:** `production` · **Runtimes:** `Claude Code`, `Neon Swarm`, `Codex` · **Discovery Channels:** `readwise`, `x-grok`
+
+```text
+Find the app's explicit and implicit state machines and document their states, invariants, and transition tables in one file. Identify invalid states or transitions the code can actually reach, with evidence, including through retries and concurrency. Prioritize confirmed bugs by impact, group related fixes into issues, then fix them with regression tests and keep the document updated.
+```
+
+- **Verifier / Stop Signal:** Single living state-machine spec file + reproduction evidence + regression tests for every confirmed invalid transition.
+- **Observed Outcome / Receipts:** 2,669 likes, 4,450 bookmarks, 118k+ views; users immediately surfaced deep concurrency & retry bugs in 30 minutes.
+
+---
+
+<a id="state-machines-tla-plus"></a>
+## Implicit State Machines → Explicit + TLA+ Verification
+
+*Turn messy app state into explicit state machines and mathematically model-check them with TLA+.*
+
+- **Author / Source:** @elianiva_ — [https://x.com/elianiva_/status/2123796526434767197](https://x.com/elianiva_/status/2123796526434767197)
+- **Ambition:** `delusional` · **Runtimes:** `Claude Code`, `Neon Swarm`, `Codex` · **Discovery Channels:** `readwise`
+
+```text
+Find all implicit state machines in this codebase, make them explicit discriminated unions / transition tables, write TLA+ specifications for the critical ones, run TLC to verify invariants and deadlock-freedom, and fix every counterexample until TLC passes with zero errors.
+```
+
+- **Verifier / Stop Signal:** TLC model checker passing with zero invariant violations or deadlocks + unit tests matching the spec.
+- **Observed Outcome / Receipts:** Turns subtle distributed/UI state bugs into mechanically proven invariants.
+
+---
+
+<a id="theo-thanos-snap-test-purge"></a>
+## Thanos Snap — Multi-Pass Swarm Test-Suite Purge (-43% to -55% Tests)
+
+*Fan out 165+ parallel subagents with a strict rubric + over-cut security reviewers + AST deletion to delete 424k LOC of low-signal tests.*
+
+- **Author / Source:** @theo (pingdotgg/t3code) — [https://github.com/pingdotgg/t3code/pull/49319](https://github.com/pingdotgg/t3code/pull/49319)
+- **Ambition:** `delusional` · **Runtimes:** `Neon Swarm`, `Claude Code`, `Multi-Model` · **Discovery Channels:** `theo-t3`, `oss-forensics`
+
+```text
+Audit every test file in the repo against a strict signal rubric:
+- DELETE: tests verifying things TypeScript types already guarantee, trivial wrappers, mock-call mirrors, copy/styling assertions, real-timer flakes, and duplicate table rows.
+- KEEP: orchestration & event-sourcing correctness, protocol translation, auth/permission/secret boundaries, persistence/migrations, git/worktree safety, and documented perf/budget guards.
+
+Execution:
+1. Inventory all test files with baseline timings; fan out parallel batches of cheap fast subagents to vote on deletions (tie-break disagreements with a 3rd vote).
+2. Run a dedicated over-cut review pass on security, auth, migration, and data-loss cuts to restore any sole guards.
+3. Apply deletions programmatically via AST (never by hand), clean up dead test-only exports with `knip`, and verify typecheck + lint + test suite wall-clock speedup.
+4. Put a Thanos snap GIF in the PR description.
+```
+
+- **Verifier / Stop Signal:** Full test suite + typecheck + knip pass + over-cut security audit + measured CI wall-clock speedup.
+- **Observed Outcome / Receipts:** Run twice on pingdotgg/t3code: PR #22557 deleted 11,081 tests (-258,735 LOC, -59% summed test time) in <2h; PR #49319 deleted 20,900 tests (-423,992 LOC, -46% wall time) using 165 parallel batches + 25 over-cut reviewers restoring 87 sole guards.
+- **Primary Links:** [receipt 1](https://github.com/pingdotgg/t3code/pull/22557) · [receipt 2](https://github.com/pingdotgg/t3code/pull/49319) · [receipt 3](https://www.youtube.com/watch?v=DkNUoPbqdQ4)
+
+---
+
+<a id="nanolize-whole-repo-rewrite"></a>
+## Nanolize — Rewrite a Whole Repository Into Half the Tokens
+
+*Don't trim — rewrite an entire repo from scratch into a minimal nano version while proving every selected behavior passes.*
+
+- **Author / Source:** @yukangchen_ (NVIDIA Labs · NVlabs/nanolize) — [https://github.com/NVlabs/nanolize](https://github.com/NVlabs/nanolize)
+- **Ambition:** `moonshot` · **Runtimes:** `Claude Code`, `Codex`, `Neon Swarm` · **Discovery Channels:** `readwise`, `oss-forensics`
+
+```text
+# Install & run NVlabs/nanolize via your coding agent:
+uv tool install --python 3.12 git+https://github.com/NVlabs/nanolize.git
+claude plugin marketplace add https://github.com/NVlabs/nanolize.git
+claude plugin install nanolize@nanolize
+
+# Loop contract:
+Select the exact behaviors of this repository to preserve, build a behavioral verification suite against the original repo, rewrite the codebase from scratch into a nano implementation (~50% fewer tokens), and iterate until every behavior check passes.
+```
+
+- **Verifier / Stop Signal:** Automated behavioral equivalence checks against the original repository + token count reduction (~50%).
+- **Observed Outcome / Receipts:** Open-sourced by NVIDIA Labs; demonstrated on React, llama.cpp, and detectron2 across Python, C/C++, Rust, Go, JS, and TS with all behavior checks passing.
+- **Primary Links:** [receipt 1](https://github.com/NVlabs/nanolize) · [receipt 2](https://x.com/yukangchen_/status/2129951507969892583)
+
+---
+
+<a id="post-mortem-start-over-architecture"></a>
+## Bug-History Retrospective: 'Start Over to Obviate All Bugs'
+
+*Feed the last week of bugfixes to a frontier model and ask what architectural shift eliminates the entire bug class.*
+
+- **Author / Source:** @steveruizok (Steve Ruiz, tldraw) — [https://x.com/steveruizok/status/2124233664326467953](https://x.com/steveruizok/status/2124233664326467953)
+- **Ambition:** `production` · **Runtimes:** `Any Agent`, `Claude Code`, `Neon Swarm` · **Discovery Channels:** `readwise`
+
+```text
+Look at the last week of bugfixes (git log + closed PRs/issues). If we were to start this project over from scratch, what architecture decisions or feature adjustments would totally obviate those problems?
+```
+
+- **Verifier / Stop Signal:** Root-cause mapping from concrete historical bug commits to structural simplifications.
+- **Observed Outcome / Receipts:** Immediately exposed a hidden feature assumption (durable offline changes for guest editors) responsible for a huge cluster of correctness bugs.
+
+---
+
+<a id="matt-pocock-comment-ratchet-delete"></a>
+## Comment Triage, ADR Extraction & Ratchet-Delete Loop
+
+*Classify every comment (Tautology / Excuse / Stale / Decision Record), delete junk, turn excuses into issues, and add a lint ratchet.*
+
+- **Author / Source:** @mattpocockuk (Matt Pocock) — [https://x.com/mattpocockuk/status/2123798388227403983](https://x.com/mattpocockuk/status/2123798388227403983)
+- **Ambition:** `production` · **Runtimes:** `Claude Code`, `Codex`, `Any Agent` · **Discovery Channels:** `readwise`
+
+```text
+Take a look at every code comment in <my codebase | this section of the code>.
+Categorise each comment as:
+- Tautology: simply repeats what is already visible from the code
+- Excuse: allows the agent to get away with a hacky implementation, which then propagates
+- Stale: references code or implementation information that is no longer relevant
+- Decision Record: documents an important, non-obvious decision about the code
+
+For each comment, take this action:
+- Tautology/Stale: delete the comment
+- Excuse: delete the comment and file an issue to fix the hacky implementation
+- Decision Record: move it into an ADR
+
+Once this is done:
+- Create a lint rule banning comments for this section (using a ratchet approach)
+- Create a /delete-comment skill in this repository so we can repeat this process later
+- Estimate how many lines of code we'll shed by deleting all comments.
+```
+
+- **Verifier / Stop Signal:** Lint ratchet rule in CI + generated ADRs + filed hack issues + reusable `/delete-comment` skill.
+- **Observed Outcome / Receipts:** Stops agents from hiding hacks behind apologetic comments while preserving real architectural context in ADRs.
+
+---
+
+<a id="pontus-dead-weight-purge"></a>
+## Delete Everything Not Pulling Its Weight
+
+*Purge dead code, unused dependencies, finished feature flags, and duplicate helpers with a clean before/after report.*
+
+- **Author / Source:** @pontusab (Pontus Abrahamsson) — [https://x.com/pontusab/status/2129602086052761849](https://x.com/pontusab/status/2129602086052761849)
+- **Ambition:** `everyday` · **Runtimes:** `Any Agent`, `Claude Code`, `Codex`, `Neon Swarm` · **Discovery Channels:** `x-grok`
+
+```text
+Delete everything in this codebase that isn't pulling its weight (dead code, unused dependencies, finished feature flags, duplicate helpers) without changing behavior, then show me the before/after.
+```
+
+- **Verifier / Stop Signal:** All tests, typecheck, and production build pass; before/after LOC & dependency diff table.
+- **Observed Outcome / Receipts:** 1,883 likes, 2,345 bookmarks, 153k+ views on X.
+
+---
+
+<a id="gabriel-vibecode-2x4x-loc-cut"></a>
+## Cut Branches & LOC by 2–4x With Discriminated Unions
+
+*Make a vibecoded repo comprehensible to AI again by collapsing branches into strict types and discriminated unions.*
+
+- **Author / Source:** @gabriel1 — [https://x.com/gabriel1/status/2129588890600423774](https://x.com/gabriel1/status/2129588890600423774)
+- **Ambition:** `production` · **Runtimes:** `Claude Code`, `Any Agent` · **Discovery Channels:** `readwise`
+
+```text
+Question every single big-picture abstraction, and ruthlessly cut the number of branches and LOC by 2-4x. Enforce extreme simplicity, strictly typed code, discriminated unions, and strict AI linting rules. Verify all existing behavior still passes.
+```
+
+- **Verifier / Stop Signal:** Strict typecheck + lint + test suite green + 2–4× LOC/branch reduction report.
+- **Observed Outcome / Receipts:** Restores agent comprehension speed and bug-finding accuracy on fast-grown AI codebases.
+
+---
+
+<a id="untangle-codebase-skill"></a>
+## /untangle-codebase — Strip Leaky Abstractions & Wrappers
+
+*Systematically unwind copy-paste drift, temporary workarounds, and useless pass-through wrappers.*
+
+- **Author / Source:** @mazeincoding (caldoai/skills) — [https://x.com/mazeincoding/status/2118378945557004477](https://x.com/mazeincoding/status/2118378945557004477)
+- **Ambition:** `production` · **Runtimes:** `Claude Code`, `Codex` · **Discovery Channels:** `readwise`, `oss-forensics`
+
+```text
+Run /untangle-codebase (or audit this module): hunt down leaky abstractions, copy-pasted logic, temporary workarounds that became permanent, and useless pass-through wrappers. Collapse each one cleanly while keeping all tests green.
+```
+
+- **Verifier / Stop Signal:** Test suite + typecheck green with cleaner dependency graph.
+- **Observed Outcome / Receipts:** Published as an installable skill in github.com/caldoai/skills.
+
+---
+
+<a id="fewer-deeper-modules"></a>
+## Fewer, Deeper Modules & Smaller Interfaces (Ousterhout Loop)
+
+*Collapse shallow wrappers, validate data once at the boundary, inline one-off helpers, and strip defensive try/catch noise.*
+
+- **Author / Source:** @Voxyz_ai — [https://x.com/search?q=%22Fewer%2C%20deeper%20modules%2C%20smaller%20interfaces%22](https://x.com/search?q=%22Fewer%2C%20deeper%20modules%2C%20smaller%20interfaces%22)
+- **Ambition:** `production` · **Runtimes:** `Any Agent`, `Claude Code`, `Codex` · **Discovery Channels:** `x-grok`
+
+```text
+Refactor this module following one rule: Fewer, deeper modules, smaller interfaces. Check/parse data once where it enters the boundary, then just use the typed value everywhere inside. Write one-off logic right where it's used instead of splitting it into a premature helper function. Skip defensive try/catch blocks wherever invariants already hold.
+```
+
+- **Verifier / Stop Signal:** Tests + typecheck pass with significantly fewer exported symbols and shallower call stacks.
+- **Observed Outcome / Receipts:** High-engagement architectural cleanup rule producing dramatic LOC drops.
+
+---
+
+<a id="de-sloppify-pass"></a>
+## De-Sloppify Pass (Post-Agent Diff Polish)
+
+*Strip debug statements, dead branches, and awkward names from an agent-written diff in <=4 bounded turns.*
+
+- **Author / Source:** loops.elorm.xyz · serenakeyitan/awesome-agent-loops — [https://loops.elorm.xyz/loops](https://loops.elorm.xyz/loops)
+- **Ambition:** `everyday` · **Runtimes:** `Claude Code`, `Codex`, `Cursor` · **Discovery Channels:** `existing-directory`
+
+```text
+/goal the recent diff is clean and convention-aligned — review git diff against main for debug code, dead branches, unnecessary casts, and bad names; fix with minimal edits until `npm run lint && npm test` passes; stop after 4 turns.
+```
+
+- **Verifier / Stop Signal:** `npm run lint && npm test` exits 0 + minimal focused diff.
+- **Observed Outcome / Receipts:** Second most-copied loop across the loops.elorm.xyz catalog.
+
+---
+
+<a id="emanuele-deep-test-legacy-purge"></a>
+## Proof-First Legacy Code & Obsolete Test Purge
+
+*Fan out subagents to prove code and tests are genuinely obsolete before deleting, while fixing real bugs instead of hiding them.*
+
+- **Author / Source:** @emanueledpt — [https://x.com/emanueledpt/status/2111457244311347691](https://x.com/emanueledpt/status/2111457244311347691)
+- **Ambition:** `production` · **Runtimes:** `Claude Code`, `Codex` · **Discovery Channels:** `x-grok`
+
+```text
+Run a deep test audit to find unused legacy code, using subagents where helpful. Prove code and tests are obsolete before removing them; fix genuine bugs instead of hiding failures. Preserve meaningful coverage, run relevant checks, and report changes and remaining blockers.
+```
+
+- **Verifier / Stop Signal:** Reference proofs of obsoleteness + green checks + preserved meaningful coverage.
+- **Observed Outcome / Receipts:** 1,812 bookmarks on X; massive cleanup achieved for ~5% of a weekly token limit.
+
+---

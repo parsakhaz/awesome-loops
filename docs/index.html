@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Awesome Loops — Ambitious Kick-Off-and-Walk-Away AI Loops</title>
+<meta name="description" content="Curated, receipt-backed directory of ambitious AI loops: Gemini 4 Neon swarms, Claude Code /goal & /loop, Codex, Ralph, Karpathy autoresearch, delusional mega-prompts, and real company/OSS receipts." />
+<style>
+  :root {
+    --bg: #080a0f;
+    --bg-elev: #0f131c;
+    --bg-card: #121724;
+    --bg-code: #0b0e16;
+    --border: #1f2738;
+    --border-hover: #354363;
+    --text: #ebf0fa;
+    --muted: #93a0b8;
+    --dim: #65738e;
+    --accent: #7c9cff;
+    --accent-2: #4ee1b3;
+    --delusional: #f472b6;
+    --moonshot: #a78bfa;
+    --production: #4ee1b3;
+    --everyday: #60a5fa;
+    --warn: #f5b963;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: radial-gradient(1200px 600px at 15% -10%, rgba(124,156,255,0.12), transparent 60%),
+                radial-gradient(900px 500px at 85% -5%, rgba(78,225,179,0.08), transparent 55%),
+                var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 28px 20px 80px; }
+
+  /* Header */
+  header {
+    display: flex; flex-direction: column; gap: 14px;
+    padding-bottom: 24px; border-bottom: 1px solid var(--border);
+  }
+  .top-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .logo {
+    width: 34px; height: 34px; border-radius: 9px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    display: grid; place-items: center; font-weight: 800; color: #07090f; font-size: 16px;
+  }
+  h1 { margin: 0; font-size: 28px; letter-spacing: -0.02em; }
+  .nav-links { display: flex; gap: 10px; flex-wrap: wrap; font-size: 13px; }
+  .nav-links a {
+    padding: 6px 11px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--bg-elev); color: var(--text); font-weight: 500;
+  }
+  .nav-links a:hover { border-color: var(--accent); text-decoration: none; }
+  .hero-sub { color: var(--muted); font-size: 15.5px; max-width: 820px; margin: 0; }
+  .stats-bar { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+  .stats-bar strong { color: var(--text); font-weight: 700; }
+
+  /* Controls */
+  .controls {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(8, 10, 15, 0.88);
+    backdrop-filter: blur(12px);
+    padding: 16px 0 14px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+  .search-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .search-wrap { position: relative; flex: 1; min-width: 240px; }
+  .search-wrap input {
+    width: 100%; padding: 11px 42px 11px 14px;
+    background: var(--bg-elev); color: var(--text);
+    border: 1px solid var(--border); border-radius: 10px;
+    font-size: 14.5px; outline: none;
+  }
+  .search-wrap input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(124,156,255,0.16); }
+  .kbd {
+    position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+    font-size: 11px; color: var(--dim); border: 1px solid var(--border);
+    padding: 2px 6px; border-radius: 5px; font-family: ui-monospace, monospace;
+  }
+  select.filter-select {
+    padding: 10px 12px; background: var(--bg-elev); color: var(--text);
+    border: 1px solid var(--border); border-radius: 10px; font-size: 13.5px; outline: none;
+  }
+  select.filter-select:focus { border-color: var(--accent); }
+  .btn-reset {
+    padding: 10px 13px; background: transparent; color: var(--muted);
+    border: 1px solid var(--border); border-radius: 10px; font-size: 13px; cursor: pointer;
+  }
+  .btn-reset:hover { color: var(--text); border-color: var(--border-hover); }
+
+  .chips { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 11px; align-items: center; }
+  .chip-label { font-size: 11.5px; color: var(--dim); text-transform: uppercase; letter-spacing: .07em; margin-right: 2px; }
+  .chip {
+    padding: 5px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 500;
+    background: var(--bg-elev); color: var(--muted); border: 1px solid var(--border);
+    cursor: pointer; transition: all .12s ease;
+  }
+  .chip:hover { color: var(--text); border-color: var(--border-hover); }
+  .chip.active { background: rgba(124,156,255,0.16); color: #fff; border-color: var(--accent); }
+  .result-meta {
+    display: flex; justify-content: space-between; align-items: center;
+    margin: 0 0 14px; font-size: 13px; color: var(--muted);
+  }
+
+  /* Grid & Cards */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 16px; }
+  @media (max-width: 440px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 11px;
+    transition: border-color .15s ease, transform .15s ease;
+  }
+  .card:hover { border-color: var(--border-hover); }
+  .card-top { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
+  .badges { display: flex; gap: 6px; flex-wrap: wrap; }
+  .badge {
+    font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px;
+    text-transform: uppercase; letter-spacing: .04em; border: 1px solid transparent;
+  }
+  .badge.delusional { color: var(--delusional); background: rgba(244,114,182,0.12); border-color: rgba(244,114,182,0.3); }
+  .badge.moonshot { color: var(--moonshot); background: rgba(167,139,250,0.12); border-color: rgba(167,139,250,0.3); }
+  .badge.production { color: var(--production); background: rgba(78,225,179,0.11); border-color: rgba(78,225,179,0.28); }
+  .badge.everyday { color: var(--everyday); background: rgba(96,165,250,0.12); border-color: rgba(96,165,250,0.28); }
+  .badge.cat { color: var(--muted); background: var(--bg-elev); border-color: var(--border); text-transform: none; letter-spacing: 0; font-weight: 500; }
+
+  .card h2 { margin: 0; font-size: 17px; line-height: 1.3; letter-spacing: -0.01em; }
+  .tagline { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+  .prompt-box {
+    position: relative; background: var(--bg-code); border: 1px solid var(--border);
+    border-radius: 10px; padding: 12px 13px;
+  }
+  .prompt-box pre {
+    margin: 0; white-space: pre-wrap; word-break: break-word;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12px; line-height: 1.5; color: #dbe6ff;
+    max-height: 175px; overflow-y: auto;
+  }
+  .prompt-box.expanded pre { max-height: none; }
+  .prompt-actions {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    margin-bottom: 8px; padding-bottom: 7px; border-bottom: 1px solid #181f2e;
+  }
+  .prompt-lbl { font-size: 11px; color: var(--dim); text-transform: uppercase; letter-spacing: .07em; font-weight: 600; }
+  .btn-row { display: flex; gap: 6px; }
+  .btn-sm {
+    padding: 4px 9px; font-size: 11.5px; font-weight: 600; border-radius: 7px;
+    border: 1px solid var(--border); background: var(--bg-elev); color: var(--text); cursor: pointer;
+  }
+  .btn-sm:hover { border-color: var(--accent); }
+  .btn-sm.copied { border-color: var(--accent-2); color: var(--accent-2); }
+
+  .detail-block { font-size: 12.8px; color: var(--muted); display: flex; flex-direction: column; gap: 5px; }
+  .detail-block strong { color: #d6dff2; font-weight: 600; }
+
+  .card-foot {
+    margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+    font-size: 12px; color: var(--dim);
+  }
+  .runtimes { display: flex; gap: 5px; flex-wrap: wrap; }
+  .rt {
+    font-size: 11px; padding: 2px 7px; border-radius: 6px;
+    background: #171e2f; color: #b8c7e4; border: 1px solid #24304a;
+  }
+  .links { display: flex; gap: 10px; align-items: center; }
+  .empty { text-align: center; padding: 60px 20px; color: var(--muted); grid-column: 1 / -1; }
+  footer {
+    margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    font-size: 13px; color: var(--dim);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="top-row">
+      <div class="brand">
+        <div class="logo">∞</div>
+        <h1>Awesome Loops</h1>
+      </div>
+      <nav class="nav-links">
+        <a href="https://github.com/parsakhaz/awesome-loops">GitHub Repo</a>
+        <a href="https://github.com/parsakhaz/awesome-loops/blob/main/theo/README.md">Theo &amp; T3 Loops</a>
+        <a href="https://github.com/parsakhaz/awesome-loops/blob/main/companies/anthropic.md">Anthropic Canon</a>
+        <a href="https://github.com/parsakhaz/awesome-loops/blob/main/companies/industry-and-oss.md">Industry &amp; OSS</a>
+        <a href="https://github.com/parsakhaz/awesome-loops/blob/main/METHODOLOGY.md">Methodology</a>
+      </nav>
+    </div>
+    <p class="hero-sub">
+      Curated, receipt-backed directory of ambitious kick-off-and-walk-away AI loops — Gemini 4 Neon swarms, Claude Code <code>/goal</code> &amp; <code>/loop</code>, Codex, Ralph, Karpathy autoresearch, and "delusional" mega-prompts.
+    </p>
+    <div class="stats-bar" id="statsBar">Loading catalog…</div>
+  </header>
+
+  <div class="controls">
+    <div class="search-row">
+      <div class="search-wrap">
+        <input id="q" type="search" placeholder="Search prompts, authors, outcomes, tags (e.g. NBR, Thanos, dwarf planet, TLA+, Stripe)…" autocomplete="off" />
+        <span class="kbd">/</span>
+      </div>
+      <select id="ambitionSelect" class="filter-select" aria-label="Filter by ambition">
+        <option value="">All Ambition Tiers</option>
+        <option value="delusional">Delusional</option>
+        <option value="moonshot">Moonshot</option>
+        <option value="production">Production</option>
+        <option value="everyday">Everyday</option>
+      </select>
+      <select id="channelSelect" class="filter-select" aria-label="Filter by discovery channel">
+        <option value="">All Sources / Channels</option>
+        <option value="readwise">Readwise Seed</option>
+        <option value="theo-t3">Theo &amp; T3 Code</option>
+        <option value="anthropic">Anthropic Research</option>
+        <option value="company-blog">Company Eng Blogs</option>
+        <option value="oss-forensics">OSS Repo Forensics</option>
+        <option value="x-grok">X / Grok Sweeps</option>
+        <option value="existing-directory">Existing Directories</option>
+      </select>
+      <select id="runtimeSelect" class="filter-select" aria-label="Filter by runtime">
+        <option value="">All Runtimes</option>
+      </select>
+      <button class="btn-reset" id="resetBtn" type="button">Reset</button>
+    </div>
+    <div class="chips" id="catChips"></div>
+  </div>
+
+  <div class="result-meta">
+    <span id="countLabel"></span>
+    <span>Click <strong>Copy</strong> on any loop to grab the exact prompt</span>
+  </div>
+
+  <main class="grid" id="grid"></main>
+
+  <footer>
+    <span>Built by <a href="https://github.com/parsakhaz">parsakhaz</a> · Verified from primary X threads, GitHub PRs, YouTube transcripts, and company engineering blogs.</span>
+    <span><a href="./catalog.json">catalog.json</a> · <a href="https://github.com/parsakhaz/awesome-loops/blob/main/CONTRIBUTING.md">Submit a Loop</a></span>
+  </footer>
+</div>
+
+<script>
+const state = {
+  data: null,
+  q: "",
+  category: "",
+  ambition: "",
+  channel: "",
+  runtime: "",
+};
+
+const CAT_SHORT = {
+  "01-delusional-mega-prompts": "Delusional Prompts",
+  "02-performance-swarms": "Performance Swarms",
+  "03-architecture-and-purges": "Architecture & Purges",
+  "04-verification-and-security": "Verification & Security",
+  "05-autoresearch-and-science": "Autoresearch & Science",
+  "06-shipping-and-ci-loops": "Shipping & CI Loops",
+  "07-growth-ops-and-personal": "Growth, Ops & Wild",
+};
+
+function esc(s) {
+  return String(s ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+async function copyText(text, btn) {
+  try {
+    await navigator.clipboard.writeText(text);
+    const orig = btn.textContent;
+    btn.textContent = "Copied!";
+    btn.classList.add("copied");
+    setTimeout(() => { btn.textContent = orig; btn.classList.remove("copied"); }, 1500);
+  } catch {
+    btn.textContent = "Copy failed";
+  }
+}
+
+function renderChips() {
+  const host = document.getElementById("catChips");
+  const counts = {};
+  for (const l of state.data.loops) counts[l.category] = (counts[l.category] || 0) + 1;
+  host.innerHTML = `<span class="chip-label">Category</span>` +
+    `<button class="chip ${state.category === "" ? "active" : ""}" data-cat="">All (${state.data.loops.length})</button>` +
+    state.data.categories.map(c =>
+      `<button class="chip ${state.category === c.id ? "active" : ""}" data-cat="${esc(c.id)}">${esc(CAT_SHORT[c.id] || c.title)} (${counts[c.id] || 0})</button>`
+    ).join("");
+  host.querySelectorAll(".chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.category = btn.dataset.cat;
+      renderChips();
+      renderGrid();
+    });
+  });
+}
+
+function populateRuntimes() {
+  const set = new Set();
+  for (const l of state.data.loops) for (const r of l.runtimes) set.add(r);
+  const sel = document.getElementById("runtimeSelect");
+  [...set].sort().forEach(r => {
+    const o = document.createElement("option");
+    o.value = r; o.textContent = r;
+    sel.appendChild(o);
+  });
+}
+
+function matches(l) {
+  if (state.category && l.category !== state.category) return false;
+  if (state.ambition && l.ambition !== state.ambition) return false;
+  if (state.channel && !(l.channels || []).includes(state.channel)) return false;
+  if (state.runtime && !(l.runtimes || []).includes(state.runtime)) return false;
+  if (state.q) {
+    const hay = [l.title, l.tagline, l.prompt, l.author, l.outcome, l.verifier, ...(l.tags || []), ...(l.runtimes || [])].join(" ").toLowerCase();
+    for (const tok of state.q.toLowerCase().split(/\s+/).filter(Boolean)) {
+      if (!hay.includes(tok)) return false;
+    }
+  }
+  return true;
+}
+
+function renderGrid() {
+  const items = state.data.loops.filter(matches);
+  document.getElementById("countLabel").textContent = `Showing ${items.length} of ${state.data.loops.length} loops`;
+  const grid = document.getElementById("grid");
+  if (!items.length) {
+    grid.innerHTML = `<div class="empty">No loops match those filters. Try clearing a filter or broadening your search.</div>`;
+    return;
+  }
+  grid.innerHTML = items.map(l => {
+    const isLong = l.prompt.length > 360 || l.prompt.split("\n").length > 6;
+    const receipts = (l.receipts || []).slice(0, 2).map((u, idx) =>
+      `<a href="${esc(u)}" target="_blank" rel="noopener">Receipt ${idx + 1}</a>`
+    ).join("");
+    return `
+      <article class="card" id="${esc(l.id)}">
+        <div class="card-top">
+          <div class="badges">
+            <span class="badge ${esc(l.ambition)}">${esc(l.ambition)}</span>
+            <span class="badge cat">${esc(CAT_SHORT[l.category] || l.category)}</span>
+          </div>
+        </div>
+        <h2>${esc(l.title)}</h2>
+        <p class="tagline">${esc(l.tagline)}</p>
+        <div class="prompt-box" data-box="${esc(l.id)}">
+          <div class="prompt-actions">
+            <span class="prompt-lbl">Prompt / Contract</span>
+            <div class="btn-row">
+              ${isLong ? `<button class="btn-sm toggle-btn" type="button">Expand</button>` : ""}
+              <button class="btn-sm copy-btn" type="button" data-id="${esc(l.id)}">Copy</button>
+            </div>
+          </div>
+          <pre>${esc(l.prompt)}</pre>
+        </div>
+        <div class="detail-block">
+          <div><strong>Verifier:</strong> ${esc(l.verifier)}</div>
+          <div><strong>Outcome:</strong> ${esc(l.outcome)}</div>
+        </div>
+        <div class="card-foot">
+          <div class="runtimes">${l.runtimes.slice(0, 3).map(r => `<span class="rt">${esc(r)}</span>`).join("")}</div>
+          <div class="links">
+            <span>${esc(l.author)}</span>
+            <a href="${esc(l.source_url)}" target="_blank" rel="noopener">Source ↗</a>
+            ${receipts}
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  const byId = Object.fromEntries(items.map(l => [l.id, l]));
+  grid.querySelectorAll(".copy-btn").forEach(btn => {
+    btn.addEventListener("click", () => copyText(byId[btn.dataset.id].prompt, btn));
+  });
+  grid.querySelectorAll(".toggle-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const box = btn.closest(".prompt-box");
+      const expanded = box.classList.toggle("expanded");
+      btn.textContent = expanded ? "Collapse" : "Expand";
+    });
+  });
+}
+
+async function boot() {
+  const resp = await fetch("./catalog.json");
+  state.data = await resp.json();
+  const delCount = state.data.loops.filter(l => l.ambition === "delusional" || l.ambition === "moonshot").length;
+  document.getElementById("statsBar").innerHTML =
+    `<span><strong>${state.data.total_loops}</strong> curated loops</span>` +
+    `<span><strong>${delCount}</strong> delusional &amp; moonshot runs</span>` +
+    `<span><strong>${state.data.categories.length}</strong> categories</span>` +
+    `<span>Updated <strong>${esc(state.data.updated_at)}</strong></span>`;
+  populateRuntimes();
+  renderChips();
+  renderGrid();
+}
+
+document.getElementById("q").addEventListener("input", e => { state.q = e.target.value; renderGrid(); });
+document.getElementById("ambitionSelect").addEventListener("change", e => { state.ambition = e.target.value; renderGrid(); });
+document.getElementById("channelSelect").addEventListener("change", e => { state.channel = e.target.value; renderGrid(); });
+document.getElementById("runtimeSelect").addEventListener("change", e => { state.runtime = e.target.value; renderGrid(); });
+document.getElementById("resetBtn").addEventListener("click", () => {
+  state.q = ""; state.category = ""; state.ambition = ""; state.channel = ""; state.runtime = "";
+  document.getElementById("q").value = "";
+  document.getElementById("ambitionSelect").value = "";
+  document.getElementById("channelSelect").value = "";
+  document.getElementById("runtimeSelect").value = "";
+  renderChips();
+  renderGrid();
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "/" && document.activeElement.tagName !== "INPUT") {
+    e.preventDefault();
+    document.getElementById("q").focus();
+  }
+});
+
+boot().catch(err => {
+  document.getElementById("grid").innerHTML = `<div class="empty">Failed to load catalog.json: ${esc(err)}</div>`;
+});
+</script>
+</body>
+</html>
