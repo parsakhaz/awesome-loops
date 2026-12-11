@@ -1146,6 +1146,52 @@ claude --plugin-dir ../Agon --dangerously-skip-permissions --effort medium
         "tags": ["autoresearch", "prompt-economy", "claude-code", "multi-agent", "ai-scientist"]
     },
 
+    {
+        "id": "autosr-research-state-mcts",
+        "title": "AutoSR — Symbolic Regression by Searching Research States",
+        "tagline": "Proposer and reviewer agents grow an MCTS tree of research states; it recovered three cp3-bench equations that 12 published SR systems missed.",
+        "category": "05-autoresearch-and-science",
+        "ambition": "high",
+        "runtimes": ["Claude Code"],
+        "channels": ["oss-forensics"],
+        "author": "AutoResearch-Factory (Zhang, Sun et al.)",
+        "source_url": "https://github.com/AutoResearch-Factory/AutoSR",
+        "prompt": """# From a problem workspace that holds problem.md:
+claude --plugin-dir /path/to/AutoSR/agonsr --dangerously-skip-permissions
+
+/llm-mcts 10 problem.md
+# Resume: /llm-mcts 10 problem.md --resume runs/llm-mcts_YYMMDD_HHMM""",
+        "verifier": "A separate ansatz-reviewer reruns key calculations and writes a <review score=\"X\"> block; mcts.py uses that score to pick the next branch.",
+        "outcome": "Exactly recovered three cp3-bench equations (C3g, C5f, C6c) that none of 12 published SR systems solved, with MSE down to 1e-19 to 1e-32. Also exact on six LSR-Transform problems.",
+        "receipts": [
+            "https://arxiv.org/abs/2608.16876",
+            "https://autosr.app"
+        ],
+        "tags": ["symbolic-regression", "mcts", "proposer-reviewer", "claude-code", "autoresearch"]
+    },
+    {
+        "id": "agonalpha-adversarial-alpha-mcts",
+        "title": "AgonAlpha — Alpha Discovery with an Adversarial Reviewer",
+        "tagline": "A proposer builds alpha candidates, a fresh-context reviewer reruns the evaluation and can veto them, and MCTS spends the budget across lineages.",
+        "category": "05-autoresearch-and-science",
+        "ambition": "high",
+        "runtimes": ["Claude Code"],
+        "channels": ["oss-forensics"],
+        "author": "AutoResearch-Factory (Ye, Sun et al.)",
+        "source_url": "https://github.com/AutoResearch-Factory/AgonAlpha",
+        "prompt": """# In the AgonAlpha repo, after you fill settings.toml and references/evaluator.md:
+claude --plugin-dir .
+
+/alpha-mcts 1
+# Replace 1 with the number of candidate pipelines to complete.""",
+        "verifier": "The alpha reviewer checks the report and its evidence, reruns the user-supplied evaluator when needed, and assigns the verified Fitness that the scheduler uses.",
+        "outcome": "On WorldQuant BRAIN, 17 of 60 submissions from 5 users and 6 model backends reached the SPECTACULAR tier; best Fitness 9.50, Sharpe 3.48.",
+        "receipts": [
+            "https://arxiv.org/abs/2608.11250"
+        ],
+        "tags": ["alpha-mining", "quant", "adversarial-review", "mcts", "claude-code"]
+    },
+
     # =========================================================================
     # 06 — SHIPPING, CI & DAILY ENGINEERING LOOPS
     # =========================================================================
