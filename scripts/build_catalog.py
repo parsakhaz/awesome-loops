@@ -1120,6 +1120,32 @@ Each turn: inspect objdiff register/instruction mismatches, adjust C source stru
         "tags": ["cryptography", "bitcoin", "zk", "anti-goodhart", "autoresearch"]
     },
 
+    {
+        "id": "agon-prompt-economy-research-loop",
+        "title": "Agon — Prompt-Economy Research Loops from Topic to Experiment",
+        "tagline": "18 reusable roles take a one-line topic through idea, proposal and experiment; the longest run went 30 days unattended.",
+        "category": "05-autoresearch-and-science",
+        "ambition": "moonshot",
+        "runtimes": ["Claude Code"],
+        "channels": ["oss-forensics"],
+        "author": "AutoResearch-Factory (Sun et al.)",
+        "source_url": "https://github.com/AutoResearch-Factory/Agon",
+        "prompt": """# From agon-artifacts/, with Agon/ next to it:
+claude --plugin-dir ../Agon --dangerously-skip-permissions --effort medium
+
+/deep-lit-tick Exhaustively survey the literature on <topic>, and write the result to topics/mmdd-<slug>-landscape.md.
+/idea-tick <topic-slug> <topic> is becoming important. Brainstorm several research ideas.
+/proposal-tick <idea-1> <idea-2> <idea-3> Generate proposals for these ideas.
+/experiment-tick <slug> Start the experiment.""",
+        "verifier": "Each stage is a generate-and-review loop: scientist, coder, auditor and reviewer roles hand off through files on disk, and the next stage starts only after review.",
+        "outcome": "Smallest prompt footprint among cross-disciplinary autoresearch systems (18 roles, 230.6 KiB). Ran in 10+ research fields without code changes; the longest run went 30 days unattended.",
+        "receipts": [
+            "https://arxiv.org/abs/2606.24177",
+            "https://haizhaoyang.github.io/research/autoresearch.html"
+        ],
+        "tags": ["autoresearch", "prompt-economy", "claude-code", "multi-agent", "ai-scientist"]
+    },
+
     # =========================================================================
     # 06 — SHIPPING, CI & DAILY ENGINEERING LOOPS
     # =========================================================================

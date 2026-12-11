@@ -2,7 +2,7 @@
 
 > Karpathy keep-or-revert loops, frontier physics & astronomy discovery prompts, multi-GPU lab swarms, and Lean math proving.
 
-**28 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**29 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -16,6 +16,7 @@
 - [Game Decompilation Byte-Perfect Matching Loop](#game-decompilation-byte-match) — Decompile C/C++ functions in a loop until the compiled assembly matches the original ROM's exact bytes (SHA-256).
 - [Anthropic: 16 Parallel Claudes Building a 100k-LOC C Compiler](#anthropic-16-claude-c-compiler) — 16 agents in isolated Docker containers sharing a Git repo, using GCC as an oracle to compile Linux 6.9 and Doom.
 - [Cryptography, Bitcoin SHRINCS & Anti-Goodhart ZK Loops](#bitcoin-shrincs-and-zk-loops) — Harness-owned keep/revert decisions optimizing cryptographic & ZK proof circuits with byte-identical proof verification.
+- [Agon — Prompt-Economy Research Loops from Topic to Experiment](#agon-prompt-economy-research-loop) — 18 reusable roles take a one-line topic through idea, proposal and experiment; the longest run went 30 days unattended.
 - [Overnight Model Behavior / Steering Adapter Autoresearch](#auto-steering-adapter-overnight) — Build a tiny 1.9 MB runtime steering adapter overnight that shifts refusal behavior while keeping normal traffic bit-identical.
 - [Scientific Swarms: Vesuvius Scroll Ink & Airloom Genetic Aircraft](#vesuvius-and-airloom-scientific-swarms) — Combine genetic/evolutionary simulation loops with headless coding agents reading traces to break scientific bottlenecks.
 - [Stanford Meta-Harness: 10M-Token Raw-Trace Outer Optimization Loop](#stanford-meta-harness-raw-trace-loop) — Give an outer-loop coding agent filesystem access to raw harness source code + full execution traces (not scalar summaries) to bridge up to a 6× performance gap on the exact same model.
@@ -230,6 +231,30 @@ Multi-agent cryptographic optimization loop:
 
 - **Verifier / Stop Signal:** External harness verifying cryptographic proof validity + cycle/byte efficiency.
 - **Observed Outcome / Receipts:** 8-hour multi-agent ZK runs and public Bitcoin SHRINCS efficiency challenges demonstrating harness-enforced anti-Goodhart loops.
+
+---
+
+<a id="agon-prompt-economy-research-loop"></a>
+## Agon — Prompt-Economy Research Loops from Topic to Experiment
+
+*18 reusable roles take a one-line topic through idea, proposal and experiment; the longest run went 30 days unattended.*
+
+- **Author / Source:** AutoResearch-Factory (Sun et al.) — [https://github.com/AutoResearch-Factory/Agon](https://github.com/AutoResearch-Factory/Agon)
+- **Ambition:** `moonshot` · **Runtimes:** `Claude Code` · **Discovery Channels:** `oss-forensics`
+
+```text
+# From agon-artifacts/, with Agon/ next to it:
+claude --plugin-dir ../Agon --dangerously-skip-permissions --effort medium
+
+/deep-lit-tick Exhaustively survey the literature on <topic>, and write the result to topics/mmdd-<slug>-landscape.md.
+/idea-tick <topic-slug> <topic> is becoming important. Brainstorm several research ideas.
+/proposal-tick <idea-1> <idea-2> <idea-3> Generate proposals for these ideas.
+/experiment-tick <slug> Start the experiment.
+```
+
+- **Verifier / Stop Signal:** Each stage is a generate-and-review loop: scientist, coder, auditor and reviewer roles hand off through files on disk, and the next stage starts only after review.
+- **Observed Outcome / Receipts:** Smallest prompt footprint among cross-disciplinary autoresearch systems (18 roles, 230.6 KiB). Ran in 10+ research fields without code changes; the longest run went 30 days unattended.
+- **Primary Links:** [receipt 1](https://arxiv.org/abs/2606.24177) · [receipt 2](https://haizhaoyang.github.io/research/autoresearch.html)
 
 ---
 
