@@ -1161,7 +1161,7 @@ claude --plugin-dir /path/to/AutoSR/agonsr --dangerously-skip-permissions
 
 /llm-mcts 10 problem.md
 # Resume: /llm-mcts 10 problem.md --resume runs/llm-mcts_YYMMDD_HHMM""",
-        "verifier": "A separate ansatz-reviewer reruns key calculations and writes a <review score=\"X\"> block; mcts.py uses that score to pick the next branch.",
+        "verifier": "A separate ansatz-reviewer reruns key calculations and writes a `<review score=\"X\">` block; mcts.py uses that score to pick the next branch.",
         "outcome": "Exactly recovered three cp3-bench equations (C3g, C5f, C6c) that none of 12 published SR systems solved, with MSE down to 1e-19 to 1e-32. Also exact on six LSR-Transform problems.",
         "receipts": [
             "https://arxiv.org/abs/2608.16876",
