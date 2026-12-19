@@ -2,7 +2,7 @@
 
 > High-leverage, single-shot or multi-hour audit prompts that challenge every assumption, recover formal semantics, and push models to do things that feel impossible.
 
-**14 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**15 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -20,6 +20,7 @@
 - [Scrap & Implement the Elegant Solution (+ Grill & Diff-Proof)](#boris-scrap-and-implement-elegant): Three high-leverage follow-up prompts popularized by Claude Code's creators to turn working drafts into pristine code.
 - [Theo's Boldness Suffix & Psychosis-Check Calibration](#theo-bold-recommendations-suffix): Push models past timid incrementalism, while asking them to push back if an idea is truly unhinged.
 - [1000× Your Game: Blind-Judge Footage-Comparison Gauntlet Loop](#mattshumer-1000x-game-gauntlet-loop): Orchestrate GPT-6.3 Astra Persistent Codex sub-agents with visual playtesting, real web footage baselines, an independent blind judge, and per-subcomponent gauntlet fan-out ("make me cry happy tears").
+- [Cinematic City (`cinematic-blender-shots` Skill): 21-Agent Pure-Code 8K Photoreal Blender Loop](#cinematic-city-21-agent-8k-blender-code-loop): 'Measure, do not guess. Then look at actual pixels, not previews.' 21 Claude agents wrote 100% procedural Blender code (zero downloaded assets) to render 10 seconds of 8K Midtown Manhattan on a fanless MacBook Air.
 
 ---
 
@@ -423,5 +424,29 @@ your job is to orchestrate codex (gpt-6.3 astra) agents to 1000x this game, in a
 - **Verifier / Stop Signal:** Visual-understanding encoder playtesting + side-by-side comparison against real web gameplay footage + independent blind judge repeating per game subcomponent until ours beats the reference.
 - **Observed Outcome / Receipts:** 1,427 likes & 2,733 bookmarks within hours on X (Dec 13, 2026); Palmer Luckey replied (1,224 likes) confirming he runs a near-identical loop seeded with the entire public body of work by John Carmack.
 - **Primary Links:** [receipt 1](https://x.com/mattshumer_/status/2132208873868292126) · [receipt 2](https://x.com/PalmerLuckey/status/2132238789695402457)
+
+---
+
+<a id="cinematic-city-21-agent-8k-blender-code-loop"></a>
+## Cinematic City (`cinematic-blender-shots` Skill): 21-Agent Pure-Code 8K Photoreal Blender Loop
+
+*'Measure, do not guess. Then look at actual pixels, not previews.' 21 Claude agents wrote 100% procedural Blender code (zero downloaded assets) to render 10 seconds of 8K Midtown Manhattan on a fanless MacBook Air.*
+
+- **Author / Source:** Prithvi (`Prithvi-Web/cinematic-city-blender`) · [https://github.com/Prithvi-Web/cinematic-city-blender](https://github.com/Prithvi-Web/cinematic-city-blender)
+- **Ambition:** `delusional` · **Runtimes:** `Claude Code`, `Multi-Agent Swarm` · **Discovery Channels:** `github-dork`
+
+```text
+# Cinematic Blender Shots Loop (from Prithvi-Web/cinematic-city-blender/skill/cinematic-blender-shots/SKILL.md)
+# Core rule: "Measure, do not guess. Then look at actual pixels, not previews."
+
+1. Numerical Calibration First (Matchmove Before Geometry): Before placing a single building or prop, run the matchmove scripts (`lens.py`, `level.py`, `sun.py`, `solve.py`, `track.py`) to lock real camera focal length, horizon tilt, sun azimuth/elevation, and metric scale.
+2. Pure-Code Procedural World Assembly: Fan out specialized agents to author every architectural facade, vehicle, pedestrian, pigeon, street furniture, and steam plume in Python Blender scripts (zero downloaded models, zero stock textures, zero kitbash packs).
+3. Pixel-Verification Hill-Climb: Render fast draft frames via `look_test.sh` (e.g., 1600-2560px stills or 16-sample camera-move strips), inspect the actual rendered Cycles pixels visually for floating geometry, lighting leaks, or scale breaks, fix the generating code, and re-render until photoreal.
+4. Safe Unattended Full Render: Only after stills and draft motion pass pixel review, launch the overnight 4K/8K Cycles render queue with thermal-safe settings and per-frame resume checkpoints.
+```
+
+- **Verifier / Stop Signal:** Numerical camera/lens/sun matchmove scripts + repeated Cycles pixel renders (`look_test.sh`) inspected directly before committing to the overnight 8K render queue.
+- **Observed Outcome / Receipts:** 396 GitHub stars (Dec 16, 2026); 21 Claude Opus 5.5 agents (~6.7M tokens, 17.5h unattended 8K Cycles rendering on a fanless MacBook Air) produced a 10-second true-8K 24fps Midtown Manhattan film (7.5M triangles, 1,311 people, 150 vehicles, 0 downloaded assets, 1.2 GB `.blend` scene) plus a reusable `cinematic-blender-shots` Claude Code skill and 15-chapter failure/success guide.
+- **Primary Links:** [receipt 1](https://github.com/Prithvi-Web/cinematic-city-blender) · [receipt 2](https://github.com/Prithvi-Web/cinematic-city-blender/blob/main/skill/cinematic-blender-shots/SKILL.md)
 
 ---

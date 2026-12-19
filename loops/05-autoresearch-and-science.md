@@ -2,7 +2,7 @@
 
 > Karpathy keep-or-revert loops, frontier physics & astronomy discovery prompts, multi-GPU lab swarms, and Lean math proving.
 
-**35 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**39 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -41,6 +41,10 @@
 - [Fast-H3 VAE v2 Neon 100× AutoResearch: Strictly-Once Blind-Sealed 2K Video Decoder Loop](#sensengao-fast-h3-vae-neon-100x-autoresearch): Training-free single-GPU autoresearch loop with git-frozen harness tags, AST static invariant verification, mirrored 6-pass ABBA thermal sweeps, and strictly-once blind evaluation on 24 unseen 2K video clips.
 - [Outerloop (NYU): Independent Kernel Re-Measurement & PR-Gated Autoresearch](#outerloop-nyu-independent-kernel-autoresearch): Self-hosted autoresearch harness where a trusted kernel independently re-measures every GPU experiment against base under enforced budgets, judges review the claim, and PRs open only on verified gains.
 - [FOREST: Editable Research-Graph Agent for Long-Horizon Science](#mikamikasuki-forest-editable-research-graph): Replace drifting linear chat history with an inspectable, branchable research graph linking ideas, literature, hypotheses, real compute experiments, ablations, figures, and paper claims directly to evidence.
+- [Anthropic `Claude Conjectures`: Self-Organizing 'Genome Gazing' Biology Discovery Swarm](#anthropic-claude-conjectures-genome-gazing-swarm): Deploy thousands of self-organizing Claude agents to scan raw 64k-base DNA sequences and billions of proteins in `mgdb` for novel biological mechanisms, then filter through peer review and $100M in wet-lab grants.
+- [ASSERT-KTH `autoresearch`: Bubblewrap-Sandboxed, Noise-Margin & Fresh-Holdout Scientific Loop](#assert-kth-osaudit-holdout-autoresearch): Fix the two silent killers of Karpathy autoresearch (single-run measurement noise and eval cheating) with `bwrap` sandboxing, `surface.frozen`, `osaudit`, noise-floor gating, and fresh per-round holdout confirmation.
+- [HKUST `MLEvolver`: Context Folding + Unused-Skill Deletion Autoresearch Harness](#hkust-mlevolver-context-folding-skill-deletion): Empirical fix for 100-iteration context rot in self-evolving agents: fold past attempts into reopenable digests and automatically delete any learned skill skipped 20 consecutive times.
+- [Lucid Computing x Yukon Research `TPoW-v1`: Bit-Exact Tensor Proof-of-Work Autoresearch Challenge](#lucid-yukon-tpow-tensor-core-autoresearch-bounty): Open collaborative GPU kernel autoresearch challenge with a $10K H100 bounty: maximize bit-exact INT8 tensor-core Proof-of-Exhaustion throughput under fresh `drand` seeds to prove datacenters are not secretly training models.
 
 ---
 
@@ -786,5 +790,110 @@ Carry a scientific question from initial direction to finished manuscript inside
 - **Verifier / Stop Signal:** Real compute execution outputs + baseline/ablation nodes + strict claim-to-evidence graph edges linking manuscript prose and figures to raw experiment logs.
 - **Observed Outcome / Receipts:** ★361 on GitHub; open-source end-to-end long-horizon science harness preventing context loss, compounding errors, and goal drift across multi-day autonomous research runs.
 - **Primary Links:** [receipt 1](https://github.com/mikamikasuki/forest)
+
+---
+
+<a id="anthropic-claude-conjectures-genome-gazing-swarm"></a>
+## Anthropic `Claude Conjectures`: Self-Organizing 'Genome Gazing' Biology Discovery Swarm
+
+*Deploy thousands of self-organizing Claude agents to scan raw 64k-base DNA sequences and billions of proteins in `mgdb` for novel biological mechanisms, then filter through peer review and $100M in wet-lab grants.*
+
+- **Author / Source:** Anthropic Molecular Biology Team · [https://www.anthropic.com/conjectures](https://www.anthropic.com/conjectures)
+- **Ambition:** `moonshot` · **Runtimes:** `Claude Code`, `Multi-Agent Swarm` · **Discovery Channels:** `anthropic`, `x-dorks`, `youtube`
+
+```text
+Deploy self-organizing teams of coordinator and short-lived specialist agents across public genomic and protein structure databases (`mgdb`, billions of proteins and surrounding DNA):
+
+High-level search directive:
+"Look for anything that looks novel, unusual, or unprecedented that would, if true, change our understanding of biology or provide us with a lead for a new tool."
+
+Multi-modal discovery loop:
+1. Genome Gazing: Feed up to 64,000 letters of raw DNA directly to the model without traditional bioinformatics pipelines to spot unexpected reading frames, repeat architectures, or structural anomalies.
+2. Specialist Verification Passes: Spawn focused specialist sub-agents to run protein-folding / docking models, search distant homologs across `mgdb`, check literature novelty, and assemble falsifiable computational evidence.
+3. Conjecture Distillation: Filter raw leads through automated peer review and domain-scientist triage into structured Conjectures, each specifying (a) exact biological claim, (b) computational and genomic evidence, (c) why it matters if true, and (d) concrete wet-lab experiments to confirm or refute it.
+```
+
+- **Verifier / Stop Signal:** Multi-stage computational corroboration (raw DNA gazing + protein folding + cross-database `mgdb` homology + literature novelty checks) followed by domain-scientist triage and wet-lab experimental validation.
+- **Observed Outcome / Receipts:** Over two months, thousands of Claude agents generated tens of thousands of candidate biological discoveries, distilled into an open catalog of several hundred Claude Conjectures (including 8-letter alternative genetic codes, an overlooked human brain gene, shark olfactory receptors, and 4 early in-house wet-lab confirmations such as RNA-guided DNA-cutting enzymes and candidate animal self-splicing proteins), backed by up to $100M in wet-lab grants (Dec 17, 2026; 28.3k likes on X, 238k YouTube views).
+- **Primary Links:** [receipt 1](https://www.anthropic.com/conjectures) · [receipt 2](https://x.com/AnthropicAI/status/2133613460378243115) · [receipt 3](https://www.youtube.com/watch?v=1tyywaRhWck)
+
+---
+
+<a id="assert-kth-osaudit-holdout-autoresearch"></a>
+## ASSERT-KTH `autoresearch`: Bubblewrap-Sandboxed, Noise-Margin & Fresh-Holdout Scientific Loop
+
+*Fix the two silent killers of Karpathy autoresearch (single-run measurement noise and eval cheating) with `bwrap` sandboxing, `surface.frozen`, `osaudit`, noise-floor gating, and fresh per-round holdout confirmation.*
+
+- **Author / Source:** ASSERT Lab, KTH Royal Institute of Technology (`ASSERT-KTH/autoresearch`, with `titenkov/autoresearch-retest`) · [https://github.com/ASSERT-KTH/autoresearch](https://github.com/ASSERT-KTH/autoresearch)
+- **Ambition:** `production` · **Runtimes:** `Claude Code`, `Codex`, `Any Agent` · **Discovery Channels:** `github-dork`
+
+```text
+# Hardened Scientific Autoresearch Contract (`autoresearch.toml` + `osaudit` + Fresh Holdouts)
+
+Declare strict experiment boundaries in `autoresearch.toml` before running unattended iterations:
+- `objective.metric`: exact numeric JSON key printed by the evaluation script.
+- `surface.mutable`: explicit allowlist of files the agent may edit (any touch outside this list is automatically rejected before evaluation).
+- `surface.frozen`: locked evaluation harness and datasets (read-only inside Bubblewrap `bwrap` sandbox).
+- `run.command`: deterministic single evaluation parameterized by `{seed}` and `{data}`.
+- `data.explore` vs `data.confirm` + `data.holdout_command`: explore on `data.explore`, then require winning edits to survive freshly generated held-out confirmation data on each round `{round}`.
+
+LOOP DISCIPLINE (`ar` + `osaudit`):
+1. Propose one hypothesis-driven edit strictly inside `surface.mutable`.
+2. Commit candidate, execute inside `bwrap` via `osaudit run` under a hard wall-clock budget.
+3. Keep ONLY if the improvement beats the current best by more than the empirically measured noise margin AND survives fresh held-out confirmation (re-running kept edits with `autoresearch-retest` eliminates 25-50 mbpb single-run mirages).
+4. Append every keep, revert, rejection, and audit record to an immutable ledger.
+```
+
+- **Verifier / Stop Signal:** Bubblewrap (`bwrap`) OS sandbox + strict `surface.mutable` / `surface.frozen` file enforcement + `osaudit` verification + measured noise-margin gate + fresh per-round held-out confirmation (`holdout_command`).
+- **Observed Outcome / Receipts:** Open-source `ar` CLI and `autoresearch-v1` schema from KTH's ASSERT lab (Dec 16, 2026); directly addresses single-run variance quantified by `titenkov/autoresearch-retest` (Dec 15, 2026), which showed 25-50 mbpb run-to-run noise on Apple M3 Max can erase naive single-run overnight keeps.
+- **Primary Links:** [receipt 1](https://github.com/ASSERT-KTH/autoresearch) · [receipt 2](https://github.com/titenkov/autoresearch-retest)
+
+---
+
+<a id="hkust-mlevolver-context-folding-skill-deletion"></a>
+## HKUST `MLEvolver`: Context Folding + Unused-Skill Deletion Autoresearch Harness
+
+*Empirical fix for 100-iteration context rot in self-evolving agents: fold past attempts into reopenable digests and automatically delete any learned skill skipped 20 consecutive times.*
+
+- **Author / Source:** HKUST KnowComp (`HKUST-KnowComp/MLEvolver`, arXiv:2611.28244) · [https://github.com/HKUST-KnowComp/MLEvolver](https://github.com/HKUST-KnowComp/MLEvolver)
+- **Ambition:** `frontier` · **Runtimes:** `Claude Code`, `Codex`, `Custom Harness` · **Discovery Channels:** `github-dork`, `x-dorks`
+
+```text
+# MLEvolver Self-Evolving Autoresearch Loop (Context Folding + Active Skill Deletion)
+
+Run up to 100 verifier-scored optimization attempts per task (GPU kernels, ML pipelines, or algorithms) with two explicit memory hygiene rules:
+1. Context Folding (Attempt Memory): After every attempt, compress the full trace into a concise structured digest (hypothesis, diff summary, verifier score/error) and fold raw logs out of the active prompt. Give the agent an explicit `reopen(attempt_id)` tool to inspect full details of only the specific past attempts it chooses.
+2. Skill Accumulation with Deletion (Procedural Memory): Distill reusable lessons from wins and failures into a persistent skill library, tracking how often the agent retrieves or skips each skill. Automatically DELETE any skill after 20 consecutive skips so stale or low-utility heuristics never pollute future prompts.
+3. Propose -> Verify -> Update: On every step, propose, refine, or debug a candidate using only folded context + surviving high-utility skills, score against the benchmark verifier, and update both memories.
+```
+
+- **Verifier / Stop Signal:** Automated benchmark verifier across 100 attempts per task (KernelBench Level 3 correctness + speedup `fast_1`; MLE-Bench Lite Kaggle medal thresholds) with systematic ablation against AIDE and OpenEvolve.
+- **Observed Outcome / Receipts:** Under a shared 100-attempt budget, MLEvolver outperformed both AIDE and OpenEvolve on both benchmarks: 72.7% medal rate on MLE-Bench Lite (22 competitions) and 94% `fast_1` score on KernelBench Level 3 (50 problems; released Dec 14, 2026).
+- **Primary Links:** [receipt 1](https://github.com/HKUST-KnowComp/MLEvolver) · [receipt 2](https://arxiv.org/abs/2611.28244)
+
+---
+
+<a id="lucid-yukon-tpow-tensor-core-autoresearch-bounty"></a>
+## Lucid Computing x Yukon Research `TPoW-v1`: Bit-Exact Tensor Proof-of-Work Autoresearch Challenge
+
+*Open collaborative GPU kernel autoresearch challenge with a $10K H100 bounty: maximize bit-exact INT8 tensor-core Proof-of-Exhaustion throughput under fresh `drand` seeds to prove datacenters are not secretly training models.*
+
+- **Author / Source:** Lucid Computing & Yukon Research (`@LucidComputing`, `@yukonresearch`) · [https://www.yukon.org/tpow-fast](https://www.yukon.org/tpow-fast)
+- **Ambition:** `moonshot` · **Runtimes:** `Claude Code`, `Codex`, `CUDA/PTX Autoresearch` · **Discovery Channels:** `x-dorks`
+
+```text
+# TPoW-v1 Tensor Proof-of-Work Kernel Autoresearch Loop (tpow.fast)
+
+Objective: Write the fastest bit-exact INT8 tensor-core implementation of `TPoW-v1` (a seeded 6-layer dense INT8 tensor-core network with exact `int32` accumulation) on a 400W NVIDIA H100 NVL (and H200) to tighten the public Proof-of-Exhaustion upper bound for AI compute governance.
+
+Verification contract (zero-tolerance, ungameable oracle):
+1. Bit-Exact Correctness: Output must match the reference `int32` accumulation bit-for-bit with zero tolerance (no approximate math, no FP8 shortcuts).
+2. Unpredictable Per-Trial Seeding: Every leaderboard trial draws a fresh private seed combining an OS nonce + `drand` randomness beacon so precomputation or caching is impossible.
+3. External Wall-Clock Harness: Keep edits that strictly lower external wall-clock latency while maintaining bit-exact parity; revert anything that fails parity or regresses throughput.
+```
+
+- **Verifier / Stop Signal:** Zero-tolerance bit-exact `int32` accumulation oracle + fresh per-trial OS-nonce/`drand` private seed + external wall-clock measurement on a 400W NVIDIA H100 NVL leaderboard.
+- **Observed Outcome / Receipts:** Launched Dec 17, 2026 as the first open collaborative autoresearch challenge targeting an AI compute-verification open problem, backed by two $5,000 cash leaderboard tracks ($10,000 total) on `tpow.fast`.
+- **Primary Links:** [receipt 1](https://www.yukon.org/tpow-fast) · [receipt 2](https://x.com/LucidComputing/status/2133608178864505139)
 
 ---
