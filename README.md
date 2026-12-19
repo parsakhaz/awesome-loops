@@ -6,7 +6,7 @@
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 [![Interactive Site](https://img.shields.io/badge/Interactive_Directory-GitHub_Pages-4ee1b3?style=flat-square)](https://parsakhaz.github.io/awesome-loops/)
-[![Loops](https://img.shields.io/badge/Curated_Loops-184-7c9cff?style=flat-square)](catalog.json)
+[![Loops](https://img.shields.io/badge/Curated_Loops-196-7c9cff?style=flat-square)](catalog.json)
 [![Auto-Updated](https://img.shields.io/badge/Pane_Loop-Every_3_Days-f5b963?style=flat-square)](meta/pane-loop-prompt.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-9aa6be?style=flat-square)](LICENSE)
 
@@ -44,23 +44,24 @@ New to the directory? These five loops consistently deliver the highest ROI on r
 
 ## Latest Additions (Dec 2026)
 
-- **Game-Dev & Fusion Loops:** Added [**The Crossfall Loop**](loops/01-delusional-mega-prompts.md#crossfall-faithful-game-recreation-loop), [**1000× Your Game Blind-Judge Gauntlet**](loops/01-delusional-mega-prompts.md#mattshumer-1000x-game-gauntlet-loop), and [**Two-Prototype Game Fusion & Visual Hill-Climb**](loops/01-delusional-mega-prompts.md#prototype-fusion-visual-hillclimb-master-loop).
-- **Production Engineering & Security:** Added [**Shopify's 90-Day Rust Storefront Factory**](loops/06-shipping-and-ci-loops.md#shopify-90day-rust-storefront-factory) (~20k PRs, 80B req/day), [**Ramp `harness-opt`**](loops/02-performance-swarms.md#ramp-harness-opt-browser-code-optimization) (-41% latency / -65% cost), [**Weco "Performance without Slop"**](loops/02-performance-swarms.md#weco-performance-without-slop-merge-oracle) (286/522 OSS PRs merged), and [**`defuse/fourfold`**](loops/04-verification-and-security.md#defuse-fourfold-property-security-audit) (found the Zcash Orchard inflation bug).
-- **Community & Science PRs:** Merged [**Agon, AutoSR, and AgonAlpha**](loops/05-autoresearch-and-science.md#agon-prompt-economy-research-loop) from AutoResearch-Factory (30-day unattended runs), plus [**GPT-6.3 Astra Erdős Swarm**](loops/05-autoresearch-and-science.md#cinna-davis-astra-persistent-erdos-math-swarm) and [**NYU `Outerloop`**](loops/05-autoresearch-and-science.md#outerloop-nyu-independent-kernel-autoresearch).
+- **Formal Verification, Alignment & Autonomous Security (Dec 19 Hunt):** Added [**Anthropic `Rattle` + `AnTT`**](loops/04-verification-and-security.md#anthropic-rattle-proof-carrying-mutation-loop) (18.6k★ in 24h, proof-carrying x86-64 binaries + deliberate-bug mutation gate), [**Capy Swarms**](loops/04-verification-and-security.md#capy-swarms-persistent-captain-vuln-hunt) (104k runs -> 990 verified PoCs at 94.6% confirmation), [**Antinuous Monitor**](loops/04-verification-and-security.md#antinuous-monitor-pair-alignment-loop) (640 paired 12h runs, +9.3 pp, 0 test skips), [**OpenAI Dynamic Weird Machine**](loops/04-verification-and-security.md#openai-dynamic-weird-machine-live-exploit-loop), and [**Plumb**](loops/04-verification-and-security.md#plumb-51-agent-closed-source-0day-pipeline) (51-agent closed-source 0-day lab, 180 advisories).
+- **Frontier Science & Hardened Autoresearch (Dec 19 Hunt):** Added [**Anthropic `Claude Conjectures`**](loops/05-autoresearch-and-science.md#anthropic-claude-conjectures-genome-gazing-swarm) ("genome gazing" swarm + $100M wet-lab grants), [**ASSERT-KTH `autoresearch`**](loops/05-autoresearch-and-science.md#assert-kth-osaudit-holdout-autoresearch) (`bwrap` + noise-margin + fresh holdouts), [**HKUST `MLEvolver`**](loops/05-autoresearch-and-science.md#hkust-mlevolver-context-folding-skill-deletion) (context folding + skill deletion, 72.7% MLE-Bench Lite / 94% KernelBench L3), and [**Lucid x Yukon `TPoW-v1`**](loops/05-autoresearch-and-science.md#lucid-yukon-tpow-tensor-core-autoresearch-bounty) ($10K H100 tensor-core bounty).
+- **3D Visual Swarms & Daily Engineering Loops (Dec 19 Hunt):** Added [**RustLab `SFX Lab`**](loops/02-performance-swarms.md#rustlab-sfxlab-16-agent-offline-gpu-vfx-swarm) (Readwise pick: 16 Astra Persistent agents -> 713 procedural 3D WGSL effects in 1h), [**Cinematic City 8K Blender Loop**](loops/01-delusional-mega-prompts.md#cinematic-city-21-agent-8k-blender-code-loop) (21 agents, 7.5M triangles, 0 assets), and [**Theo `t3dotgg/tstack` `/catch-up` & `/swarm` Vetting**](loops/06-shipping-and-ci-loops.md#theo-tstack-catchup-and-swarm-vetting-loop).
+- **Game-Dev, Production & Community PRs (Dec 12-14):** Added [**The Crossfall Loop**](loops/01-delusional-mega-prompts.md#crossfall-faithful-game-recreation-loop), [**1000× Your Game**](loops/01-delusional-mega-prompts.md#mattshumer-1000x-game-gauntlet-loop), [**Two-Prototype Game Fusion**](loops/01-delusional-mega-prompts.md#prototype-fusion-visual-hillclimb-master-loop), [**Shopify's 90-Day Rust Factory**](loops/06-shipping-and-ci-loops.md#shopify-90day-rust-storefront-factory), [**Ramp `harness-opt`**](loops/02-performance-swarms.md#ramp-harness-opt-browser-code-optimization), [**`defuse/fourfold`**](loops/04-verification-and-security.md#defuse-fourfold-property-security-audit), and [**Agon / AutoSR / AgonAlpha**](loops/05-autoresearch-and-science.md#agon-prompt-economy-research-loop).
 
 ---
 
-## Directory Map (184 Curated Loops)
+## Directory Map (196 Curated Loops)
 
 | Category | Count | Signature Loops |
 |---|---:|---|
-| [**01 · Delusional & God-Tier Mega-Prompts**](loops/01-delusional-mega-prompts.md) | 14 | [`loop-hunter`](meta/loop-hunter.md), The Crossfall Loop, 1000× Game Gauntlet, Two-Prototype Game Fusion, `@gabriel1` Master Prompt, Anthropic Fable 5.2 Ownership Unlock |
-| [**02 · Performance & Optimization Swarms**](loops/02-performance-swarms.md) | 26 | `[NBR]` Wire-Byte Reduction (-69% to -77%), Ramp `harness-opt`, Weco Merge Oracle, Theo 12h Mobile Swarm (-86%), Tobi Lütke DGX Station, Shopify Liquid `#2056` |
+| [**01 · Delusional & God-Tier Mega-Prompts**](loops/01-delusional-mega-prompts.md) | 15 | [`loop-hunter`](meta/loop-hunter.md), The Crossfall Loop, 1000× Game Gauntlet, Two-Prototype Game Fusion, Cinematic City 8K Blender, `@gabriel1` Master Prompt |
+| [**02 · Performance & Optimization Swarms**](loops/02-performance-swarms.md) | 27 | `[NBR]` Wire-Byte Reduction (-69% to -77%), Ramp `harness-opt`, Weco Merge Oracle, RustLab `SFX Lab` (713 VFX/hr), Tobi Lütke DGX Station, Shopify Liquid `#2056` |
 | [**03 · Architecture, Simplification & Codebase Purges**](loops/03-architecture-and-purges.md) | 19 | Implicit State Machines + TLA+, Theo Thanos Snap (-424k LOC), Weekly Codebase Gardener, Microsoft `Freehand`, Anthropic `harness-audit`, Comment Ratchet-Delete |
-| [**04 · Verification, Formal Methods & Security Loops**](loops/04-verification-and-security.md) | 29 | Anomaly `tear` Simulation, `defuse/fourfold` Property Security Audit, PR-Comment Lintmaxxing, Cloudflare `security-audit-skill` v2, Tom Osman User-Story QA, Firefox & Glasswing |
-| [**05 · Autoresearch & Scientific Discovery Loops**](loops/05-autoresearch-and-science.md) | 35 | Karpathy `autoresearch`, Agon / AutoSR / AgonAlpha, GPT-6.3 Astra Erdős Swarm, Stanford Meta-Harness, Google `Harness²`, AlphaEvolve, Anthropic Dwarf Planet & Nine Loops |
-| [**06 · Shipping, CI & Daily Engineering Loops**](loops/06-shipping-and-ci-loops.md) | 40 | Shopify 90-Day Rust Factory, Anthropic Cloud Routines (30k/day), Stripe Minions, OpenAI Harness Engineering, Cursor FastRender, Ralph Wiggum, `obra/superpowers` |
-| [**07 · Growth, Ops, Hardware & Wild Moonshots**](loops/07-growth-ops-and-personal.md) | 21 | PostHog Built-In `products/autoresearch`, Theo 18h UI `council`, OpenROAD Ibex RISC-V ASIC, Microduck Sim2Real RL, Dual-Claude Slack Agency, Diode PCB, J-Link Firmware |
+| [**04 · Verification, Formal Methods & Security Loops**](loops/04-verification-and-security.md) | 34 | Anthropic `Rattle` + `AnTT`, Capy Swarms (990 PoCs), Antinuous Monitor, Anomaly `tear`, `defuse/fourfold`, Plumb 51-Agent 0-Day Lab |
+| [**05 · Autoresearch & Scientific Discovery Loops**](loops/05-autoresearch-and-science.md) | 39 | Karpathy `autoresearch`, Anthropic `Claude Conjectures`, ASSERT-KTH `osaudit` Holdout, HKUST `MLEvolver`, GPT-6.3 Astra Erdős Swarm, Stanford Meta-Harness |
+| [**06 · Shipping, CI & Daily Engineering Loops**](loops/06-shipping-and-ci-loops.md) | 41 | Shopify 90-Day Rust Factory, Anthropic Cloud Routines (30k/day), Stripe Minions, OpenAI Harness Engineering, Theo `/catch-up` & `/swarm`, Ralph Wiggum |
+| [**07 · Growth, Ops, Hardware & Wild Moonshots**](loops/07-growth-ops-and-personal.md) | 21 | PostHog Built-In `products/autoresearch`, Theo 18h UI `council`, OpenROAD Ibex RISC-V ASIC, Microduck Sim2Real RL, Dual-Claude Slack Agency, Diode PCB |
 
 ---
 

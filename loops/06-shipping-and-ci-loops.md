@@ -2,7 +2,7 @@
 
 > Production-tested /goal, /loop, /schedule, Ralph, context-ablation, and unattended PR shipping/babysitting workflows.
 
-**40 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**41 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -46,6 +46,7 @@
 - [Anthropic Cloud Routines + Stepping Out of the Loop (2,500 → 30,000+ Changes/Day)](#anthropic-claude-code-routines-and-pruned-claudemd): Move from interactive local babysitting to unattended Cloud Routines (schedule, GitHub webhook, API), prune stale CLAUDE.md bloat, and enforce `exit 2` verification hooks.
 - [Adaptive 6-Phase `/swarm` Prompt: Complexity Gate, Isolated Investigators & Zero-Trust Verification](#jumperz-adaptive-6-phase-neon-swarm): Screenshot-only `/swarm` contract for Antigravity + Gemini 4 Neon: smallest effective swarm, facts-not-conclusions parallel investigators, adversarial synthesis, fresh zero-trust verifiers, and untracked `SWARM_STATE.md`.
 - [Shopify's 90-Day Closed-Loop Software Factory (Ruby → Rust Storefront Renderer)](#shopify-90day-rust-storefront-factory): Took a fleet of AI agents from 20 passing specs to 80 billion requests/day in 90 days via Prism-imported JSON parity specs, out-of-band shadow-traffic diff discovery, and a cross-machine Usenet claim board.
+- [Theo `t3dotgg/tstack` `/catch-up` & `/swarm` Neon-Vetting Lifecycle Loop](#theo-tstack-catchup-and-swarm-vetting-loop): Manage dozens of parallel agent threads without drowning: audit stale work against live `origin` and teammate PRs (`DROP` + handle-scoped cleanup + auto-settle vs `CONTINUE` + `git range-diff` + 15s ELI5), and vet swarm PRs with a 3-question Neon rubric.
 
 ---
 
@@ -922,5 +923,35 @@ Build the closed-loop software factory FIRST before rewriting a live multi-tenan
 - **Verifier / Stop Signal:** Shared JSON parity spec suite + strict `known_failure` xfail enforcement + out-of-band shadow-traffic differential verifier + independent agent PR review + deterministic & classifier diff checker.
 - **Observed Outcome / Receipts:** Merged nearly 20,000 PRs in 90 days (averaging 1.4M lines changed/week, median merge time ~1 hour), scaling from 20 passing specs to 80 billion daily requests on Black Friday at half the CPU utilization, half the median response time, and up to 3× faster page loads for top merchants.
 - **Primary Links:** [receipt 1](https://shopify.engineering/rust)
+
+---
+
+<a id="theo-tstack-catchup-and-swarm-vetting-loop"></a>
+## Theo `t3dotgg/tstack` `/catch-up` & `/swarm` Neon-Vetting Lifecycle Loop
+
+*Manage dozens of parallel agent threads without drowning: audit stale work against live `origin` and teammate PRs (`DROP` + handle-scoped cleanup + auto-settle vs `CONTINUE` + `git range-diff` + 15s ELI5), and vet swarm PRs with a 3-question Neon rubric.*
+
+- **Author / Source:** Theo Browne (`t3dotgg/tstack`) · [https://github.com/t3dotgg/tstack/blob/main/skills/catch-up/SKILL.md](https://github.com/t3dotgg/tstack/blob/main/skills/catch-up/SKILL.md)
+- **Ambition:** `everyday` · **Runtimes:** `T3 Code`, `Claude Code`, `Codex`, `Neon Swarm` · **Discovery Channels:** `theo-t3`, `youtube`, `github-dork`
+
+```text
+# /catch-up Thread Lifecycle Loop + 3-Question Swarm Vetting Rubric (from t3dotgg/tstack)
+
+PART A: /catch-up (run on any stale or background agent thread)
+1. Verify Against Live Origin: Fetch `origin` and check whether (a) our PR already merged/closed, (b) the bug was already fixed/obsoleted on `main`, or (c) a teammate's PR is already further along.
+2. Choose DROP (when clearly obsolete) or CONTINUE (when still needed or borderline):
+   - If DROP: Close our obsolete PR with a one-line reason, leave a handoff comment on any superseding teammate PR, stop ONLY task-started processes strictly by recorded handle/PID (never kill by port/name so you never nuke the host IDE), and auto-settle the thread so it vanishes.
+   - If CONTINUE: Check base-branch changes for conceptual conflicts (not just git merge conflicts), rebase cleanly, verify intent with `git range-diff`, run focused tests, push `--force-with-lease`, and emit a 15-second plain-English ELI5 (What this is / Where it's at / What's left / Next step).
+
+PART B: /swarm 3-Question Cross-Model Vetting Gate (before filing `full-stop` PRs)
+Force every parallel swarm thread to vet its proposed diff with Neon (or a separate frontier model) answering strictly:
+1. Do these changes deliver meaningful, measurable wins?
+2. What are the exact risks of merging this now?
+3. Do these changes introduce more complexity than they are worth?
+```
+
+- **Verifier / Stop Signal:** Live `origin` + GitHub PR state verification, `git range-diff` conceptual-conflict audit, handle-scoped process cleanup, and a mandatory 3-question cross-model Neon vetting rubric before human merge review.
+- **Observed Outcome / Receipts:** Published in `t3dotgg/tstack` and showcased across Theo's Dec 17 (`/catch-up`, 199.5k views) and Dec 19 (`/swarm`, 141.7k views) practitioner breakdowns while shipping T3 Code 0.1.17 (2,500+ changes in 6 days across 240 contributors).
+- **Primary Links:** [receipt 1](https://github.com/t3dotgg/tstack/blob/main/skills/catch-up/SKILL.md) · [receipt 2](https://www.youtube.com/watch?v=oOSVfJ3PUIs) · [receipt 3](https://www.youtube.com/watch?v=XR8DKGE-fMM)
 
 ---
