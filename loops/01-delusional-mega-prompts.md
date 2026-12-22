@@ -2,7 +2,7 @@
 
 > High-leverage, single-shot or multi-hour audit prompts that challenge every assumption, recover formal semantics, and push models to do things that feel impossible.
 
-**17 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**18 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -23,6 +23,7 @@
 - [Cinematic City (`cinematic-blender-shots` Skill): 21-Agent Pure-Code 8K Photoreal Blender Loop](#cinematic-city-21-agent-8k-blender-code-loop): 'Measure, do not guess. Then look at actual pixels, not previews.' 21 Claude agents wrote 100% procedural Blender code (zero downloaded assets) to render 10 seconds of 8K Midtown Manhattan on a fanless MacBook Air.
 - [Anthropic 100+ Opus 5.6 Manhattan Swarm (`bikearoundnyc.com`): Micro-Scoped Workers + Self-Built Robot Cyclist QA Loop](#anmoltukrel-100-agent-manhattan-robot-cyclist-swarm): Scale a 3D world-building swarm past 100 agents by giving each worker one hyper-narrow job (trees only, 670 bike docks only), having agents build an autonomous 'robot cyclist' tester that rides the map to find stuck spots, and dedicating a separate 2-agent squad strictly to 'make it faster'.
 - [Alex Albert's Reference-Study & Picky-Expert Fresh-Subagent Visual Critique Prompt (Opus 5.6 3D/Game Loop)](#alexalbert-opus-3d-reference-critic-loop): Verbatim multi-hour quality prompt from Anthropic's Head of Claude Relations: study real references first, disable early quitting ('as many hours as you need'), check consecutive frames for flicker, scrap weak parts, and force a fresh picky-expert subagent critique pass after 'done'.
+- [100 Rounds, and the Original Can Win: Champion-vs-Challenger Visual Polish](#voxyz-100-round-original-can-win): Give the model permission to lose. Up to 100 committed rounds, the best version stays until something beats it, and the loop stops when it starts going in circles.
 
 ---
 
@@ -504,5 +505,25 @@ Use quick previews while you work and leave enough time for a really sharp final
 - **Verifier / Stop Signal:** Visual side-by-side comparison against real references + consecutive-frame flicker/motion audit + mandatory post-completion fresh picky-expert subagent critique + final disclosure of remaining weaknesses or unchecked areas.
 - **Observed Outcome / Receipts:** 1,764 likes, 3,535 bookmarks, and 202k views on X (Dec 21, 2026); published verbatim by Anthropic's Head of Claude Relations as the core snippet driving pro-grade multi-hour 3D games and video renders in Claude Opus 5.6 without premature stopping.
 - **Primary Links:** [receipt 1](https://x.com/alexalbert__/status/2135109365401309225) · [receipt 2](https://x.com/alexalbert__/status/2135109377476681749)
+
+---
+
+<a id="voxyz-100-round-original-can-win"></a>
+## 100 Rounds, and the Original Can Win: Champion-vs-Challenger Visual Polish
+
+*Give the model permission to lose. Up to 100 committed rounds, the best version stays until something beats it, and the loop stops when it starts going in circles.*
+
+- **Author / Source:** Voxyz (`@Voxyz_ai`) · [https://x.com/Voxyz_ai/status/2135435204915323197](https://x.com/Voxyz_ai/status/2135435204915323197)
+- **Ambition:** `high` · **Runtimes:** `Claude Opus 5.6`, `Claude Code` · **Discovery Channels:** `x-dorks`
+
+```text
+[Verbatim]
+
+Make visuals look better. Up to 100 rounds, commit each. Keep the best version until one beats it. Stop if you go in circles. Original can win.
+```
+
+- **Verifier / Stop Signal:** Each round is compared with the current best and kept only if it wins. A commit per round makes every step reversible. Stops at 100 rounds or when changes repeat.
+- **Observed Outcome / Receipts:** Across 11 runs on the author's own site, 329 of 425 rounds were kept, so 96 challengers lost. The winner is chosen by the model's own judgment, so have a fresh subagent or a person pick between the first and last versions.
+- **Primary Links:** [receipt 1](https://x.com/Voxyz_ai/status/2135435204915323197)
 
 ---

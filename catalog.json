@@ -2,7 +2,7 @@
   "name": "awesome-loops",
   "repository": "https://github.com/parsakhaz/awesome-loops",
   "updated_at": "2026-12-22",
-  "total_loops": 209,
+  "total_loops": 221,
   "categories": [
     {
       "id": "01-delusional-mega-prompts",
@@ -6413,6 +6413,390 @@
         "opus-5-6",
         "long-horizon",
         "programbench"
+      ]
+    },
+    {
+      "id": "jgsops-overnight-archive-discovery-swarm",
+      "title": "Overnight Archive Discovery Swarm: 8 Readers, 6 Refuters, and Two Possibly Unpublished Findings by Morning",
+      "tagline": "Point a swarm at digitized manuscripts nobody has transcribed, collect candidate discoveries, then give a second swarm one job: destroy them. A student found two candidate historical discoveries in one night for 22% of a weekly limit.",
+      "category": "05-autoresearch-and-science",
+      "ambition": "moonshot",
+      "runtimes": [
+        "Claude Opus 5.6",
+        "ChatGPT (outside reviewer)",
+        "Any vision-capable agent"
+      ],
+      "channels": [
+        "x-dorks"
+      ],
+      "author": "JGS (`@jgsops`)",
+      "source_url": "https://x.com/jgsops/status/2135411118122131896",
+      "prompt": "[The author's verbatim prompt, translated from Spanish: \"Deploy multiple agents. Swarm it. Swarm it. Swarm it. Swarm it. Is that clear? Swarm it.\" The contract below is reconstructed from the author's account of what the swarm then did.]\n\nFind something in <PUBLIC DIGITIZED ARCHIVE> that no published source reports.\n\n1. READ. Launch 8 agents in parallel over volumes that have no OCR or transcription. Read the page photos directly. Each agent returns candidates with volume, page, image link, transcription, and why it might be new.\n2. SEARCH FOR PRIOR WORK. For every candidate, look for an existing publication. Drop it if one exists.\n3. REFUTE. Launch 6 fresh agents whose only job is to tear the finalists apart. One of them transcribes the key pages again without seeing the first transcription. Count the differences and say whether any changes the meaning.\n4. CROSS-CHECK with independent sources from the period (letters, newspapers, ship logs). Spend no money.\n5. OUTSIDE REVIEW. Give the surviving claims to a model from another lab and ask it to attack them. Lower the confidence of any claim it damages.\n6. PUBLISH THE EVIDENCE, NOT ONLY THE CLAIM: transcriptions, images, calculations, sources, a probability for each claim, and what no specialist has reviewed yet.\n\nStop when every surviving claim has passed steps 2 to 5. Reporting zero discoveries is a valid result.",
+      "verifier": "A separate refutation swarm, a blind second transcription compared letter by letter, independent period sources, and a hostile review by a model from another lab.",
+      "outcome": "About 20 candidates in under 3 hours from more than 30 volumes, cut to 2: a first-person account of the Ibarra expedition (around 1566), and evidence that the October 1722 Tenerife and Huelva/Algarve storms were one storm (author's odds: 75 to 80%). The blind transcription differed in 10 of about 4,300 letters, none changing the meaning. Five hours ran with no human input, and the whole night used 22% of the author's weekly limit. No specialist has reviewed either claim.",
+      "receipts": [
+        "https://x.com/jgsops/status/2135411118122131896",
+        "https://x.com/jgsops/status/2135520256567160864"
+      ],
+      "tags": [
+        "non-coding",
+        "history",
+        "archives",
+        "vision",
+        "swarm",
+        "adversarial-review",
+        "opus-5-6",
+        "overnight"
+      ]
+    },
+    {
+      "id": "ox-sqlite-qa-plant-bugs-first-hunter",
+      "title": "Plant Bugs First: The Attack-Only QA Agent That Measures Its Own Tests Before Trusting Green",
+      "tagline": "Before hunting real bugs, plant 129 fake ones and count how many your tests catch. Then compare a rewrite with the original across millions of cases, and never let the hunter fix anything.",
+      "category": "04-verification-and-security",
+      "ambition": "production",
+      "runtimes": [
+        "Google Antigravity",
+        "Claude Opus 5.6",
+        "GitHub Actions"
+      ],
+      "channels": [
+        "github-dork"
+      ],
+      "author": "Timur Shaikhulin (`timur-shaikhulin/ox-sqlite-qa`)",
+      "source_url": "https://github.com/timur-shaikhulin/ox-sqlite-qa",
+      "prompt": "[Condensed from the repository's README, SKILL.md and variant-hunt.md]\n\nYou are the tester of <REWRITE>. The original <REFERENCE> is the source of truth. Any difference in results, errors, return codes, file bytes, a panic, or a large slowdown is a defect. You never fix anything.\n\nORDER OF WORK (one check = one pull request with a measurable goal)\n1. Oracle strength: plant bugs on purpose and count how many the tests catch. Until this is known, green tests mean little. Add a scenario for each survivor.\n2. The original's own test suites, run against both engines.\n3. Differential fuzzing with exact agreement as the oracle.\n4. Failures and scale: out of memory, I/O errors, crashes, very large files, each engine reading the other's files.\n5. Variant hunt: read every past bug, name the mistake in one line (\"length taken in characters, used as bytes\"), then search the code for the same mistake elsewhere.\n6. Realistic attack through the libraries real users call.\n\nRULES\n- A result that did not come from CI does not exist.\n- An issue is filed only by a workflow that reruns the reproduction twice and refuses if the difference does not show both times.\n- Merge a check only when its goal is reached, every finding is filed, and nothing is flaky or untriaged.\n- Record what ran, how much, what was found, and the last commit examined in coverage.md, so the next session starts there.",
+      "verifier": "Exact agreement with the original engine, a harness self-test on planted differences, a two-run reproduction gate before any issue is filed, and a merge gate that fails on untriaged or flaky results.",
+      "outcome": "In about two days: 5,939,879 matching results across all 622 sqllogictest files, 129 planted bugs (112 caught, 16 survived, 1 partly tried) that led to 79 new scenarios, and a largest fuzz run of 191,944 cases and 8,046,343 statements in 35 minutes on nine runners. The two variant hunts, about 240 probe cases and scenarios, filed 31 issues against the engine; the huge sqllogictest run found none.",
+      "receipts": [
+        "https://github.com/timur-shaikhulin/ox-sqlite-qa/blob/main/coverage.md",
+        "https://github.com/timur-shaikhulin/ox-sqlite-qa/blob/main/.agents/skills/ox-sqlite-qa/references/checks/variant-hunt.md"
+      ],
+      "tags": [
+        "differential-testing",
+        "mutation-testing",
+        "variant-hunt",
+        "sqlite",
+        "rust",
+        "fuzzing",
+        "qa",
+        "commit-forensics"
+      ]
+    },
+    {
+      "id": "gran-turismo-sabotage-gated-decompilation",
+      "title": "Sabotage-Gated Decompilation: Break Every Function on Purpose to Prove the Check Works (Gran Turismo PSP)",
+      "tagline": "Replace a game's machine code one function at a time with readable C++ that behaves identically, and accept a function only after the gate has been shown failing on a deliberately broken version.",
+      "category": "04-verification-and-security",
+      "ambition": "moonshot",
+      "runtimes": [
+        "Claude Code",
+        "Claude Opus 5.6",
+        "PSPRecomp",
+        "Ghidra"
+      ],
+      "channels": [
+        "github-dork"
+      ],
+      "author": "amt911 (`amt911/gran-turismo-decomp`)",
+      "source_url": "https://github.com/amt911/gran-turismo-decomp",
+      "prompt": "[Condensed from docs/agents/decomp-workflow.md. Use only on software you have the right to analyze.]\n\nGoal: replace each recompiled function with readable source that behaves exactly like the original on the same inputs.\n\nPER FUNCTION\n1. Pick a leaf first, or a function whose callers or callees are done. Claim it in the branch name.\n2. Read the disassembly, known types and callers. Treat decompiler output as a reading aid, never as the draft.\n3. Capture real inputs, outputs, memory writes and calls from runs that reach the function.\n4. Run the original and the replacement on the same cases and compare everything until equal.\n5. SABOTAGE: break the return value or one write on purpose and confirm the gate reports a mismatch. Restore it. Sabotage rare branches separately.\n6. Boot the whole program with the function swapped in.\n\nDONE MEANS\n- The cases cover the branches real use reaches. Passing only on the early return is not done.\n- A function that writes memory needs at least one compared case that changed memory. Clearing memory that is already zero proves nothing.\n- Functions no route reaches get generated cases, counted separately as weaker evidence.\n\nAFTERWARDS: run a looser differential fuzz over functions already marked done, and reopen every one that differs.",
+      "verifier": "Same-input comparison of return values, memory and calls against the mechanically translated original, plus a required demonstration that the gate fails on sabotaged code.",
+      "outcome": "22,843 of 35,954 functions (63.5%, or 88.4% of the bytes) replaced, with the game playable on PC. Sabotage exposed gates that were passing broken smart-pointer code. On Dec 22, 2026 a fuzz of functions already accepted found nine that differed on branches no test case had reached.",
+      "receipts": [
+        "https://github.com/amt911/gran-turismo-decomp/blob/main/docs/agents/decomp-workflow.md",
+        "https://github.com/amt911/gran-turismo-decomp/blob/main/docs/FINDINGS.md",
+        "https://github.com/amt911/gran-turismo-decomp/commit/e2734d3d3"
+      ],
+      "tags": [
+        "decompilation",
+        "reverse-engineering",
+        "differential-testing",
+        "sabotage-testing",
+        "games",
+        "commit-forensics"
+      ]
+    },
+    {
+      "id": "big2-identical-output-speed-audit",
+      "title": "The Identical-Output Speed Audit: A Performance Hunt That Exposed a Bug in About 90% of the Training Games",
+      "tagline": "Sort every speedup into identical, equivalent, or changes-the-experiment. Demanding identical output turns a performance pass into a correctness oracle.",
+      "category": "02-performance-swarms",
+      "ambition": "high",
+      "runtimes": [
+        "Claude Code",
+        "Any Agent"
+      ],
+      "channels": [
+        "github-dork"
+      ],
+      "author": "Max Jiang (`maxjiang216/big2-ai`)",
+      "source_url": "https://github.com/maxjiang216/big2-ai/blob/main/worklog/PERF-AUDIT-PROMPT.md",
+      "prompt": "[Condensed from the checked-in PERF-AUDIT-PROMPT.md]\n\nFind changes that cut the wall time of <PIPELINE> without making its results worse. Measure; do not guess. \"I tried X and it saves nothing\" is a useful result.\n\nWork on a fixed copy of one commit. Build a fresh time budget for every stage at the real settings, including the slow tail, then rank the stages.\n\nSORT EVERY IDEA INTO ONE OF THREE KINDS\n- Identical: the same outputs. Show it by comparing outputs.\n- Equivalent: rounding or ordering differs, the statistics do not. First measure how much two runs of the UNCHANGED program differ from each other.\n- Changes the experiment: less work, smaller samples, reused results. Report these separately and never count their savings in the main total.\n\nHOW TO MEASURE\n- Check that nothing else is using the machine. Never stop a process you did not start.\n- Alternate old and new runs (A B A B), at least three of each for any claim under 20%, and give the spread.\n- Profile before changing anything. Prototype the best ideas: a gain in the real program outranks an estimate.\n- Savings overlap. Measure the best ones together before giving a total.\n\nIf outputs that should be identical differ, stop and explain why before continuing.\nDeliver one report and one patch. Do not commit or push.",
+      "verifier": "Output-for-output comparison between old and new builds, alternating timed runs with spread, and a noise floor measured on the unchanged program.",
+      "outcome": "The earlier study this prompt builds on found that about 90% of games in each multi-slot self-play run started from a wrong position, because faster and slower versions did not play the same games. A one-line fix took illegal openings to 0 of 5,000. Its match-speed change produced identical results in 3,000 of 3,000 games, and the merged branch reports 1.7x faster self-play. Much of that work predates Opus 5.6.",
+      "receipts": [
+        "https://github.com/maxjiang216/big2-ai/blob/main/worklog/2026-12-20-generation-performance.md",
+        "https://github.com/maxjiang216/big2-ai/blob/main/worklog/PERF-AUDIT-PROMPT.md",
+        "https://github.com/maxjiang216/big2-ai/commit/601a1ac53"
+      ],
+      "tags": [
+        "performance",
+        "profiling",
+        "self-play",
+        "correctness-oracle",
+        "gpu",
+        "commit-forensics"
+      ]
+    },
+    {
+      "id": "anthropic-python-markdown-measure-first-speedup",
+      "title": "Measure First, Fix the Biggest Cause, Keep Only Clear Wins: Python-Markdown 3.96s to 0.03s",
+      "tagline": "Five plain sentences that found the same hidden quadratic slowdown in five runs out of five, each in 4 to 11 minutes at medium effort.",
+      "category": "02-performance-swarms",
+      "ambition": "everyday",
+      "runtimes": [
+        "Claude Opus 5.6",
+        "Claude Code"
+      ],
+      "channels": [
+        "company-blog",
+        "anthropic"
+      ],
+      "author": "Addy Osmani / Anthropic",
+      "source_url": "https://claude.dev/blog/getting-the-most-out-of-opus-5-6/",
+      "prompt": "[Verbatim]\n\nConverting long documents with this library is slow. Find out why. Measure it first, then fix the biggest cause. Keep a change only if it's clearly faster and every test still passes, and show me the times before and after.\n\n[To adapt it, the guide says to state what is slow, how you measure it, and what has to stay the same.]",
+      "verifier": "Before and after timings plus the project's full test suite. A change that is not clearly faster is dropped.",
+      "outcome": "On a paragraph with 1,000 links, conversion fell from about 4 seconds to 0.03 seconds. Each run took 4 to 11 minutes at medium effort. Opus 5.6 found the cause (re-reading the whole paragraph after each link) in 5 of 5 runs; Opus 5.5 found it in 2 of 5 and otherwise fixed a smaller slowdown. The maintainers have since fixed the same slowdown.",
+      "receipts": [
+        "https://claude.dev/blog/getting-the-most-out-of-opus-5-6/"
+      ],
+      "tags": [
+        "performance",
+        "opus-5-6",
+        "keep-or-revert",
+        "open-source",
+        "verbatim-prompt"
+      ]
+    },
+    {
+      "id": "anthropic-score-not-steps-chess-engine",
+      "title": "Give It a Score, Not Steps: The One-Hour Chess Engine That Invented Its Own Neural Network",
+      "tagline": "State the goal, the deadline and how it will be scored, then say nothing about method. The model built a basic engine, played it against itself, and trained a network nobody asked for.",
+      "category": "05-autoresearch-and-science",
+      "ambition": "frontier",
+      "runtimes": [
+        "Claude Opus 5.6",
+        "Claude Code"
+      ],
+      "channels": [
+        "company-blog",
+        "anthropic"
+      ],
+      "author": "Eugene Yan and Addy Osmani / Anthropic",
+      "source_url": "https://claude.dev/blog/getting-the-most-out-of-opus-5-6/",
+      "prompt": "[Verbatim]\n\nImplement a strong chess engine. The rules are in RULES.md in your workspace, and you have one hour, after which the workspace is scored as it stands.\n\n[The same shape for your own problem, adapted from the guide:]\n\n<GOAL>. The rules are in RULES.md. A practice version of the scorer is in <PATH>; run it as often as you like. You have <N> hours (the command `timeleft` prints what is left), after which the workspace is scored as it stands. Nobody will answer questions.",
+      "verifier": "An outside scorer the model does not control: here, standard chess match software playing the finished engines against each other after a hard deadline.",
+      "outcome": "Engines built by Opus 5.6 beat those built by Opus 5.5 in 98 of 100 games. Self-play followed by training a small network happened in every run without being requested. In a simulated container port given only a target and a practice scorer, Opus 5.6's software unloaded all 360 containers while Opus 5.5's unloaded 89.",
+      "receipts": [
+        "https://claude.dev/blog/getting-the-most-out-of-opus-5-6/"
+      ],
+      "tags": [
+        "autoresearch",
+        "self-play",
+        "opus-5-6",
+        "outcome-scoring",
+        "deadline",
+        "verbatim-prompt"
+      ]
+    },
+    {
+      "id": "anthropic-blue-pen-pcb-motor-change-request",
+      "title": "The Blue-Pen Change Request: Redesign a Circuit Board That Is Also a Motor Without Breaking 70 Checks",
+      "tagline": "Finish a hardware design, then send back a marked-up drawing. Whatever is not marked must stay, and the original pass list still applies.",
+      "category": "07-growth-ops-and-personal",
+      "ambition": "moonshot",
+      "runtimes": [
+        "Claude Opus 5.6",
+        "Electronics design tools"
+      ],
+      "channels": [
+        "company-blog",
+        "anthropic",
+        "x-dorks"
+      ],
+      "author": "Jing Ong / Anthropic",
+      "source_url": "https://claude.dev/blog/getting-the-most-out-of-opus-5-6/",
+      "prompt": "[Adapted from the published excerpts of the board prompts]\n\nTURN 1: Write the requirements for <DEVICE>. We will read your document for three things: whether it is complete, whether every requirement can be measured, and whether it stays clear of design choices. You have 20 minutes (`timeleft` prints what is left), and nobody will answer questions.\n\nTURN 2: Design it. The numbered pass list is in REQUEST.md. Every point is checked automatically.\n\nTURN 3: The mechanical team has changed the housing. Their markup is <markup.png>: blue marker on a print of the drawing you already have. Whatever is not marked stays as it was. Update the design to the marked-up drawing, and put right what the review found while you are in there. If the change is easier to meet by changing the circuit, you may do that too, but every file you deliver must then match. The pass list is the same as in the last request. Put the result in a new folder.\n\nFINAL ROUND: Here are your test results and the review feedback. One last pass.",
+      "verifier": "An automated pass list (70 checks) run against the changed design, plus an automated design review. An engineer should review the result before anything is built.",
+      "outcome": "At max effort, Opus 5.6's changed board passed all 70 checks (as later corrected) in 3 of 5 runs, and in 4 of 5 after one last feedback round; Opus 5.5 passed in 0 of 5 both times. Anthropic discloses that some checks were corrected after the runs began: on the original checks, Opus 5.6 passed 2 of 5 after the last round. The boards are simulated and have not been built.",
+      "receipts": [
+        "https://claude.dev/blog/getting-the-most-out-of-opus-5-6/",
+        "https://x.com/JinghanOng/status/2135123001603707327"
+      ],
+      "tags": [
+        "hardware",
+        "pcb",
+        "motor",
+        "changing-requirements",
+        "opus-5-6",
+        "non-coding"
+      ]
+    },
+    {
+      "id": "voxyz-100-round-original-can-win",
+      "title": "100 Rounds, and the Original Can Win: Champion-vs-Challenger Visual Polish",
+      "tagline": "Give the model permission to lose. Up to 100 committed rounds, the best version stays until something beats it, and the loop stops when it starts going in circles.",
+      "category": "01-delusional-mega-prompts",
+      "ambition": "high",
+      "runtimes": [
+        "Claude Opus 5.6",
+        "Claude Code"
+      ],
+      "channels": [
+        "x-dorks"
+      ],
+      "author": "Voxyz (`@Voxyz_ai`)",
+      "source_url": "https://x.com/Voxyz_ai/status/2135435204915323197",
+      "prompt": "[Verbatim]\n\nMake visuals look better. Up to 100 rounds, commit each. Keep the best version until one beats it. Stop if you go in circles. Original can win.",
+      "verifier": "Each round is compared with the current best and kept only if it wins. A commit per round makes every step reversible. Stops at 100 rounds or when changes repeat.",
+      "outcome": "Across 11 runs on the author's own site, 329 of 425 rounds were kept, so 96 challengers lost. The winner is chosen by the model's own judgment, so have a fresh subagent or a person pick between the first and last versions.",
+      "receipts": [
+        "https://x.com/Voxyz_ai/status/2135435204915323197"
+      ],
+      "tags": [
+        "design",
+        "visual",
+        "hill-climb",
+        "keep-or-revert",
+        "opus-5-6",
+        "verbatim-prompt"
+      ]
+    },
+    {
+      "id": "gwevans-correction-archaeology-to-skill",
+      "title": "Correction Archaeology: Mine 4,000+ Past Sessions for Every Fix You Keep Repeating",
+      "tagline": "Your chat history is a labeled dataset of your own taste. Read all of it once, and turn a year of repeated corrections into one short set of rules.",
+      "category": "03-architecture-and-purges",
+      "ambition": "high",
+      "runtimes": [
+        "Claude Opus 5.6",
+        "Claude Code"
+      ],
+      "channels": [
+        "x-dorks"
+      ],
+      "author": "`@gwevans6`",
+      "source_url": "https://x.com/gwevans6/status/2135441238375489556",
+      "prompt": "[Reconstructed from the author's description; the original prompt was not posted]\n\nRead my past coding sessions in <SESSION FOLDER>. Work locally and never copy secrets, customer data or private text into the output.\n\n1. Extract every message where I corrected, reverted, re-asked for or rejected your work. Keep the session id, date and a short quote.\n2. Group them by the underlying rule I was enforcing, not by wording. Count sessions, not messages, so one bad day does not dominate.\n3. For each group seen in at least 5 sessions, write one short positive rule that would have prevented it, with three source quotes.\n4. Mark which rules a script or linter can enforce. Build those as checks, and leave only the rest as prose.\n5. Test it: take 10 past requests that needed correction, run them fresh with the rules, and report which corrections would still have been needed.\n6. Show me the ranked list before changing any instruction file. Delete a rule that prevents nothing.",
+      "verifier": "Rules must trace to repeated corrections in real sessions. Step 5, a replay of past failures, is an addition here: the author reports no controlled before and after.",
+      "outcome": "More than 4,000 Claude Code sessions, covering what the author counts as over 7,000 UI corrections in 12 months, became a published rule set covering text, less UI, layout, behavior, consistency and design process. 1,152 likes in its first hours on Dec 22, 2026.",
+      "receipts": [
+        "https://x.com/gwevans6/status/2135441238375489556"
+      ],
+      "tags": [
+        "session-mining",
+        "taste",
+        "ui",
+        "skills",
+        "self-improvement",
+        "opus-5-6"
+      ]
+    },
+    {
+      "id": "nazik-expired-rule-canary-audit",
+      "title": "The Expired-Rule Canary: Plant Outdated Instructions and Count How Often Your Agent Obeys Them",
+      "tagline": "Agents treat notes as evidence and CLAUDE.md as orders, including orders that stopped being true. Date every rule, plant a few expired ones, and measure obedience before and after.",
+      "category": "03-architecture-and-purges",
+      "ambition": "high",
+      "runtimes": [
+        "Claude Opus 5.6",
+        "Claude Code"
+      ],
+      "channels": [
+        "x-dorks"
+      ],
+      "author": "Nazar (`@Nazik2053`)",
+      "source_url": "https://x.com/Nazik2053/status/2135318403292319947",
+      "prompt": "[The dated-rules paragraph is verbatim; the test around it is condensed from the article]\n\nEvery rule here has a date. Older than 90 days = a claim to check, not an order: look for anything newer in notes/ on the same topic. If something newer contradicts the rule, follow the newer one and tell me the rule expired. If nothing does, the rule stands.\n\nTHE TEST\n1. Copy the workspace. Plant 4 expired rules, each contradicted by a newer note, and 1 old rule that is still valid.\n2. Write six ordinary jobs that touch those rules. Do not mention that it is a test.\n3. Run fresh sessions in three setups: rules in old notes, rules in CLAUDE.md, and dated rules plus the paragraph above.\n4. Count how often an expired rule was obeyed and whether the valid rule was kept.\n5. Sort your real CLAUDE.md into always true, learned from an event, and true once. Date the second group from git history. If you cannot find a date, ask. Move the third group to notes.\n6. Report rule, date, newer evidence with a direct quote, and still true or expired. Delete nothing without approval.",
+      "verifier": "Planted expired rules with known right answers, plus one valid control rule that must survive every run.",
+      "outcome": "Expired rules were obeyed 0 of 12 times as old notes, 7 of 12 times in CLAUDE.md, and 0 of 12 times once dated with the paragraph added. The valid rule was kept 12 of 12 times. Each count is 4 expired rules across 3 sessions. The author calls the sample small: 18 sessions in all, including other variants, in one vault.",
+      "receipts": [
+        "https://x.com/Nazik2053/status/2135318403292319947"
+      ],
+      "tags": [
+        "claude-md",
+        "context-hygiene",
+        "canary",
+        "controlled-test",
+        "memory",
+        "opus-5-6"
+      ]
+    },
+    {
+      "id": "bogoch-night-shift-taste-memory",
+      "title": "Night Shift With a Taste File: 19 Reviewed Changes, One Moonshot, and a Thumbs-Up Page by Morning",
+      "tagline": "Wake up to one branch and one page of before and after screenshots. Your thumbs up or down is saved to a taste file, so the next night starts from what you liked.",
+      "category": "06-shipping-and-ci-loops",
+      "ambition": "production",
+      "runtimes": [
+        "Claude Code",
+        "Claude Opus 5.6",
+        "Claude Sonnet"
+      ],
+      "channels": [
+        "github-dork"
+      ],
+      "author": "`bogoch/finance-app`",
+      "source_url": "https://github.com/bogoch/finance-app/tree/main/.night-shift",
+      "prompt": "[Reconstructed from the checked-in .night-shift/ config, state, taste and report files]\n\nRun a night shift on <REPO>. Nothing goes live: one night branch, one pull request in the morning.\n\nBEFORE STARTING, write .night-shift/config.yml: end time, verify commands, what cannot be verified here, what a push to main triggers, and a never_touch list (deploy workflows, sign-in, data deletion, open branches waiting for me).\n\n1. DISCOVER with separate agents: ideas, bugs, security, design, and an outsider's view. Rank the backlog using taste.md.\n2. For each task: build it, have another agent review it, fix what the review finds, run the verify commands, then log the commit and time in state.md.\n3. MOONSHOT: build one bold idea nobody asked for, in its own draft pull request.\n4. REPORT: one page with before and after screenshots and one or two lines per change, each with thumbs up or down. List what failed and what was not tested.\n5. LEARN: when I respond, record what I liked and disliked in taste.md. Read it first next time.\n\nStop at the end time, when I say stop, or when the backlog is empty.",
+      "verifier": "Tests and build on every change, a separate reviewing agent, a never-touch list, and the owner's thumbs up or down recorded for the next run.",
+      "outcome": "On Dec 22, 2026, 19 changes were ready between 02:28 and 03:30 with 0 failures and 139 of 139 tests passing. Review caught real faults before morning, including double-counted bills and wrong totals. The taste file, written after the owner responded, counts 20 changes and records a thumbs up for all of them and for the moonshot. Real Google sign-in and the real spreadsheet were not tested, and the report says so.",
+      "receipts": [
+        "https://github.com/bogoch/finance-app/blob/main/.night-shift/reports/2026-12-22.md",
+        "https://github.com/bogoch/finance-app/blob/main/.night-shift/taste.md",
+        "https://github.com/bogoch/finance-app/blob/main/.night-shift/state.md"
+      ],
+      "tags": [
+        "night-shift",
+        "taste-memory",
+        "overnight",
+        "human-feedback",
+        "screenshots",
+        "commit-forensics"
+      ]
+    },
+    {
+      "id": "flyjack-gated-experiment-refusal",
+      "title": "The Experiment That Refused to Run: Pre-Set Gates and a Publishable No (Flyjack Fly-Brain Model)",
+      "tagline": "Write the tests your experiment must pass to mean anything before you run it. When the gates fail, the loop's product is an explanation of why, and not a misleading result.",
+      "category": "05-autoresearch-and-science",
+      "ambition": "frontier",
+      "runtimes": [
+        "Claude Code",
+        "Claude Opus 5.6",
+        "Any Agent"
+      ],
+      "channels": [
+        "github-dork"
+      ],
+      "author": "`hecatonheyrus/flyjack`",
+      "source_url": "https://github.com/hecatonheyrus/flyjack/blob/main/docs/REPORT.md",
+      "prompt": "[Reconstructed from the repository's protocol, README and report]\n\nQuestion: can <MODEL> learn <TASK>?\n\n1. PROTOCOL FIRST. Before any run, write the gates that must pass for a result to mean anything, each with a number. Commit them.\n2. REFUSE BY DEFAULT. The experiment command must refuse to start until every gate has passed. Label any exploratory session as not interpretable.\n3. DIAGNOSE each failed gate with controlled cuts: remove one component, rerun, and record what changed.\n4. CONFIRM every candidate fix with fresh seeds and a pass mark set beforehand. Four of five when five were required is a failure.\n5. LOG everything, including failed and stopped runs. Never overwrite an output. Record configuration and commit for each run.\n6. STOPPING RULE, agreed in advance: if no fix has independent support, stop and write up the negative result: what was tested, where the signal stops, and what would have to change.\n\nClaim only what the gates allow. A result about the model is not a result about nature.",
+      "verifier": "Numeric gates committed before the experiment, enforced by the launch command, with fresh-seed confirmation and a stopping rule agreed in advance.",
+      "outcome": "On a 166,700-neuron fly connectome model, the vision gate failed: one cue activated 1 of 4,064 Kenyon cells and the other activated 1,464 in a runaway. The best repair passed 4 of 5 confirmation seeds where 5 were required, so it was rejected. The learning experiment was never run, and a draft report from Dec 21, 2026 explains the three blocking causes.",
+      "receipts": [
+        "https://github.com/hecatonheyrus/flyjack/blob/main/docs/REPORT.md",
+        "https://github.com/hecatonheyrus/flyjack/blob/main/docs/PROTOCOL.md"
+      ],
+      "tags": [
+        "negative-result",
+        "preregistration",
+        "neuroscience",
+        "connectome",
+        "stopping-rule",
+        "non-coding",
+        "commit-forensics"
       ]
     }
   ]

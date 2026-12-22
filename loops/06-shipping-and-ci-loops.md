@@ -2,7 +2,7 @@
 
 > Production-tested /goal, /loop, /schedule, Ralph, context-ablation, and unattended PR shipping/babysitting workflows.
 
-**43 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**44 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -49,6 +49,7 @@
 - [Theo `t3dotgg/tstack` `/catch-up` & `/swarm` Neon-Vetting Lifecycle Loop](#theo-tstack-catchup-and-swarm-vetting-loop): Manage dozens of parallel agent threads without drowning: audit stale work against live `origin` and teammate PRs (`DROP` + handle-scoped cleanup + auto-settle vs `CONTINUE` + `git range-diff` + 15s ELI5), and vet swarm PRs with a 3-question Neon rubric.
 - [PostHog Self-Driving: Telemetry-Driven Scouts + Persistent Memory -> Prioritized Inbox -> Sandboxed PRs (6,000+ PRs Shipped)](#posthog-self-driving-product-scouts-pr-loop): Wire ~40 production telemetry streams (exceptions, session-replay dead clicks/stalls, support tickets, Linear) into scheduled narrow Scouts with multi-day memory that verify user impact before clustering evidence into a prioritized Inbox and opening sandboxed PRs.
 - [Tool-Result Token-Budget Countdown (`tokens remaining: X`): Long-Horizon Pacing Harness Injection (+16.8pp on ProgramBench)](#opus-5-6-token-budget-countdown-harness-loop): A one-line harness-level convergence primitive for long-running coding loops: append `tokens remaining: X` to every tool result so the model paces exploration, verification, and handoff ahead of context limits instead of crashing mid-refactor.
+- [Night Shift With a Taste File: 19 Reviewed Changes, One Moonshot, and a Thumbs-Up Page by Morning](#bogoch-night-shift-taste-memory): Wake up to one branch and one page of before and after screenshots. Your thumbs up or down is saved to a taste file, so the next night starts from what you liked.
 
 ---
 
@@ -1016,5 +1017,35 @@ CONVERGENCE RULE FOR LONG-HORIZON LOOPS:
 - **Verifier / Stop Signal:** Controlled A/B harness ablation on long-horizon coding benchmarks (ProgramBench) holding model weights and prompts identical while toggling only the tool-result token countdown footer.
 - **Observed Outcome / Receipts:** 581 likes and 702 bookmarks on X (Dec 21, 2026); controlled ProgramBench comparison jumped Claude Opus 5.6 from 78.6% (no token counter) to 95.4% (with token counter, +16.8 percentage points), flipping Opus 5.6 from trailing Opus 5.5 (91.2%) to beating it by +4.3pp purely via a one-line harness change.
 - **Primary Links:** [receipt 1](https://x.com/harris_p10/status/2135154470426468435)
+
+---
+
+<a id="bogoch-night-shift-taste-memory"></a>
+## Night Shift With a Taste File: 19 Reviewed Changes, One Moonshot, and a Thumbs-Up Page by Morning
+
+*Wake up to one branch and one page of before and after screenshots. Your thumbs up or down is saved to a taste file, so the next night starts from what you liked.*
+
+- **Author / Source:** `bogoch/finance-app` · [https://github.com/bogoch/finance-app/tree/main/.night-shift](https://github.com/bogoch/finance-app/tree/main/.night-shift)
+- **Ambition:** `production` · **Runtimes:** `Claude Code`, `Claude Opus 5.6`, `Claude Sonnet` · **Discovery Channels:** `github-dork`
+
+```text
+[Reconstructed from the checked-in .night-shift/ config, state, taste and report files]
+
+Run a night shift on <REPO>. Nothing goes live: one night branch, one pull request in the morning.
+
+BEFORE STARTING, write .night-shift/config.yml: end time, verify commands, what cannot be verified here, what a push to main triggers, and a never_touch list (deploy workflows, sign-in, data deletion, open branches waiting for me).
+
+1. DISCOVER with separate agents: ideas, bugs, security, design, and an outsider's view. Rank the backlog using taste.md.
+2. For each task: build it, have another agent review it, fix what the review finds, run the verify commands, then log the commit and time in state.md.
+3. MOONSHOT: build one bold idea nobody asked for, in its own draft pull request.
+4. REPORT: one page with before and after screenshots and one or two lines per change, each with thumbs up or down. List what failed and what was not tested.
+5. LEARN: when I respond, record what I liked and disliked in taste.md. Read it first next time.
+
+Stop at the end time, when I say stop, or when the backlog is empty.
+```
+
+- **Verifier / Stop Signal:** Tests and build on every change, a separate reviewing agent, a never-touch list, and the owner's thumbs up or down recorded for the next run.
+- **Observed Outcome / Receipts:** On Dec 22, 2026, 19 changes were ready between 02:28 and 03:30 with 0 failures and 139 of 139 tests passing. Review caught real faults before morning, including double-counted bills and wrong totals. The taste file, written after the owner responded, counts 20 changes and records a thumbs up for all of them and for the moonshot. Real Google sign-in and the real spreadsheet were not tested, and the report says so.
+- **Primary Links:** [receipt 1](https://github.com/bogoch/finance-app/blob/main/.night-shift/reports/2026-12-22.md) · [receipt 2](https://github.com/bogoch/finance-app/blob/main/.night-shift/taste.md) · [receipt 3](https://github.com/bogoch/finance-app/blob/main/.night-shift/state.md)
 
 ---
