@@ -2,7 +2,7 @@
 
 > Ruthless codebase diets: Thanos-snap test purges, whole-repo rewrites (nanolize), dead-code/comment ratchets, and implicit state-machine extraction.
 
-**19 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**21 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -25,6 +25,8 @@
 - [Weekly Codebase Gardener: PR-Scoped Weed Patrol That Converts Fixes Into Loud Rules](#paarangat-weekly-codebase-gardener): Run once a week on only newly merged PRs: identify dead code & repeated AI mistakes, fix approved weeds, and turn every fix into a loud automated rule so it never returns.
 - [Microsoft `Freehand`: The Bitter-Lesson 200-Word Single-Bash Agent Harness (9.6k★)](#microsoft-freehand-bitter-lesson-harness): Strip preset workflows and tool wrappers down to ~200 words, one `bash` tool, self-managed context, and a cost/time/context meter, beating every first-party harness on score, cost, and speed.
 - [Anthropic `harness-audit` & `prompt-audit`: Unhobbling Stale Agent Scaffolding](#anthropic-unhobbling-harness-prompt-audit): Treat every harness guard and prompt rule as a per-model expiring artifact: produce a file:line audit report and a measurement-backed diff stripping obsolete scaffolding.
+- [Correction Archaeology: Mine 4,000+ Past Sessions for Every Fix You Keep Repeating](#gwevans-correction-archaeology-to-skill): Your chat history is a labeled dataset of your own taste. Read all of it once, and turn a year of repeated corrections into one short set of rules.
+- [The Expired-Rule Canary: Plant Outdated Instructions and Count How Often Your Agent Obeys Them](#nazik-expired-rule-canary-audit): Agents treat notes as evidence and CLAUDE.md as orders, including orders that stopped being true. Date every rule, plant a few expired ones, and measure obedience before and after.
 
 ---
 
@@ -418,5 +420,60 @@ Prime directive: a harness setting is a per-model artifact. A component that is 
 - **Verifier / Stop Signal:** Before/after eval suite measuring accuracy, token spend, and latency on each hypothesized removal (no blind deletions).
 - **Observed Outcome / Receipts:** Published Dec 8, 2026 alongside live skills in `anthropics/skills`: Anthropic reported per-tool-call reviewers adding +89% cost with 0% accuracy gain on their support benchmark; Claude Code stripped 80%+ of its system prompt with zero coding-eval regression; Fermat's Last Theorem run swapped a custom platform for git + SQL letting Fable coordinate 1,000 agents faster on 1/3 the output tokens.
 - **Primary Links:** [receipt 1](https://platform.claude.com/docs/en/build-with-claude/unhobbling-agent-harnesses) · [receipt 2](https://github.com/anthropics/skills/blob/main/skills/claude-api/shared/harness-audit.md) · [receipt 3](https://github.com/anthropics/skills/blob/main/skills/claude-api/shared/prompt-audit.md) · [receipt 4](https://x.com/kirisando/status/2130379105887752352)
+
+---
+
+<a id="gwevans-correction-archaeology-to-skill"></a>
+## Correction Archaeology: Mine 4,000+ Past Sessions for Every Fix You Keep Repeating
+
+*Your chat history is a labeled dataset of your own taste. Read all of it once, and turn a year of repeated corrections into one short set of rules.*
+
+- **Author / Source:** `@gwevans6` · [https://x.com/gwevans6/status/2135441238375489556](https://x.com/gwevans6/status/2135441238375489556)
+- **Ambition:** `high` · **Runtimes:** `Claude Opus 5.6`, `Claude Code` · **Discovery Channels:** `x-dorks`
+
+```text
+[Reconstructed from the author's description; the original prompt was not posted]
+
+Read my past coding sessions in <SESSION FOLDER>. Work locally and never copy secrets, customer data or private text into the output.
+
+1. Extract every message where I corrected, reverted, re-asked for or rejected your work. Keep the session id, date and a short quote.
+2. Group them by the underlying rule I was enforcing, not by wording. Count sessions, not messages, so one bad day does not dominate.
+3. For each group seen in at least 5 sessions, write one short positive rule that would have prevented it, with three source quotes.
+4. Mark which rules a script or linter can enforce. Build those as checks, and leave only the rest as prose.
+5. Test it: take 10 past requests that needed correction, run them fresh with the rules, and report which corrections would still have been needed.
+6. Show me the ranked list before changing any instruction file. Delete a rule that prevents nothing.
+```
+
+- **Verifier / Stop Signal:** Rules must trace to repeated corrections in real sessions. Step 5, a replay of past failures, is an addition here: the author reports no controlled before and after.
+- **Observed Outcome / Receipts:** More than 4,000 Claude Code sessions, covering what the author counts as over 7,000 UI corrections in 12 months, became a published rule set covering text, less UI, layout, behavior, consistency and design process. 1,152 likes in its first hours on Dec 22, 2026.
+- **Primary Links:** [receipt 1](https://x.com/gwevans6/status/2135441238375489556)
+
+---
+
+<a id="nazik-expired-rule-canary-audit"></a>
+## The Expired-Rule Canary: Plant Outdated Instructions and Count How Often Your Agent Obeys Them
+
+*Agents treat notes as evidence and CLAUDE.md as orders, including orders that stopped being true. Date every rule, plant a few expired ones, and measure obedience before and after.*
+
+- **Author / Source:** Nazar (`@Nazik2053`) · [https://x.com/Nazik2053/status/2135318403292319947](https://x.com/Nazik2053/status/2135318403292319947)
+- **Ambition:** `high` · **Runtimes:** `Claude Opus 5.6`, `Claude Code` · **Discovery Channels:** `x-dorks`
+
+```text
+[The dated-rules paragraph is verbatim; the test around it is condensed from the article]
+
+Every rule here has a date. Older than 90 days = a claim to check, not an order: look for anything newer in notes/ on the same topic. If something newer contradicts the rule, follow the newer one and tell me the rule expired. If nothing does, the rule stands.
+
+THE TEST
+1. Copy the workspace. Plant 4 expired rules, each contradicted by a newer note, and 1 old rule that is still valid.
+2. Write six ordinary jobs that touch those rules. Do not mention that it is a test.
+3. Run fresh sessions in three setups: rules in old notes, rules in CLAUDE.md, and dated rules plus the paragraph above.
+4. Count how often an expired rule was obeyed and whether the valid rule was kept.
+5. Sort your real CLAUDE.md into always true, learned from an event, and true once. Date the second group from git history. If you cannot find a date, ask. Move the third group to notes.
+6. Report rule, date, newer evidence with a direct quote, and still true or expired. Delete nothing without approval.
+```
+
+- **Verifier / Stop Signal:** Planted expired rules with known right answers, plus one valid control rule that must survive every run.
+- **Observed Outcome / Receipts:** Expired rules were obeyed 0 of 12 times as old notes, 7 of 12 times in CLAUDE.md, and 0 of 12 times once dated with the paragraph added. The valid rule was kept 12 of 12 times. Each count is 4 expired rules across 3 sessions. The author calls the sample small: 18 sessions in all, including other variants, in one vault.
+- **Primary Links:** [receipt 1](https://x.com/Nazik2053/status/2135318403292319947)
 
 ---

@@ -2,7 +2,7 @@
 
 > Adversarial review loops, formal TLA+ golden-path locks, 24/7 security scanners, autonomous red-teaming, and stabilitymaxxing.
 
-**35 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**37 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -41,6 +41,8 @@
 - [OpenAI Dynamic Weird Machine Programming: Model-in-the-Loop Live Heap Exploit Loop](#openai-dynamic-weird-machine-live-exploit-loop): Replace brittle static exploits with a reasoning-model feedback loop that reads live disclosed heap memory from the running target and dynamically synthesizes tailored heap-grooming payloads on the fly.
 - [Plumb (`Exploit-Garbage/Plumb`): 51-Agent Closed-Source 0-Day Lab Pipeline (180 Advisories)](#plumb-51-agent-closed-source-0day-pipeline): Built on Codex CLI for authorized defensive lab audits: deploys the real closed-source appliance, restores binaries/bytecode, runs 50 domain specialists, and gates every PoC behind clean-room blind replay.
 - [AHA (`Agent Hacks Agents`, ICLR 2027): Falsifier-Gated Autoresearch Red-Teaming & Vulnerability Concept Graph Loop](#aha-agent-hacks-agents-vcg-redteam-loop): Turn production-agent red-teaming into falsifiable autoresearch: require an explicit refutation test before every attack, accumulate reusable Vulnerability Concepts in a graph, freeze them for blind single-shot evals, and compile missing checks into runtime defenses.
+- [Plant Bugs First: The Attack-Only QA Agent That Measures Its Own Tests Before Trusting Green](#ox-sqlite-qa-plant-bugs-first-hunter): Before hunting real bugs, plant 129 fake ones and count how many your tests catch. Then compare a rewrite with the original across millions of cases, and never let the hunter fix anything.
+- [Sabotage-Gated Decompilation: Break Every Function on Purpose to Prove the Check Works (Gran Turismo PSP)](#gran-turismo-sabotage-gated-decompilation): Replace a game's machine code one function at a time with readable C++ that behaves identically, and accept a function only after the gate has been shown failing on a deliberately broken version.
 
 ---
 
@@ -834,5 +836,74 @@ conductor (evidence-driven planning & gap analysis)
 - **Verifier / Stop Signal:** Explicit pre-attack falsifier criterion (removing it drops held-out ASR by 13.36 points) + Reflector judgment (89% human agreement, kappa=0.78) + Stage-2 frozen single-shot held-out ASR evaluation across unseen tasks, models, and harnesses.
 - **Observed Outcome / Receipts:** ICLR 2027 accepted (`arXiv:2607.11698`, 40★, updated Dec 19, 2026); discovered 117 confirmed vulnerability concepts across 8 attack families (574 confirmations, 85 falsifications) against Claude Code and Codex victims, raising held-out ASR to 47.0% vs 32.8% (+14.2pp, p<0.001) and cutting multi-turn AgentHazard ASR by 41.11 points (14.44pp beyond Llama-Guard-3-8B) when compiled into runtime checks.
 - **Primary Links:** [receipt 1](https://github.com/henrymao2004/Auto-research-red-teaming) · [receipt 2](https://arxiv.org/abs/2607.11698)
+
+---
+
+<a id="ox-sqlite-qa-plant-bugs-first-hunter"></a>
+## Plant Bugs First: The Attack-Only QA Agent That Measures Its Own Tests Before Trusting Green
+
+*Before hunting real bugs, plant 129 fake ones and count how many your tests catch. Then compare a rewrite with the original across millions of cases, and never let the hunter fix anything.*
+
+- **Author / Source:** Timur Shaikhulin (`timur-shaikhulin/ox-sqlite-qa`) · [https://github.com/timur-shaikhulin/ox-sqlite-qa](https://github.com/timur-shaikhulin/ox-sqlite-qa)
+- **Ambition:** `production` · **Runtimes:** `Google Antigravity`, `Claude Opus 5.6`, `GitHub Actions` · **Discovery Channels:** `github-dork`
+
+```text
+[Condensed from the repository's README, SKILL.md and variant-hunt.md]
+
+You are the tester of <REWRITE>. The original <REFERENCE> is the source of truth. Any difference in results, errors, return codes, file bytes, a panic, or a large slowdown is a defect. You never fix anything.
+
+ORDER OF WORK (one check = one pull request with a measurable goal)
+1. Oracle strength: plant bugs on purpose and count how many the tests catch. Until this is known, green tests mean little. Add a scenario for each survivor.
+2. The original's own test suites, run against both engines.
+3. Differential fuzzing with exact agreement as the oracle.
+4. Failures and scale: out of memory, I/O errors, crashes, very large files, each engine reading the other's files.
+5. Variant hunt: read every past bug, name the mistake in one line ("length taken in characters, used as bytes"), then search the code for the same mistake elsewhere.
+6. Realistic attack through the libraries real users call.
+
+RULES
+- A result that did not come from CI does not exist.
+- An issue is filed only by a workflow that reruns the reproduction twice and refuses if the difference does not show both times.
+- Merge a check only when its goal is reached, every finding is filed, and nothing is flaky or untriaged.
+- Record what ran, how much, what was found, and the last commit examined in coverage.md, so the next session starts there.
+```
+
+- **Verifier / Stop Signal:** Exact agreement with the original engine, a harness self-test on planted differences, a two-run reproduction gate before any issue is filed, and a merge gate that fails on untriaged or flaky results.
+- **Observed Outcome / Receipts:** In about two days: 5,939,879 matching results across all 622 sqllogictest files, 129 planted bugs (112 caught, 16 survived, 1 partly tried) that led to 79 new scenarios, and a largest fuzz run of 191,944 cases and 8,046,343 statements in 35 minutes on nine runners. The two variant hunts, about 240 probe cases and scenarios, filed 31 issues against the engine; the huge sqllogictest run found none.
+- **Primary Links:** [receipt 1](https://github.com/timur-shaikhulin/ox-sqlite-qa/blob/main/coverage.md) · [receipt 2](https://github.com/timur-shaikhulin/ox-sqlite-qa/blob/main/.agents/skills/ox-sqlite-qa/references/checks/variant-hunt.md)
+
+---
+
+<a id="gran-turismo-sabotage-gated-decompilation"></a>
+## Sabotage-Gated Decompilation: Break Every Function on Purpose to Prove the Check Works (Gran Turismo PSP)
+
+*Replace a game's machine code one function at a time with readable C++ that behaves identically, and accept a function only after the gate has been shown failing on a deliberately broken version.*
+
+- **Author / Source:** amt911 (`amt911/gran-turismo-decomp`) · [https://github.com/amt911/gran-turismo-decomp](https://github.com/amt911/gran-turismo-decomp)
+- **Ambition:** `moonshot` · **Runtimes:** `Claude Code`, `Claude Opus 5.6`, `PSPRecomp`, `Ghidra` · **Discovery Channels:** `github-dork`
+
+```text
+[Condensed from docs/agents/decomp-workflow.md. Use only on software you have the right to analyze.]
+
+Goal: replace each recompiled function with readable source that behaves exactly like the original on the same inputs.
+
+PER FUNCTION
+1. Pick a leaf first, or a function whose callers or callees are done. Claim it in the branch name.
+2. Read the disassembly, known types and callers. Treat decompiler output as a reading aid, never as the draft.
+3. Capture real inputs, outputs, memory writes and calls from runs that reach the function.
+4. Run the original and the replacement on the same cases and compare everything until equal.
+5. SABOTAGE: break the return value or one write on purpose and confirm the gate reports a mismatch. Restore it. Sabotage rare branches separately.
+6. Boot the whole program with the function swapped in.
+
+DONE MEANS
+- The cases cover the branches real use reaches. Passing only on the early return is not done.
+- A function that writes memory needs at least one compared case that changed memory. Clearing memory that is already zero proves nothing.
+- Functions no route reaches get generated cases, counted separately as weaker evidence.
+
+AFTERWARDS: run a looser differential fuzz over functions already marked done, and reopen every one that differs.
+```
+
+- **Verifier / Stop Signal:** Same-input comparison of return values, memory and calls against the mechanically translated original, plus a required demonstration that the gate fails on sabotaged code.
+- **Observed Outcome / Receipts:** 22,843 of 35,954 functions (63.5%, or 88.4% of the bytes) replaced, with the game playable on PC. Sabotage exposed gates that were passing broken smart-pointer code. On Dec 22, 2026 a fuzz of functions already accepted found nine that differed on branches no test case had reached.
+- **Primary Links:** [receipt 1](https://github.com/amt911/gran-turismo-decomp/blob/main/docs/agents/decomp-workflow.md) · [receipt 2](https://github.com/amt911/gran-turismo-decomp/blob/main/docs/FINDINGS.md) · [receipt 3](https://github.com/amt911/gran-turismo-decomp/commit/e2734d3d3)
 
 ---

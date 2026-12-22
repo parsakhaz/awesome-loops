@@ -6,11 +6,11 @@
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 [![Interactive Site](https://img.shields.io/badge/Interactive_Directory-GitHub_Pages-4ee1b3?style=flat-square)](https://parsakhaz.github.io/awesome-loops/)
-[![Loops](https://img.shields.io/badge/Curated_Loops-209-7c9cff?style=flat-square)](catalog.json)
+[![Loops](https://img.shields.io/badge/Curated_Loops-221-7c9cff?style=flat-square)](catalog.json)
 [![Auto-Updated](https://img.shields.io/badge/Pane_Loop-Every_3_Days-f5b963?style=flat-square)](meta/pane-loop-prompt.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-9aa6be?style=flat-square)](LICENSE)
 
-[**Browse Interactive Site →**](https://parsakhaz.github.io/awesome-loops/) · [**Meta-Loop (`loop-hunter`)**](meta/loop-hunter.md) · [**3-Day Pane Loop**](meta/pane-loop-prompt.md) · [**YouTube Scour (160 Videos)**](youtube/README.md) · [**Theo & T3 Loops**](theo/README.md) · [**Anthropic Loops**](companies/anthropic.md) · [**Industry & OSS Forensics**](companies/industry-and-oss.md) · [**Loop Anatomy**](patterns/anatomy-of-a-loop.md) · [**Methodology**](METHODOLOGY.md)
+[**Browse Interactive Site →**](https://parsakhaz.github.io/awesome-loops/) · [**Meta-Loop (`loop-hunter`)**](meta/loop-hunter.md) · [**3-Day Pane Loop**](meta/pane-loop-prompt.md) · [**Usage Burn Playbook**](meta/usage-burn-playbook.md) · [**YouTube Scour (160 Videos)**](youtube/README.md) · [**Theo & T3 Loops**](theo/README.md) · [**Anthropic Loops**](companies/anthropic.md) · [**Industry & OSS Forensics**](companies/industry-and-oss.md) · [**Loop Anatomy**](patterns/anatomy-of-a-loop.md) · [**Methodology**](METHODOLOGY.md)
 
 </div>
 
@@ -44,6 +44,7 @@ New to the directory? These five loops consistently deliver the highest ROI on r
 
 ## Latest Additions (Dec 2026)
 
+- **Opus 5.6 Usage-Reset Hunt (Dec 22, second run):** Added the [**Usage Burn Playbook**](meta/usage-burn-playbook.md) (what to run before the December 24 reset deadline, at which effort) and 12 loops, led by the [**Overnight Archive Discovery Swarm**](loops/05-autoresearch-and-science.md#jgsops-overnight-archive-discovery-swarm) (two possibly unpublished historical findings in one night), [**Plant Bugs First**](loops/04-verification-and-security.md#ox-sqlite-qa-plant-bugs-first-hunter) (129 planted bugs, then 5.9M matching SQL results), the [**Identical-Output Speed Audit**](loops/02-performance-swarms.md#big2-identical-output-speed-audit) (comparing outputs in the study behind it exposed a data bug in about 90% of games) and the [**Expired-Rule Canary**](loops/03-architecture-and-purges.md#nazik-expired-rule-canary-audit) (stale rules obeyed 7 of 12 times, then 0 of 12).
 - **Opus 5.6 Swarms, React Differential Fuzzing & Visual Loops (Dec 22 Hunt):** Added [**Sebastian McKenzie `sebmck/react`**](loops/02-performance-swarms.md#sebmck-react-one-update-path-fuzz-loop) (autonomous single-fiber React rewrite, 394k LOC cut, 125 issues fixed, 200-seed differential app/hydration fuzzer + serialized timing queue), [**Anthropic 100+ Opus 5.6 Manhattan Swarm**](loops/01-delusional-mega-prompts.md#anmoltukrel-100-agent-manhattan-robot-cyclist-swarm) (17k likes, micro-scoped workers + self-built robot cyclist tester), [**Alex Albert's Reference & Picky-Expert 3D Loop**](loops/01-delusional-mega-prompts.md#alexalbert-opus-3d-reference-critic-loop) (verbatim Opus 5.6 prompt), and [**Tool-Result Token-Budget Countdown**](loops/06-shipping-and-ci-loops.md#opus-5-6-token-budget-countdown-harness-loop) (78.6% -> 95.4% on ProgramBench).
 - **Frontier AI Research, Self-Distilled Swarms & P2P Kernels (Dec 22 Hunt):** Added [**Noam Brown x OpenAI Voyager (`GPT-Ada`)**](loops/05-autoresearch-and-science.md#noam-brown-gpt-ada-48h-poker-research-loop) (48h unguided research loop beating GTO Wizard v3), [**TensorFold `Myelin Hive`**](loops/02-performance-swarms.md#tensorfold-myelin-hive-p2p-kernel-genomes) (2.8k★ idle-GPU bit-exact Ed25519 P2P kernel genomes), [**Hugging Face `SmolSwarm`**](loops/05-autoresearch-and-science.md#huggingface-smolswarm-self-distilled-team-loop) (4 self-distilled 9B agents match 16 at >2.4x speedup), [**Autoresearch Scaling Laws & Periodic Forgetting**](loops/05-autoresearch-and-science.md#masterzhou-autoresearch-scaling-laws-and-forgetting) (1,473 runs + Berkeley/Stanford full-state reset protocol), and [**AHA `Agent Hacks Agents`**](loops/04-verification-and-security.md#aha-agent-hacks-agents-vcg-redteam-loop) (ICLR 2027 falsifier-gated red-team concept graph).
 - **Self-Driving Product Loops & Physical Hardware Frontiers (Dec 22 Hunt):** Added [**PostHog Self-Driving**](loops/06-shipping-and-ci-loops.md#posthog-self-driving-product-scouts-pr-loop) (6,000+ PRs shipped via telemetry Scouts + persistent memory), [**USC `WBC-Agent`**](loops/07-growth-ops-and-personal.md#wbc-agent-humanoid-self-improvement-grounding-loop) (1,300h humanoid self-improvement & Unitree G1 sim-to-real grounding), [**`PhyHarness`**](loops/07-growth-ops-and-personal.md#phyharness-smt-mus-multiphysics-hardware-loop) (<1 ms SMT/MUS pre-check + L0-L3 RF/power hardware backtracking), and [**Anthropic + Arm `MHS` Physical AI**](loops/07-growth-ops-and-personal.md#anthropic-mhs-physical-ai-hardware-loops) (QuEra 99.3% quantum laser lock + CMU 3x faster wet-lab robotics).
@@ -52,17 +53,17 @@ New to the directory? These five loops consistently deliver the highest ROI on r
 
 ---
 
-## Directory Map (209 Curated Loops)
+## Directory Map (221 Curated Loops)
 
 | Category | Count | Signature Loops |
 |---|---:|---|
-| [**01 · Delusional & God-Tier Mega-Prompts**](loops/01-delusional-mega-prompts.md) | 17 | [`loop-hunter`](meta/loop-hunter.md), The Crossfall Loop, 1000× Game Gauntlet, 100+ Opus Manhattan Swarm, Alex Albert 3D Critic, `@gabriel1` Master Prompt |
-| [**02 · Performance & Optimization Swarms**](loops/02-performance-swarms.md) | 29 | `[NBR]` Wire-Byte Reduction (-69% to -77%), `sebmck/react` Fuzz Rewrite, TensorFold `Myelin Hive`, Ramp `harness-opt`, Weco Merge Oracle, Shopify Liquid `#2056` |
-| [**03 · Architecture, Simplification & Codebase Purges**](loops/03-architecture-and-purges.md) | 19 | Implicit State Machines + TLA+, Theo Thanos Snap (-424k LOC), Weekly Codebase Gardener, Microsoft `Freehand`, Anthropic `harness-audit`, Comment Ratchet-Delete |
-| [**04 · Verification, Formal Methods & Security Loops**](loops/04-verification-and-security.md) | 35 | Anthropic `Rattle` + `AnTT`, Capy Swarms (990 PoCs), AHA Falsifier Red-Team, Antinuous Monitor, Anomaly `tear`, `defuse/fourfold` |
-| [**05 · Autoresearch & Scientific Discovery Loops**](loops/05-autoresearch-and-science.md) | 42 | Karpathy `autoresearch`, Anthropic `Claude Conjectures`, OpenAI `GPT-Ada` 48h Poker, HF `SmolSwarm`, Periodic Forgetting Resets, Stanford Meta-Harness |
-| [**06 · Shipping, CI & Daily Engineering Loops**](loops/06-shipping-and-ci-loops.md) | 43 | Shopify 90-Day Rust Factory, Anthropic Cloud Routines (30k/day), PostHog Self-Driving (6k PRs), Stripe Minions, Token-Budget Countdown, Ralph Wiggum |
-| [**07 · Growth, Ops, Hardware & Wild Moonshots**](loops/07-growth-ops-and-personal.md) | 24 | Anthropic + Arm `MHS` Physical AI, USC `WBC-Agent` Humanoid, `PhyHarness` RF/Power SMT, OpenROAD Ibex RISC-V ASIC, PostHog `products/autoresearch`, Diode PCB |
+| [**01 · Delusional & God-Tier Mega-Prompts**](loops/01-delusional-mega-prompts.md) | 18 | [`loop-hunter`](meta/loop-hunter.md), The Crossfall Loop, 1000× Game Gauntlet, 100+ Opus Manhattan Swarm, Alex Albert 3D Critic, `@gabriel1` Master Prompt |
+| [**02 · Performance & Optimization Swarms**](loops/02-performance-swarms.md) | 31 | `[NBR]` Wire-Byte Reduction (-69% to -77%), `sebmck/react` Fuzz Rewrite, TensorFold `Myelin Hive`, Ramp `harness-opt`, Weco Merge Oracle, Shopify Liquid `#2056` |
+| [**03 · Architecture, Simplification & Codebase Purges**](loops/03-architecture-and-purges.md) | 21 | Implicit State Machines + TLA+, Theo Thanos Snap (-424k LOC), Weekly Codebase Gardener, Microsoft `Freehand`, Anthropic `harness-audit`, Comment Ratchet-Delete |
+| [**04 · Verification, Formal Methods & Security Loops**](loops/04-verification-and-security.md) | 37 | Anthropic `Rattle` + `AnTT`, Capy Swarms (990 PoCs), AHA Falsifier Red-Team, Antinuous Monitor, Anomaly `tear`, `defuse/fourfold` |
+| [**05 · Autoresearch & Scientific Discovery Loops**](loops/05-autoresearch-and-science.md) | 45 | Karpathy `autoresearch`, Anthropic `Claude Conjectures`, OpenAI `GPT-Ada` 48h Poker, HF `SmolSwarm`, Periodic Forgetting Resets, Stanford Meta-Harness |
+| [**06 · Shipping, CI & Daily Engineering Loops**](loops/06-shipping-and-ci-loops.md) | 44 | Shopify 90-Day Rust Factory, Anthropic Cloud Routines (30k/day), PostHog Self-Driving (6k PRs), Stripe Minions, Token-Budget Countdown, Ralph Wiggum |
+| [**07 · Growth, Ops, Hardware & Wild Moonshots**](loops/07-growth-ops-and-personal.md) | 25 | Anthropic + Arm `MHS` Physical AI, USC `WBC-Agent` Humanoid, `PhyHarness` RF/Power SMT, OpenROAD Ibex RISC-V ASIC, PostHog `products/autoresearch`, Diode PCB |
 
 ---
 

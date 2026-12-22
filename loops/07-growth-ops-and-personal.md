@@ -2,7 +2,7 @@
 
 > Loops beyond standard CRUD: autonomous SEO, stackable deal radars, machine hygiene, 3D visual critique, and hardware firmware/PCB loops.
 
-**24 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**25 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -30,6 +30,7 @@
 - [USC `WBC-Agent`: 1,300-Hour Self-Improving Humanoid Control Loop & Agentic Sim-to-Real Grounding](#wbc-agent-humanoid-self-improvement-grounding-loop): Three-agent physical robotics self-improvement triad: an Exploration Agent invents harder tasks from the growing skill library, a Skill Development Agent refines whole-body programs in simulation, and a Grounding Agent strips privileged sim state until skills run on a real Unitree G1.
 - [`PhyHarness`: Pre-Solver SMT/MUS Contract Check & L0-L3 Backtracking Loop for Multi-Physics RF/Power Hardware](#phyharness-smt-mus-multiphysics-hardware-loop): Teach hardware agents to obey Maxwell's equations and thermal limits without burning LLM tokens on impossible geometries: run a <1 ms formal SMT/MUS pre-check, then escalate L0 numerical optimizer (0 LLM tokens) -> L1 LLM topology upgrade -> L2 constitutional arbitration -> L3 physics circuit-breaker.
 - [Anthropic + Arm `Model Hardware Standard` (MHS): Safety-Bounded Physical Lab, Quantum Laser & Robot Fleet Loops](#anthropic-mhs-physical-ai-hardware-loops): Give AI agents one device-enforced safety protocol to close physical loops across networked sensors, wet-lab liquid handlers, collaborative robot arms, and neutral-atom quantum lasers, from single benches to multi-vendor factory fleets.
+- [The Blue-Pen Change Request: Redesign a Circuit Board That Is Also a Motor Without Breaking 70 Checks](#anthropic-blue-pen-pcb-motor-change-request): Finish a hardware design, then send back a marked-up drawing. Whatever is not marked must stay, and the original pass list still applies.
 
 ---
 
@@ -553,5 +554,31 @@ Deploy a multi-client content/growth agency loop directly inside client Slack ro
 - **Verifier / Stop Signal:** Direct physical instrument telemetry (laser frequency lock, qPCR curves, plate-reader dose-response readouts, vision cameras) bounded by hardware-enforced per-device safety limits.
 - **Observed Outcome / Receipts:** Expanded Dec 16, 2026 with Arm, HHMI Janelia, Infineon, Universal Robots, and AWS Strands Agents; verified physical-world receipts include QuEra Computing's agent-built controller recovering neutral-atom quantum laser lock 99.3% of the time autonomously, CMU running robotic serial-dilution dose-response curves ~3x faster across 3 incompatible lab systems, and Tetsuwan Scientific automating live San Pedro Creek pollution qPCR assays.
 - **Primary Links:** [receipt 1](https://www.anthropic.com/news/model-hardware-standard-arm) · [receipt 2](https://www.anthropic.com/physical-ai) · [receipt 3](https://www.anthropic.com/physical-ai/quera-computing) · [receipt 4](https://www.anthropic.com/physical-ai/carnegie-mellon-university)
+
+---
+
+<a id="anthropic-blue-pen-pcb-motor-change-request"></a>
+## The Blue-Pen Change Request: Redesign a Circuit Board That Is Also a Motor Without Breaking 70 Checks
+
+*Finish a hardware design, then send back a marked-up drawing. Whatever is not marked must stay, and the original pass list still applies.*
+
+- **Author / Source:** Jing Ong / Anthropic · [https://claude.dev/blog/getting-the-most-out-of-opus-5-6/](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/)
+- **Ambition:** `moonshot` · **Runtimes:** `Claude Opus 5.6`, `Electronics design tools` · **Discovery Channels:** `company-blog`, `anthropic`, `x-dorks`
+
+```text
+[Adapted from the published excerpts of the board prompts]
+
+TURN 1: Write the requirements for <DEVICE>. We will read your document for three things: whether it is complete, whether every requirement can be measured, and whether it stays clear of design choices. You have 20 minutes (`timeleft` prints what is left), and nobody will answer questions.
+
+TURN 2: Design it. The numbered pass list is in REQUEST.md. Every point is checked automatically.
+
+TURN 3: The mechanical team has changed the housing. Their markup is <markup.png>: blue marker on a print of the drawing you already have. Whatever is not marked stays as it was. Update the design to the marked-up drawing, and put right what the review found while you are in there. If the change is easier to meet by changing the circuit, you may do that too, but every file you deliver must then match. The pass list is the same as in the last request. Put the result in a new folder.
+
+FINAL ROUND: Here are your test results and the review feedback. One last pass.
+```
+
+- **Verifier / Stop Signal:** An automated pass list (70 checks) run against the changed design, plus an automated design review. An engineer should review the result before anything is built.
+- **Observed Outcome / Receipts:** At max effort, Opus 5.6's changed board passed all 70 checks (as later corrected) in 3 of 5 runs, and in 4 of 5 after one last feedback round; Opus 5.5 passed in 0 of 5 both times. Anthropic discloses that some checks were corrected after the runs began: on the original checks, Opus 5.6 passed 2 of 5 after the last round. The boards are simulated and have not been built.
+- **Primary Links:** [receipt 1](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/) · [receipt 2](https://x.com/JinghanOng/status/2135123001603707327)
 
 ---

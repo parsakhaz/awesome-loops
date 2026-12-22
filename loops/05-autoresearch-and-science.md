@@ -2,7 +2,7 @@
 
 > Karpathy keep-or-revert loops, frontier physics & astronomy discovery prompts, multi-GPU lab swarms, and Lean math proving.
 
-**42 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**45 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -48,6 +48,9 @@
 - [Noam Brown x OpenAI Voyager (`GPT-Ada`): 48-Hour Unsupervised Autonomous AI Research Loop (World's Strongest Poker Bot)](#noam-brown-gpt-ada-48h-poker-research-loop): Give a frontier research model one unguided 48-hour objective ('make me the world's best poker bot') with zero algorithmic hints and an exploitability/head-to-head match oracle; it independently reinvented continuous bet-size gradient optimization and beat GTO Wizard v3.
 - [Hugging Face `SmolSwarm` + `Legion` + `pi-swarm`: Collaborative Swarm Self-Distillation Loop (4 Small Agents Match 16)](#huggingface-smolswarm-self-distilled-team-loop): Stop brute-forcing swarm headcount: run flat message-board swarms in sandboxed containers (`Legion`), filter verifier-passing collaborative traces, and self-distill a 9B model so 4 trained teammates match 16 untrained ones at >2.4x speedup.
 - [Autoresearch Scaling Laws & Periodic Forgetting Resets (`autoresearch-scaling` + UC Berkeley/Stanford Reset Protocol)](#masterzhou-autoresearch-scaling-laws-and-forgetting): Why long-horizon research loops plateau from context inertia, and the two empirical unlocks: periodic full-history forgetting resets starting strictly from the best verified commit (+15% vs parallel teams, +39% vs single agent) plus peer-best file sharing across 1,473 controlled runs.
+- [Overnight Archive Discovery Swarm: 8 Readers, 6 Refuters, and Two Possibly Unpublished Findings by Morning](#jgsops-overnight-archive-discovery-swarm): Point a swarm at digitized manuscripts nobody has transcribed, collect candidate discoveries, then give a second swarm one job: destroy them. A student found two candidate historical discoveries in one night for 22% of a weekly limit.
+- [Give It a Score, Not Steps: The One-Hour Chess Engine That Invented Its Own Neural Network](#anthropic-score-not-steps-chess-engine): State the goal, the deadline and how it will be scored, then say nothing about method. The model built a basic engine, played it against itself, and trained a network nobody asked for.
+- [The Experiment That Refused to Run: Pre-Set Gates and a Publishable No (Flyjack Fly-Brain Model)](#flyjack-gated-experiment-refusal): Write the tests your experiment must pass to mean anything before you run it. When the gates fail, the loop's product is an explanation of why, and not a misleading result.
 
 ---
 
@@ -983,5 +986,87 @@ CONSTRAINTS & EVALUATION HARNESS:
 - **Verifier / Stop Signal:** Controlled fixed-budget judge scores across 1,473 runs / 52,875 experiments (VLIW SIMD kernels, AtCoder heuristics, lossless telemetry codec, 5-min `nanochat`) plus paired statistical audits and disjoint holdouts.
 - **Observed Outcome / Receipts:** 1,473 controlled runs and 52,875 experiments archived on Hugging Face & Zenodo (`MasterZhou1/autoresearch-scaling`, Dec 15, 2026) establishing Depth, Reach, and Width scaling laws; paired with UC Berkeley/Stanford's forgetting protocol (`arXiv:2610.20563`, Latent Space Paper Club Dec 19, 2026) showing periodic full-state resets beat continuous parallel agents by up to +15% and single agents by up to +39%.
 - **Primary Links:** [receipt 1](https://github.com/MasterZhou1/autoresearch-scaling) · [receipt 2](https://github.com/MasterZhou1/autoresearch-scaling/blob/main/docs/prompts.md) · [receipt 3](https://arxiv.org/abs/2610.20563) · [receipt 4](https://www.youtube.com/watch?v=Ucpm6iBgqHI)
+
+---
+
+<a id="jgsops-overnight-archive-discovery-swarm"></a>
+## Overnight Archive Discovery Swarm: 8 Readers, 6 Refuters, and Two Possibly Unpublished Findings by Morning
+
+*Point a swarm at digitized manuscripts nobody has transcribed, collect candidate discoveries, then give a second swarm one job: destroy them. A student found two candidate historical discoveries in one night for 22% of a weekly limit.*
+
+- **Author / Source:** JGS (`@jgsops`) · [https://x.com/jgsops/status/2135411118122131896](https://x.com/jgsops/status/2135411118122131896)
+- **Ambition:** `moonshot` · **Runtimes:** `Claude Opus 5.6`, `ChatGPT (outside reviewer)`, `Any vision-capable agent` · **Discovery Channels:** `x-dorks`
+
+```text
+[The author's verbatim prompt, translated from Spanish: "Deploy multiple agents. Swarm it. Swarm it. Swarm it. Swarm it. Is that clear? Swarm it." The contract below is reconstructed from the author's account of what the swarm then did.]
+
+Find something in <PUBLIC DIGITIZED ARCHIVE> that no published source reports.
+
+1. READ. Launch 8 agents in parallel over volumes that have no OCR or transcription. Read the page photos directly. Each agent returns candidates with volume, page, image link, transcription, and why it might be new.
+2. SEARCH FOR PRIOR WORK. For every candidate, look for an existing publication. Drop it if one exists.
+3. REFUTE. Launch 6 fresh agents whose only job is to tear the finalists apart. One of them transcribes the key pages again without seeing the first transcription. Count the differences and say whether any changes the meaning.
+4. CROSS-CHECK with independent sources from the period (letters, newspapers, ship logs). Spend no money.
+5. OUTSIDE REVIEW. Give the surviving claims to a model from another lab and ask it to attack them. Lower the confidence of any claim it damages.
+6. PUBLISH THE EVIDENCE, NOT ONLY THE CLAIM: transcriptions, images, calculations, sources, a probability for each claim, and what no specialist has reviewed yet.
+
+Stop when every surviving claim has passed steps 2 to 5. Reporting zero discoveries is a valid result.
+```
+
+- **Verifier / Stop Signal:** A separate refutation swarm, a blind second transcription compared letter by letter, independent period sources, and a hostile review by a model from another lab.
+- **Observed Outcome / Receipts:** About 20 candidates in under 3 hours from more than 30 volumes, cut to 2: a first-person account of the Ibarra expedition (around 1566), and evidence that the October 1722 Tenerife and Huelva/Algarve storms were one storm (author's odds: 75 to 80%). The blind transcription differed in 10 of about 4,300 letters, none changing the meaning. Five hours ran with no human input, and the whole night used 22% of the author's weekly limit. No specialist has reviewed either claim.
+- **Primary Links:** [receipt 1](https://x.com/jgsops/status/2135411118122131896) · [receipt 2](https://x.com/jgsops/status/2135520256567160864)
+
+---
+
+<a id="anthropic-score-not-steps-chess-engine"></a>
+## Give It a Score, Not Steps: The One-Hour Chess Engine That Invented Its Own Neural Network
+
+*State the goal, the deadline and how it will be scored, then say nothing about method. The model built a basic engine, played it against itself, and trained a network nobody asked for.*
+
+- **Author / Source:** Eugene Yan and Addy Osmani / Anthropic · [https://claude.dev/blog/getting-the-most-out-of-opus-5-6/](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/)
+- **Ambition:** `frontier` · **Runtimes:** `Claude Opus 5.6`, `Claude Code` · **Discovery Channels:** `company-blog`, `anthropic`
+
+```text
+[Verbatim]
+
+Implement a strong chess engine. The rules are in RULES.md in your workspace, and you have one hour, after which the workspace is scored as it stands.
+
+[The same shape for your own problem, adapted from the guide:]
+
+<GOAL>. The rules are in RULES.md. A practice version of the scorer is in <PATH>; run it as often as you like. You have <N> hours (the command `timeleft` prints what is left), after which the workspace is scored as it stands. Nobody will answer questions.
+```
+
+- **Verifier / Stop Signal:** An outside scorer the model does not control: here, standard chess match software playing the finished engines against each other after a hard deadline.
+- **Observed Outcome / Receipts:** Engines built by Opus 5.6 beat those built by Opus 5.5 in 98 of 100 games. Self-play followed by training a small network happened in every run without being requested. In a simulated container port given only a target and a practice scorer, Opus 5.6's software unloaded all 360 containers while Opus 5.5's unloaded 89.
+- **Primary Links:** [receipt 1](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/)
+
+---
+
+<a id="flyjack-gated-experiment-refusal"></a>
+## The Experiment That Refused to Run: Pre-Set Gates and a Publishable No (Flyjack Fly-Brain Model)
+
+*Write the tests your experiment must pass to mean anything before you run it. When the gates fail, the loop's product is an explanation of why, and not a misleading result.*
+
+- **Author / Source:** `hecatonheyrus/flyjack` · [https://github.com/hecatonheyrus/flyjack/blob/main/docs/REPORT.md](https://github.com/hecatonheyrus/flyjack/blob/main/docs/REPORT.md)
+- **Ambition:** `frontier` · **Runtimes:** `Claude Code`, `Claude Opus 5.6`, `Any Agent` · **Discovery Channels:** `github-dork`
+
+```text
+[Reconstructed from the repository's protocol, README and report]
+
+Question: can <MODEL> learn <TASK>?
+
+1. PROTOCOL FIRST. Before any run, write the gates that must pass for a result to mean anything, each with a number. Commit them.
+2. REFUSE BY DEFAULT. The experiment command must refuse to start until every gate has passed. Label any exploratory session as not interpretable.
+3. DIAGNOSE each failed gate with controlled cuts: remove one component, rerun, and record what changed.
+4. CONFIRM every candidate fix with fresh seeds and a pass mark set beforehand. Four of five when five were required is a failure.
+5. LOG everything, including failed and stopped runs. Never overwrite an output. Record configuration and commit for each run.
+6. STOPPING RULE, agreed in advance: if no fix has independent support, stop and write up the negative result: what was tested, where the signal stops, and what would have to change.
+
+Claim only what the gates allow. A result about the model is not a result about nature.
+```
+
+- **Verifier / Stop Signal:** Numeric gates committed before the experiment, enforced by the launch command, with fresh-seed confirmation and a stopping rule agreed in advance.
+- **Observed Outcome / Receipts:** On a 166,700-neuron fly connectome model, the vision gate failed: one cue activated 1 of 4,064 Kenyon cells and the other activated 1,464 in a runaway. The best repair passed 4 of 5 confirmation seeds where 5 were required, so it was rejected. The learning experiment was never run, and a draft report from Dec 21, 2026 explains the three blocking causes.
+- **Primary Links:** [receipt 1](https://github.com/hecatonheyrus/flyjack/blob/main/docs/REPORT.md) · [receipt 2](https://github.com/hecatonheyrus/flyjack/blob/main/docs/PROTOCOL.md)
 
 ---
