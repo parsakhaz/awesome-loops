@@ -2,7 +2,7 @@
 
 > Karpathy keep-or-revert loops, frontier physics & astronomy discovery prompts, multi-GPU lab swarms, and Lean math proving.
 
-**39 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**40 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -19,6 +19,7 @@
 - [Agon: Prompt-Economy Research Loops from Topic to Experiment](#agon-prompt-economy-research-loop): 18 reusable roles take a one-line topic through idea, proposal and experiment; the longest run went 30 days unattended.
 - [AutoSR: Symbolic Regression by Searching Research States](#autosr-research-state-mcts): Proposer and reviewer agents grow an MCTS tree of research states; it recovered three cp3-bench equations that 12 published SR systems missed.
 - [AgonAlpha: Alpha Discovery with an Adversarial Reviewer](#agonalpha-adversarial-alpha-mcts): A proposer builds alpha candidates, a fresh-context reviewer reruns the evaluation and can veto them, and MCTS spends the budget across lineages.
+- [AutoNumerics: Autonomous Classical PDE Solver Pipeline](#autonumerics-pde-solver-loop): Multi-agent loop turns natural-language PDE specs into verified classical numerical solvers; lowest error on all five CodePDE problems.
 - [Overnight Model Behavior / Steering Adapter Autoresearch](#auto-steering-adapter-overnight): Build a tiny 1.9 MB runtime steering adapter overnight that shifts refusal behavior while keeping normal traffic bit-identical.
 - [Scientific Swarms: Vesuvius Scroll Ink & Airloom Genetic Aircraft](#vesuvius-and-airloom-scientific-swarms): Combine genetic/evolutionary simulation loops with headless coding agents reading traces to break scientific bottlenecks.
 - [Stanford Meta-Harness: 10M-Token Raw-Trace Outer Optimization Loop](#stanford-meta-harness-raw-trace-loop): Give an outer-loop coding agent filesystem access to raw harness source code + full execution traces (not scalar summaries) to bridge up to a 6× performance gap on the exact same model.
@@ -309,6 +310,31 @@ claude --plugin-dir .
 - **Verifier / Stop Signal:** The alpha reviewer checks the report and its evidence, reruns the user-supplied evaluator when needed, and assigns the verified Fitness that the scheduler uses.
 - **Observed Outcome / Receipts:** On WorldQuant BRAIN, 17 of 60 submissions from 5 users and 6 model backends reached the SPECTACULAR tier; best Fitness 9.50, Sharpe 3.48.
 - **Primary Links:** [receipt 1](https://arxiv.org/abs/2608.11250)
+
+---
+
+<a id="autonumerics-pde-solver-loop"></a>
+## AutoNumerics: Autonomous Classical PDE Solver Pipeline
+
+*Multi-agent loop turns natural-language PDE specs into verified classical numerical solvers; lowest error on all five CodePDE problems.*
+
+- **Author / Source:** Jianda Du, Youran Sun, Haizhao Yang (UMD) · [https://github.com/Daviddjddu/Autonumerics](https://github.com/Daviddjddu/Autonumerics)
+- **Ambition:** `high` · **Runtimes:** `Python CLI` · **Discovery Channels:** `oss-forensics`
+
+```text
+# List problems:
+./scripts/run_main.sh --which original24 --list-problems
+
+# Run one PDE solver pipeline job (requires OPENAI_API_KEY):
+./scripts/run_main.sh --which original24 --problem-id advection_2d_periodic_sin --output-root outputs/main
+
+# Local verification tests (no API key):
+./scripts/run_tests.sh
+```
+
+- **Verifier / Stop Signal:** Formulator, planner, selector, coder, and critic agents iterate with residual-based self-verification and fresh restart. An isolated Blind Evaluator checks execution metadata and term-balanced residuals.
+- **Observed Outcome / Receipts:** Lowest error on all five CodePDE problems (geomean nRMSE 9.00e-9, about six orders of magnitude below CodePDE methods and FNO). On 24 self-built benchmarks, 11 reach L2 relative error <= 1e-6.
+- **Primary Links:** [receipt 1](https://arxiv.org/abs/2602.17607) · [receipt 2](https://github.com/Daviddjddu/Autonumerics)
 
 ---
 

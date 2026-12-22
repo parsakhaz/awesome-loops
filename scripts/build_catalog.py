@@ -1308,6 +1308,32 @@ claude --plugin-dir .
         ],
         "tags": ["alpha-mining", "quant", "adversarial-review", "mcts", "claude-code"]
     },
+    {
+        "id": "autonumerics-pde-solver-loop",
+        "title": "AutoNumerics: Autonomous Classical PDE Solver Pipeline",
+        "tagline": "Multi-agent loop turns natural-language PDE specs into verified classical numerical solvers; lowest error on all five CodePDE problems.",
+        "category": "05-autoresearch-and-science",
+        "ambition": "high",
+        "runtimes": ["Python CLI"],
+        "channels": ["oss-forensics"],
+        "author": "Jianda Du, Youran Sun, Haizhao Yang (UMD)",
+        "source_url": "https://github.com/Daviddjddu/Autonumerics",
+        "prompt": """# List problems:
+./scripts/run_main.sh --which original24 --list-problems
+
+# Run one PDE solver pipeline job (requires OPENAI_API_KEY):
+./scripts/run_main.sh --which original24 --problem-id advection_2d_periodic_sin --output-root outputs/main
+
+# Local verification tests (no API key):
+./scripts/run_tests.sh""",
+        "verifier": "Formulator, planner, selector, coder, and critic agents iterate with residual-based self-verification and fresh restart. An isolated Blind Evaluator checks execution metadata and term-balanced residuals.",
+        "outcome": "Lowest error on all five CodePDE problems (geomean nRMSE 9.00e-9, about six orders of magnitude below CodePDE methods and FNO). On 24 self-built benchmarks, 11 reach L2 relative error <= 1e-6.",
+        "receipts": [
+            "https://arxiv.org/abs/2602.17607",
+            "https://github.com/Daviddjddu/Autonumerics"
+        ],
+        "tags": ["pde", "scientific-computing", "numerical-solvers", "residual-verification", "multi-agent"]
+    },
 
     # =========================================================================
     # 06: SHIPPING, CI & DAILY ENGINEERING LOOPS
