@@ -2,7 +2,7 @@
 
 > Multi-hour autonomous optimization runs targeting wire bytes, binary size, cold start, SQL queries, async hot paths, and GPU/Metal kernels.
 
-**27 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**29 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -33,6 +33,8 @@
 - [Ramp `harness-opt`: Browser Automation as an Offline Code Optimization Loop](#ramp-harness-opt-browser-code-optimization): Collapse 13 click/wait browser tools into one `RunCode` Playwright tool, then let offline optimization agents rewrite site playbooks under an alternating-trial RRSI statistical noise floor.
 - [Weco "Performance without Slop": Maintainer-Mergeability Oracle for Autoresearch PRs](#weco-performance-without-slop-merge-oracle): Gate autonomous performance PRs behind a calibrated dual-LLM-judge + logistic-regression merge predictor trained on 522 real OSS PR outcomes so speedups never degrade into unmergeable slop.
 - [RustLab `SFX Lab`: 16 Parallel Astra Persistent Agents + Headless GPU Renderer (713 3D VFX in 1h)](#rustlab-sfxlab-16-agent-offline-gpu-vfx-swarm): Pre-compile one headless Rust + wgpu offline renderer so 16 parallel agents can author, multi-angle capture, visually inspect, and iterate on 5 KB procedural WGSL 3D effects with zero build-lock contention.
+- [Sebastian McKenzie `sebmck/react`: Autonomous Single-Fiber React Rewrite with Differential Random-App Fuzzing & Serialized Timing Queue](#sebmck-react-one-update-path-fuzz-loop): Give Claude Opus 5.6 a living `BRANCH.md` control plane, a deterministic random-app & streaming-hydration differential fuzzer against upstream React, a machine-wide benchmark lock queue across parallel worktrees, and a self-calibration noise floor, then say 'make it faster'.
+- [TensorFold `Myelin Hive`: Idle-GPU Kernel Autoresearch & Ed25519-Signed Bit-Exact P2P Kernel Genomes](#tensorfold-myelin-hive-p2p-kernel-genomes): While your local GPU sits idle, synthesize faster Metal/CUDA kernels bounded by a thermal budget, reject any candidate with even 1 bit of output drift, package winners as Ed25519-signed Kernel Genomes, and sync/re-verify them across a peer-to-peer Hive.
 
 ---
 
@@ -600,5 +602,72 @@ Inspect the rendered multi-angle, multi-timestep PNG contact sheets, refine shad
 - **Verifier / Stop Signal:** Pre-built headless Rust/wgpu batch renderer producing byte-identical multi-time/multi-angle PNG contact sheets (16 images in 0.58s) for independent per-worker visual inspection + zero shared-file collision.
 - **Observed Outcome / Receipts:** 16 GPT-6.3 Astra Persistent subagents produced 713 brand-new real-time procedural 3D VFX in 1 hour (averaging just 5 KB each, zero textures, zero meshes, 138 developer picks; saved via Readwise `loops` tag, Dec 14, 2026).
 - **Primary Links:** [receipt 1](https://github.com/octopus7/rustlab) · [receipt 2](https://github.com/octopus7/rustlab/blob/main/sfxlab/README.md) · [receipt 3](https://www.reddit.com/r/aigamedev/s/Ttn7dTmPZ7)
+
+---
+
+<a id="sebmck-react-one-update-path-fuzz-loop"></a>
+## Sebastian McKenzie `sebmck/react`: Autonomous Single-Fiber React Rewrite with Differential Random-App Fuzzing & Serialized Timing Queue
+
+*Give Claude Opus 5.6 a living `BRANCH.md` control plane, a deterministic random-app & streaming-hydration differential fuzzer against upstream React, a machine-wide benchmark lock queue across parallel worktrees, and a self-calibration noise floor, then say 'make it faster'.*
+
+- **Author / Source:** Sebastian McKenzie (`@sebmck`) · [https://github.com/sebmck/react/blob/sebmck/one-update-path/BRANCH.md](https://github.com/sebmck/react/blob/sebmck/one-update-path/BRANCH.md)
+- **Ambition:** `delusional` · **Runtimes:** `Claude Code`, `Claude Opus 5.6`, `Parallel Worktrees` · **Discovery Channels:** `x-dorks`, `github-dork`, `oss-forensics`
+
+```text
+# Autonomous Core-Runtime Rewrite Loop (sebmck/react one-update-path contract)
+
+GOAL: Make React as small and as fast as possible without changing how it behaves.
+INVARIANT ("This has to stay React"): An app must not notice it runs on this branch except that it is faster. Same DOM, effects, refs, lifecycles, events, and errors in the exact same order. Never edit test expectations to make them pass.
+
+1. Differential Random-App & Hydration Fuzzing Oracle (run after every change):
+   - Generate deterministic seeded random React apps and streaming SSR hydration pages; interrupt both upstream React (`/tmp/before`) and this branch (`/tmp/after`) at identical points and assert bit-identical DOM, effects, and errors at every step:
+     `yarn compare-apps /tmp/before /tmp/after 1 200 portal,suspense,store,activity`
+     `yarn compare-hydration /tmp/before /tmp/after 1 300`
+     `RESUMING_FUZZ_SEEDS=2000 yarn test ReactResumingFuzz`
+   - Never dismiss a mismatch as "just timing": reduce failing seeds and prove root cause.
+
+2. Honest Benchmarking & Self-Calibration Gate:
+   - First compare a build against a copy of itself to establish the noise floor; any delta smaller than self-noise means nothing.
+   - Enforce an algorithmic complexity gate (`yarn lists` exits 1 if 4x elements take >8x time).
+   - Serialize all heavy test and timing runs across parallel agent worktrees via a single machine-wide lock queue (`python3 fixtures/update-bench/run.py heavy|timing|low ...`) so background CPU work never corrupts timings.
+
+3. Living `BRANCH.md` Control Plane:
+   - Before merging any worktree, independently verify its headline claim ("the measurement can be right and the explanation wrong").
+   - Every completed task updates `BRANCH.md` Status, Milestones, Known Gaps, and dead-end Ideas so the next agent never repeats failed paths.
+```
+
+- **Verifier / Stop Signal:** Full upstream React test matrix + 200-seed differential random-app fuzzing (`compare-apps`) + 300-seed streaming hydration fuzzing (`compare-hydration`) + 2,000-seed property fuzzers + serialized timing queue with build-vs-self noise floor and superlinear regression exit code.
+- **Observed Outcome / Receipts:** 100% written by Claude Opus 5.6 directed by `@sebmck` (creator of Babel/Yarn/Biome): 394,000 LOC stripped, 125 open React issues fixed, 0.97s vs 5.9s page open while typing (unfinished renders resume instead of restarting), 2.2x less memory on 10,000-row updates (23% less on mount), and 60/60 random apps + 200/200 hydration pages matching upstream React step-for-step, with regressions tracked transparently in `BRANCH.md`.
+- **Primary Links:** [receipt 1](https://github.com/sebmck/react/blob/sebmck/one-update-path/BRANCH.md) · [receipt 2](https://x.com/sebmck/status/2135287980130718065)
+
+---
+
+<a id="tensorfold-myelin-hive-p2p-kernel-genomes"></a>
+## TensorFold `Myelin Hive`: Idle-GPU Kernel Autoresearch & Ed25519-Signed Bit-Exact P2P Kernel Genomes
+
+*While your local GPU sits idle, synthesize faster Metal/CUDA kernels bounded by a thermal budget, reject any candidate with even 1 bit of output drift, package winners as Ed25519-signed Kernel Genomes, and sync/re-verify them across a peer-to-peer Hive.*
+
+- **Author / Source:** Ash Hart (`ashhart/TensorFold`) · [https://github.com/ashhart/TensorFold/blob/v1.4.8/docs/myelin-web.md](https://github.com/ashhart/TensorFold/blob/v1.4.8/docs/myelin-web.md)
+- **Ambition:** `moonshot` · **Runtimes:** `TensorFold Myelin`, `Local LLM Synthesizer`, `Metal / CUDA` · **Discovery Channels:** `x-dorks`, `github-dork`
+
+```text
+# Idle-GPU Kernel Synthesizer & Signed P2P Kernel Genome Loop (TensorFold Myelin Hive)
+
+1. Idle & Thermal-Budgeted Execution:
+   - Start the inference engine with `tensorfold serve --myelin` and enable the Myelin synthesizer + Hive daemon with `idle_cadence_s` (default 30s) and `thermal_budget_ms_per_min` (default 5,000 ms/min).
+   - Immediately pause kernel search whenever `/v1/load` detects any live or queued inference request.
+
+2. Synthesize -> Compile -> Byte-for-Byte Exactness Gate:
+   - Profile the hottest GPU op and pass its active Metal/CUDA source, target chip, dispatch geometry, recent timings, and prior compiler/exactness errors to the synthesizer model (never user prompts, outputs, or keys).
+   - Compile each candidate kernel, benchmark it against the active baseline, and compare output bytes against the replaced kernel on test inputs. Even a SINGLE BIT of difference immediately rejects the candidate.
+
+3. Signed Kernel Genome Publishing & Local Peer Re-Verification:
+   - Package verified faster kernels into a Kernel Genome (source, hardware/arch target, dispatch params, timings, exactness proof, and Ed25519 cryptographic signature).
+   - Peers only ingest genomes signed by pinned Ed25519 publisher keys and locally re-compile + re-verify byte-for-byte exactness on their own hardware before activating.
+```
+
+- **Verifier / Stop Signal:** Zero-bit-difference byte-for-byte output comparison against the baseline kernel + pinned Ed25519 cryptographic signature verification + mandatory local re-compilation and re-verification before activation.
+- **Observed Outcome / Receipts:** 2,834 GitHub stars on `ashhart/TensorFold` (v1.4.8, Dec 21-22, 2026); ships an opt-in, loopback-gated, thermal-budgeted idle-GPU Metal/CUDA kernel search loop and Ed25519-signed P2P Kernel Genome Hive.
+- **Primary Links:** [receipt 1](https://github.com/ashhart/TensorFold/blob/v1.4.8/docs/myelin-web.md) · [receipt 2](https://github.com/ashhart/TensorFold) · [receipt 3](https://x.com/ashxhart/status/2135165024280670436)
 
 ---

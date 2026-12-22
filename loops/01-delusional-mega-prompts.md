@@ -2,7 +2,7 @@
 
 > High-leverage, single-shot or multi-hour audit prompts that challenge every assumption, recover formal semantics, and push models to do things that feel impossible.
 
-**15 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**17 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -21,6 +21,8 @@
 - [Theo's Boldness Suffix & Psychosis-Check Calibration](#theo-bold-recommendations-suffix): Push models past timid incrementalism, while asking them to push back if an idea is truly unhinged.
 - [1000× Your Game: Blind-Judge Footage-Comparison Gauntlet Loop](#mattshumer-1000x-game-gauntlet-loop): Orchestrate GPT-6.3 Astra Persistent Codex sub-agents with visual playtesting, real web footage baselines, an independent blind judge, and per-subcomponent gauntlet fan-out ("make me cry happy tears").
 - [Cinematic City (`cinematic-blender-shots` Skill): 21-Agent Pure-Code 8K Photoreal Blender Loop](#cinematic-city-21-agent-8k-blender-code-loop): 'Measure, do not guess. Then look at actual pixels, not previews.' 21 Claude agents wrote 100% procedural Blender code (zero downloaded assets) to render 10 seconds of 8K Midtown Manhattan on a fanless MacBook Air.
+- [Anthropic 100+ Opus 5.6 Manhattan Swarm (`bikearoundnyc.com`): Micro-Scoped Workers + Self-Built Robot Cyclist QA Loop](#anmoltukrel-100-agent-manhattan-robot-cyclist-swarm): Scale a 3D world-building swarm past 100 agents by giving each worker one hyper-narrow job (trees only, 670 bike docks only), having agents build an autonomous 'robot cyclist' tester that rides the map to find stuck spots, and dedicating a separate 2-agent squad strictly to 'make it faster'.
+- [Alex Albert's Reference-Study & Picky-Expert Fresh-Subagent Visual Critique Prompt (Opus 5.6 3D/Game Loop)](#alexalbert-opus-3d-reference-critic-loop): Verbatim multi-hour quality prompt from Anthropic's Head of Claude Relations: study real references first, disable early quitting ('as many hours as you need'), check consecutive frames for flicker, scrap weak parts, and force a fresh picky-expert subagent critique pass after 'done'.
 
 ---
 
@@ -448,5 +450,59 @@ your job is to orchestrate codex (gpt-6.3 astra) agents to 1000x this game, in a
 - **Verifier / Stop Signal:** Numerical camera/lens/sun matchmove scripts + repeated Cycles pixel renders (`look_test.sh`) inspected directly before committing to the overnight 8K render queue.
 - **Observed Outcome / Receipts:** 396 GitHub stars (Dec 16, 2026); 21 Claude Opus 5.5 agents (~6.7M tokens, 17.5h unattended 8K Cycles rendering on a fanless MacBook Air) produced a 10-second true-8K 24fps Midtown Manhattan film (7.5M triangles, 1,311 people, 150 vehicles, 0 downloaded assets, 1.2 GB `.blend` scene) plus a reusable `cinematic-blender-shots` Claude Code skill and 15-chapter failure/success guide.
 - **Primary Links:** [receipt 1](https://github.com/Prithvi-Web/cinematic-city-blender) · [receipt 2](https://github.com/Prithvi-Web/cinematic-city-blender/blob/main/skill/cinematic-blender-shots/SKILL.md)
+
+---
+
+<a id="anmoltukrel-100-agent-manhattan-robot-cyclist-swarm"></a>
+## Anthropic 100+ Opus 5.6 Manhattan Swarm (`bikearoundnyc.com`): Micro-Scoped Workers + Self-Built Robot Cyclist QA Loop
+
+*Scale a 3D world-building swarm past 100 agents by giving each worker one hyper-narrow job (trees only, 670 bike docks only), having agents build an autonomous 'robot cyclist' tester that rides the map to find stuck spots, and dedicating a separate 2-agent squad strictly to 'make it faster'.*
+
+- **Author / Source:** Anmol Tukrel (`@anmoltukrel`, Anthropic) · [https://x.com/anmoltukrel/status/2135147978532737435](https://x.com/anmoltukrel/status/2135147978532737435)
+- **Ambition:** `delusional` · **Runtimes:** `Claude Code`, `Claude Opus 5.6`, `Agent Swarm` · **Discovery Channels:** `x-dorks`
+
+```text
+# 100-Agent 3D World Swarm & Self-Built Autonomous Tester Pattern (from @anmoltukrel)
+
+1. Micro-Scope Every Worker Job:
+   - Never assign giant vague slices. Give each agent one tiny, verifiable subsystem: e.g., one agent owns only the procedural trees; another tests all 670 bike docks individually; others own distinct city blocks, landmarks, traffic, or lighting.
+
+2. Build Your Own Autonomous Physical Tester Agent:
+   - Assign a dedicated QA agent to write and run a headless "robot cyclist" (or autonomous player bot) that continuously rides/navigates across the entire 3D world looking for geometry snags, collision deadlocks, missing tiles, and places to get stuck.
+   - Stream every stuck coordinate and collision log straight back into the fix queue so builder agents patch every trap and re-run the robot cyclist until traversal is clean.
+
+3. Isolate Single-Mission Performance Sub-Teams:
+   - Carve out a tiny 2-agent squad whose ONLY prompt is "make it faster" (cold load, bundle streaming, asset instancing, draw calls) against wall-clock time-to-ride, without mixing feature work into their mission.
+```
+
+- **Verifier / Stop Signal:** Per-subsystem inventories (all 670 bike docks checked) + autonomous robot-cyclist traversal harness logging stuck coordinates + wall-clock time-to-ride benchmark.
+- **Observed Outcome / Receipts:** 17,087 likes, 14,477 bookmarks, and 2.1M views on X (Dec 21, 2026); 100+ Claude Opus 5.6 agents recreated an interactive, rideable 3D Manhattan in code (`bikearoundnyc.com`), auto-patched collision deadlocks discovered by their self-built robot cyclist, and cut time-to-ride from 48 seconds to under 20 seconds via a dedicated 'make it faster' sub-team.
+- **Primary Links:** [receipt 1](https://x.com/anmoltukrel/status/2135147978532737435) · [receipt 2](https://bikearoundnyc.com)
+
+---
+
+<a id="alexalbert-opus-3d-reference-critic-loop"></a>
+## Alex Albert's Reference-Study & Picky-Expert Fresh-Subagent Visual Critique Prompt (Opus 5.6 3D/Game Loop)
+
+*Verbatim multi-hour quality prompt from Anthropic's Head of Claude Relations: study real references first, disable early quitting ('as many hours as you need'), check consecutive frames for flicker, scrap weak parts, and force a fresh picky-expert subagent critique pass after 'done'.*
+
+- **Author / Source:** Alex Albert (`@alexalbert__`, Anthropic) · [https://x.com/alexalbert__/status/2135109365401309225](https://x.com/alexalbert__/status/2135109365401309225)
+- **Ambition:** `delusional` · **Runtimes:** `Claude Code`, `Claude Opus 5.6`, `Codex`, `Any Agent` · **Discovery Channels:** `x-dorks`
+
+```text
+I want this to be at the level of quality where someone who does this for a living would be impressed. You have as many hours as you need and I'd like you to take your time. I won't be around to answer questions so make the creative calls yourself.
+
+Start by studying references of the real thing and get a rough version working end to end. Then spend most of your time looking at what you made and improving it. Render it, zoom in, and compare it to your references. Check back-to-back frames for flicker and strange motion. If it's interactive, play with it like I would. Fix whatever looks worst and then look again.
+
+I'll notice small details like if one tree or the water in the background looks fake. If something still looks off after a few tweaks, it's fine to throw it out and rebuild it.
+
+When you think you're done, treat that as your first draft. Have a fresh subagent critique the frames like a picky expert would and then take another full pass.
+
+Use quick previews while you work and leave enough time for a really sharp final render. Look over that final version too and tell me what's still weak or what you couldn't check.
+```
+
+- **Verifier / Stop Signal:** Visual side-by-side comparison against real references + consecutive-frame flicker/motion audit + mandatory post-completion fresh picky-expert subagent critique + final disclosure of remaining weaknesses or unchecked areas.
+- **Observed Outcome / Receipts:** 1,764 likes, 3,535 bookmarks, and 202k views on X (Dec 21, 2026); published verbatim by Anthropic's Head of Claude Relations as the core snippet driving pro-grade multi-hour 3D games and video renders in Claude Opus 5.6 without premature stopping.
+- **Primary Links:** [receipt 1](https://x.com/alexalbert__/status/2135109365401309225) · [receipt 2](https://x.com/alexalbert__/status/2135109377476681749)
 
 ---

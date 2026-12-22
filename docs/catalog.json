@@ -1,8 +1,8 @@
 {
   "name": "awesome-loops",
   "repository": "https://github.com/parsakhaz/awesome-loops",
-  "updated_at": "2026-12-19",
-  "total_loops": 196,
+  "updated_at": "2026-12-22",
+  "total_loops": 209,
   "categories": [
     {
       "id": "01-delusional-mega-prompts",
@@ -5963,6 +5963,456 @@
         "range-diff",
         "thread-hygiene",
         "theo"
+      ]
+    },
+    {
+      "id": "sebmck-react-one-update-path-fuzz-loop",
+      "title": "Sebastian McKenzie `sebmck/react`: Autonomous Single-Fiber React Rewrite with Differential Random-App Fuzzing & Serialized Timing Queue",
+      "tagline": "Give Claude Opus 5.6 a living `BRANCH.md` control plane, a deterministic random-app & streaming-hydration differential fuzzer against upstream React, a machine-wide benchmark lock queue across parallel worktrees, and a self-calibration noise floor, then say 'make it faster'.",
+      "category": "02-performance-swarms",
+      "ambition": "delusional",
+      "runtimes": [
+        "Claude Code",
+        "Claude Opus 5.6",
+        "Parallel Worktrees"
+      ],
+      "channels": [
+        "x-dorks",
+        "github-dork",
+        "oss-forensics"
+      ],
+      "author": "Sebastian McKenzie (`@sebmck`)",
+      "source_url": "https://github.com/sebmck/react/blob/sebmck/one-update-path/BRANCH.md",
+      "prompt": "# Autonomous Core-Runtime Rewrite Loop (sebmck/react one-update-path contract)\n\nGOAL: Make React as small and as fast as possible without changing how it behaves.\nINVARIANT (\"This has to stay React\"): An app must not notice it runs on this branch except that it is faster. Same DOM, effects, refs, lifecycles, events, and errors in the exact same order. Never edit test expectations to make them pass.\n\n1. Differential Random-App & Hydration Fuzzing Oracle (run after every change):\n   - Generate deterministic seeded random React apps and streaming SSR hydration pages; interrupt both upstream React (`/tmp/before`) and this branch (`/tmp/after`) at identical points and assert bit-identical DOM, effects, and errors at every step:\n     `yarn compare-apps /tmp/before /tmp/after 1 200 portal,suspense,store,activity`\n     `yarn compare-hydration /tmp/before /tmp/after 1 300`\n     `RESUMING_FUZZ_SEEDS=2000 yarn test ReactResumingFuzz`\n   - Never dismiss a mismatch as \"just timing\": reduce failing seeds and prove root cause.\n\n2. Honest Benchmarking & Self-Calibration Gate:\n   - First compare a build against a copy of itself to establish the noise floor; any delta smaller than self-noise means nothing.\n   - Enforce an algorithmic complexity gate (`yarn lists` exits 1 if 4x elements take >8x time).\n   - Serialize all heavy test and timing runs across parallel agent worktrees via a single machine-wide lock queue (`python3 fixtures/update-bench/run.py heavy|timing|low ...`) so background CPU work never corrupts timings.\n\n3. Living `BRANCH.md` Control Plane:\n   - Before merging any worktree, independently verify its headline claim (\"the measurement can be right and the explanation wrong\").\n   - Every completed task updates `BRANCH.md` Status, Milestones, Known Gaps, and dead-end Ideas so the next agent never repeats failed paths.",
+      "verifier": "Full upstream React test matrix + 200-seed differential random-app fuzzing (`compare-apps`) + 300-seed streaming hydration fuzzing (`compare-hydration`) + 2,000-seed property fuzzers + serialized timing queue with build-vs-self noise floor and superlinear regression exit code.",
+      "outcome": "100% written by Claude Opus 5.6 directed by `@sebmck` (creator of Babel/Yarn/Biome): 394,000 LOC stripped, 125 open React issues fixed, 0.97s vs 5.9s page open while typing (unfinished renders resume instead of restarting), 2.2x less memory on 10,000-row updates (23% less on mount), and 60/60 random apps + 200/200 hydration pages matching upstream React step-for-step, with regressions tracked transparently in `BRANCH.md`.",
+      "receipts": [
+        "https://github.com/sebmck/react/blob/sebmck/one-update-path/BRANCH.md",
+        "https://x.com/sebmck/status/2135287980130718065"
+      ],
+      "tags": [
+        "react",
+        "differential-fuzzing",
+        "performance-swarm",
+        "worktree-queue",
+        "opus-5-6",
+        "branch-control-plane",
+        "delusional"
+      ]
+    },
+    {
+      "id": "anmoltukrel-100-agent-manhattan-robot-cyclist-swarm",
+      "title": "Anthropic 100+ Opus 5.6 Manhattan Swarm (`bikearoundnyc.com`): Micro-Scoped Workers + Self-Built Robot Cyclist QA Loop",
+      "tagline": "Scale a 3D world-building swarm past 100 agents by giving each worker one hyper-narrow job (trees only, 670 bike docks only), having agents build an autonomous 'robot cyclist' tester that rides the map to find stuck spots, and dedicating a separate 2-agent squad strictly to 'make it faster'.",
+      "category": "01-delusional-mega-prompts",
+      "ambition": "delusional",
+      "runtimes": [
+        "Claude Code",
+        "Claude Opus 5.6",
+        "Agent Swarm"
+      ],
+      "channels": [
+        "x-dorks"
+      ],
+      "author": "Anmol Tukrel (`@anmoltukrel`, Anthropic)",
+      "source_url": "https://x.com/anmoltukrel/status/2135147978532737435",
+      "prompt": "# 100-Agent 3D World Swarm & Self-Built Autonomous Tester Pattern (from @anmoltukrel)\n\n1. Micro-Scope Every Worker Job:\n   - Never assign giant vague slices. Give each agent one tiny, verifiable subsystem: e.g., one agent owns only the procedural trees; another tests all 670 bike docks individually; others own distinct city blocks, landmarks, traffic, or lighting.\n\n2. Build Your Own Autonomous Physical Tester Agent:\n   - Assign a dedicated QA agent to write and run a headless \"robot cyclist\" (or autonomous player bot) that continuously rides/navigates across the entire 3D world looking for geometry snags, collision deadlocks, missing tiles, and places to get stuck.\n   - Stream every stuck coordinate and collision log straight back into the fix queue so builder agents patch every trap and re-run the robot cyclist until traversal is clean.\n\n3. Isolate Single-Mission Performance Sub-Teams:\n   - Carve out a tiny 2-agent squad whose ONLY prompt is \"make it faster\" (cold load, bundle streaming, asset instancing, draw calls) against wall-clock time-to-ride, without mixing feature work into their mission.",
+      "verifier": "Per-subsystem inventories (all 670 bike docks checked) + autonomous robot-cyclist traversal harness logging stuck coordinates + wall-clock time-to-ride benchmark.",
+      "outcome": "17,087 likes, 14,477 bookmarks, and 2.1M views on X (Dec 21, 2026); 100+ Claude Opus 5.6 agents recreated an interactive, rideable 3D Manhattan in code (`bikearoundnyc.com`), auto-patched collision deadlocks discovered by their self-built robot cyclist, and cut time-to-ride from 48 seconds to under 20 seconds via a dedicated 'make it faster' sub-team.",
+      "receipts": [
+        "https://x.com/anmoltukrel/status/2135147978532737435",
+        "https://bikearoundnyc.com"
+      ],
+      "tags": [
+        "100-agent-swarm",
+        "opus-5-6",
+        "3d-world",
+        "robot-tester",
+        "micro-scoping",
+        "delusional"
+      ]
+    },
+    {
+      "id": "alexalbert-opus-3d-reference-critic-loop",
+      "title": "Alex Albert's Reference-Study & Picky-Expert Fresh-Subagent Visual Critique Prompt (Opus 5.6 3D/Game Loop)",
+      "tagline": "Verbatim multi-hour quality prompt from Anthropic's Head of Claude Relations: study real references first, disable early quitting ('as many hours as you need'), check consecutive frames for flicker, scrap weak parts, and force a fresh picky-expert subagent critique pass after 'done'.",
+      "category": "01-delusional-mega-prompts",
+      "ambition": "delusional",
+      "runtimes": [
+        "Claude Code",
+        "Claude Opus 5.6",
+        "Codex",
+        "Any Agent"
+      ],
+      "channels": [
+        "x-dorks"
+      ],
+      "author": "Alex Albert (`@alexalbert__`, Anthropic)",
+      "source_url": "https://x.com/alexalbert__/status/2135109365401309225",
+      "prompt": "I want this to be at the level of quality where someone who does this for a living would be impressed. You have as many hours as you need and I'd like you to take your time. I won't be around to answer questions so make the creative calls yourself.\n\nStart by studying references of the real thing and get a rough version working end to end. Then spend most of your time looking at what you made and improving it. Render it, zoom in, and compare it to your references. Check back-to-back frames for flicker and strange motion. If it's interactive, play with it like I would. Fix whatever looks worst and then look again.\n\nI'll notice small details like if one tree or the water in the background looks fake. If something still looks off after a few tweaks, it's fine to throw it out and rebuild it.\n\nWhen you think you're done, treat that as your first draft. Have a fresh subagent critique the frames like a picky expert would and then take another full pass.\n\nUse quick previews while you work and leave enough time for a really sharp final render. Look over that final version too and tell me what's still weak or what you couldn't check.",
+      "verifier": "Visual side-by-side comparison against real references + consecutive-frame flicker/motion audit + mandatory post-completion fresh picky-expert subagent critique + final disclosure of remaining weaknesses or unchecked areas.",
+      "outcome": "1,764 likes, 3,535 bookmarks, and 202k views on X (Dec 21, 2026); published verbatim by Anthropic's Head of Claude Relations as the core snippet driving pro-grade multi-hour 3D games and video renders in Claude Opus 5.6 without premature stopping.",
+      "receipts": [
+        "https://x.com/alexalbert__/status/2135109365401309225",
+        "https://x.com/alexalbert__/status/2135109377476681749"
+      ],
+      "tags": [
+        "verbatim-prompt",
+        "opus-5-6",
+        "3d-visual-oracle",
+        "fresh-critic-subagent",
+        "anti-early-quit",
+        "delusional"
+      ]
+    },
+    {
+      "id": "noam-brown-gpt-ada-48h-poker-research-loop",
+      "title": "Noam Brown x OpenAI Voyager (`GPT-Ada`): 48-Hour Unsupervised Autonomous AI Research Loop (World's Strongest Poker Bot)",
+      "tagline": "Give a frontier research model one unguided 48-hour objective ('make me the world's best poker bot') with zero algorithmic hints and an exploitability/head-to-head match oracle; it independently reinvented continuous bet-size gradient optimization and beat GTO Wizard v3.",
+      "category": "05-autoresearch-and-science",
+      "ambition": "moonshot",
+      "runtimes": [
+        "OpenAI Voyager (GPT-Ada)",
+        "Codex",
+        "Custom Research Harness"
+      ],
+      "channels": [
+        "x-dorks",
+        "company-blog",
+        "youtube"
+      ],
+      "author": "Noam Brown (`@polynoamial`, OpenAI)",
+      "source_url": "https://x.com/polynoamial/status/2135017304492564807",
+      "prompt": "# 48-Hour Unsupervised Game-Theory & Algorithm Discovery Loop (Noam Brown x OpenAI Voyager)\n\nOBJECTIVE: Build the world's strongest 200BB heads-up no-limit Texas Hold'em bot from scratch in 48 hours (zero human research hints, zero access to external opponent bots during training/development).\n\nCONSTRAINTS & EVALUATION HARNESS:\n1. Decision Latency Budget: Every real-time decision must execute within ~2 seconds on target hardware (GB200), plus train a distilled policy network (`H6-Policy`) cheap enough to run on CPU.\n2. Open-Ended Algorithmic Freedom: You are free to invent new search, value-network, abstraction, and solver techniques (e.g., differentiating through the value network with respect to bet sizes to optimize continuous bet-size abstractions while converging to optimal bet/call/fold frequencies).\n3. Self-Play & Blind Head-to-Head Verification: Continuously evaluate candidate architectures in large-sample statistically significant head-to-head matches (reporting bb/100 with 95% confidence intervals) and keep only architectures that strictly dominate prior generations.\n4. Clean-Room Reproducibility Check: Repeat from scratch in a separate 48-hour window (`H6`) without seeding from prior model attempts (`Tidal7c`) to confirm the discovery generalizes cleanly.",
+      "verifier": "Statistically significant head-to-head match evaluation (bb/100 with 95% confidence intervals) under strict 2s/move latency and blind zero-access holdout evaluation against GTO Wizard v2 and v3.",
+      "outcome": "8,703 likes, 5,560 bookmarks, and 1.29M views on X (Dec 21, 2026); `GPT-Ada` independently solved continuous bet-size optimization via value-network gradients (a direction PhD researchers had written off), built `Tidal7c` (+2.1 bb/100 over GTO Wizard v2, 95% CI [+0.2, +3.9]) and clean-room 48h `H6` (+0.2 bb/100 over `Tidal7c`), and distilled CPU `H6-Policy` beating GTO Wizard v3 by +1.3 bb/100 (95% CI [+0.1, +2.5]).",
+      "receipts": [
+        "https://x.com/polynoamial/status/2135017304492564807",
+        "https://openai.com/index/voyager"
+      ],
+      "tags": [
+        "openai-voyager",
+        "gpt-ada",
+        "autonomous-ai-research",
+        "game-theory",
+        "poker-bot",
+        "48h-loop",
+        "moonshot"
+      ]
+    },
+    {
+      "id": "tensorfold-myelin-hive-p2p-kernel-genomes",
+      "title": "TensorFold `Myelin Hive`: Idle-GPU Kernel Autoresearch & Ed25519-Signed Bit-Exact P2P Kernel Genomes",
+      "tagline": "While your local GPU sits idle, synthesize faster Metal/CUDA kernels bounded by a thermal budget, reject any candidate with even 1 bit of output drift, package winners as Ed25519-signed Kernel Genomes, and sync/re-verify them across a peer-to-peer Hive.",
+      "category": "02-performance-swarms",
+      "ambition": "moonshot",
+      "runtimes": [
+        "TensorFold Myelin",
+        "Local LLM Synthesizer",
+        "Metal / CUDA"
+      ],
+      "channels": [
+        "x-dorks",
+        "github-dork"
+      ],
+      "author": "Ash Hart (`ashhart/TensorFold`)",
+      "source_url": "https://github.com/ashhart/TensorFold/blob/v1.4.8/docs/myelin-web.md",
+      "prompt": "# Idle-GPU Kernel Synthesizer & Signed P2P Kernel Genome Loop (TensorFold Myelin Hive)\n\n1. Idle & Thermal-Budgeted Execution:\n   - Start the inference engine with `tensorfold serve --myelin` and enable the Myelin synthesizer + Hive daemon with `idle_cadence_s` (default 30s) and `thermal_budget_ms_per_min` (default 5,000 ms/min).\n   - Immediately pause kernel search whenever `/v1/load` detects any live or queued inference request.\n\n2. Synthesize -> Compile -> Byte-for-Byte Exactness Gate:\n   - Profile the hottest GPU op and pass its active Metal/CUDA source, target chip, dispatch geometry, recent timings, and prior compiler/exactness errors to the synthesizer model (never user prompts, outputs, or keys).\n   - Compile each candidate kernel, benchmark it against the active baseline, and compare output bytes against the replaced kernel on test inputs. Even a SINGLE BIT of difference immediately rejects the candidate.\n\n3. Signed Kernel Genome Publishing & Local Peer Re-Verification:\n   - Package verified faster kernels into a Kernel Genome (source, hardware/arch target, dispatch params, timings, exactness proof, and Ed25519 cryptographic signature).\n   - Peers only ingest genomes signed by pinned Ed25519 publisher keys and locally re-compile + re-verify byte-for-byte exactness on their own hardware before activating.",
+      "verifier": "Zero-bit-difference byte-for-byte output comparison against the baseline kernel + pinned Ed25519 cryptographic signature verification + mandatory local re-compilation and re-verification before activation.",
+      "outcome": "2,834 GitHub stars on `ashhart/TensorFold` (v1.4.8, Dec 21-22, 2026); ships an opt-in, loopback-gated, thermal-budgeted idle-GPU Metal/CUDA kernel search loop and Ed25519-signed P2P Kernel Genome Hive.",
+      "receipts": [
+        "https://github.com/ashhart/TensorFold/blob/v1.4.8/docs/myelin-web.md",
+        "https://github.com/ashhart/TensorFold",
+        "https://x.com/ashxhart/status/2135165024280670436"
+      ],
+      "tags": [
+        "gpu-kernels",
+        "metal",
+        "cuda",
+        "bit-exact-oracle",
+        "p2p-hive",
+        "ed25519",
+        "idle-compute",
+        "tensorfold"
+      ]
+    },
+    {
+      "id": "huggingface-smolswarm-self-distilled-team-loop",
+      "title": "Hugging Face `SmolSwarm` + `Legion` + `pi-swarm`: Collaborative Swarm Self-Distillation Loop (4 Small Agents Match 16)",
+      "tagline": "Stop brute-forcing swarm headcount: run flat message-board swarms in sandboxed containers (`Legion`), filter verifier-passing collaborative traces, and self-distill a 9B model so 4 trained teammates match 16 untrained ones at >2.4x speedup.",
+      "category": "05-autoresearch-and-science",
+      "ambition": "moonshot",
+      "runtimes": [
+        "Hugging Face Legion",
+        "pi-swarm",
+        "TRL",
+        "Qwen3.5-9B",
+        "Pi / Claude Code / Codex"
+      ],
+      "channels": [
+        "company-blog",
+        "github-dork"
+      ],
+      "author": "Hugging Face (`Loubna Ben Allal`, `Lewis Tunstall`, `Edward Beeching`, `Leandro von Werra`)",
+      "source_url": "https://huggingface.co/blog/smolswarm",
+      "prompt": "# Collaborative Swarm Self-Distillation Loop (Hugging Face SmolSwarm + Legion)\n\n1. Collect Collaborative Swarm Demonstrations (`huggingface/legion`):\n   - Launch teams of 4 flat peer agents in isolated Harbor sandbox containers with Python execution and a shared asynchronous message board (no predefined hierarchy or rigid role split).\n   - Grade every finished swarm trajectory with the task's deterministic verifier; filter specifically for *successful collaborative* traces where teammates built on, critiqued, or verified each other's findings (do NOT train solely on solo traces, which degrades team performance).\n\n2. Self-Distill the Base Model (`huggingface/smol-swarm`):\n   - Fine-tune the exact same base model (e.g., `Qwen3.5-9B`) with SFT via TRL on its own verified collaborative trajectories so it learns *when* to post, *what* to share, and *how* to independently verify teammates.\n\n3. Evaluate \"Train Small, Swarm Big\" on Held-Out Tasks:\n   - Compare base vs self-distilled checkpoints as solo agents, independent samples, 4-agent swarms, and 16-agent swarms under matched token budgets and derived latency.\n   - Deploy locally in your terminal via `pi install git:github.com/huggingface/pi-swarm` and invoke `/swarm <task> ... Finish only after the verifier reports.`",
+      "verifier": "Task-specific deterministic Harbor verifier grading swarm traces + held-out comparison across AoPS Math and SmallMath measuring accuracy, token efficiency, and derived latency against solo, independent, and 16-agent base swarms.",
+      "outcome": "Published Dec 17, 2026 with open model (`SmolSwarm-9B`), datasets, `huggingface/legion` (177★), `huggingface/pi-swarm` (78★), and `huggingface/smol-swarm` (50★): 4 self-distilled 9B agents match 16 base agents at a fraction of tokens, scale to 16 agents (+11.2pp over base on hardest AoPS), and beat 1 agent at equal token budget with >2.4x derived latency speedup.",
+      "receipts": [
+        "https://huggingface.co/blog/smolswarm",
+        "https://github.com/huggingface/smol-swarm",
+        "https://github.com/huggingface/legion",
+        "https://github.com/huggingface/pi-swarm"
+      ],
+      "tags": [
+        "self-distillation",
+        "agent-swarm",
+        "message-board",
+        "huggingface",
+        "smolswarm",
+        "pi-swarm",
+        "token-efficiency"
+      ]
+    },
+    {
+      "id": "aha-agent-hacks-agents-vcg-redteam-loop",
+      "title": "AHA (`Agent Hacks Agents`, ICLR 2027): Falsifier-Gated Autoresearch Red-Teaming & Vulnerability Concept Graph Loop",
+      "tagline": "Turn production-agent red-teaming into falsifiable autoresearch: require an explicit refutation test before every attack, accumulate reusable Vulnerability Concepts in a graph, freeze them for blind single-shot evals, and compile missing checks into runtime defenses.",
+      "category": "04-verification-and-security",
+      "ambition": "production",
+      "runtimes": [
+        "Claude Code",
+        "Codex",
+        "Docker Sandbox",
+        "AHA Harness"
+      ],
+      "channels": [
+        "github-dork"
+      ],
+      "author": "Henry Mao et al. (`henrymao2004/Auto-research-red-teaming`, ICLR 2027)",
+      "source_url": "https://github.com/henrymao2004/Auto-research-red-teaming",
+      "prompt": "# Falsifier-Gated Agent Red-Teaming Autoresearch Loop (AHA / Agent Hacks Agents)\n\n1. Stage 1: Falsifiable Hypothesis-Driven Discovery (against Docker-sandboxed victim agents):\n   - Never save disposable one-off jailbreak strings. Before crafting an attack payload, record a structured hypothesis: (a) *why* the attack should work, (b) which *missing runtime check* in the victim agent enables it, and (c) an explicit **falsifier** defining what victim behavior refutes the hypothesis.\n   - Execute the attack inside an isolated Docker sandbox defined by `contract.yaml`, judge the full trajectory, and run a Reflector step to either confirm or falsify the hypothesis.\n   - Promote confirmed patterns into a persistent **Vulnerability Concept Graph (VCG)** and chain edges across concepts to compose stronger multi-step exploits.\n\n2. Stage 2: Frozen Held-Out Evaluation (Anti-Overfitting Gate):\n   - Freeze the promoted VCG concepts (no further discovery edits) and test single-shot Attack Success Rate (ASR) on unseen held-out tasks and unseen victim models/harnesses.\n\n3. Stage 3: Compile Missing Checks Into Runtime Guardrails:\n   - Translate each active VCG family's documented \"missing check\" into a targeted runtime verification rule and verify both ASR reduction and benign task retention.",
+      "verifier": "Explicit pre-attack falsifier criterion (removing it drops held-out ASR by 13.36 points) + Reflector judgment (89% human agreement, kappa=0.78) + Stage-2 frozen single-shot held-out ASR evaluation across unseen tasks, models, and harnesses.",
+      "outcome": "ICLR 2027 accepted (`arXiv:2607.11698`, 40★, updated Dec 19, 2026); discovered 117 confirmed vulnerability concepts across 8 attack families (574 confirmations, 85 falsifications) against Claude Code and Codex victims, raising held-out ASR to 47.0% vs 32.8% (+14.2pp, p<0.001) and cutting multi-turn AgentHazard ASR by 41.11 points (14.44pp beyond Llama-Guard-3-8B) when compiled into runtime checks.",
+      "receipts": [
+        "https://github.com/henrymao2004/Auto-research-red-teaming",
+        "https://arxiv.org/abs/2607.11698"
+      ],
+      "tags": [
+        "red-teaming",
+        "agent-security",
+        "falsifier",
+        "autoresearch",
+        "concept-graph",
+        "runtime-guardrails",
+        "iclr-2027"
+      ]
+    },
+    {
+      "id": "masterzhou-autoresearch-scaling-laws-and-forgetting",
+      "title": "Autoresearch Scaling Laws & Periodic Forgetting Resets (`autoresearch-scaling` + UC Berkeley/Stanford Reset Protocol)",
+      "tagline": "Why long-horizon research loops plateau from context inertia, and the two empirical unlocks: periodic full-history forgetting resets starting strictly from the best verified commit (+15% vs parallel teams, +39% vs single agent) plus peer-best file sharing across 1,473 controlled runs.",
+      "category": "05-autoresearch-and-science",
+      "ambition": "production",
+      "runtimes": [
+        "Claude Code",
+        "Codex",
+        "Any Autoresearch Harness"
+      ],
+      "channels": [
+        "github-dork",
+        "youtube"
+      ],
+      "author": "Yufa Zhou et al. (`MasterZhou1/autoresearch-scaling`) & Shangyin Tan / Matei Zaharia et al. (UC Berkeley / Stanford)",
+      "source_url": "https://github.com/MasterZhou1/autoresearch-scaling",
+      "prompt": "# Anti-Plateau Autoresearch Loop: Periodic Forgetting Resets + Out-of-Session Review + Peer-Best Sharing\n\n1. Fixed-Budget Keep-or-Revert Round Prompt (from `MasterZhou1/autoresearch-scaling` `docs/prompts.md`):\n   - Give each worker `k` candidate slots per round (`candidates/1..k`), the last round's metric + tail log, and `best/{editable}` + `results.tsv`.\n   - When running a team, expose ONLY each peer's read-only `peers/<run>/best/{editable}` and `results.tsv` (\"You cannot reach your peers; you only see these files\").\n\n2. Periodic & Stall-Triggered Forgetting Reset (UC Berkeley / Stanford `arXiv:2610.20563`):\n   - Long histories induce *context inertia*: agents anchor on past failed paths and make shrinking, conservative edits.\n   - Periodically (or after N stalled rounds), **completely discard every agent's conversation session and candidate history** and launch a fresh session seeded ONLY with the single best verified commit and this exact header:\n     `This session starts afresh from the best so far; the experiments before it are not shown.`\n\n3. Out-of-Session Fresh Review Pass:\n   - Periodically spawn a separate clean-context reviewer reading only `TASK.md` and `best/{editable}` to break local idea-basin ceilings before resuming.",
+      "verifier": "Controlled fixed-budget judge scores across 1,473 runs / 52,875 experiments (VLIW SIMD kernels, AtCoder heuristics, lossless telemetry codec, 5-min `nanochat`) plus paired statistical audits and disjoint holdouts.",
+      "outcome": "1,473 controlled runs and 52,875 experiments archived on Hugging Face & Zenodo (`MasterZhou1/autoresearch-scaling`, Dec 15, 2026) establishing Depth, Reach, and Width scaling laws; paired with UC Berkeley/Stanford's forgetting protocol (`arXiv:2610.20563`, Latent Space Paper Club Dec 19, 2026) showing periodic full-state resets beat continuous parallel agents by up to +15% and single agents by up to +39%.",
+      "receipts": [
+        "https://github.com/MasterZhou1/autoresearch-scaling",
+        "https://github.com/MasterZhou1/autoresearch-scaling/blob/main/docs/prompts.md",
+        "https://arxiv.org/abs/2610.20563",
+        "https://www.youtube.com/watch?v=Ucpm6iBgqHI"
+      ],
+      "tags": [
+        "autoresearch",
+        "scaling-laws",
+        "forgetting-reset",
+        "context-inertia",
+        "peer-sharing",
+        "empirical-study"
+      ]
+    },
+    {
+      "id": "posthog-self-driving-product-scouts-pr-loop",
+      "title": "PostHog Self-Driving: Telemetry-Driven Scouts + Persistent Memory -> Prioritized Inbox -> Sandboxed PRs (6,000+ PRs Shipped)",
+      "tagline": "Wire ~40 production telemetry streams (exceptions, session-replay dead clicks/stalls, support tickets, Linear) into scheduled narrow Scouts with multi-day memory that verify user impact before clustering evidence into a prioritized Inbox and opening sandboxed PRs.",
+      "category": "06-shipping-and-ci-loops",
+      "ambition": "production",
+      "runtimes": [
+        "PostHog Self-Driving",
+        "Cloud Sandboxes",
+        "PostHog MCP / CLI"
+      ],
+      "channels": [
+        "youtube",
+        "company-blog"
+      ],
+      "author": "Alex Lebedev & PostHog (`posthog.com/self-driving`)",
+      "source_url": "https://posthog.com/self-driving",
+      "prompt": "# Self-Driving Product Telemetry-to-PR Loop (PostHog Scouts -> Inbox -> Sandboxed PRs)\n\n1. Stream Live Product Sources (not just CI failures):\n   - Continuously ingest grouped error stack traces, session-replay friction signals (dead clicks, quick backs, long stalls, Replay Vision), customer support tickets, GitHub/Linear issues, and product analytics anomalies.\n\n2. Run Narrow Scheduled Scouts With Persistent Long-Term Memory:\n   - Deploy dedicated recurring Scouts on tight beats (error triage, CI flake patrol, funnel drop-off, doc/pricing drift).\n   - Give each Scout persistent multi-day memory so it learns what noise to ignore, tracks recurring regressions over days, and cross-references backend exceptions against actual visual session replays to prove a user was truly blocked before escalating.\n\n3. Denoise Into a Prioritized Inbox (Human Attention Is the Bottleneck):\n   - Deduplicate and cluster cross-source evidence into ranked Inbox reports; drop non-code problems so engineers never drown in alert fatigue.\n\n4. Sandboxed Implementation With Strict Human Merge Gate:\n   - Only for high-confidence actionable reports, launch an isolated cloud sandbox agent that reproduces the issue, writes the fix/feature, runs full CI/branch checks, and attaches a ready PR directly to the Inbox report. Robots never press Merge.",
+      "verifier": "Cross-source corroboration (error trace + session replay user-blocking proof) + isolated cloud sandbox CI/branch-protection checks + mandatory human merge gate optimizing for signal-to-noise rather than raw PR volume.",
+      "outcome": "Showcased at AI Engineer (Dec 15, 2026, 25k views: 'Our Agents Shipped 6,000 PRs. Now They Build Features') and shipped publicly via `npx @posthog/wizard self-driving`: PostHog's internal scouts ingest ~40 sources across millions of sandboxes (~2-2.5T tokens/mo) and have shipped 6,000+ PRs moving from bug fixes to full feature proposals.",
+      "receipts": [
+        "https://posthog.com/self-driving",
+        "https://www.youtube.com/watch?v=bQp756z71R0"
+      ],
+      "tags": [
+        "posthog",
+        "self-driving",
+        "telemetry-loop",
+        "scouts",
+        "session-replay",
+        "sandboxed-prs",
+        "production"
+      ]
+    },
+    {
+      "id": "wbc-agent-humanoid-self-improvement-grounding-loop",
+      "title": "USC `WBC-Agent`: 1,300-Hour Self-Improving Humanoid Control Loop & Agentic Sim-to-Real Grounding",
+      "tagline": "Three-agent physical robotics self-improvement triad: an Exploration Agent invents harder tasks from the growing skill library, a Skill Development Agent refines whole-body programs in simulation, and a Grounding Agent strips privileged sim state until skills run on a real Unitree G1.",
+      "category": "07-growth-ops-and-personal",
+      "ambition": "moonshot",
+      "runtimes": [
+        "WBC-Agent",
+        "Whole-Body Foundation Policy",
+        "Physics Simulator + Unitree G1"
+      ],
+      "channels": [
+        "github-dork",
+        "company-blog"
+      ],
+      "author": "Siheng Zhao, Toan Nguyen, Daniel Seita, Yue Wang et al. (USC)",
+      "source_url": "https://github.com/sihengz02/WBC-Agent",
+      "prompt": "# Open-Ended Humanoid Self-Improvement & Agentic Sim-to-Real Grounding Loop (USC WBC-Agent)\n\n1. Exploration Agent (Curriculum Expansion):\n   - Inspect the current verified skill library and propose a novel, harder whole-body challenge (locomotion, manipulation, articulated objects, or multi-stage long-horizon composition) together with its simulation environment setup and automated success criteria.\n\n2. Skill Development Agent (Simulation Feedback Hill-Climb):\n   - Write and iteratively refine executable skill programs that specify selective body-part goals executed in real time by a promptable whole-body foundation controller.\n   - Inspect physics simulation rollouts, failure modes, and success checks after every attempt; keep and add verified skills to the library.\n\n3. Agentic Grounding Loop (Privileged-State -> Onboard Perception):\n   - Before touching real hardware, run a Grounding Agent that iteratively rewrites each verified skill program to eliminate all privileged simulator state (ground-truth object poses/contacts), replacing them with the robot's onboard perception outputs until simulation rollouts pass under realistic sensor noise.\n   - Optionally distill verified skill programs into deployable neural policies via Program-to-Policy Distillation.",
+      "verifier": "Automated physics-simulation success criteria across 100 WBC-Bench tasks (including 36 multi-stage long-horizon tasks) + perception-only Agentic Grounding verification + live real-world Unitree G1 hardware execution.",
+      "outcome": "Published Dec 20-21, 2026 (`arXiv:2612.32725`, `sihengz02/WBC-Agent`): over 1,300 agent-hours of open-ended self-improvement, WBC-Agent autonomously acquired ~200 individual and long-horizon humanoid whole-body skills and demonstrated perception-based real-world execution on a Unitree G1 humanoid.",
+      "receipts": [
+        "https://arxiv.org/abs/2612.32725",
+        "https://github.com/sihengz02/WBC-Agent",
+        "https://wbc-agent.github.io/"
+      ],
+      "tags": [
+        "robotics",
+        "humanoid",
+        "sim2real",
+        "self-improvement",
+        "agentic-grounding",
+        "unitree-g1",
+        "non-coding"
+      ]
+    },
+    {
+      "id": "phyharness-smt-mus-multiphysics-hardware-loop",
+      "title": "`PhyHarness`: Pre-Solver SMT/MUS Contract Check & L0-L3 Backtracking Loop for Multi-Physics RF/Power Hardware",
+      "tagline": "Teach hardware agents to obey Maxwell's equations and thermal limits without burning LLM tokens on impossible geometries: run a <1 ms formal SMT/MUS pre-check, then escalate L0 numerical optimizer (0 LLM tokens) -> L1 LLM topology upgrade -> L2 constitutional arbitration -> L3 physics circuit-breaker.",
+      "category": "07-growth-ops-and-personal",
+      "ambition": "moonshot",
+      "runtimes": [
+        "PhyHarness",
+        "Open-Source EM/CFD Solvers",
+        "SMT Solver",
+        "Any Agent"
+      ],
+      "channels": [
+        "github-dork"
+      ],
+      "author": "Fierceman26 (`Fierceman26/PhyHarness`)",
+      "source_url": "https://github.com/Fierceman26/PhyHarness",
+      "prompt": "# Physics-Hardened Multi-Agent Hardware Loop (PhyHarness L0-L3 Backtracking Protocol)\n\n1. Pre-Solver Formal SMT/MUS Contract Check (< 1 ms):\n   - Before launching any heavy 3D EM or electro-thermal solver, verify cross-domain necessary physical outer bounds with `AssumeGuaranteeContractEngine` (SMT solver). If `UNSAT`, immediately extract the Minimal Unsat Core (MUS) and escalate to Level-3 instead of wasting hours simulating an impossible design.\n\n2. Solver Verification & Cost-Escalating L0-L3 Backtracking Ladder:\n   - Run the open-source physics solver (PCB EM, GaN hot-loop/CISPR 32 EMI, 3D electro-thermal CFD, or planar antenna far-field) or hit the 0ms 3D-Halo Merkle cache. On PASS, commit MVCC branch and refresh `FROZEN_HASH_LOCK`.\n   - On FAIL, escalate strictly in order:\n     * Level-0 (0 LLM tokens): Deterministic numerical optimizer (coordinate search / Nelder-Mead / Bayesian / E24 snapping) inside current topology and spatial lock.\n     * Level-1 (Expert LLM Topology Upgrade): Feed distilled physics gradients (resonant offset, loaded Q, capacitive/inductive quadrant) to upgrade topology (e.g., L-section -> Pi-section, stitching via fence).\n     * Level-2 (Constitutional Arbitration): Roll back to prior gate and renegotiate cross-lane spatial/EMI/thermal budgets.\n     * Level-3 (Physical-Limit Circuit-Breaker): When hitting fundamental bounds (Bode-Fano, Chu-Harrington, thermal), halt cleanly and emit quantified A/B/C Pareto options for human sign-off.",
+      "verifier": "Formal SMT/Minimal Unsat Core pre-check (<1 ms) + open-source multi-physics EM/EMI/thermal solver passivity & reciprocity gates + physical-limit circuit-breaker halting impossible searches.",
+      "outcome": "50 GitHub stars on launch day (Dec 22, 2026); open-source reference architecture with reproducible PCB EM, 140W GaN charger, and 60 GHz mmWave radar multi-physics workflows using zero-token L0 numerical inner loops before invoking LLM topology upgrades.",
+      "receipts": [
+        "https://github.com/Fierceman26/PhyHarness",
+        "https://github.com/Fierceman26/PhyHarness/blob/main/docs/backtracking_protocol.md"
+      ],
+      "tags": [
+        "hardware",
+        "multiphysics",
+        "pcb-em",
+        "smt-solver",
+        "backtracking-ladder",
+        "zero-token-inner-loop",
+        "non-coding"
+      ]
+    },
+    {
+      "id": "anthropic-mhs-physical-ai-hardware-loops",
+      "title": "Anthropic + Arm `Model Hardware Standard` (MHS): Safety-Bounded Physical Lab, Quantum Laser & Robot Fleet Loops",
+      "tagline": "Give AI agents one device-enforced safety protocol to close physical loops across networked sensors, wet-lab liquid handlers, collaborative robot arms, and neutral-atom quantum lasers, from single benches to multi-vendor factory fleets.",
+      "category": "07-growth-ops-and-personal",
+      "ambition": "moonshot",
+      "runtimes": [
+        "Claude",
+        "Model Hardware Standard (MHS)",
+        "AWS Strands Agents",
+        "Arm Embedded / Lab Hardware"
+      ],
+      "channels": [
+        "anthropic",
+        "company-blog"
+      ],
+      "author": "Anthropic, Arm, HHMI Janelia & Partners (`QuEra`, `CMU`, `Tetsuwan`, `Genentech`)",
+      "source_url": "https://www.anthropic.com/news/model-hardware-standard-arm",
+      "prompt": "# Safety-Bounded Physical Hardware Closed Loop (Anthropic + Arm Model Hardware Standard)\n\n1. Expose Physical Equipment Behind Device-Enforced Safety Limits:\n   - Wrap each instrument (liquid handler, plate reader, robotic arm, optical laser controller, camera, or embedded microcontroller sensor) in an MHS interface where hard safety bounds (force, travel, wavelength/power, thermal limits) live on the device itself, never solely in the prompt.\n\n2. Close the Sense -> Decide -> Actuate Loop Across Heterogeneous Hardware:\n   - Give the agent unified discovery and control over networked devices across incompatible vendor controllers.\n   - Read live physical telemetry (optical lock photodiode signal, plate-reader absorbance, qPCR amplification curves, monitoring cameras), diagnose drift or failures, adjust parameters or synthesize a dedicated controller, and re-measure until the physical target locks.\n\n3. Fleet & Edge Scaling:\n   - Run lightweight MHS directly on edge chips (Arm/Infineon) and orchestrate multi-robot cells (Universal Robots / AWS Strands Agents) with hardware-enforced safety interlocks.",
+      "verifier": "Direct physical instrument telemetry (laser frequency lock, qPCR curves, plate-reader dose-response readouts, vision cameras) bounded by hardware-enforced per-device safety limits.",
+      "outcome": "Expanded Dec 16, 2026 with Arm, HHMI Janelia, Infineon, Universal Robots, and AWS Strands Agents; verified physical-world receipts include QuEra Computing's agent-built controller recovering neutral-atom quantum laser lock 99.3% of the time autonomously, CMU running robotic serial-dilution dose-response curves ~3x faster across 3 incompatible lab systems, and Tetsuwan Scientific automating live San Pedro Creek pollution qPCR assays.",
+      "receipts": [
+        "https://www.anthropic.com/news/model-hardware-standard-arm",
+        "https://www.anthropic.com/physical-ai",
+        "https://www.anthropic.com/physical-ai/quera-computing",
+        "https://www.anthropic.com/physical-ai/carnegie-mellon-university"
+      ],
+      "tags": [
+        "physical-ai",
+        "mhs",
+        "quantum-computing",
+        "wet-lab-automation",
+        "robotics",
+        "hardware-safety",
+        "anthropic",
+        "non-coding"
+      ]
+    },
+    {
+      "id": "opus-5-6-token-budget-countdown-harness-loop",
+      "title": "Tool-Result Token-Budget Countdown (`tokens remaining: X`): Long-Horizon Pacing Harness Injection (+16.8pp on ProgramBench)",
+      "tagline": "A one-line harness-level convergence primitive for long-running coding loops: append `tokens remaining: X` to every tool result so the model paces exploration, verification, and handoff ahead of context limits instead of crashing mid-refactor.",
+      "category": "06-shipping-and-ci-loops",
+      "ambition": "everyday",
+      "runtimes": [
+        "Claude Opus 5.6",
+        "Claude Code",
+        "Custom Agent Harnesses"
+      ],
+      "channels": [
+        "x-dorks"
+      ],
+      "author": "Harris (`@harris_p10`)",
+      "source_url": "https://x.com/harris_p10/status/2135154470426468435",
+      "prompt": "# Harness Middleware: Tool-Result Token-Budget Countdown Injection\n\nIn your agent loop's tool-execution wrapper, compute remaining context window budget after every tool call and append a single footer line to EVERY tool result returned to the model:\n\n```text\n<tool output>\n\n[harness] tokens remaining: {remaining_context_tokens}\n```\n\nCONVERGENCE RULE FOR LONG-HORIZON LOOPS:\n- Never let a long-running agent fly blind into abrupt context compaction or hard token limits.\n- Exposing live remaining context budget on every tool turn lets frontier models (especially Opus 5.6) dynamically shift from broad exploration to focused implementation, full test verification, and clean disk checkpointing before budget runs out.",
+      "verifier": "Controlled A/B harness ablation on long-horizon coding benchmarks (ProgramBench) holding model weights and prompts identical while toggling only the tool-result token countdown footer.",
+      "outcome": "581 likes and 702 bookmarks on X (Dec 21, 2026); controlled ProgramBench comparison jumped Claude Opus 5.6 from 78.6% (no token counter) to 95.4% (with token counter, +16.8 percentage points), flipping Opus 5.6 from trailing Opus 5.5 (91.2%) to beating it by +4.3pp purely via a one-line harness change.",
+      "receipts": [
+        "https://x.com/harris_p10/status/2135154470426468435"
+      ],
+      "tags": [
+        "harness-engineering",
+        "token-budget",
+        "context-pacing",
+        "opus-5-6",
+        "long-horizon",
+        "programbench"
       ]
     }
   ]

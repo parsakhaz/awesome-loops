@@ -2,7 +2,7 @@
 
 > Loops beyond standard CRUD: autonomous SEO, stackable deal radars, machine hygiene, 3D visual critique, and hardware firmware/PCB loops.
 
-**21 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**24 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -27,6 +27,9 @@
 - [Marketing Copy & Claude Skill Autoresearch: 56% → 92% Pass Rate Overnight](#ole-lehmann-marketing-skill-autoresearch): Apply Karpathy's keep-or-revert loop outside code to landing-page copy, ad campaigns, and non-engineering Claude skills using binary rubric evals.
 - [PostHog Built-In `products/autoresearch`: Holdout-AUC Predictive Modeling Inside SaaS Analytics](#posthog-builtin-autoresearch-product): Karpathy's keep-or-revert loop shipped natively inside PostHog (41.5k★): user picks target event, population, and horizon; sandboxed agent iterates feature sets + model specs against holdout AUC and scores live users.
 - [Dual-Claude Slack Room Agency Loop ($13K/mo X Ghostwriting via Switch)](#sairahul1-slack-dual-claude-agency-loop): Run 13 paying founder clients at $1K/mo each inside isolated Slack channels using open-source `switch`: Claude Code #1 hunts viral signals & drafts, Claude Code #2 critiques, and the founder approves live.
+- [USC `WBC-Agent`: 1,300-Hour Self-Improving Humanoid Control Loop & Agentic Sim-to-Real Grounding](#wbc-agent-humanoid-self-improvement-grounding-loop): Three-agent physical robotics self-improvement triad: an Exploration Agent invents harder tasks from the growing skill library, a Skill Development Agent refines whole-body programs in simulation, and a Grounding Agent strips privileged sim state until skills run on a real Unitree G1.
+- [`PhyHarness`: Pre-Solver SMT/MUS Contract Check & L0-L3 Backtracking Loop for Multi-Physics RF/Power Hardware](#phyharness-smt-mus-multiphysics-hardware-loop): Teach hardware agents to obey Maxwell's equations and thermal limits without burning LLM tokens on impossible geometries: run a <1 ms formal SMT/MUS pre-check, then escalate L0 numerical optimizer (0 LLM tokens) -> L1 LLM topology upgrade -> L2 constitutional arbitration -> L3 physics circuit-breaker.
+- [Anthropic + Arm `Model Hardware Standard` (MHS): Safety-Bounded Physical Lab, Quantum Laser & Robot Fleet Loops](#anthropic-mhs-physical-ai-hardware-loops): Give AI agents one device-enforced safety protocol to close physical loops across networked sensors, wet-lab liquid handlers, collaborative robot arms, and neutral-atom quantum lasers, from single benches to multi-vendor factory fleets.
 
 ---
 
@@ -464,5 +467,91 @@ Deploy a multi-client content/growth agency loop directly inside client Slack ro
 - **Verifier / Stop Signal:** Second Claude Code adversarial editorial review + mandatory explicit founder approval word in Slack before any post ships + real recurring client retention ($1K/mo per room).
 - **Observed Outcome / Receipts:** Generates $13,000/month ($1K/mo × 13 AI founders) operated completely from Slack without logging into 13 separate X accounts (556 likes, 177K views on X).
 - **Primary Links:** [receipt 1](https://x.com/sairahul1/status/2130604405867311142) · [receipt 2](https://github.com/sandbox-quantum/switch)
+
+---
+
+<a id="wbc-agent-humanoid-self-improvement-grounding-loop"></a>
+## USC `WBC-Agent`: 1,300-Hour Self-Improving Humanoid Control Loop & Agentic Sim-to-Real Grounding
+
+*Three-agent physical robotics self-improvement triad: an Exploration Agent invents harder tasks from the growing skill library, a Skill Development Agent refines whole-body programs in simulation, and a Grounding Agent strips privileged sim state until skills run on a real Unitree G1.*
+
+- **Author / Source:** Siheng Zhao, Toan Nguyen, Daniel Seita, Yue Wang et al. (USC) · [https://github.com/sihengz02/WBC-Agent](https://github.com/sihengz02/WBC-Agent)
+- **Ambition:** `moonshot` · **Runtimes:** `WBC-Agent`, `Whole-Body Foundation Policy`, `Physics Simulator + Unitree G1` · **Discovery Channels:** `github-dork`, `company-blog`
+
+```text
+# Open-Ended Humanoid Self-Improvement & Agentic Sim-to-Real Grounding Loop (USC WBC-Agent)
+
+1. Exploration Agent (Curriculum Expansion):
+   - Inspect the current verified skill library and propose a novel, harder whole-body challenge (locomotion, manipulation, articulated objects, or multi-stage long-horizon composition) together with its simulation environment setup and automated success criteria.
+
+2. Skill Development Agent (Simulation Feedback Hill-Climb):
+   - Write and iteratively refine executable skill programs that specify selective body-part goals executed in real time by a promptable whole-body foundation controller.
+   - Inspect physics simulation rollouts, failure modes, and success checks after every attempt; keep and add verified skills to the library.
+
+3. Agentic Grounding Loop (Privileged-State -> Onboard Perception):
+   - Before touching real hardware, run a Grounding Agent that iteratively rewrites each verified skill program to eliminate all privileged simulator state (ground-truth object poses/contacts), replacing them with the robot's onboard perception outputs until simulation rollouts pass under realistic sensor noise.
+   - Optionally distill verified skill programs into deployable neural policies via Program-to-Policy Distillation.
+```
+
+- **Verifier / Stop Signal:** Automated physics-simulation success criteria across 100 WBC-Bench tasks (including 36 multi-stage long-horizon tasks) + perception-only Agentic Grounding verification + live real-world Unitree G1 hardware execution.
+- **Observed Outcome / Receipts:** Published Dec 20-21, 2026 (`arXiv:2612.32725`, `sihengz02/WBC-Agent`): over 1,300 agent-hours of open-ended self-improvement, WBC-Agent autonomously acquired ~200 individual and long-horizon humanoid whole-body skills and demonstrated perception-based real-world execution on a Unitree G1 humanoid.
+- **Primary Links:** [receipt 1](https://arxiv.org/abs/2612.32725) · [receipt 2](https://github.com/sihengz02/WBC-Agent) · [receipt 3](https://wbc-agent.github.io/)
+
+---
+
+<a id="phyharness-smt-mus-multiphysics-hardware-loop"></a>
+## `PhyHarness`: Pre-Solver SMT/MUS Contract Check & L0-L3 Backtracking Loop for Multi-Physics RF/Power Hardware
+
+*Teach hardware agents to obey Maxwell's equations and thermal limits without burning LLM tokens on impossible geometries: run a <1 ms formal SMT/MUS pre-check, then escalate L0 numerical optimizer (0 LLM tokens) -> L1 LLM topology upgrade -> L2 constitutional arbitration -> L3 physics circuit-breaker.*
+
+- **Author / Source:** Fierceman26 (`Fierceman26/PhyHarness`) · [https://github.com/Fierceman26/PhyHarness](https://github.com/Fierceman26/PhyHarness)
+- **Ambition:** `moonshot` · **Runtimes:** `PhyHarness`, `Open-Source EM/CFD Solvers`, `SMT Solver`, `Any Agent` · **Discovery Channels:** `github-dork`
+
+```text
+# Physics-Hardened Multi-Agent Hardware Loop (PhyHarness L0-L3 Backtracking Protocol)
+
+1. Pre-Solver Formal SMT/MUS Contract Check (< 1 ms):
+   - Before launching any heavy 3D EM or electro-thermal solver, verify cross-domain necessary physical outer bounds with `AssumeGuaranteeContractEngine` (SMT solver). If `UNSAT`, immediately extract the Minimal Unsat Core (MUS) and escalate to Level-3 instead of wasting hours simulating an impossible design.
+
+2. Solver Verification & Cost-Escalating L0-L3 Backtracking Ladder:
+   - Run the open-source physics solver (PCB EM, GaN hot-loop/CISPR 32 EMI, 3D electro-thermal CFD, or planar antenna far-field) or hit the 0ms 3D-Halo Merkle cache. On PASS, commit MVCC branch and refresh `FROZEN_HASH_LOCK`.
+   - On FAIL, escalate strictly in order:
+     * Level-0 (0 LLM tokens): Deterministic numerical optimizer (coordinate search / Nelder-Mead / Bayesian / E24 snapping) inside current topology and spatial lock.
+     * Level-1 (Expert LLM Topology Upgrade): Feed distilled physics gradients (resonant offset, loaded Q, capacitive/inductive quadrant) to upgrade topology (e.g., L-section -> Pi-section, stitching via fence).
+     * Level-2 (Constitutional Arbitration): Roll back to prior gate and renegotiate cross-lane spatial/EMI/thermal budgets.
+     * Level-3 (Physical-Limit Circuit-Breaker): When hitting fundamental bounds (Bode-Fano, Chu-Harrington, thermal), halt cleanly and emit quantified A/B/C Pareto options for human sign-off.
+```
+
+- **Verifier / Stop Signal:** Formal SMT/Minimal Unsat Core pre-check (<1 ms) + open-source multi-physics EM/EMI/thermal solver passivity & reciprocity gates + physical-limit circuit-breaker halting impossible searches.
+- **Observed Outcome / Receipts:** 50 GitHub stars on launch day (Dec 22, 2026); open-source reference architecture with reproducible PCB EM, 140W GaN charger, and 60 GHz mmWave radar multi-physics workflows using zero-token L0 numerical inner loops before invoking LLM topology upgrades.
+- **Primary Links:** [receipt 1](https://github.com/Fierceman26/PhyHarness) · [receipt 2](https://github.com/Fierceman26/PhyHarness/blob/main/docs/backtracking_protocol.md)
+
+---
+
+<a id="anthropic-mhs-physical-ai-hardware-loops"></a>
+## Anthropic + Arm `Model Hardware Standard` (MHS): Safety-Bounded Physical Lab, Quantum Laser & Robot Fleet Loops
+
+*Give AI agents one device-enforced safety protocol to close physical loops across networked sensors, wet-lab liquid handlers, collaborative robot arms, and neutral-atom quantum lasers, from single benches to multi-vendor factory fleets.*
+
+- **Author / Source:** Anthropic, Arm, HHMI Janelia & Partners (`QuEra`, `CMU`, `Tetsuwan`, `Genentech`) · [https://www.anthropic.com/news/model-hardware-standard-arm](https://www.anthropic.com/news/model-hardware-standard-arm)
+- **Ambition:** `moonshot` · **Runtimes:** `Claude`, `Model Hardware Standard (MHS)`, `AWS Strands Agents`, `Arm Embedded / Lab Hardware` · **Discovery Channels:** `anthropic`, `company-blog`
+
+```text
+# Safety-Bounded Physical Hardware Closed Loop (Anthropic + Arm Model Hardware Standard)
+
+1. Expose Physical Equipment Behind Device-Enforced Safety Limits:
+   - Wrap each instrument (liquid handler, plate reader, robotic arm, optical laser controller, camera, or embedded microcontroller sensor) in an MHS interface where hard safety bounds (force, travel, wavelength/power, thermal limits) live on the device itself, never solely in the prompt.
+
+2. Close the Sense -> Decide -> Actuate Loop Across Heterogeneous Hardware:
+   - Give the agent unified discovery and control over networked devices across incompatible vendor controllers.
+   - Read live physical telemetry (optical lock photodiode signal, plate-reader absorbance, qPCR amplification curves, monitoring cameras), diagnose drift or failures, adjust parameters or synthesize a dedicated controller, and re-measure until the physical target locks.
+
+3. Fleet & Edge Scaling:
+   - Run lightweight MHS directly on edge chips (Arm/Infineon) and orchestrate multi-robot cells (Universal Robots / AWS Strands Agents) with hardware-enforced safety interlocks.
+```
+
+- **Verifier / Stop Signal:** Direct physical instrument telemetry (laser frequency lock, qPCR curves, plate-reader dose-response readouts, vision cameras) bounded by hardware-enforced per-device safety limits.
+- **Observed Outcome / Receipts:** Expanded Dec 16, 2026 with Arm, HHMI Janelia, Infineon, Universal Robots, and AWS Strands Agents; verified physical-world receipts include QuEra Computing's agent-built controller recovering neutral-atom quantum laser lock 99.3% of the time autonomously, CMU running robotic serial-dilution dose-response curves ~3x faster across 3 incompatible lab systems, and Tetsuwan Scientific automating live San Pedro Creek pollution qPCR assays.
+- **Primary Links:** [receipt 1](https://www.anthropic.com/news/model-hardware-standard-arm) · [receipt 2](https://www.anthropic.com/physical-ai) · [receipt 3](https://www.anthropic.com/physical-ai/quera-computing) · [receipt 4](https://www.anthropic.com/physical-ai/carnegie-mellon-university)
 
 ---

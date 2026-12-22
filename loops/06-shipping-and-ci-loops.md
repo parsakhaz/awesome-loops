@@ -2,7 +2,7 @@
 
 > Production-tested /goal, /loop, /schedule, Ralph, context-ablation, and unattended PR shipping/babysitting workflows.
 
-**41 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**43 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -47,6 +47,8 @@
 - [Adaptive 6-Phase `/swarm` Prompt: Complexity Gate, Isolated Investigators & Zero-Trust Verification](#jumperz-adaptive-6-phase-neon-swarm): Screenshot-only `/swarm` contract for Antigravity + Gemini 4 Neon: smallest effective swarm, facts-not-conclusions parallel investigators, adversarial synthesis, fresh zero-trust verifiers, and untracked `SWARM_STATE.md`.
 - [Shopify's 90-Day Closed-Loop Software Factory (Ruby → Rust Storefront Renderer)](#shopify-90day-rust-storefront-factory): Took a fleet of AI agents from 20 passing specs to 80 billion requests/day in 90 days via Prism-imported JSON parity specs, out-of-band shadow-traffic diff discovery, and a cross-machine Usenet claim board.
 - [Theo `t3dotgg/tstack` `/catch-up` & `/swarm` Neon-Vetting Lifecycle Loop](#theo-tstack-catchup-and-swarm-vetting-loop): Manage dozens of parallel agent threads without drowning: audit stale work against live `origin` and teammate PRs (`DROP` + handle-scoped cleanup + auto-settle vs `CONTINUE` + `git range-diff` + 15s ELI5), and vet swarm PRs with a 3-question Neon rubric.
+- [PostHog Self-Driving: Telemetry-Driven Scouts + Persistent Memory -> Prioritized Inbox -> Sandboxed PRs (6,000+ PRs Shipped)](#posthog-self-driving-product-scouts-pr-loop): Wire ~40 production telemetry streams (exceptions, session-replay dead clicks/stalls, support tickets, Linear) into scheduled narrow Scouts with multi-day memory that verify user impact before clustering evidence into a prioritized Inbox and opening sandboxed PRs.
+- [Tool-Result Token-Budget Countdown (`tokens remaining: X`): Long-Horizon Pacing Harness Injection (+16.8pp on ProgramBench)](#opus-5-6-token-budget-countdown-harness-loop): A one-line harness-level convergence primitive for long-running coding loops: append `tokens remaining: X` to every tool result so the model paces exploration, verification, and handoff ahead of context limits instead of crashing mid-refactor.
 
 ---
 
@@ -953,5 +955,66 @@ Force every parallel swarm thread to vet its proposed diff with Neon (or a separ
 - **Verifier / Stop Signal:** Live `origin` + GitHub PR state verification, `git range-diff` conceptual-conflict audit, handle-scoped process cleanup, and a mandatory 3-question cross-model Neon vetting rubric before human merge review.
 - **Observed Outcome / Receipts:** Published in `t3dotgg/tstack` and showcased across Theo's Dec 17 (`/catch-up`, 199.5k views) and Dec 19 (`/swarm`, 141.7k views) practitioner breakdowns while shipping T3 Code 0.1.17 (2,500+ changes in 6 days across 240 contributors).
 - **Primary Links:** [receipt 1](https://github.com/t3dotgg/tstack/blob/main/skills/catch-up/SKILL.md) · [receipt 2](https://www.youtube.com/watch?v=oOSVfJ3PUIs) · [receipt 3](https://www.youtube.com/watch?v=XR8DKGE-fMM)
+
+---
+
+<a id="posthog-self-driving-product-scouts-pr-loop"></a>
+## PostHog Self-Driving: Telemetry-Driven Scouts + Persistent Memory -> Prioritized Inbox -> Sandboxed PRs (6,000+ PRs Shipped)
+
+*Wire ~40 production telemetry streams (exceptions, session-replay dead clicks/stalls, support tickets, Linear) into scheduled narrow Scouts with multi-day memory that verify user impact before clustering evidence into a prioritized Inbox and opening sandboxed PRs.*
+
+- **Author / Source:** Alex Lebedev & PostHog (`posthog.com/self-driving`) · [https://posthog.com/self-driving](https://posthog.com/self-driving)
+- **Ambition:** `production` · **Runtimes:** `PostHog Self-Driving`, `Cloud Sandboxes`, `PostHog MCP / CLI` · **Discovery Channels:** `youtube`, `company-blog`
+
+```text
+# Self-Driving Product Telemetry-to-PR Loop (PostHog Scouts -> Inbox -> Sandboxed PRs)
+
+1. Stream Live Product Sources (not just CI failures):
+   - Continuously ingest grouped error stack traces, session-replay friction signals (dead clicks, quick backs, long stalls, Replay Vision), customer support tickets, GitHub/Linear issues, and product analytics anomalies.
+
+2. Run Narrow Scheduled Scouts With Persistent Long-Term Memory:
+   - Deploy dedicated recurring Scouts on tight beats (error triage, CI flake patrol, funnel drop-off, doc/pricing drift).
+   - Give each Scout persistent multi-day memory so it learns what noise to ignore, tracks recurring regressions over days, and cross-references backend exceptions against actual visual session replays to prove a user was truly blocked before escalating.
+
+3. Denoise Into a Prioritized Inbox (Human Attention Is the Bottleneck):
+   - Deduplicate and cluster cross-source evidence into ranked Inbox reports; drop non-code problems so engineers never drown in alert fatigue.
+
+4. Sandboxed Implementation With Strict Human Merge Gate:
+   - Only for high-confidence actionable reports, launch an isolated cloud sandbox agent that reproduces the issue, writes the fix/feature, runs full CI/branch checks, and attaches a ready PR directly to the Inbox report. Robots never press Merge.
+```
+
+- **Verifier / Stop Signal:** Cross-source corroboration (error trace + session replay user-blocking proof) + isolated cloud sandbox CI/branch-protection checks + mandatory human merge gate optimizing for signal-to-noise rather than raw PR volume.
+- **Observed Outcome / Receipts:** Showcased at AI Engineer (Dec 15, 2026, 25k views: 'Our Agents Shipped 6,000 PRs. Now They Build Features') and shipped publicly via `npx @posthog/wizard self-driving`: PostHog's internal scouts ingest ~40 sources across millions of sandboxes (~2-2.5T tokens/mo) and have shipped 6,000+ PRs moving from bug fixes to full feature proposals.
+- **Primary Links:** [receipt 1](https://posthog.com/self-driving) · [receipt 2](https://www.youtube.com/watch?v=bQp756z71R0)
+
+---
+
+<a id="opus-5-6-token-budget-countdown-harness-loop"></a>
+## Tool-Result Token-Budget Countdown (`tokens remaining: X`): Long-Horizon Pacing Harness Injection (+16.8pp on ProgramBench)
+
+*A one-line harness-level convergence primitive for long-running coding loops: append `tokens remaining: X` to every tool result so the model paces exploration, verification, and handoff ahead of context limits instead of crashing mid-refactor.*
+
+- **Author / Source:** Harris (`@harris_p10`) · [https://x.com/harris_p10/status/2135154470426468435](https://x.com/harris_p10/status/2135154470426468435)
+- **Ambition:** `everyday` · **Runtimes:** `Claude Opus 5.6`, `Claude Code`, `Custom Agent Harnesses` · **Discovery Channels:** `x-dorks`
+
+```text
+# Harness Middleware: Tool-Result Token-Budget Countdown Injection
+
+In your agent loop's tool-execution wrapper, compute remaining context window budget after every tool call and append a single footer line to EVERY tool result returned to the model:
+
+```text
+<tool output>
+
+[harness] tokens remaining: {remaining_context_tokens}
+```
+
+CONVERGENCE RULE FOR LONG-HORIZON LOOPS:
+- Never let a long-running agent fly blind into abrupt context compaction or hard token limits.
+- Exposing live remaining context budget on every tool turn lets frontier models (especially Opus 5.6) dynamically shift from broad exploration to focused implementation, full test verification, and clean disk checkpointing before budget runs out.
+```
+
+- **Verifier / Stop Signal:** Controlled A/B harness ablation on long-horizon coding benchmarks (ProgramBench) holding model weights and prompts identical while toggling only the tool-result token countdown footer.
+- **Observed Outcome / Receipts:** 581 likes and 702 bookmarks on X (Dec 21, 2026); controlled ProgramBench comparison jumped Claude Opus 5.6 from 78.6% (no token counter) to 95.4% (with token counter, +16.8 percentage points), flipping Opus 5.6 from trailing Opus 5.5 (91.2%) to beating it by +4.3pp purely via a one-line harness change.
+- **Primary Links:** [receipt 1](https://x.com/harris_p10/status/2135154470426468435)
 
 ---
