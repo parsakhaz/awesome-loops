@@ -2,7 +2,7 @@
 
 > Karpathy keep-or-revert loops, frontier physics & astronomy discovery prompts, multi-GPU lab swarms, and Lean math proving.
 
-**39 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**42 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -45,6 +45,9 @@
 - [ASSERT-KTH `autoresearch`: Bubblewrap-Sandboxed, Noise-Margin & Fresh-Holdout Scientific Loop](#assert-kth-osaudit-holdout-autoresearch): Fix the two silent killers of Karpathy autoresearch (single-run measurement noise and eval cheating) with `bwrap` sandboxing, `surface.frozen`, `osaudit`, noise-floor gating, and fresh per-round holdout confirmation.
 - [HKUST `MLEvolver`: Context Folding + Unused-Skill Deletion Autoresearch Harness](#hkust-mlevolver-context-folding-skill-deletion): Empirical fix for 100-iteration context rot in self-evolving agents: fold past attempts into reopenable digests and automatically delete any learned skill skipped 20 consecutive times.
 - [Lucid Computing x Yukon Research `TPoW-v1`: Bit-Exact Tensor Proof-of-Work Autoresearch Challenge](#lucid-yukon-tpow-tensor-core-autoresearch-bounty): Open collaborative GPU kernel autoresearch challenge with a $10K H100 bounty: maximize bit-exact INT8 tensor-core Proof-of-Exhaustion throughput under fresh `drand` seeds to prove datacenters are not secretly training models.
+- [Noam Brown x OpenAI Voyager (`GPT-Ada`): 48-Hour Unsupervised Autonomous AI Research Loop (World's Strongest Poker Bot)](#noam-brown-gpt-ada-48h-poker-research-loop): Give a frontier research model one unguided 48-hour objective ('make me the world's best poker bot') with zero algorithmic hints and an exploitability/head-to-head match oracle; it independently reinvented continuous bet-size gradient optimization and beat GTO Wizard v3.
+- [Hugging Face `SmolSwarm` + `Legion` + `pi-swarm`: Collaborative Swarm Self-Distillation Loop (4 Small Agents Match 16)](#huggingface-smolswarm-self-distilled-team-loop): Stop brute-forcing swarm headcount: run flat message-board swarms in sandboxed containers (`Legion`), filter verifier-passing collaborative traces, and self-distill a 9B model so 4 trained teammates match 16 untrained ones at >2.4x speedup.
+- [Autoresearch Scaling Laws & Periodic Forgetting Resets (`autoresearch-scaling` + UC Berkeley/Stanford Reset Protocol)](#masterzhou-autoresearch-scaling-laws-and-forgetting): Why long-horizon research loops plateau from context inertia, and the two empirical unlocks: periodic full-history forgetting resets starting strictly from the best verified commit (+15% vs parallel teams, +39% vs single agent) plus peer-best file sharing across 1,473 controlled runs.
 
 ---
 
@@ -895,5 +898,90 @@ Verification contract (zero-tolerance, ungameable oracle):
 - **Verifier / Stop Signal:** Zero-tolerance bit-exact `int32` accumulation oracle + fresh per-trial OS-nonce/`drand` private seed + external wall-clock measurement on a 400W NVIDIA H100 NVL leaderboard.
 - **Observed Outcome / Receipts:** Launched Dec 17, 2026 as the first open collaborative autoresearch challenge targeting an AI compute-verification open problem, backed by two $5,000 cash leaderboard tracks ($10,000 total) on `tpow.fast`.
 - **Primary Links:** [receipt 1](https://www.yukon.org/tpow-fast) · [receipt 2](https://x.com/LucidComputing/status/2133608178864505139)
+
+---
+
+<a id="noam-brown-gpt-ada-48h-poker-research-loop"></a>
+## Noam Brown x OpenAI Voyager (`GPT-Ada`): 48-Hour Unsupervised Autonomous AI Research Loop (World's Strongest Poker Bot)
+
+*Give a frontier research model one unguided 48-hour objective ('make me the world's best poker bot') with zero algorithmic hints and an exploitability/head-to-head match oracle; it independently reinvented continuous bet-size gradient optimization and beat GTO Wizard v3.*
+
+- **Author / Source:** Noam Brown (`@polynoamial`, OpenAI) · [https://x.com/polynoamial/status/2135017304492564807](https://x.com/polynoamial/status/2135017304492564807)
+- **Ambition:** `moonshot` · **Runtimes:** `OpenAI Voyager (GPT-Ada)`, `Codex`, `Custom Research Harness` · **Discovery Channels:** `x-dorks`, `company-blog`, `youtube`
+
+```text
+# 48-Hour Unsupervised Game-Theory & Algorithm Discovery Loop (Noam Brown x OpenAI Voyager)
+
+OBJECTIVE: Build the world's strongest 200BB heads-up no-limit Texas Hold'em bot from scratch in 48 hours (zero human research hints, zero access to external opponent bots during training/development).
+
+CONSTRAINTS & EVALUATION HARNESS:
+1. Decision Latency Budget: Every real-time decision must execute within ~2 seconds on target hardware (GB200), plus train a distilled policy network (`H6-Policy`) cheap enough to run on CPU.
+2. Open-Ended Algorithmic Freedom: You are free to invent new search, value-network, abstraction, and solver techniques (e.g., differentiating through the value network with respect to bet sizes to optimize continuous bet-size abstractions while converging to optimal bet/call/fold frequencies).
+3. Self-Play & Blind Head-to-Head Verification: Continuously evaluate candidate architectures in large-sample statistically significant head-to-head matches (reporting bb/100 with 95% confidence intervals) and keep only architectures that strictly dominate prior generations.
+4. Clean-Room Reproducibility Check: Repeat from scratch in a separate 48-hour window (`H6`) without seeding from prior model attempts (`Tidal7c`) to confirm the discovery generalizes cleanly.
+```
+
+- **Verifier / Stop Signal:** Statistically significant head-to-head match evaluation (bb/100 with 95% confidence intervals) under strict 2s/move latency and blind zero-access holdout evaluation against GTO Wizard v2 and v3.
+- **Observed Outcome / Receipts:** 8,703 likes, 5,560 bookmarks, and 1.29M views on X (Dec 21, 2026); `GPT-Ada` independently solved continuous bet-size optimization via value-network gradients (a direction PhD researchers had written off), built `Tidal7c` (+2.1 bb/100 over GTO Wizard v2, 95% CI [+0.2, +3.9]) and clean-room 48h `H6` (+0.2 bb/100 over `Tidal7c`), and distilled CPU `H6-Policy` beating GTO Wizard v3 by +1.3 bb/100 (95% CI [+0.1, +2.5]).
+- **Primary Links:** [receipt 1](https://x.com/polynoamial/status/2135017304492564807) · [receipt 2](https://openai.com/index/voyager)
+
+---
+
+<a id="huggingface-smolswarm-self-distilled-team-loop"></a>
+## Hugging Face `SmolSwarm` + `Legion` + `pi-swarm`: Collaborative Swarm Self-Distillation Loop (4 Small Agents Match 16)
+
+*Stop brute-forcing swarm headcount: run flat message-board swarms in sandboxed containers (`Legion`), filter verifier-passing collaborative traces, and self-distill a 9B model so 4 trained teammates match 16 untrained ones at >2.4x speedup.*
+
+- **Author / Source:** Hugging Face (`Loubna Ben Allal`, `Lewis Tunstall`, `Edward Beeching`, `Leandro von Werra`) · [https://huggingface.co/blog/smolswarm](https://huggingface.co/blog/smolswarm)
+- **Ambition:** `moonshot` · **Runtimes:** `Hugging Face Legion`, `pi-swarm`, `TRL`, `Qwen3.5-9B`, `Pi / Claude Code / Codex` · **Discovery Channels:** `company-blog`, `github-dork`
+
+```text
+# Collaborative Swarm Self-Distillation Loop (Hugging Face SmolSwarm + Legion)
+
+1. Collect Collaborative Swarm Demonstrations (`huggingface/legion`):
+   - Launch teams of 4 flat peer agents in isolated Harbor sandbox containers with Python execution and a shared asynchronous message board (no predefined hierarchy or rigid role split).
+   - Grade every finished swarm trajectory with the task's deterministic verifier; filter specifically for *successful collaborative* traces where teammates built on, critiqued, or verified each other's findings (do NOT train solely on solo traces, which degrades team performance).
+
+2. Self-Distill the Base Model (`huggingface/smol-swarm`):
+   - Fine-tune the exact same base model (e.g., `Qwen3.5-9B`) with SFT via TRL on its own verified collaborative trajectories so it learns *when* to post, *what* to share, and *how* to independently verify teammates.
+
+3. Evaluate "Train Small, Swarm Big" on Held-Out Tasks:
+   - Compare base vs self-distilled checkpoints as solo agents, independent samples, 4-agent swarms, and 16-agent swarms under matched token budgets and derived latency.
+   - Deploy locally in your terminal via `pi install git:github.com/huggingface/pi-swarm` and invoke `/swarm <task> ... Finish only after the verifier reports.`
+```
+
+- **Verifier / Stop Signal:** Task-specific deterministic Harbor verifier grading swarm traces + held-out comparison across AoPS Math and SmallMath measuring accuracy, token efficiency, and derived latency against solo, independent, and 16-agent base swarms.
+- **Observed Outcome / Receipts:** Published Dec 17, 2026 with open model (`SmolSwarm-9B`), datasets, `huggingface/legion` (177★), `huggingface/pi-swarm` (78★), and `huggingface/smol-swarm` (50★): 4 self-distilled 9B agents match 16 base agents at a fraction of tokens, scale to 16 agents (+11.2pp over base on hardest AoPS), and beat 1 agent at equal token budget with >2.4x derived latency speedup.
+- **Primary Links:** [receipt 1](https://huggingface.co/blog/smolswarm) · [receipt 2](https://github.com/huggingface/smol-swarm) · [receipt 3](https://github.com/huggingface/legion) · [receipt 4](https://github.com/huggingface/pi-swarm)
+
+---
+
+<a id="masterzhou-autoresearch-scaling-laws-and-forgetting"></a>
+## Autoresearch Scaling Laws & Periodic Forgetting Resets (`autoresearch-scaling` + UC Berkeley/Stanford Reset Protocol)
+
+*Why long-horizon research loops plateau from context inertia, and the two empirical unlocks: periodic full-history forgetting resets starting strictly from the best verified commit (+15% vs parallel teams, +39% vs single agent) plus peer-best file sharing across 1,473 controlled runs.*
+
+- **Author / Source:** Yufa Zhou et al. (`MasterZhou1/autoresearch-scaling`) & Shangyin Tan / Matei Zaharia et al. (UC Berkeley / Stanford) · [https://github.com/MasterZhou1/autoresearch-scaling](https://github.com/MasterZhou1/autoresearch-scaling)
+- **Ambition:** `production` · **Runtimes:** `Claude Code`, `Codex`, `Any Autoresearch Harness` · **Discovery Channels:** `github-dork`, `youtube`
+
+```text
+# Anti-Plateau Autoresearch Loop: Periodic Forgetting Resets + Out-of-Session Review + Peer-Best Sharing
+
+1. Fixed-Budget Keep-or-Revert Round Prompt (from `MasterZhou1/autoresearch-scaling` `docs/prompts.md`):
+   - Give each worker `k` candidate slots per round (`candidates/1..k`), the last round's metric + tail log, and `best/{editable}` + `results.tsv`.
+   - When running a team, expose ONLY each peer's read-only `peers/<run>/best/{editable}` and `results.tsv` ("You cannot reach your peers; you only see these files").
+
+2. Periodic & Stall-Triggered Forgetting Reset (UC Berkeley / Stanford `arXiv:2610.20563`):
+   - Long histories induce *context inertia*: agents anchor on past failed paths and make shrinking, conservative edits.
+   - Periodically (or after N stalled rounds), **completely discard every agent's conversation session and candidate history** and launch a fresh session seeded ONLY with the single best verified commit and this exact header:
+     `This session starts afresh from the best so far; the experiments before it are not shown.`
+
+3. Out-of-Session Fresh Review Pass:
+   - Periodically spawn a separate clean-context reviewer reading only `TASK.md` and `best/{editable}` to break local idea-basin ceilings before resuming.
+```
+
+- **Verifier / Stop Signal:** Controlled fixed-budget judge scores across 1,473 runs / 52,875 experiments (VLIW SIMD kernels, AtCoder heuristics, lossless telemetry codec, 5-min `nanochat`) plus paired statistical audits and disjoint holdouts.
+- **Observed Outcome / Receipts:** 1,473 controlled runs and 52,875 experiments archived on Hugging Face & Zenodo (`MasterZhou1/autoresearch-scaling`, Dec 15, 2026) establishing Depth, Reach, and Width scaling laws; paired with UC Berkeley/Stanford's forgetting protocol (`arXiv:2610.20563`, Latent Space Paper Club Dec 19, 2026) showing periodic full-state resets beat continuous parallel agents by up to +15% and single agents by up to +39%.
+- **Primary Links:** [receipt 1](https://github.com/MasterZhou1/autoresearch-scaling) · [receipt 2](https://github.com/MasterZhou1/autoresearch-scaling/blob/main/docs/prompts.md) · [receipt 3](https://arxiv.org/abs/2610.20563) · [receipt 4](https://www.youtube.com/watch?v=Ucpm6iBgqHI)
 
 ---

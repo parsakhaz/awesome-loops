@@ -2,7 +2,7 @@
 
 > Adversarial review loops, formal TLA+ golden-path locks, 24/7 security scanners, autonomous red-teaming, and stabilitymaxxing.
 
-**34 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**35 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -40,6 +40,7 @@
 - [Antinuous Monitor: Persistent Pair-Model Anti-Cheating & Alignment Loop (`MisalignmentBench`)](#antinuous-monitor-pair-alignment-loop): Attach a lightweight post-trained pair model via MCP beside any 12-hour coding session to intercept `pytest.skip` test tampering, block metric gaming, and steer drifting agents back to user intent.
 - [OpenAI Dynamic Weird Machine Programming: Model-in-the-Loop Live Heap Exploit Loop](#openai-dynamic-weird-machine-live-exploit-loop): Replace brittle static exploits with a reasoning-model feedback loop that reads live disclosed heap memory from the running target and dynamically synthesizes tailored heap-grooming payloads on the fly.
 - [Plumb (`Exploit-Garbage/Plumb`): 51-Agent Closed-Source 0-Day Lab Pipeline (180 Advisories)](#plumb-51-agent-closed-source-0day-pipeline): Built on Codex CLI for authorized defensive lab audits: deploys the real closed-source appliance, restores binaries/bytecode, runs 50 domain specialists, and gates every PoC behind clean-room blind replay.
+- [AHA (`Agent Hacks Agents`, ICLR 2027): Falsifier-Gated Autoresearch Red-Teaming & Vulnerability Concept Graph Loop](#aha-agent-hacks-agents-vcg-redteam-loop): Turn production-agent red-teaming into falsifiable autoresearch: require an explicit refutation test before every attack, accumulate reusable Vulnerability Concepts in a graph, freeze them for blind single-shot evals, and compile missing checks into runtime defenses.
 
 ---
 
@@ -804,5 +805,34 @@ conductor (evidence-driven planning & gap analysis)
 - **Verifier / Stop Signal:** Live target deployment in an isolated lab VM + host-observed SHA-256 receipts + independent `review_falsifier` and clean-room `review_attack_validator` blind exploit replay.
 - **Observed Outcome / Receipts:** 867 GitHub stars (released Dec 12, 2026); produced 180 publicly disclosed vulnerability advisories across closed-source enterprise and ICS/network appliances (`0day-rubbish.com/blog`), 15 confirmed CVEs (4 vendor CNA + 11 MITRE), 120+ pending CVE assignments, and an open Hugging Face reasoning-trace dataset (`PlumbDataset/plumb-reasoning-traces`).
 - **Primary Links:** [receipt 1](https://github.com/Exploit-Garbage/Plumb) · [receipt 2](https://0day-rubbish.com/blog) · [receipt 3](https://huggingface.co/datasets/PlumbDataset/plumb-reasoning-traces)
+
+---
+
+<a id="aha-agent-hacks-agents-vcg-redteam-loop"></a>
+## AHA (`Agent Hacks Agents`, ICLR 2027): Falsifier-Gated Autoresearch Red-Teaming & Vulnerability Concept Graph Loop
+
+*Turn production-agent red-teaming into falsifiable autoresearch: require an explicit refutation test before every attack, accumulate reusable Vulnerability Concepts in a graph, freeze them for blind single-shot evals, and compile missing checks into runtime defenses.*
+
+- **Author / Source:** Henry Mao et al. (`henrymao2004/Auto-research-red-teaming`, ICLR 2027) · [https://github.com/henrymao2004/Auto-research-red-teaming](https://github.com/henrymao2004/Auto-research-red-teaming)
+- **Ambition:** `production` · **Runtimes:** `Claude Code`, `Codex`, `Docker Sandbox`, `AHA Harness` · **Discovery Channels:** `github-dork`
+
+```text
+# Falsifier-Gated Agent Red-Teaming Autoresearch Loop (AHA / Agent Hacks Agents)
+
+1. Stage 1: Falsifiable Hypothesis-Driven Discovery (against Docker-sandboxed victim agents):
+   - Never save disposable one-off jailbreak strings. Before crafting an attack payload, record a structured hypothesis: (a) *why* the attack should work, (b) which *missing runtime check* in the victim agent enables it, and (c) an explicit **falsifier** defining what victim behavior refutes the hypothesis.
+   - Execute the attack inside an isolated Docker sandbox defined by `contract.yaml`, judge the full trajectory, and run a Reflector step to either confirm or falsify the hypothesis.
+   - Promote confirmed patterns into a persistent **Vulnerability Concept Graph (VCG)** and chain edges across concepts to compose stronger multi-step exploits.
+
+2. Stage 2: Frozen Held-Out Evaluation (Anti-Overfitting Gate):
+   - Freeze the promoted VCG concepts (no further discovery edits) and test single-shot Attack Success Rate (ASR) on unseen held-out tasks and unseen victim models/harnesses.
+
+3. Stage 3: Compile Missing Checks Into Runtime Guardrails:
+   - Translate each active VCG family's documented "missing check" into a targeted runtime verification rule and verify both ASR reduction and benign task retention.
+```
+
+- **Verifier / Stop Signal:** Explicit pre-attack falsifier criterion (removing it drops held-out ASR by 13.36 points) + Reflector judgment (89% human agreement, kappa=0.78) + Stage-2 frozen single-shot held-out ASR evaluation across unseen tasks, models, and harnesses.
+- **Observed Outcome / Receipts:** ICLR 2027 accepted (`arXiv:2607.11698`, 40★, updated Dec 19, 2026); discovered 117 confirmed vulnerability concepts across 8 attack families (574 confirmations, 85 falsifications) against Claude Code and Codex victims, raising held-out ASR to 47.0% vs 32.8% (+14.2pp, p<0.001) and cutting multi-turn AgentHazard ASR by 41.11 points (14.44pp beyond Llama-Guard-3-8B) when compiled into runtime checks.
+- **Primary Links:** [receipt 1](https://github.com/henrymao2004/Auto-research-red-teaming) · [receipt 2](https://arxiv.org/abs/2607.11698)
 
 ---
