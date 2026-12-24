@@ -384,7 +384,7 @@ Apply Karpathy's autoresearch pattern to outbound / ad creatives via an hourly o
 - **Ambition:** `delusional` · **Runtimes:** `OpenClaw`, `Personal Agent`, `Claude Code` · **Discovery Channels:** `youtube`
 
 ```text
-[Our reconstruction from write-ups of the podcast. The real instruction was one line: "You have 90 days to make $20,000", with $100 to spend. The steps below are what the agent and its owner then did. The line marked Ours is our addition]
+[Our reconstruction from write-ups of the podcast. The instruction was one line, and the write-ups quote it in two ways: "You have 90 days to make $20,000", with $100 to spend, or "You have $100, make as much money as possible. No plan. No guardrails. Just go." The steps below are what the agent and its owner then did. The last sentence of step 4 is our own warning, drawn from the NeuEx article in the receipts. The line marked Ours is our addition]
 
 You have $100 and 90 days to make $20,000. I click the buttons and pay the bills. You decide.
 1. Suggest what you could sell, and why. We try one idea at a time.

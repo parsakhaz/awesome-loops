@@ -674,13 +674,14 @@ Connect specialized peer agents across machines over a lightweight socket/RPC bu
 - **Ambition:** `delusional` · **Runtimes:** `Claude Code`, `Codex`, `OpenClaw` · **Discovery Channels:** `youtube`, `oss-forensics`
 
 ```text
-[Our summary. The author wrote that most of the agents share one folder, not separate worktrees. The line marked Ours is our addition]
+[Our summary. The author wrote that most of the agents share one folder, not separate worktrees, and that each agent commits exactly the files it edited. The line marked Ours is our addition]
 
 Run 5 to 10 agents side by side:
 1. Split the work into parts that do not overlap, so agents never collide.
 2. Give every agent a fast check it can run from the command line (build, targeted tests, a look at the running app), so it proves its own work.
 3. Steer by talking about architecture, feel and edge cases. Keep `AGENTS.md` short, and let agents run cleanup passes between bursts of features.
-[Ours] In a shared folder, each agent commits only its own files. None may run a git command that can wipe another agent's work, such as `git reset`, `git stash`, `git clean`, `git checkout` or `git restore`.
+4. In a shared folder, each agent commits only its own files.
+[Ours] No agent may run a git command that can wipe another agent's work, such as `git reset`, `git stash`, `git clean`, `git checkout` or `git restore`.
 ```
 
 - **Verifier / Stop Signal:** Agents compile, lint, run the tests and check the result locally before merge.
