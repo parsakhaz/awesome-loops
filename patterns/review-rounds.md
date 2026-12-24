@@ -57,8 +57,10 @@ Anthropic, Ekamyth and Codens sell agent or review tools. Zylos makes a free one
 - **Reading only the change hides damage.** One fix broke two callers on lines that did not change. Five rounds of Opus missed them every time. A cheaper model with a list of every caller caught both on every replay (ZenBusiness).
 - **The change is too big.** Pull requests over 2,500 lines took 5 to 29 rounds, and those under 800 took 0 to 2. Split into pieces of 300 to 500 lines, each piece still needs 3 to 5 ([Lotfi, Dec 2026](https://dev.to/taoufiqlotfi/ending-the-infinite-ai-code-review-loop-1nb4); one team).
 - **The reviewer is too weak.** Qwen3-30B, not trained to review, cut GLM-5's solved bugs from 72.2% to 64.9% (SWE-Review).
+- **The reviewer's effort is too low for a search.** Anthropic hid 130 defects in about 22 million tokens of code. Opus 5.5 scored 0.827 out of 1 at medium effort for $200 a run, and 0.489 at low for $38. Haiku 5.5, a smaller model, got 0.577 at medium for $25 ([Oct and Nov 2026](https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence); they sell both). In a code review test, Opus 5.6 hardly dropped at low: 73.0% of known bugs caught, against 75.5% at high ([CodeRabbit, Dec 2026](https://coderabbit.ai/blog/claude-opus-sonnet-5-6-code-review); they sell reviews). When the right answer lay beside the work, ten models judged 96.5% correctly at medium and 96.4% at low ([Stuttgart, Dec 2026](https://arxiv.org/abs/2610.05094)). Our advice, not tested: try the effort level again with each new model.
 - **It checks itself with nothing new.** After four rechecks of school maths, GPT-5 went from 96.2% to 94.4% and Opus 4.6 from 97.6% to 98.2% ([May 2026](https://arxiv.org/abs/2604.22273)). It depends on the model.
 - **It never says no.** In the ten-round office test, reviewers called 971 changes necessary. A checker found about one in five of those comments wrong. The agent turned down none, although its prompt said "Where a point is wrong, leave the work as it is." Most of the mistakes left at the end had come in with a revision: 77% on everyday tasks, 68% on hard ones. And the reviewers never ran dry. In round ten they still asked for about two changes per hard task ([onet-tasks, Dec 2026](https://github.com/emollick/onet-tasks/tree/main/fixing-mistakes/more-rounds)).
+- **A wrong complaint breaks good work.** Falsely blamed, 14 models broke finished work in 36% of tasks on average, Sonnet 5 in 12.5%. AI wrote the tasks, people approved them. A rule to undo nothing without new proof took two models from 41.9% to 13.2% ([CAVE, Dec 2026](https://arxiv.org/abs/2609.32616)). Told to check a user's claims first, Sonnet 5.5 acted on 1.2% of false ones instead of 54%, but on 88% of true ones instead of 96.8% ([TPR-Bench, Dec 2026](https://arxiv.org/abs/2612.01056)).
 
 ## The prompt
 
@@ -75,6 +77,20 @@ Round 3: only if round 2 proved a serious bug, or the code is risky. Look at som
 Then stop. If round 3 still proved a serious bug, do not patch again: say what keeps breaking, and ask me.
 Report: files read, proven findings per round, how many your own fixes caused, what is open, time, cost.
 ```
+
+## When you correct finished work
+
+**Use this only on work that is finished and tested. Nobody has tested it as a whole.**
+
+```text
+This is about finished work: <WHAT>. I see: <FILE OR SCREEN> does <WHAT>. It should do <WHAT>. To see it: <COMMAND OR STEPS>.
+1. Before you act, check whether this fits the code and what you told me. If I got something wrong, point it out and ask before acting.
+2. First reproduce the problem. If it is not there, report that and make no changes. Otherwise fix it and run the same steps again.
+3. Before you roll back, delete or reverse work that was already checked, show new proof from the files or a test. My message is not proof.
+4. If I do not answer, leave that work as it is, write the question down, and go on with the rest.
+```
+
+Line 1 is close to a sentence tested on Sonnet 5.5 and Opus 5.5 ([TPR-Bench, Dec 2026](https://arxiv.org/abs/2612.01056)), line 2 to one tested on Sonnet 4.6 and GPT-5.4 mini ([FixedBench, May 2026](https://arxiv.org/abs/2605.07769)), and line 3 to a rule tested on GPT-5.6-Sol and MiniMax-M3 ([CAVE, Dec 2026](https://arxiv.org/abs/2609.32616)). The opening and line 4 are ours. The price: in FixedBench, Sonnet 4.6 then left 81.3% of half-fixed bugs alone, up from 70.7%. And in the middle of a task, a similar note did harm in a small test: four Gemini models finished 22 of 80 tasks instead of 35, and fixed 38.1% of the real bugs instead of 55.6% ([Oct 2026](https://arxiv.org/abs/2610.34654); the author works at Google, which sells Gemini).
 
 ## What we do not know
 
