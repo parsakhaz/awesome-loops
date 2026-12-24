@@ -210,6 +210,7 @@ Pick one and kick it off as a /goal or swarm:
 *Read every raw prompt & transcript ever written for a project, infer the real 10% intent, and ruthlessly rebuild simplicity.*
 
 - **Author / Source:** @gabriel1 · [https://x.com/gabriel1/status/2130749150522114306](https://x.com/gabriel1/status/2130749150522114306)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
 - **Ambition:** `delusional` · **Runtimes:** `Claude Code`, `Neon Swarm`, `Any Agent` · **Discovery Channels:** `readwise`, `x-grok`
 
 ```text
@@ -219,7 +220,7 @@ intent is vast, instructions are only tiny pointers in space. don't treat anythi
 ```
 
 - **Verifier / Stop Signal:** End-to-end proof that core workflows work with dramatically reduced abstraction count and code surface.
-- **Observed Outcome / Receipts:** Widely saved as the canonical 'zoom-out reset' for bloated AI-built projects across code, research, and knowledge work.
+- **Observed Outcome / Receipts:** No measured result is published. The author built the prompt from everything they had ever asked an AI to do, and says it should cut complexity by 10x. That is a goal, not a measurement.
 
 ---
 
@@ -333,6 +334,7 @@ This codebase is yours: what it's for and how it's built are your call, and you'
 *Run this simple whole-repo sweep every time a smarter frontier model drops.*
 
 - **Author / Source:** @alexalbert__ (Alex Albert, Anthropic) · [https://x.com/alexalbert__/status/2119884951550386671](https://x.com/alexalbert__/status/2119884951550386671)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
 - **Ambition:** `production` · **Runtimes:** `Claude Code`, `Any Agent` · **Discovery Channels:** `readwise`
 
 ```text
@@ -340,7 +342,7 @@ Read this entire project and find everything that's broken, inconsistent, ineffi
 ```
 
 - **Verifier / Stop Signal:** Test suite passes on auto-fixed items; remaining items presented as a prioritized review list.
-- **Observed Outcome / Receipts:** Anthropic's Head of Claude Relations' go-to benchmark & cleanup loop whenever a new model launches.
+- **Observed Outcome / Receipts:** The author says they run it on all their projects each time a new model comes out. No result is published.
 
 ---
 
@@ -350,6 +352,7 @@ Read this entire project and find everything that's broken, inconsistent, ineffi
 *Force the model to challenge weak assumptions and prioritize deletion above all else.*
 
 - **Author / Source:** @anthonyriera · [https://x.com/anthonyriera/status/2119870644514893997](https://x.com/anthonyriera/status/2119870644514893997)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
 - **Ambition:** `production` · **Runtimes:** `Claude Code`, `Neon Swarm`, `Any Agent` · **Discovery Channels:** `readwise`
 
 ```text
@@ -361,7 +364,7 @@ This product is being used by thousands of customers, do not cut any corners.
 ```
 
 - **Verifier / Stop Signal:** All production invariants & tests hold while net LOC and architectural complexity drop.
-- **Observed Outcome / Receipts:** Repeatedly cited as one of the highest-ROI prompts to run on mature production repos with frontier models.
+- **Observed Outcome / Receipts:** The author says they run it often and that it leads to the best results. No numbers are published.
 
 ---
 

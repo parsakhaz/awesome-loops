@@ -32,7 +32,7 @@
 - [Full-SSH GPU VPS Loop: 'Make This 50% Faster' → 4.37× Production Transcription Throughput in <3h](#arvidkahl-ssh-gpu-vps-50pct-faster): Hand Claude Code direct SSH access to a dedicated GPU-equipped VPS running your real audio transcription & diarization codebase and let it experiment end-to-end against live throughput.
 - [Ramp `harness-opt`: Browser Automation as an Offline Code Optimization Loop](#ramp-harness-opt-browser-code-optimization): Collapse 13 click/wait browser tools into one `RunCode` Playwright tool, then let offline optimization agents rewrite site playbooks under an alternating-trial RRSI statistical noise floor.
 - [Weco "Performance without Slop": Maintainer-Mergeability Oracle for Autoresearch PRs](#weco-performance-without-slop-merge-oracle): Gate autonomous performance PRs behind a calibrated dual-LLM-judge + logistic-regression merge predictor trained on 522 real OSS PR outcomes so speedups never degrade into unmergeable slop.
-- [RustLab `SFX Lab`: 16 Parallel Astra Persistent Agents + Headless GPU Renderer (713 3D VFX in 1h)](#rustlab-sfxlab-16-agent-offline-gpu-vfx-swarm): Pre-compile one headless Rust + wgpu offline renderer so 16 parallel agents can author, multi-angle capture, visually inspect, and iterate on 5 KB procedural WGSL 3D effects with zero build-lock contention.
+- [RustLab `VFX Lab` (formerly SFX Lab): 16 Parallel Astra Persistent Agents + Headless GPU Renderer (713 3D VFX in 1h)](#rustlab-sfxlab-16-agent-offline-gpu-vfx-swarm): Pre-compile one headless Rust + wgpu offline renderer so 16 parallel agents can author, multi-angle capture, visually inspect, and iterate on 5 KB procedural WGSL 3D effects with zero build-lock contention.
 - [Sebastian McKenzie `sebmck/react`: Autonomous Single-Fiber React Rewrite with Differential Random-App Fuzzing & Serialized Timing Queue](#sebmck-react-one-update-path-fuzz-loop): Give Claude Opus 5.6 a living `BRANCH.md` control plane, a deterministic random-app & streaming-hydration differential fuzzer against upstream React, a machine-wide benchmark lock queue across parallel worktrees, and a self-calibration noise floor, then say 'make it faster'.
 - [TensorFold `Myelin Hive`: Idle-GPU Kernel Autoresearch & Ed25519-Signed Bit-Exact P2P Kernel Genomes](#tensorfold-myelin-hive-p2p-kernel-genomes): While your local GPU sits idle, synthesize faster Metal/CUDA kernels bounded by a thermal budget, reject any candidate with even 1 bit of output drift, package winners as Ed25519-signed Kernel Genomes, and sync/re-verify them across a peer-to-peer Hive.
 - [The Identical-Output Speed Audit: A Performance Hunt That Exposed a Bug in About 90% of the Training Games](#big2-identical-output-speed-audit): Sort every speedup into identical, equivalent, or changes-the-experiment. Demanding identical output turns a performance pass into a correctness oracle.
@@ -152,14 +152,17 @@ For each verified hot path (and ONLY the hot paths: leave the rest of the app un
 *Low-risk, high-signal diff sweep that parallelizes accidental waterfall awaits across hot code paths.*
 
 - **Author / Source:** @_dylanga (Dylan Garcia) · [https://x.com/_dylanga/status/2117099613022732412](https://x.com/_dylanga/status/2117099613022732412)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
 - **Ambition:** `everyday` · **Runtimes:** `Any Agent`, `Claude Code`, `Codex` · **Discovery Channels:** `readwise`
 
 ```text
+[Expanded from the author's one-line prompt]
+
 Do a deep scan of all hot paths in this codebase and fix any unnecessary sequential async function calls (waterfalls that can safely run concurrently with Promise.all / asyncio.gather / tokio::join!). Verify error-handling semantics, ordering dependencies, and concurrency limits for each change.
 ```
 
 - **Verifier / Stop Signal:** Clean, reviewable diffs + unit/integration tests verifying identical semantics and lower p95 latency.
-- **Observed Outcome / Receipts:** Praised for producing small, easy-to-review PRs that reliably uncover real latency wins.
+- **Observed Outcome / Receipts:** The author says the diffs are easy to review and almost always find something good. No numbers are published.
 
 ---
 
@@ -169,14 +172,17 @@ Do a deep scan of all hot paths in this codebase and fix any unnecessary sequent
 *Trace every API endpoint down to SQL plans, eliminate N+1s and full table scans, and add exact indexes.*
 
 - **Author / Source:** @pontusab (Pontus Abrahamsson) · [https://x.com/pontusab/status/2127465377127178293](https://x.com/pontusab/status/2127465377127178293)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
 - **Ambition:** `production` · **Runtimes:** `Any Agent`, `Claude Code`, `Codex` · **Discovery Channels:** `readwise`
 
 ```text
+[Adapted: we added the query fixes and the EXPLAIN ANALYZE check]
+
 Go through my API routes and trace every database query they run. Find the tables that are missing indexes, any N+1 queries, and anything that does a full table scan, then add the right indexes and query fixes (verified with EXPLAIN ANALYZE where possible) so the slow endpoints get faster.
 ```
 
 - **Verifier / Stop Signal:** EXPLAIN ANALYZE query plans showing index scans + migration validation + route tests passing.
-- **Observed Outcome / Receipts:** High-ROI database optimization loop regularly run before launches and traffic spikes.
+- **Observed Outcome / Receipts:** Shared as a prompt of the day. No result is published.
 
 ---
 
@@ -263,6 +269,7 @@ Profile real traces on large datasets (hundreds of SQLite DBs + thousands of tra
 *Iteratively tree-shake, lazy-load, and replace heavy dependencies until the production bundle sits under a hard KB ceiling.*
 
 - **Author / Source:** loops.elorm.xyz · @elvismei627 · [https://x.com/elvismei627/status/2130242223929164235](https://x.com/elvismei627/status/2130242223929164235)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
 - **Ambition:** `everyday` · **Runtimes:** `Claude Code`, `Codex`, `Neon Swarm` · **Discovery Channels:** `existing-directory`, `x-grok`
 
 ```text
@@ -270,7 +277,7 @@ Profile real traces on large datasets (hundreds of SQLite DBs + thousands of tra
 ```
 
 - **Verifier / Stop Signal:** Production build size script outputting gzipped KB + passing E2E/unit tests.
-- **Observed Outcome / Receipts:** Classic non-ML adaptation of Karpathy's one-metric keep-or-revert loop for frontend performance.
+- **Observed Outcome / Receipts:** No run or result found. The linked post explains Karpathy's one-metric loop and only names bundle size as a good metric to try. The prompt is a worked example.
 
 ---
 
@@ -301,6 +308,7 @@ Live-system migration loop (when generation is easier than verification):
 *Let Gemini Neon go wild for hours to prove an 'impossible' speedup, then hand its diff to Claude Opus/Fable to re-engineer cleanly.*
 
 - **Author / Source:** @theo (Theo Browne) · [https://www.youtube.com/watch?v=fpjDwg-1ATA](https://www.youtube.com/watch?v=fpjDwg-1ATA)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `delusional` · **Runtimes:** `Multi-Model / Council`, `Neon Swarm`, `Claude Code` · **Discovery Channels:** `theo-t3`
 
 ```text
@@ -580,11 +588,11 @@ Optimize an open-source repository for performance WITHOUT generating unmergeabl
 ---
 
 <a id="rustlab-sfxlab-16-agent-offline-gpu-vfx-swarm"></a>
-## RustLab `SFX Lab`: 16 Parallel Astra Persistent Agents + Headless GPU Renderer (713 3D VFX in 1h)
+## RustLab `VFX Lab` (formerly SFX Lab): 16 Parallel Astra Persistent Agents + Headless GPU Renderer (713 3D VFX in 1h)
 
 *Pre-compile one headless Rust + wgpu offline renderer so 16 parallel agents can author, multi-angle capture, visually inspect, and iterate on 5 KB procedural WGSL 3D effects with zero build-lock contention.*
 
-- **Author / Source:** `octopus7` / `blendgame` (`octopus7/rustlab`) · [https://github.com/octopus7/rustlab/blob/main/sfxlab/README.md](https://github.com/octopus7/rustlab/blob/main/sfxlab/README.md)
+- **Author / Source:** `octopus7` / `blendgame` (`octopus7/rustlab`) · [https://github.com/octopus7/rustlab/blob/main/vfxlab/README.md](https://github.com/octopus7/rustlab/blob/main/vfxlab/README.md)
 - **Ambition:** `high` · **Runtimes:** `Codex`, `GPT-6.3 Astra Persistent`, `Multi-Agent Swarm` · **Discovery Channels:** `readwise`, `github-dork`
 
 ```text
@@ -597,13 +605,13 @@ SETUP (eliminate Cargo build lock & GUI window contention before launching agent
 COORDINATOR PROMPT (scale from 2 to 16 parallel workers in Persistent mode):
 "Use 16 subagents in parallel (15 authoring unique procedural 3D WGSL effects, 1 on Spellstage integration). Report assignments before editing.
 Each worker owns only its new folder under `captures/trial/effects/<id>/`, writes pure procedural Rust/WGSL (zero mesh files, zero texture files), and verifies visually by running the pre-built offline renderer:
-  sfxlab --capture captures --times '1,2' --yaws '0,90' --jobs 4 --save-source <id>
+  vfxlab --capture captures --times '1,2' --yaws '0,90' --jobs 4 --save-source <id>
 Inspect the rendered multi-angle, multi-timestep PNG contact sheets, refine shader motion/silhouette/readability, and repeat until each effect plays cleanly in real time.
 ```
 
 - **Verifier / Stop Signal:** Pre-built headless Rust/wgpu batch renderer producing byte-identical multi-time/multi-angle PNG contact sheets (16 images in 0.58s) for independent per-worker visual inspection + zero shared-file collision.
 - **Observed Outcome / Receipts:** 16 GPT-6.3 Astra Persistent subagents produced 713 brand-new real-time procedural 3D VFX in 1 hour (averaging just 5 KB each, zero textures, zero meshes, 138 developer picks; saved via Readwise `loops` tag, Dec 14, 2026).
-- **Primary Links:** [receipt 1](https://github.com/octopus7/rustlab) · [receipt 2](https://github.com/octopus7/rustlab/blob/main/sfxlab/README.md) · [receipt 3](https://www.reddit.com/r/aigamedev/s/Ttn7dTmPZ7)
+- **Primary Links:** [receipt 1](https://github.com/octopus7/rustlab) · [receipt 2](https://github.com/octopus7/rustlab/blob/main/vfxlab/README.md) · [receipt 3](https://www.reddit.com/r/aigamedev/s/Ttn7dTmPZ7)
 
 ---
 

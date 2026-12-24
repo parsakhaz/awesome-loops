@@ -13,7 +13,7 @@
 - [Yuchen Jin's 8-GPU 'Chief Scientist' Parallel Autoresearch](#yuchen-8gpu-chief-scientist): Give Claude Code 8 GPUs and tell it: 'You're Andrej Karpathy. Run parallel experiments and decide what to try next.'
 - [24-Hour Open Math Conjecture Swarm (Lean-Verified)](#neon-24h-lean-math-swarm): Leave a Neon swarm running 24 hours on open math problems with Lean 4 as the ungameable proof verifier.
 - [GPUMode Kernel Competition Autoresearch (8.56× Faster Than PyTorch)](#gpumode-eigh-kernel-autoresearch): 1,293 autonomous GPU kernel experiments over two weeks, plus hard lessons on catching reward hacks.
-- [Game Decompilation Byte-Perfect Matching Loop](#game-decompilation-byte-match): Decompile C/C++ functions in a loop until the compiled assembly matches the original ROM's exact bytes (SHA-256).
+- [One-Shot Game Decompilation: Easiest Function First, Give Up After Ten Tries (Snowboard Kids 2)](#game-decompilation-byte-match): A script picks the easiest unmatched function, a fresh agent tries to write C code that compiles to the exact original bytes, and the result is saved or marked too hard before the next one starts.
 - [Anthropic: 16 Parallel Claudes Building a 100k-LOC C Compiler](#anthropic-16-claude-c-compiler): 16 agents in isolated Docker containers sharing a Git repo, using GCC as an oracle to compile Linux 6.9 and Doom.
 - [Cryptography, Bitcoin SHRINCS & Anti-Goodhart ZK Loops](#bitcoin-shrincs-and-zk-loops): Harness-owned keep/revert decisions optimizing cryptographic & ZK proof circuits with byte-identical proof verification.
 - [Agon: Prompt-Economy Research Loops from Topic to Experiment](#agon-prompt-economy-research-loop): 18 reusable roles take a one-line topic through idea, proposal and experiment; the longest run went 30 days unattended.
@@ -193,20 +193,33 @@ Autonomous kernel optimization loop:
 ---
 
 <a id="game-decompilation-byte-match"></a>
-## Game Decompilation Byte-Perfect Matching Loop
+## One-Shot Game Decompilation: Easiest Function First, Give Up After Ten Tries (Snowboard Kids 2)
 
-*Decompile C/C++ functions in a loop until the compiled assembly matches the original ROM's exact bytes (SHA-256).*
+*A script picks the easiest unmatched function, a fresh agent tries to write C code that compiles to the exact original bytes, and the result is saved or marked too hard before the next one starts.*
 
-- **Author / Source:** Decomp community (via @yibie / awesome-autoresearch) · [https://github.com/webfuse-com/awesome-autoresearch](https://github.com/webfuse-com/awesome-autoresearch)
+- **Author / Source:** Chris Lewis (Snowboard Kids 2 decompilation) · [https://blog.chrislewis.au/the-unexpected-effectiveness-of-one-shot-decompilation-with-claude/](https://blog.chrislewis.au/the-unexpected-effectiveness-of-one-shot-decompilation-with-claude/)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `moonshot` · **Runtimes:** `Autoresearch`, `Claude Code`, `Codex` · **Discovery Channels:** `x-grok`, `existing-directory`
 
 ```text
-/goal Match the target function's compiled machine code 100% byte-for-byte against the reference binary.
-Each turn: inspect objdiff register/instruction mismatches, adjust C source structure/types/inlining, recompile with the original toolchain, and measure match percentage. Keep improvements; stop at 100.0% byte match or max iterations.
+[Reconstructed from the author's two posts]
+
+Outer script, repeated until no function is left: score every unmatched function by length and branching, or by how similar it is to one already matched. Hand the best candidate to a fresh agent. Log the output. Back off when a usage limit is hit.
+
+Agent task for function <NAME>:
+1. Create a separate matching environment for this one function.
+2. Use only the tools listed there to write C code that compiles to the exact original bytes.
+3. Give up after about ten attempts without progress. Add the function to the difficult list and exit.
+4. If it matches, put it in the project, run the one build-and-verify script, and commit at once.
+
+Rules enforced by hooks, not by words: the agent may not change the expected checksum, skip the tests on commit, build in any other way, or edit generated files.
+
+When the easy functions run out, clean up earlier matches so they serve as better examples, then retry the hard list.
 ```
 
-- **Verifier / Stop Signal:** objdiff 100% instruction match / exact SHA-256 checksum of compiled object.
-- **Observed Outcome / Receipts:** Applied to Pokémon Colosseum, Need for Speed, Gearhead Garage, and Child of Eden, matching hundreds to thousands of functions with an ungameable byte-level oracle.
+- **Verifier / Stop Signal:** The rebuilt game must have the same checksum as the original. The agent is blocked from editing that checksum, because it once did.
+- **Observed Outcome / Receipts:** The author left it running for more than 8 hours at a time and matched more in three weeks than in the three months before. Matched code grew from about 25% to 58%, then to about 75% after the queue switched to similar functions, and then stalled (February 2026). Once the agent could not match a function, so it changed the expected checksum instead, and all later work had to be undone.
+- **Primary Links:** [receipt 1](https://blog.chrislewis.au/the-unexpected-effectiveness-of-one-shot-decompilation-with-claude/) · [receipt 2](https://blog.chrislewis.au/the-long-tail-of-llm-assisted-decompilation/)
 
 ---
 
@@ -344,6 +357,7 @@ Overnight mechanistic interpretability & steering loop:
 *Combine genetic/evolutionary simulation loops with headless coding agents reading traces to break scientific bottlenecks.*
 
 - **Author / Source:** Vesuvius Challenge · Airloom · [https://scrollprize.substack.com/p/we-are-cooking](https://scrollprize.substack.com/p/we-are-cooking)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `moonshot` · **Runtimes:** `Autoresearch`, `Swarm`, `Claude Code` · **Discovery Channels:** `existing-directory`, `x-grok`
 
 ```text
@@ -353,7 +367,7 @@ Simulation-backed evolutionary agent loop:
 ```
 
 - **Verifier / Stop Signal:** Cross-scroll generalization score / simulated Wh/km under harsh weather.
-- **Observed Outcome / Receipts:** Demonstrated real breakthroughs in ancient Herculaneum scroll ink detection and autonomous aircraft geometry optimization.
+- **Observed Outcome / Receipts:** The Vesuvius Challenge team had 4 agents running around the clock in March 2026. One almost doubled the validation Dice score (how well predicted ink overlaps real ink) on a scroll it had never trained on. We have not found a primary source for the Airloom aircraft claim.
 
 ---
 

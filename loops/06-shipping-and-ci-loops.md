@@ -59,6 +59,7 @@
 *Timer outside, verifiable exit condition inside, domain skill innermost, the canonical 3-layer Claude Code loop.*
 
 - **Author / Source:** serenakeyitan/awesome-agent-loops · Boris Cherny · [https://github.com/serenakeyitan/awesome-agent-loops](https://github.com/serenakeyitan/awesome-agent-loops)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
 - **Ambition:** `production` · **Runtimes:** `Claude Code` · **Discovery Channels:** `existing-directory`, `x-grok`
 
 ```text
@@ -66,7 +67,7 @@
 ```
 
 - **Verifier / Stop Signal:** All PR review threads resolved + CI green + hard 10-turn governor.
-- **Observed Outcome / Receipts:** The flagship architectural formula popularized across awesome-agent-loops: `/loop` re-arms on a clock, `/goal` prevents early stopping, and `/review` brings domain craft.
+- **Observed Outcome / Receipts:** A pattern, not a run. No measured result is published. The loop wakes on a clock, the goal stops it from ending early, and the review skill supplies the know-how.
 
 ---
 
@@ -110,6 +111,7 @@ Audit all unstructured agent-facing text in this repo (AGENTS.md, skills, cursor
 *Self-paced loop that hunts intermittent failures across 20 runs and refuses to stop until 5 straight greens.*
 
 - **Author / Source:** @ericzakariasson · [https://x.com/ericzakariasson/status/2064122350866682100](https://x.com/ericzakariasson/status/2064122350866682100)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
 - **Ambition:** `production` · **Runtimes:** `Claude Code`, `Codex` · **Discovery Channels:** `existing-directory`, `x-grok`
 
 ```text
@@ -117,7 +119,7 @@ Audit all unstructured agent-facing text in this repo (AGENTS.md, skills, cursor
 ```
 
 - **Verifier / Stop Signal:** 5 consecutive exit-0 full test-suite executions with zero skipped regressions.
-- **Observed Outcome / Receipts:** One of the most cited overnight reliability loops in the Claude Code community.
+- **Observed Outcome / Receipts:** Posted as one of three loops to try in Cursor. No result is published.
 
 ---
 
@@ -192,14 +194,17 @@ When all specs pass, output <promise>COMPLETE</promise>.
 *Move every call site from legacy to v2 with a crystal-clear finish line, often beats complex multi-agent harnesses.*
 
 - **Author / Source:** @KingBootoshi · serenakeyitan/awesome-agent-loops · [https://x.com/KingBootoshi/status/2060068980728184842](https://x.com/KingBootoshi/status/2060068980728184842)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `production` · **Runtimes:** `Codex`, `Claude Code` · **Discovery Channels:** `existing-directory`, `x-grok`
 
 ```text
+[Example goal from a public list, not the author's own prompt]
+
 /goal every file importing from `./legacy-api` now imports from `./v2-api`, zero references to `legacy-api` remain, all tests pass, and `npm run typecheck` is clean, stop after 30 turns
 ```
 
 - **Verifier / Stop Signal:** `rg legacy-api` empty + `npm run typecheck` + full test suite exits 0.
-- **Observed Outcome / Receipts:** Demonstrated that a single well-scoped `/goal` with a verifiable finish line can outperform heavyweight multi-agent orchestration on mechanical migrations.
+- **Observed Outcome / Receipts:** In one test in May 2026, a single Codex goal finished a full migration in 1 hour and the author was happy with the pull request. An Opus agent directing helpers on the same job was still running at 13 hours, with worse results by the author's account. One run of each, with one codebase.
 
 ---
 
@@ -377,7 +382,8 @@ Closed-loop background agent contract:
 
 *Drop coding agents directly onto existing Backstage/Fleet Management rails with upstream dependency-graph context.*
 
-- **Author / Source:** Spotify Engineering · [https://engineering.atspotify.com](https://engineering.atspotify.com)
+- **Author / Source:** Spotify Engineering · [https://engineering.atspotify.com/2025/11/spotifys-background-coding-agent-part-1](https://engineering.atspotify.com/2025/11/spotifys-background-coding-agent-part-1)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `production` · **Runtimes:** `Enterprise Harness`, `Claude Code` · **Discovery Channels:** `company-blog`
 
 ```text
@@ -388,7 +394,7 @@ Fleet migration loop:
 ```
 
 - **Verifier / Stop Signal:** Per-repo build & test suites + central fleet-migration dashboard.
-- **Observed Outcome / Receipts:** Merged thousands of production migration PRs across Spotify's fleet; pre-computed dependency-graph context cut token costs and doubled code correctness.
+- **Observed Outcome / Receipts:** Spotify reports more than 1,500 merged agent pull requests by November 2025 and 60 to 90% less time than coding the migrations by hand. In a later migration of about 1,800 data pipelines it rolled out 240 automated pull requests. It gave up on one of three frameworks because the code varied too much, and most target repositories had no tests, so owners checked by hand (April 22, 2026).
 
 ---
 
@@ -398,6 +404,7 @@ Fleet migration loop:
 *Keep every labeled open PR green, rebased against main, and moving through review on a 15-minute cadence.*
 
 - **Author / Source:** Boris Cherny · loops.elorm.xyz · t3dotgg/tstack · [https://github.com/t3dotgg/tstack/blob/main/skills/babysit-pr/SKILL.md](https://github.com/t3dotgg/tstack/blob/main/skills/babysit-pr/SKILL.md)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
 - **Ambition:** `everyday` · **Runtimes:** `Claude Code`, `Codex`, `T3 Code` · **Discovery Channels:** `existing-directory`, `theo-t3`
 
 ```text
@@ -405,7 +412,7 @@ Fleet migration loop:
 ```
 
 - **Verifier / Stop Signal:** Green CI checks + zero unresolved review threads + up-to-date rebase on main.
-- **Observed Outcome / Receipts:** Eliminates human PR-shepherding babysitting across parallel agent workstreams.
+- **Observed Outcome / Receipts:** Published as a working skill. No count of pull requests saved or broken is published.
 
 ---
 
@@ -415,6 +422,7 @@ Fleet migration loop:
 *Drive test coverage on critical modules to a numeric threshold by targeting the least-covered behavior paths, with anti-slop rules.*
 
 - **Author / Source:** loops.elorm.xyz · serenakeyitan/awesome-agent-loops · [https://github.com/serenakeyitan/awesome-agent-loops](https://github.com/serenakeyitan/awesome-agent-loops)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
 - **Ambition:** `everyday` · **Runtimes:** `Claude Code`, `Codex`, `Cursor` · **Discovery Channels:** `existing-directory`
 
 ```text
@@ -422,7 +430,7 @@ Fleet migration loop:
 ```
 
 - **Verifier / Stop Signal:** Coverage tool reports >=80% on `src/core/` + all tests exit 0.
-- **Observed Outcome / Receipts:** Clean numeric exit condition with a hard turn governor and anti-slop test quality constraint.
+- **Observed Outcome / Receipts:** Listed in public loop catalogues. No result of running it is published.
 
 ---
 

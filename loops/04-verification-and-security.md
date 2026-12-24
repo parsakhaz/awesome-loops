@@ -11,7 +11,7 @@
 - [Adversarial Staff+ Engineer & Security Researcher Deep-Dive](#kitze-adversarial-staff-security-audit): Zero-filler adversarial audit tracing races, TOCTOU, authz bypasses, crypto misuse, and performance cliffs with file:line proof.
 - [24/7 Local DeepSec Scanner → Multi-Model Council Fix Loop](#deepsec-247-plus-council-loop): Run Vercel Labs' deepsec continuously on a local model, then feed verified vulns into Theo's multi-model council skill to patch.
 - [10-Agent Intercom Exploit Swarm ('Wasps in a Bag')](#wasps-in-a-bag-exploit-swarm): Drop 10 parallel agents into an isolated VM with a shared intercom and one order: find exploits.
-- [RedAmon: Autonomous Recon → Exploit → Remediation PR Loop](#redamon-autonomous-red-team-pr): Zero-human-input security loop that chains recon, exploitation, post-exploitation, and files verified fix PRs.
+- [RedAmon: Autonomous Recon → Exploit → Remediation PR Loop](#redamon-autonomous-red-team-pr): An open-source loop for systems you own: map the attack surface, test it behind human approval gates, rank what is real, and open pull requests with fixes.
 - [Theo's sol-loop: Budgeted Cross-Model Adversarial Review Loop](#theo-sol-loop-adversarial-review): Have GPT-6.1 Sol aggressively review your Claude/Neon diff in a bounded 3–5 round loop with a findings ledger until clean.
 - [Anthropic Mozilla Firefox & Project Glasswing Vuln-Hunting Loop](#anthropic-firefox-glasswing-security): Autonomous high-severity zero-day discovery, verification, and patch-triage loops across critical open-source software.
 - [Shopify's Agentic Security & Test-Oracle Harness](#shopify-security-test-oracle): Discover vulnerabilities in a massive Rails monolith, prove each one by writing an automated test case, and open a tuned fix PR.
@@ -78,14 +78,17 @@ Stop ONLY when intentionally breaking any golden path causes CI to fail by itsel
 *Audit every HTTP, DB, queue, and LLM API call for missing timeouts, unbacked retries, and mismatched connection pools.*
 
 - **Author / Source:** @daniellockyer (Daniel Lockyer) · [https://x.com/daniellockyer/status/2118318914044371167](https://x.com/daniellockyer/status/2118318914044371167)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
 - **Ambition:** `production` · **Runtimes:** `Any Agent`, `Claude Code`, `Codex` · **Discovery Channels:** `readwise`
 
 ```text
+[Adapted: we added the limit on where retries are safe]
+
 Find every outbound call (HTTP, DB, queues, LLM APIs) with no timeout, or retries without backoff. Add sane timeouts and capped exponential retries with jitter (only where retries already exist or are idempotent), and check that connection pool sizes match our concurrency.
 ```
 
 - **Verifier / Stop Signal:** Inventory table of every outbound client + unit/timeout tests + clean build.
-- **Observed Outcome / Receipts:** Eliminates cascading hangs and retry storms across production backends.
+- **Observed Outcome / Receipts:** No result is published by the author.
 
 ---
 
@@ -150,25 +153,29 @@ pnpm deepsec export --format md-dir --out ./findings
 *Drop 10 parallel agents into an isolated VM with a shared intercom and one order: find exploits.*
 
 - **Author / Source:** @nateberkopec (Nate Berkopec) · [https://x.com/nateberkopec/status/2120102258528731567](https://x.com/nateberkopec/status/2120102258528731567)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `delusional` · **Runtimes:** `Swarm`, `DeepSeek`, `Claude Code`, `Neon Swarm` · **Discovery Channels:** `readwise`
 
 ```text
+[Reconstructed: the author's own prompt was two words, find exploits]
+
 Spin up 10 parallel security-researcher agents inside an isolated sandbox VM pointing at the staging app, connected via a shared message board/intercom so findings chain together.
 
 Goal: Find real, reproducible exploits (auth bypass, privilege escalation, SSRF, SQLi, race conditions, business-logic flaws). Every reported exploit must include a runnable PoC script that proves impact against the local target.
 ```
 
 - **Verifier / Stop Signal:** Runnable PoC script demonstrating actual exploit against isolated sandbox VM.
-- **Observed Outcome / Receipts:** Described as 'the computer equivalent of putting a bunch of wasps inside a bag and shaking it, extremely effective.'
+- **Observed Outcome / Receipts:** The author ran 10 DeepSeek agents in one virtual machine with a shared message channel and called the result extremely effective. No count of findings is published.
 
 ---
 
 <a id="redamon-autonomous-red-team-pr"></a>
 ## RedAmon: Autonomous Recon → Exploit → Remediation PR Loop
 
-*Zero-human-input security loop that chains recon, exploitation, post-exploitation, and files verified fix PRs.*
+*An open-source loop for systems you own: map the attack surface, test it behind human approval gates, rank what is real, and open pull requests with fixes.*
 
-- **Author / Source:** @david_das_neves · [https://x.com/david_das_neves/status/2109640486784774284](https://x.com/david_das_neves/status/2109640486784774284)
+- **Author / Source:** samugit83 (RedAmon) · [https://github.com/samugit83/redamon](https://github.com/samugit83/redamon)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `moonshot` · **Runtimes:** `Autonomous Harness`, `Claude Code` · **Discovery Channels:** `x-grok`
 
 ```text
@@ -179,7 +186,8 @@ Run an authorized closed-loop red-team cycle against the staging target:
 ```
 
 - **Verifier / Stop Signal:** Reproducible exploit fails after patch + full CI suite passes + human approval gate before merge.
-- **Observed Outcome / Receipts:** Public end-to-end autonomous red-team → PR loop demonstrating full defensive remediation.
+- **Observed Outcome / Receipts:** The project reports solving 101 of 104 challenges in the XBOW web-security benchmark and says it publishes the raw session for each solve. We have not checked those sessions. That result covers finding holes, not the quality of its fix pull requests.
+- **Primary Links:** [receipt 1](https://github.com/samugit83/redamon) · [receipt 2](https://github.com/samugit83/redamon/wiki/XBOW-Validation-Benchmark)
 
 ---
 
@@ -231,7 +239,8 @@ Autonomous defensive security audit loop (authorized repos only):
 
 *Discover vulnerabilities in a massive Rails monolith, prove each one by writing an automated test case, and open a tuned fix PR.*
 
-- **Author / Source:** Shopify Engineering · [https://shopify.engineering](https://shopify.engineering)
+- **Author / Source:** Shopify Engineering · [https://shopify.engineering/building-an-agentic-harness-that-outlasts-the-model](https://shopify.engineering/building-an-agentic-harness-that-outlasts-the-model)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `production` · **Runtimes:** `Enterprise Harness` · **Discovery Channels:** `company-blog`
 
 ```text
@@ -241,8 +250,8 @@ Security oracle loop:
 3. Run a multi-agent validation filter to eliminate false positives, then generate a Shopify-idiomatic patch PR where the new security test passes.
 ```
 
-- **Verifier / Stop Signal:** Real executable test oracle proving the vulnerability before the fix and passing after.
-- **Observed Outcome / Receipts:** Secures one of the world's largest Ruby on Rails monoliths while keeping human security review signal high.
+- **Verifier / Stop Signal:** A second agent on a different model must write a real integration test, with two separate tenants and no stubbed controls, that extracts data it should not reach. What cannot be proven is rejected or marked low or medium.
+- **Observed Outcome / Receipts:** Shopify reports complete scans of over 80 applications, thousands of scans and over 300 findings in about six weeks, two of them critical by its own severity scale. A full scan costs $50 to $300 and a scan of only the changes $5 to $50. In one audit, more than 30 candidate bugs were all downgraded or rejected once tests had to prove them (July 29, 2026).
 
 ---
 
@@ -252,6 +261,7 @@ Security oracle loop:
 *Run axe/Playwright accessibility and visual diff checks across changed routes until zero serious violations remain.*
 
 - **Author / Source:** loops.elorm.xyz · [https://loops.elorm.xyz/loops](https://loops.elorm.xyz/loops)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
 - **Ambition:** `everyday` · **Runtimes:** `Claude Code`, `Codex`, `Cursor` · **Discovery Channels:** `existing-directory`
 
 ```text
@@ -259,7 +269,7 @@ Security oracle loop:
 ```
 
 - **Verifier / Stop Signal:** axe-core report = 0 serious/critical issues + Playwright keyboard & screenshot suite green.
-- **Observed Outcome / Receipts:** Turns accessibility and visual regressions into deterministic machine-checked loops.
+- **Observed Outcome / Receipts:** Listed in a public loop catalogue. No result of running it is published.
 
 ---
 
@@ -269,6 +279,7 @@ Security oracle loop:
 *Upgrade vulnerable or outdated packages one at a time, running full build + tests after each bump, reverting breakages automatically.*
 
 - **Author / Source:** loops.elorm.xyz · agentloophub.com · [https://loops.elorm.xyz/loops](https://loops.elorm.xyz/loops)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
 - **Ambition:** `everyday` · **Runtimes:** `Claude Code`, `Codex`, `Cursor` · **Discovery Channels:** `existing-directory`
 
 ```text
@@ -276,7 +287,7 @@ Security oracle loop:
 ```
 
 - **Verifier / Stop Signal:** `npm audit` shows 0 high/critical + full test & build suite green per commit.
-- **Observed Outcome / Receipts:** Safer, bisectable alternative to blind `npm audit fix --force`.
+- **Observed Outcome / Receipts:** Listed in public loop catalogues. No result of running it is published.
 
 ---
 

@@ -6,7 +6,7 @@
 
 ## Quick Index
 
-- [Find All Implicit State Machines in My App](#implicit-state-machines-one-liner): The legendary 9-word prompt that exposes hidden boolean soup and triggers entire bug-killing releases.
+- [Find All Implicit State Machines in My App](#implicit-state-machines-one-liner): A 10-word prompt that makes an agent list the hidden states your code tracks with loose flags.
 - [Explicit State-Machine Transition Table & Concurrency Bug Loop](#expanded-state-machine-audit-fix): Document every explicit/implicit state machine, find reachable invalid states under retries & concurrency, and fix with regression tests.
 - [Implicit State Machines → Explicit + TLA+ Verification](#state-machines-tla-plus): Turn messy app state into explicit state machines and mathematically model-check them with TLA+.
 - [Thanos Snap: Multi-Pass Swarm Test-Suite Purge (-43% to -55% Tests)](#theo-thanos-snap-test-purge): Fan out 165+ parallel subagents with a strict rubric + over-cut security reviewers + AST deletion to delete 424k LOC of low-signal tests.
@@ -33,9 +33,10 @@
 <a id="implicit-state-machines-one-liner"></a>
 ## Find All Implicit State Machines in My App
 
-*The legendary 9-word prompt that exposes hidden boolean soup and triggers entire bug-killing releases.*
+*A 10-word prompt that makes an agent list the hidden states your code tracks with loose flags.*
 
 - **Author / Source:** @steveruizok (Steve Ruiz, tldraw) · [https://x.com/steveruizok/status/2116552016218710389](https://x.com/steveruizok/status/2116552016218710389)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
 - **Ambition:** `delusional` · **Runtimes:** `Any Agent`, `Claude Code`, `Neon Swarm`, `Codex` · **Discovery Channels:** `readwise`, `x-grok`
 
 ```text
@@ -43,7 +44,7 @@ Find all of the implicit state machines in my app.
 ```
 
 - **Verifier / Stop Signal:** Inventory of every boolean-flag/effect-driven implicit state machine with impossible-state examples.
-- **Observed Outcome / Receipts:** Went massively viral across X; spawned an entire family of formal state-machine, TLA+, and semantic-model prompts (see @trevin, @elianiva_, @infinterenders).
+- **Observed Outcome / Receipts:** The author published no result. The post had 2.4 million views by December 24, 2026, and several longer versions followed, some of them listed here. Popularity is not proof that it finds bugs.
 
 ---
 
@@ -70,14 +71,17 @@ Find the app's explicit and implicit state machines and document their states, i
 *Turn messy app state into explicit state machines and mathematically model-check them with TLA+.*
 
 - **Author / Source:** @elianiva_ · [https://x.com/elianiva_/status/2123796526434767197](https://x.com/elianiva_/status/2123796526434767197)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
 - **Ambition:** `delusional` · **Runtimes:** `Claude Code`, `Neon Swarm`, `Codex` · **Discovery Channels:** `readwise`
 
 ```text
+[Expanded from the author's one-line description]
+
 Find all implicit state machines in this codebase, make them explicit discriminated unions / transition tables, write TLA+ specifications for the critical ones, run TLC to verify invariants and deadlock-freedom, and fix every counterexample until TLC passes with zero errors.
 ```
 
 - **Verifier / Stop Signal:** TLC model checker passing with zero invariant violations or deadlocks + unit tests matching the spec.
-- **Observed Outcome / Receipts:** Turns subtle distributed/UI state bugs into mechanically proven invariants.
+- **Observed Outcome / Receipts:** The author says it feels like a dopamine hit every time. No bug count or checked model is published.
 
 ---
 
@@ -137,6 +141,7 @@ Select the exact behaviors of this repository to preserve, build a behavioral ve
 *Feed the last week of bugfixes to a frontier model and ask what architectural shift eliminates the entire bug class.*
 
 - **Author / Source:** @steveruizok (Steve Ruiz, tldraw) · [https://x.com/steveruizok/status/2124233664326467953](https://x.com/steveruizok/status/2124233664326467953)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
 - **Ambition:** `production` · **Runtimes:** `Any Agent`, `Claude Code`, `Neon Swarm` · **Discovery Channels:** `readwise`
 
 ```text
@@ -144,7 +149,7 @@ Look at the last week of bugfixes (git log + closed PRs/issues). If we were to s
 ```
 
 - **Verifier / Stop Signal:** Root-cause mapping from concrete historical bug commits to structural simplifications.
-- **Observed Outcome / Receipts:** Immediately exposed a hidden feature assumption (durable offline changes for guest editors) responsible for a huge cluster of correctness bugs.
+- **Observed Outcome / Receipts:** The author shared the prompt after what they described as hundreds of correctness bugs. The linked post does not say what the answer changed.
 
 ---
 
@@ -154,6 +159,7 @@ Look at the last week of bugfixes (git log + closed PRs/issues). If we were to s
 *Classify every comment (Tautology / Excuse / Stale / Decision Record), delete junk, turn excuses into issues, and add a lint ratchet.*
 
 - **Author / Source:** @mattpocockuk (Matt Pocock) · [https://x.com/mattpocockuk/status/2123798388227403983](https://x.com/mattpocockuk/status/2123798388227403983)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
 - **Ambition:** `production` · **Runtimes:** `Claude Code`, `Codex`, `Any Agent` · **Discovery Channels:** `readwise`
 
 ```text
@@ -176,7 +182,7 @@ Once this is done:
 ```
 
 - **Verifier / Stop Signal:** Lint ratchet rule in CI + generated ADRs + filed hack issues + reusable `/delete-comment` skill.
-- **Observed Outcome / Receipts:** Stops agents from hiding hacks behind apologetic comments while preserving real architectural context in ADRs.
+- **Observed Outcome / Receipts:** Shared as a prompt of the day. The author says they are sold on it. No before and after numbers are published.
 
 ---
 
@@ -203,14 +209,17 @@ Delete everything in this codebase that isn't pulling its weight (dead code, unu
 *Make a vibecoded repo comprehensible to AI again by collapsing branches into strict types and discriminated unions.*
 
 - **Author / Source:** @gabriel1 · [https://x.com/gabriel1/status/2129588890600423774](https://x.com/gabriel1/status/2129588890600423774)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
 - **Ambition:** `production` · **Runtimes:** `Claude Code`, `Any Agent` · **Discovery Channels:** `readwise`
 
 ```text
+[Adapted: we added the last sentence about checking behavior]
+
 Question every single big-picture abstraction, and ruthlessly cut the number of branches and LOC by 2-4x. Enforce extreme simplicity, strictly typed code, discriminated unions, and strict AI linting rules. Verify all existing behavior still passes.
 ```
 
 - **Verifier / Stop Signal:** Strict typecheck + lint + test suite green + 2–4× LOC/branch reduction report.
-- **Observed Outcome / Receipts:** Restores agent comprehension speed and bug-finding accuracy on fast-grown AI codebases.
+- **Observed Outcome / Receipts:** No result is published. The 2 to 4 times cut is what the prompt asks for, not what someone measured.
 
 ---
 
@@ -220,6 +229,7 @@ Question every single big-picture abstraction, and ruthlessly cut the number of 
 *Systematically unwind copy-paste drift, temporary workarounds, and useless pass-through wrappers.*
 
 - **Author / Source:** @mazeincoding (caldoai/skills) · [https://x.com/mazeincoding/status/2118378945557004477](https://x.com/mazeincoding/status/2118378945557004477)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
 - **Ambition:** `production` · **Runtimes:** `Claude Code`, `Codex` · **Discovery Channels:** `readwise`, `oss-forensics`
 
 ```text
@@ -227,7 +237,7 @@ Run /untangle-codebase (or audit this module): hunt down leaky abstractions, cop
 ```
 
 - **Verifier / Stop Signal:** Test suite + typecheck green with cleaner dependency graph.
-- **Observed Outcome / Receipts:** Published as an installable skill in github.com/caldoai/skills.
+- **Observed Outcome / Receipts:** Published as an installable skill. The launch post names what it looks for and gives no result.
 
 ---
 
@@ -254,6 +264,7 @@ Refactor this module following one rule: Fewer, deeper modules, smaller interfac
 *Strip debug statements, dead branches, and awkward names from an agent-written diff in <=4 bounded turns.*
 
 - **Author / Source:** loops.elorm.xyz · serenakeyitan/awesome-agent-loops · [https://loops.elorm.xyz/loops](https://loops.elorm.xyz/loops)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
 - **Ambition:** `everyday` · **Runtimes:** `Claude Code`, `Codex`, `Cursor` · **Discovery Channels:** `existing-directory`
 
 ```text
@@ -261,7 +272,7 @@ Refactor this module following one rule: Fewer, deeper modules, smaller interfac
 ```
 
 - **Verifier / Stop Signal:** `npm run lint && npm test` exits 0 + minimal focused diff.
-- **Observed Outcome / Receipts:** Second most-copied loop across the loops.elorm.xyz catalog.
+- **Observed Outcome / Receipts:** Listed in a public loop catalogue. No result of running it is published.
 
 ---
 

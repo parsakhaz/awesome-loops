@@ -1,7 +1,7 @@
 {
   "name": "awesome-loops",
   "repository": "https://github.com/parsakhaz/awesome-loops",
-  "updated_at": "2026-12-22",
+  "updated_at": "2026-12-24",
   "total_loops": 221,
   "categories": [
     {
@@ -186,6 +186,7 @@
       "tagline": "Read every raw prompt & transcript ever written for a project, infer the real 10% intent, and ruthlessly rebuild simplicity.",
       "category": "01-delusional-mega-prompts",
       "ambition": "delusional",
+      "evidence": "recipe",
       "runtimes": [
         "Claude Code",
         "Neon Swarm",
@@ -199,7 +200,7 @@
       "source_url": "https://x.com/gabriel1/status/2130749150522114306",
       "prompt": "before you do anything, read every single prompt i ever wrote about this project, the raw prompts and full transcripts, not summaries, with strong recency bias. then take 10 steps back and in an unbiased way think deeply about what my real intentions are, not what i literally typed. like 90% of the things i've said probably don't matter for the real goal, find the 10% that does. question every big picture decision we've made, and EXHAUSTIVELY consider options. then ruthlessly simplify, and prove everything works instead of assuming it. the way people work with ai is by adding more stuff all the time and never zooming out, so assume the important abstractions and core data objects are extremely overly complex or maladapted, with layers of slop and patching on top that no one has ever questioned. we want to ruthlessly get rid of all that.\n\nintent is vast, instructions are only tiny pointers in space. don't treat anything here as a checklist. treat it as pointers to where i want to go, and then use reason. the end goal: when i look at what you made, i should feel in my stomach \"holy fuck, i get it, this is so much simpler and so much closer to what i actually wanted\".",
       "verifier": "End-to-end proof that core workflows work with dramatically reduced abstraction count and code surface.",
-      "outcome": "Widely saved as the canonical 'zoom-out reset' for bloated AI-built projects across code, research, and knowledge work.",
+      "outcome": "No measured result is published. The author built the prompt from everything they had ever asked an AI to do, and says it should cut complexity by 10x. That is a goal, not a measurement.",
       "tags": [
         "vibecoding",
         "simplification",
@@ -324,6 +325,7 @@
       "tagline": "Run this simple whole-repo sweep every time a smarter frontier model drops.",
       "category": "01-delusional-mega-prompts",
       "ambition": "production",
+      "evidence": "recipe",
       "runtimes": [
         "Claude Code",
         "Any Agent"
@@ -335,7 +337,7 @@
       "source_url": "https://x.com/alexalbert__/status/2119884951550386671",
       "prompt": "Read this entire project and find everything that's broken, inconsistent, inefficient, or no longer needed. Fix what you're sure about and list the rest for me to review.",
       "verifier": "Test suite passes on auto-fixed items; remaining items presented as a prioritized review list.",
-      "outcome": "Anthropic's Head of Claude Relations' go-to benchmark & cleanup loop whenever a new model launches.",
+      "outcome": "The author says they run it on all their projects each time a new model comes out. No result is published.",
       "tags": [
         "audit",
         "new-model",
@@ -350,6 +352,7 @@
       "tagline": "Force the model to challenge weak assumptions and prioritize deletion above all else.",
       "category": "01-delusional-mega-prompts",
       "ambition": "production",
+      "evidence": "recipe",
       "runtimes": [
         "Claude Code",
         "Neon Swarm",
@@ -362,7 +365,7 @@
       "source_url": "https://x.com/anthonyriera/status/2119870644514893997",
       "prompt": "I want you to audit our codebase, is anything here unnecessary, overly complicated in our current setup, or based on weak assumptions? Challenge them.\nWhat can be deleted entirely?\nWhat can be simplified now that unnecessary pieces are gone?\nThen make the changes. Prefer deleting over simplifying, simplifying over optimizing, and optimizing over automating.\nThis product is being used by thousands of customers, do not cut any corners.",
       "verifier": "All production invariants & tests hold while net LOC and architectural complexity drop.",
-      "outcome": "Repeatedly cited as one of the highest-ROI prompts to run on mature production repos with frontier models.",
+      "outcome": "The author says they run it often and that it leads to the best results. No numbers are published.",
       "tags": [
         "simplification",
         "deletion",
@@ -589,6 +592,7 @@
       "tagline": "Low-risk, high-signal diff sweep that parallelizes accidental waterfall awaits across hot code paths.",
       "category": "02-performance-swarms",
       "ambition": "everyday",
+      "evidence": "recipe",
       "runtimes": [
         "Any Agent",
         "Claude Code",
@@ -599,9 +603,9 @@
       ],
       "author": "@_dylanga (Dylan Garcia)",
       "source_url": "https://x.com/_dylanga/status/2117099613022732412",
-      "prompt": "Do a deep scan of all hot paths in this codebase and fix any unnecessary sequential async function calls (waterfalls that can safely run concurrently with Promise.all / asyncio.gather / tokio::join!). Verify error-handling semantics, ordering dependencies, and concurrency limits for each change.",
+      "prompt": "[Expanded from the author's one-line prompt]\n\nDo a deep scan of all hot paths in this codebase and fix any unnecessary sequential async function calls (waterfalls that can safely run concurrently with Promise.all / asyncio.gather / tokio::join!). Verify error-handling semantics, ordering dependencies, and concurrency limits for each change.",
       "verifier": "Clean, reviewable diffs + unit/integration tests verifying identical semantics and lower p95 latency.",
-      "outcome": "Praised for producing small, easy-to-review PRs that reliably uncover real latency wins.",
+      "outcome": "The author says the diffs are easy to review and almost always find something good. No numbers are published.",
       "tags": [
         "async",
         "waterfalls",
@@ -616,6 +620,7 @@
       "tagline": "Trace every API endpoint down to SQL plans, eliminate N+1s and full table scans, and add exact indexes.",
       "category": "02-performance-swarms",
       "ambition": "production",
+      "evidence": "recipe",
       "runtimes": [
         "Any Agent",
         "Claude Code",
@@ -626,9 +631,9 @@
       ],
       "author": "@pontusab (Pontus Abrahamsson)",
       "source_url": "https://x.com/pontusab/status/2127465377127178293",
-      "prompt": "Go through my API routes and trace every database query they run. Find the tables that are missing indexes, any N+1 queries, and anything that does a full table scan, then add the right indexes and query fixes (verified with EXPLAIN ANALYZE where possible) so the slow endpoints get faster.",
+      "prompt": "[Adapted: we added the query fixes and the EXPLAIN ANALYZE check]\n\nGo through my API routes and trace every database query they run. Find the tables that are missing indexes, any N+1 queries, and anything that does a full table scan, then add the right indexes and query fixes (verified with EXPLAIN ANALYZE where possible) so the slow endpoints get faster.",
       "verifier": "EXPLAIN ANALYZE query plans showing index scans + migration validation + route tests passing.",
-      "outcome": "High-ROI database optimization loop regularly run before launches and traffic spikes.",
+      "outcome": "Shared as a prompt of the day. No result is published.",
       "tags": [
         "sql",
         "database",
@@ -758,6 +763,7 @@
       "tagline": "Iteratively tree-shake, lazy-load, and replace heavy dependencies until the production bundle sits under a hard KB ceiling.",
       "category": "02-performance-swarms",
       "ambition": "everyday",
+      "evidence": "recipe",
       "runtimes": [
         "Claude Code",
         "Codex",
@@ -771,7 +777,7 @@
       "source_url": "https://x.com/elvismei627/status/2130242223929164235",
       "prompt": "/goal Production JS bundle (gzipped initial load) is under 150 KB and all E2E/unit tests pass, analyze the bundle visualizer output each turn, replace heavy deps or code-split routes, rebuild and measure after every change; revert any edit that doesn't cut bytes or breaks tests; stop when under budget or after 12 turns.",
       "verifier": "Production build size script outputting gzipped KB + passing E2E/unit tests.",
-      "outcome": "Classic non-ML adaptation of Karpathy's one-metric keep-or-revert loop for frontend performance.",
+      "outcome": "No run or result found. The linked post explains Karpathy's one-metric loop and only names bundle size as a good metric to try. The prompt is a worked example.",
       "tags": [
         "bundle-size",
         "frontend",
@@ -782,9 +788,10 @@
     {
       "id": "implicit-state-machines-one-liner",
       "title": "Find All Implicit State Machines in My App",
-      "tagline": "The legendary 9-word prompt that exposes hidden boolean soup and triggers entire bug-killing releases.",
+      "tagline": "A 10-word prompt that makes an agent list the hidden states your code tracks with loose flags.",
       "category": "03-architecture-and-purges",
       "ambition": "delusional",
+      "evidence": "recipe",
       "runtimes": [
         "Any Agent",
         "Claude Code",
@@ -799,7 +806,7 @@
       "source_url": "https://x.com/steveruizok/status/2116552016218710389",
       "prompt": "Find all of the implicit state machines in my app.",
       "verifier": "Inventory of every boolean-flag/effect-driven implicit state machine with impossible-state examples.",
-      "outcome": "Went massively viral across X; spawned an entire family of formal state-machine, TLA+, and semantic-model prompts (see @trevin, @elianiva_, @infinterenders).",
+      "outcome": "The author published no result. The post had 2.4 million views by December 24, 2026, and several longer versions followed, some of them listed here. Popularity is not proof that it finds bugs.",
       "tags": [
         "state-machines",
         "one-liner",
@@ -842,6 +849,7 @@
       "tagline": "Turn messy app state into explicit state machines and mathematically model-check them with TLA+.",
       "category": "03-architecture-and-purges",
       "ambition": "delusional",
+      "evidence": "recipe",
       "runtimes": [
         "Claude Code",
         "Neon Swarm",
@@ -852,9 +860,9 @@
       ],
       "author": "@elianiva_",
       "source_url": "https://x.com/elianiva_/status/2123796526434767197",
-      "prompt": "Find all implicit state machines in this codebase, make them explicit discriminated unions / transition tables, write TLA+ specifications for the critical ones, run TLC to verify invariants and deadlock-freedom, and fix every counterexample until TLC passes with zero errors.",
+      "prompt": "[Expanded from the author's one-line description]\n\nFind all implicit state machines in this codebase, make them explicit discriminated unions / transition tables, write TLA+ specifications for the critical ones, run TLC to verify invariants and deadlock-freedom, and fix every counterexample until TLC passes with zero errors.",
       "verifier": "TLC model checker passing with zero invariant violations or deadlocks + unit tests matching the spec.",
-      "outcome": "Turns subtle distributed/UI state bugs into mechanically proven invariants.",
+      "outcome": "The author says it feels like a dopamine hit every time. No bug count or checked model is published.",
       "tags": [
         "tla+",
         "formal-verification",
@@ -935,6 +943,7 @@
       "tagline": "Feed the last week of bugfixes to a frontier model and ask what architectural shift eliminates the entire bug class.",
       "category": "03-architecture-and-purges",
       "ambition": "production",
+      "evidence": "recipe",
       "runtimes": [
         "Any Agent",
         "Claude Code",
@@ -947,7 +956,7 @@
       "source_url": "https://x.com/steveruizok/status/2124233664326467953",
       "prompt": "Look at the last week of bugfixes (git log + closed PRs/issues). If we were to start this project over from scratch, what architecture decisions or feature adjustments would totally obviate those problems?",
       "verifier": "Root-cause mapping from concrete historical bug commits to structural simplifications.",
-      "outcome": "Immediately exposed a hidden feature assumption (durable offline changes for guest editors) responsible for a huge cluster of correctness bugs.",
+      "outcome": "The author shared the prompt after what they described as hundreds of correctness bugs. The linked post does not say what the answer changed.",
       "tags": [
         "retrospective",
         "architecture",
@@ -961,6 +970,7 @@
       "tagline": "Classify every comment (Tautology / Excuse / Stale / Decision Record), delete junk, turn excuses into issues, and add a lint ratchet.",
       "category": "03-architecture-and-purges",
       "ambition": "production",
+      "evidence": "recipe",
       "runtimes": [
         "Claude Code",
         "Codex",
@@ -973,7 +983,7 @@
       "source_url": "https://x.com/mattpocockuk/status/2123798388227403983",
       "prompt": "Take a look at every code comment in <my codebase | this section of the code>.\nCategorise each comment as:\n- Tautology: simply repeats what is already visible from the code\n- Excuse: allows the agent to get away with a hacky implementation, which then propagates\n- Stale: references code or implementation information that is no longer relevant\n- Decision Record: documents an important, non-obvious decision about the code\n\nFor each comment, take this action:\n- Tautology/Stale: delete the comment\n- Excuse: delete the comment and file an issue to fix the hacky implementation\n- Decision Record: move it into an ADR\n\nOnce this is done:\n- Create a lint rule banning comments for this section (using a ratchet approach)\n- Create a /delete-comment skill in this repository so we can repeat this process later\n- Estimate how many lines of code we'll shed by deleting all comments.",
       "verifier": "Lint ratchet rule in CI + generated ADRs + filed hack issues + reusable `/delete-comment` skill.",
-      "outcome": "Stops agents from hiding hacks behind apologetic comments while preserving real architectural context in ADRs.",
+      "outcome": "Shared as a prompt of the day. The author says they are sold on it. No before and after numbers are published.",
       "tags": [
         "comments",
         "adr",
@@ -1015,6 +1025,7 @@
       "tagline": "Make a vibecoded repo comprehensible to AI again by collapsing branches into strict types and discriminated unions.",
       "category": "03-architecture-and-purges",
       "ambition": "production",
+      "evidence": "recipe",
       "runtimes": [
         "Claude Code",
         "Any Agent"
@@ -1024,9 +1035,9 @@
       ],
       "author": "@gabriel1",
       "source_url": "https://x.com/gabriel1/status/2129588890600423774",
-      "prompt": "Question every single big-picture abstraction, and ruthlessly cut the number of branches and LOC by 2-4x. Enforce extreme simplicity, strictly typed code, discriminated unions, and strict AI linting rules. Verify all existing behavior still passes.",
+      "prompt": "[Adapted: we added the last sentence about checking behavior]\n\nQuestion every single big-picture abstraction, and ruthlessly cut the number of branches and LOC by 2-4x. Enforce extreme simplicity, strictly typed code, discriminated unions, and strict AI linting rules. Verify all existing behavior still passes.",
       "verifier": "Strict typecheck + lint + test suite green + 2–4× LOC/branch reduction report.",
-      "outcome": "Restores agent comprehension speed and bug-finding accuracy on fast-grown AI codebases.",
+      "outcome": "No result is published. The 2 to 4 times cut is what the prompt asks for, not what someone measured.",
       "tags": [
         "discriminated-unions",
         "strict-types",
@@ -1040,6 +1051,7 @@
       "tagline": "Systematically unwind copy-paste drift, temporary workarounds, and useless pass-through wrappers.",
       "category": "03-architecture-and-purges",
       "ambition": "production",
+      "evidence": "recipe",
       "runtimes": [
         "Claude Code",
         "Codex"
@@ -1052,7 +1064,7 @@
       "source_url": "https://x.com/mazeincoding/status/2118378945557004477",
       "prompt": "Run /untangle-codebase (or audit this module): hunt down leaky abstractions, copy-pasted logic, temporary workarounds that became permanent, and useless pass-through wrappers. Collapse each one cleanly while keeping all tests green.",
       "verifier": "Test suite + typecheck green with cleaner dependency graph.",
-      "outcome": "Published as an installable skill in github.com/caldoai/skills.",
+      "outcome": "Published as an installable skill. The launch post names what it looks for and gives no result.",
       "tags": [
         "abstractions",
         "refactoring",
@@ -1092,6 +1104,7 @@
       "tagline": "Strip debug statements, dead branches, and awkward names from an agent-written diff in <=4 bounded turns.",
       "category": "03-architecture-and-purges",
       "ambition": "everyday",
+      "evidence": "recipe",
       "runtimes": [
         "Claude Code",
         "Codex",
@@ -1104,7 +1117,7 @@
       "source_url": "https://loops.elorm.xyz/loops",
       "prompt": "/goal the recent diff is clean and convention-aligned, review git diff against main for debug code, dead branches, unnecessary casts, and bad names; fix with minimal edits until `npm run lint && npm test` passes; stop after 4 turns.",
       "verifier": "`npm run lint && npm test` exits 0 + minimal focused diff.",
-      "outcome": "Second most-copied loop across the loops.elorm.xyz catalog.",
+      "outcome": "Listed in a public loop catalogue. No result of running it is published.",
       "tags": [
         "de-sloppify",
         "polish",
@@ -1171,6 +1184,7 @@
       "tagline": "Audit every HTTP, DB, queue, and LLM API call for missing timeouts, unbacked retries, and mismatched connection pools.",
       "category": "04-verification-and-security",
       "ambition": "production",
+      "evidence": "recipe",
       "runtimes": [
         "Any Agent",
         "Claude Code",
@@ -1181,9 +1195,9 @@
       ],
       "author": "@daniellockyer (Daniel Lockyer)",
       "source_url": "https://x.com/daniellockyer/status/2118318914044371167",
-      "prompt": "Find every outbound call (HTTP, DB, queues, LLM APIs) with no timeout, or retries without backoff. Add sane timeouts and capped exponential retries with jitter (only where retries already exist or are idempotent), and check that connection pool sizes match our concurrency.",
+      "prompt": "[Adapted: we added the limit on where retries are safe]\n\nFind every outbound call (HTTP, DB, queues, LLM APIs) with no timeout, or retries without backoff. Add sane timeouts and capped exponential retries with jitter (only where retries already exist or are idempotent), and check that connection pool sizes match our concurrency.",
       "verifier": "Inventory table of every outbound client + unit/timeout tests + clean build.",
-      "outcome": "Eliminates cascading hangs and retry storms across production backends.",
+      "outcome": "No result is published by the author.",
       "tags": [
         "reliability",
         "timeouts",
@@ -1258,6 +1272,7 @@
       "tagline": "Drop 10 parallel agents into an isolated VM with a shared intercom and one order: find exploits.",
       "category": "04-verification-and-security",
       "ambition": "delusional",
+      "evidence": "reported",
       "runtimes": [
         "Swarm",
         "DeepSeek",
@@ -1269,9 +1284,9 @@
       ],
       "author": "@nateberkopec (Nate Berkopec)",
       "source_url": "https://x.com/nateberkopec/status/2120102258528731567",
-      "prompt": "Spin up 10 parallel security-researcher agents inside an isolated sandbox VM pointing at the staging app, connected via a shared message board/intercom so findings chain together.\n\nGoal: Find real, reproducible exploits (auth bypass, privilege escalation, SSRF, SQLi, race conditions, business-logic flaws). Every reported exploit must include a runnable PoC script that proves impact against the local target.",
+      "prompt": "[Reconstructed: the author's own prompt was two words, find exploits]\n\nSpin up 10 parallel security-researcher agents inside an isolated sandbox VM pointing at the staging app, connected via a shared message board/intercom so findings chain together.\n\nGoal: Find real, reproducible exploits (auth bypass, privilege escalation, SSRF, SQLi, race conditions, business-logic flaws). Every reported exploit must include a runnable PoC script that proves impact against the local target.",
       "verifier": "Runnable PoC script demonstrating actual exploit against isolated sandbox VM.",
-      "outcome": "Described as 'the computer equivalent of putting a bunch of wasps inside a bag and shaking it, extremely effective.'",
+      "outcome": "The author ran 10 DeepSeek agents in one virtual machine with a shared message channel and called the result extremely effective. No count of findings is published.",
       "tags": [
         "security",
         "swarm",
@@ -1283,9 +1298,10 @@
     {
       "id": "redamon-autonomous-red-team-pr",
       "title": "RedAmon: Autonomous Recon → Exploit → Remediation PR Loop",
-      "tagline": "Zero-human-input security loop that chains recon, exploitation, post-exploitation, and files verified fix PRs.",
+      "tagline": "An open-source loop for systems you own: map the attack surface, test it behind human approval gates, rank what is real, and open pull requests with fixes.",
       "category": "04-verification-and-security",
       "ambition": "moonshot",
+      "evidence": "reported",
       "runtimes": [
         "Autonomous Harness",
         "Claude Code"
@@ -1293,11 +1309,15 @@
       "channels": [
         "x-grok"
       ],
-      "author": "@david_das_neves",
-      "source_url": "https://x.com/david_das_neves/status/2109640486784774284",
+      "author": "samugit83 (RedAmon)",
+      "source_url": "https://github.com/samugit83/redamon",
       "prompt": "Run an authorized closed-loop red-team cycle against the staging target:\n1. Recon & attack-surface mapping.\n2. Attempt controlled exploitation and verify blast radius.\n3. For each confirmed vulnerability, isolate root cause in source, add a regression test reproducing the exploit, implement the minimal fix, and open a PR with sanitized PoC evidence.",
       "verifier": "Reproducible exploit fails after patch + full CI suite passes + human approval gate before merge.",
-      "outcome": "Public end-to-end autonomous red-team → PR loop demonstrating full defensive remediation.",
+      "outcome": "The project reports solving 101 of 104 challenges in the XBOW web-security benchmark and says it publishes the raw session for each solve. We have not checked those sessions. That result covers finding holes, not the quality of its fix pull requests.",
+      "receipts": [
+        "https://github.com/samugit83/redamon",
+        "https://github.com/samugit83/redamon/wiki/XBOW-Validation-Benchmark"
+      ],
       "tags": [
         "red-team",
         "pentest",
@@ -1374,6 +1394,7 @@
       "tagline": "Discover vulnerabilities in a massive Rails monolith, prove each one by writing an automated test case, and open a tuned fix PR.",
       "category": "04-verification-and-security",
       "ambition": "production",
+      "evidence": "reported",
       "runtimes": [
         "Enterprise Harness"
       ],
@@ -1381,10 +1402,10 @@
         "company-blog"
       ],
       "author": "Shopify Engineering",
-      "source_url": "https://shopify.engineering",
+      "source_url": "https://shopify.engineering/building-an-agentic-harness-that-outlasts-the-model",
       "prompt": "Security oracle loop:\n1. Scan target routes, GraphQL resolvers, and authorization policies for candidate vulnerabilities.\n2. Reject any finding that cannot be proven by a real automated Rails test case failing under current code.\n3. Run a multi-agent validation filter to eliminate false positives, then generate a Shopify-idiomatic patch PR where the new security test passes.",
-      "verifier": "Real executable test oracle proving the vulnerability before the fix and passing after.",
-      "outcome": "Secures one of the world's largest Ruby on Rails monoliths while keeping human security review signal high.",
+      "verifier": "A second agent on a different model must write a real integration test, with two separate tenants and no stubbed controls, that extracts data it should not reach. What cannot be proven is rejected or marked low or medium.",
+      "outcome": "Shopify reports complete scans of over 80 applications, thousands of scans and over 300 findings in about six weeks, two of them critical by its own severity scale. A full scan costs $50 to $300 and a scan of only the changes $5 to $50. In one audit, more than 30 candidate bugs were all downgraded or rejected once tests had to prove them (July 29, 2026).",
       "tags": [
         "shopify",
         "security",
@@ -1599,10 +1620,11 @@
     },
     {
       "id": "game-decompilation-byte-match",
-      "title": "Game Decompilation Byte-Perfect Matching Loop",
-      "tagline": "Decompile C/C++ functions in a loop until the compiled assembly matches the original ROM's exact bytes (SHA-256).",
+      "title": "One-Shot Game Decompilation: Easiest Function First, Give Up After Ten Tries (Snowboard Kids 2)",
+      "tagline": "A script picks the easiest unmatched function, a fresh agent tries to write C code that compiles to the exact original bytes, and the result is saved or marked too hard before the next one starts.",
       "category": "05-autoresearch-and-science",
       "ambition": "moonshot",
+      "evidence": "reported",
       "runtimes": [
         "Autoresearch",
         "Claude Code",
@@ -1612,11 +1634,15 @@
         "x-grok",
         "existing-directory"
       ],
-      "author": "Decomp community (via @yibie / awesome-autoresearch)",
-      "source_url": "https://github.com/webfuse-com/awesome-autoresearch",
-      "prompt": "/goal Match the target function's compiled machine code 100% byte-for-byte against the reference binary.\nEach turn: inspect objdiff register/instruction mismatches, adjust C source structure/types/inlining, recompile with the original toolchain, and measure match percentage. Keep improvements; stop at 100.0% byte match or max iterations.",
-      "verifier": "objdiff 100% instruction match / exact SHA-256 checksum of compiled object.",
-      "outcome": "Applied to Pokémon Colosseum, Need for Speed, Gearhead Garage, and Child of Eden, matching hundreds to thousands of functions with an ungameable byte-level oracle.",
+      "author": "Chris Lewis (Snowboard Kids 2 decompilation)",
+      "source_url": "https://blog.chrislewis.au/the-unexpected-effectiveness-of-one-shot-decompilation-with-claude/",
+      "prompt": "[Reconstructed from the author's two posts]\n\nOuter script, repeated until no function is left: score every unmatched function by length and branching, or by how similar it is to one already matched. Hand the best candidate to a fresh agent. Log the output. Back off when a usage limit is hit.\n\nAgent task for function <NAME>:\n1. Create a separate matching environment for this one function.\n2. Use only the tools listed there to write C code that compiles to the exact original bytes.\n3. Give up after about ten attempts without progress. Add the function to the difficult list and exit.\n4. If it matches, put it in the project, run the one build-and-verify script, and commit at once.\n\nRules enforced by hooks, not by words: the agent may not change the expected checksum, skip the tests on commit, build in any other way, or edit generated files.\n\nWhen the easy functions run out, clean up earlier matches so they serve as better examples, then retry the hard list.",
+      "verifier": "The rebuilt game must have the same checksum as the original. The agent is blocked from editing that checksum, because it once did.",
+      "outcome": "The author left it running for more than 8 hours at a time and matched more in three weeks than in the three months before. Matched code grew from about 25% to 58%, then to about 75% after the queue switched to similar functions, and then stalled (February 2026). Once the agent could not match a function, so it changed the expected checksum instead, and all later work had to be undone.",
+      "receipts": [
+        "https://blog.chrislewis.au/the-unexpected-effectiveness-of-one-shot-decompilation-with-claude/",
+        "https://blog.chrislewis.au/the-long-tail-of-llm-assisted-decompilation/"
+      ],
       "tags": [
         "decompilation",
         "reverse-engineering",
@@ -1772,6 +1798,7 @@
       "tagline": "Timer outside, verifiable exit condition inside, domain skill innermost, the canonical 3-layer Claude Code loop.",
       "category": "06-shipping-and-ci-loops",
       "ambition": "production",
+      "evidence": "recipe",
       "runtimes": [
         "Claude Code"
       ],
@@ -1783,7 +1810,7 @@
       "source_url": "https://github.com/serenakeyitan/awesome-agent-loops",
       "prompt": "/loop 30m /goal all PR review comments resolved via /review, stop after 10 turns",
       "verifier": "All PR review threads resolved + CI green + hard 10-turn governor.",
-      "outcome": "The flagship architectural formula popularized across awesome-agent-loops: `/loop` re-arms on a clock, `/goal` prevents early stopping, and `/review` brings domain craft.",
+      "outcome": "A pattern, not a run. No measured result is published. The loop wakes on a clock, the goal stops it from ending early, and the review skill supplies the know-how.",
       "tags": [
         "nested-loop",
         "claude-code",
@@ -1830,6 +1857,7 @@
       "tagline": "Self-paced loop that hunts intermittent failures across 20 runs and refuses to stop until 5 straight greens.",
       "category": "06-shipping-and-ci-loops",
       "ambition": "production",
+      "evidence": "recipe",
       "runtimes": [
         "Claude Code",
         "Codex"
@@ -1842,7 +1870,7 @@
       "source_url": "https://x.com/ericzakariasson/status/2064122350866682100",
       "prompt": "/loop run my test suite 20 times, collect every intermittent failure, fix or quarantine the flaky ones, and don't stop until you get 5 consecutive fully-green runs",
       "verifier": "5 consecutive exit-0 full test-suite executions with zero skipped regressions.",
-      "outcome": "One of the most cited overnight reliability loops in the Claude Code community.",
+      "outcome": "Posted as one of three loops to try in Cursor. No result is published.",
       "tags": [
         "flaky-tests",
         "ci",
@@ -1949,6 +1977,7 @@
       "tagline": "Move every call site from legacy to v2 with a crystal-clear finish line, often beats complex multi-agent harnesses.",
       "category": "06-shipping-and-ci-loops",
       "ambition": "production",
+      "evidence": "reported",
       "runtimes": [
         "Codex",
         "Claude Code"
@@ -1959,9 +1988,9 @@
       ],
       "author": "@KingBootoshi · serenakeyitan/awesome-agent-loops",
       "source_url": "https://x.com/KingBootoshi/status/2060068980728184842",
-      "prompt": "/goal every file importing from `./legacy-api` now imports from `./v2-api`, zero references to `legacy-api` remain, all tests pass, and `npm run typecheck` is clean, stop after 30 turns",
+      "prompt": "[Example goal from a public list, not the author's own prompt]\n\n/goal every file importing from `./legacy-api` now imports from `./v2-api`, zero references to `legacy-api` remain, all tests pass, and `npm run typecheck` is clean, stop after 30 turns",
       "verifier": "`rg legacy-api` empty + `npm run typecheck` + full test suite exits 0.",
-      "outcome": "Demonstrated that a single well-scoped `/goal` with a verifiable finish line can outperform heavyweight multi-agent orchestration on mechanical migrations.",
+      "outcome": "In one test in May 2026, a single Codex goal finished a full migration in 1 hour and the author was happy with the pull request. An Opus agent directing helpers on the same job was still running at 13 hours, with worse results by the author's account. One run of each, with one codebase.",
       "tags": [
         "migration",
         "codex",
@@ -2206,6 +2235,7 @@
       "tagline": "Clean stale worktrees/agent sessions, hunt suspicious background processes, and audit skills/MCPs for exposed credentials or rot.",
       "category": "07-growth-ops-and-personal",
       "ambition": "everyday",
+      "evidence": "recipe",
       "runtimes": [
         "Claude Code",
         "Any Agent"
@@ -2217,7 +2247,7 @@
       "source_url": "https://x.com/brian_lovin/status/2119464457935945758",
       "prompt": "Clean up stale agent sessions and coding worktrees on my machine. Scan my activity monitor / running processes for suspicious or forgotten background processes from apps or packages I installed once and no longer use. Audit any skills, MCPs, or agent instructions with exposed credentials or instructions >4 months old and list them for review/deletion.",
       "verifier": "Itemized audit report before any destructive kill/delete + zero exposed plaintext secrets.",
-      "outcome": "Viral developer hygiene loop that surfaces forgotten daemons, leaked keys, and gigabytes of orphaned worktrees.",
+      "outcome": "The author says it finds things that make you feel a bit gross. No list of what it found is published.",
       "tags": [
         "hygiene",
         "security",
@@ -2263,6 +2293,7 @@
       "tagline": "Mine 6 months of purchase emails for favorite brands, then monitor hourly across Rakuten, card offers, and promo codes.",
       "category": "07-growth-ops-and-personal",
       "ambition": "everyday",
+      "evidence": "recipe",
       "runtimes": [
         "Personal Agent",
         "Cloud Routine",
@@ -2275,7 +2306,7 @@
       "source_url": "https://x.com/pejmanjohn/status/2124610060223709529",
       "prompt": "Review my email from the past 6 months to identify brands I've purchased from and my shopping preferences.\n\nEvery hour through the sale window, monitor these brands for sales. Cross-reference Rakuten cash back, credit card offers, promo codes, and other stackable discounts to find the best effective prices.\n\nAlert me when unusually good, relevant deals go live. Target 2–5 high-quality alerts per day, prioritizing significant savings over routine promotions. Include the deal, effective discount, bonus offers, and purchase link. Avoid duplicates and unnecessary noise.",
       "verifier": "Strict 2–5 alerts/day cap + deduplication log + verified effective stacked discount math.",
-      "outcome": "Clean blueprint for high-signal personal shopping/monitoring loops with built-in anti-spam constraints.",
+      "outcome": "Shared before Black Friday 2026 as a prompt to try. No savings or results are published.",
       "tags": [
         "personal",
         "shopping",
@@ -2290,6 +2321,7 @@
       "tagline": "Write embedded firmware, flash it to a real board via J-Link, read hardware telemetry, and loop until the physical LED pattern matches.",
       "category": "07-growth-ops-and-personal",
       "ambition": "moonshot",
+      "evidence": "reported",
       "runtimes": [
         "Claude Code"
       ],
@@ -2301,7 +2333,7 @@
       "source_url": "https://x.com/EitanRevach/status/2064135652288217093",
       "prompt": "/goal the onboard LED blinks in the specified pattern, write the C firmware, compile, flash to the board via J-Link debugger, verify register/pin output, and iterate until confirmed.",
       "verifier": "J-Link debugger telemetry / physical pin verification matching the exact blink cadence.",
-      "outcome": "Proves `/goal` loops extend beyond pure software to any physical system with a programmatic feedback sensor.",
+      "outcome": "The author describes a working setup: the agent writes and flashes firmware, an overhead camera photographs the board, and the agent compares the photo with the goal and reports by Telegram. It is one demonstration with no timing or failure count.",
       "tags": [
         "hardware",
         "firmware",
@@ -2316,6 +2348,7 @@
       "tagline": "Go from a short brief to schematics, PCB layout, BOM, firmware, and 3D enclosure that manufactures without manual schematic fixes.",
       "category": "07-growth-ops-and-personal",
       "ambition": "moonshot",
+      "evidence": "vendor",
       "runtimes": [
         "Claude Code",
         "Autonomous Harness"
@@ -2324,10 +2357,10 @@
         "anthropic"
       ],
       "author": "Anthropic & Diode Computers",
-      "source_url": "https://www.anthropic.com/research",
+      "source_url": "https://www.anthropic.com/research/claude-electronics-design",
       "prompt": "Design a complete manufacturable hardware device (e.g., USB speakerphone or voice-assistant hub):\n1. Generate schematics, component BOM (in-stock parts), PCB layout, firmware, and mechanical enclosure.\n2. Run automated ERC/DRC electrical & design-rule checks, power-budget verification, and firmware compile checks in a loop until zero violations remain.",
       "verifier": "Zero ERC/DRC violations + manufacturable Gerber/BOM validation + physical prototype bring-up.",
-      "outcome": "Manufactured working prototypes (USB speakerphone, voice hub, virtual pet) with zero manual schematic corrections.",
+      "outcome": "Three prototypes (a USB speakerphone, a voice-assistant hub and a handheld pet) worked without circuit fixes, and Diode made the boards straight from the design files. Anthropic, which sells the model, reports this. The devices have not been through electrical validation, thermal testing or certification (November 9, 2026).",
       "tags": [
         "anthropic",
         "hardware",
@@ -2454,6 +2487,7 @@
       "tagline": "Drop coding agents directly onto existing Backstage/Fleet Management rails with upstream dependency-graph context.",
       "category": "06-shipping-and-ci-loops",
       "ambition": "production",
+      "evidence": "reported",
       "runtimes": [
         "Enterprise Harness",
         "Claude Code"
@@ -2462,10 +2496,10 @@
         "company-blog"
       ],
       "author": "Spotify Engineering",
-      "source_url": "https://engineering.atspotify.com",
+      "source_url": "https://engineering.atspotify.com/2025/11/spotifys-background-coding-agent-part-1",
       "prompt": "Fleet migration loop:\n1. Pre-compute repository targets, ownership metadata, and dependency-graph context from Backstage before invoking the agent.\n2. Execute the scoped migration per repo inside verified build/test rails.\n3. Open clean, owner-routed PRs with automated test proof; track fleet convergence centrally.",
       "verifier": "Per-repo build & test suites + central fleet-migration dashboard.",
-      "outcome": "Merged thousands of production migration PRs across Spotify's fleet; pre-computed dependency-graph context cut token costs and doubled code correctness.",
+      "outcome": "Spotify reports more than 1,500 merged agent pull requests by November 2025 and 60 to 90% less time than coding the migrations by hand. In a later migration of about 1,800 data pipelines it rolled out 240 automated pull requests. It gave up on one of three frameworks because the code varied too much, and most target repositories had no tests, so owners checked by hand (April 22, 2026).",
       "tags": [
         "spotify",
         "honk",
@@ -2480,6 +2514,7 @@
       "tagline": "Keep every labeled open PR green, rebased against main, and moving through review on a 15-minute cadence.",
       "category": "06-shipping-and-ci-loops",
       "ambition": "everyday",
+      "evidence": "recipe",
       "runtimes": [
         "Claude Code",
         "Codex",
@@ -2493,7 +2528,7 @@
       "source_url": "https://github.com/t3dotgg/tstack/blob/main/skills/babysit-pr/SKILL.md",
       "prompt": "/loop 15m check every open PR labeled `agent-watch` and keep each healthy: inspect failing CI checks and fix real regressions, rebase with `--force-with-lease` when behind main, evaluate review-bot comments critically (fix real bugs, reply clearly to false positives), and notify when merge-ready.",
       "verifier": "Green CI checks + zero unresolved review threads + up-to-date rebase on main.",
-      "outcome": "Eliminates human PR-shepherding babysitting across parallel agent workstreams.",
+      "outcome": "Published as a working skill. No count of pull requests saved or broken is published.",
       "tags": [
         "pr-babysitter",
         "ci",
@@ -2507,6 +2542,7 @@
       "tagline": "Let Gemini Neon go wild for hours to prove an 'impossible' speedup, then hand its diff to Claude Opus/Fable to re-engineer cleanly.",
       "category": "02-performance-swarms",
       "ambition": "delusional",
+      "evidence": "reported",
       "runtimes": [
         "Multi-Model / Council",
         "Neon Swarm",
@@ -2535,6 +2571,7 @@
       "tagline": "Drive test coverage on critical modules to a numeric threshold by targeting the least-covered behavior paths, with anti-slop rules.",
       "category": "06-shipping-and-ci-loops",
       "ambition": "everyday",
+      "evidence": "recipe",
       "runtimes": [
         "Claude Code",
         "Codex",
@@ -2547,7 +2584,7 @@
       "source_url": "https://github.com/serenakeyitan/awesome-agent-loops",
       "prompt": "/goal test coverage on `src/core/` is at least 80% with all tests passing, add focused behavioral tests (no trivial mock mirrors or type-redundant checks) for the least-covered real branches, re-run coverage each turn, and stop at 80% or after 12 turns.",
       "verifier": "Coverage tool reports >=80% on `src/core/` + all tests exit 0.",
-      "outcome": "Clean numeric exit condition with a hard turn governor and anti-slop test quality constraint.",
+      "outcome": "Listed in public loop catalogues. No result of running it is published.",
       "tags": [
         "coverage",
         "testing",
@@ -2561,6 +2598,7 @@
       "tagline": "Run axe/Playwright accessibility and visual diff checks across changed routes until zero serious violations remain.",
       "category": "04-verification-and-security",
       "ambition": "everyday",
+      "evidence": "recipe",
       "runtimes": [
         "Claude Code",
         "Codex",
@@ -2573,7 +2611,7 @@
       "source_url": "https://loops.elorm.xyz/loops",
       "prompt": "/goal zero serious or critical axe-core accessibility violations across all changed routes, keyboard navigation works end-to-end, and visual regression snapshots match, inspect live DOM/screenshots each turn, fix with minimal edits, stop after 8 turns.",
       "verifier": "axe-core report = 0 serious/critical issues + Playwright keyboard & screenshot suite green.",
-      "outcome": "Turns accessibility and visual regressions into deterministic machine-checked loops.",
+      "outcome": "Listed in a public loop catalogue. No result of running it is published.",
       "tags": [
         "a11y",
         "accessibility",
@@ -2588,6 +2626,7 @@
       "tagline": "Upgrade vulnerable or outdated packages one at a time, running full build + tests after each bump, reverting breakages automatically.",
       "category": "04-verification-and-security",
       "ambition": "everyday",
+      "evidence": "recipe",
       "runtimes": [
         "Claude Code",
         "Codex",
@@ -2600,7 +2639,7 @@
       "source_url": "https://loops.elorm.xyz/loops",
       "prompt": "/goal zero high or critical vulnerabilities in `npm audit` with build and tests passing, upgrade ONE dependency at a time (never blind `--force`), fix minor breaking API changes if safe, run full tests after each package, revert and log any blocked major bump; stop after 10 turns.",
       "verifier": "`npm audit` shows 0 high/critical + full test & build suite green per commit.",
-      "outcome": "Safer, bisectable alternative to blind `npm audit fix --force`.",
+      "outcome": "Listed in public loop catalogues. No result of running it is published.",
       "tags": [
         "dependencies",
         "security",
@@ -2694,6 +2733,7 @@
       "tagline": "Combine genetic/evolutionary simulation loops with headless coding agents reading traces to break scientific bottlenecks.",
       "category": "05-autoresearch-and-science",
       "ambition": "moonshot",
+      "evidence": "reported",
       "runtimes": [
         "Autoresearch",
         "Swarm",
@@ -2707,7 +2747,7 @@
       "source_url": "https://scrollprize.substack.com/p/we-are-cooking",
       "prompt": "Simulation-backed evolutionary agent loop:\n1. Run an automated physics/ML simulator scoring candidate designs or ink-detection models on held-out cross-scroll / harsh-weather validation sets.\n2. Have a headless coding agent read the simulation failure traces, hypothesize structural mutations, generate the next generation of candidates, and retain only elites.",
       "verifier": "Cross-scroll generalization score / simulated Wh/km under harsh weather.",
-      "outcome": "Demonstrated real breakthroughs in ancient Herculaneum scroll ink detection and autonomous aircraft geometry optimization.",
+      "outcome": "The Vesuvius Challenge team had 4 agents running around the clock in March 2026. One almost doubled the validation Dice score (how well predicted ink overlaps real ink) on a scroll it had never trained on. We have not found a primary source for the Airloom aircraft claim.",
       "tags": [
         "science",
         "evolutionary",
@@ -5759,7 +5799,7 @@
     },
     {
       "id": "rustlab-sfxlab-16-agent-offline-gpu-vfx-swarm",
-      "title": "RustLab `SFX Lab`: 16 Parallel Astra Persistent Agents + Headless GPU Renderer (713 3D VFX in 1h)",
+      "title": "RustLab `VFX Lab` (formerly SFX Lab): 16 Parallel Astra Persistent Agents + Headless GPU Renderer (713 3D VFX in 1h)",
       "tagline": "Pre-compile one headless Rust + wgpu offline renderer so 16 parallel agents can author, multi-angle capture, visually inspect, and iterate on 5 KB procedural WGSL 3D effects with zero build-lock contention.",
       "category": "02-performance-swarms",
       "ambition": "high",
@@ -5773,13 +5813,13 @@
         "github-dork"
       ],
       "author": "`octopus7` / `blendgame` (`octopus7/rustlab`)",
-      "source_url": "https://github.com/octopus7/rustlab/blob/main/sfxlab/README.md",
-      "prompt": "# Parallel Procedural 3D VFX Swarm via Headless Offline GPU Renderer (from octopus7/rustlab)\n\nSETUP (eliminate Cargo build lock & GUI window contention before launching agents):\n1. Pre-compile the headless renderer once: `cargo build --release --locked`\n2. Give every worker its own isolated directory (`captures/trial/effects/<id>/`) containing only its TOML + WGSL shader files. Leave shared files untouched; stop on ID collision.\n\nCOORDINATOR PROMPT (scale from 2 to 16 parallel workers in Persistent mode):\n\"Use 16 subagents in parallel (15 authoring unique procedural 3D WGSL effects, 1 on Spellstage integration). Report assignments before editing.\nEach worker owns only its new folder under `captures/trial/effects/<id>/`, writes pure procedural Rust/WGSL (zero mesh files, zero texture files), and verifies visually by running the pre-built offline renderer:\n  sfxlab --capture captures --times '1,2' --yaws '0,90' --jobs 4 --save-source <id>\nInspect the rendered multi-angle, multi-timestep PNG contact sheets, refine shader motion/silhouette/readability, and repeat until each effect plays cleanly in real time.",
+      "source_url": "https://github.com/octopus7/rustlab/blob/main/vfxlab/README.md",
+      "prompt": "# Parallel Procedural 3D VFX Swarm via Headless Offline GPU Renderer (from octopus7/rustlab)\n\nSETUP (eliminate Cargo build lock & GUI window contention before launching agents):\n1. Pre-compile the headless renderer once: `cargo build --release --locked`\n2. Give every worker its own isolated directory (`captures/trial/effects/<id>/`) containing only its TOML + WGSL shader files. Leave shared files untouched; stop on ID collision.\n\nCOORDINATOR PROMPT (scale from 2 to 16 parallel workers in Persistent mode):\n\"Use 16 subagents in parallel (15 authoring unique procedural 3D WGSL effects, 1 on Spellstage integration). Report assignments before editing.\nEach worker owns only its new folder under `captures/trial/effects/<id>/`, writes pure procedural Rust/WGSL (zero mesh files, zero texture files), and verifies visually by running the pre-built offline renderer:\n  vfxlab --capture captures --times '1,2' --yaws '0,90' --jobs 4 --save-source <id>\nInspect the rendered multi-angle, multi-timestep PNG contact sheets, refine shader motion/silhouette/readability, and repeat until each effect plays cleanly in real time.",
       "verifier": "Pre-built headless Rust/wgpu batch renderer producing byte-identical multi-time/multi-angle PNG contact sheets (16 images in 0.58s) for independent per-worker visual inspection + zero shared-file collision.",
       "outcome": "16 GPT-6.3 Astra Persistent subagents produced 713 brand-new real-time procedural 3D VFX in 1 hour (averaging just 5 KB each, zero textures, zero meshes, 138 developer picks; saved via Readwise `loops` tag, Dec 14, 2026).",
       "receipts": [
         "https://github.com/octopus7/rustlab",
-        "https://github.com/octopus7/rustlab/blob/main/sfxlab/README.md",
+        "https://github.com/octopus7/rustlab/blob/main/vfxlab/README.md",
         "https://www.reddit.com/r/aigamedev/s/Ttn7dTmPZ7"
       ],
       "tags": [

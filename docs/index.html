@@ -130,6 +130,11 @@
   .badge.moonshot { color: var(--moonshot); background: rgba(167,139,250,0.12); border-color: rgba(167,139,250,0.3); }
   .badge.production { color: var(--production); background: rgba(78,225,179,0.11); border-color: rgba(78,225,179,0.28); }
   .badge.everyday { color: var(--everyday); background: rgba(96,165,250,0.12); border-color: rgba(96,165,250,0.28); }
+  .badge.high { color: #fbbf24; background: rgba(251,191,36,0.11); border-color: rgba(251,191,36,0.28); }
+  .badge.frontier { color: #fb923c; background: rgba(251,146,60,0.12); border-color: rgba(251,146,60,0.3); }
+  .badge.ev { text-transform: none; letter-spacing: 0; color: #d6dff2; background: transparent; border-color: var(--border-hover); }
+  .badge.ev-measured { color: var(--accent-2); border-color: var(--accent-2); }
+  .badge.ev-recipe, .badge.ev-vendor { border-style: dashed; color: var(--muted); }
   .badge.cat { color: var(--muted); background: var(--bg-elev); border-color: var(--border); text-transform: none; letter-spacing: 0; font-weight: 500; }
 
   .card h2 { margin: 0; font-size: 17px; line-height: 1.3; letter-spacing: -0.01em; }
@@ -217,6 +222,15 @@
         <option value="moonshot">Moonshot</option>
         <option value="production">Production</option>
         <option value="everyday">Everyday</option>
+        <option value="high">High</option>
+        <option value="frontier">Frontier</option>
+      </select>
+      <select id="evidenceSelect" class="filter-select" aria-label="Filter by evidence">
+        <option value="">All Evidence</option>
+        <option value="measured">Measured: public data</option>
+        <option value="reported">Reported: by the people who ran it</option>
+        <option value="vendor">Vendor claim: by the seller</option>
+        <option value="recipe">Recipe: no published result</option>
       </select>
       <select id="channelSelect" class="filter-select" aria-label="Filter by discovery channel">
         <option value="">All Sources / Channels</option>
@@ -228,6 +242,8 @@
         <option value="company-blog">Company Eng Blogs</option>
         <option value="oss-forensics">OSS Repo Forensics</option>
         <option value="x-grok">X / Grok Sweeps</option>
+        <option value="x-dorks">X Advanced Search</option>
+        <option value="github-dork">GitHub Search</option>
         <option value="existing-directory">Existing Directories</option>
       </select>
       <select id="runtimeSelect" class="filter-select" aria-label="Filter by runtime">
@@ -257,6 +273,7 @@ const state = {
   q: "",
   category: "",
   ambition: "",
+  evidence: "",
   channel: "",
   runtime: "",
 };
@@ -269,6 +286,13 @@ const CAT_SHORT = {
   "05-autoresearch-and-science": "Autoresearch & Science",
   "06-shipping-and-ci-loops": "Shipping & CI Loops",
   "07-growth-ops-and-personal": "Growth, Ops & Wild",
+};
+
+const EVIDENCE = {
+  measured: ["Measured", "The method and data are public"],
+  reported: ["Reported", "The people who ran it say so; outsiders cannot check the data"],
+  vendor: ["Vendor claim", "The only evidence comes from someone selling the product"],
+  recipe: ["Recipe", "A real public prompt or method with no published result"],
 };
 
 function esc(s) {
@@ -323,6 +347,7 @@ function populateRuntimes() {
 function matches(l) {
   if (state.category && l.category !== state.category) return false;
   if (state.ambition && l.ambition !== state.ambition) return false;
+  if (state.evidence && l.evidence !== state.evidence) return false;
   if (state.channel && !(l.channels || []).includes(state.channel)) return false;
   if (state.runtime && !(l.runtimes || []).includes(state.runtime)) return false;
   if (state.q) {
@@ -352,6 +377,7 @@ function renderGrid() {
         <div class="card-top">
           <div class="badges">
             <span class="badge ${esc(l.ambition)}">${esc(l.ambition)}</span>
+            ${EVIDENCE[l.evidence] ? `<span class="badge ev ev-${esc(l.evidence)}" title="${esc(EVIDENCE[l.evidence][1])}">${EVIDENCE[l.evidence][0]}</span>` : ""}
             <span class="badge cat">${esc(CAT_SHORT[l.category] || l.category)}</span>
           </div>
         </div>
@@ -412,12 +438,14 @@ async function boot() {
 
 document.getElementById("q").addEventListener("input", e => { state.q = e.target.value; renderGrid(); });
 document.getElementById("ambitionSelect").addEventListener("change", e => { state.ambition = e.target.value; renderGrid(); });
+document.getElementById("evidenceSelect").addEventListener("change", e => { state.evidence = e.target.value; renderGrid(); });
 document.getElementById("channelSelect").addEventListener("change", e => { state.channel = e.target.value; renderGrid(); });
 document.getElementById("runtimeSelect").addEventListener("change", e => { state.runtime = e.target.value; renderGrid(); });
 document.getElementById("resetBtn").addEventListener("click", () => {
-  state.q = ""; state.category = ""; state.ambition = ""; state.channel = ""; state.runtime = "";
+  state.q = ""; state.category = ""; state.ambition = ""; state.evidence = ""; state.channel = ""; state.runtime = "";
   document.getElementById("q").value = "";
   document.getElementById("ambitionSelect").value = "";
+  document.getElementById("evidenceSelect").value = "";
   document.getElementById("channelSelect").value = "";
   document.getElementById("runtimeSelect").value = "";
   renderChips();

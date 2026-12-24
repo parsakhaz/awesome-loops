@@ -81,6 +81,7 @@ Loop: edit shaders/lighting/physics/geometry → launch headless browser → cap
 *Clean stale worktrees/agent sessions, hunt suspicious background processes, and audit skills/MCPs for exposed credentials or rot.*
 
 - **Author / Source:** @brian_lovin (Brian Lovin) · [https://x.com/brian_lovin/status/2119464457935945758](https://x.com/brian_lovin/status/2119464457935945758)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
 - **Ambition:** `everyday` · **Runtimes:** `Claude Code`, `Any Agent` · **Discovery Channels:** `readwise`
 
 ```text
@@ -88,7 +89,7 @@ Clean up stale agent sessions and coding worktrees on my machine. Scan my activi
 ```
 
 - **Verifier / Stop Signal:** Itemized audit report before any destructive kill/delete + zero exposed plaintext secrets.
-- **Observed Outcome / Receipts:** Viral developer hygiene loop that surfaces forgotten daemons, leaked keys, and gigabytes of orphaned worktrees.
+- **Observed Outcome / Receipts:** The author says it finds things that make you feel a bit gross. No list of what it found is published.
 
 ---
 
@@ -122,6 +123,7 @@ npx skills add Illyism/seo-skills
 *Mine 6 months of purchase emails for favorite brands, then monitor hourly across Rakuten, card offers, and promo codes.*
 
 - **Author / Source:** @pejmanjohn (Pejman Pour-Moezzi) · [https://x.com/pejmanjohn/status/2124610060223709529](https://x.com/pejmanjohn/status/2124610060223709529)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
 - **Ambition:** `everyday` · **Runtimes:** `Personal Agent`, `Cloud Routine`, `GrokBot / Muse` · **Discovery Channels:** `readwise`
 
 ```text
@@ -133,7 +135,7 @@ Alert me when unusually good, relevant deals go live. Target 2–5 high-quality 
 ```
 
 - **Verifier / Stop Signal:** Strict 2–5 alerts/day cap + deduplication log + verified effective stacked discount math.
-- **Observed Outcome / Receipts:** Clean blueprint for high-signal personal shopping/monitoring loops with built-in anti-spam constraints.
+- **Observed Outcome / Receipts:** Shared before Black Friday 2026 as a prompt to try. No savings or results are published.
 
 ---
 
@@ -143,6 +145,7 @@ Alert me when unusually good, relevant deals go live. Target 2–5 high-quality 
 *Write embedded firmware, flash it to a real board via J-Link, read hardware telemetry, and loop until the physical LED pattern matches.*
 
 - **Author / Source:** @EitanRevach · [https://x.com/EitanRevach/status/2064135652288217093](https://x.com/EitanRevach/status/2064135652288217093)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `moonshot` · **Runtimes:** `Claude Code` · **Discovery Channels:** `existing-directory`, `x-grok`
 
 ```text
@@ -150,7 +153,7 @@ Alert me when unusually good, relevant deals go live. Target 2–5 high-quality 
 ```
 
 - **Verifier / Stop Signal:** J-Link debugger telemetry / physical pin verification matching the exact blink cadence.
-- **Observed Outcome / Receipts:** Proves `/goal` loops extend beyond pure software to any physical system with a programmatic feedback sensor.
+- **Observed Outcome / Receipts:** The author describes a working setup: the agent writes and flashes firmware, an overhead camera photographs the board, and the agent compares the photo with the goal and reports by Telegram. It is one demonstration with no timing or failure count.
 
 ---
 
@@ -159,7 +162,8 @@ Alert me when unusually good, relevant deals go live. Target 2–5 high-quality 
 
 *Go from a short brief to schematics, PCB layout, BOM, firmware, and 3D enclosure that manufactures without manual schematic fixes.*
 
-- **Author / Source:** Anthropic & Diode Computers · [https://www.anthropic.com/research](https://www.anthropic.com/research)
+- **Author / Source:** Anthropic & Diode Computers · [https://www.anthropic.com/research/claude-electronics-design](https://www.anthropic.com/research/claude-electronics-design)
+- **Evidence:** `vendor` (the only evidence comes from someone selling the product)
 - **Ambition:** `moonshot` · **Runtimes:** `Claude Code`, `Autonomous Harness` · **Discovery Channels:** `anthropic`
 
 ```text
@@ -169,7 +173,7 @@ Design a complete manufacturable hardware device (e.g., USB speakerphone or voic
 ```
 
 - **Verifier / Stop Signal:** Zero ERC/DRC violations + manufacturable Gerber/BOM validation + physical prototype bring-up.
-- **Observed Outcome / Receipts:** Manufactured working prototypes (USB speakerphone, voice hub, virtual pet) with zero manual schematic corrections.
+- **Observed Outcome / Receipts:** Three prototypes (a USB speakerphone, a voice-assistant hub and a handheld pet) worked without circuit fixes, and Diode made the boards straight from the design files. Anthropic, which sells the model, reports this. The devices have not been through electrical validation, thermal testing or certification (November 9, 2026).
 
 ---
 
