@@ -1162,7 +1162,7 @@ Each night, take yesterday's riskiest changes.
 2. A finding is a path through proven facts. Compute its severity from the path. Do not ask the agent how bad it is.
 3. A grader checks every claim against the code. Agents can vote on claims, and people decide which findings are real. When a fact is marked wrong, every finding that depends on it goes too.
 4. Test several search strategies against each other. Score each by new verified paths per token, weighted by severity, and give more compute to the better ones.
-[Ours] Set a spending limit and stop when a full round adds no verified path. The post gives no stop rule.
+[Ours] One lead agent counts the full rounds in a file. Stop after 10 rounds, or sooner when a full round adds no verified path. A person also sets a spending limit in the account, because the agents may not see what they spend. The post gives no stop rule.
 ```
 
 - **Verifier / Stop Signal:** A grader checks every claim against the code, and people decide which findings are real. Every fact is tied to code, and removing one wrong fact removes all findings built on it.
@@ -1378,7 +1378,7 @@ THE SCORE
 QUESTIONS AND STOP
 7. If the author thinks a locked text is wrong, it raises a flag. A compiled proof of the fault settles it. If not, three judges compare the old text and a new one with the source, and two of three decide. They are not told which text is the old one. Log every change.
 8. "Whenever you have a question, write it up for me as a decision card, mark your recommended option, and then choose for yourself." Jordan said this only after three weeks of reading every card and nearly always agreeing. Until then, wait for the person's answer.
-9. When the referee keeps finding new wrong versions that pass, add tests for two rounds, then list the rest as known holes. Stop when every result on the list is proved and matched, or listed as open.
+9. When the referee keeps finding new wrong versions that pass, add tests for two rounds, then list the rest as known holes. Stop when every result on the list is proved and matched or listed as open, or when the time limit of step 1 is reached: then list every unfinished result as open.
 ```
 
 - **Verifier / Stop Signal:** The Lean kernel for proofs. For meaning: tests the author never sees, planted errors, and a referee and an auditor that are not the author. A proof does not count until its statement passes too.

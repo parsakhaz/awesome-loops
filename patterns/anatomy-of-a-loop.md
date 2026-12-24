@@ -114,7 +114,7 @@ All short coding tasks, not overnight runs.
 
 Look at the prompt and answer five questions. If an answer is no, add the words, with your own numbers.
 
-1. **Does it say when to stop, even if the goal is never reached?** (No for 20 of 65, and the main hole in 44 of 166 more, where no sure limit is set.) Add: "Stop after 3 hours or 10 rounds, whichever comes first. Then list what is done and what is not."
+1. **Does it say when to stop, even if the goal is never reached?** (No for 20 of 65, and the main hole in 44 of 166 more, where no sure limit is set.) Add: "Keep the start time and the number of rounds in a file, and read it before each round. Stop after 3 hours or 10 rounds, whichever comes first. Then list what is done and what is not."
 2. **Does it ask you before anything that is hard to undo?** (No for 16.) Add: "Before you merge, publish, buy, write to people, change a live system or wipe my files, stop and wait for my yes."
 3. **Is the final check out of the agent's hands?** (No for 16.) Add: "Never change the tests, the scoring or the expected answers. Let a fresh agent that saw none of your work do the final check."
 4. **Would the check fail if the work were wrong or half done?** (No for 8.) Add: "First break a copy on purpose. If the check still passes, stop and tell me."

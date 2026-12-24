@@ -1270,7 +1270,7 @@ Write a suspected contradiction on a line that starts with "> Maintainer note:".
 ```
 
 - **Verifier / Stop Signal:** Probe questions answered from the wiki alone. Add a hidden set, because the paper scores on the same questions that drove the repairs.
-- **Observed Outcome / Receipts:** On 17 synthetic topics of 80 documents, wikis built blind scored 1 out of 5 on 55.1% of probe questions. With the best of one or two repair rounds this fell to 24.8%, and the mean score rose from 2.17 to 3.18. One topic did not improve. Pinning random passages gained only 0.16. The same model wrote and judged the wikis; a person also rated 100 of the answers, and 99 of those ratings were within one point of the model's. A small local model, Llama 3.1 8B, answered the questions, and the author says the results are specific to it. On average, plain retrieval (3.64) or giving the model all raw documents (3.47) still did better. About 50 minutes and $1 to $2 in API fees per topic per round, without the local computer that ran the answers (May 2026).
+- **Observed Outcome / Receipts:** On 17 synthetic topics of 80 documents, wikis built blind scored 1 out of 5 on 55.1% of probe questions. With the best of one or two repair rounds this fell to 24.8%, and the mean score rose from 2.17 to 3.18. One topic did not improve. Pinning random passages gained only 0.16. The same model wrote and judged the wikis; a person also rated 100 of the answers, and 99 of those ratings were within one point of the model's. A small local model, Llama 3.1 8B, answered the questions, and the author says the results are specific to it. On average, plain retrieval (3.64) or giving the model all raw documents (3.47) still did better. About 50 minutes and $1 to $2 in API fees per topic per round, without the local computer that ran the answers (May 2026). The paper promises its code but gives no link to it.
 - **Worth knowing:** A warehouse software team at Woowa Brothers (Korea) did something close with 107 real questions from its help channel: one agent answered from the team's own set of knowledge documents alone, and another compared the answers with what the developers had said at the time. After four rounds of filling gaps, useful answers rose from 55 to 84, but confident wrong ones only fell from 10 to 7 (our sum), on the same 107 questions each time, graded by an AI, and "useful" includes answers that do not settle the cause but rightly say what to check and whom to ask ([post in Korean](https://techblog.woowahan.com/28663/), November 30, 2026, self-reported).
 - **Primary Links:** [receipt 1](https://arxiv.org/html/2605.07068v1)
 
@@ -1348,8 +1348,8 @@ Goal: raise the win rate on this quantum computer. Each job costs money.
 3. Vary: which qubits, number of helper qubits, the readout pulse, how the raw signal is decoded, gate timing.
 4. Short games are noisy. Never quote the best short game.
 5. Choose the layout from earlier short games, then play it again for 450,000 rounds and report that.
-[Ours] Stop when jobs stop producing clear wins or the budget is spent.
-[Ours] Ask for the budget before the first paid job, and keep enough of it for the long game in step 5.
+[Ours] Stop the short games after 20 jobs, after 3 jobs in a row without a clear win, or when the budget is spent, whichever comes first.
+[Ours] Ask for the budget before the first paid job, and keep enough of it for the long game in step 5. Write the price of each job in a file and add them up. If you cannot see a price, go by the number of jobs.
 ```
 
 - **Verifier / Stop Signal:** The rule of the game itself, with 88.9% as the limit for any classical player, and a long confirmation run.
@@ -1515,7 +1515,7 @@ Never change a bar to fit a result.
 2. Keep each statement and its proof in separate files.
 3. Before work starts on a statement, another agent checks that it is true. Compute a case, do not only argue: on day 11 a false lemma passed a reviewer who argued, and was stopped by one who computed.
 4. "Proved" on the board is a claim. It becomes a result only after a full rebuild elsewhere, with only the three standard axioms and an exact match to the statement fixed at the start.
-5. [Ours] Ask for a time and money limit before you start. Stop when the goal passes step 4 or the limit is spent. Hand over what passed step 4, what is only claimed, and what is still open.
+5. [Ours] Ask for an end time before you start, and write it in the shared graph, where every agent looks. Ask the person to set the money limit in the account, because agents may not see what they spend. Stop when the goal passes step 4 or at the end time. Hand over what passed step 4, what is only claimed, and what is still open.
 ```
 
 - **Verifier / Stop Signal:** The Lean kernel, a second kernel (nanoda, with four small patches by Anthropic), and a tool that compares the final statement with a reference.
@@ -1544,7 +1544,7 @@ Rules:
 3. Treat a difference under about 20% between two single full runs as noise.
 4. Open every automatic score by hand. Three scoring bugs turned up in one campaign.
 5. If the baseline does not fail, stop. A problem you cannot reproduce needs no rule.
-6. Guard quality with planted bugs and full runs. If quality drops, drop the change. Do not trust a pass alone: read the reasons. [Ours] Do not tell the agents under test about the bugs. A cheaper set-up counts only if it finds as many of them as the normal one. Ask for a spending limit before the first run and stop there, even below 25.
+6. Guard quality with planted bugs and full runs. If quality drops, drop the change. Do not trust a pass alone: read the reasons. [Ours] Do not tell the agents under test about the bugs. A cheaper set-up counts only if it finds as many of them as the normal one. Ask for a spending limit before the first run, and write the price of each test run in the log. Stop after 25 experiments, after 12 hours or at that limit, whichever comes first, even below 25.
 ```
 
 - **Verifier / Stop Signal:** Planted-defect checks, single calls repeated against a control with no guidance, and a reading by hand of every automatic score.
@@ -1666,7 +1666,7 @@ Lessons:
 ```text
 [Our summary of the paper. Steps 2 to 5 and 9 follow the contest run, but there a program could be kept before the fresh cases of step 5 were run. Steps 6 to 8 follow the author's advice, which was written afterwards and has not been tested. Steps 1 and 10 are ours]
 
-1. Use this for many small tasks that a script can score exactly. Write down the deadline and the budget. If you have neither, ask before you start. In a contest, first check that the rules allow AI agents and other people's public solutions.
+1. Use this for many small tasks that a script can score exactly. Write down the deadline and the budget. If you have no deadline, ask for one before you start, because you may not see what you spend. In a contest, first check that the rules allow AI agents and other people's public solutions.
 2. Start from the best full set of solutions you may use. Write down its score and where it came from.
 3. Give every task a turn before the deadline, also those you had set aside.
 4. One worker gets one task and the old notes on it. Before it tests, it writes down the one idea that will decide the matter. It has about 20 minutes or 20 tool calls. A script ends it after 25 minutes.

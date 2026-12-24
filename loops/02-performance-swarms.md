@@ -866,7 +866,7 @@ Port this C codebase to idiomatic Rust, one crate at a time. Keep three skills:
 Count functions before and after. "Done" with 11 of 228 functions is not done.
 Fix a mismatched join the moment it is found. Do not let them pile up.
 Stop when the original project's full regression suite passes. Then test on cases from projects you never used while fixing.
-[Ours] A person sets a spending limit before the start. At the limit, stop and list the tests that still fail. Never edit the suite or its expected results.
+[Ours] Before the start, a person sets an end date, and a spending limit in the account, because you may not see what you spend. If there is no end date, ask for one. Write it in a file that every new session reads first. At the end date, stop and list the tests that still fail. Never edit the suite or its expected results.
 ```
 
 - **Verifier / Stop Signal:** The official PostgreSQL regression suite, then a later test on cases from outside projects.

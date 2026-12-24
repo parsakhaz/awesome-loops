@@ -55,7 +55,7 @@ In this directory, 30 entries give a cost in dollars for a run or a result, from
 | [Security audit](../loops/04-verification-and-security.md#cloudflare-security-audit-skill-v2) | $17 to $51 | about 1 to 2.5 hours | 1 medium repo | reported |
 | [Flaky test repair](../loops/06-shipping-and-ci-loops.md#eon-statistically-confirmed-test-repair) | $20.96 | not given | 1 merged fix, repair only. 552 attempts gave 186. With diagnosis, $62.70 per fix that held | reported |
 | [Cheapest test first](../loops/05-autoresearch-and-science.md#superpowers-25-cheap-experiments-log-first) | about $165 | overnight | About 25 experiments. Most ideas saved nothing | reported |
-| [App harness](../loops/06-shipping-and-ci-loops.md#anthropic-long-running-app-harness) | $200 | 6 hours | 1 working app. A $9 try was broken | reported |
+| [App harness](../loops/06-shipping-and-ci-loops.md#anthropic-long-running-app-harness) | $200 | 6 hours | 1 working app. A $9 try was broken | vendor |
 | [UI council](../loops/07-growth-ops-and-personal.md#theo-ui-council-hillclimb) | about $400 | about 18 hours | 1 design. Theo calls its scores "vibes" | reported |
 | [Ralph loop](../loops/06-shipping-and-ci-loops.md#ralph-wiggum-fresh-context-loop) | under $800 | overnight | 6 ports. Some needed steering | reported |
 | [Next.js rebuild](../loops/02-performance-swarms.md#cloudflare-vinext-1100-framework-rewrite) | about $1,100 | under a week | 1 framework, some features incomplete | measured |

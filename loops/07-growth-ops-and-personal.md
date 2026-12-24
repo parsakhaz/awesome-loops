@@ -817,7 +817,7 @@ Full score needs zero violations, both equivalence checks passed, and a win over
 6. Then watch the whole film. The sheet cannot see what happens between its frames. Watching can miss a mistake that lasts about a second, so do line 7 too.
 7. Measure: colour of the lit body against the brand value, contact on every frame for anything held or touching, the loop seam, and sound timing and loudness in the finished file.
 8. Every defect becomes a rule and a check that can fail, so the same kind does not cost you twice.
-9. Stop when two sheets in a row show nothing new, all measurements pass, and a person has watched the final file. End with a short list of what still needs a human eye.
+9. Stop when two sheets in a row show nothing new and all measurements pass, or after 8 rounds of fixes, whichever comes first. Then ask a person to watch the final file. End with a short list of what still needs a human eye.
 ```
 
 - **Verifier / Stop Signal:** Measurements on the render: the same frame rendered twice must match, colour against the brand value, contact on every frame, the loop seam, sound against picture, and a last check on the finished file. A person judges the first frame and whether the thing looks right.

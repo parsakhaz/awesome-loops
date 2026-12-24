@@ -55,7 +55,8 @@ There are two ways to find out what a part is worth. An Anthropic author [cut a 
 
 ```text
 You are testing whether this loop still needs all its parts: <FILE OR FOLDER OF THE LOOP>.
-Money or token limit: <LIMIT>. At the limit, stop and report.
+Time limit: <HOURS> hours. Money or token limit: <LIMIT>. You may not see all of your spending,
+so go by the clock. At the first limit you reach, stop and report.
 Work in a copy that cannot merge, publish or send anything.
 
 1. List every part: each role, review round, rule, reset, retry and limit. For each one write what it guards

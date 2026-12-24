@@ -45,7 +45,7 @@ Anthropic, Capy, Cognition, Google, Microsoft, Cohere, Factory, Nous and Hugging
 
 ## Can a cheap model write while a strong one leads?
 
-**In the larger tests below, a cheaper helper cut the bill by 31 to 39%. That does not make the pair the best buy.** In two coding tests that tried other settings, one model alone did as well or better for the money. In one seller's own test and one very large search, the pair won.
+**In the larger tests below, a cheaper helper cut the bill by 31 to 39%. That does not make the pair the best buy.** In two coding tests that tried other settings, one model alone did as well or better for the money. In two sellers' own tests, one of them a very large search, the pair won.
 
 | Who does what | Test | Strong model alone | The pair |
 |---|---|---|---|
@@ -90,7 +90,8 @@ Before any work, decide: one agent or many. Write the choice in five lines.
 3. Use helpers only for: parts with separate files, searching that one agent cannot finish in time,
    or a fresh check of finished work.
 4. Start with 2. Add more only after the first results pass and join cleanly.
-5. My limit covers you and all helpers. Give each helper its share. Stop it when that is used.
+5. My limits cover you and all helpers. You may not see what a helper spends, so give each one a stop time
+   and a number of tries. Stop it when one of them is used up.
 
 If you work alone and progress stops, start one fresh agent from the best saved version
 before you add helpers.
