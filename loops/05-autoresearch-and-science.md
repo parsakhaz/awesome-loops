@@ -2,7 +2,7 @@
 
 > Karpathy keep-or-revert loops, frontier physics & astronomy discovery prompts, multi-GPU lab swarms, and Lean math proving.
 
-**55 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**56 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -61,6 +61,7 @@
 - [Same Task, Loose Loop and Strict Loop: How Much of the Gain Was Real?](#vespa-turnbull-narrow-the-search-space-ranking-loop): Two agents tuned the same search ranking. The one with free Python gained more on the sample, but kept only 21% of the gain on the full data. The one limited to known features, with a stricter gate, gained less on the sample and kept 99%.
 - [Danus: Only a Verifier With No Memory Can Add a Fact](#danus-fact-graph-stateless-verifier-math-group): Workers prove one small claim at a time. A fresh verifier is the only way into the shared graph of facts. If a fact turns out wrong, everything built on it goes too.
 - [Fermat's Last Theorem in Lean: One Shared Graph, and "Proved" Is Only a Claim Until a Full Rebuild](#anthropic-fermat-lean-shared-graph): Early tries failed because the agents lost track of the project. A shared graph of statements fixed that. Other agents check that a statement is true before anyone tries to prove it.
+- [Cheapest Test First: 25 Overnight Experiments on an Agent Workflow's Cost](#superpowers-25-cheap-experiments-log-first): Answer from old runs when you can, then from single calls, then from full runs. Write the guess first, and read every score by hand.
 
 ---
 
@@ -1486,5 +1487,33 @@ Never change a bar to fit a result.
 - **Verifier / Stop Signal:** The Lean kernel, a second kernel (nanoda, with four small patches by Anthropic), and a tool that compares the final statement with a reference.
 - **Observed Outcome / Receipts:** In 11 days (7 to 17 August 2026), Claude agents produced a complete machine-checked proof of Fermat's Last Theorem: 29,511 theorems, about 13 million lines of Lean and about six billion output tokens. It builds on Mathlib and two earlier Lean projects made by people. By Claude's own review it is not readable as mathematics, and about a fifth of its proof lines are copies. The proof is public and can be checked by anyone with a very large machine. The story of the run comes from Anthropic, which sells the model.
 - **Primary Links:** [receipt 1](https://www.anthropic.com/research/formalizing-fermats-last-theorem) · [receipt 2](https://github.com/anthropics/fermats-last-theorem) · [receipt 3](https://assets.claude.com/9e431dff043da6538d99d6c2d231b670aa3da263.pdf)
+
+---
+
+<a id="superpowers-25-cheap-experiments-log-first"></a>
+## Cheapest Test First: 25 Overnight Experiments on an Agent Workflow's Cost
+
+*Answer from old runs when you can, then from single calls, then from full runs. Write the guess first, and read every score by hand.*
+
+- **Author / Source:** Jesse Vincent (Prime Radiant) · [https://blog.fsck.com/2026/06/15/Superpowers-6/](https://blog.fsck.com/2026/06/15/Superpowers-6/)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
+- **Ambition:** `production` · **Runtimes:** `Claude Code`, `Codex` · **Discovery Channels:** `oss-forensics`
+
+```text
+[The first line is the author's own prompt. The rules are our summary of the repo's README]
+
+/goal once this is done, run an autoresearch loop to improve cost-efficiency of the superpowers build loop. test with opus as the coordinator. make an hypothesis log. run experiments. run at least 25 experiments.
+
+Rules:
+1. Write the prediction in a dated log before each experiment. Failed ideas get the same space as wins.
+2. Use the cheapest test that can answer: old run records first (free), then single calls with 5 or more repeats and a control with no guidance (about $0.15 to $0.50 a sample), then full runs (about $7 to $15 each).
+3. Treat a difference under about 20% between two single full runs as noise.
+4. Open every automatic score by hand. Three scoring bugs turned up in one campaign.
+5. If the baseline does not fail, stop. A problem you cannot reproduce needs no rule.
+```
+
+- **Verifier / Stop Signal:** Planted-defect checks and repeated runs against a control with no guidance, plus a reading by hand of every automatic score.
+- **Observed Outcome / Receipts:** About 25 experiments overnight for about $165. Most ideas saved nothing. Reading by hand cut one claimed drop in reviewer output from 74% to 41%. The final mix cost $6.24 and $6.60 a run, against $6.34 to $8.49 without it, and passed the planted-bug check 2 of 3 times. All numbers are the author's.
+- **Primary Links:** [receipt 1](https://blog.fsck.com/2026/06/15/Superpowers-6/) · [receipt 2](https://github.com/prime-radiant-inc/superpowers-autoresearch) · [receipt 3](https://github.com/prime-radiant-inc/superpowers-autoresearch/blob/main/logs/2026-06-11-build-loop-hypothesis-log.md)
 
 ---

@@ -2768,6 +2768,7 @@ Work through an implementation plan without stopping, with one fresh agent per t
 4. When all tasks are done, review the whole branch once.""",
         "verifier": "Per-task spec + quality review passes + explicit rulings ledger + whole-branch final review.",
         "outcome": "In the author's evals, version 6 took about half the time and almost 50% fewer tokens than before.",
+        "note": "An outside test found that the plugin can make strong models worse. On 42 coding issues in Codex, the two stronger models solved fewer with it and the smallest solved more. With the strongest, the typical cost of an issue rose from $0.75 to $2.19. A rerun in Claude Code took more than twice the time and money and solved no more. The author works at OpenAI, which makes Codex ([post](https://www.randalolson.com/2026/12/12/superpowers-plugin-coding-agent/), December 12, 2026). Try your own tasks with and without it.",
         "receipts": ["https://github.com/obra/superpowers/blob/main/skills/subagent-driven-development/SKILL.md", "https://github.com/obra/superpowers/blob/main/RELEASE-NOTES.md", "https://blog.fsck.com/2026/06/15/Superpowers-6/"],
         "tags": ["superpowers", "subagents", "two-stage-review", "rulings", "fresh-context"]
     },
@@ -3067,7 +3068,7 @@ Run an autonomous quant strategy research loop against locked historical perpetu
 - Allow the agent to edit ONLY `strategy.py` (signals, regime filters, sizing, risk stops).
 - Every iteration: propose a concrete market-microstructure hypothesis → run walk-forward backtest → evaluate composite Sharpe / drawdown / log-wealth score → keep only improvements that survive out-of-sample checks, git-revert regressions, log every hypothesis in `results.tsv`.""",
         "verifier": "A fixed backtest on one 9-month period with fees and slippage. A change stays only if the score rises.",
-        "outcome": "103 logged backtests took the score from 2.7 to 20.6. Do not trust it: an open bug in the backtester can book a loss as a gain when a trade flips, and a user's own version lost money on 7 years of other data (Sharpe -1.44).",
+        "outcome": "103 logged backtests took the score from 2.7 to 20.6. Do not trust it: because of an open bug, the backtester does not book the profit or loss when a trade flips, and a user's own version lost money on 7 years of 4-hour prices (Sharpe -1.44).",
         "receipts": ["https://github.com/Nunchi-trade/auto-researchtrading", "https://github.com/Nunchi-trade/auto-researchtrading/blob/main/results.tsv", "https://github.com/Nunchi-trade/auto-researchtrading/issues/7", "https://github.com/Nunchi-trade/auto-researchtrading/issues/2", "https://github.com/Nunchi-trade/auto-researchtrading/blob/main/POST_ADVERSARIAL.md"],
         "tags": ["quant", "trading", "backtesting", "sharpe", "non-coding", "autoresearch"]
     },
@@ -6291,6 +6292,56 @@ Full score needs zero violations, both equivalence checks passed, and a win on a
         "outcome": "One maker went through their notes on ten short films coded with Opus 5.5 in Three.js and Blender: more than 100 logged defects in ten classes. A review sheet shows about 20 frames. In one film every sheet looked fine, the maker then saw the problem while watching, and a script found the mug inside the body on 373 of 420 frames. Nine of ten films missed the brand orange on the first measurement. A rocket film went from 12 defects to 6 to 5 and was then rendered, so it did not reach zero. The defect log and the scripts are not public, and no time, cost or comparison is given (October 31, 2026).",
         "receipts": ["https://x.com/m4lkxx/status/2116504147465757161"],
         "tags": ["video", "visual-review", "checklist", "three-js", "blender"]
+    },
+    {
+        "id": "google-cloud-hand-back-surviving-mutants",
+        "title": "Hand Back the Planted Bugs Your Tests Missed: Google Cloud's Repair Loop",
+        "tagline": "Break the finished code on purpose. Give the agent the list of breaks its tests did not catch, and let it repair the tests, at most twice.",
+        "category": "04-verification-and-security",
+        "ambition": "production",
+        "evidence": "vendor",
+        "runtimes": ["Any Agent"],
+        "channels": ["company-blog"],
+        "author": "Google Cloud",
+        "source_url": "https://cloud.google.com/blog/topics/developers-practitioners/designing-better-loops-how-to-build-reliable-guardrails-for-multi-agent-coding",
+        "prompt": """[Our summary of the post and its technical report]
+
+1. Build from the spec and write your own tests. When they pass, you are not done.
+2. A tool makes many small breaks in the code, one at a time, and runs the tests on each. Every break the tests do not notice goes on a list.
+3. Take that list as your next task: write tests that catch these. Repeat at most twice.
+4. The result is judged on breaks you were never shown and on an answer key you have never seen. Both are kept where you cannot read them.
+5. From the rest of the study: no network, no fake parts in tests, no merge that breaks an old test.""",
+        "verifier": "Breaks held back from the agent, and a hidden answer key.",
+        "outcome": "In a 720-run trial, the loop cut the gaps in the tests by 14%, measured on breaks the agent never saw. It helped on 5 of 6 tasks. This shows better tests, not better programs: the report does not say that more builds passed the hidden answer key. No error margin is given. Google ran it and sells one of the agents.",
+        "note": "What it costs on a real project: one team ran it every night on a repo written mostly by agents, with over 90% of the code covered by tests. 566 breaks got past those tests at first, and 110 after the agents' repairs. In the Go part, that took 11,938 lines of code, only 16 of them in the product itself, and turned up one real bug. A run takes about 85 minutes, so the team keeps it out of pull requests ([post](https://varoa.net/2026/12/07/are-your-tests-slop.html), December 7, 2026, self-reported).",
+        "receipts": ["https://cloud.google.com/blog/topics/developers-practitioners/designing-better-loops-how-to-build-reliable-guardrails-for-multi-agent-coding", "https://github.com/GoogleCloudLabs/swarm-coordinator/tree/main/docs/technical-report", "https://arxiv.org/abs/2607.23002"],
+        "tags": ["mutation-testing", "tests", "hidden-checks", "google-cloud", "controlled-trial"]
+    },
+    {
+        "id": "superpowers-25-cheap-experiments-log-first",
+        "title": "Cheapest Test First: 25 Overnight Experiments on an Agent Workflow's Cost",
+        "tagline": "Answer from old runs when you can, then from single calls, then from full runs. Write the guess first, and read every score by hand.",
+        "category": "05-autoresearch-and-science",
+        "ambition": "production",
+        "evidence": "reported",
+        "runtimes": ["Claude Code", "Codex"],
+        "channels": ["oss-forensics"],
+        "author": "Jesse Vincent (Prime Radiant)",
+        "source_url": "https://blog.fsck.com/2026/06/15/Superpowers-6/",
+        "prompt": """[The first line is the author's own prompt. The rules are our summary of the repo's README]
+
+/goal once this is done, run an autoresearch loop to improve cost-efficiency of the superpowers build loop. test with opus as the coordinator. make an hypothesis log. run experiments. run at least 25 experiments.
+
+Rules:
+1. Write the prediction in a dated log before each experiment. Failed ideas get the same space as wins.
+2. Use the cheapest test that can answer: old run records first (free), then single calls with 5 or more repeats and a control with no guidance (about $0.15 to $0.50 a sample), then full runs (about $7 to $15 each).
+3. Treat a difference under about 20% between two single full runs as noise.
+4. Open every automatic score by hand. Three scoring bugs turned up in one campaign.
+5. If the baseline does not fail, stop. A problem you cannot reproduce needs no rule.""",
+        "verifier": "Planted-defect checks and repeated runs against a control with no guidance, plus a reading by hand of every automatic score.",
+        "outcome": "About 25 experiments overnight for about $165. Most ideas saved nothing. Reading by hand cut one claimed drop in reviewer output from 74% to 41%. The final mix cost $6.24 and $6.60 a run, against $6.34 to $8.49 without it, and passed the planted-bug check 2 of 3 times. All numbers are the author's.",
+        "receipts": ["https://blog.fsck.com/2026/06/15/Superpowers-6/", "https://github.com/prime-radiant-inc/superpowers-autoresearch", "https://github.com/prime-radiant-inc/superpowers-autoresearch/blob/main/logs/2026-06-11-build-loop-hypothesis-log.md"],
+        "tags": ["autoresearch", "cost", "hypothesis-log", "evals", "superpowers"]
     }
 ]
 

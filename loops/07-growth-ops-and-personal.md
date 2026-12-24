@@ -436,7 +436,7 @@ Run an autonomous quant strategy research loop against locked historical perpetu
 ```
 
 - **Verifier / Stop Signal:** A fixed backtest on one 9-month period with fees and slippage. A change stays only if the score rises.
-- **Observed Outcome / Receipts:** 103 logged backtests took the score from 2.7 to 20.6. Do not trust it: an open bug in the backtester can book a loss as a gain when a trade flips, and a user's own version lost money on 7 years of other data (Sharpe -1.44).
+- **Observed Outcome / Receipts:** 103 logged backtests took the score from 2.7 to 20.6. Do not trust it: because of an open bug, the backtester does not book the profit or loss when a trade flips, and a user's own version lost money on 7 years of 4-hour prices (Sharpe -1.44).
 - **Primary Links:** [receipt 1](https://github.com/Nunchi-trade/auto-researchtrading) · [receipt 2](https://github.com/Nunchi-trade/auto-researchtrading/blob/main/results.tsv) · [receipt 3](https://github.com/Nunchi-trade/auto-researchtrading/issues/7) · [receipt 4](https://github.com/Nunchi-trade/auto-researchtrading/issues/2) · [receipt 5](https://github.com/Nunchi-trade/auto-researchtrading/blob/main/POST_ADVERSARIAL.md)
 
 ---

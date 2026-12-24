@@ -749,6 +749,7 @@ Work through an implementation plan without stopping, with one fresh agent per t
 
 - **Verifier / Stop Signal:** Per-task spec + quality review passes + explicit rulings ledger + whole-branch final review.
 - **Observed Outcome / Receipts:** In the author's evals, version 6 took about half the time and almost 50% fewer tokens than before.
+- **Worth knowing:** An outside test found that the plugin can make strong models worse. On 42 coding issues in Codex, the two stronger models solved fewer with it and the smallest solved more. With the strongest, the typical cost of an issue rose from $0.75 to $2.19. A rerun in Claude Code took more than twice the time and money and solved no more. The author works at OpenAI, which makes Codex ([post](https://www.randalolson.com/2026/12/12/superpowers-plugin-coding-agent/), December 12, 2026). Try your own tasks with and without it.
 - **Primary Links:** [receipt 1](https://github.com/obra/superpowers/blob/main/skills/subagent-driven-development/SKILL.md) · [receipt 2](https://github.com/obra/superpowers/blob/main/RELEASE-NOTES.md) · [receipt 3](https://blog.fsck.com/2026/06/15/Superpowers-6/)
 
 ---

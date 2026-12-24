@@ -26,12 +26,14 @@ Every row was read in its source by one agent and checked again by a second read
 
 **A second test found no gain in quality, but cheaper questions.** Two researchers at Amazon [built wikis from 150 to 600 documents](https://arxiv.org/abs/2612.35420) and asked the same questions of the wiki and of the raw files (December 21, 2026, made-up company documents).
 
-- **Answers:** no steady winner. Two of eight comparisons differed, and they pointed in opposite directions. On 62 questions that need several documents, there was no clear difference.
-- **Cost per question:** about 66,000 tokens with the wiki against 139,000 with the raw files.
-- **Cost to build:** it grows faster than the archive. The wiki from 150 documents took 4.6 hours. The one from 600 took 17.1 hours.
-- **A silent failure:** the smaller model lost 53% of the facts at 600 documents. Most were never written down, because the wiki had outgrown what the model could read in one step.
+- **Answers:** no steady winner. Two of eight comparisons differed, in opposite directions. On 62 questions that need several documents, there was no clear difference.
+- **Cost per question:** on those 62, about 66,000 tokens with the wiki against 139,000 with the raw files. On simple questions, the saving was clear only at 600 documents.
+- **Cost to build:** it grows faster than the archive. Four times the documents took ten times the tokens.
+- **A small model lost facts:** 53% at 600 documents. Most were never written down, because the wiki had outgrown its reading limit. The larger model lost 3 to 4%.
 
-Our reading: build a wiki when it will be asked many questions, or when people will read it themselves. For a few questions, search the files.
+**Other tests disagree on cost.** The Amazon test let the agent read raw files again and again, which is costly. Against a search that fetches text only once, [a wiki used about 21 times more tokens per question](https://arxiv.org/abs/2605.18490) (13 questions, 24 papers), but it joined findings from several papers much better. [On 100 questions about one course](https://arxiv.org/abs/2612.02851) the wiki was better where a question joined several topics (9.96 against 9.49 of 10) and slightly worse on single topics (9.73 against 9.93).
+
+Our reading: build a wiki when many questions will join facts from several places, or when people will read it themselves. For a few simple questions, search the files.
 
 **A gap:** we found no public test that adds a separate checker and shows how far unsupported claims fall. If you see a number for that, ask for the source.
 
@@ -126,6 +128,7 @@ LEAD
 - **None passed as first written.** 24 were worth keeping after changes. 16 were merged into older entries, kept in the ledger only, or rejected.
 - The researchers copied numbers well. The errors were in titles, in what a number was divided by, and in plans described as if they had been used.
 - Typical catch: "real traffic broke it" was a replay of recorded traffic from another company.
+- **We gave it our own pages too.** Nearly all the numbers matched their sources. But one sentence said the opposite of what its numbers show, and one heading claimed too much. Both were already public. Check your own summary as hard as other people's.
 
 **What this does not show.** We did not run the same search without a checker, so we cannot say how much better the result is.
 

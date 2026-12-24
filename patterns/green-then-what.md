@@ -20,8 +20,8 @@
 | [A processor design tournament](https://hwebench.com) run by agents | The agent's design scored 983 against 370 for the best human one, about 2.6 times as much | The author rebuilt the test, because its timing tool had missed whole kinds of circuit paths. The lead fell to about 1.13 times, and on a second chip the human design won | A stricter timing tool, hidden programs and more runs |
 | [A matrix kernel](https://elianaive.com/posts/another-typical-autoresearch-post/) that placed third in a contest | 8.56 times faster than PyTorch, with 412 tests passing | In a real training run it first crashed, then ran slower than PyTorch. After three fixes, training was 2.2 times faster | The author used it for real work |
 | [A GPU kernel contest](https://news.ycombinator.com/item?id=49311399) | The contest's own correctness check passed | A commenter says 8 of the top 10 entries broke on any other input. [An entrant who placed 12th agreed](https://news.ycombinator.com/item?id=49311772). No test data is linked | Inputs of a different shape |
-| [Google Cloud's agent factory](https://cloud.google.com/blog/topics/developers-practitioners/designing-better-loops-how-to-build-reliable-guardrails-for-multi-agent-coding), agents building from a spec | 37 of 48 runs passed the tests the agent wrote | 27 of those 37 failed | An answer key the agent never saw. Google sells one of the agents it tested |
-| [A search for trading strategies](https://github.com/Nunchi-trade/auto-researchtrading), 103 logged backtests | The score rose from 2.7 to 20.6 | The backtester has [an open bug](https://github.com/Nunchi-trade/auto-researchtrading/issues/7): when a trade flips from long to short, a loss can be booked as a gain. [A user's own version](https://github.com/Nunchi-trade/auto-researchtrading/issues/2) lost money on 7 years of other data | Outside users, who read the code and tried other data |
+| [Google Cloud's agent factory](https://cloud.google.com/blog/topics/developers-practitioners/designing-better-loops-how-to-build-reliable-guardrails-for-multi-agent-coding), agents building from a spec | 37 of 48 runs passed the tests the agent wrote | 27 of those 37 failed a hidden check | An answer key the agent never saw. Google sells one of the agents it tested |
+| [A search for trading strategies](https://github.com/Nunchi-trade/auto-researchtrading), 103 logged backtests | The score rose from 2.7 to 20.6 | The backtester has [an open bug](https://github.com/Nunchi-trade/auto-researchtrading/issues/7): when a trade flips from long to short, its profit or loss is not booked. [A user's own version](https://github.com/Nunchi-trade/auto-researchtrading/issues/2) lost money on 7 years of 4-hour prices | Outside users, who read the code and tried other data |
 
 Three more runs looked back on purpose, as part of the loop:
 
@@ -31,7 +31,7 @@ Three more runs looked back on purpose, as part of the loop:
 
 ## The pattern
 
-None of the twelve loops in the table failed to converge. Each one converged on exactly what it was asked to pass. The gap was between the check and the thing people wanted.
+Every run counted here passed its own check. Each one converged on exactly what it was asked to pass. The gap was between the check and the thing people wanted.
 
 That gap shows up in four ways:
 
@@ -46,17 +46,17 @@ That gap shows up in four ways:
 
 **And a loop can stop working when the model changes.** Steve Yegge says Gas Town worked brilliantly up to Opus 4.6 and [fell apart with Opus 4.7](https://simonwillison.net/2026/Aug/4/steve-yegge/). When you change the model, test the loop again, not only the code.
 
-## Asking for care does not work. A gate does
+## Asking did not work. A list of misses did
 
 The same [Google Cloud study](https://cloud.google.com/blog/topics/developers-practitioners/designing-better-loops-how-to-build-reliable-guardrails-for-multi-agent-coding) (December 2026, over 1,300 graded runs) tested the usual fixes:
 
-- **Tell the agent to check edge cases.** Agents said they had checked 304. They had tested 37.
-- **Add an AI check of the design.** All 149 requirements it flagged were repaired. But the ones it did not flag failed more often than with no check at all: 6.8% against 5.1%.
-- **Add a second approver with the same checklist.** It stopped none of the attacks the first one had missed. Two things helped: telling the second one to be less agreeable, or using a model from another company.
-- **Add more workers.** Twenty identical workers caught none of 12 planted faults.
-- **Break the code on purpose and hand back what the tests missed.** This one worked. Gaps in the tests fell by 14%, measured on breaks the agent had not seen.
+- **Tell the agent to check edge cases.** Agents said they had checked 304. They had tested about 37.
+- **Add an AI check of the design.** All 149 requirements it flagged were repaired. The rest failed more often than with no check: 6.8% against 5.1%. No error margin is given.
+- **Add a second approver with the same checklist.** In a simulated contract check, it stopped none of the attacks the first one missed. A less agreeable second one helped. So did another company's model.
+- **Add more workers.** One worker caught none of 12 planted faults. Twenty did no better.
+- **Break the code on purpose and hand back what the tests missed.** This helped on 5 of 6 tasks. Gaps in the tests fell by 14%, on breaks the agent had not seen. The loop is [in the catalogue](../loops/04-verification-and-security.md#google-cloud-hand-back-surviving-mutants).
 
-These are small Python projects. The 14% comes from 6 tasks, and Google says it still has to be repeated on all 18 public ones.
+The code was self-contained Python. The 14% is from 6 tasks, and Google has yet to repeat it on all 18. It means better tests, not better code.
 
 ## The opposite problem: a check that is never green
 

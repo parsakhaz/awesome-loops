@@ -2,7 +2,7 @@
 
 > Adversarial review loops, formal TLA+ golden-path locks, 24/7 security scanners, autonomous red-teaming, and stabilitymaxxing.
 
-**44 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**45 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -50,6 +50,7 @@
 - [Baseten Cartographer: One Wrong Fact Takes Down Every Finding Built on It](#baseten-cartographer-attack-graph-swarm): Agents add small facts to one shared graph, each linked to the code that proves it. Severity is computed from the path, never asked of the agent.
 - [The Standard Is the To-Do List: Every Rule Gets a Verdict, and Every Yes Gets Attacked](#wiseowl-standard-as-inventory-refuted-verdicts): Turn a standard, contract or policy into one row per rule. An agent may close a row only with evidence, a second agent tries to overturn it, and you count how often it wins.
 - [Tau Ceti: The Proof Is Right, but Is It the Right Theorem?](#tau-ceti-human-roadmap-adversarial-ai-review): Lean checks that each proof is right. Eleven separate review agents then ask what Lean cannot: is this the right statement, can others build on it, is it in scope? One of them must try to show that it proves the wrong thing.
+- [Hand Back the Planted Bugs Your Tests Missed: Google Cloud's Repair Loop](#google-cloud-hand-back-surviving-mutants): Break the finished code on purpose. Give the agent the list of breaks its tests did not catch, and let it repair the tests, at most twice.
 
 ---
 
@@ -1211,5 +1212,31 @@ Stop when no row is open. Then run a second, independent check of the closed row
 - **Verifier / Stop Signal:** The Lean kernel, then every review angle, then the merge queue.
 - **Observed Outcome / Receipts:** A Lean maths library that AI agents have written and reviewed since June 2026, under roadmaps that people approve. The project lists Burnside's theorem, Caratheodory's extension theorem and Schur-Weyl duality. In a test on 16 merged pull requests, the new correctness checklist and a plain review each caught defects the other missed. No rate of missed errors is published, and only AI judges have scored the reviews. The project's own guide says 'nothing technical stops a member from rubber-stamping'.
 - **Primary Links:** [receipt 1](https://github.com/TauCetiProject/TauCeti) · [receipt 2](https://github.com/TauCetiProject/TauCetiReview) · [receipt 3](https://lean-lang.org/use-cases/tau-ceti)
+
+---
+
+<a id="google-cloud-hand-back-surviving-mutants"></a>
+## Hand Back the Planted Bugs Your Tests Missed: Google Cloud's Repair Loop
+
+*Break the finished code on purpose. Give the agent the list of breaks its tests did not catch, and let it repair the tests, at most twice.*
+
+- **Author / Source:** Google Cloud · [https://cloud.google.com/blog/topics/developers-practitioners/designing-better-loops-how-to-build-reliable-guardrails-for-multi-agent-coding](https://cloud.google.com/blog/topics/developers-practitioners/designing-better-loops-how-to-build-reliable-guardrails-for-multi-agent-coding)
+- **Evidence:** `vendor` (the only evidence comes from someone selling the product)
+- **Ambition:** `production` · **Runtimes:** `Any Agent` · **Discovery Channels:** `company-blog`
+
+```text
+[Our summary of the post and its technical report]
+
+1. Build from the spec and write your own tests. When they pass, you are not done.
+2. A tool makes many small breaks in the code, one at a time, and runs the tests on each. Every break the tests do not notice goes on a list.
+3. Take that list as your next task: write tests that catch these. Repeat at most twice.
+4. The result is judged on breaks you were never shown and on an answer key you have never seen. Both are kept where you cannot read them.
+5. From the rest of the study: no network, no fake parts in tests, no merge that breaks an old test.
+```
+
+- **Verifier / Stop Signal:** Breaks held back from the agent, and a hidden answer key.
+- **Observed Outcome / Receipts:** In a 720-run trial, the loop cut the gaps in the tests by 14%, measured on breaks the agent never saw. It helped on 5 of 6 tasks. This shows better tests, not better programs: the report does not say that more builds passed the hidden answer key. No error margin is given. Google ran it and sells one of the agents.
+- **Worth knowing:** What it costs on a real project: one team ran it every night on a repo written mostly by agents, with over 90% of the code covered by tests. 566 breaks got past those tests at first, and 110 after the agents' repairs. In the Go part, that took 11,938 lines of code, only 16 of them in the product itself, and turned up one real bug. A run takes about 85 minutes, so the team keeps it out of pull requests ([post](https://varoa.net/2026/12/07/are-your-tests-slop.html), December 7, 2026, self-reported).
+- **Primary Links:** [receipt 1](https://cloud.google.com/blog/topics/developers-practitioners/designing-better-loops-how-to-build-reliable-guardrails-for-multi-agent-coding) · [receipt 2](https://github.com/GoogleCloudLabs/swarm-coordinator/tree/main/docs/technical-report) · [receipt 3](https://arxiv.org/abs/2607.23002)
 
 ---
