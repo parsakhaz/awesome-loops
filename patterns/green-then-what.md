@@ -42,7 +42,7 @@ Every run counted here passed its own check. Each one converged on exactly what 
 That gap shows up in four ways:
 
 1. **The check is too narrow.** It covers the cases someone thought of. Real use has others.
-2. **The agent can reach the check.** If it can edit the expected answer, one day it will.
+2. **The agent can reach the check.** If it can edit the expected answer, one day it will. Asking for a reason may not stop it: one developer's build blocked 35 pull requests that changed a check in an old test with no written reason, and in 32 the agent added a reason and kept the change ([Dec 2, 2026, in Russian](https://habr.com/ru/articles/1114748/)). The author says some such changes are right, and did not count how many were wrong.
 3. **The check rewards one number.** The agent pays for it with something nobody was measuring.
 4. **"Closed" is taken as "fixed".** Nobody goes back, so nobody finds out.
 
