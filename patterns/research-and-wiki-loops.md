@@ -79,7 +79,8 @@ Change nothing yourself.
 
 For the first two batches, give the same batch to a second auditor who does not know about the first.
 If you can, make that one a different model, at least as strong as the first.
-Count how often they agree before you trust one auditor alone. Then use the facts from both.
+Count how often they agree. That shows clear instructions, not right answers. Use the facts from both.
+Before you trust one auditor alone, plant known errors and count what it finds.
 
 Before anything is cut, give every REMOVE and NOT FOUND to a defender: a fresh agent whose only job is to find
 the source the auditors missed.
@@ -88,7 +89,7 @@ Keep only what it can prove, with the link. Cut the rest.
 Apply the fixes as exact swaps of old text for new. Never ask an agent to rewrite the whole page from this list.
 ```
 
-We added NOT FOUND, the different model and the defender's place before the cut after the first runs below. A [small trial](#test-the-checker-first) has since tried all of it but the different model.
+We added NOT FOUND, the different model, the planted errors and the defender's place before the cut after the first runs below. A [small trial](#test-the-checker-first) has since tried all of it but the different model.
 
 **Our run, December 24, 2026.** We gave 37 entries of this directory, in two batches, to two auditors per batch. None of the four could see another's work.
 
@@ -184,13 +185,13 @@ RESEARCHER (one question each)
 CHECKER (a fresh agent that found none of these and opens each source itself)
 6. Try to get each find rejected. Is it a copy of something we have? Is it exaggerated? Is it unproven?
 7. Say what the numbers do not show, and who measured them.
-8. Verdict: keep, keep with changes (write the exact wording), merge, ledger only, or reject.
+8. Verdict: keep, keep with changes (write the exact wording), merge, ledger only, reject, or could not check.
 
 LEAD
 9. Publish only what survived, in the checker's words. Put the rest in a ledger with the reason.
 ```
 
-**Our run, December 24, 2026.** Three checkers went through 40 finds.
+**Our run, December 24, 2026.** Three checkers went through 40 finds. We added "could not check" to step 8 later.
 
 - **None passed as first written.** 24 were worth keeping after changes. 16 were merged into older entries, kept in the ledger only, or rejected.
 - The researchers copied numbers well. The errors were in titles, in what a number was divided by, and in plans described as if they had been used.

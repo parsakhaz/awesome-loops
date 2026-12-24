@@ -64,7 +64,7 @@ Anthropic, Ekamyth and Codens sell agent or review tools. Zylos makes a free one
 
 ## What to tell the reviewer
 
-**Give facts, not a verdict:** the task, the rules, all changed files, full test output, and what was skipped or unfinished. Leave out "it works", your reasons and praise.
+**Give facts, not a verdict:** the task, the rules, all changed files, full test output, and what was skipped or unfinished. Leave out "it works" and praise. Hold your reasons back until the verdict is written.
 
 [A phone-agent test, Oct 2026](https://arxiv.org/html/2610.29609v1): a judge that also read the agent's report caught 23% of 180 false success claims, 49% without it. The paper's stronger comparison: 42% against 49%. A second model gained 8 points in the first comparison and none in the stronger one. False alarms rose (our sum). With [video clips](../loops/04-verification-and-security.md#riken-video-judge-sees-frames-only), the log misled a small judge far more.
 
@@ -86,6 +86,7 @@ Task: <TASK>. Test command: <COMMAND>. Money limit: <LIMIT>. Risky code (securit
 Before review: keep the change under about 500 lines, or split it. Get the tests to pass first. That is not a review round:
 keep going while each try turns more tests green and breaks none. After two tries with no gain, stop and ask me.
 Round 1: a fresh reviewer that can run the code reads every changed file and reports everything at once.
+Give it the facts and the list of skipped checks first, and your notes only after its verdict.
 Each finding needs a failing case or the written rule it breaks. Fix what is proven, everywhere it occurs. Run the tests.
 Round 2: the reviewer reads your fixes and every place that calls a function you changed. Hand over that list. No repeats.
 Round 3: only if round 2 proved a serious bug, or the code is risky. Look at something no round has read yet.
@@ -111,4 +112,4 @@ Line 1 is close to a sentence tested on Sonnet 5.5 and Opus 5.5 ([TPR-Bench, Dec
 
 - How many real bugs a cap of two or three lets through. After six rounds on three heavy branches, ZenBusiness still counted 15 real defects. Some came from later commits, but six were in code the loop had read six times.
 - What each real find costs in round 1, 2 and 3. Ekamyth says it is measuring the cost of each round next.
-- **Our first draft was wrong in its first line.** It said "Plan for two", and that later rounds with a real test were "not tested". A second reader found them in the same paper: eight rounds, up to 100%.
+- **Our first draft was wrong in its first line.** It said "Plan for two", and that later rounds with a real test were "not tested". A second reader found them in the same paper: seven fixes, up to 100%.

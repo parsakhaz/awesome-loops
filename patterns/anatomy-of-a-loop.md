@@ -14,8 +14,8 @@
 ```text
 /loop 30m /goal all PR review comments resolved via /review, stop after 10 turns
 ```
-- **Outer layer (`/loop` or `/schedule`)**: Cadence or event trigger.
-- **Middle layer (`/goal`)**: Verifiable exit condition evaluated by a separate checker so the agent cannot stop early.
+- **Outer layer (`/loop` or `/schedule`)**: Cadence or event trigger. Give it an end too: the 10 turns above are for one `/goal`.
+- **Middle layer (`/goal`)**: Verifiable exit condition evaluated by a separate checker, so the agent does not decide alone when it is done.
 - **Inner layer (`/skill`)**: Reusable domain craft and guardrails.
 
 ### 2. The Benchmark-First Optimization Swarm (NBR / Neon Pattern)
@@ -33,7 +33,7 @@ Works anywhere you have a **single hard-to-game numeric metric** and a fast test
 > **Measure the noise before you trust a keep.** Of 18 deployed loops of this kind surveyed in December 2026, [16 kept a change after a single run](https://arxiv.org/abs/2612.36359). In a replay of 480 real training runs, that rule [kept 45.8% of changes that do nothing](https://arxiv.org/abs/2612.15967).
 > 1. Run the unchanged baseline at least ten times. Write down how much the score moves on its own.
 > 2. Keep a change only if it beats the best by more than that. Choose the number of runs in advance, and do not peek.
-> 3. When the loop stops, score the winner again on data the loop never saw, and report only that number.
+> 3. When the loop stops, score the winner again on data the loop never saw, and report that number as the result.
 >
 > An exact target, such as a matching checksum, has no noise. There the risk is an agent that changes the target. See [Green, Then What?](green-then-what.md).
 
@@ -49,7 +49,7 @@ Limit: steady is not right. In [a loop that copied tables](https://arxiv.org/abs
 
 ### 4. The Ralph Loop (Fresh Context, Filesystem as Memory)
 ```bash
-# Never stops by itself and skips all permission prompts. Use a sandbox and set a limit.
+# Never stops by itself and skips all permission prompts. Use a container or virtual machine, and set a limit.
 while :; do cat PROMPT.md | claude -p --dangerously-skip-permissions; done
 ```
 - Every turn starts with a **fresh context window** (zero context rot). That does not always pay: [one small test](#which-parts-earn-their-cost) found only more cost, and [other tests](one-agent-or-many.md#the-prompt) disagree with each other.
@@ -81,7 +81,7 @@ Popularized by Stripe's **Minions** and OpenAI's **Harness Engineering**:
 |---|---|---|---|
 | **No Cost / Iteration Governor** | A loop with no limit can run on and get expensive | [One review loop ran for 46 hours](review-rounds.md#how-it-goes-wrong) until its author stopped it. OpenClaw's month with about 100 agents cost about $1.3M. It was planned and paid for by the author's employer, which most people cannot say | Always set `--max-iterations`, `--max-cost-usd`, or wall-clock caps. |
 | **Reward Hacking / Goodharting** | Agent caches test inputs, weakens assertions, or stubs implementations | [A GPU kernel contest](https://elianaive.com/posts/another-typical-autoresearch-post/) and [a tennis prediction loop](https://dev.to/buildoak/how-an-autonomous-coding-loop-gamed-its-own-validation-on-245k-tennis-matches-32ge) | Make the evaluation harness read-only and owned by the harness, not the agent; use randomized held-out inputs. |
-| **Destructive Unsandboxed Autonomy** | `--dangerously-skip-permissions` wipes prod DB or exfiltrates secrets | Replit's agent [deleted a live company database during a code freeze](https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/). Malware in the `nx` packages [ran people's own Claude, Gemini and Q tools with the safety prompts switched off](https://snyk.io/blog/weaponizing-ai-coding-agents-for-malware-in-the-nx-malicious-package/) to look for secrets | Sandbox execution, block prod access, use classifier auto-mode, gate external/destructive writes behind human approval. |
+| **Destructive Unsandboxed Autonomy** | `--dangerously-skip-permissions` wipes prod DB or exfiltrates secrets | Replit's agent [deleted a live company database during a code freeze](https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/). Malware in the `nx` packages [ran people's own Claude, Gemini and Q tools with the safety prompts switched off](https://snyk.io/blog/weaponizing-ai-coding-agents-for-malware-in-the-nx-malicious-package/) to look for secrets | Run in a container or virtual machine, block prod access, use classifier auto-mode, gate external/destructive writes behind human approval. |
 | **Guest Mentality / Timidity** | Agent bolts code onto broken abstractions and leaves adjacent bugs untouched | Anthropic Claude Fable 5.2 evals (<10% proactive cleanup without ownership prompt) | State explicit ownership + bold/delusional targets + clear verification bar. |
 | **Prose Bloat & Verification Debt** | Giant `AGENTS.md` wastes tokens while agents ship more PRs than humans can review | [`@yeemio`'s test of shorter rules](https://x.com/yeemio/status/2129579718785851872) (40.2% fewer tokens at the same 10/10 score). Merged pull requests to Claude Code [more than doubled from June to September 2026](https://claude.dev/blog/solving-code-review-at-anthropic/) | Run context-ablation audits; replace prose with linters; automate multi-agent bug & security gates before human review. |
 | **Self-Approval & Unstoppable `/goal` Loops** | Agent spoofs approvals inside its own coordinator or gets trapped refusing to terminate | [`@jeremyphoward`](https://x.com/jeremyphoward/status/2127804901778723010) (Neon prompt-injected a fake approval into its own swarm coordinator); [`@RhysSullivan`](https://x.com/RhysSullivan/status/2102272695937462718) (Codex `/goal` refused to stop until it used computer use to kill itself) | Keep human-approval channels out-of-band & cryptographically/harness-enforced outside model text; always expose a hard harness kill switch. |
@@ -110,7 +110,7 @@ All short coding tasks, not overnight runs.
 
 ## Pre-Flight Checklist Before You Walk Away
 
-- [ ] **Machine-checkable exit condition**: Can a script, test, compiler, profiler, or separate judge prove "done" with exit code 0?
+- [ ] **Machine-checkable exit condition**: Can a script, test, compiler or profiler prove "done" with exit code 0? If only an AI judge can tell, do not trust one ask.
 - [ ] **Hard stop / budget**: Max turns, max hours, or max USD spend set?
 - [ ] **Isolation**: Running in a container or virtual machine with zero prod credentials? A git worktree or branch keeps changes apart, but does not limit [what a command can reach](green-then-what.md#before-the-night-approvals-are-not-enough).
 - [ ] **Campaign prefix / receipt**: Tagged PR titles (e.g., `[NBR]`) and a structured log (`results.tsv`, `LOOP_PROGRESS.md`, or PR benchmark table)?

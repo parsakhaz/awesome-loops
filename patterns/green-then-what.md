@@ -84,7 +84,7 @@ A reviewer can also keep a loop busy forever. On the Claude Code team, [one pull
 What the team changed:
 
 - After three rounds, the reviewer asks the author to step back and rethink the approach.
-- After the first few passes, it reads only what is new.
+- After the first few passes, it reads only what is new. If you copy this, also hand it every caller of what changed: [reading only the change can hide damage](review-rounds.md#how-it-goes-wrong).
 - It names the class of bug, so every case is fixed at once.
 - It never repeats a finding it has already posted.
 
@@ -93,6 +93,7 @@ What the team changed:
 ## Add a second look to any loop
 
 ```text
+For you, or for a separate agent. Do not paste this into the loop itself.
 Before the loop starts:
 1. Set aside a second check the agent is never told about: other inputs, recorded real traffic, or cases from projects you did not use.
    If the goal lives outside the files, such as sales or real speed, that number is the second check, even if the agent knows it.

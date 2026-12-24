@@ -97,7 +97,7 @@ In this directory, 29 entries give a cost in dollars for a run or a result, from
 ## Rules for a Run You Will Not Watch
 
 - **Read first, then write your own.** Treat every shared prompt, skill and repository as untrusted text. Read all of it, take the idea, and write a version for your own project. Do not paste "send this to your agent" posts or install a skill you have not read: either can carry instructions meant for your agent.
-- **Write down what it may not touch**: deploys, sign-in, billing, production data, other people's branches.
+- **Write down what it may not touch, and block it too**: deploys, sign-in, billing, production data, other people's branches. A limit that is only in the chat [can be lost](../patterns/green-then-what.md#before-the-night-approvals-are-not-enough).
 - **Give it a way to say no.** "Original can win", "no tasks are safe tonight" and "zero discoveries" are valid results.
 - **Expect pauses.** A run stopped by a limit may continue much later. Log each finished step to disk, and recheck times, branches and approvals before continuing.
 - **Limit reviews by reading time.** Ten branches nobody reads are waste. Ask for one page with evidence.
@@ -141,7 +141,7 @@ Changed files, last check, work done, failures, doubts and next step were tested
 
 **After the reset:** look for work done twice. One user counted 449 helpers cut off, 438 redone ([about Sep 26, 2026](https://news.ycombinator.com/item?id=49831324); they sell a $29 fix).
 
-**Not tested:** four searches found no test of this setup, or of resuming helpers after a real limit. Closest: three open models took over coding runs that one of them had started. With notes they solved 1 to 11 points more than with code alone, but only one of the three gained beyond chance ([Aug 30, 2026](https://arxiv.org/html/2606.02875)). The full log gave 6 to 15 points. For two models that was only just beyond chance.
+**Not tested:** four searches found no test of this setup, or of resuming helpers after a real limit. Closest: the study above. One model (Qwen) started every run, and three took over: Qwen itself, Gemma and Devstral. With notes they solved 1 to 11 points more than with code alone, but only Devstral gained beyond chance ([Aug 30, 2026](https://arxiv.org/html/2606.02875)). The full log gave 6 to 15 points. For two models that was only just beyond chance.
 
 ## What People Are Pointing Opus 5.6 At
 
