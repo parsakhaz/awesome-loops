@@ -202,7 +202,7 @@ while :; do cat PROMPT.md | claude -p --dangerously-skip-permissions; done
 When all specs pass, output <promise>COMPLETE</promise>.
 ```
 
-- **Verifier / Stop Signal:** Deterministic test/typecheck/lint backpressure + dual exit signal (`<promise>COMPLETE</promise>` + max iterations).
+- **Verifier / Stop Signal:** Tests, type checks and lint on every turn. The plugin stops at `<promise>COMPLETE</promise>` or at its `--max-iterations` limit. The bash line reads neither and runs until you stop it, so add a limit of your own. It also skips all permission checks: run it only in a container or virtual machine with nothing in reach that you cannot restore.
 - **Observed Outcome / Receipts:** Huntley says a Claude loop built the CURSED language in 3 months, with parts unfinished. RepoMirror made 6 ports overnight (about 1,100 commits, under $800) and had to steer some to a working state.
 - **Worth knowing:** One test by NVIDIA and others ran five GPU tasks for 24 hours each: fresh sessions reached 3.53 times the baseline, one long session 3.38, and the built-in /goal 3.10. One model, one run each, so the first gap is small ([paper](https://arxiv.org/abs/2612.38337)).
 - **Primary Links:** [receipt 1](https://ghuntley.com/ralph/) · [receipt 2](https://ghuntley.com/cursed/) · [receipt 3](https://github.com/repomirrorhq/repomirror/blob/main/repomirror.md) · [receipt 4](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/ralph-loop)
