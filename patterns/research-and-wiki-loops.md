@@ -18,7 +18,7 @@ Every row was read in its source by one agent and checked again by a second read
 | Three long research reports, graded sentence by sentence | Data analysis was right 85.5% of the time. Sentences that joined findings together were right 57.9% of the time | [arXiv 2511.02824](https://arxiv.org/abs/2511.02824) |
 | The same texts given to five different checkers | The share called unsupported ran from about 3% to about 18%, depending only on the checker | [arXiv 2607.20527](https://arxiv.org/abs/2607.20527) |
 | A model editing one document again and again, with no checks between | Three leading models damaged about 25% of the content on average by the end | [arXiv 2604.15597](https://arxiv.org/abs/2604.15597) |
-| Wikis built by a model with no test | 55.1% of test questions got the lowest score. After repair rounds, 24.8% | [arXiv 2605.07068](https://arxiv.org/abs/2605.07068) |
+| Wikis built by a model with no test | 55.1% of test questions got the lowest score, with a small model (Llama 3.1 8B) answering. After repair rounds, 24.8% | [arXiv 2605.07068](https://arxiv.org/abs/2605.07068) |
 | One person's first search for contradictions in their wiki | 20,647 flagged, 99.7% false. Most were the same thing at different dates | [Fex Beck, April 2026](https://dev.to/fex_beck_27bfd4dccd05f062/i-accidentally-built-karpathys-llm-wiki-with-5420-memories-6-ai-agents-and-a-self-healing-263o) |
 | A 490-page wiki after three months | One price table sat on 4 pages, and about 30 pages were out of date in spite of a 90-day warning. The author sells consulting | [webvise, July 2026](https://www.webvise.io/en/blog/llm-wiki-3-month-report) |
 

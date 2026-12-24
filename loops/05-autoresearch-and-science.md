@@ -51,7 +51,7 @@
 - [Give It a Score, Not Steps: The One-Hour Chess Engine That Trained Its Own Neural Network](#anthropic-score-not-steps-chess-engine): State the goal, the deadline and how it will be scored, then say nothing about method. The model built a basic engine, played it against itself, and trained a network nobody asked for.
 - [The Experiment That Refused to Run: Pre-Set Gates and a Publishable No (Flyjack Fly-Brain Model)](#flyjack-gated-experiment-refusal): Write the tests your experiment must pass to mean anything before you run it. When the gates fail, the loop's product is an explanation of why, and not a misleading result.
 - [The Wiki That Proofreads Its Own Sources](#oliveira-llm-wiki-cross-post-error-hunt): Feed a wiki one post per fresh agent, make it note every problem and clash, then let a third model that took no part check each note against the posts.
-- [Ask the Wiki One Question per Source, and Pin the Facts It Lost](#wicer-probe-the-wiki-for-lost-facts): A wiki built by a model forgets most of what it read. Probe it, find the lost facts, mark them as must-keep, and rebuild.
+- [Ask the Wiki One Question per Source, and Pin the Facts It Lost](#wicer-probe-the-wiki-for-lost-facts): A wiki built by a model can lose much of what it read. Probe it, find the lost facts, mark them as must-keep, and rebuild.
 - [Two Test Suites That Pull in Opposite Directions](#pinterest-required-and-skip-suites): For each rule you add to a prompt, test the chats that need it and the chats that must not trigger it.
 - [Run the Test That Must Find Nothing First, and Do Not Trust One Sceptic](#meta-aegis-null-control-and-wrong-sceptic): Prove your method stays quiet on the full-strength target. Then set a different model to break your claims, and check the sceptic too.
 - [Hill-Climb a Real Quantum Computer, Then Replay the Winner 450,000 Times](#gauthier-quantum-magic-square-autoresearch): Run several variants side by side in each paid job, keep the best, and never quote the lucky short run.
@@ -1239,7 +1239,7 @@ Write a suspected contradiction on a line that starts with "> Maintainer note:".
 <a id="wicer-probe-the-wiki-for-lost-facts"></a>
 ## Ask the Wiki One Question per Source, and Pin the Facts It Lost
 
-*A wiki built by a model forgets most of what it read. Probe it, find the lost facts, mark them as must-keep, and rebuild.*
+*A wiki built by a model can lose much of what it read. Probe it, find the lost facts, mark them as must-keep, and rebuild.*
 
 - **Author / Source:** Juan M. Huerta (Zinnia) · [https://arxiv.org/abs/2605.07068](https://arxiv.org/abs/2605.07068)
 - **Evidence:** `measured` (the method and data are public)
@@ -1249,16 +1249,16 @@ Write a suspected contradiction on a line that starts with "> Maintainer note:".
 [Reconstructed from Algorithm 1 in the paper. The last step is our addition.]
 
 1. Build the wiki from the sources.
-2. Write one probe question per source.
+2. Pick one probe question per source. (The paper took them from a ready-made question set.)
 3. Answer each probe from the wiki only. Score it 1 to 5.
 4. For each score of 1, go back to the source and extract the lost facts.
-5. Rebuild with those facts marked "must keep".
-6. Stop when no probe scores 1, or when a round improves less than 10%.
+5. Rebuild with those facts, and the ones from earlier rounds, marked "must keep".
+6. Stop when no probe scores 1, when a round improves less than 10%, or at your limit on rounds. Keep the best wiki, because a rebuild can lose other facts.
 [Ours] Keep a second set of questions that the builder never sees. Report that score, not the first one. You have read the sources, so let a fresh agent that sees only the wiki answer both sets. After the last round, let another fresh agent write the second set from the sources and score the answers to it.
 ```
 
 - **Verifier / Stop Signal:** Probe questions answered from the wiki alone. Add a hidden set, because the paper scores on the same questions that drove the repairs.
-- **Observed Outcome / Receipts:** On 17 synthetic topics of 80 documents, wikis built blind scored 1 out of 5 on 55.1% of probe questions. With the best of one or two repair rounds this fell to 24.8%, and the mean score rose from 2.17 to 3.18. Pinning random passages gained only 0.16. The same model wrote and judged the wikis, and plain retrieval (3.64) or giving the model all raw documents (3.47) still did better. About 50 minutes and $1 to $2 per topic per round (May 2026).
+- **Observed Outcome / Receipts:** On 17 synthetic topics of 80 documents, wikis built blind scored 1 out of 5 on 55.1% of probe questions. With the best of one or two repair rounds this fell to 24.8%, and the mean score rose from 2.17 to 3.18. One topic did not improve. Pinning random passages gained only 0.16. The same model wrote and judged the wikis; a person also rated 100 of the answers, and 99 were within one point. A small local model, Llama 3.1 8B, answered the questions, and the author says the results are specific to it. On average, plain retrieval (3.64) or giving the model all raw documents (3.47) still did better. About 50 minutes and $1 to $2 in API fees per topic per round, without the local computer that ran the answers (May 2026).
 - **Worth knowing:** A warehouse software team at Woowa Brothers (Korea) did something close with 107 real questions from its help channel: one agent answered from the team's own set of knowledge documents alone, and another compared the answers with what the developers had said at the time. After four rounds of filling gaps, useful answers rose from 55 to 84, but confident wrong ones only fell from 10 to 7 (our sum), on the same 107 questions each time, graded by an AI, and "useful" includes answers that do not settle the cause but rightly say what to check and whom to ask ([post in Korean](https://techblog.woowahan.com/28663/), November 30, 2026, self-reported).
 - **Primary Links:** [receipt 1](https://arxiv.org/html/2605.07068v1)
 

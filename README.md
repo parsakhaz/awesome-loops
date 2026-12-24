@@ -50,7 +50,7 @@ New to the directory? These five are easy to understand and useful on most codeb
 | [**Plant Bugs First**](loops/04-verification-and-security.md#ox-sqlite-qa-plant-bugs-first-hunter) | 5.9 million matching results found no bug. Then 129 planted bugs showed where the tests were blind | 16 planted bugs still got through |
 | [**Turn Old Mistakes Into a Test, Then Delete Text**](loops/03-architecture-and-purges.md#t3code-mistakes-become-a-test-then-cut-text) | On 85 cases from real mistakes, right answers went from 66 to 84, with 63% less tool text | Users found a bug the test missed |
 | [**Karpathy's Autoresearch**](loops/05-autoresearch-and-science.md#karpathy-autoresearch-loop) | About 700 tries in 2 days, about 20 kept, training 11% faster | It needs one exact score that you trust |
-| [**One Label In, One Merge Request Out**](loops/06-shipping-and-ci-loops.md#liberec-issue-to-merge-honest-ledger) | 91 agent requests, 81 merged, 55 with no human commit | At least 6 merged ones had defects. The monitoring switched itself off after 21 days and nobody noticed |
+| [**One Label In, One Merge Request Out**](loops/06-shipping-and-ci-loops.md#liberec-issue-to-merge-honest-ledger) | 91 agent requests, 81 merged, 55 with no human commit | At least 6 merged ones had defects. The nightly data collection stopped after 21 days, and nobody noticed for weeks |
 
 ---
 

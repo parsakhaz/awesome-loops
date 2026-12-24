@@ -675,7 +675,7 @@ FINAL ROUND: Here are your test results and the review feedback. One last pass.
 
 - **Author / Source:** Ming Chen, Chengrui Gao, Rong-Xi Tan and others (Nanjing University and Huawei Noah's Ark Lab) · [https://arxiv.org/abs/2612.35488](https://arxiv.org/abs/2612.35488)
 - **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
-- **Ambition:** `delusional` · **Runtimes:** `Autonomous Harness` · **Discovery Channels:** `papers`
+- **Ambition:** `delusional` · **Runtimes:** `Codex` · **Discovery Channels:** `papers`
 
 ```text
 [Reconstructed from section 3.2 and appendix B; the paper has the full prompts. The last line is ours]
@@ -684,12 +684,13 @@ You are in a container with no network, a compiler and the chip's input files. T
 Write one. Each time, submit the layout and netlist to the referee outside the container.
 The referee runs commercial checks you cannot reach: rule violations, two equivalence checks, timing and power. It returns a report.
 Fix the tool, not the layout, and submit again until time is up.
-Full score needs zero violations, both equivalence checks passed, and a win on all five measures.
+You also get the commercial flow's scores for the same chip. Those are the numbers to beat.
+Full score needs zero violations, both equivalence checks passed, and a win over the commercial flow on all five measures.
 [Ours] A person sets up the container, the referee and the time limit. If one of them is missing, ask for it before you start. Do not build your own referee.
 ```
 
-- **Verifier / Stop Signal:** Commercial sign-off outside the container, plus a fixed time budget.
-- **Observed Outcome / Receipts:** On seven RISC-V designs at two sizes, the best submission beat OpenROAD and one commercial flow on all five measures in all 14 cases. Setup timing was met in 12 of 14, against 10 for the commercial flow. A separate repair stage after the time budget removed the last electrical violations. In a rerun of the ISPD 2026 contest, one tool written in 8 hours beat the winner's published scores on all 12 designs, four of them never shown to the agent. The tool was fitted to each chip, we found no public code, and nobody outside has repeated it (preprint, December 2026).
+- **Verifier / Stop Signal:** Commercial chip tools outside the container, run under one typical condition, plus a fixed time budget: 24 hours per design at 45 nm and 8 hours at 7 nm.
+- **Observed Outcome / Receipts:** GPT-6.3-Astra, run in Codex, had 24 hours per design at 45 nm and 8 hours at 7 nm. On seven RISC-V designs at these two sizes, the best submission beat OpenROAD and one commercial flow, which the paper does not name, on all five measures in all 14 cases. Setup timing was met in 12 of 14, against 10 for the commercial flow. A separate repair stage after the time budget removed the last electrical violations. Five open-weight models got no legal layout from scratch in the time allowed. For 3D stacked chips the authors say models are "not yet strong enough" on their own. On the ISPD 2026 contest designs, scored by the contest's rules, one tool written in 8 hours beat the winner's published scores on all 12 designs. Four of them were never shown to the agent; for the other eight it was given the winner's scores. The tool was fitted to each chip, we found no public code, and nobody outside has repeated it (preprint, December 2026).
 - **Primary Links:** [receipt 1](https://arxiv.org/html/2612.35488v1)
 
 ---

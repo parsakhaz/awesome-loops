@@ -1226,7 +1226,7 @@ For each failing end-to-end test:
 [Reconstructed from the paper. The last line is ours]
 
 A person adds one label to an issue: ready for development.
-Each night, take the labelled issues.
+Each night, take the labelled issues. Split one that is too large into smaller issues, in the order they depend on each other. If one is unclear, ask about it and do not attempt it.
 [The authors' fix, not yet in place during the study: first check that the issue is still open, that no merged work already did it, and that what it depends on is in. This would have stopped 9 of the 10 closed requests.]
 One agent writes on a branch. Then review, tests and docs run side by side.
 If a check fails, the agent may repair it. After two agent commits in a row, stop, mark it stuck, and call a person.
@@ -1234,8 +1234,8 @@ If a check fails, the agent may repair it. After two agent commits in a row, sto
 [Ours] Repair the code, not the check. Open one merge request per issue. A person merges it.
 ```
 
-- **Verifier / Stop Signal:** CI plus a cap of two repair commits. Three quarters of the requests marked stuck did need a human commit, against one in eight of the rest.
-- **Observed Outcome / Receipts:** 91 agent requests over a 151-day window (agents wrote code for about three months of it): 81 merged, 10 closed. 55 of the 81 needed no human commit. At least 6 merged requests carried defects, from 3 causes. The monitoring switched itself off after 21 days and nobody noticed. One small repository; the data is public.
+- **Verifier / Stop Signal:** CI plus a cap of two repair commits. Three quarters of the merged requests marked stuck did need a human commit (19 of 25), against one in eight of the rest. In 12 of those 19 the person's commit came after the mark. In the others a person had already stepped in.
+- **Observed Outcome / Receipts:** 91 agent requests over a 151-day window (agents wrote code for about three months of it): 81 merged, 10 closed. 55 of the 81 needed no human commit. At least 6 merged requests carried defects, from 3 causes. In the two periods where bills and agent requests overlap, a merged request cost $7.54 and $9.18 in API fees, with review, tests and docs but without people's time. Writing the code was 31% of what the agent requests cost. The nightly data collection was silently switched off after 21 days, and nobody noticed for weeks. One repository and one team. Two of the authors built the pipeline they measure, and an author judged the defects. The data is public.
 - **Primary Links:** [receipt 1](https://arxiv.org/abs/2612.01448) · [receipt 2](https://gitlab.com/heytul/paper-agents)
 
 ---
