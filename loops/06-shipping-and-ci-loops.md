@@ -49,7 +49,7 @@
 - [PostHog Self-Driving: Scouts With Memory, a Ranked Inbox, and Sandboxed PRs](#posthog-self-driving-product-scouts-pr-loop): Send small scheduled scouts through errors, session replays and support tickets, make them prove a user was really blocked, then rank the evidence in one inbox and open sandboxed PRs for a person to merge.
 - [Tool-Result Token-Budget Countdown (`tokens remaining: X`): Long-Horizon Pacing Harness Injection (+16.8pp on ProgramBench)](#opus-5-6-token-budget-countdown-harness-loop): Append `tokens remaining: X` to every tool result, so the model can pace its exploring, checking and handoff before it runs out of room.
 - [Night Shift With a Taste File: 19 Reviewed Changes, One Moonshot, and a Thumbs-Up Page by Morning](#bogoch-night-shift-taste-memory): Wake up to one branch and one page of before and after screenshots. Your thumbs up or down is saved to a taste file, so the next night starts from what you liked.
-- [The Fix Is Not Done Until the Maths Says So: Flaky Test Repair With a Computed Pass Count](#eon-statistically-confirmed-test-repair): Work out from the old failure rate how many passes would prove the fix. Then wait for them.
+- [The Fix Is Not Done Until the Maths Says So: Flaky Test Repair With a Computed Pass Count](#eon-statistically-confirmed-test-repair): Work out from the old failure rate how many passes would confirm the fix. Then wait for them.
 - [One Label In, One Merge Request Out, and a Full Account of What the Numbers Hide](#liberec-issue-to-merge-honest-ledger): A nightly pipeline on plain CI. Two repair tries, then it asks for a person. The authors publish every closed request and why.
 - [The One-Second Quote Check for a Wiki That an Agent Writes](#fontoura-llm-wiki-quote-drift-check): The agent writes the wiki. A small script then looks for every quoted passage in the transcript and fails the build when one is missing.
 - [Hugging Face PyBot: Up to 1,000 Agents, One Merge Rule, One Exam They Never Hear Of](#huggingface-pybot-1000-agent-beat-main-secret-eval): Open a pull request only if the bot wins more chats than main. Another agent reruns the comparison. The operators keep one exam that the agents never hear of.
@@ -1189,7 +1189,7 @@ Stop at the end time, when I say stop, or when the backlog is empty.
 <a id="eon-statistically-confirmed-test-repair"></a>
 ## The Fix Is Not Done Until the Maths Says So: Flaky Test Repair With a Computed Pass Count
 
-*Work out from the old failure rate how many passes would prove the fix. Then wait for them.*
+*Work out from the old failure rate how many passes would confirm the fix. Then wait for them.*
 
 - **Author / Source:** Moshe Atlow, Benjamin Gruenbaum, Or Itzahary, Chemi Atlow and Assaf Natanzon (Eon) · [https://arxiv.org/abs/2612.14604](https://arxiv.org/abs/2612.14604)
 - **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
@@ -1207,8 +1207,8 @@ For each failing end-to-end test:
 6. If the same fingerprint comes back at any time, even after the fix was confirmed, the fix has failed. Reopen it and tell the next attempt what was tried.
 ```
 
-- **Verifier / Stop Signal:** The computed pass count. A test that failed half the time needs 5 clean runs, 1 in 10 needs 29, 1 in 20 needs 59, 1 in 76 needs 227.
-- **Observed Outcome / Receipts:** Two months in Eon's own CI (August to October 2026): 552 attempts, 280 pull requests, 186 merged. Of the 172 merged fixes with a clear result, 154 held and 18 failed again. Repair cost $20.96 per merged pull request. Engineers' own fixes held more often: all 61 that could be decided. The data is private.
+- **Verifier / Stop Signal:** The computed pass count. A test that failed half the time needs 5 clean runs, 1 in 10 needs 29, 1 in 20 needs 59, 1 in 76 needs 227. It can still be wrong: the old error came back later for 9 of the 224 fixes that had reached their count.
+- **Observed Outcome / Receipts:** Two months in Eon's own CI (August to October 2026): 552 attempts, 280 pull requests, 186 merged. Of the 172 merged fixes with a clear result, 154 held and 18 failed again. Another 48 still needed more runs. Repair cost $20.96 per merged pull request. Diagnosis and repair together cost $62.70 per confirmed fix. Engineers' own fixes held more often: all 61 that could be decided. But engineers wrote only 8 pull requests, most of them to replace one of the agent's. The data is private.
 - **Primary Links:** [receipt 1](https://arxiv.org/html/2612.14604v1)
 
 ---

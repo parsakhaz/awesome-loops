@@ -5530,7 +5530,7 @@ Claim only what the gates allow. A result about the model is not a result about 
     {
         "id": "eon-statistically-confirmed-test-repair",
         "title": "The Fix Is Not Done Until the Maths Says So: Flaky Test Repair With a Computed Pass Count",
-        "tagline": "Work out from the old failure rate how many passes would prove the fix. Then wait for them.",
+        "tagline": "Work out from the old failure rate how many passes would confirm the fix. Then wait for them.",
         "category": "06-shipping-and-ci-loops",
         "ambition": "production",
         "evidence": "reported",
@@ -5547,8 +5547,8 @@ For each failing end-to-end test:
 4. A person reviews and merges.
 5. Let p be the share of runs that failed with this error, from its first appearance to the merge. Ignore the merge day. The fix is confirmed after n passes without a retry, where (1 - p)^n is at most 5% and n is at least 3. The passes need not be in a row: a run that fails with a different error counts neither way.
 6. If the same fingerprint comes back at any time, even after the fix was confirmed, the fix has failed. Reopen it and tell the next attempt what was tried.""",
-        "verifier": "The computed pass count. A test that failed half the time needs 5 clean runs, 1 in 10 needs 29, 1 in 20 needs 59, 1 in 76 needs 227.",
-        "outcome": "Two months in Eon's own CI (August to October 2026): 552 attempts, 280 pull requests, 186 merged. Of the 172 merged fixes with a clear result, 154 held and 18 failed again. Repair cost $20.96 per merged pull request. Engineers' own fixes held more often: all 61 that could be decided. The data is private.",
+        "verifier": "The computed pass count. A test that failed half the time needs 5 clean runs, 1 in 10 needs 29, 1 in 20 needs 59, 1 in 76 needs 227. It can still be wrong: the old error came back later for 9 of the 224 fixes that had reached their count.",
+        "outcome": "Two months in Eon's own CI (August to October 2026): 552 attempts, 280 pull requests, 186 merged. Of the 172 merged fixes with a clear result, 154 held and 18 failed again. Another 48 still needed more runs. Repair cost $20.96 per merged pull request. Diagnosis and repair together cost $62.70 per confirmed fix. Engineers' own fixes held more often: all 61 that could be decided. But engineers wrote only 8 pull requests, most of them to replace one of the agent's. The data is private.",
         "receipts": ["https://arxiv.org/html/2612.14604v1"],
         "tags": ["flaky-tests", "ci", "statistics", "held-not-merged", "verification"]
     },
@@ -5660,8 +5660,8 @@ Rules for naming a cause:
 - Link every number to the query that produced it. If you do not know, say so and list what you tested.
 
 Reading is free. Anything that changes production waits for a person.""",
-        "verifier": "An answer key written from human records before any report is read, two model judges from different families, and a third for disagreements.",
-        "outcome": "On 568 alerts with a clear answer key, it named the exact cause in 41%, was at least pointing the right way in 65%, and misled in 4%. A general agent on the same model scored 27%, 46% and 16%. A model wrote the key and models did the grading; people checked 63 of the keys. Engineers opened only about 19% of the investigated alerts.",
+        "verifier": "This graded a sample, not each live alert: an answer key written from human records before any report is read, two model judges from different families, and a third for disagreements.",
+        "outcome": "On 568 alerts with a clear answer key, it named the exact cause in 41%, was at least pointing the right way in 65%, and misled in 4%. A general agent on the same model, without WhatsApp's skills and setup, scored 27%, 46% and 16%. Only 2,287 of the 7,447 paging alerts it investigated had a clear key at all. A model wrote the key and models did the grading; people checked 63 of the keys. Engineers opened only about 19% of the investigated alerts, and used the analysis on a third of those.",
         "receipts": ["https://arxiv.org/html/2612.21445v1"],
         "tags": ["on-call", "incident-response", "root-cause", "production", "rules-for-causes"]
     },
@@ -5684,7 +5684,7 @@ Each night, take yesterday's riskiest changes.
 3. A failing test is only a hint: the test may be wrong. Score each one with fixed rules and with several model judges.
 4. Contact the author only about the top ones, and ask one thing: did you mean to change this?""",
         "verifier": "The test must pass on the parent commit and fail on the change. Then rules, judges and the author decide.",
-        "outcome": "In the first study, 41 engineers were contacted and 8 real bugs were confirmed, 4 of them serious by the authors' count (the paper also says 7 in one place). In 2026 Meta reports that 589 engineers, 64% of those contacted, engaged, and that 60% of findings were real by their account. It says the tests played a key part in catching 74 serious privacy bugs before landing in the first half of 2026.",
+        "outcome": "In the first study, people sorted the failing tests by hand before asking anyone. 41 engineers were contacted and 8 real bugs were confirmed (the paper says 7 in one place), 4 of them serious by the authors' count. In 2026 Meta reports that 589 engineers, 64% of those contacted, engaged, and that 60% of findings were real by their account. It says the tests played a key part in catching 74 serious privacy bugs before landing in the first half of 2026.",
         "receipts": ["https://engineering.fb.com/2026/10/29/security/catching-bugs-before-they-land-jittestings-human-on-the-loop-approach-at-full-scale/", "https://arxiv.org/abs/2601.22832"],
         "tags": ["testing", "risky-changes", "overnight", "bug-hunting", "human-question"]
     },
@@ -5936,7 +5936,7 @@ Write a suspected contradiction on a line that starts with "> Maintainer note:".
         "category": "05-autoresearch-and-science",
         "ambition": "production",
         "evidence": "reported",
-        "runtimes": ["Any Agent", "Autoresearch"],
+        "runtimes": ["Any Agent"],
         "channels": ["company-blog"],
         "author": "Skyler Zheng, Chris Moradi, Lu Liu, Aman Gairola and Michael Chau (Pinterest)",
         "source_url": "https://medium.com/pinterest-engineering/how-pinterest-improved-analytics-agent-compliance-with-loop-engineering-d3c52d0abaa2",
@@ -5946,13 +5946,14 @@ Write a suspected contradiction on a line that starts with "> Maintainer note:".
 For each rule, label real chats: does the rule apply, and was it followed?
 Put chats where it applies in the REQUIRED suite and the rest in the SKIP suite. Split into tuning and validation. Lock a holdout away until the end.
 Each round, start a fresh session and read the handoff: scores, what still fails, best change so far, what not to repeat, what must not get worse.
-1. Draft up to four small changes. Race them on the same small sample.
-2. Run the winner on the full suites. On a tie, prefer the shorter change.
-3. Reject it if it breaks more than it fixes, if it hard-codes an answer, or if a protected suite drops.
+1. Draft up to four small changes. Race them on the same small sample. On a near tie, prefer the change that adds less to the prompt and touches fewer lines.
+2. Run the winner on the full suites.
+3. Reject it unless it fixes more cases than it breaks. Reject it too if it hard-codes an answer, or if a protected suite drops.
 You may edit prompts, skills, context and tools only.
-[Ours] Fix the number of rounds before you start. After the last one, score the holdout once, report that score, and leave the release to a person.""",
+Stop when you reach the targets, or when the budget you set before the start runs out. Then score the holdout once.
+[Ours] Report that score, and leave the release to a person.""",
         "verifier": "Two opposing suites, three independent ways to reject a change, a holdout opened once, and a fixed budget.",
-        "outcome": "30 rounds, 4 edits kept, nothing kept after round 20. Running the same code twice changed the verdict on 23 of 223 cases (10.3%) while the total looked steady. One edit fixed 1 chat and broke 2, and only the skip suite showed it. The final 89.3% pools tuning and validation cases, one run each, and no holdout score is given. They did not measure whether answers got better.",
+        "outcome": "30 rounds, 4 edits kept, nothing kept after round 20. Most of the gain came from the first kept edit. Running the same code twice changed the verdict on 23 of 223 cases (10.3%) while the total looked steady. One edit fixed 1 chat and broke 2, and only the skip suite showed it. The final 89.3% pools tuning and validation cases, one run each, and no holdout score is given. One of the improvements they show came from a change to the agent's search backend. All runs used one model, and the AI that labelled the chats was not calibrated against human labels. They did not measure whether answers got better.",
         "receipts": ["https://medium.com/pinterest-engineering/how-pinterest-improved-analytics-agent-compliance-with-loop-engineering-d3c52d0abaa2"],
         "tags": ["prompt-optimization", "evals", "skip-suite", "noise-floor", "autoresearch"]
     },
@@ -6142,15 +6143,15 @@ Full score needs zero violations, both equivalence checks passed, and a win on a
         "source_url": "https://blog.vespa.ai/re-autoresearching-msmarco-bm25-on-vespa/",
         "prompt": """[Reconstructed from the public agent/README.md of the strict loop]
 
-1. The agent may only write one ranking expression from existing features. It cannot touch the data or the baseline.
+1. The agent may write one ranking expression from existing features, and tune its weights and the request settings. It cannot touch the data or the baseline.
 2. Each round starts fresh, with the saved version and a short list of earlier tries, kept and rejected.
-3. Tune on one random slice only.
+3. Add or retune one signal per round. Tune on one random slice only.
 4. Make exactly one commit attempt per round. It is scored on all ten slices.
 5. Keep the change only if the mean gain is at least 0.002 and more than two standard errors.
 6. Cap each round at 600 seconds and 18 turns. Run 8 rounds.
-7. At the end, score once on the full data.""",
-        "verifier": "A paired gate over ten slices, one attempt per round, then one score on the full data.",
-        "outcome": "One run each, MRR@10 on MS MARCO. Free Python: +0.044 on the sample, +0.009 on the full data. Limited agent: +0.015 and +0.015, for about US$6 and 30 minutes. A person steering the same features did best in the end: +0.026 and +0.021. The features and the gate changed together, so neither can take the credit alone. The ten check slices overlap and come from the same 543 queries, so they test for noise, not for unseen data. Vespa sells the search engine.",
+7. At the end, a person scores the final version on the full data.""",
+        "verifier": "A paired gate over ten slices, one attempt per round, then a score on the full data.",
+        "outcome": "One run each, MRR@10 on MS MARCO. Free Python: +0.044 on the sample, +0.009 on the full data. Limited agent: +0.015 and +0.015, for about US$6 and 30 minutes. The Vespa team's own sweep did best on the full data: +0.026 and +0.021. Claude Code did that work with people steering, and it used one search setting that the limited agent did not add. The features and the gate changed together, so neither can take the credit alone. The ten check slices overlap and come from the same 543 queries, so they test for noise, not for unseen data. Vespa sells the search engine.",
         "note": "How often does a long search pay off? LinkedIn ran searches of 48 to 72 hours on 100 production training pipelines. 28 beat the original on data kept aside for the last test. Engineers steered some of the searches, and the paper gives no noise margin and no average gain ([paper](https://arxiv.org/abs/2611.00384), October 2026).",
         "receipts": ["https://blog.vespa.ai/re-autoresearching-msmarco-bm25-on-vespa/", "https://softwaredoug.com/blog/2026/05/17/autoresearching-a-better-msmarco-bm25", "https://raw.githubusercontent.com/vespaai-playground/msmarco-bm25-autoresearch/main/agent/README.md"],
         "tags": ["autoresearch", "overfitting", "search-ranking", "noise-margin", "low-cost"]
@@ -6366,8 +6367,8 @@ Full score needs zero violations, both equivalence checks passed, and a win on a
 4. The result is judged on breaks you were never shown and on an answer key you have never seen. Both are kept where you cannot read them.
 5. From the rest of the study: no network, no fake parts in tests, no merge that breaks an old test.""",
         "verifier": "Breaks held back from the agent, and a hidden answer key.",
-        "outcome": "In a 720-run trial, the loop cut the gaps in the tests by 14%, measured on breaks the agent never saw. It helped on 5 of 6 tasks. This shows better tests, not better programs: the report does not say that more builds passed the hidden answer key. No error margin is given. Google ran it and sells one of the agents.",
-        "note": "What it costs on a real project: one team ran it every night on a repo written mostly by agents, with over 90% of the code covered by tests. 566 breaks got past those tests at first, and 110 after the agents' repairs. In the Go part, that took 11,938 lines of code, only 16 of them in the product itself, and turned up one real bug. A run takes about 85 minutes, so the team keeps it out of pull requests ([post](https://varoa.net/2026/12/07/are-your-tests-slop.html), December 7, 2026, self-reported).",
+        "outcome": "In a 720-run trial with four setups, 180 runs used the loop. It cut the gaps in the tests by 14%, measured on breaks the agent never saw. It helped on 5 of 6 tasks. This shows better tests, not better programs: the report does not say that more builds passed the hidden answer key. The report gives p = 0.008 but no error margin. The tasks were self-contained Python projects, and the authors say they still have to repeat the gain on all 18 of their tasks. Google ran it and sells one of the agents.",
+        "note": "What it costs on a real project: one team ran it every night on a repo written mostly by agents, with over 90% of the code covered by tests. 566 breaks got past those tests at first, and 110 after the agents' repairs. The team says many breaks got past because of limits in the tool, or were not worth fixing. In the Go part, the repairs took 11,938 lines of code, only 16 of them in the product itself. The work also turned up one real bug. A full run takes about 85 minutes, and the team calls that clearly unrealistic for pull requests. It says its shorter pull request check is likely to go too ([post](https://varoa.net/2026/12/07/are-your-tests-slop.html), December 7, 2026, self-reported). A separate study at Arizona State University tried the same loop, and the agent then caught 78% of the breaks it was handed ([paper](https://arxiv.org/abs/2607.23002), July 2026). Do not set that against the 14%, which counts only breaks the agent never saw.",
         "receipts": ["https://cloud.google.com/blog/topics/developers-practitioners/designing-better-loops-how-to-build-reliable-guardrails-for-multi-agent-coding", "https://github.com/GoogleCloudLabs/swarm-coordinator/tree/main/docs/technical-report", "https://arxiv.org/abs/2607.23002"],
         "tags": ["mutation-testing", "tests", "hidden-checks", "google-cloud", "controlled-trial"]
     },

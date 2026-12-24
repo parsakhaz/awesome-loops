@@ -53,7 +53,7 @@ In this directory, 29 entries give a cost in dollars for a run or a result, from
 |---|---:|---|---|---|
 | [Dead flag](../loops/03-architecture-and-purges.md#doordash-ask-production-before-deleting-a-flag) | $4.79 | 13.8 minutes | 1 flag, on average. Of 50, 31 were accepted first time and 5 needed an engineer | reported |
 | [Security audit](../loops/04-verification-and-security.md#cloudflare-security-audit-skill-v2) | $17 to $51 | about 1 to 2.5 hours | 1 medium repo | reported |
-| [Flaky test repair](../loops/06-shipping-and-ci-loops.md#eon-statistically-confirmed-test-repair) | $20.96 | not given | 1 merged fix. 552 attempts gave 186 | reported |
+| [Flaky test repair](../loops/06-shipping-and-ci-loops.md#eon-statistically-confirmed-test-repair) | $20.96 | not given | 1 merged fix, repair only. 552 attempts gave 186. With diagnosis, $62.70 per fix that held | reported |
 | [Cheapest test first](../loops/05-autoresearch-and-science.md#superpowers-25-cheap-experiments-log-first) | about $165 | overnight | About 25 experiments. Most ideas saved nothing | reported |
 | [App harness](../loops/06-shipping-and-ci-loops.md#anthropic-long-running-app-harness) | $200 | 6 hours | 1 working app. A $9 try was broken | reported |
 | [UI council](../loops/07-growth-ops-and-personal.md#theo-ui-council-hillclimb) | about $400 | about 18 hours | 1 design. Theo calls its scores "vibes" | reported |

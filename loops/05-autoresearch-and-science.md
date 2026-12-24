@@ -1271,7 +1271,7 @@ Write a suspected contradiction on a line that starts with "> Maintainer note:".
 
 - **Author / Source:** Skyler Zheng, Chris Moradi, Lu Liu, Aman Gairola and Michael Chau (Pinterest) · [https://medium.com/pinterest-engineering/how-pinterest-improved-analytics-agent-compliance-with-loop-engineering-d3c52d0abaa2](https://medium.com/pinterest-engineering/how-pinterest-improved-analytics-agent-compliance-with-loop-engineering-d3c52d0abaa2)
 - **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
-- **Ambition:** `production` · **Runtimes:** `Any Agent`, `Autoresearch` · **Discovery Channels:** `company-blog`
+- **Ambition:** `production` · **Runtimes:** `Any Agent` · **Discovery Channels:** `company-blog`
 
 ```text
 [Reconstructed from the post. Step 0 is our addition, from their finding. The last line is ours too.]
@@ -1280,15 +1280,16 @@ Write a suspected contradiction on a line that starts with "> Maintainer note:".
 For each rule, label real chats: does the rule apply, and was it followed?
 Put chats where it applies in the REQUIRED suite and the rest in the SKIP suite. Split into tuning and validation. Lock a holdout away until the end.
 Each round, start a fresh session and read the handoff: scores, what still fails, best change so far, what not to repeat, what must not get worse.
-1. Draft up to four small changes. Race them on the same small sample.
-2. Run the winner on the full suites. On a tie, prefer the shorter change.
-3. Reject it if it breaks more than it fixes, if it hard-codes an answer, or if a protected suite drops.
+1. Draft up to four small changes. Race them on the same small sample. On a near tie, prefer the change that adds less to the prompt and touches fewer lines.
+2. Run the winner on the full suites.
+3. Reject it unless it fixes more cases than it breaks. Reject it too if it hard-codes an answer, or if a protected suite drops.
 You may edit prompts, skills, context and tools only.
-[Ours] Fix the number of rounds before you start. After the last one, score the holdout once, report that score, and leave the release to a person.
+Stop when you reach the targets, or when the budget you set before the start runs out. Then score the holdout once.
+[Ours] Report that score, and leave the release to a person.
 ```
 
 - **Verifier / Stop Signal:** Two opposing suites, three independent ways to reject a change, a holdout opened once, and a fixed budget.
-- **Observed Outcome / Receipts:** 30 rounds, 4 edits kept, nothing kept after round 20. Running the same code twice changed the verdict on 23 of 223 cases (10.3%) while the total looked steady. One edit fixed 1 chat and broke 2, and only the skip suite showed it. The final 89.3% pools tuning and validation cases, one run each, and no holdout score is given. They did not measure whether answers got better.
+- **Observed Outcome / Receipts:** 30 rounds, 4 edits kept, nothing kept after round 20. Most of the gain came from the first kept edit. Running the same code twice changed the verdict on 23 of 223 cases (10.3%) while the total looked steady. One edit fixed 1 chat and broke 2, and only the skip suite showed it. The final 89.3% pools tuning and validation cases, one run each, and no holdout score is given. One of the improvements they show came from a change to the agent's search backend. All runs used one model, and the AI that labelled the chats was not calibrated against human labels. They did not measure whether answers got better.
 - **Primary Links:** [receipt 1](https://medium.com/pinterest-engineering/how-pinterest-improved-analytics-agent-compliance-with-loop-engineering-d3c52d0abaa2)
 
 ---
@@ -1440,17 +1441,17 @@ Never change a bar to fit a result.
 ```text
 [Reconstructed from the public agent/README.md of the strict loop]
 
-1. The agent may only write one ranking expression from existing features. It cannot touch the data or the baseline.
+1. The agent may write one ranking expression from existing features, and tune its weights and the request settings. It cannot touch the data or the baseline.
 2. Each round starts fresh, with the saved version and a short list of earlier tries, kept and rejected.
-3. Tune on one random slice only.
+3. Add or retune one signal per round. Tune on one random slice only.
 4. Make exactly one commit attempt per round. It is scored on all ten slices.
 5. Keep the change only if the mean gain is at least 0.002 and more than two standard errors.
 6. Cap each round at 600 seconds and 18 turns. Run 8 rounds.
-7. At the end, score once on the full data.
+7. At the end, a person scores the final version on the full data.
 ```
 
-- **Verifier / Stop Signal:** A paired gate over ten slices, one attempt per round, then one score on the full data.
-- **Observed Outcome / Receipts:** One run each, MRR@10 on MS MARCO. Free Python: +0.044 on the sample, +0.009 on the full data. Limited agent: +0.015 and +0.015, for about US$6 and 30 minutes. A person steering the same features did best in the end: +0.026 and +0.021. The features and the gate changed together, so neither can take the credit alone. The ten check slices overlap and come from the same 543 queries, so they test for noise, not for unseen data. Vespa sells the search engine.
+- **Verifier / Stop Signal:** A paired gate over ten slices, one attempt per round, then a score on the full data.
+- **Observed Outcome / Receipts:** One run each, MRR@10 on MS MARCO. Free Python: +0.044 on the sample, +0.009 on the full data. Limited agent: +0.015 and +0.015, for about US$6 and 30 minutes. The Vespa team's own sweep did best on the full data: +0.026 and +0.021. Claude Code did that work with people steering, and it used one search setting that the limited agent did not add. The features and the gate changed together, so neither can take the credit alone. The ten check slices overlap and come from the same 543 queries, so they test for noise, not for unseen data. Vespa sells the search engine.
 - **Worth knowing:** How often does a long search pay off? LinkedIn ran searches of 48 to 72 hours on 100 production training pipelines. 28 beat the original on data kept aside for the last test. Engineers steered some of the searches, and the paper gives no noise margin and no average gain ([paper](https://arxiv.org/abs/2611.00384), October 2026).
 - **Primary Links:** [receipt 1](https://blog.vespa.ai/re-autoresearching-msmarco-bm25-on-vespa/) · [receipt 2](https://softwaredoug.com/blog/2026/05/17/autoresearching-a-better-msmarco-bm25) · [receipt 3](https://raw.githubusercontent.com/vespaai-playground/msmarco-bm25-autoresearch/main/agent/README.md)
 

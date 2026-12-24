@@ -1087,8 +1087,8 @@ Rules for naming a cause:
 Reading is free. Anything that changes production waits for a person.
 ```
 
-- **Verifier / Stop Signal:** An answer key written from human records before any report is read, two model judges from different families, and a third for disagreements.
-- **Observed Outcome / Receipts:** On 568 alerts with a clear answer key, it named the exact cause in 41%, was at least pointing the right way in 65%, and misled in 4%. A general agent on the same model scored 27%, 46% and 16%. A model wrote the key and models did the grading; people checked 63 of the keys. Engineers opened only about 19% of the investigated alerts.
+- **Verifier / Stop Signal:** This graded a sample, not each live alert: an answer key written from human records before any report is read, two model judges from different families, and a third for disagreements.
+- **Observed Outcome / Receipts:** On 568 alerts with a clear answer key, it named the exact cause in 41%, was at least pointing the right way in 65%, and misled in 4%. A general agent on the same model, without WhatsApp's skills and setup, scored 27%, 46% and 16%. Only 2,287 of the 7,447 paging alerts it investigated had a clear key at all. A model wrote the key and models did the grading; people checked 63 of the keys. Engineers opened only about 19% of the investigated alerts, and used the analysis on a third of those.
 - **Primary Links:** [receipt 1](https://arxiv.org/html/2612.21445v1)
 
 ---
@@ -1113,7 +1113,7 @@ Each night, take yesterday's riskiest changes.
 ```
 
 - **Verifier / Stop Signal:** The test must pass on the parent commit and fail on the change. Then rules, judges and the author decide.
-- **Observed Outcome / Receipts:** In the first study, 41 engineers were contacted and 8 real bugs were confirmed, 4 of them serious by the authors' count (the paper also says 7 in one place). In 2026 Meta reports that 589 engineers, 64% of those contacted, engaged, and that 60% of findings were real by their account. It says the tests played a key part in catching 74 serious privacy bugs before landing in the first half of 2026.
+- **Observed Outcome / Receipts:** In the first study, people sorted the failing tests by hand before asking anyone. 41 engineers were contacted and 8 real bugs were confirmed (the paper says 7 in one place), 4 of them serious by the authors' count. In 2026 Meta reports that 589 engineers, 64% of those contacted, engaged, and that 60% of findings were real by their account. It says the tests played a key part in catching 74 serious privacy bugs before landing in the first half of 2026.
 - **Primary Links:** [receipt 1](https://engineering.fb.com/2026/10/29/security/catching-bugs-before-they-land-jittestings-human-on-the-loop-approach-at-full-scale/) · [receipt 2](https://arxiv.org/abs/2601.22832)
 
 ---
@@ -1247,8 +1247,8 @@ Stop when no row is open. Then run a second, independent check of the closed row
 ```
 
 - **Verifier / Stop Signal:** Breaks held back from the agent, and a hidden answer key.
-- **Observed Outcome / Receipts:** In a 720-run trial, the loop cut the gaps in the tests by 14%, measured on breaks the agent never saw. It helped on 5 of 6 tasks. This shows better tests, not better programs: the report does not say that more builds passed the hidden answer key. No error margin is given. Google ran it and sells one of the agents.
-- **Worth knowing:** What it costs on a real project: one team ran it every night on a repo written mostly by agents, with over 90% of the code covered by tests. 566 breaks got past those tests at first, and 110 after the agents' repairs. In the Go part, that took 11,938 lines of code, only 16 of them in the product itself, and turned up one real bug. A run takes about 85 minutes, so the team keeps it out of pull requests ([post](https://varoa.net/2026/12/07/are-your-tests-slop.html), December 7, 2026, self-reported).
+- **Observed Outcome / Receipts:** In a 720-run trial with four setups, 180 runs used the loop. It cut the gaps in the tests by 14%, measured on breaks the agent never saw. It helped on 5 of 6 tasks. This shows better tests, not better programs: the report does not say that more builds passed the hidden answer key. The report gives p = 0.008 but no error margin. The tasks were self-contained Python projects, and the authors say they still have to repeat the gain on all 18 of their tasks. Google ran it and sells one of the agents.
+- **Worth knowing:** What it costs on a real project: one team ran it every night on a repo written mostly by agents, with over 90% of the code covered by tests. 566 breaks got past those tests at first, and 110 after the agents' repairs. The team says many breaks got past because of limits in the tool, or were not worth fixing. In the Go part, the repairs took 11,938 lines of code, only 16 of them in the product itself. The work also turned up one real bug. A full run takes about 85 minutes, and the team calls that clearly unrealistic for pull requests. It says its shorter pull request check is likely to go too ([post](https://varoa.net/2026/12/07/are-your-tests-slop.html), December 7, 2026, self-reported). A separate study at Arizona State University tried the same loop, and the agent then caught 78% of the breaks it was handed ([paper](https://arxiv.org/abs/2607.23002), July 2026). Do not set that against the 14%, which counts only breaks the agent never saw.
 - **Primary Links:** [receipt 1](https://cloud.google.com/blog/topics/developers-practitioners/designing-better-loops-how-to-build-reliable-guardrails-for-multi-agent-coding) · [receipt 2](https://github.com/GoogleCloudLabs/swarm-coordinator/tree/main/docs/technical-report) · [receipt 3](https://arxiv.org/abs/2607.23002)
 
 ---
