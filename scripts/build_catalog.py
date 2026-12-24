@@ -1396,6 +1396,7 @@ claude --plugin-dir ../Agon --dangerously-skip-permissions --effort medium
 /experiment-tick <slug> Start the experiment.""",
         "verifier": "Each stage is a generate-and-review loop: scientist, coder, auditor and reviewer roles hand off through files on disk, and the next stage starts only after review.",
         "outcome": "The smallest prompt set of the four systems the authors compared: 18 roles and 230.6 KiB, against 302.4 KiB to 1,297.5 KiB for the others. The authors say it ran in more than 10 research fields without code changes and that the longest run went 30 days without a person stepping in. They also report failures, such as a project ended after thirty iterations and more than thirty empty metrics files behind one supposed winner.",
+        "note": "The command skips all permission checks. Run it only in a container or virtual machine, with nothing in reach that you cannot restore.",
         "receipts": [
             "https://arxiv.org/abs/2606.24177",
             "https://haizhaoyang.github.io/research/autoresearch.html"
@@ -1421,6 +1422,7 @@ claude --plugin-dir /path/to/AutoSR/agonsr --dangerously-skip-permissions
 # Resume: /llm-mcts 10 problem.md --resume runs/llm-mcts_YYMMDD_HHMM""",
         "verifier": "A separate ansatz-reviewer reruns key calculations and writes a `<review score=\"X\">` block; mcts.py uses that score to pick the next branch.",
         "outcome": "Exactly recovered three cp3-bench equations (C3g, C5f, C6c) that none of 12 published SR systems solved, with MSE down to 1e-19 to 1e-32. Also exact on six LSR-Transform problems.",
+        "note": "The command skips all permission checks. Run it only in a container or virtual machine, with nothing in reach that you cannot restore.",
         "receipts": [
             "https://arxiv.org/abs/2608.16876",
             "https://autosr.app"

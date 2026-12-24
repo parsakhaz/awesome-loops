@@ -102,6 +102,6 @@ All short coding tasks, not overnight runs.
 
 - [ ] **Machine-checkable exit condition**: Can a script, test, compiler, profiler, or separate judge prove "done" with exit code 0?
 - [ ] **Hard stop / budget**: Max turns, max hours, or max USD spend set?
-- [ ] **Isolation**: Running in a dedicated git worktree, branch, or container with zero prod credentials?
+- [ ] **Isolation**: Running in a container or virtual machine with zero prod credentials? A git worktree or branch keeps changes apart, but does not limit [what a command can reach](green-then-what.md#before-the-night-approvals-are-not-enough).
 - [ ] **Campaign prefix / receipt**: Tagged PR titles (e.g., `[NBR]`) and a structured log (`results.tsv`, `LOOP_PROGRESS.md`, or PR benchmark table)?
 - [ ] **Human gate on irreversible actions**: Merges, deploys, external posts, and billing remain human-approved unless explicitly granted (`full-send`).

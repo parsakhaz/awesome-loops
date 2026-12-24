@@ -95,7 +95,7 @@ One long agent spends slowly because it mostly waits for tools. To use a limit u
 
 **Before you leave:**
 
-1. Check `/usage`. Settle permissions. Keep the session open and the computer awake. (Makers)
+1. Check `/usage`. Settle permissions: [limit what the agent can reach](../patterns/green-then-what.md#before-the-night-approvals-are-not-enough). Keep the session open and the computer awake. (Makers)
 2. Commit each step. Keep a file: done, half done, next, failed tries. ([Makers, Mar 23, 2026](https://www.anthropic.com/research/long-running-claude))
 3. Put this in the first prompt, because the run continues without you: "After a limit, read the file and the diff first. Resume cut helpers by id. Never replace a helper before stopping the old one." (Resuming: makers. Rest: ours)
 

@@ -110,6 +110,19 @@ After it ships:
 
 **Status of this prompt:** we wrote it from the runs above. Nobody has published a result for this exact text.
 
+## Before the night: approvals are not enough
+
+- **Not told what was measured:** 13.6% of 1,053 paid testers stopped a clearly dangerous command. Auto mode, an AI check, stopped 89% ([Aug 7, 2026](https://claude.com/blog/auto-mode-default-in-claude-code); Anthropic sells it and paid for the test).
+- **Warned of threats:** players of a short game missed about 1 in 3 ([Aug 5, 2026](https://scalex.dev/blog/ai-agent-permissions-stats/); the author works for a security company).
+
+This is no reason to turn approvals off. On purposely unclear tasks, auto mode let through 115 of 142 actions nobody asked for ([April 2026](https://arxiv.org/html/2604.04978); newer versions may differ). Keep a person on what cannot be undone. At night, makers advise:
+
+1. Run Claude Code in a container or virtual machine. Never skip permissions outside one. The Bash sandbox alone is "[not sufficient](https://code.claude.com/docs/en/sandbox-environments)", and native Windows lacks it.
+2. Keep production logins and secrets out. Allow only needed sites.
+3. Write limits as deny rules: chat limits [can be lost](https://code.claude.com/docs/en/permission-modes). Rules [miss some commands](https://code.claude.com/docs/en/permissions), so do 1 and 2 first.
+
+It can still damage the project. Keep a copy it cannot reach. (Ours)
+
 ## The morning after: 30 minutes
 
 **Built from studies, not tested as a whole.**
