@@ -2057,6 +2057,7 @@ Closed-loop background agent contract:
         "prompt": """/loop 15m check every open PR labeled `agent-watch` and keep each healthy: inspect failing CI checks and fix real regressions, rebase with `--force-with-lease` when behind main, evaluate review-bot comments critically (fix real bugs, reply clearly to false positives), and notify when merge-ready.""",
         "verifier": "Green CI checks + zero unresolved review threads + up-to-date rebase on main.",
         "outcome": "In an August 2026 video Theo Browne shows their babysit skill on one pull request. It dealt with 12 review comments, then 4 more, then 1, and the review bots approved it. That is one run, by Theo's own account. No count of pull requests saved or broken is published.",
+        "note": "Before you paste: this starts a new run every 15 minutes, and the prompt does not say when to end that. Add this line: \"Cancel the loop when every labeled pull request is merged or closed, or after 24 hours, and tell me which comments are still open.\"",
         "receipts": ["https://www.youtube.com/watch?v=q1D90-uGvBg", "https://github.com/t3dotgg/tstack/blob/main/skills/babysit-pr/SKILL.md"],
         "tags": ["pr-babysitter", "ci", "rebase", "loop"]
     },
