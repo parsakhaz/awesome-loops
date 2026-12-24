@@ -46,7 +46,7 @@
 - [Lucid Computing x Yukon Research `TPoW-v1`: Bit-Exact Tensor Proof-of-Work Autoresearch Challenge](#lucid-yukon-tpow-tensor-core-autoresearch-bounty): Open collaborative GPU kernel autoresearch challenge with a $10K H100 bounty: maximize bit-exact INT8 tensor-core Proof-of-Exhaustion throughput under fresh `drand` seeds to prove datacenters are not secretly training models.
 - [Noam Brown x OpenAI (`GPT-Ada`): A 48-Hour Research Loop That Built a Poker Bot](#noam-brown-gpt-ada-48h-poker-research-loop): Give a research model one goal, 48 hours and no hints, and judge the result by large matches against strong opponents with confidence intervals.
 - [Hugging Face `SmolSwarm`: Train a Small Model on Its Own Best Teamwork (4 Trained Agents Edge Past 16 Untrained)](#huggingface-smolswarm-self-distilled-team-loop): Run small teams on a shared message board, keep only the teamwork that passed the checker, and train the same 9B model on it, so that 4 trained agents can do the work of 16 untrained ones.
-- [Autoresearch Scaling Laws & Periodic Forgetting Resets (`autoresearch-scaling` + UC Berkeley/Stanford Reset Protocol)](#masterzhou-autoresearch-scaling-laws-and-forgetting): Two studies on why long research loops stall. One measures 1,473 runs. The other finds that starting afresh from the best result so far beats both a team and a single long-running agent.
+- [Autoresearch Scaling Laws & Periodic Forgetting Resets (`autoresearch-scaling` + UC Berkeley/Stanford Reset Protocol)](#masterzhou-autoresearch-scaling-laws-and-forgetting): Two studies on why long research loops stall. One measures 1,473 runs. The other finds that a team of agents that shares results and regularly starts afresh from the best one beats separate agents and a single long-running one.
 - [Overnight Archive Discovery Swarm: 8 Readers, 6 Refuters, and Two Possibly Unpublished Findings by Morning](#jgsops-overnight-archive-discovery-swarm): Point a swarm at digitized manuscripts nobody has transcribed, collect candidate discoveries, then give a second swarm one job: destroy them. A student found two candidate historical discoveries in one night for 22% of a weekly limit.
 - [Give It a Score, Not Steps: The One-Hour Chess Engine That Trained Its Own Neural Network](#anthropic-score-not-steps-chess-engine): State the goal, the deadline and how it will be scored, then say nothing about method. The model built a basic engine, played it against itself, and trained a network nobody asked for.
 - [The Experiment That Refused to Run: Pre-Set Gates and a Publishable No (Flyjack Fly-Brain Model)](#flyjack-gated-experiment-refusal): Write the tests your experiment must pass to mean anything before you run it. When the gates fail, the loop's product is an explanation of why, and not a misleading result.
@@ -88,7 +88,7 @@ Hi, read program.md and let's kick off an autonomous experiment loop on branch a
 
 - **Verifier / Stop Signal:** Immutable `evaluate_bpb` in `prepare.py` under a strict 5-minute wall-clock budget + append-only `results.tsv`.
 - **Observed Outcome / Receipts:** In about 2 days the agent tried about 700 changes on a small nanochat model (depth 12). About 20 improved validation loss, and together they carried over to a deeper model (depth 24), cutting the time to reach GPT-2 level from 2.02 to 1.80 hours, about 11%. The nanochat leaderboard lists the result as an average of 5 runs. A second round reached 1.65 hours.
-- **Worth knowing:** Measure the noise first. Before the loop, run the unchanged baseline at least ten times and write down how much the score moves on its own. Of 18 deployed research loops surveyed in December 2026, 16 kept a change after a single run. When the loop stops, rerun the winner and report only those new runs ([paper](https://arxiv.org/abs/2612.36359)).
+- **Worth knowing:** First run the unchanged baseline at least ten times and write down how much the score moves. Of 18 deployed research loops surveyed in December 2026, 16 kept a change after one run. At the end, rerun the winner and report only those runs ([paper](https://arxiv.org/abs/2612.36359)). In an outside rerun of a shorter public session (126 tries, not the run above), 75% of the logged gain came back ([audit, partly behind a sign-in](https://alphasignal.ai/deep_dive/when-should-your-autoresearch-agent-trust-a-training-run)).
 - **Primary Links:** [receipt 1](https://github.com/karpathy/autoresearch) · [receipt 2](https://x.com/karpathy/status/2031135152349524125) · [receipt 3](https://github.com/karpathy/nanochat/blob/master/dev/LEADERBOARD.md)
 
 ---
@@ -178,6 +178,7 @@ You're the chief scientist of an AI lab with 8 GPUs. You're Andrej Karpathy. Run
 
 - **Verifier / Stop Signal:** Fixed validation metric across parallel GPU workers + multi-seed final validation.
 - **Observed Outcome / Receipts:** Ran 11+ hours autonomously executing 568 experiments; spontaneously evolved a 3-phase scientific strategy (broad exploration → focused refinement → heavy multi-seed validation).
+- **Worth knowing:** Do not judge the run by how busy the GPUs are. Ask for a plan first: which early result rules a setting out, and when to look. In a simulated test, such a plan plus a program that stops the jobs cut about 90% of the extra delay for three Claude models ([paper](https://arxiv.org/abs/2611.31027)). The tasks were picked for their waste, and all jobs were known in advance. Ideas made up on the way were not tested.
 
 ---
 
@@ -666,7 +667,7 @@ Wrap any stalled inner optimization loop with a second OUTER meta-loop:
 
 - **Verifier / Stop Signal:** Inner loop keeps a change only if val_bpb falls. New search code is undone only if it fails to load.
 - **Observed Outcome / Receipts:** On a GPT training test, val_bpb fell by 0.045 ± 0.030 with the outer loop and by 0.009 ± 0.002 without it (3 repeats each). One of the 3 runs gained little, and the authors say 10 or more repeats are needed.
-- **Worth knowing:** Name one owner for finished results that wait for review. One team left 35 result panels unread after an outage ([source, a vendor](https://rekursiv.ai/blog/autoautoresearch/)).
+- **Worth knowing:** Name one owner for finished results that wait for review. One team left 35 result panels unread after an outage ([source, a vendor](https://rekursiv.ai/blog/autoautoresearch/)). A simpler step to try first: at every tenth try, ask the agent to name one basic assumption and break it. On six tasks, runs with that prompt beat runs without it 72% of the time. The authors still call the gain inconclusive ([paper](https://arxiv.org/abs/2612.01040)).
 - **Primary Links:** [receipt 1](https://arxiv.org/abs/2603.23420) · [receipt 2](https://github.com/EdwardOptimization/Bilevel-Autoresearch)
 
 ---
@@ -960,9 +961,9 @@ LOOP DISCIPLINE (`ar` + `osaudit`):
 ```
 
 - **Verifier / Stop Signal:** Bubblewrap (`bwrap`) OS sandbox + strict `surface.mutable` / `surface.frozen` file enforcement + `osaudit` verification + measured noise-margin gate + fresh per-round held-out confirmation (`holdout_command`).
-- **Observed Outcome / Receipts:** KTH's ASSERT lab published the `ar` tool, but no research result with it yet. The case for it comes from a separate project, `titenkov/autoresearch-retest`, which ran seven reported improvements again: three held, three were unclear and one was reversed.
+- **Observed Outcome / Receipts:** KTH's ASSERT lab published the `ar` tool, but no research result with it yet. The case for it comes from other projects. `titenkov/autoresearch-retest` ran seven reported improvements again: three held, three were unclear and one was reversed. A NeurIPS 2026 workshop abstract (157611, no full paper found) used 749 nanoGPT runs. Of 15 changes that were not built to do nothing, 8 held, 3 failed and 4 stayed unclear. Large gains were easy to confirm, small ones were not.
 - **Worth knowing:** A December 2026 paper replayed accept rules over 480 real training runs (16 setups, 30 repeats each; no agent ran). Accepting a change on a single run kept 45.8% of changes that do nothing. Checking after every run accepted 11.4%, not the planned 5%. A fixed five-run test is honest but weak: it finds a gain of half a standard deviation only 18% of the time ([paper](https://arxiv.org/abs/2612.15967)).
-- **Primary Links:** [receipt 1](https://github.com/ASSERT-KTH/autoresearch) · [receipt 2](https://github.com/titenkov/autoresearch-retest)
+- **Primary Links:** [receipt 1](https://github.com/ASSERT-KTH/autoresearch) · [receipt 2](https://github.com/titenkov/autoresearch-retest) · [receipt 3](https://neurips.cc/virtual/2026/157611)
 
 ---
 
@@ -1082,7 +1083,7 @@ CONSTRAINTS & EVALUATION HARNESS:
 <a id="masterzhou-autoresearch-scaling-laws-and-forgetting"></a>
 ## Autoresearch Scaling Laws & Periodic Forgetting Resets (`autoresearch-scaling` + UC Berkeley/Stanford Reset Protocol)
 
-*Two studies on why long research loops stall. One measures 1,473 runs. The other finds that starting afresh from the best result so far beats both a team and a single long-running agent.*
+*Two studies on why long research loops stall. One measures 1,473 runs. The other finds that a team of agents that shares results and regularly starts afresh from the best one beats separate agents and a single long-running one.*
 
 - **Author / Source:** Yufa Zhou et al. (`MasterZhou1/autoresearch-scaling`) & Shangyin Tan / Matei Zaharia et al. (UC Berkeley / Stanford) · [https://github.com/MasterZhou1/autoresearch-scaling](https://github.com/MasterZhou1/autoresearch-scaling)
 - **Evidence:** `measured` (the method and data are public)
@@ -1095,9 +1096,9 @@ CONSTRAINTS & EVALUATION HARNESS:
    - Give each worker `k` candidate slots per round (`candidates/1..k`), the last round's metric + tail log, and `best/{editable}` + `results.tsv`.
    - When running a team, expose ONLY each peer's read-only `peers/<run>/best/{editable}` and `results.tsv` ("You cannot reach your peers; you only see these files").
 
-2. Periodic & Stall-Triggered Forgetting Reset (UC Berkeley / Stanford `arXiv:2610.20563`):
+2. Forgetting Reset at Fixed Points (UC Berkeley / Stanford `arXiv:2610.20563`):
    - Long histories induce *context inertia*: agents anchor on past failed paths and make shrinking, conservative edits.
-   - Periodically (or after N stalled rounds), **completely discard every agent's conversation session and candidate history** and launch a fresh session seeded ONLY with the single best verified commit. The header text below is from the Zhou repo's `docs/prompts.md`:
+   - At fixed points (the paper used three resets, so four rounds), **completely discard every agent's conversation session and candidate history** and launch a fresh session seeded ONLY with the single best verified commit. The header text below is from the Zhou repo's `docs/prompts.md`:
      `This session starts afresh from the best so far; the experiments before it are not shown.`
 
 3. Out-of-Session Fresh Review Pass:
@@ -1105,7 +1106,8 @@ CONSTRAINTS & EVALUATION HARNESS:
 ```
 
 - **Verifier / Stop Signal:** Controlled fixed-budget judge scores across 1,473 runs / 52,875 experiments (VLIW SIMD kernels, AtCoder heuristics, lossless telemetry codec, 5-min `nanochat`) plus paired statistical audits and disjoint holdouts.
-- **Observed Outcome / Receipts:** Two separate projects. Zhou et al. published 1,473 controlled runs with 52,875 experiments, and measured what more depth, reach and width each buy. A UC Berkeley and Stanford paper (arXiv 2610.20563) found on four tasks that regular full resets beat parallel agents by up to 15% and a single agent by up to 39%.
+- **Observed Outcome / Receipts:** Two separate projects. Zhou et al. published 1,473 controlled runs with 52,875 experiments, and measured what more depth, reach and width each buy. In a UC Berkeley and Stanford paper (arXiv 2610.20563), a team of four agents shared its results and reset fully three times. For the same money on four tasks it beat four separate agents by up to 15% and one agent by up to 39%. Each set-up ran three times. On the model training task the gain was about 2%.
+- **Worth knowing:** Reset at fixed points, not after N stalled rounds. In a Microsoft test, 15 of 25 runs with a stall trigger spent their budget before it fired ([paper](https://arxiv.org/abs/2610.07447)). Resets do not suit every task. On 29 Kaggle tasks, one long session won medals more often than chains of fresh sessions that built on earlier files ([paper](https://arxiv.org/abs/2609.40303)).
 - **Primary Links:** [receipt 1](https://github.com/MasterZhou1/autoresearch-scaling) · [receipt 2](https://github.com/MasterZhou1/autoresearch-scaling/blob/main/docs/prompts.md) · [receipt 3](https://arxiv.org/abs/2610.20563) · [receipt 4](https://www.youtube.com/watch?v=Ucpm6iBgqHI)
 
 ---
