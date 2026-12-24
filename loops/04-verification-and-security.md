@@ -394,7 +394,7 @@ Production-scale rewrite & shipping loop:
 
 - **Verifier / Stop Signal:** Every step before and after the model call must match exactly between Python and Rust on live traffic. The model runs once and its output is replayed to both. An engineer reviews each fix before it ships.
 - **Observed Outcome / Receipts:** A few engineers, none of them Rust experts, moved Anthropic's Messages API from Python to Rust in about five to six months. The share of live inputs that matched Python went from 24% in late April to 99.6% in August, and public traffic moved in September 2026. The new service uses about 70% less CPU per request and cuts median time to first token by about 20%.
-- **Worth knowing:** Before you paste: this copies live traffic to a second service and throws away only its answers, so an order, a payment or an email could happen twice. A person must first make sure the new service cannot write to live data, take payments or send messages, and must say yes before the copying starts.
+- **Worth knowing:** Before you paste: this copies live traffic to a second service and throws away only its answers, so an order, a payment or an email could happen twice. A person must first make sure the new service cannot write to live data, take payments or send messages, and must say yes before the copying starts. Add this line: "Copy no live traffic until I have checked the new service and said yes."
 - **Primary Links:** [receipt 1](https://www.anthropic.com/research/migrating-api-to-rust) · [receipt 2](https://newsletter.pragmaticengineer.com/p/how-anthropic-builds-software-in) · [receipt 3](https://www.youtube.com/watch?v=9oNvKMd7xJo)
 
 ---

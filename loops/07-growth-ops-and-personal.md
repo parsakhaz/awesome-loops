@@ -583,7 +583,7 @@ Deploy a multi-client content/growth agency loop directly inside client Slack ro
 
 - **Verifier / Stop Signal:** Automated physics-simulation success criteria across 100 WBC-Bench tasks (including 36 multi-stage long-horizon tasks) + perception-only Agentic Grounding verification + live real-world Unitree G1 hardware execution.
 - **Observed Outcome / Receipts:** More than 1,300 agent-hours in simulation gave about 200 skills (arXiv 2612.32725). The project page reports 67% success over 240 simulated episodes. The Unitree G1 robot results are demonstrations without success rates, and code, skills and benchmark are not released yet.
-- **Worth knowing:** Before you paste: one agent keeps inventing harder tasks, so this never ends, and the only check it names before real hardware is a simulation. Add this line: "Stop after 20 new skills or $AMOUNT, and never run a skill on a real robot unless I am there and say yes."
+- **Worth knowing:** Before you paste: one agent keeps inventing harder tasks, so this never ends, and the only check it names before real hardware is a simulation. Add this line: "Stop after 20 new skills, 24 hours or $AMOUNT, and never run a skill on a real robot unless I am there and say yes."
 - **Primary Links:** [receipt 1](https://arxiv.org/abs/2612.32725) · [receipt 2](https://github.com/sihengz02/WBC-Agent) · [receipt 3](https://wbc-agent.github.io/)
 
 ---

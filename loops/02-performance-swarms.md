@@ -65,7 +65,7 @@ First establish an automated RX+TX transfer-budget baseline scoreboard, then aud
 
 - **Verifier / Stop Signal:** Automated RX+TX wire transfer scoreboard across representative session buckets + regression checks in CI.
 - **Observed Outcome / Receipts:** In pingdotgg/t3code, Neon opened 16 pull requests marked [NBR]. 14 were merged and 2 were closed, including the scoreboard and a binary message format. Theo reports 69.1% fewer bytes in a video; the merged result may be smaller, because two parts were left out.
-- **Worth knowing:** Before you paste: this says "Aim for 50% reduction", but not when to stop if your app cannot get there. Add this line: "Stop after 10 pull requests or $AMOUNT, whichever comes first, and report what you reached."
+- **Worth knowing:** Before you paste: this says "Aim for 50% reduction", but not when to stop if your app cannot get there. Add this line: "Stop after 10 pull requests, 12 hours or $AMOUNT, whichever comes first, and report what you reached."
 - **Primary Links:** [receipt 1](https://github.com/pingdotgg/t3code/pull/48441) · [receipt 2](https://github.com/pingdotgg/t3code/pull/48480) · [receipt 3](https://github.com/pingdotgg/t3code/pull/48522) · [receipt 4](https://www.youtube.com/watch?v=fpjDwg-1ATA)
 
 ---
@@ -138,7 +138,7 @@ Step 3: If the resulting diff is huge, split it cleanly into independently verif
 
 - **Verifier / Stop Signal:** The prompt names no check. Add a benchmark and a full regression test before you start.
 - **Observed Outcome / Receipts:** In a reply the author says some runs were over 40x faster. Later screenshots show timings for single functions: 3,864x on one text pattern in a math renderer and 152,257x on a function that builds a text file. Other functions in the first table gained 2x to 327x. No whole-app speed or code is published.
-- **Worth knowing:** Before you paste: this says "Assume you have unlimited time" and gives no limit on rounds or money. Add this line: "Stop after 10 rounds or $AMOUNT, and list what you did not reach."
+- **Worth knowing:** Before you paste: this says "Assume you have unlimited time" and gives no limit on rounds or money. Add this line: "Stop after 10 rounds of changing and testing or $AMOUNT, and list what you did not reach."
 - **Primary Links:** [receipt 1](https://x.com/noah_z_zhang/status/2128602340743909548) · [receipt 2](https://x.com/noah_z_zhang/status/2128609109322735917) · [receipt 3](https://x.com/noah_z_zhang/status/2128625068653654492) · [receipt 4](https://x.com/noah_z_zhang/status/2128678878679912677)
 
 ---
@@ -492,7 +492,7 @@ Build a hardware-specialized Rust + CUDA LLM inference engine from scratch targe
 
 - **Verifier / Stop Signal:** Head to head run against native vLLM on the same machine: speed, start time, hidden grader tests and 200 MMLU-Pro questions.
 - **Observed Outcome / Receipts:** Tobi says it took about $500 of tokens. The README table, from one DGX Station, shows 384 to 434 tokens per second against 254 for vLLM, which is 1.5 to 1.7 times faster. Output text alone reached 503. Start time was 5 seconds against about 250. On 200 MMLU-Pro questions it scored 84.0% against 84.5%.
-- **Worth knowing:** Before you paste: this says "Loop autonomously" and gives no end and no limit on money. Add this line: "Stop after $AMOUNT, or after 20 tries in a row with no gain."
+- **Worth knowing:** Before you paste: this says "Loop autonomously" and gives no end and no limit on money. Add this line: "Stop after 100 tries, after 20 tries in a row with no gain, or at $AMOUNT."
 - **Primary Links:** [receipt 1](https://x.com/tobi/status/2127894467030253948) · [receipt 2](https://github.com/tobi/dgx-station-autoresearch)
 
 ---
