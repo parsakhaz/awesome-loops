@@ -475,7 +475,10 @@ function jump() {
   const id = location.hash.slice(1);
   if (!id || !state.data.loops.some(l => l.id === id)) return;
   if (!document.getElementById(id)) document.getElementById("resetBtn").click();
-  document.getElementById(id).scrollIntoView();
+  const card = document.getElementById(id);
+  // The filter bar stays on screen, so stop below it.
+  card.style.scrollMarginTop = document.querySelector(".controls").offsetHeight + 12 + "px";
+  card.scrollIntoView({ behavior: "instant" });
 }
 window.addEventListener("hashchange", () => { if (state.data) jump(); });
 
