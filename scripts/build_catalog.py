@@ -4147,14 +4147,14 @@ conductor (evidence-driven planning & gap analysis)
     },
     {
         "id": "rustlab-sfxlab-16-agent-offline-gpu-vfx-swarm",
-        "title": "RustLab `SFX Lab`: 16 Parallel Astra Persistent Agents + Headless GPU Renderer (713 3D VFX in 1h)",
+        "title": "RustLab `VFX Lab` (formerly SFX Lab): 16 Parallel Astra Persistent Agents + Headless GPU Renderer (713 3D VFX in 1h)",
         "tagline": "Pre-compile one headless Rust + wgpu offline renderer so 16 parallel agents can author, multi-angle capture, visually inspect, and iterate on 5 KB procedural WGSL 3D effects with zero build-lock contention.",
         "category": "02-performance-swarms",
         "ambition": "high",
         "runtimes": ["Codex", "GPT-6.3 Astra Persistent", "Multi-Agent Swarm"],
         "channels": ["readwise", "github-dork"],
         "author": "`octopus7` / `blendgame` (`octopus7/rustlab`)",
-        "source_url": "https://github.com/octopus7/rustlab/blob/main/sfxlab/README.md",
+        "source_url": "https://github.com/octopus7/rustlab/blob/main/vfxlab/README.md",
         "prompt": """# Parallel Procedural 3D VFX Swarm via Headless Offline GPU Renderer (from octopus7/rustlab)
 
 SETUP (eliminate Cargo build lock & GUI window contention before launching agents):
@@ -4164,13 +4164,13 @@ SETUP (eliminate Cargo build lock & GUI window contention before launching agent
 COORDINATOR PROMPT (scale from 2 to 16 parallel workers in Persistent mode):
 "Use 16 subagents in parallel (15 authoring unique procedural 3D WGSL effects, 1 on Spellstage integration). Report assignments before editing.
 Each worker owns only its new folder under `captures/trial/effects/<id>/`, writes pure procedural Rust/WGSL (zero mesh files, zero texture files), and verifies visually by running the pre-built offline renderer:
-  sfxlab --capture captures --times '1,2' --yaws '0,90' --jobs 4 --save-source <id>
+  vfxlab --capture captures --times '1,2' --yaws '0,90' --jobs 4 --save-source <id>
 Inspect the rendered multi-angle, multi-timestep PNG contact sheets, refine shader motion/silhouette/readability, and repeat until each effect plays cleanly in real time.""",
         "verifier": "Pre-built headless Rust/wgpu batch renderer producing byte-identical multi-time/multi-angle PNG contact sheets (16 images in 0.58s) for independent per-worker visual inspection + zero shared-file collision.",
         "outcome": "16 GPT-6.3 Astra Persistent subagents produced 713 brand-new real-time procedural 3D VFX in 1 hour (averaging just 5 KB each, zero textures, zero meshes, 138 developer picks; saved via Readwise `loops` tag, Dec 14, 2026).",
         "receipts": [
             "https://github.com/octopus7/rustlab",
-            "https://github.com/octopus7/rustlab/blob/main/sfxlab/README.md",
+            "https://github.com/octopus7/rustlab/blob/main/vfxlab/README.md",
             "https://www.reddit.com/r/aigamedev/s/Ttn7dTmPZ7"
         ],
         "tags": ["readwise-pick", "procedural-vfx", "wgsl", "rust", "wgpu", "offline-renderer", "gpt-6-3-astra", "persistent-mode", "parallel-swarm"]
