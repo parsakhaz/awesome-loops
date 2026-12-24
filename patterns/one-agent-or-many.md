@@ -111,7 +111,7 @@ which parts are missing, helpers started, finished and dropped, time, cost,
 and whether one agent would have been enough.
 ```
 
-The line about a fresh start has some evidence. A team with [regular resets](../loops/05-autoresearch-and-science.md#masterzhou-autoresearch-scaling-laws-and-forgetting) won on four tasks, and fresh chats won on 12 of 13 tasks [at Microsoft](../loops/05-autoresearch-and-science.md#microsoft-fork-and-flush-four-empty-chats). On 29 Kaggle tasks, [one long session won more medals](https://arxiv.org/abs/2609.40303) than chains of fresh ones.
+The line about a fresh start has some evidence. A team with [regular resets](../loops/05-autoresearch-and-science.md#masterzhou-autoresearch-scaling-laws-and-forgetting) won on four tasks, and fresh chats, run as four copies at a time, won on 12 of 13 tasks [at Microsoft](../loops/05-autoresearch-and-science.md#microsoft-fork-and-flush-four-empty-chats). On 29 Kaggle tasks, [one long session won more medals](https://arxiv.org/abs/2609.40303) than chains of fresh ones.
 
 **What to put in a helper's brief.** We found no good test that takes parts out of a lead's brief. This one is ours and untested as a whole. Delete the marks.
 

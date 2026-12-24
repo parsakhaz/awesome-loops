@@ -47,7 +47,7 @@ One long agent spends slowly because it mostly waits for tools. To use a limit u
 
 ## Price Tags: What Some Runs Cost
 
-In this directory, 29 entries give a cost in dollars for a run or a result, from about $0.09 to about $280,000, and ten are below. The jobs and models are too different to show what a night costs, no entry says an outsider checked the bill, only two say they use API prices, and the grade is for the result, not the cost.
+In this directory, 30 entries give a cost in dollars for a run or a result, from about $0.09 to about $280,000, and ten are below. The jobs and models are too different to show what a night costs, no entry says an outsider checked the bill, only four say they use API prices or fees, and the grade is for the result, not the cost.
 
 | Loop | Cost | Time | What came out | Grade |
 |---|---:|---|---|---|

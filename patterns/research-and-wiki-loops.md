@@ -230,6 +230,6 @@ A scheduler starts this once a week. Do one pass, then stop:
 
 - [The Wiki That Proofreads Its Own Sources](../loops/05-autoresearch-and-science.md#oliveira-llm-wiki-cross-post-error-hunt): one fresh agent per source, and a third model as judge.
 - [Ask the Wiki One Question per Source](../loops/05-autoresearch-and-science.md#wicer-probe-the-wiki-for-lost-facts): finds the facts a wiki has lost.
-- [The One-Second Quote Check](../loops/06-shipping-and-ci-loops.md#fontoura-llm-wiki-quote-drift-check): a script looks for every quote in its source.
+- [The One-Second Quote Check](../loops/06-shipping-and-ci-loops.md#fontoura-llm-wiki-quote-drift-check): a script looks for the timestamped quotes in the transcript. It skips very short ones.
 - [The Standard Is the To-Do List](../loops/04-verification-and-security.md#wiseowl-standard-as-inventory-refuted-verdicts): one row per rule, and an attacker for every yes.
 - [Overnight Archive Discovery Swarm](../loops/05-autoresearch-and-science.md#jgsops-overnight-archive-discovery-swarm): searches an archive for things nobody has published.
