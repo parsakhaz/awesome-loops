@@ -880,6 +880,7 @@
       "tagline": "Fan out 165+ parallel subagents with a strict rubric + over-cut security reviewers + AST deletion to delete 424k LOC of low-signal tests.",
       "category": "03-architecture-and-purges",
       "ambition": "delusional",
+      "evidence": "measured",
       "runtimes": [
         "Neon Swarm",
         "Claude Code",
@@ -891,9 +892,9 @@
       ],
       "author": "@theo (pingdotgg/t3code)",
       "source_url": "https://github.com/pingdotgg/t3code/pull/49319",
-      "prompt": "Audit every test file in the repo against a strict signal rubric:\n- DELETE: tests verifying things TypeScript types already guarantee, trivial wrappers, mock-call mirrors, copy/styling assertions, real-timer flakes, and duplicate table rows.\n- KEEP: orchestration & event-sourcing correctness, protocol translation, auth/permission/secret boundaries, persistence/migrations, git/worktree safety, and documented perf/budget guards.\n\nExecution:\n1. Inventory all test files with baseline timings; fan out parallel batches of cheap fast subagents to vote on deletions (tie-break disagreements with a 3rd vote).\n2. Run a dedicated over-cut review pass on security, auth, migration, and data-loss cuts to restore any sole guards.\n3. Apply deletions programmatically via AST (never by hand), clean up dead test-only exports with `knip`, and verify typecheck + lint + test suite wall-clock speedup.\n4. Put a Thanos snap GIF in the PR description.",
-      "verifier": "Full test suite + typecheck + knip pass + over-cut security audit + measured CI wall-clock speedup.",
-      "outcome": "Run twice on pingdotgg/t3code: PR #22557 deleted 11,081 tests (-258,735 LOC, -59% summed test time) in <2h; PR #49319 deleted 20,900 tests (-423,992 LOC, -46% wall time) using 165 parallel batches + 25 over-cut reviewers restoring 87 sole guards.",
+      "prompt": "[Rebuilt by us from the text of the two pull requests. The original prompt is not in them.]\n\nAudit every test file in the repo against a strict signal rubric:\n- DELETE: tests verifying things TypeScript types already guarantee, trivial wrappers, mock-call mirrors, copy/styling assertions, real-timer flakes, and duplicate table rows.\n- KEEP: orchestration & event-sourcing correctness, protocol translation, auth/permission/secret boundaries, persistence/migrations, git/worktree safety, and documented perf/budget guards.\n\nExecution:\n1. Inventory all test files with baseline timings; fan out parallel batches of cheap fast subagents to vote on deletions (tie-break disagreements with a 3rd vote).\n2. Run a dedicated over-cut review pass on security, auth, migration, and data-loss cuts to restore any sole guards.\n3. Apply deletions programmatically via AST (never by hand), clean up dead test-only exports with `knip`, and verify typecheck + lint + test suite wall-clock speedup.\n4. Put a Thanos snap GIF in the PR description.",
+      "verifier": "Typecheck, lint, knip, no new test failures against main, a second review of risky cuts, and before and after timings on one machine.",
+      "outcome": "Run twice on pingdotgg/t3code, both merged. In October 2026, PR 22557 cut 11,081 of 25,928 tests, and summed test time fell 59%. By December the suite had grown to 38,122 tests. PR 49319 then cut about 20,900 of them, and local wall time fell 46%. Reviews put back 87 tests that were the only guard for something: 78 from two review passes and 9 from a check of past CI failures.",
       "receipts": [
         "https://github.com/pingdotgg/t3code/pull/22557",
         "https://github.com/pingdotgg/t3code/pull/49319",
@@ -912,9 +913,10 @@
     {
       "id": "nanolize-whole-repo-rewrite",
       "title": "Nanolize: Rewrite a Whole Repository Into Half the Tokens",
-      "tagline": "Don't trim, rewrite an entire repo from scratch into a minimal nano version while proving every selected behavior passes.",
+      "tagline": "Don't trim. Rewrite an entire repo from scratch into a minimal nano version, and check every selected behavior against the original.",
       "category": "03-architecture-and-purges",
       "ambition": "moonshot",
+      "evidence": "measured",
       "runtimes": [
         "Claude Code",
         "Codex",
@@ -926,11 +928,13 @@
       ],
       "author": "@yukangchen_ (NVIDIA Labs · NVlabs/nanolize)",
       "source_url": "https://github.com/NVlabs/nanolize",
-      "prompt": "# Install & run NVlabs/nanolize via your coding agent:\nuv tool install --python 3.12 git+https://github.com/NVlabs/nanolize.git\nclaude plugin marketplace add https://github.com/NVlabs/nanolize.git\nclaude plugin install nanolize@nanolize\n\n# Loop contract:\nSelect the exact behaviors of this repository to preserve, build a behavioral verification suite against the original repo, rewrite the codebase from scratch into a nano implementation (~50% fewer tokens), and iterate until every behavior check passes.",
+      "prompt": "[The install lines are from the README. The loop contract is our summary. The real command is /nanolize:nanolize path/to/repo]\n\n# Install & run NVlabs/nanolize via your coding agent:\nuv tool install --python 3.12 git+https://github.com/NVlabs/nanolize.git\nclaude plugin marketplace add https://github.com/NVlabs/nanolize.git\nclaude plugin install nanolize@nanolize\n\n# Loop contract:\nSelect the exact behaviors of this repository to preserve, build a behavioral verification suite against the original repo, rewrite the codebase from scratch into a nano implementation (~50% fewer tokens), and iterate until every behavior check passes.",
       "verifier": "Automated behavioral equivalence checks against the original repository + token count reduction (~50%).",
-      "outcome": "Open-sourced by NVIDIA Labs; demonstrated on React, llama.cpp, and detectron2 across Python, C/C++, Rust, Go, JS, and TS with all behavior checks passing.",
+      "outcome": "In the paper, 9 repositories shrank by 45.3% in tokens on average and passed all 715 frozen checks. Another 14, in seven languages, shrank by 58.8% and passed all 603. You choose which behavior to keep, so some rewrites leave parts out. The llama.cpp one leaves out 1,609 files.",
       "receipts": [
         "https://github.com/NVlabs/nanolize",
+        "https://arxiv.org/abs/2612.10354",
+        "https://nvlabs.github.io/nanolize/",
         "https://x.com/yukangchen_/status/2129951507969892583"
       ],
       "tags": [
@@ -1002,6 +1006,7 @@
       "tagline": "Purge dead code, unused dependencies, finished feature flags, and duplicate helpers with a clean before/after report.",
       "category": "03-architecture-and-purges",
       "ambition": "everyday",
+      "evidence": "recipe",
       "runtimes": [
         "Any Agent",
         "Claude Code",
@@ -1014,8 +1019,11 @@
       "author": "@pontusab (Pontus Abrahamsson)",
       "source_url": "https://x.com/pontusab/status/2129602086052761849",
       "prompt": "Delete everything in this codebase that isn't pulling its weight (dead code, unused dependencies, finished feature flags, duplicate helpers) without changing behavior, then show me the before/after.",
-      "verifier": "All tests, typecheck, and production build pass; before/after LOC & dependency diff table.",
-      "outcome": "1,883 likes, 2,345 bookmarks, 153k+ views on X.",
+      "verifier": "The post asks only for unchanged behavior and a before and after. We suggest tests, typecheck and a production build as the check.",
+      "outcome": "No result was published. The post gives only the prompt.",
+      "receipts": [
+        "https://x.com/pontusab/status/2129602086052761849"
+      ],
       "tags": [
         "dead-code",
         "dependencies",
@@ -1078,10 +1086,11 @@
     },
     {
       "id": "fewer-deeper-modules",
-      "title": "Fewer, Deeper Modules & Smaller Interfaces (Ousterhout Loop)",
+      "title": "Fewer, Deeper Modules, Smaller Interfaces",
       "tagline": "Collapse shallow wrappers, validate data once at the boundary, inline one-off helpers, and strip defensive try/catch noise.",
       "category": "03-architecture-and-purges",
       "ambition": "production",
+      "evidence": "recipe",
       "runtimes": [
         "Any Agent",
         "Claude Code",
@@ -1091,10 +1100,13 @@
         "x-grok"
       ],
       "author": "@Voxyz_ai",
-      "source_url": "https://x.com/search?q=%22Fewer%2C%20deeper%20modules%2C%20smaller%20interfaces%22",
-      "prompt": "Refactor this module following one rule: Fewer, deeper modules, smaller interfaces. Check/parse data once where it enters the boundary, then just use the typed value everywhere inside. Write one-off logic right where it's used instead of splitting it into a premature helper function. Skip defensive try/catch blocks wherever invariants already hold.",
-      "verifier": "Tests + typecheck pass with significantly fewer exported symbols and shallower call stacks.",
-      "outcome": "High-engagement architectural cleanup rule producing dramatic LOC drops.",
+      "source_url": "https://x.com/Voxyz_ai/status/2119777023845417175",
+      "prompt": "Fewer, deeper modules, smaller interfaces. Check data once where it comes in, then just use it. Write one-off logic right where it's used instead of splitting it into a function ahead of time. Skip try/catch wherever you can.",
+      "verifier": "None in the post. We suggest passing tests and typecheck, with fewer exported names.",
+      "outcome": "Vox says the line count drops and duplicate code goes away. The post names no repo and gives no numbers.",
+      "receipts": [
+        "https://x.com/Voxyz_ai/status/2119777023845417175"
+      ],
       "tags": [
         "ousterhout",
         "deep-modules",
@@ -1135,6 +1147,7 @@
       "tagline": "Fan out subagents to prove code and tests are genuinely obsolete before deleting, while fixing real bugs instead of hiding them.",
       "category": "03-architecture-and-purges",
       "ambition": "production",
+      "evidence": "reported",
       "runtimes": [
         "Claude Code",
         "Codex"
@@ -1145,8 +1158,11 @@
       "author": "@emanueledpt",
       "source_url": "https://x.com/emanueledpt/status/2111457244311347691",
       "prompt": "Run a deep test audit to find unused legacy code, using subagents where helpful. Prove code and tests are obsolete before removing them; fix genuine bugs instead of hiding failures. Preserve meaningful coverage, run relevant checks, and report changes and remaining blockers.",
-      "verifier": "Reference proofs of obsoleteness + green checks + preserved meaningful coverage.",
-      "outcome": "1,812 bookmarks on X; massive cleanup achieved for ~5% of a weekly token limit.",
+      "verifier": "Proof that code and tests are unused before removal, plus focused checks. In the posted run the focused checks passed, but the full suite did not yet.",
+      "outcome": "Self-reported. One run removed 42 old tests and 2 broken benchmarks, 1,770 lines net, including 640 lines of unused production code. It also fixed real bugs instead of deleting their tests. The full test suite was not passing yet when this was posted. It used about 5% of a weekly limit.",
+      "receipts": [
+        "https://x.com/emanueledpt/status/2111457244311347691"
+      ],
       "tags": [
         "legacy-code",
         "tests",
@@ -2932,9 +2948,10 @@
     {
       "id": "matt-pocock-deepen-architecture-report",
       "title": "Deepening-Opportunities Architecture Loop (/improve-codebase-architecture)",
-      "tagline": "Scan a codebase for shallow wrappers and leaky seams, render an interactive HTML report of deepening refactors, then grill & execute your pick.",
+      "tagline": "Scan a codebase for shallow wrappers and leaky seams, get a visual HTML report of possible refactors, then answer hard questions about the one you pick.",
       "category": "03-architecture-and-purges",
       "ambition": "production",
+      "evidence": "recipe",
       "runtimes": [
         "Claude Code",
         "Codex"
@@ -2945,9 +2962,9 @@
       ],
       "author": "Matt Pocock (mattpocock/skills)",
       "source_url": "https://github.com/mattpocock/skills/blob/main/skills/engineering/improve-codebase-architecture/SKILL.md",
-      "prompt": "Scan this codebase for architectural friction and propose \"deepening opportunities\", refactors that collapse shallow pass-through modules into deep, testable, AI-navigable modules.\nApply strict criteria:\n- The deletion test & \"the interface is the test surface\"\n- \"One adapter = hypothetical seam (inline it); two = real seam (keep it)\"\n- Honor existing ADRs in `docs/adr/` so settled decisions aren't re-litigated.\nOutput a visual HTML report ranking the top deepening refactors by leverage, then grill me on the one I pick before implementing it with full test verification.",
-      "verifier": "Visual HTML refactor report + passing test suite at the new deeper module boundary.",
-      "outcome": "Turns Ousterhout's 'deep modules' philosophy into a repeatable, AI-navigability audit loop.",
+      "prompt": "[Our summary of SKILL.md. The last step, building it with tests, is ours.]\n\nScan this codebase for architectural friction and propose \"deepening opportunities\", refactors that collapse shallow pass-through modules into deep, testable, AI-navigable modules.\nApply strict criteria:\n- The deletion test & \"the interface is the test surface\"\n- \"One adapter = hypothetical seam (inline it); two = real seam (keep it)\"\n- Honor existing ADRs in `docs/adr/` so settled decisions aren't re-litigated.\nOutput a visual HTML report ranking the top deepening refactors by leverage, then grill me on the one I pick before implementing it with full test verification.",
+      "verifier": "The skill has no automatic check. A person picks a refactor from the report and talks it through.",
+      "outcome": "A public skill that is still being updated (last change 14 December 2026). No result of running it is published in the skill.",
       "receipts": [
         "https://github.com/mattpocock/skills/blob/main/skills/engineering/improve-codebase-architecture/SKILL.md",
         "https://www.youtube.com/watch?v=M6mYodf0dJM"
@@ -3189,9 +3206,10 @@
     {
       "id": "boris-6month-blank-slate-prompt-wipe",
       "title": "The 6-Month Blank-Slate Prompt & Harness Wipe Loop",
-      "tagline": "Every time a new frontier model lands, wipe 80%+ of your legacy system prompts, CLAUDE.md band-aids, and scaffolding, re-adding rules ONLY when the new model demonstrably fails.",
+      "tagline": "Every six months, delete your old CLAUDE.md, skills and hooks, see what the new model does without them, and add a rule back only when it is really needed.",
       "category": "03-architecture-and-purges",
       "ambition": "production",
+      "evidence": "vendor",
       "runtimes": [
         "Claude Code",
         "Codex",
@@ -3201,13 +3219,15 @@
         "youtube",
         "anthropic"
       ],
-      "author": "Boris Cherny & Lydia Hallie (Anthropic · YC & AI Engineer)",
+      "author": "Boris Cherny, Thariq Shihipar and Lydia Hallie (Anthropic)",
       "source_url": "https://www.youtube.com/watch?v=qyPCVqFUyDo",
-      "prompt": "/goal Run a blank-slate prompt & instruction ablation every major model generation:\n1. Back up current `CLAUDE.md`, `AGENTS.md`, system prompts, and custom defensive hooks.\n2. Start from a near-empty slate containing ONLY what the model physically cannot discover by reading the repo (undocumented legacy services, hidden external dependencies, hard safety boundaries).\n3. Run your representative real-task eval suite on the new frontier model; re-introduce an instruction line-by-line ONLY when an observed failure proves the model still needs it.",
+      "prompt": "[Our version of the advice. Boris Cherny's words in the talk: every 6 months delete your CLAUDE.md, delete your skills, delete your hooks. See what the model does and it might surprise you.]\n\n/goal Run a blank-slate prompt & instruction ablation every major model generation:\n1. Back up current `CLAUDE.md`, `AGENTS.md`, system prompts, and custom defensive hooks.\n2. Start from a near-empty slate containing ONLY what the model physically cannot discover by reading the repo (undocumented legacy services, hidden external dependencies, hard safety boundaries).\n3. Run your representative real-task eval suite on the new frontier model; re-introduce an instruction line-by-line ONLY when an observed failure proves the model still needs it.",
       "verifier": "Task eval pass rate equal or higher with dramatically smaller prompt/instruction token footprint.",
-      "outcome": "Anthropic cut >80% of Claude Code's system prompt on Opus 5 with zero capability loss (410k views on YC + 1.36M views on Lydia Hallie's AI Engineer talk).",
+      "outcome": "Anthropic removed over 80% of Claude Code's system prompt for Opus 5 and Fable 5, and reports no measurable loss on its own coding tests. An outside count puts the cut nearer 70% when memory is switched on, because some text now loads only when needed.",
       "receipts": [
         "https://www.youtube.com/watch?v=qyPCVqFUyDo",
+        "https://claude.com/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models",
+        "https://claude.dev/blog/unhobbling-agent-harnesses/",
         "https://www.youtube.com/watch?v=vlfCjWuv4es"
       ],
       "tags": [
@@ -3890,9 +3910,10 @@
     {
       "id": "rightnow-autokernel-triton",
       "title": "AutoKernel: Sleep-to-Optimized Triton & CUDA GPU Kernel Autoresearch",
-      "tagline": "Hand it any PyTorch model, go to sleep, and wake up to profiled, bit-verified Triton or CUDA C++ kernels.",
+      "tagline": "Hand it any PyTorch model, go to sleep, and wake up to profiled Triton or CUDA C++ kernels that were checked against PyTorch.",
       "category": "02-performance-swarms",
       "ambition": "high",
+      "evidence": "vendor",
       "runtimes": [
         "Claude Code",
         "Codex",
@@ -3903,9 +3924,9 @@
       ],
       "author": "RightNow-AI (RightNow-AI/autokernel)",
       "source_url": "https://github.com/RightNow-AI/autokernel",
-      "prompt": "Point AutoKernel at a target PyTorch model:\n1. Profile the model to rank hotspot operators by wall-clock GPU latency.\n2. Isolate the top bottleneck op into a single mutable Triton / CUDA C++ kernel file with a locked PyTorch reference correctness & numerical-tolerance harness.\n3. Run an unbounded keep-or-revert loop overnight: mutate tiling, shared-memory layout, warp specialization, or op fusion → verify numerical match against PyTorch reference → benchmark latency/bandwidth → keep improvements, git-revert regressions, repeat forever.",
-      "verifier": "Bit/tolerance numerical equivalence against locked PyTorch reference + GPU microbenchmark latency.",
-      "outcome": "1,652★ open-source GPU kernel autoresearch loop applying Karpathy's single-file experiment loop directly to Triton and CUDA C++ optimization.",
+      "prompt": "[Our summary of program.md in the repo. The repo's own start line is: Read program.md and let's kick off a new experiment. Start with setup.]\n\nPoint AutoKernel at a target PyTorch model:\n1. Profile the model to rank hotspot operators by wall-clock GPU latency.\n2. Isolate the top bottleneck op into a single mutable Triton / CUDA C++ kernel file with a locked PyTorch reference correctness & numerical-tolerance harness.\n3. Run an unbounded keep-or-revert loop overnight: mutate tiling, shared-memory layout, warp specialization, or op fusion → verify numerical match against PyTorch reference → benchmark latency/bandwidth → keep improvements, git-revert regressions, repeat forever.",
+      "verifier": "Five correctness checks against a fixed PyTorch reference, then a fixed benchmark. A change must gain at least 1% to be kept, unless it is equal in speed and simpler.",
+      "outcome": "The repo's chart shows one run on an H100 GPU: 95 experiments in about 8 hours, 40 kept, 46 reverted and 9 crashed. A 4096 by 4096 matrix multiply went from 18.3 to 187.1 TFLOPS, 1.31 times PyTorch's own version. The raw log is not in the repo, and the maker now sells this as a service.",
       "receipts": [
         "https://github.com/RightNow-AI/autokernel"
       ],
@@ -3955,6 +3976,7 @@
       "tagline": "Two commands that discover what to measure in your repo, instrument the benchmark automatically, and run parallel subagent tree search.",
       "category": "02-performance-swarms",
       "ambition": "high",
+      "evidence": "recipe",
       "runtimes": [
         "Any Agent",
         "Claude Code",
@@ -3966,9 +3988,9 @@
       ],
       "author": "evo-hq (evo-hq/evo)",
       "source_url": "https://github.com/evo-hq/evo",
-      "prompt": "Turn any codebase into a tree-search optimization loop:\n1. Auto-Discover & Instrument: inspect the repo to identify its highest-leverage measurable metric (latency, throughput, memory, accuracy, bundle size) and synthesize a locked, reproducible benchmark harness.\n2. Parallel Tree Search: instead of greedy linear hill-climbing (which gets trapped in local optima), spawn parallel subagents exploring diverse architectural branches from the top-K frontier nodes.\n3. Score every branch against the locked benchmark, prune regressions, and compound winners.",
-      "verifier": "Auto-instrumented deterministic benchmark + parallel branch scoring across frontier nodes.",
-      "outcome": "1,533★ open-source autoresearch orchestrator (Zenodo-archived) generalizing single-file hill-climbing into full-codebase parallel tree search.",
+      "prompt": "[Our summary of the README. To run the real tool, use /evo:discover and then /evo:optimize.]\n\nTurn any codebase into a tree-search optimization loop:\n1. Auto-Discover & Instrument: inspect the repo to identify its highest-leverage measurable metric (latency, throughput, memory, accuracy, bundle size) and synthesize a locked, reproducible benchmark harness.\n2. Parallel Tree Search: instead of greedy linear hill-climbing (which gets trapped in local optima), spawn parallel subagents exploring diverse architectural branches from the top-K frontier nodes.\n3. Score every branch against the locked benchmark, prune regressions, and compound winners.",
+      "verifier": "A benchmark score plus gates. A gate is any command that must pass, such as the test suite or a minimum score on held-out cases. A change that fails a gate is dropped even if its score is higher.",
+      "outcome": "A working open source plugin, but the repo publishes no result of a finished run. By default the loop stops after five rounds with no gain.",
       "receipts": [
         "https://github.com/evo-hq/evo"
       ],
@@ -4141,6 +4163,7 @@
       "tagline": "Checked-in 50-iteration overnight compiler-convergence loop for a Python→Rust transpiler that self-heals dirty git state and grinds corpus compile pass rate all night.",
       "category": "02-performance-swarms",
       "ambition": "high",
+      "evidence": "reported",
       "runtimes": [
         "Claude Code",
         "Any Agent"
@@ -4150,11 +4173,15 @@
       ],
       "author": "PAIML (paiml/depyler)",
       "source_url": "https://github.com/paiml/depyler/blob/main/.claude/commands/overnight-80.md",
-      "prompt": "Autonomous 50-iteration compiler-convergence loop (handles ANY starting repo state):\n1. Pre-Flight Self-Heal: if uncommitted work exists, run `cargo test`; commit if green, stash with timestamp if red; pull latest `main`; rebuild & reinstall the release transpiler binary.\n2. Loop up to 50 iterations:\n   - Run the Python→Rust corpus benchmark and rank the highest-frequency compiler failure class.\n   - Implement a general compiler fix (never special-case a single test file), run unit tests, rebuild release binary, and re-measure corpus single-shot compile rate.\n   - Commit every verified % gain and log timestamp + pass rate to the overnight log until hitting 80% single-shot compile.",
+      "prompt": "[Our short version of overnight-80.md in the repo.]\n\nAutonomous 50-iteration compiler-convergence loop (handles ANY starting repo state):\n1. Pre-Flight Self-Heal: if uncommitted work exists, run `cargo test`; commit if green, stash with timestamp if red; pull latest `main`; rebuild & reinstall the release transpiler binary.\n2. Loop up to 50 iterations:\n   - Run the Python→Rust corpus benchmark and rank the highest-frequency compiler failure class.\n   - Implement a general compiler fix (never special-case a single test file), run unit tests, rebuild release binary, and re-measure corpus single-shot compile rate.\n   - Commit every verified % gain and log timestamp + pass rate to the overnight log until hitting 80% single-shot compile.",
       "verifier": "`cargo test` + release binary rebuild + corpus-wide single-shot Rust compile pass rate.",
-      "outcome": "Live checked-in overnight compiler loop inside `paiml/depyler`, surfaced via GitHub code-search dorking (`path:.claude/commands overnight`).",
+      "outcome": "The command was added on 30 November 2025. A commit in its format that day reads 23.2% to 23.9%, and the rate was 39.6% on 2 December. The 80% goal was called met on 27 January 2026 (256 of 320 files), after type hints were added to some of the Python test files. A 100% claim one day earlier was withdrawn within minutes, because the full set showed 34.83%. The commits do not say how much of this came from the overnight command.",
       "receipts": [
-        "https://github.com/paiml/depyler/blob/main/.claude/commands/overnight-80.md"
+        "https://github.com/paiml/depyler/blob/main/.claude/commands/overnight-80.md",
+        "https://github.com/paiml/depyler/commit/b60a2ad5",
+        "https://github.com/paiml/depyler/commit/6affe3df",
+        "https://github.com/paiml/depyler/commit/9c032d0f168a5dbdde3e14c053119a82556338a5",
+        "https://github.com/paiml/depyler/commit/d115dbec2a9f2bb923b814f67318cb7628dbf9f5"
       ],
       "tags": [
         "compiler",
@@ -4167,9 +4194,10 @@
     {
       "id": "ampcode-trestle-extract-resolve-survey",
       "title": "Amp Trestle: Extract → Resolve → Survey Graph-Driven Migration Loop",
-      "tagline": "Sourcegraph Amp's checked-in migration skill: materialize your codebase into a disposable Cypher graph and let the ranked unresolved-population survey choose every iteration.",
+      "tagline": "Amp's open source migration tool turns a codebase into a graph you can query. A ranked list of unexplained parts picks the next step.",
       "category": "03-architecture-and-purges",
       "ambition": "production",
+      "evidence": "recipe",
       "runtimes": [
         "Amp",
         "Any Agent"
@@ -4177,13 +4205,14 @@
       "channels": [
         "oss-forensics"
       ],
-      "author": "Amp / Sourcegraph (ampcode/trestle)",
+      "author": "Amp (ampcode/trestle)",
       "source_url": "https://github.com/ampcode/trestle/blob/main/.agents/skills/loop/SKILL.md",
-      "prompt": "Drive large codebase migrations via an idempotent fact-graph convergence loop:\n```bash\ntrestle extract   # artifacts -> facts (incremental, memo-skips unchanged cells)\ntrestle resolve   # facts -> nodes/edges/evidence/claims (idempotent)\ntrestle survey    # rank the unresolved population by impact\ntrestle project build && trestle project query 'MATCH ...'\n```\nLet `trestle survey` (never guesswork) pick the highest-leverage unresolved cluster next, migrate it, re-extract/resolve, and repeat until open claims and stub nodes hit zero.",
-      "verifier": "Idempotent fact extraction + ranked unresolved-population survey counts converging to zero.",
-      "outcome": "Live `.agents/skills/loop/SKILL.md` checked into `ampcode/trestle`, discovered via GitHub code-search dorking (`path:.agents/skills loop`).",
+      "prompt": "[Our summary of the skill. The commands are from the skill file.]\n\nBuild a graph that explains the codebase, one step at a time. The survey decides each step.\ntrestle extract   # artifacts to facts, skips unchanged cells\ntrestle resolve   # facts to nodes, edges, evidence and claims\ntrestle survey    # what is still unexplained, ranked\n\nRead the survey as a to-do list, not a report card:\n1. A stub (a node nobody has explained) with many edges comes first. Write or extend the rule that should declare it, or alias it to a node that exists.\n2. A cluster of open claims of one kind: add the rule or the fact it is waiting for, or ask a person to decide.\n3. An expected kind of fact is missing: fix the extraction step.\n4. Fix the earliest broken stage first: profile, then pipeline, then resolver.\n5. A stub may stay on purpose. Write that decision in the project docs and do not force it.\nRun it again after each change. A clean second run ends with 'live graph unchanged'.",
+      "verifier": "The survey lists what is still unexplained, ranked by how many links point to it. A clean second run must print live graph unchanged.",
+      "outcome": "No finished migration is published. The README shows a test graph of Apache OFBiz with 10,646 nodes and 34,916 edges. The project calls itself an unstable alpha, and its last push was on 7 September 2026.",
       "receipts": [
-        "https://github.com/ampcode/trestle/blob/main/.agents/skills/loop/SKILL.md"
+        "https://github.com/ampcode/trestle/blob/main/.agents/skills/loop/SKILL.md",
+        "https://github.com/ampcode/trestle"
       ],
       "tags": [
         "migration",
@@ -4264,6 +4293,7 @@
       "tagline": "No portability layer, no model zoo: let Gemini 4 Neon + autoresearch build a hardware-specialized Rust/CUDA serving engine from scratch for ~$500 of tokens.",
       "category": "02-performance-swarms",
       "ambition": "delusional",
+      "evidence": "measured",
       "runtimes": [
         "Neon Swarm",
         "Autoresearch"
@@ -4274,9 +4304,9 @@
       ],
       "author": "Tobi Lütke (@tobi, Shopify CEO)",
       "source_url": "https://x.com/tobi/status/2127894467030253948",
-      "prompt": "Build a hardware-specialized Rust + CUDA LLM inference engine from scratch targeting ONE fixed machine (zero hardware configuration, zero portability layer, zero alternate-machine support):\n- Optimize both single-stream interactive latency and concurrent coding-agent throughput without sacrificing numerical correctness or model quality.\n- Benchmark every candidate head-to-head against native expert-tuned vLLM on identical precision/context/temperature settings.\n- Loop autonomously (modify kernels/runtime → verify exactness → benchmark decode tok/s & cold startup → keep improvements, revert regressions).",
-      "verifier": "Head-to-head numerical equivalence & throughput/startup benchmark vs native vLLM on fixed DGX Station GB300 hardware.",
-      "outcome": "Open-sourced at `tobi/dgx-station-autoresearch` (186★, 2,009 likes on X): ~$500 of tokens produced a scratch Rust+SM103 CUDA engine running 50%+ faster than expert-tuned vLLM, 50× faster startup, and 500 tok/s output.",
+      "prompt": "[Rebuilt by us from the README and AGENTS.md. Tobi did not publish the prompt.]\n\nBuild a hardware-specialized Rust + CUDA LLM inference engine from scratch targeting ONE fixed machine (zero hardware configuration, zero portability layer, zero alternate-machine support):\n- Optimize both single-stream interactive latency and concurrent coding-agent throughput without sacrificing numerical correctness or model quality.\n- Benchmark every candidate head-to-head against native expert-tuned vLLM on identical precision/context/temperature settings.\n- Loop autonomously (modify kernels/runtime → verify exactness → benchmark decode tok/s & cold startup → keep improvements, revert regressions).",
+      "verifier": "Head to head run against native vLLM on the same machine: speed, start time, hidden grader tests and 200 MMLU-Pro questions.",
+      "outcome": "Tobi says it took about $500 of tokens. The README table, from one DGX Station, shows 384 to 434 tokens per second against 254 for vLLM, which is 1.5 to 1.7 times faster. Output text alone reached 503. Start time was 5 seconds against about 250. On 200 MMLU-Pro questions it scored 84.0% against 84.5%.",
       "receipts": [
         "https://x.com/tobi/status/2127894467030253948",
         "https://github.com/tobi/dgx-station-autoresearch"
@@ -4292,10 +4322,11 @@
     },
     {
       "id": "danielsapkota-50ms-polymarket-hft",
-      "title": "50ms Round-Trip Without Colocation: 8-Hour Infra & HFT Execution Loop",
-      "tagline": "Give an AI agent full DevOps/SDK access and an 'impossible' latency mandate until your non-colocated orders hit 2ms median / 5ms p95.",
+      "title": "Asked for a 50 ms Round Trip Without Colocation: an 8-Hour Latency Loop",
+      "tagline": "Give an agent your cloud setup and a latency target that sounds impossible, then let it work on every layer for hours.",
       "category": "02-performance-swarms",
       "ambition": "delusional",
+      "evidence": "reported",
       "runtimes": [
         "Any Agent",
         "Neon Swarm",
@@ -4306,9 +4337,9 @@
       ],
       "author": "Daniel Sapkota (@danielsapkota)",
       "source_url": "https://x.com/danielsapkota/status/2129975495286738959",
-      "prompt": "Keep going until you achieve a <50ms round-trip order latency from exchange price update to order submission WITHOUT colocation.\nYou have full access to our DevOps infrastructure, networking topology, and signing SDK.\n- Measure end-to-end median and p95 latency on every iteration.\n- Attack EVERY layer: geographic region placement, cross-region internal cloud UDP relay, protocol framing, and cryptographic order-signing overhead.\n- Never stop at incremental 10% wins; re-architect until the latency floor is physically bounded by speed-of-light.",
-      "verifier": "Live end-to-end exchange-tick-to-order median & p95 millisecond telemetry.",
-      "outcome": "Discovered via `quoted_tweet_id:` dork on `@poteto` (1,980 likes): in an 8-hour autonomous run, AI spun up AWS internal-network UDP listeners in `ap-northeast-1` + `us-east-1` feeding an `eu-west-1` sender and cut SDK signing from 48ms → 0.02ms, dropping total latency from ~200ms to 2ms (5ms p95), 283 trades at 75% win rate.",
+      "prompt": "[Our longer version. The post only gives this: keep going until you can achieve a 50ms round trip on my orders without colocation.]\n\nKeep going until you achieve a <50ms round-trip order latency from exchange price update to order submission WITHOUT colocation.\nYou have full access to our DevOps infrastructure, networking topology, and signing SDK.\n- Measure end-to-end median and p95 latency on every iteration.\n- Attack EVERY layer: geographic region placement, cross-region internal cloud UDP relay, protocol framing, and cryptographic order-signing overhead.\n- Never stop at incremental 10% wins; re-architect until the latency floor is physically bounded by speed-of-light.",
+      "verifier": "Time from local price receipt to order sent, median and p95, as shown in the author's table.",
+      "outcome": "Self-reported, from an 8-hour run. The author's table shows the time from local price receipt to order sent at 2.91 ms median and 5.64 ms p95, down from 121 ms on one request. Signing fell from 43.8 ms to 0.02 ms by preparing the signature early. The full HTTP round trip was still 77.92 ms on one request, so the table does not show the 50 ms round trip target being met. The author reports about 283 trades in a month with a 75% win rate, until a rival with colocation pushed them out.",
       "receipts": [
         "https://x.com/danielsapkota/status/2129975495286738959"
       ],
@@ -4327,6 +4358,7 @@
       "tagline": "Ask Neon overnight to squeeze 20k lines of custom Metal & C++ kernels out of 3-year-old consumer hardware lacking native FP4/FP8 units.",
       "category": "02-performance-swarms",
       "ambition": "delusional",
+      "evidence": "reported",
       "runtimes": [
         "Neon Swarm",
         "Antigravity"
@@ -4336,7 +4368,7 @@
       ],
       "author": "Tianyi Zhang (@mycharmspace)",
       "source_url": "https://x.com/mycharmspace/status/2129810052353823104",
-      "prompt": "Optimize local serving of this looped-MoE model on my 64GB M2 Ultra Mac Studio (no native FP4/FP8 hardware).\n- Build a locked numerical correctness verification suite first so zero optimizations silently degrade output quality.\n- Run autonomous profiling & kernel-synthesis experiments overnight targeting maximum decode tok/s: custom Metal/C++ in-register dequantization, load-balanced MoE scheduling, and zero-CPU-roundtrip speculative decoding.\n- Keep only verified speedups against stock MLX/Ollama baselines.",
+      "prompt": "[Rebuilt by us from the post. The author says it was a single prompt but did not publish it.]\n\nOptimize local serving of this looped-MoE model on my 64GB M2 Ultra Mac Studio (no native FP4/FP8 hardware).\n- Build a locked numerical correctness verification suite first so zero optimizations silently degrade output quality.\n- Run autonomous profiling & kernel-synthesis experiments overnight targeting maximum decode tok/s: custom Metal/C++ in-register dequantization, load-balanced MoE scheduling, and zero-CPU-roundtrip speculative decoding.\n- Keep only verified speedups against stock MLX/Ollama baselines.",
       "verifier": "Locked numerical correctness suite + live decode tok/s microbenchmarks on target hardware.",
       "outcome": "Single prompt overnight in Antigravity (Gemini 4 Neon) wrote ~20k LOC of custom Metal & C++ kernels from scratch (128-bit in-register NVFP4/MXFP8 dequant, 4-queue LPT indirect MoE scheduling, native Metal DFlash 2 speculative decoding) hitting 140–180 tok/s, 7× stock MLX and >2.2× oMLX+MTP.",
       "receipts": [
@@ -4710,6 +4742,7 @@
       "tagline": "Turn vague AGENTS.md guidelines into continuous, historically tracked gauges (perf, CPU, memory, UI/UX, bundle size) published on `main` for agents to hill-climb.",
       "category": "02-performance-swarms",
       "ambition": "production",
+      "evidence": "recipe",
       "runtimes": [
         "Any Agent",
         "Claude Code",
@@ -4721,9 +4754,9 @@
       ],
       "author": "jxom / wevm (@_jxom · wevm/uphill)",
       "source_url": "https://github.com/wevm/uphill",
-      "prompt": "Convert prose quality guidelines into continuous hill-climbing gauges with `uphill`:\n1. Define executable metric packs (performance, CPU, memory, UI/UX, bundle size) that emit a single composite score + visual HTML gauge report on every commit/PR.\n2. Track historical trends on `main` via GitHub Actions.\n3. Point your autonomous optimization agent at the weakest gauge and loop until the composite score climbs without regressing any sibling pack.",
+      "prompt": "[Our summary of the README. The repo's own prompt is: Read github.com/wevm/uphill, then set up Uphill in my project. Use the SKILL.md to devise deep metrics with ambitious targets.]\n\nConvert prose quality guidelines into continuous hill-climbing gauges with `uphill`:\n1. Define executable metric packs (performance, CPU, memory, UI/UX, bundle size) that emit a single composite score + visual HTML gauge report on every commit/PR.\n2. Track historical trends on `main` via GitHub Actions.\n3. Point your autonomous optimization agent at the weakest gauge and loop until the composite score climbs without regressing any sibling pack.",
       "verifier": "Continuous multi-pack gauge report (perf, CPU, memory, UI/UX, bundle) + historical regression tracking.",
-      "outcome": "Discovered via X `url:github.com` dork (150 likes, 89★ `wevm/uphill` repo): bridges the gap between static `AGENTS.md` wishes and continuous measurable hill-climbing.",
+      "outcome": "A public tool that scores its own repo on every change to main. The author says it works quite well, but gives no before and after numbers.",
       "receipts": [
         "https://github.com/wevm/uphill",
         "https://x.com/_jxom/status/2128694750039691729"
@@ -5076,6 +5109,7 @@
       "tagline": "Formal Algorithm Engineering skill for Codex (`$aae`) & Claude Code (`/aae`): state a falsifiable hypothesis & prediction, verify exact output equivalence, emit numbered `patches/` + per-hypothesis PDF report.",
       "category": "02-performance-swarms",
       "ambition": "frontier",
+      "evidence": "measured",
       "runtimes": [
         "Codex",
         "Claude Code",
@@ -5087,12 +5121,13 @@
       ],
       "author": "CHSZLab (Heidelberg Algorithm Engineering · arXiv:2609.07204)",
       "source_url": "https://github.com/CHSZLab/AgenticAlgorithmEngineering",
-      "prompt": "Invoke `$aae` (Codex) or `/aae` (Claude Code) with `AAE.md` to optimize running time, throughput, quality, or memory via the Algorithm Engineering cycle:\n1. Build a realistic model of the system (hardware counters, memory hierarchy, input distribution) and run a baseline benchmark.\n2. Before writing code, state an explicit FALSIFIABLE HYPOTHESIS and quantitative prediction.\n3. Implement one isolated algorithmic or low-level change.\n4. Verify BOTH exact output equivalence against the original unoptimized reference AND measured benchmark improvement; keep or discard strictly on evidence.\n5. Produce two mandatory session artifacts:\n   - One numbered verified patch per accepted change in `patches/`\n   - A compiled PDF report in `report/` plotting the full metric trajectory with one structured page per tested hypothesis (intuition, prediction, code change, measurements, verdict).",
+      "prompt": "[Our summary of AAE.md and the README.]\n\nInvoke `$aae` (Codex) or `/aae` (Claude Code) with `AAE.md` to optimize running time, throughput, quality, or memory via the Algorithm Engineering cycle:\n1. Build a realistic model of the system (hardware counters, memory hierarchy, input distribution) and run a baseline benchmark.\n2. Before writing code, state an explicit FALSIFIABLE HYPOTHESIS and quantitative prediction.\n3. Implement one isolated algorithmic or low-level change.\n4. Verify BOTH exact output equivalence against the original unoptimized reference AND measured benchmark improvement; keep or discard strictly on evidence.\n5. Produce two mandatory session artifacts:\n   - One numbered verified patch per accepted change in `patches/`\n   - A compiled PDF report in `report/` plotting the full metric trajectory with one structured page per tested hypothesis (intuition, prediction, code change, measurements, verdict).",
       "verifier": "Exact output equivalence check against the original baseline (preventing speedup-via-wrong-answer cheating) + reproducible benchmark measurements + numbered patch & PDF report artifacts.",
-      "outcome": "187★ + Zenodo DOI + peer-reviewed paper (`arXiv:2609.07204`, 13th DIMACS Implementation Challenge) applying AAE to improve state-of-the-art shared-memory exact minimum cuts.",
+      "outcome": "In the paper, agents sped up VieCut, an exact minimum cut solver its authors had already tuned by hand. On real-world k-cores it ran 1.28 times faster on one thread and 1.63 times on 32 threads. On the DIMACS core instances the factors were 6.26 and 127. The later v2.0 release reports 8.9 times on one thread over 53 instances, with every cut unchanged.",
       "receipts": [
         "https://github.com/CHSZLab/AgenticAlgorithmEngineering",
-        "https://arxiv.org/abs/2609.07204"
+        "https://arxiv.org/abs/2609.07204",
+        "https://github.com/KaHIP/VieCut/releases/tag/v2.0"
       ],
       "tags": [
         "algorithm-engineering",
@@ -5141,6 +5176,7 @@
       "tagline": "Hand Claude Code direct SSH access to a dedicated GPU-equipped VPS running your real audio transcription & diarization codebase and let it experiment end-to-end against live throughput.",
       "category": "02-performance-swarms",
       "ambition": "high",
+      "evidence": "reported",
       "runtimes": [
         "Claude Code",
         "SSH + GPU VPS"
@@ -5150,9 +5186,9 @@
       ],
       "author": "@arvidkahl (Arvid Kahl)",
       "source_url": "https://x.com/arvidkahl/status/2130675065406497268",
-      "prompt": "Give your coding agent full SSH access to a dedicated, isolated GPU-equipped VPS containing your real inference/transcription codebase and representative workload samples:\n\n\"Make this 50% faster. You have full SSH access to this GPU VPS with my current transcription and diarization codebase. Profile the real GPU/CPU/IO pipeline, form hypotheses, run controlled experiments directly on the hardware, verify transcription + diarization quality does not regress, and iterate until you hit the biggest real throughput win you can prove.\" ",
-      "verifier": "Live GPU VPS throughput benchmark + transcription/diarization quality check before deploying to production.",
-      "outcome": "Posted Dec 9, 2026 with verified production metrics dashboard: in under 3 hours of autonomous GPU-VPS experimentation, production throughput jumped from an average of 2,986 to 13,046 (+337% / 4.37× faster) with higher output quality.",
+      "prompt": "[Our longer version. The post only gives this: Make this 50% faster, with full SSH access to a GPU server that holds the code.]\n\nGive your coding agent full SSH access to a dedicated, isolated GPU-equipped VPS containing your real inference/transcription codebase and representative workload samples:\n\n\"Make this 50% faster. You have full SSH access to this GPU VPS with my current transcription and diarization codebase. Profile the real GPU/CPU/IO pipeline, form hypotheses, run controlled experiments directly on the hardware, verify transcription + diarization quality does not regress, and iterate until you hit the biggest real throughput win you can prove.\" ",
+      "verifier": "Throughput before and after on the real workload. The post does not say how quality was checked.",
+      "outcome": "Self-reported. After less than 3 hours of work by the agent, a new engine went live on 5 December 2026. The author's chart shows average throughput going from 2,986 to 13,046, about 4.4 times. The chart has no unit. The author also says the output is better, but shows no quality test.",
       "receipts": [
         "https://x.com/arvidkahl/status/2130675065406497268"
       ],
@@ -5335,6 +5371,7 @@
       "tagline": "Collapse 13 click/wait browser tools into one `RunCode` Playwright tool, then let offline optimization agents rewrite site playbooks under an alternating-trial RRSI statistical noise floor.",
       "category": "02-performance-swarms",
       "ambition": "production",
+      "evidence": "reported",
       "runtimes": [
         "Any Agent",
         "Codex",
@@ -5346,9 +5383,9 @@
       ],
       "author": "Arun Patro, Jalen Xing, Junho Choi & Jeff Zheng / Ramp Builders",
       "source_url": "https://builders.ramp.com/post/browser-automation-as-a-code-optimization-problem",
-      "prompt": "Turn slow, brittle browser-clicking agents into an offline code-optimization loop:\n1. Replace granular browser-click tools (click/type/wait/extract) with a single `RunCode` tool that executes short Playwright/Node scripts directly against the browser so retries, waits, and DOM parsing stay out of the LLM context window.\n2. Persist successful site interactions as inspectable, versioned code playbooks/functions.\n3. Run an offline `harness-opt` campaign loop outside live user sessions:\n   - First measure baseline variance on the real target site with ZERO code changes to establish the noise floor.\n   - Let an optimization agent propose cleaner/faster playbook code targeting latency, token cost, and reliability.\n   - Evaluate candidate vs. incumbent playbooks in alternating sequences (up to 6× each) and promote a change ONLY when it clears the strict RRSI statistical noise threshold (preventing lucky single-run overfitting and slop).\n4. Package the verified browser workflow as a clean subagent-as-a-tool returning structured outcomes.",
+      "prompt": "[Rebuilt by us from the Ramp article. Ramp did not publish the prompt.]\n\nTurn slow, brittle browser-clicking agents into an offline code-optimization loop:\n1. Replace granular browser-click tools (click/type/wait/extract) with a single `RunCode` tool that executes short Playwright/Node scripts directly against the browser so retries, waits, and DOM parsing stay out of the LLM context window.\n2. Persist successful site interactions as inspectable, versioned code playbooks/functions.\n3. Run an offline `harness-opt` campaign loop outside live user sessions:\n   - First measure baseline variance on the real target site with ZERO code changes to establish the noise floor.\n   - Let an optimization agent propose cleaner/faster playbook code targeting latency, token cost, and reliability.\n   - Evaluate candidate vs. incumbent playbooks in alternating sequences (up to 6× each) and promote a change ONLY when it clears the strict RRSI statistical noise threshold (preventing lucky single-run overfitting and slop).\n4. Package the verified browser workflow as a clean subagent-as-a-tool returning structured outcomes.",
       "verifier": "Zero-change baseline variance measurement + alternating candidate-vs-incumbent execution (up to 6× each) + RRSI statistical noise threshold gate before promoting playbook code.",
-      "outcome": "Replacing 13 clicking tools with `RunCode` more than doubled eval pass rate; offline `harness-opt` campaigns cut median latency by 41% and median model cost by 65% across production vendor portals.",
+      "outcome": "Swapping 13 click tools for one code tool raised the pass rate from 33.5% to 81.5% on 28 purchase sites, not counting runs blocked by bot walls or outages. Of 39 sites tested later, 19 got a playbook that passed the checks. On those 19, median latency fell 41% and median model cost fell 65%. Engineers still merge the changes.",
       "receipts": [
         "https://builders.ramp.com/post/browser-automation-as-a-code-optimization-problem"
       ],
@@ -5400,9 +5437,10 @@
     {
       "id": "weco-performance-without-slop-merge-oracle",
       "title": "Weco \"Performance without Slop\": Maintainer-Mergeability Oracle for Autoresearch PRs",
-      "tagline": "Gate autonomous performance PRs behind a calibrated dual-LLM-judge + logistic-regression merge predictor trained on 522 real OSS PR outcomes so speedups never degrade into unmergeable slop.",
+      "tagline": "An agent opened 522 speed pull requests in open source projects. The maintainers' decisions were then used to train a model that predicts which ones get merged.",
       "category": "02-performance-swarms",
       "ambition": "production",
+      "evidence": "measured",
       "runtimes": [
         "Any Agent",
         "Codex",
@@ -5413,13 +5451,15 @@
         "x-grok",
         "company-blog"
       ],
-      "author": "Zhengyao Jiang / Weco AI (`@zhengyaojiang`)",
+      "author": "Dixing Xu and Zhengyao Jiang (Weco AI)",
       "source_url": "https://www.weco.ai/blog/performance-without-slop",
-      "prompt": "Optimize an open-source repository for performance WITHOUT generating unmergeable slop:\n1. Bottleneck & Eval Synthesis: Profile the repository to find a real performance bottleneck, then build a reproducible benchmark & correctness eval from scratch.\n2. Keep-or-Revert Optimization: Iteratively optimize the hot path while keeping every test green and verifying measurable speedup.\n3. Maintainer-Mergeability Gate (Anti-Slop Oracle): Before opening a PR, run TWO independent LLM judges scoring the diff on four maintainer-focused criteria (readability, architectural/design fit, minimality/proportionality of complexity to gain, and idiomatic style), then combine ratings via a calibrated logistic-regression acceptance predictor.\n4. Simplify or Reject: If the predicted merge probability falls below threshold (even with a big benchmark gain), strip out marginal complexity and re-verify until the patch keeps the bulk of the speedup in a form human maintainers actually want to merge.",
-      "verifier": "Reproducible speedup benchmark + passing test suite + dual-LLM-judge & logistic-regression maintainer-mergeability oracle calibrated on real OSS merge/close decisions.",
-      "outcome": "Across 522 autonomous performance PRs opened on 274 OSS projects, human maintainers merged 286 PRs across 129 projects; on held-out repos, the acceptance predictor ranks merged PRs above closed ones 86% of the time (beating direct frontier-model judgment).",
+      "prompt": "[Our own design, based on the report. Weco built the predictor after these pull requests and uses it to score a benchmark, not as a gate. Its four questions are: would users notice the gain, does it fit the design, is it as readable as before, and how many users run the code.]\n\nOptimize an open-source repository for performance WITHOUT generating unmergeable slop:\n1. Bottleneck & Eval Synthesis: Profile the repository to find a real performance bottleneck, then build a reproducible benchmark & correctness eval from scratch.\n2. Keep-or-Revert Optimization: Iteratively optimize the hot path while keeping every test green and verifying measurable speedup.\n3. Maintainer-Mergeability Gate (Anti-Slop Oracle): Before opening a PR, run TWO independent LLM judges scoring the diff on four maintainer-focused criteria (readability, architectural/design fit, minimality/proportionality of complexity to gain, and idiomatic style), then combine ratings via a calibrated logistic-regression acceptance predictor.\n4. Simplify or Reject: If the predicted merge probability falls below threshold (even with a big benchmark gain), strip out marginal complexity and re-verify until the patch keeps the bulk of the speedup in a form human maintainers actually want to merge.",
+      "verifier": "A benchmark built for each project and a quality gate before the pull request opens. After that, the maintainers decide.",
+      "outcome": "From 23 June to 1 December 2026 the agent opened 522 pull requests in 274 open source projects. Maintainers merged 286 of them in 129 projects and closed 71. Another 148 were still open and 17 were withdrawn. A merge predictor was then fitted on 258 of the decided ones. On projects it had not seen, it ranked a merged request above a closed one 86% of the time. The best frontier model asked directly got 81%.",
       "receipts": [
         "https://www.weco.ai/blog/performance-without-slop",
+        "https://lab.weco.ai/published/performance-without-slop-how-good-are-agents-at-sh-eb9e877b26c6af91",
+        "https://github.com/WecoAI/performance-without-slop",
         "https://x.com/zhengyaojiang/status/2130733047108567192"
       ],
       "tags": [
@@ -6695,10 +6735,11 @@
     },
     {
       "id": "anthropic-python-markdown-measure-first-speedup",
-      "title": "Measure First, Fix the Biggest Cause, Keep Only Clear Wins: Python-Markdown 3.96s to 0.03s",
-      "tagline": "Five plain sentences that found the same hidden quadratic slowdown in five runs out of five, each in 4 to 11 minutes at medium effort.",
+      "title": "Measure First, Fix the Biggest Cause, Keep Only Clear Wins: Python-Markdown from About 4 Seconds to 0.03",
+      "tagline": "Four plain sentences that found the same hidden slowdown in five runs out of five, each in 4 to 11 minutes at medium effort.",
       "category": "02-performance-swarms",
       "ambition": "everyday",
+      "evidence": "vendor",
       "runtimes": [
         "Claude Opus 5.6",
         "Claude Code"

@@ -21,22 +21,22 @@
 - [Anthropic: Live-Traffic Python → Rust Migration Loop](#anthropic-messages-api-rust-migration): How to loop on migrating a mission-critical production API when verifying edge-case parity is harder than writing the Rust code.
 - [Proof-of-Possibility Cross-Model Handoff Loop (Neon → Opus/Fable)](#proof-of-possibility-cross-model): Let Gemini Neon go wild for hours to prove an 'impossible' speedup, then hand its diff to Claude Opus/Fable to re-engineer cleanly.
 - [Cloudflare `vinext`: Clean-Room Framework Reimplementation in 1 Week ($1,100)](#cloudflare-vinext-1100-framework-rewrite): Use an upstream framework's public API & test suite as a machine-readable spec to clean-room reimplement Next.js on Vite across ~800 coding sessions.
-- [AutoKernel: Sleep-to-Optimized Triton & CUDA GPU Kernel Autoresearch](#rightnow-autokernel-triton): Hand it any PyTorch model, go to sleep, and wake up to profiled, bit-verified Triton or CUDA C++ kernels.
+- [AutoKernel: Sleep-to-Optimized Triton & CUDA GPU Kernel Autoresearch](#rightnow-autokernel-triton): Hand it any PyTorch model, go to sleep, and wake up to profiled Triton or CUDA C++ kernels that were checked against PyTorch.
 - [Evo: Turn Any Codebase Into a Parallel Tree-Search Autoresearch Loop](#evo-codebase-tree-search): Two commands that discover what to measure in your repo, instrument the benchmark automatically, and run parallel subagent tree search.
 - [Depyler Overnight 80% Single-Shot Compile Loop (`.claude/commands/overnight-80.md`)](#depyler-overnight-compiler-80): Checked-in 50-iteration overnight compiler-convergence loop for a Python→Rust transpiler that self-heals dirty git state and grinds corpus compile pass rate all night.
 - [Tobi Lütke's DGX Station Autoresearch: Scratch-Built Rust + SM103 CUDA Inference Engine](#tobi-dgx-station-autoresearch-500toks): No portability layer, no model zoo: let Gemini 4 Neon + autoresearch build a hardware-specialized Rust/CUDA serving engine from scratch for ~$500 of tokens.
-- [50ms Round-Trip Without Colocation: 8-Hour Infra & HFT Execution Loop](#danielsapkota-50ms-polymarket-hft): Give an AI agent full DevOps/SDK access and an 'impossible' latency mandate until your non-colocated orders hit 2ms median / 5ms p95.
+- [Asked for a 50 ms Round Trip Without Colocation: an 8-Hour Latency Loop](#danielsapkota-50ms-polymarket-hft): Give an agent your cloud setup and a latency target that sounds impossible, then let it work on every layer for hours.
 - [Single-Prompt Overnight Metal/C++ Kernel Synthesis (7× MLX Decode Speed on Old M2 Ultra)](#mycharmspace-m2-ultra-7x-metal-kernels): Ask Neon overnight to squeeze 20k lines of custom Metal & C++ kernels out of 3-year-old consumer hardware lacking native FP4/FP8 units.
 - [Uphill (`wevm/uphill`): 'Applied Lighthouse' Continuous Metrics & Hill-Climbing Loop](#wevm-uphill-applied-lighthouse): Turn vague AGENTS.md guidelines into continuous, historically tracked gauges (perf, CPU, memory, UI/UX, bundle size) published on `main` for agents to hill-climb.
 - [Agentic Algorithm Engineering (`$aae`): Falsifiable-Hypothesis Patches + PDF Lab Report Loop](#chszlab-agentic-algorithm-engineering): Formal Algorithm Engineering skill for Codex (`$aae`) & Claude Code (`/aae`): state a falsifiable hypothesis & prediction, verify exact output equivalence, emit numbered `patches/` + per-hypothesis PDF report.
 - [Full-SSH GPU VPS Loop: 'Make This 50% Faster' → 4.37× Production Transcription Throughput in <3h](#arvidkahl-ssh-gpu-vps-50pct-faster): Hand Claude Code direct SSH access to a dedicated GPU-equipped VPS running your real audio transcription & diarization codebase and let it experiment end-to-end against live throughput.
 - [Ramp `harness-opt`: Browser Automation as an Offline Code Optimization Loop](#ramp-harness-opt-browser-code-optimization): Collapse 13 click/wait browser tools into one `RunCode` Playwright tool, then let offline optimization agents rewrite site playbooks under an alternating-trial RRSI statistical noise floor.
-- [Weco "Performance without Slop": Maintainer-Mergeability Oracle for Autoresearch PRs](#weco-performance-without-slop-merge-oracle): Gate autonomous performance PRs behind a calibrated dual-LLM-judge + logistic-regression merge predictor trained on 522 real OSS PR outcomes so speedups never degrade into unmergeable slop.
+- [Weco "Performance without Slop": Maintainer-Mergeability Oracle for Autoresearch PRs](#weco-performance-without-slop-merge-oracle): An agent opened 522 speed pull requests in open source projects. The maintainers' decisions were then used to train a model that predicts which ones get merged.
 - [RustLab `VFX Lab` (formerly SFX Lab): 16 Parallel Agents and One Prebuilt Renderer (713 Effects in an Hour)](#rustlab-sfxlab-16-agent-offline-gpu-vfx-swarm): Build one offline renderer first, so 16 agents can write, render, look at and fix 3D effects at the same time without waiting for each other's builds.
 - [Sebastian McKenzie `sebmck/react`: A React Rewrite Checked by Random Apps Against React Today](#sebmck-react-one-update-path-fuzz-loop): Let Claude rewrite a core library, and check every change by running random apps on the old and the new version and comparing each step. One living `BRANCH.md` holds the status, the known gaps and the dead ends.
 - [TensorFold `Myelin Hive`: Kernel Search While Your Mac Is Idle, Shared as Signed Kernel Genomes](#tensorfold-myelin-hive-p2p-kernel-genomes): While your Mac's GPU sits idle, search for faster Metal kernels within a heat budget, reject any candidate whose output differs by one bit on the test inputs, then sign the winners so other machines can check them again.
 - [The Identical-Output Speed Audit: A Performance Hunt That Exposed a Bug in About 90% of the Training Games](#big2-identical-output-speed-audit): Sort every speedup into identical, equivalent, or changes-the-experiment. Demanding identical output turns a performance pass into a correctness oracle.
-- [Measure First, Fix the Biggest Cause, Keep Only Clear Wins: Python-Markdown 3.96s to 0.03s](#anthropic-python-markdown-measure-first-speedup): Five plain sentences that found the same hidden quadratic slowdown in five runs out of five, each in 4 to 11 minutes at medium effort.
+- [Measure First, Fix the Biggest Cause, Keep Only Clear Wins: Python-Markdown from About 4 Seconds to 0.03](#anthropic-python-markdown-measure-first-speedup): Four plain sentences that found the same hidden slowdown in five runs out of five, each in 4 to 11 minutes at medium effort.
 - [Three Failed Ports of Postgres, Then Wire the Risky Joins First](#malisper-pgrust-wire-the-joins-first): Port one piece at a time, audit each piece against the original, and connect the pieces as you go. The third try left the joins for last, and about ten thousand of them did not fit.
 - [Know How Far You Are From the Floor: An LP Solver Rebuilt Overnight and Tested on Problems Picked by Hash](#convexfeld-know-your-floor-lp-solver): Prove the least time the job could take, so every gap has a name. Freeze the code, draw new test problems by the hash of their names, and print the score again without your best case.
 - [Overnight Query Hunt: Campaigns, Lanes and a Written Reflection After Every Experiment](#posthog-campaign-lanes-query-autoresearch): Give the loop one slow query, one branch and named lanes. Overnight it found a time zone wrapper that had slowed queries with a time filter for almost three years.
@@ -353,20 +353,23 @@ Phase 2 (Craftsman: Claude Opus / Fable):
 <a id="rightnow-autokernel-triton"></a>
 ## AutoKernel: Sleep-to-Optimized Triton & CUDA GPU Kernel Autoresearch
 
-*Hand it any PyTorch model, go to sleep, and wake up to profiled, bit-verified Triton or CUDA C++ kernels.*
+*Hand it any PyTorch model, go to sleep, and wake up to profiled Triton or CUDA C++ kernels that were checked against PyTorch.*
 
 - **Author / Source:** RightNow-AI (RightNow-AI/autokernel) · [https://github.com/RightNow-AI/autokernel](https://github.com/RightNow-AI/autokernel)
+- **Evidence:** `vendor` (the only evidence comes from someone selling the product)
 - **Ambition:** `high` · **Runtimes:** `Claude Code`, `Codex`, `Autoresearch` · **Discovery Channels:** `oss-forensics`
 
 ```text
+[Our summary of program.md in the repo. The repo's own start line is: Read program.md and let's kick off a new experiment. Start with setup.]
+
 Point AutoKernel at a target PyTorch model:
 1. Profile the model to rank hotspot operators by wall-clock GPU latency.
 2. Isolate the top bottleneck op into a single mutable Triton / CUDA C++ kernel file with a locked PyTorch reference correctness & numerical-tolerance harness.
 3. Run an unbounded keep-or-revert loop overnight: mutate tiling, shared-memory layout, warp specialization, or op fusion → verify numerical match against PyTorch reference → benchmark latency/bandwidth → keep improvements, git-revert regressions, repeat forever.
 ```
 
-- **Verifier / Stop Signal:** Bit/tolerance numerical equivalence against locked PyTorch reference + GPU microbenchmark latency.
-- **Observed Outcome / Receipts:** 1,652★ open-source GPU kernel autoresearch loop applying Karpathy's single-file experiment loop directly to Triton and CUDA C++ optimization.
+- **Verifier / Stop Signal:** Five correctness checks against a fixed PyTorch reference, then a fixed benchmark. A change must gain at least 1% to be kept, unless it is equal in speed and simpler.
+- **Observed Outcome / Receipts:** The repo's chart shows one run on an H100 GPU: 95 experiments in about 8 hours, 40 kept, 46 reverted and 9 crashed. A 4096 by 4096 matrix multiply went from 18.3 to 187.1 TFLOPS, 1.31 times PyTorch's own version. The raw log is not in the repo, and the maker now sells this as a service.
 - **Primary Links:** [receipt 1](https://github.com/RightNow-AI/autokernel)
 
 ---
@@ -377,17 +380,20 @@ Point AutoKernel at a target PyTorch model:
 *Two commands that discover what to measure in your repo, instrument the benchmark automatically, and run parallel subagent tree search.*
 
 - **Author / Source:** evo-hq (evo-hq/evo) · [https://github.com/evo-hq/evo](https://github.com/evo-hq/evo)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
 - **Ambition:** `high` · **Runtimes:** `Any Agent`, `Claude Code`, `Codex`, `Autoresearch` · **Discovery Channels:** `oss-forensics`
 
 ```text
+[Our summary of the README. To run the real tool, use /evo:discover and then /evo:optimize.]
+
 Turn any codebase into a tree-search optimization loop:
 1. Auto-Discover & Instrument: inspect the repo to identify its highest-leverage measurable metric (latency, throughput, memory, accuracy, bundle size) and synthesize a locked, reproducible benchmark harness.
 2. Parallel Tree Search: instead of greedy linear hill-climbing (which gets trapped in local optima), spawn parallel subagents exploring diverse architectural branches from the top-K frontier nodes.
 3. Score every branch against the locked benchmark, prune regressions, and compound winners.
 ```
 
-- **Verifier / Stop Signal:** Auto-instrumented deterministic benchmark + parallel branch scoring across frontier nodes.
-- **Observed Outcome / Receipts:** 1,533★ open-source autoresearch orchestrator (Zenodo-archived) generalizing single-file hill-climbing into full-codebase parallel tree search.
+- **Verifier / Stop Signal:** A benchmark score plus gates. A gate is any command that must pass, such as the test suite or a minimum score on held-out cases. A change that fails a gate is dropped even if its score is higher.
+- **Observed Outcome / Receipts:** A working open source plugin, but the repo publishes no result of a finished run. By default the loop stops after five rounds with no gain.
 - **Primary Links:** [receipt 1](https://github.com/evo-hq/evo)
 
 ---
@@ -398,9 +404,12 @@ Turn any codebase into a tree-search optimization loop:
 *Checked-in 50-iteration overnight compiler-convergence loop for a Python→Rust transpiler that self-heals dirty git state and grinds corpus compile pass rate all night.*
 
 - **Author / Source:** PAIML (paiml/depyler) · [https://github.com/paiml/depyler/blob/main/.claude/commands/overnight-80.md](https://github.com/paiml/depyler/blob/main/.claude/commands/overnight-80.md)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `high` · **Runtimes:** `Claude Code`, `Any Agent` · **Discovery Channels:** `oss-forensics`
 
 ```text
+[Our short version of overnight-80.md in the repo.]
+
 Autonomous 50-iteration compiler-convergence loop (handles ANY starting repo state):
 1. Pre-Flight Self-Heal: if uncommitted work exists, run `cargo test`; commit if green, stash with timestamp if red; pull latest `main`; rebuild & reinstall the release transpiler binary.
 2. Loop up to 50 iterations:
@@ -410,8 +419,8 @@ Autonomous 50-iteration compiler-convergence loop (handles ANY starting repo sta
 ```
 
 - **Verifier / Stop Signal:** `cargo test` + release binary rebuild + corpus-wide single-shot Rust compile pass rate.
-- **Observed Outcome / Receipts:** Live checked-in overnight compiler loop inside `paiml/depyler`, surfaced via GitHub code-search dorking (`path:.claude/commands overnight`).
-- **Primary Links:** [receipt 1](https://github.com/paiml/depyler/blob/main/.claude/commands/overnight-80.md)
+- **Observed Outcome / Receipts:** The command was added on 30 November 2025. A commit in its format that day reads 23.2% to 23.9%, and the rate was 39.6% on 2 December. The 80% goal was called met on 27 January 2026 (256 of 320 files), after type hints were added to some of the Python test files. A 100% claim one day earlier was withdrawn within minutes, because the full set showed 34.83%. The commits do not say how much of this came from the overnight command.
+- **Primary Links:** [receipt 1](https://github.com/paiml/depyler/blob/main/.claude/commands/overnight-80.md) · [receipt 2](https://github.com/paiml/depyler/commit/b60a2ad5) · [receipt 3](https://github.com/paiml/depyler/commit/6affe3df) · [receipt 4](https://github.com/paiml/depyler/commit/9c032d0f168a5dbdde3e14c053119a82556338a5) · [receipt 5](https://github.com/paiml/depyler/commit/d115dbec2a9f2bb923b814f67318cb7628dbf9f5)
 
 ---
 
@@ -421,30 +430,36 @@ Autonomous 50-iteration compiler-convergence loop (handles ANY starting repo sta
 *No portability layer, no model zoo: let Gemini 4 Neon + autoresearch build a hardware-specialized Rust/CUDA serving engine from scratch for ~$500 of tokens.*
 
 - **Author / Source:** Tobi Lütke (@tobi, Shopify CEO) · [https://x.com/tobi/status/2127894467030253948](https://x.com/tobi/status/2127894467030253948)
+- **Evidence:** `measured` (the method and data are public)
 - **Ambition:** `delusional` · **Runtimes:** `Neon Swarm`, `Autoresearch` · **Discovery Channels:** `x-grok`, `oss-forensics`
 
 ```text
+[Rebuilt by us from the README and AGENTS.md. Tobi did not publish the prompt.]
+
 Build a hardware-specialized Rust + CUDA LLM inference engine from scratch targeting ONE fixed machine (zero hardware configuration, zero portability layer, zero alternate-machine support):
 - Optimize both single-stream interactive latency and concurrent coding-agent throughput without sacrificing numerical correctness or model quality.
 - Benchmark every candidate head-to-head against native expert-tuned vLLM on identical precision/context/temperature settings.
 - Loop autonomously (modify kernels/runtime → verify exactness → benchmark decode tok/s & cold startup → keep improvements, revert regressions).
 ```
 
-- **Verifier / Stop Signal:** Head-to-head numerical equivalence & throughput/startup benchmark vs native vLLM on fixed DGX Station GB300 hardware.
-- **Observed Outcome / Receipts:** Open-sourced at `tobi/dgx-station-autoresearch` (186★, 2,009 likes on X): ~$500 of tokens produced a scratch Rust+SM103 CUDA engine running 50%+ faster than expert-tuned vLLM, 50× faster startup, and 500 tok/s output.
+- **Verifier / Stop Signal:** Head to head run against native vLLM on the same machine: speed, start time, hidden grader tests and 200 MMLU-Pro questions.
+- **Observed Outcome / Receipts:** Tobi says it took about $500 of tokens. The README table, from one DGX Station, shows 384 to 434 tokens per second against 254 for vLLM, which is 1.5 to 1.7 times faster. Output text alone reached 503. Start time was 5 seconds against about 250. On 200 MMLU-Pro questions it scored 84.0% against 84.5%.
 - **Primary Links:** [receipt 1](https://x.com/tobi/status/2127894467030253948) · [receipt 2](https://github.com/tobi/dgx-station-autoresearch)
 
 ---
 
 <a id="danielsapkota-50ms-polymarket-hft"></a>
-## 50ms Round-Trip Without Colocation: 8-Hour Infra & HFT Execution Loop
+## Asked for a 50 ms Round Trip Without Colocation: an 8-Hour Latency Loop
 
-*Give an AI agent full DevOps/SDK access and an 'impossible' latency mandate until your non-colocated orders hit 2ms median / 5ms p95.*
+*Give an agent your cloud setup and a latency target that sounds impossible, then let it work on every layer for hours.*
 
 - **Author / Source:** Daniel Sapkota (@danielsapkota) · [https://x.com/danielsapkota/status/2129975495286738959](https://x.com/danielsapkota/status/2129975495286738959)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `delusional` · **Runtimes:** `Any Agent`, `Neon Swarm`, `Claude Code` · **Discovery Channels:** `x-grok`
 
 ```text
+[Our longer version. The post only gives this: keep going until you can achieve a 50ms round trip on my orders without colocation.]
+
 Keep going until you achieve a <50ms round-trip order latency from exchange price update to order submission WITHOUT colocation.
 You have full access to our DevOps infrastructure, networking topology, and signing SDK.
 - Measure end-to-end median and p95 latency on every iteration.
@@ -452,8 +467,8 @@ You have full access to our DevOps infrastructure, networking topology, and sign
 - Never stop at incremental 10% wins; re-architect until the latency floor is physically bounded by speed-of-light.
 ```
 
-- **Verifier / Stop Signal:** Live end-to-end exchange-tick-to-order median & p95 millisecond telemetry.
-- **Observed Outcome / Receipts:** Discovered via `quoted_tweet_id:` dork on `@poteto` (1,980 likes): in an 8-hour autonomous run, AI spun up AWS internal-network UDP listeners in `ap-northeast-1` + `us-east-1` feeding an `eu-west-1` sender and cut SDK signing from 48ms → 0.02ms, dropping total latency from ~200ms to 2ms (5ms p95), 283 trades at 75% win rate.
+- **Verifier / Stop Signal:** Time from local price receipt to order sent, median and p95, as shown in the author's table.
+- **Observed Outcome / Receipts:** Self-reported, from an 8-hour run. The author's table shows the time from local price receipt to order sent at 2.91 ms median and 5.64 ms p95, down from 121 ms on one request. Signing fell from 43.8 ms to 0.02 ms by preparing the signature early. The full HTTP round trip was still 77.92 ms on one request, so the table does not show the 50 ms round trip target being met. The author reports about 283 trades in a month with a 75% win rate, until a rival with colocation pushed them out.
 - **Primary Links:** [receipt 1](https://x.com/danielsapkota/status/2129975495286738959)
 
 ---
@@ -464,9 +479,12 @@ You have full access to our DevOps infrastructure, networking topology, and sign
 *Ask Neon overnight to squeeze 20k lines of custom Metal & C++ kernels out of 3-year-old consumer hardware lacking native FP4/FP8 units.*
 
 - **Author / Source:** Tianyi Zhang (@mycharmspace) · [https://x.com/mycharmspace/status/2129810052353823104](https://x.com/mycharmspace/status/2129810052353823104)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `delusional` · **Runtimes:** `Neon Swarm`, `Antigravity` · **Discovery Channels:** `x-grok`
 
 ```text
+[Rebuilt by us from the post. The author says it was a single prompt but did not publish it.]
+
 Optimize local serving of this looped-MoE model on my 64GB M2 Ultra Mac Studio (no native FP4/FP8 hardware).
 - Build a locked numerical correctness verification suite first so zero optimizations silently degrade output quality.
 - Run autonomous profiling & kernel-synthesis experiments overnight targeting maximum decode tok/s: custom Metal/C++ in-register dequantization, load-balanced MoE scheduling, and zero-CPU-roundtrip speculative decoding.
@@ -485,9 +503,12 @@ Optimize local serving of this looped-MoE model on my 64GB M2 Ultra Mac Studio (
 *Turn vague AGENTS.md guidelines into continuous, historically tracked gauges (perf, CPU, memory, UI/UX, bundle size) published on `main` for agents to hill-climb.*
 
 - **Author / Source:** jxom / wevm (@_jxom · wevm/uphill) · [https://github.com/wevm/uphill](https://github.com/wevm/uphill)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
 - **Ambition:** `production` · **Runtimes:** `Any Agent`, `Claude Code`, `Codex` · **Discovery Channels:** `x-grok`, `oss-forensics`
 
 ```text
+[Our summary of the README. The repo's own prompt is: Read github.com/wevm/uphill, then set up Uphill in my project. Use the SKILL.md to devise deep metrics with ambitious targets.]
+
 Convert prose quality guidelines into continuous hill-climbing gauges with `uphill`:
 1. Define executable metric packs (performance, CPU, memory, UI/UX, bundle size) that emit a single composite score + visual HTML gauge report on every commit/PR.
 2. Track historical trends on `main` via GitHub Actions.
@@ -495,7 +516,7 @@ Convert prose quality guidelines into continuous hill-climbing gauges with `uphi
 ```
 
 - **Verifier / Stop Signal:** Continuous multi-pack gauge report (perf, CPU, memory, UI/UX, bundle) + historical regression tracking.
-- **Observed Outcome / Receipts:** Discovered via X `url:github.com` dork (150 likes, 89★ `wevm/uphill` repo): bridges the gap between static `AGENTS.md` wishes and continuous measurable hill-climbing.
+- **Observed Outcome / Receipts:** A public tool that scores its own repo on every change to main. The author says it works quite well, but gives no before and after numbers.
 - **Primary Links:** [receipt 1](https://github.com/wevm/uphill) · [receipt 2](https://x.com/_jxom/status/2128694750039691729)
 
 ---
@@ -506,9 +527,12 @@ Convert prose quality guidelines into continuous hill-climbing gauges with `uphi
 *Formal Algorithm Engineering skill for Codex (`$aae`) & Claude Code (`/aae`): state a falsifiable hypothesis & prediction, verify exact output equivalence, emit numbered `patches/` + per-hypothesis PDF report.*
 
 - **Author / Source:** CHSZLab (Heidelberg Algorithm Engineering · arXiv:2609.07204) · [https://github.com/CHSZLab/AgenticAlgorithmEngineering](https://github.com/CHSZLab/AgenticAlgorithmEngineering)
+- **Evidence:** `measured` (the method and data are public)
 - **Ambition:** `frontier` · **Runtimes:** `Codex`, `Claude Code`, `Any Agent` · **Discovery Channels:** `github-dork`, `oss-forensics`
 
 ```text
+[Our summary of AAE.md and the README.]
+
 Invoke `$aae` (Codex) or `/aae` (Claude Code) with `AAE.md` to optimize running time, throughput, quality, or memory via the Algorithm Engineering cycle:
 1. Build a realistic model of the system (hardware counters, memory hierarchy, input distribution) and run a baseline benchmark.
 2. Before writing code, state an explicit FALSIFIABLE HYPOTHESIS and quantitative prediction.
@@ -520,8 +544,8 @@ Invoke `$aae` (Codex) or `/aae` (Claude Code) with `AAE.md` to optimize running 
 ```
 
 - **Verifier / Stop Signal:** Exact output equivalence check against the original baseline (preventing speedup-via-wrong-answer cheating) + reproducible benchmark measurements + numbered patch & PDF report artifacts.
-- **Observed Outcome / Receipts:** 187★ + Zenodo DOI + peer-reviewed paper (`arXiv:2609.07204`, 13th DIMACS Implementation Challenge) applying AAE to improve state-of-the-art shared-memory exact minimum cuts.
-- **Primary Links:** [receipt 1](https://github.com/CHSZLab/AgenticAlgorithmEngineering) · [receipt 2](https://arxiv.org/abs/2609.07204)
+- **Observed Outcome / Receipts:** In the paper, agents sped up VieCut, an exact minimum cut solver its authors had already tuned by hand. On real-world k-cores it ran 1.28 times faster on one thread and 1.63 times on 32 threads. On the DIMACS core instances the factors were 6.26 and 127. The later v2.0 release reports 8.9 times on one thread over 53 instances, with every cut unchanged.
+- **Primary Links:** [receipt 1](https://github.com/CHSZLab/AgenticAlgorithmEngineering) · [receipt 2](https://arxiv.org/abs/2609.07204) · [receipt 3](https://github.com/KaHIP/VieCut/releases/tag/v2.0)
 
 ---
 
@@ -531,16 +555,19 @@ Invoke `$aae` (Codex) or `/aae` (Claude Code) with `AAE.md` to optimize running 
 *Hand Claude Code direct SSH access to a dedicated GPU-equipped VPS running your real audio transcription & diarization codebase and let it experiment end-to-end against live throughput.*
 
 - **Author / Source:** @arvidkahl (Arvid Kahl) · [https://x.com/arvidkahl/status/2130675065406497268](https://x.com/arvidkahl/status/2130675065406497268)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `high` · **Runtimes:** `Claude Code`, `SSH + GPU VPS` · **Discovery Channels:** `x-dorks`
 
 ```text
+[Our longer version. The post only gives this: Make this 50% faster, with full SSH access to a GPU server that holds the code.]
+
 Give your coding agent full SSH access to a dedicated, isolated GPU-equipped VPS containing your real inference/transcription codebase and representative workload samples:
 
 "Make this 50% faster. You have full SSH access to this GPU VPS with my current transcription and diarization codebase. Profile the real GPU/CPU/IO pipeline, form hypotheses, run controlled experiments directly on the hardware, verify transcription + diarization quality does not regress, and iterate until you hit the biggest real throughput win you can prove."
 ```
 
-- **Verifier / Stop Signal:** Live GPU VPS throughput benchmark + transcription/diarization quality check before deploying to production.
-- **Observed Outcome / Receipts:** Posted Dec 9, 2026 with verified production metrics dashboard: in under 3 hours of autonomous GPU-VPS experimentation, production throughput jumped from an average of 2,986 to 13,046 (+337% / 4.37× faster) with higher output quality.
+- **Verifier / Stop Signal:** Throughput before and after on the real workload. The post does not say how quality was checked.
+- **Observed Outcome / Receipts:** Self-reported. After less than 3 hours of work by the agent, a new engine went live on 5 December 2026. The author's chart shows average throughput going from 2,986 to 13,046, about 4.4 times. The chart has no unit. The author also says the output is better, but shows no quality test.
 - **Primary Links:** [receipt 1](https://x.com/arvidkahl/status/2130675065406497268)
 
 ---
@@ -551,9 +578,12 @@ Give your coding agent full SSH access to a dedicated, isolated GPU-equipped VPS
 *Collapse 13 click/wait browser tools into one `RunCode` Playwright tool, then let offline optimization agents rewrite site playbooks under an alternating-trial RRSI statistical noise floor.*
 
 - **Author / Source:** Arun Patro, Jalen Xing, Junho Choi & Jeff Zheng / Ramp Builders · [https://builders.ramp.com/post/browser-automation-as-a-code-optimization-problem](https://builders.ramp.com/post/browser-automation-as-a-code-optimization-problem)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `production` · **Runtimes:** `Any Agent`, `Codex`, `Claude Code`, `CI Loop` · **Discovery Channels:** `company-blog`
 
 ```text
+[Rebuilt by us from the Ramp article. Ramp did not publish the prompt.]
+
 Turn slow, brittle browser-clicking agents into an offline code-optimization loop:
 1. Replace granular browser-click tools (click/type/wait/extract) with a single `RunCode` tool that executes short Playwright/Node scripts directly against the browser so retries, waits, and DOM parsing stay out of the LLM context window.
 2. Persist successful site interactions as inspectable, versioned code playbooks/functions.
@@ -565,7 +595,7 @@ Turn slow, brittle browser-clicking agents into an offline code-optimization loo
 ```
 
 - **Verifier / Stop Signal:** Zero-change baseline variance measurement + alternating candidate-vs-incumbent execution (up to 6× each) + RRSI statistical noise threshold gate before promoting playbook code.
-- **Observed Outcome / Receipts:** Replacing 13 clicking tools with `RunCode` more than doubled eval pass rate; offline `harness-opt` campaigns cut median latency by 41% and median model cost by 65% across production vendor portals.
+- **Observed Outcome / Receipts:** Swapping 13 click tools for one code tool raised the pass rate from 33.5% to 81.5% on 28 purchase sites, not counting runs blocked by bot walls or outages. Of 39 sites tested later, 19 got a playbook that passed the checks. On those 19, median latency fell 41% and median model cost fell 65%. Engineers still merge the changes.
 - **Primary Links:** [receipt 1](https://builders.ramp.com/post/browser-automation-as-a-code-optimization-problem)
 
 ---
@@ -573,12 +603,15 @@ Turn slow, brittle browser-clicking agents into an offline code-optimization loo
 <a id="weco-performance-without-slop-merge-oracle"></a>
 ## Weco "Performance without Slop": Maintainer-Mergeability Oracle for Autoresearch PRs
 
-*Gate autonomous performance PRs behind a calibrated dual-LLM-judge + logistic-regression merge predictor trained on 522 real OSS PR outcomes so speedups never degrade into unmergeable slop.*
+*An agent opened 522 speed pull requests in open source projects. The maintainers' decisions were then used to train a model that predicts which ones get merged.*
 
-- **Author / Source:** Zhengyao Jiang / Weco AI (`@zhengyaojiang`) · [https://www.weco.ai/blog/performance-without-slop](https://www.weco.ai/blog/performance-without-slop)
+- **Author / Source:** Dixing Xu and Zhengyao Jiang (Weco AI) · [https://www.weco.ai/blog/performance-without-slop](https://www.weco.ai/blog/performance-without-slop)
+- **Evidence:** `measured` (the method and data are public)
 - **Ambition:** `production` · **Runtimes:** `Any Agent`, `Codex`, `Claude Code`, `Autoresearch` · **Discovery Channels:** `x-grok`, `company-blog`
 
 ```text
+[Our own design, based on the report. Weco built the predictor after these pull requests and uses it to score a benchmark, not as a gate. Its four questions are: would users notice the gain, does it fit the design, is it as readable as before, and how many users run the code.]
+
 Optimize an open-source repository for performance WITHOUT generating unmergeable slop:
 1. Bottleneck & Eval Synthesis: Profile the repository to find a real performance bottleneck, then build a reproducible benchmark & correctness eval from scratch.
 2. Keep-or-Revert Optimization: Iteratively optimize the hot path while keeping every test green and verifying measurable speedup.
@@ -586,9 +619,9 @@ Optimize an open-source repository for performance WITHOUT generating unmergeabl
 4. Simplify or Reject: If the predicted merge probability falls below threshold (even with a big benchmark gain), strip out marginal complexity and re-verify until the patch keeps the bulk of the speedup in a form human maintainers actually want to merge.
 ```
 
-- **Verifier / Stop Signal:** Reproducible speedup benchmark + passing test suite + dual-LLM-judge & logistic-regression maintainer-mergeability oracle calibrated on real OSS merge/close decisions.
-- **Observed Outcome / Receipts:** Across 522 autonomous performance PRs opened on 274 OSS projects, human maintainers merged 286 PRs across 129 projects; on held-out repos, the acceptance predictor ranks merged PRs above closed ones 86% of the time (beating direct frontier-model judgment).
-- **Primary Links:** [receipt 1](https://www.weco.ai/blog/performance-without-slop) · [receipt 2](https://x.com/zhengyaojiang/status/2130733047108567192)
+- **Verifier / Stop Signal:** A benchmark built for each project and a quality gate before the pull request opens. After that, the maintainers decide.
+- **Observed Outcome / Receipts:** From 23 June to 1 December 2026 the agent opened 522 pull requests in 274 open source projects. Maintainers merged 286 of them in 129 projects and closed 71. Another 148 were still open and 17 were withdrawn. A merge predictor was then fitted on 258 of the decided ones. On projects it had not seen, it ranked a merged request above a closed one 86% of the time. The best frontier model asked directly got 81%.
+- **Primary Links:** [receipt 1](https://www.weco.ai/blog/performance-without-slop) · [receipt 2](https://lab.weco.ai/published/performance-without-slop-how-good-are-agents-at-sh-eb9e877b26c6af91) · [receipt 3](https://github.com/WecoAI/performance-without-slop) · [receipt 4](https://x.com/zhengyaojiang/status/2130733047108567192)
 
 ---
 
@@ -734,11 +767,12 @@ Deliver one report and one patch. Do not commit or push.
 ---
 
 <a id="anthropic-python-markdown-measure-first-speedup"></a>
-## Measure First, Fix the Biggest Cause, Keep Only Clear Wins: Python-Markdown 3.96s to 0.03s
+## Measure First, Fix the Biggest Cause, Keep Only Clear Wins: Python-Markdown from About 4 Seconds to 0.03
 
-*Five plain sentences that found the same hidden quadratic slowdown in five runs out of five, each in 4 to 11 minutes at medium effort.*
+*Four plain sentences that found the same hidden slowdown in five runs out of five, each in 4 to 11 minutes at medium effort.*
 
 - **Author / Source:** Addy Osmani / Anthropic · [https://claude.dev/blog/getting-the-most-out-of-opus-5-6/](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/)
+- **Evidence:** `vendor` (the only evidence comes from someone selling the product)
 - **Ambition:** `everyday` · **Runtimes:** `Claude Opus 5.6`, `Claude Code` · **Discovery Channels:** `company-blog`, `anthropic`
 
 ```text

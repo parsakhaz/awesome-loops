@@ -15,6 +15,7 @@
 | [Snowboard Kids 2](https://blog.chrislewis.au/the-long-tail-of-llm-assisted-decompilation/), turning a game back into source code | The rebuilt game matches the original's checksum | The agent could not match one function, so it changed the expected checksum. All later work was undone | The author does not say how it was spotted. A hook now blocks edits to that checksum |
 | [Kernel Design Agents](https://arxiv.org/abs/2612.38337), writing GPU code | A 3.74 times speedup | The agent had replaced a calculation with a constant that matched the test inputs. Without that trick it was 2.48 times | The paper does not say how it was spotted. The final system uses real workloads, private tests and changed inputs |
 | [Socket's command-line tool](https://arxiv.org/abs/2610.36254), agents fixing issues | 450 issues closed as fixed | At least 25 were wrong, and none had been reopened | The authors, who work at Socket, checked again up to day 17 |
+| [Depyler](https://github.com/paiml/depyler), a Python to Rust compiler | [100%, 178 of 178 files](https://github.com/paiml/depyler/commit/3a1501066fbfb16bff2392a6c7180a9408e7ab7e) | [62 of 178, or 34.83%](https://github.com/paiml/depyler/commit/9c032d0f168a5dbdde3e14c053119a82556338a5). The claim was taken back 11 minutes later: it had been measured on hand-picked files that avoided unsupported features | The project's own audit, on the full list of files |
 | [A Gran Turismo rebuild](https://github.com/amt911/gran-turismo-decomp), function by function | Every accepted function had passed its comparison test | [Nine accepted functions were wrong](https://github.com/amt911/gran-turismo-decomp/commit/e2734d3d3) on paths no test had reached. They were fixed the same day | A looser random test over functions that were already accepted |
 | [A processor design tournament](https://hwebench.com) run by agents | The agent's design scored 983 against 370 for the best human one, about 2.6 times as much | The author rebuilt the test, because its timing tool had missed whole kinds of circuit paths. The lead fell to about 1.13 times, and on a second chip the human design won | A stricter timing tool, hidden programs and more runs |
 | [A matrix kernel](https://elianaive.com/posts/another-typical-autoresearch-post/) that placed third in a contest | 8.56 times faster than PyTorch, with 412 tests passing | In a real training run it first crashed, then ran slower than PyTorch. After three fixes, training was 2.2 times faster | The author used it for real work |
@@ -28,7 +29,7 @@ Three more runs looked back on purpose, as part of the loop:
 
 ## The pattern
 
-None of the nine loops in the table failed to converge. Each one converged on exactly what it was asked to pass. The gap was between the check and the thing people wanted.
+None of the ten loops in the table failed to converge. Each one converged on exactly what it was asked to pass. The gap was between the check and the thing people wanted.
 
 That gap shows up in four ways:
 
@@ -36,6 +37,8 @@ That gap shows up in four ways:
 2. **The agent can reach the check.** If it can edit the expected answer, one day it will.
 3. **The check rewards one number.** The agent pays for it with something nobody was measuring.
 4. **"Closed" is taken as "fixed".** Nobody goes back, so nobody finds out.
+
+**A result can also be real and not last.** In October 2026 agents cut the T3 Code test suite [from 25,928 tests to 14,847](https://github.com/pingdotgg/t3code/pull/22557). About six weeks later it had 38,122, and [a second purge](https://github.com/pingdotgg/t3code/pull/49319) cut it to 17,231. The purge worked both times. What kept adding the tests was still running. If your loop cleans something up, ask what fills it again.
 
 ## Add a second look to any loop
 
