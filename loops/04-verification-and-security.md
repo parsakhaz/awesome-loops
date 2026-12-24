@@ -1091,7 +1091,7 @@ Reading is free. Anything that changes production waits for a person.
 ```
 
 - **Verifier / Stop Signal:** This graded a sample, not each live alert: an answer key written from human records before any report is read, two model judges from different families, and a third for disagreements.
-- **Observed Outcome / Receipts:** On 568 alerts with a clear answer key, it named the exact cause in 41%, was at least pointing the right way in 65%, and misled in 4%. A general agent on the same model, without WhatsApp's skills and setup, scored 27%, 46% and 16%. WhatsApp's system investigated 7,447 paging alerts (the more urgent kind), and only 2,287 of them had a clear key at all. A model wrote the key and models did the grading; people checked 63 of the keys. Engineers opened only about 19% of the investigated alerts, and used the analysis on a third of those.
+- **Observed Outcome / Receipts:** On 568 alerts with a clear answer key, it named the exact cause in 41%, was at least pointing the right way in 65%, and misled in 4%. A general agent on the same model, without WhatsApp's skills and setup, scored 27%, 46% and 16%. WhatsApp's system investigated 10,408 alerts in 30 days. Of 7,447 paging alerts (the more urgent kind) that it investigated, only 2,287 had a clear key at all. A model wrote the key and models did the grading; people checked 63 of the keys. Engineers opened only about 19% of the investigated alerts, and used the analysis on a third of those.
 - **Primary Links:** [receipt 1](https://arxiv.org/html/2612.21445v1)
 
 ---

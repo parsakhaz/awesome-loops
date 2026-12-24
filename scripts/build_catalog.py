@@ -501,7 +501,7 @@ Step 3: If the resulting diff is huge, split it cleanly into independently verif
     {
         "id": "theo-ts-rust-binary-speed-swarm",
         "title": "TypeScript Compiler Port to Rust, Then a 10-Hour Run to Shrink It",
-        "tagline": "Port a compiler (tsc to Rust), then make it 6 times smaller, with the full compatibility suite as the judge.",
+        "tagline": "Port a compiler (tsc to Rust), then make it 6 times smaller (by Theo's account), with the full compatibility suite as the judge.",
         "category": "02-performance-swarms",
         "ambition": "moonshot",
         "evidence": "measured",
@@ -3026,7 +3026,7 @@ Run a closed-loop OpenROAD RTL-to-GDSII design-space exploration on the 32-bit I
     {
         "id": "rightnow-autokernel-triton",
         "title": "AutoKernel: Sleep-to-Optimized Triton & CUDA GPU Kernel Autoresearch",
-        "tagline": "Hand it any PyTorch model, go to sleep, and wake up to profiled Triton or CUDA C++ kernels that were checked against PyTorch.",
+        "tagline": "The makers say: hand it any PyTorch model, go to sleep, and wake up to profiled Triton or CUDA C++ kernels that were checked against PyTorch.",
         "category": "02-performance-swarms",
         "ambition": "high",
         "evidence": "vendor",
@@ -5702,7 +5702,7 @@ Rules for naming a cause:
 
 Reading is free. Anything that changes production waits for a person.""",
         "verifier": "This graded a sample, not each live alert: an answer key written from human records before any report is read, two model judges from different families, and a third for disagreements.",
-        "outcome": "On 568 alerts with a clear answer key, it named the exact cause in 41%, was at least pointing the right way in 65%, and misled in 4%. A general agent on the same model, without WhatsApp's skills and setup, scored 27%, 46% and 16%. WhatsApp's system investigated 7,447 paging alerts (the more urgent kind), and only 2,287 of them had a clear key at all. A model wrote the key and models did the grading; people checked 63 of the keys. Engineers opened only about 19% of the investigated alerts, and used the analysis on a third of those.",
+        "outcome": "On 568 alerts with a clear answer key, it named the exact cause in 41%, was at least pointing the right way in 65%, and misled in 4%. A general agent on the same model, without WhatsApp's skills and setup, scored 27%, 46% and 16%. WhatsApp's system investigated 10,408 alerts in 30 days. Of 7,447 paging alerts (the more urgent kind) that it investigated, only 2,287 had a clear key at all. A model wrote the key and models did the grading; people checked 63 of the keys. Engineers opened only about 19% of the investigated alerts, and used the analysis on a third of those.",
         "receipts": ["https://arxiv.org/html/2612.21445v1"],
         "tags": ["on-call", "incident-response", "root-cause", "production", "rules-for-causes"]
     },

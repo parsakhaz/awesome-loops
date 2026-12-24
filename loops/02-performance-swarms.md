@@ -8,7 +8,7 @@
 
 - [NBR: A Swarm That Cuts the Bytes Your App Sends](#nbr-neon-byte-reduction): Unleash a swarm across transport, WebSocket framing, HTTP compression, payload diffs, and prefetching to slash wire bytes.
 - [12-Hour Mobile Speed Run: Go After Anything Over 20 ms (86% Faster, by Theo's Account)](#theo-12h-mobile-perf-loop): Let the agent build its own benchmark first, then go after everything that takes over 20 milliseconds.
-- [TypeScript Compiler Port to Rust, Then a 10-Hour Run to Shrink It](#theo-ts-rust-binary-speed-swarm): Port a compiler (tsc to Rust), then make it 6 times smaller, with the full compatibility suite as the judge.
+- [TypeScript Compiler Port to Rust, Then a 10-Hour Run to Shrink It](#theo-ts-rust-binary-speed-swarm): Port a compiler (tsc to Rust), then make it 6 times smaller (by Theo's account), with the full compatibility suite as the judge.
 - [The 5-Part 100x Performance & Re-Architecture /goal](#devin-100x-performance-goal): Combine 100x speed, 50% code deletion, edge-case hunting, and unlimited-time re-evaluation in one loop.
 - [Fast-Anything: Change Only the Slow Hot Paths](#fast-anything-rust-hotpaths): Do not rewrite the whole app. Profile it, change or port only the slow parts, check the output is the same, and measure.
 - [Eliminate Unnecessary Sequential Async Calls on Hot Paths](#sequential-async-hotpath-scan): Low-risk, high-signal diff sweep that parallelizes accidental waterfall awaits across hot code paths.
@@ -21,7 +21,7 @@
 - [Anthropic: Live-Traffic Python → Rust Migration Loop](#anthropic-messages-api-rust-migration): How to loop on migrating a mission-critical production API when verifying edge-case parity is harder than writing the Rust code.
 - [Proof-of-Possibility Cross-Model Handoff Loop (Neon to Fable)](#proof-of-possibility-cross-model): Let one model run for hours to prove that a hard speed goal can be met. Then give its branch to a second model to rebuild cleanly.
 - [Cloudflare vinext: Next.js Rebuilt on Vite in One Week for About $1,100 in Tokens](#cloudflare-vinext-1100-framework-rewrite): Use a framework's public API and its own tests as the specification, and rebuild it on a new base over about 800 coding sessions.
-- [AutoKernel: Sleep-to-Optimized Triton & CUDA GPU Kernel Autoresearch](#rightnow-autokernel-triton): Hand it any PyTorch model, go to sleep, and wake up to profiled Triton or CUDA C++ kernels that were checked against PyTorch.
+- [AutoKernel: Sleep-to-Optimized Triton & CUDA GPU Kernel Autoresearch](#rightnow-autokernel-triton): The makers say: hand it any PyTorch model, go to sleep, and wake up to profiled Triton or CUDA C++ kernels that were checked against PyTorch.
 - [Evo: Turn Any Codebase Into a Parallel Tree-Search Autoresearch Loop](#evo-codebase-tree-search): Two commands that discover what to measure in your repo, instrument the benchmark automatically, and run parallel subagent tree search.
 - [Depyler: An Overnight Command That Aims for 80% (the Goal Took Two Months)](#depyler-overnight-compiler-80): Checked-in 50-iteration overnight compiler-convergence loop for a Python→Rust transpiler that self-heals dirty git state and grinds corpus compile pass rate all night.
 - [Tobi Lütke's DGX Station Autoresearch: Scratch-Built Rust + SM103 CUDA Inference Engine](#tobi-dgx-station-autoresearch-500toks): No portability layer, no model zoo: let Gemini 4 Neon + autoresearch build a hardware-specialized Rust/CUDA serving engine from scratch for ~$500 of tokens.
@@ -99,7 +99,7 @@ Step 3: If the resulting diff is huge, split it cleanly into independently verif
 <a id="theo-ts-rust-binary-speed-swarm"></a>
 ## TypeScript Compiler Port to Rust, Then a 10-Hour Run to Shrink It
 
-*Port a compiler (tsc to Rust), then make it 6 times smaller, with the full compatibility suite as the judge.*
+*Port a compiler (tsc to Rust), then make it 6 times smaller (by Theo's account), with the full compatibility suite as the judge.*
 
 - **Author / Source:** @theo (pingdotgg/ts-rust) · [https://github.com/pingdotgg/ts-rust](https://github.com/pingdotgg/ts-rust)
 - **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
@@ -399,7 +399,7 @@ Phase 2 (Craftsman: Claude Opus / Fable):
 <a id="rightnow-autokernel-triton"></a>
 ## AutoKernel: Sleep-to-Optimized Triton & CUDA GPU Kernel Autoresearch
 
-*Hand it any PyTorch model, go to sleep, and wake up to profiled Triton or CUDA C++ kernels that were checked against PyTorch.*
+*The makers say: hand it any PyTorch model, go to sleep, and wake up to profiled Triton or CUDA C++ kernels that were checked against PyTorch.*
 
 - **Author / Source:** RightNow-AI (RightNow-AI/autokernel) · [https://github.com/RightNow-AI/autokernel](https://github.com/RightNow-AI/autokernel)
 - **Evidence:** `vendor` (the main result comes from someone who sells the agent, model or tool)

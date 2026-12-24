@@ -567,7 +567,7 @@
     {
       "id": "theo-ts-rust-binary-speed-swarm",
       "title": "TypeScript Compiler Port to Rust, Then a 10-Hour Run to Shrink It",
-      "tagline": "Port a compiler (tsc to Rust), then make it 6 times smaller, with the full compatibility suite as the judge.",
+      "tagline": "Port a compiler (tsc to Rust), then make it 6 times smaller (by Theo's account), with the full compatibility suite as the judge.",
       "category": "02-performance-swarms",
       "ambition": "moonshot",
       "evidence": "measured",
@@ -4235,7 +4235,7 @@
     {
       "id": "rightnow-autokernel-triton",
       "title": "AutoKernel: Sleep-to-Optimized Triton & CUDA GPU Kernel Autoresearch",
-      "tagline": "Hand it any PyTorch model, go to sleep, and wake up to profiled Triton or CUDA C++ kernels that were checked against PyTorch.",
+      "tagline": "The makers say: hand it any PyTorch model, go to sleep, and wake up to profiled Triton or CUDA C++ kernels that were checked against PyTorch.",
       "category": "02-performance-swarms",
       "ambition": "high",
       "evidence": "vendor",
@@ -7573,7 +7573,7 @@
       "source_url": "https://arxiv.org/abs/2612.21445",
       "prompt": "[Reconstructed from the paper, sections III and V]\n\nStart when the alert fires, not when someone asks.\n\nRules for naming a cause:\n- A change that shipped after the problem began cannot be the cause, however good it looks.\n- Before you name a change, show that it reached the affected place and that the symptom was absent before.\n- \"Transient\" describes a problem. It does not explain it.\n- Say \"no related incidents\" only after a search that worked.\n- Link every number to the query that produced it. If you do not know, say so and list what you tested.\n\nReading is free. Anything that changes production waits for a person.",
       "verifier": "This graded a sample, not each live alert: an answer key written from human records before any report is read, two model judges from different families, and a third for disagreements.",
-      "outcome": "On 568 alerts with a clear answer key, it named the exact cause in 41%, was at least pointing the right way in 65%, and misled in 4%. A general agent on the same model, without WhatsApp's skills and setup, scored 27%, 46% and 16%. WhatsApp's system investigated 7,447 paging alerts (the more urgent kind), and only 2,287 of them had a clear key at all. A model wrote the key and models did the grading; people checked 63 of the keys. Engineers opened only about 19% of the investigated alerts, and used the analysis on a third of those.",
+      "outcome": "On 568 alerts with a clear answer key, it named the exact cause in 41%, was at least pointing the right way in 65%, and misled in 4%. A general agent on the same model, without WhatsApp's skills and setup, scored 27%, 46% and 16%. WhatsApp's system investigated 10,408 alerts in 30 days. Of 7,447 paging alerts (the more urgent kind) that it investigated, only 2,287 had a clear key at all. A model wrote the key and models did the grading; people checked 63 of the keys. Engineers opened only about 19% of the investigated alerts, and used the analysis on a third of those.",
       "receipts": [
         "https://arxiv.org/html/2612.21445v1"
       ],
