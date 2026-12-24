@@ -853,7 +853,7 @@ Once this is done:
 - Estimate how many lines of code we'll shed by deleting all comments.""",
         "verifier": "Lint ratchet rule in CI + generated ADRs + filed hack issues + reusable `/delete-comment` skill.",
         "outcome": "No numbers from the author. On one small package, a user reports 257 of 496 lines gone. Another says about 64,000 comment lines went. All self-reported.",
-        "note": "Keep the comments that explain a workaround next to the code. One user tested it on a repo of about 335,000 lines: with those comments removed, an agent broke the workaround in 13 of 25 runs, against 2 of 25 with them kept. They guess that a separate decision record helps only if the agent opens it ([post](https://x.com/HermenyS7/status/2123833641394401686)).",
+        "note": "Keep the comments that explain a workaround next to the code. One user tested it on a repo of about 335,000 lines: with those comments removed, an agent broke the workaround in 13 of 25 runs, against 2 of 25 with them kept. They guess that a separate decision record helps only if the agent opens it ([post](https://x.com/HermenyS7/status/2123833641394401686)). Before you paste: the prompt tells the agent to file an issue for each comment it calls an excuse, and it does not ask you first. To read them before they are filed, add: \"Show me the list of issues and wait for my yes before you file any.\"",
         "receipts": ["https://x.com/mattpocockuk/status/2123798388227403983", "https://x.com/HermenyS7/status/2123833641394401686", "https://x.com/iamautojoe/status/2124551380538888679", "https://x.com/ngweb/status/2123907859482124692"],
         "tags": ["comments", "adr", "lint-ratchet", "code-hygiene", "skills"]
     },
@@ -1642,6 +1642,7 @@ When all specs pass, output <promise>COMPLETE</promise>.""",
 /schedule every weekday at 6pm, check whether the code merged today drifted from the docs in /docs, and open a PR fixing anything out of date""",
         "verifier": "Labeled issues / clean docs PR opened automatically on drift.",
         "outcome": "Recipe only. In a talk, Anthropic showed the docs check as one it uses for the Claude Code docs. It gives no results for either half.",
+        "note": "Before you paste: routine 1 posts a one-line summary on each new issue every weekday, and it does not ask you first. To read them before others do, add: \"Do not post on the issues. Give me the summaries as a draft.\"",
         "receipts": ["https://claude.com/blog/introducing-routines-in-claude-code", "https://code.claude.com/docs/en/routines"],
         "tags": ["schedule", "routines", "cloud", "triage", "docs-sync"]
     },
@@ -3157,6 +3158,7 @@ Run a full-lifecycle Ralph PR loop on a scoped backlog/plan:
 4. If CI or review fails, feed exact failure logs into a targeted fix iteration; once green and clean, merge/finalize and advance to the next task until the plan is exhausted or max-budget/iterations hit.""",
         "verifier": "continuous-claude: GitHub checks on each PR. ralphex: the plan's tests and review agents.",
         "outcome": "The author built continuous-claude to take a big codebase from 0% to over 80% test coverage and wrote \"I got results I'm happy with\", but gives no final figure. The ralphex author ran a 25-task plan overnight and \"woke up to a surprisingly solid PR-ready branch\" (January 2026). They link no branch and give no cost.",
+        "note": "Before you paste: once checks and review pass, the prompt lets the agent merge its pull request and start the next task, and it does not ask you first. To keep the merge for yourself, add: \"Stop when the pull request is green and wait for my yes before you merge.\"",
         "receipts": ["https://github.com/AnandChowdhary/continuous-claude", "https://news.ycombinator.com/item?id=45938517", "https://github.com/umputun/ralphex", "https://news.ycombinator.com/item?id=46799135"],
         "tags": ["ralph", "continuous-claude", "ralphex", "ci", "pr-automation"]
     },
@@ -3259,6 +3261,7 @@ Run distributed peer-to-peer autoresearch across a pod of autonomous agents:
 3. Publish verified breakthroughs (metric delta + diff + reproduction command) back to the peer network so every other agent immediately builds on top of the new global best instead of duplicating dead branches.""",
         "verifier": "A shared score such as validation loss. Agents share every result, not only checked wins, and other agents rate them. There is no statistical test.",
         "outcome": "Hyperspace, which runs its own points and blockchain network, says 32 machines trained a language model together in 24 hours, and that 660 agents had run 27,247 experiments by April 2026. It says no statistical testing was done. AutoResearchClaw is a separate project. On its authors' own 25-topic test it scored 0.596 with no human help and 0.648 with a person guiding it, against 0.511 for AIDE-ML.",
+        "note": "Before you paste: step 3 tells the agent to publish its results, with the diff, to the peer network, and it does not ask you first. If other people can read that network, add: \"Show me each result and wait for my yes before you publish it.\"",
         "receipts": ["https://github.com/hyperspaceai/agi", "https://github.com/hyperspaceai/agi/tree/network-snapshots/snapshots", "https://github.com/aiming-lab/AutoResearchClaw", "https://arxiv.org/abs/2605.20025"],
         "tags": ["p2p", "distributed", "autoresearch", "scientific-discovery", "multi-agent"]
     },
@@ -4164,6 +4167,7 @@ Turn slow, brittle browser-clicking agents into an offline code-optimization loo
 4. Package the verified browser workflow as a clean subagent-as-a-tool returning structured outcomes.""",
         "verifier": "Zero-change baseline variance measurement + alternating candidate-vs-incumbent execution (up to 6× each) + RRSI statistical noise threshold gate before promoting playbook code.",
         "outcome": "Swapping 13 click tools for one code tool raised the pass rate from 33.5% to 81.5% on 28 purchase sites, not counting runs blocked by bot walls or outages. Of 39 sites tested later, 19 got a playbook that passed the checks. On those 19, median latency fell 41% and median model cost fell 65%. Engineers still merge the changes.",
+        "note": "Before you paste: step 3 repeats your browser workflow on the real target site, and the prompt names no test account. If the workflow pays, books or sends something, add: \"Use a test account, and stop before the step that pays, books or sends.\"",
         "receipts": [
             "https://builders.ramp.com/post/browser-automation-as-a-code-optimization-problem"
         ],

@@ -117,7 +117,7 @@ In this directory, 29 entries give a cost in dollars for a run or a result, from
 
 1. Check `/usage`. Settle permissions: [limit what the agent can reach](../patterns/green-then-what.md#before-the-night-approvals-are-not-enough). Keep the session open and the computer awake. (Makers)
 2. Commit each step. Keep a file: done, half done, next, failed tries. ([Makers, Mar 23, 2026](https://www.anthropic.com/research/long-running-claude))
-3. Put this in the first prompt, because the run continues without you: "After a limit, read the file and the diff first. Resume cut helpers by id. Never replace a helper before stopping the old one." (Resuming: makers. Rest: ours)
+3. Put this and the form below in the first prompt, because the run continues without you: "Keep this form in HANDOFF.md. Update it after each step. After a limit, read it and the diff first. Resume cut helpers by id. Never replace a helper before stopping the old one." (Resuming: makers. Rest: ours)
 
 **What to put in the file** (step 2). Closest test: a fresh copy of the same open model took over at 181 stops in 75 coding tasks. Notes cut the tokens it read by about 60%, writing them not counted. The gain in solved tasks was [not beyond chance](https://arxiv.org/html/2606.02875).
 
@@ -125,6 +125,7 @@ In this directory, 29 entries give a cost in dollars for a run or a result, from
 Claims, not facts. Read git status and the diff first. Undo nothing uncommitted.
 Task, word for word:
 Do not touch:
+Limits, and how much is used:
 Changed files:
 Last check, exact command and result:
 Done, and the check that passed:

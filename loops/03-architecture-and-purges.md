@@ -196,7 +196,7 @@ Once this is done:
 
 - **Verifier / Stop Signal:** Lint ratchet rule in CI + generated ADRs + filed hack issues + reusable `/delete-comment` skill.
 - **Observed Outcome / Receipts:** No numbers from the author. On one small package, a user reports 257 of 496 lines gone. Another says about 64,000 comment lines went. All self-reported.
-- **Worth knowing:** Keep the comments that explain a workaround next to the code. One user tested it on a repo of about 335,000 lines: with those comments removed, an agent broke the workaround in 13 of 25 runs, against 2 of 25 with them kept. They guess that a separate decision record helps only if the agent opens it ([post](https://x.com/HermenyS7/status/2123833641394401686)).
+- **Worth knowing:** Keep the comments that explain a workaround next to the code. One user tested it on a repo of about 335,000 lines: with those comments removed, an agent broke the workaround in 13 of 25 runs, against 2 of 25 with them kept. They guess that a separate decision record helps only if the agent opens it ([post](https://x.com/HermenyS7/status/2123833641394401686)). Before you paste: the prompt tells the agent to file an issue for each comment it calls an excuse, and it does not ask you first. To read them before they are filed, add: "Show me the list of issues and wait for my yes before you file any."
 - **Primary Links:** [receipt 1](https://x.com/mattpocockuk/status/2123798388227403983) · [receipt 2](https://x.com/HermenyS7/status/2123833641394401686) · [receipt 3](https://x.com/iamautojoe/status/2124551380538888679) · [receipt 4](https://x.com/ngweb/status/2123907859482124692)
 
 ---

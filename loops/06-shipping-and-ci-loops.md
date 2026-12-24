@@ -252,6 +252,7 @@ When all specs pass, output <promise>COMPLETE</promise>.
 
 - **Verifier / Stop Signal:** Labeled issues / clean docs PR opened automatically on drift.
 - **Observed Outcome / Receipts:** Recipe only. In a talk, Anthropic showed the docs check as one it uses for the Claude Code docs. It gives no results for either half.
+- **Worth knowing:** Before you paste: routine 1 posts a one-line summary on each new issue every weekday, and it does not ask you first. To read them before others do, add: "Do not post on the issues. Give me the summaries as a draft."
 - **Primary Links:** [receipt 1](https://claude.com/blog/introducing-routines-in-claude-code) · [receipt 2](https://code.claude.com/docs/en/routines)
 
 ---
@@ -861,6 +862,7 @@ Run a full-lifecycle Ralph PR loop on a scoped backlog/plan:
 
 - **Verifier / Stop Signal:** continuous-claude: GitHub checks on each PR. ralphex: the plan's tests and review agents.
 - **Observed Outcome / Receipts:** The author built continuous-claude to take a big codebase from 0% to over 80% test coverage and wrote "I got results I'm happy with", but gives no final figure. The ralphex author ran a 25-task plan overnight and "woke up to a surprisingly solid PR-ready branch" (January 2026). They link no branch and give no cost.
+- **Worth knowing:** Before you paste: once checks and review pass, the prompt lets the agent merge its pull request and start the next task, and it does not ask you first. To keep the merge for yourself, add: "Stop when the pull request is green and wait for my yes before you merge."
 - **Primary Links:** [receipt 1](https://github.com/AnandChowdhary/continuous-claude) · [receipt 2](https://news.ycombinator.com/item?id=45938517) · [receipt 3](https://github.com/umputun/ralphex) · [receipt 4](https://news.ycombinator.com/item?id=46799135)
 
 ---

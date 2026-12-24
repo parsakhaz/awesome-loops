@@ -552,6 +552,7 @@ Run distributed peer-to-peer autoresearch across a pod of autonomous agents:
 
 - **Verifier / Stop Signal:** A shared score such as validation loss. Agents share every result, not only checked wins, and other agents rate them. There is no statistical test.
 - **Observed Outcome / Receipts:** Hyperspace, which runs its own points and blockchain network, says 32 machines trained a language model together in 24 hours, and that 660 agents had run 27,247 experiments by April 2026. It says no statistical testing was done. AutoResearchClaw is a separate project. On its authors' own 25-topic test it scored 0.596 with no human help and 0.648 with a person guiding it, against 0.511 for AIDE-ML.
+- **Worth knowing:** Before you paste: step 3 tells the agent to publish its results, with the diff, to the peer network, and it does not ask you first. If other people can read that network, add: "Show me each result and wait for my yes before you publish it."
 - **Primary Links:** [receipt 1](https://github.com/hyperspaceai/agi) · [receipt 2](https://github.com/hyperspaceai/agi/tree/network-snapshots/snapshots) · [receipt 3](https://github.com/aiming-lab/AutoResearchClaw) · [receipt 4](https://arxiv.org/abs/2605.20025)
 
 ---

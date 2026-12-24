@@ -54,18 +54,22 @@ Directories like this one collect loops and rarely say when to drop them. So on 
 There are two ways to find out what a part is worth. An Anthropic author [cut a harness back hard](https://www.anthropic.com/engineering/harness-design-long-running-apps), got worse results, could not tell why, and then took out one part at a time. The Claude Code team [does the reverse](https://www.ycrootaccess.com/p/boris-cherny-building-claude-code): delete the whole prompt, then add it back line by line. This prompt takes out one part at a time.
 
 ```text
-You are testing whether this loop still needs all its parts.
+You are testing whether this loop still needs all its parts: <FILE OR FOLDER OF THE LOOP>.
+Money or token limit: <LIMIT>. At the limit, stop and report.
+Work in a copy that cannot merge, publish or send anything.
 
 1. List every part: each role, review round, rule, reset, retry and limit. For each one write what it guards
    against, when it was added, and for which model.
 2. Pick at least 10 past tasks with a known good result, hidden from the agent. Include some where the
    loop once failed, and one for every rule that must never be broken.
-3. Run the full loop on them. Record the result, the time and the tokens. This is the line to beat.
-4. Take out ONE part. Run each task more than once. Look at which tasks changed, not only at the total.
+3. Run the full loop on them, each task at least twice. Record the result, the time and the tokens.
+   This is the line to beat.
+4. Take out ONE part. Run each task as often as in step 3. Look at which tasks changed, not only at the total.
 5. No worse AND cheaper? Leave it out: the shorter loop is the new line to beat. If not, put it back.
    Ten clean tasks can still hide a 1 in 4 break rate, so repeat any close call.
 6. Never test by removal: limits on spending, permissions, backups, the build and the tests.
-7. Write down what you removed, why, and the model you tested with. Do it again when the model changes.
+7. When each part you may test has had its turn, stop. Tell me what to remove, why, and the model you tested with.
+   I change the real loop, and run this again when the model changes.
 ```
 
 **Ten tasks are a start, not a proof.** One of Anthropic's own prompt changes passed weeks of internal testing. A broader set of tests then [showed a 3% drop](https://www.anthropic.com/engineering/april-23-postmortem), and the change was taken back (April 2026).

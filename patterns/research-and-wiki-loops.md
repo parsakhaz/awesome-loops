@@ -59,6 +59,9 @@ Rules 1 and 3 to 8 rest on measured work, some of it small. So does the warning 
 Use it on anything already written: a wiki, a README, a report, a directory like this one.
 
 ```text
+You are the lead. Give the AUDITOR part to a fresh agent. Do the LEAD part yourself.
+
+AUDITOR
 You are an auditor. You did not write this text and you gain nothing if it passes.
 
 For each entry in <BATCH>:
@@ -75,21 +78,23 @@ For each entry in <BATCH>:
    by the same author. Then write "not found after <N> searches", never "there is no source".
 
 Write one row per field to change: entry, grade, verdict, field, replacement, reason, links opened.
+An entry with nothing to change gets one row too: HOLDS or CANNOT OPEN.
 Change nothing yourself.
 
+LEAD
 For the first two batches, give the same batch to a second auditor who does not know about the first.
 If you can, make that one a different model, at least as strong as the first.
 Count how often they agree. That shows clear instructions, not right answers. Use the facts from both.
-Before you trust one auditor alone, plant known errors and count what it finds.
+Before you trust one auditor alone, plant known errors in a copy and count what it finds.
 
 Before anything is cut, give every REMOVE and NOT FOUND to a defender: a fresh agent whose only job is to find
 the source the auditors missed.
-Keep only what it can prove, with the link. Cut the rest.
+Keep only what it can prove, with the link. Show me the rest before you cut it.
 
 Apply the fixes as exact swaps of old text for new. Never ask an agent to rewrite the whole page from this list.
 ```
 
-We added NOT FOUND, the different model, the planted errors and the defender's place before the cut after the first runs below. A [small trial](#test-the-checker-first) has since tried all of it but the different model.
+We added NOT FOUND, the different model, the planted errors and the defender's place before the cut after the first runs below. A [small trial](#test-the-checker-first) has since tried all of it but the different model. After that trial we added the first line, the names AUDITOR and LEAD, the row for entries with nothing to change, "in a copy", and showing you the cuts first. Those words are not tested. Steps 1 to 8 did not change.
 
 **Our run, December 24, 2026.** We gave 37 entries of this directory, in two batches, to two auditors per batch. None of the four could see another's work.
 
@@ -142,7 +147,7 @@ So invention was the rare fault. Making things sound bigger was the common one. 
 
 Put known errors in a copy of your text and count how many the checker finds. In [30 science papers with 357 planted errors](https://arxiv.org/abs/2611.17052) (November 12, 2026), wrong citations were missed most. In astrophysics, ten AI reviewers found on average 9% of the subtle ones and 24% of the blatant ones. In [10 psychology papers with 100 planted errors](https://arxiv.org/abs/2611.12820) (November 9, 2026), all systems together missed 7. All 7 were deletions: needed text had been taken out. So plant both kinds, and check a clean copy for false alarms. AI judged most results in both. Neither shows that finding planted errors means finding real ones.
 
-**Our trial, December 24, 2026.** We wrote 50 short claims with links, in two sets, and meant 28 to have a fault. Each set had two fresh readers. All four were Claude Opus 5.6 with the prompt above and at most 25 page reads. None saw another's work or was told of the faults.
+**Our trial, December 24, 2026.** We wrote 50 short claims with links, in two sets, and meant 28 to have a fault. Each set had two fresh readers. All four were Claude Opus 5.6 with the prompt above, before its last changes, and at most 25 page reads. None saw another's work or was told of the faults.
 
 | By our key | Claims | First reader | Second reader |
 |---|---|---|---|
@@ -164,7 +169,7 @@ Put known errors in a copy of your text and count how many the checker finds. In
 - The prompt above kept all six others, two in softer words, and found the interview. It made 13 searches.
 - The stricter one kept five, one in softer words, and missed the interview after 24 searches. But it wrote NOT FOUND, not REMOVE.
 
-So the prompt stays as it is. Of four readers who checked the interview claim, one found the proof. **Do not cut a claim on one reader's word.**
+So steps 1 to 8 stay as they are. Of four readers who checked the interview claim, one found the proof. **Do not cut a claim on one reader's word.**
 
 **What this does not show.** One model wrote most of the faults and looked for them, and we kept the score. Long pages are harder. Each reader ran once. We did not score the new wording, or try another model.
 
@@ -174,8 +179,9 @@ Use it to find new things. The finder and the judge must never be the same agent
 
 ```text
 LEAD
-1. Write one question per researcher. Give each a different place to start.
-2. Give every researcher the list of what you already have.
+Topic: <TOPIC>. What I already have: <FILE OR NOTHING>. Limit: <NUMBER> researchers, <MINUTES> minutes, one round.
+1. Write one question per researcher. Give each a different place to start, and a stop time that leaves time for the checker.
+2. Give every researcher and checker the list of what I already have.
 
 RESEARCHER (one question each)
 3. Open the source of every find. Record who did it, for how long, what came out, what failed, and the link.
@@ -188,10 +194,11 @@ CHECKER (a fresh agent that found none of these and opens each source itself)
 8. Verdict: keep, keep with changes (write the exact wording), merge, ledger only, reject, or could not check.
 
 LEAD
-9. Publish only what survived, in the checker's words. Put the rest in a ledger with the reason.
+9. Write a draft with only what survived, in the checker's words. Put the rest in a ledger with the reason.
+   Then stop. I decide what to publish.
 ```
 
-**Our run, December 24, 2026.** Three checkers went through 40 finds. We added "could not check" to step 8 later.
+**Our run, December 24, 2026.** Three checkers went through 40 finds. We added "could not check" to step 8 later, and after this run the topic line, the limits, the list for the checker and the stop in step 9.
 
 - **None passed as first written.** 24 were worth keeping after changes. 16 were merged into older entries, kept in the ledger only, or rejected.
 - The researchers copied numbers well. The errors were in titles, in what a number was divided by, and in plans described as if they had been used.
@@ -205,13 +212,14 @@ LEAD
 Use it to keep a finished collection true. Facts go out of date even when nobody edits the page.
 
 ```text
-Every entry has a "last checked" date.
-Once a week:
+List: <FILE>. Every entry has a "last checked" date. If one has none, treat it as the oldest.
+A scheduler starts this once a week. Do one pass, then stop:
 1. Take the 20 entries with the oldest date.
-2. Run the claim audit on them. Look first for: dead links, renamed projects, numbers the author has replaced,
+2. Run the claim audit in <FILE WITH LOOP 1> on them. Look first for: dead links, renamed projects, numbers the author has replaced,
    pull requests that were closed or reverted, prices.
-3. Fix or remove. Set the date only on entries whose source you opened this week.
-4. Write down how many had gone wrong since the last check. That number tells you how often to run this.
+3. Apply each FIX. Remove nothing: list it for me with the reason.
+   Set the date only on entries whose source you opened this week.
+4. Write down how many had gone wrong since the last check. That number tells me how often to run this.
 ```
 
 **Status:** not run on a schedule yet. We can only report a first look: of 355 links in this directory, one had moved and two posts on X were gone. The text was a much bigger problem than the links. In that audit, both readers judged that 6 of 219 older entries had been right once and were later changed by their author.

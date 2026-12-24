@@ -96,7 +96,7 @@ If you work alone and progress stops, start one fresh agent from the best saved 
 before you add helpers.
 
 If you use helpers:
-- Start them in the first quarter of the time. After that, start no new ones.
+- Start them in the first quarter of the time. After that, start no new ones, except the checker at the end.
 - Assume they cannot see this chat. Give each one every shared fact and every rule, its own files,
   its own worktree, its test, and its stop time.
 - Each helper saves its work after every step that passes its test.
@@ -106,7 +106,8 @@ If you use helpers:
 - Inside that 40%, let one fresh agent run the real test and compare the result with the task,
   not with your report.
 
-At the end, report: helpers started, finished and dropped, time, cost,
+Do not merge to main or publish. At the end, report: the last full test result, who wrote the tests,
+which parts are missing, helpers started, finished and dropped, time, cost,
 and whether one agent would have been enough.
 ```
 
@@ -117,6 +118,8 @@ The line about a fresh start has some evidence. A team with [regular resets](../
 ```text
 Request, word for word: <REQUEST>           [ours]
 Your part: <RESULT>. Not yours: <REST>      [makers advise it]
+Every rule: <RULES>. Stop at: <TIME>        [ours]
+Change only: <FILES>, in <WORKTREE>         [ours]
 Right when: <WHAT MUST BE TRUE>             [mixed tests]
 Start at: <FILES, LINKS, EXACT NAMES>       [mixed tests]
 My guesses, check first: <GUESSES>          [ours]
