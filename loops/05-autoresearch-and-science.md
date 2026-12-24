@@ -182,7 +182,7 @@ You're the chief scientist of an AI lab with 8 GPUs. You're Andrej Karpathy. Run
 
 - **Verifier / Stop Signal:** Fixed validation metric across parallel GPU workers + multi-seed final validation.
 - **Observed Outcome / Receipts:** Ran 11+ hours autonomously executing 568 experiments; spontaneously evolved a 3-phase scientific strategy (broad exploration → focused refinement → heavy multi-seed validation).
-- **Worth knowing:** Do not judge the run by how busy the GPUs are. Ask for a plan first: which early result rules a setting out, and when to look. In a simulated test, such a plan plus a program that stops the jobs cut about 90% of the extra delay for three Claude models ([paper](https://arxiv.org/abs/2611.31027)). The tasks were picked for their waste, and all jobs were known in advance. Ideas made up on the way were not tested.
+- **Worth knowing:** Do not judge the run by how busy the GPUs are. Ask for a plan first: which early result rules a setting out, and when to look. In a simulated test, such a plan plus a program that stops the jobs cut about 90% of the extra delay for three Claude models ([paper](https://arxiv.org/abs/2611.31027)). The tasks were picked for their waste, and all jobs were known in advance. Ideas made up on the way were not tested. Before you paste: this names no goal to improve, no end and no limit on time or money. Add this line: "Improve YOUR METRIC in this repo, and stop after 12 hours or 500 runs."
 
 ---
 

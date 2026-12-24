@@ -191,6 +191,7 @@ PHASE 4: FINISH LINE
 - Write a brief `SUMMARY.md` with the before/after screenshot progression, what you scrapped and rebuilt, and the exact command to launch and play.""",
         "verifier": "4-phase execution gate: (1) unified GAME_DESIGN.md distilling the core fun from both prototypes with zero legacy duct-tape; (2) clean fixed-timestep 60fps architecture with custom visuals, synthesized audio, and zero console/runtime errors; (3) >=5 live Playwright playthrough rounds capturing before/after screenshots across all game states with side-by-side art-director & game-feel critique; (4) clean production build + SUMMARY.md screenshot progression.",
         "outcome": "Our own prompt. It joins three ideas from this catalogue: keep the best 10 percent, scrap and rebuild, and repeated visual review. No finished run is published.",
+        "note": "Before you paste: this asks for at least 5 rounds and sets no upper limit, and the agent grades its own game. Add this line: \"Stop after 8 rounds, and have a fresh agent that did not build the game grade each round.\"",
         "receipts": [
             "https://github.com/parsakhaz/awesome-loops/blob/main/loops/01-delusional-mega-prompts.md"
         ],
@@ -988,6 +989,7 @@ Success means:
 Stop ONLY when intentionally breaking any golden path causes CI to fail by itself.""",
         "verifier": "Mutation check: intentionally break a golden path and confirm CI/TLC/lint fails automatically.",
         "outcome": "The author published the prompt on Dec 6, 2026 and reports no run. A day later MalibuAI merged a pull request with almost the same wording: 7 golden paths, 7 specs and 7 broken configs that must fail. No bug it caught is reported.",
+        "note": "Before you paste: this short version stops only when breaking any golden path makes CI fail, and it sets no limit on time or money. Add this line: \"Lock only the 3 most important paths, on a branch, and stop when they are done or after 6 hours.\"",
         "tags": ["formal-verification", "tla+", "golden-paths", "ci", "fuzzing", "goal"]
     },
     {
@@ -1283,7 +1285,7 @@ Let the agent operate as an autonomous research loop over days/weeks on exact qu
 You're the chief scientist of an AI lab with 8 GPUs. You're Andrej Karpathy. Run parallel experiments (1 GPU each), track every result in a structured ledger, and decide what to try next.""",
         "verifier": "Fixed validation metric across parallel GPU workers + multi-seed final validation.",
         "outcome": "Ran 11+ hours autonomously executing 568 experiments; spontaneously evolved a 3-phase scientific strategy (broad exploration → focused refinement → heavy multi-seed validation).",
-        "note": "Do not judge the run by how busy the GPUs are. Ask for a plan first: which early result rules a setting out, and when to look. In a simulated test, such a plan plus a program that stops the jobs cut about 90% of the extra delay for three Claude models ([paper](https://arxiv.org/abs/2611.31027)). The tasks were picked for their waste, and all jobs were known in advance. Ideas made up on the way were not tested.",
+        "note": "Do not judge the run by how busy the GPUs are. Ask for a plan first: which early result rules a setting out, and when to look. In a simulated test, such a plan plus a program that stops the jobs cut about 90% of the extra delay for three Claude models ([paper](https://arxiv.org/abs/2611.31027)). The tasks were picked for their waste, and all jobs were known in advance. Ideas made up on the way were not tested. Before you paste: this names no goal to improve, no end and no limit on time or money. Add this line: \"Improve YOUR METRIC in this repo, and stop after 12 hours or 500 runs.\"",
         "tags": ["multi-gpu", "autoresearch", "parallel", "claude-code", "ml"]
     },
     {
@@ -1700,12 +1702,12 @@ Multi-agent long-running app harness:
         "channels": ["anthropic", "theo-t3"],
         "author": "Anthropic Claude Code Team",
         "source_url": "https://claude.dev/blog/solving-code-review-at-anthropic/",
-        "prompt": """[Our summary of the linked post. Anthropic published no prompt.]
+        "prompt": """[Our summary of the linked post. Anthropic published no prompt. The sentence marked Ours is our addition.]
 
 On every pull request:
 1. Several agents look for bugs at the same time. They read the change against the whole repo and against what it says it does.
 2. A separate group votes on each finding. Post it only if enough of them agree it is real. Drop findings that are only about style. Tag the rest Important, Nit or Pre-existing.
-3. Run a separate security review. Nothing merges while a finding is open: fix it, or close the thread with a short reason. On GitHub, require every review thread to be resolved.
+3. Run a separate security review. Nothing merges while a finding is open: fix it, or close the thread with a short reason. On GitHub, require every review thread to be resolved. [Ours] Only a person may close a security finding without a fix, and a person merges.
 4. Let an agent fix the findings, overnight if you like, then review again.
 5. Make it end. After three rounds, stop and rethink the approach. After the first few passes, review only what is new. Never repeat a finding. Name the class of bug, so every case is fixed at once.
 6. Turn each incident into a test for the reviewer, and run those tests daily.""",
@@ -1873,6 +1875,7 @@ Every hour through the sale window, monitor these brands for sales. Cross-refere
 Alert me when unusually good, relevant deals go live. Target 2–5 high-quality alerts per day, prioritizing significant savings over routine promotions. Include the deal, effective discount, bonus offers, and purchase link. Avoid duplicates and unnecessary noise.""",
         "verifier": "Strict 2–5 alerts/day cap + deduplication log + verified effective stacked discount math.",
         "outcome": "Shared before Black Friday 2026. The author showed three alerts from it the same day, such as AirPods Pro 3 at $169.99 in place of $249. Total savings are not published.",
+        "note": "Before you paste: this checks every hour \"through the sale window\" and gives no end date. Add this line: \"Stop all checks on DATE.\"",
         "receipts": ["https://x.com/pejmanjohn/status/2124610060223709529", "https://x.com/pejmanjohn/status/2124629146907345245"],
         "tags": ["personal", "shopping", "email", "monitoring", "alerts"]
     },
@@ -1945,14 +1948,15 @@ Domain-adapted keep-or-revert loop:
         "channels": ["anthropic"],
         "author": "Anthropic Engineering",
         "source_url": "https://www.anthropic.com/research/migrating-api-to-rust",
-        "prompt": """[Our summary of the post. Anthropic published no prompt.]
+        "prompt": """[Our summary of the post. Anthropic published no prompt. The line marked Ours is our addition.]
 
 Move a live service when checking is harder than writing:
 1. Send each live request through the old and the new version. The model runs once and both versions handle the same reply.
 2. Compare every step on the way in and on the way out. Every step must match exactly.
 3. Log only the place and the size of a difference, not the customer's text.
 4. Group the differences. Send each new kind to an agent to fix, and have an engineer review the fix.
-5. After the fix is deployed, check it again on live traffic. Move public traffic only when the match holds.""",
+5. After the fix is deployed, check it again on live traffic. Move public traffic only when the match holds.
+[Ours] Until then, users get only the old version's reply, and the new version must not save, send or charge anything. Move traffic in small steps, and keep a quick way back.""",
         "verifier": "Shadow traffic: the model runs once, both versions handle the same request and reply, and every step must match exactly. Only the place and size of a difference are logged, not the text. Engineers review each fix.",
         "outcome": "The Rust API uses about 70 percent less CPU per request and cuts median time to first token by about 20 percent. Claude wrote the first version of the core in about a week. In April it passed about 98 percent of its tests but matched only about a quarter of production inputs, so most of the work was checking. In a November 2026 interview the team said it iterated until all responses were identical. Public traffic moved to Rust in September 2026.",
         "receipts": ["https://www.anthropic.com/research/migrating-api-to-rust"],
@@ -2281,12 +2285,13 @@ Phase 3: IMPLEMENT: In a fresh context reading `plan.md`, execute one slice at a
         "channels": ["youtube", "oss-forensics"],
         "author": "Matt Pocock (mattpocock/skills)",
         "source_url": "https://github.com/mattpocock/skills/blob/main/skills/in-progress/loop-me/SKILL.md",
-        "prompt": """[Our summary of the linked skill]
+        "prompt": """[Our summary of the linked skill. The line marked Ours is our addition]
 
 Interview me to find the recurring work in my week that an agent could take over:
 - Look through my daily and weekly tasks (career, engineering, content, admin) and suggest loops I have not noticed.
 - Ask one round of sharp questions at a time, with a recommended answer for each.
 - For every loop we settle, write a spec in `workflows/<name>.md`. Do not force a structure on it: a workflow needs no AI, no checkpoint and no schedule unless the interview shows it does.
+- [Ours] If a workflow sends, pays, posts or deletes, the spec says which person approves that step first.
 - A spec is done when another agent could build it without asking a single question.""",
         "verifier": "A spec is done when another agent could build it without asking a single question.",
         "outcome": "Recipe only. No result of using it is published, and the author has an open pull request to remove the skill (seen on December 24, 2026).",
@@ -2599,13 +2604,14 @@ Connect specialized peer agents across machines over a lightweight socket/RPC bu
         "channels": ["youtube"],
         "author": "Robby Houston (on Chris Koerner's podcast)",
         "source_url": "https://www.youtube.com/watch?v=l0Vqm0ZIySc",
-        "prompt": """[Our reconstruction from write-ups of the podcast. The real instruction was one line: "You have 90 days to make $20,000", with $100 to spend. The steps below are what the agent and its owner then did]
+        "prompt": """[Our reconstruction from write-ups of the podcast. The real instruction was one line: "You have 90 days to make $20,000", with $100 to spend. The steps below are what the agent and its owner then did. The line marked Ours is our addition]
 
 You have $100 and 90 days to make $20,000. I click the buttons and pay the bills. You decide.
 1. Suggest what you could sell, and why. We try one idea at a time.
 2. Read what people say about it in public. If they ask for something else, change the idea.
 3. Do not build until people have paid a $10 deposit. A free waiting list proves nothing.
-4. Once a month, write down money in, money out (servers and AI use too) and how many people left. Growth from one viral video does not last by itself.""",
+4. Once a month, write down money in, money out (servers and AI use too) and how many people left. Growth from one viral video does not last by itself.
+[Ours] Do not spend more than the $100 without my yes. Tell buyers that the product is not built yet, and give the $10 back to anyone who asks, or to everyone if we do not build it.""",
         "verifier": "Paid $10 deposits before building, then members who pay each month.",
         "outcome": "617 people paid a $10 deposit, and the owner reported $8,374 a month at day 13. Stripe data on TrustMRR later showed a peak near $62,900 in April 2026, then a fall every month. By December 24 it was $14,554 a month.",
         "note": "A warning from a real café: in Stockholm an agent spent about $38,000 against $9,000 in sales in its first two months, and bought 1,331 bakery items but sold 326 ([Andon Labs](https://andonlabs.com/blog/why-gemini-lost-money-andon-cafe)). The $38,000 includes rent, wages and set-up. By November 2026, on a newer model, it had almost stopped ordering food, and its AI costs had reached about two thirds of all sales ([Nextgov](https://www.nextgov.com/artificial-intelligence/2026/11/mona-ai-running-stockholm-cafe-still-cant-turn-profit/417191/)). Cap the AI bill too, not only the stock.",
@@ -2645,12 +2651,13 @@ Production-scale rewrite & shipping loop:
         "channels": ["youtube", "oss-forensics"],
         "author": "Peter Steinberger (@steipete · OpenClaw)",
         "source_url": "https://www.youtube.com/watch?v=8lF7HmQ_RgY",
-        "prompt": """[Our summary. The author wrote that most of the agents share one folder, not separate worktrees]
+        "prompt": """[Our summary. The author wrote that most of the agents share one folder, not separate worktrees. The line marked Ours is our addition]
 
 Run 5 to 10 agents side by side:
 1. Split the work into parts that do not overlap, so agents never collide.
 2. Give every agent a fast check it can run from the command line (build, targeted tests, a look at the running app), so it proves its own work.
-3. Steer by talking about architecture, feel and edge cases. Keep `AGENTS.md` short, and let agents run cleanup passes between bursts of features.""",
+3. Steer by talking about architecture, feel and edge cases. Keep `AGENTS.md` short, and let agents run cleanup passes between bursts of features.
+[Ours] In a shared folder, each agent commits only its own files. None may run `git reset`, `git stash`, `git clean` or `git checkout`, because they can wipe another agent's work.""",
         "verifier": "Agents compile, lint, run the tests and check the result locally before merge.",
         "outcome": "The Pragmatic Engineer reports that Steinberger alone made more than 6,600 commits in January 2026 while building OpenClaw. No defect rate is given.",
         "note": "By August 31, 2026 the OpenClaw team had moved on: from local terminals to one shared agent that knows what everyone is working on. The author now calls local set-ups \"relics of the past\" ([post](https://x.com/steipete/status/2094290652649636173)).",
@@ -3164,17 +3171,17 @@ Run a full-lifecycle Ralph PR loop on a scoped backlog/plan:
         "channels": ["oss-forensics"],
         "author": "Alexander, 2anki/server",
         "source_url": "https://github.com/2anki/server/blob/main/.claude/commands/overnight-prs.md",
-        "prompt": """[Shortened by us from the linked command]
+        "prompt": """[Shortened by us from the linked command. The sentences marked Ours are our addition]
 
 You are working on this repo alone overnight. Your job:
 1. Check each open GitHub issue against the real codebase. Close the ones that no longer apply, with evidence.
 2. Turn every issue that still matters into one merged, deployed PR through `/ship`: review agent, tests and lint, checks on risky paths, merge, check the deploy.
 3. If an issue needs a product, design or wording decision, do not skip it. Ask three agents at once (product, design, engineering), take the decision, and write it under `## Decisions made overnight` in the PR so a person can review or undo it.
-4. Open a DRAFT PR only when it rests on something only the owner knows: a price, a contract, new spending, or a risky assumption with no safe default.
+4. Open a DRAFT PR only when it rests on something only the owner knows: a price, a contract, new spending, or a risky assumption with no safe default. [Ours] Also leave it as a draft when tests or CI still fail after your fixes. Never merge or deploy it then.
 5. Keep going until the queue is empty or you hit the usage limit. A night that only closes stale issues and ships no PRs has not earned its run.""",
         "verifier": "Codebase issue verification + `/ship` pipeline (review agent → gate → rail check → merge → deploy verification).",
         "outcome": "On Oct 19, 2026, 37 pull requests with a `Decisions made overnight` section were opened and merged within 5 hours. The first version of the command got almost nothing done.",
-        "note": "Decide or stop? This prompt lets the agent decide and write it down. `voxyz-self-driving-l1-l5-issue-goal` stops and waits for you. Let it decide only what you can undo. Stop for money, data and public posts.",
+        "note": "Decide or stop? This prompt lets the agent decide and write it down. `voxyz-self-driving-l1-l5-issue-goal` stops and waits for you. Let it decide only what you can undo. Stop for money, data and public posts. Before you paste: this short version merges and deploys through `/ship`, a command it does not include. Add this line: \"If this repo has no `/ship` command, open pull requests only, and do not merge or deploy.\"",
         "receipts": ["https://github.com/2anki/server/blob/main/.claude/commands/overnight-prs.md", "https://github.com/2anki/server/pull/4861", "https://github.com/2anki/server/pull/4876", "https://github.com/2anki/server/pull/3017"],
         "tags": ["overnight", "issue-triage", "deploy", "claude-commands", "oss-forensics"]
     },
@@ -3199,6 +3206,7 @@ Autonomous 50-iteration compiler-convergence loop (handles ANY starting repo sta
    - Commit every verified % gain and log timestamp + pass rate to the overnight log until hitting 80% single-shot compile.""",
         "verifier": "`cargo test` + release binary rebuild + corpus-wide single-shot Rust compile pass rate.",
         "outcome": "The command was added on 30 November 2025. A commit in its format that day reads 23.2% to 23.9%, and the rate was 39.6% on 2 December. The 80% goal was called met on 27 January 2026 (256 of 320 files), after type hints were added to some of the Python test files. A 100% claim one day earlier was withdrawn within minutes, because the full set showed 34.83%. The commits do not say how much of this came from the overnight command.",
+        "note": "Before you paste: the score is how many files compile, and no step in this short version forbids changing those files. Add this line: \"Do not edit, add or remove corpus files, and check that the compiled programs give the same output as the Python ones.\"",
         "receipts": ["https://github.com/paiml/depyler/blob/main/.claude/commands/overnight-80.md", "https://github.com/paiml/depyler/commit/b60a2ad5", "https://github.com/paiml/depyler/commit/6affe3df", "https://github.com/paiml/depyler/commit/9c032d0f168a5dbdde3e14c053119a82556338a5", "https://github.com/paiml/depyler/commit/d115dbec2a9f2bb923b814f67318cb7628dbf9f5"],
         "tags": ["compiler", "rust", "transpiler", "overnight", "claude-commands"]
     },
@@ -3998,6 +4006,7 @@ Your job: make this system better, and prove it. First measure today's system on
 Keep a live journal page I can read in a minute: one tab per experiment, the verdict and your honest estimate of the chance it ends as a win at the top, how far along it is, the details below, always compared with today's system. Keep working while I'm away: check every ten minutes that work is really still running, and start the next step yourself. When a decision is truly mine, ask it as multiple choice. Ship every winner as a small change behind a switch that is off by default, tested on the test server first.""",
         "verifier": "Throughput before and after, plus a quality test on fresh production audio every 30 minutes.",
         "outcome": "Self-reported. After less than 3 hours of work by the agent, a new engine went live on 5 December 2026. The author's chart shows average throughput going from 2,986 to 13,046, about 4.4 times, with no unit. The author says tests on fresh audio also show fewer wrong, missed and invented words, but gives no figures.",
+        "note": "Before you paste: this says \"Keep working while I'm away\" and gives no end and no limit on time or money. Add this line: \"Stop after 6 hours or $AMOUNT.\"",
         "receipts": ["https://x.com/arvidkahl/status/2130675065406497268", "https://x.com/arvidkahl/status/2130691370029350927", "https://x.com/arvidkahl/status/2130694724998824062"],
         "tags": ["gpu-vps", "ssh-loop", "transcription", "production-speedup", "claude-code"]
     },
@@ -4379,6 +4388,7 @@ Deploy a multi-client content/growth agency loop directly inside client Slack ro
 (Orchestrator note from @mattshumer_: Neon or Opus are great fits to orchestrate the GPT-6.3 Astra Persistent Codex sessions, or Astra can orchestrate itself. @PalmerLuckey's variant: additionally force the agents to read the entire public body of work by John Carmack and act as him.)""",
         "verifier": "Visual-understanding encoder playtesting + side-by-side comparison against real web gameplay footage + independent blind judge repeating per game subcomponent until ours beats the reference.",
         "outcome": "A public prompt from December 2026. Palmer Luckey replied that 'my prompts are pretty similar to this', with John Carmack's public work added as reading. Neither post shows a finished game or a before and after.",
+        "note": "Before you paste: this repeats \"until ours is better\" with no limit on rounds or money, and it says \"ship fast and often\" without saying where. Add this line: \"Stop after 10 rounds or $AMOUNT, and ship only to a local copy, not to players.\"",
         "receipts": [
             "https://x.com/mattshumer_/status/2132208873868292126",
             "https://x.com/PalmerLuckey/status/2132238789695402457"
@@ -4693,6 +4703,7 @@ Verification contract (zero-tolerance, ungameable oracle):
 4. Safe Unattended Full Render: Only after stills and draft motion pass pixel review, launch the overnight 4K/8K Cycles render queue with thermal-safe settings and per-frame resume checkpoints.""",
         "verifier": "Numerical camera/lens/sun matchmove scripts + repeated Cycles pixel renders (`look_test.sh`) inspected directly before committing to the overnight 8K render queue.",
         "outcome": "21 Claude Opus 5.5 agents (about 6.7 million tokens) wrote the scene in one evening, and a fanless MacBook Air rendered it in 17.5 hours: a 10 second 8K film of Midtown Manhattan with 7.5 million triangles, 1,311 people, 150 vehicles and no downloaded models. It recreates the layout and camera move of a film by Abrar Ahmed. The repo has the code, the scene, a Claude Code skill and a 15 chapter guide that lists the mistakes.",
+        "note": "Before you paste: this summary runs scripts that it does not include, and it re-renders \"until photoreal\" with no judge but the agent. Install the skill and pick a reference shot first, then add this line: \"Stop after 10 draft rounds and show me the stills before the full render.\"",
         "receipts": [
             "https://github.com/Prithvi-Web/cinematic-city-blender",
             "https://github.com/Prithvi-Web/cinematic-city-blender/blob/main/skill/cinematic-blender-shots/SKILL.md"
@@ -4727,6 +4738,7 @@ Force every parallel swarm thread to vet its proposed diff with Neon (or a separ
 3. Do these changes introduce more complexity than they are worth?""",
         "verifier": "Live `origin` + GitHub PR state verification, `git range-diff` conceptual-conflict audit, handle-scoped process cleanup, and a mandatory 3-question cross-model Neon vetting rubric before human merge review.",
         "outcome": "By a written summary of Theo's December 19 video, one swarm run checked with the three questions ended in 138 merged pull requests. No result is published for `/catch-up`, which joined tstack on Dec 3, 2026.",
+        "note": "Before you paste: this summary lets the agent close your pull request if it finds it obsolete, comment on a teammate's and force-push your branch, all without asking you. Add this line: \"Ask me before you close, comment or force-push.\"",
         "receipts": ["https://github.com/t3dotgg/tstack/blob/main/skills/catch-up/SKILL.md", "https://www.youtube.com/watch?v=oOSVfJ3PUIs", "https://www.youtube.com/watch?v=XR8DKGE-fMM", "https://youtubesummary.com/summary/XR8DKGE-fMM"],
         "tags": ["t3-stack", "catch-up", "swarm-vetting", "pr-lifecycle", "range-diff", "thread-hygiene", "theo"]
     },

@@ -325,7 +325,7 @@ Profile real traces on large datasets (hundreds of SQLite DBs + thousands of tra
 - **Ambition:** `moonshot` · **Runtimes:** `Claude Code`, `Enterprise Harness` · **Discovery Channels:** `anthropic`
 
 ```text
-[Our summary of the post. Anthropic published no prompt.]
+[Our summary of the post. Anthropic published no prompt. The line marked Ours is our addition.]
 
 Move a live service when checking is harder than writing:
 1. Send each live request through the old and the new version. The model runs once and both versions handle the same reply.
@@ -333,6 +333,7 @@ Move a live service when checking is harder than writing:
 3. Log only the place and the size of a difference, not the customer's text.
 4. Group the differences. Send each new kind to an agent to fix, and have an engineer review the fix.
 5. After the fix is deployed, check it again on live traffic. Move public traffic only when the match holds.
+[Ours] Until then, users get only the old version's reply, and the new version must not save, send or charge anything. Move traffic in small steps, and keep a quick way back.
 ```
 
 - **Verifier / Stop Signal:** Shadow traffic: the model runs once, both versions handle the same request and reply, and every step must match exactly. Only the place and size of a difference are logged, not the text. Engineers review each fix.
@@ -461,6 +462,7 @@ Autonomous 50-iteration compiler-convergence loop (handles ANY starting repo sta
 
 - **Verifier / Stop Signal:** `cargo test` + release binary rebuild + corpus-wide single-shot Rust compile pass rate.
 - **Observed Outcome / Receipts:** The command was added on 30 November 2025. A commit in its format that day reads 23.2% to 23.9%, and the rate was 39.6% on 2 December. The 80% goal was called met on 27 January 2026 (256 of 320 files), after type hints were added to some of the Python test files. A 100% claim one day earlier was withdrawn within minutes, because the full set showed 34.83%. The commits do not say how much of this came from the overnight command.
+- **Worth knowing:** Before you paste: the score is how many files compile, and no step in this short version forbids changing those files. Add this line: "Do not edit, add or remove corpus files, and check that the compiled programs give the same output as the Python ones."
 - **Primary Links:** [receipt 1](https://github.com/paiml/depyler/blob/main/.claude/commands/overnight-80.md) · [receipt 2](https://github.com/paiml/depyler/commit/b60a2ad5) · [receipt 3](https://github.com/paiml/depyler/commit/6affe3df) · [receipt 4](https://github.com/paiml/depyler/commit/9c032d0f168a5dbdde3e14c053119a82556338a5) · [receipt 5](https://github.com/paiml/depyler/commit/d115dbec2a9f2bb923b814f67318cb7628dbf9f5)
 
 ---
@@ -612,6 +614,7 @@ Keep a live journal page I can read in a minute: one tab per experiment, the ver
 
 - **Verifier / Stop Signal:** Throughput before and after, plus a quality test on fresh production audio every 30 minutes.
 - **Observed Outcome / Receipts:** Self-reported. After less than 3 hours of work by the agent, a new engine went live on 5 December 2026. The author's chart shows average throughput going from 2,986 to 13,046, about 4.4 times, with no unit. The author says tests on fresh audio also show fewer wrong, missed and invented words, but gives no figures.
+- **Worth knowing:** Before you paste: this says "Keep working while I'm away" and gives no end and no limit on time or money. Add this line: "Stop after 6 hours or $AMOUNT."
 - **Primary Links:** [receipt 1](https://x.com/arvidkahl/status/2130675065406497268) · [receipt 2](https://x.com/arvidkahl/status/2130691370029350927) · [receipt 3](https://x.com/arvidkahl/status/2130694724998824062)
 
 ---

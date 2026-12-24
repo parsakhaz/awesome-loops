@@ -316,12 +316,12 @@ Multi-agent long-running app harness:
 - **Ambition:** `production` · **Runtimes:** `Enterprise Harness`, `Claude Code` · **Discovery Channels:** `anthropic`, `theo-t3`
 
 ```text
-[Our summary of the linked post. Anthropic published no prompt.]
+[Our summary of the linked post. Anthropic published no prompt. The sentence marked Ours is our addition.]
 
 On every pull request:
 1. Several agents look for bugs at the same time. They read the change against the whole repo and against what it says it does.
 2. A separate group votes on each finding. Post it only if enough of them agree it is real. Drop findings that are only about style. Tag the rest Important, Nit or Pre-existing.
-3. Run a separate security review. Nothing merges while a finding is open: fix it, or close the thread with a short reason. On GitHub, require every review thread to be resolved.
+3. Run a separate security review. Nothing merges while a finding is open: fix it, or close the thread with a short reason. On GitHub, require every review thread to be resolved. [Ours] Only a person may close a security finding without a fix, and a person merges.
 4. Let an agent fix the findings, overnight if you like, then review again.
 5. Make it end. After three rounds, stop and rethink the approach. After the first few passes, review only what is new. Never repeat a finding. Name the class of bug, so every case is fixed at once.
 6. Turn each incident into a test for the reviewer, and run those tests daily.
@@ -673,12 +673,13 @@ Connect specialized peer agents across machines over a lightweight socket/RPC bu
 - **Ambition:** `delusional` · **Runtimes:** `Claude Code`, `Codex`, `OpenClaw` · **Discovery Channels:** `youtube`, `oss-forensics`
 
 ```text
-[Our summary. The author wrote that most of the agents share one folder, not separate worktrees]
+[Our summary. The author wrote that most of the agents share one folder, not separate worktrees. The line marked Ours is our addition]
 
 Run 5 to 10 agents side by side:
 1. Split the work into parts that do not overlap, so agents never collide.
 2. Give every agent a fast check it can run from the command line (build, targeted tests, a look at the running app), so it proves its own work.
 3. Steer by talking about architecture, feel and edge cases. Keep `AGENTS.md` short, and let agents run cleanup passes between bursts of features.
+[Ours] In a shared folder, each agent commits only its own files. None may run `git reset`, `git stash`, `git clean` or `git checkout`, because they can wipe another agent's work.
 ```
 
 - **Verifier / Stop Signal:** Agents compile, lint, run the tests and check the result locally before merge.
@@ -874,19 +875,19 @@ Run a full-lifecycle Ralph PR loop on a scoped backlog/plan:
 - **Ambition:** `high` · **Runtimes:** `Claude Code` · **Discovery Channels:** `oss-forensics`
 
 ```text
-[Shortened by us from the linked command]
+[Shortened by us from the linked command. The sentences marked Ours are our addition]
 
 You are working on this repo alone overnight. Your job:
 1. Check each open GitHub issue against the real codebase. Close the ones that no longer apply, with evidence.
 2. Turn every issue that still matters into one merged, deployed PR through `/ship`: review agent, tests and lint, checks on risky paths, merge, check the deploy.
 3. If an issue needs a product, design or wording decision, do not skip it. Ask three agents at once (product, design, engineering), take the decision, and write it under `## Decisions made overnight` in the PR so a person can review or undo it.
-4. Open a DRAFT PR only when it rests on something only the owner knows: a price, a contract, new spending, or a risky assumption with no safe default.
+4. Open a DRAFT PR only when it rests on something only the owner knows: a price, a contract, new spending, or a risky assumption with no safe default. [Ours] Also leave it as a draft when tests or CI still fail after your fixes. Never merge or deploy it then.
 5. Keep going until the queue is empty or you hit the usage limit. A night that only closes stale issues and ships no PRs has not earned its run.
 ```
 
 - **Verifier / Stop Signal:** Codebase issue verification + `/ship` pipeline (review agent → gate → rail check → merge → deploy verification).
 - **Observed Outcome / Receipts:** On Oct 19, 2026, 37 pull requests with a `Decisions made overnight` section were opened and merged within 5 hours. The first version of the command got almost nothing done.
-- **Worth knowing:** Decide or stop? This prompt lets the agent decide and write it down. [voxyz-self-driving-l1-l5-issue-goal](06-shipping-and-ci-loops.md#voxyz-self-driving-l1-l5-issue-goal) stops and waits for you. Let it decide only what you can undo. Stop for money, data and public posts.
+- **Worth knowing:** Decide or stop? This prompt lets the agent decide and write it down. [voxyz-self-driving-l1-l5-issue-goal](06-shipping-and-ci-loops.md#voxyz-self-driving-l1-l5-issue-goal) stops and waits for you. Let it decide only what you can undo. Stop for money, data and public posts. Before you paste: this short version merges and deploys through `/ship`, a command it does not include. Add this line: "If this repo has no `/ship` command, open pull requests only, and do not merge or deploy."
 - **Primary Links:** [receipt 1](https://github.com/2anki/server/blob/main/.claude/commands/overnight-prs.md) · [receipt 2](https://github.com/2anki/server/pull/4861) · [receipt 3](https://github.com/2anki/server/pull/4876) · [receipt 4](https://github.com/2anki/server/pull/3017)
 
 ---
@@ -1080,6 +1081,7 @@ Force every parallel swarm thread to vet its proposed diff with Neon (or a separ
 
 - **Verifier / Stop Signal:** Live `origin` + GitHub PR state verification, `git range-diff` conceptual-conflict audit, handle-scoped process cleanup, and a mandatory 3-question cross-model Neon vetting rubric before human merge review.
 - **Observed Outcome / Receipts:** By a written summary of Theo's December 19 video, one swarm run checked with the three questions ended in 138 merged pull requests. No result is published for `/catch-up`, which joined tstack on Dec 3, 2026.
+- **Worth knowing:** Before you paste: this summary lets the agent close your pull request if it finds it obsolete, comment on a teammate's and force-push your branch, all without asking you. Add this line: "Ask me before you close, comment or force-push."
 - **Primary Links:** [receipt 1](https://github.com/t3dotgg/tstack/blob/main/skills/catch-up/SKILL.md) · [receipt 2](https://www.youtube.com/watch?v=oOSVfJ3PUIs) · [receipt 3](https://www.youtube.com/watch?v=XR8DKGE-fMM) · [receipt 4](https://youtubesummary.com/summary/XR8DKGE-fMM)
 
 ---

@@ -185,6 +185,7 @@ PHASE 4: FINISH LINE
 
 - **Verifier / Stop Signal:** 4-phase execution gate: (1) unified GAME_DESIGN.md distilling the core fun from both prototypes with zero legacy duct-tape; (2) clean fixed-timestep 60fps architecture with custom visuals, synthesized audio, and zero console/runtime errors; (3) >=5 live Playwright playthrough rounds capturing before/after screenshots across all game states with side-by-side art-director & game-feel critique; (4) clean production build + SUMMARY.md screenshot progression.
 - **Observed Outcome / Receipts:** Our own prompt. It joins three ideas from this catalogue: keep the best 10 percent, scrap and rebuild, and repeated visual review. No finished run is published.
+- **Worth knowing:** Before you paste: this asks for at least 5 rounds and sets no upper limit, and the agent grades its own game. Add this line: "Stop after 8 rounds, and have a fresh agent that did not build the game grade each round."
 - **Primary Links:** [receipt 1](https://github.com/parsakhaz/awesome-loops/blob/main/loops/01-delusional-mega-prompts.md)
 
 ---
@@ -465,6 +466,7 @@ your job is to orchestrate codex (gpt-6.3 astra) agents to 1000x this game, in a
 
 - **Verifier / Stop Signal:** Visual-understanding encoder playtesting + side-by-side comparison against real web gameplay footage + independent blind judge repeating per game subcomponent until ours beats the reference.
 - **Observed Outcome / Receipts:** A public prompt from December 2026. Palmer Luckey replied that 'my prompts are pretty similar to this', with John Carmack's public work added as reading. Neither post shows a finished game or a before and after.
+- **Worth knowing:** Before you paste: this repeats "until ours is better" with no limit on rounds or money, and it says "ship fast and often" without saying where. Add this line: "Stop after 10 rounds or $AMOUNT, and ship only to a local copy, not to players."
 - **Primary Links:** [receipt 1](https://x.com/mattshumer_/status/2132208873868292126) · [receipt 2](https://x.com/PalmerLuckey/status/2132238789695402457)
 
 ---
@@ -492,6 +494,7 @@ your job is to orchestrate codex (gpt-6.3 astra) agents to 1000x this game, in a
 
 - **Verifier / Stop Signal:** Numerical camera/lens/sun matchmove scripts + repeated Cycles pixel renders (`look_test.sh`) inspected directly before committing to the overnight 8K render queue.
 - **Observed Outcome / Receipts:** 21 Claude Opus 5.5 agents (about 6.7 million tokens) wrote the scene in one evening, and a fanless MacBook Air rendered it in 17.5 hours: a 10 second 8K film of Midtown Manhattan with 7.5 million triangles, 1,311 people, 150 vehicles and no downloaded models. It recreates the layout and camera move of a film by Abrar Ahmed. The repo has the code, the scene, a Claude Code skill and a 15 chapter guide that lists the mistakes.
+- **Worth knowing:** Before you paste: this summary runs scripts that it does not include, and it re-renders "until photoreal" with no judge but the agent. Install the skill and pick a reference shot first, then add this line: "Stop after 10 draft rounds and show me the stills before the full render."
 - **Primary Links:** [receipt 1](https://github.com/Prithvi-Web/cinematic-city-blender) · [receipt 2](https://github.com/Prithvi-Web/cinematic-city-blender/blob/main/skill/cinematic-blender-shots/SKILL.md)
 
 ---

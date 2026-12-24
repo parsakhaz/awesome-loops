@@ -156,6 +156,7 @@ Alert me when unusually good, relevant deals go live. Target 2–5 high-quality 
 
 - **Verifier / Stop Signal:** Strict 2–5 alerts/day cap + deduplication log + verified effective stacked discount math.
 - **Observed Outcome / Receipts:** Shared before Black Friday 2026. The author showed three alerts from it the same day, such as AirPods Pro 3 at $169.99 in place of $249. Total savings are not published.
+- **Worth knowing:** Before you paste: this checks every hour "through the sale window" and gives no end date. Add this line: "Stop all checks on DATE."
 - **Primary Links:** [receipt 1](https://x.com/pejmanjohn/status/2124610060223709529) · [receipt 2](https://x.com/pejmanjohn/status/2124629146907345245)
 
 ---
@@ -308,12 +309,13 @@ Overnight skill evolution loop (GEPA / Darwin-skill pattern):
 - **Ambition:** `everyday` · **Runtimes:** `Claude Code`, `Any Agent` · **Discovery Channels:** `youtube`, `oss-forensics`
 
 ```text
-[Our summary of the linked skill]
+[Our summary of the linked skill. The line marked Ours is our addition]
 
 Interview me to find the recurring work in my week that an agent could take over:
 - Look through my daily and weekly tasks (career, engineering, content, admin) and suggest loops I have not noticed.
 - Ask one round of sharp questions at a time, with a recommended answer for each.
 - For every loop we settle, write a spec in `workflows/<name>.md`. Do not force a structure on it: a workflow needs no AI, no checkpoint and no schedule unless the interview shows it does.
+- [Ours] If a workflow sends, pays, posts or deletes, the spec says which person approves that step first.
 - A spec is done when another agent could build it without asking a single question.
 ```
 
@@ -382,13 +384,14 @@ Apply Karpathy's autoresearch pattern to outbound / ad creatives via an hourly o
 - **Ambition:** `delusional` · **Runtimes:** `OpenClaw`, `Personal Agent`, `Claude Code` · **Discovery Channels:** `youtube`
 
 ```text
-[Our reconstruction from write-ups of the podcast. The real instruction was one line: "You have 90 days to make $20,000", with $100 to spend. The steps below are what the agent and its owner then did]
+[Our reconstruction from write-ups of the podcast. The real instruction was one line: "You have 90 days to make $20,000", with $100 to spend. The steps below are what the agent and its owner then did. The line marked Ours is our addition]
 
 You have $100 and 90 days to make $20,000. I click the buttons and pay the bills. You decide.
 1. Suggest what you could sell, and why. We try one idea at a time.
 2. Read what people say about it in public. If they ask for something else, change the idea.
 3. Do not build until people have paid a $10 deposit. A free waiting list proves nothing.
 4. Once a month, write down money in, money out (servers and AI use too) and how many people left. Growth from one viral video does not last by itself.
+[Ours] Do not spend more than the $100 without my yes. Tell buyers that the product is not built yet, and give the $10 back to anyone who asks, or to everyone if we do not build it.
 ```
 
 - **Verifier / Stop Signal:** Paid $10 deposits before building, then members who pay each month.
