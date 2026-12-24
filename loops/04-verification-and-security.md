@@ -256,8 +256,8 @@ Autonomous defensive security audit loop (authorized repos only):
 ```
 
 - **Verifier / Stop Signal:** Deterministic crash/exploit reproducer + sanitizer verification + maintainer triage.
-- **Observed Outcome / Receipts:** Claude Opus 4.6 found 22 Firefox vulnerabilities in two weeks. Mozilla rated 14 of them high severity and shipped most fixes in Firefox 148. Separately, Anthropic said in May 2026 that its Glasswing partners had found more than 10,000 high or critical vulnerabilities in their own software. In Anthropic's own open source scan, 1,752 high or critical findings were checked, mostly by outside firms, and 90.6% were real.
-- **Primary Links:** [receipt 1](https://www.anthropic.com/news/mozilla-firefox-security) · [receipt 2](https://www.firefox.com/en-US/blog/hardening-firefox-anthropic-red-team/) · [receipt 3](https://www.anthropic.com/news/glasswing-initial-update) · [receipt 4](https://anthropic.com/research/oss-scanner-dec-2026)
+- **Observed Outcome / Receipts:** Claude Opus 4.6 found 22 Firefox vulnerabilities in two weeks. With Mythos Preview, Mozilla then fixed 271 in Firefox 150 (April 2026), 180 of them high severity. In Anthropic's open source scan, outside firms had checked 6,265 findings by December 5, 2026 and confirmed 94.1%. Of 5,279 reported to maintainers, 1,424 were patched. Anthropic also says partners found over 10,000 high or critical flaws in their own software.
+- **Primary Links:** [receipt 1](https://www.anthropic.com/news/mozilla-firefox-security) · [receipt 2](https://hacks.mozilla.org/2026/05/behind-the-scenes-hardening-firefox/) · [receipt 3](https://red.anthropic.com/2026/cvd/) · [receipt 4](https://www.firefox.com/en-US/blog/hardening-firefox-anthropic-red-team/) · [receipt 5](https://www.anthropic.com/news/glasswing-initial-update)
 
 ---
 
@@ -413,6 +413,7 @@ Implement Attractor as described by https://github.com/strongdm/attractor
 
 - **Verifier / Stop Signal:** Independent satisfaction-score evaluation against hidden external holdout scenarios running on a Digital Twin Universe.
 - **Observed Outcome / Receipts:** StrongDM says it built twins of Okta, Jira, Slack, Google Docs, Drive and Sheets and can run thousands of scenarios per hour against them. Simon Willison saw working demos in October 2025. Outside writers place it at Level 5, the top of Dan Shapiro's scale. No satisfaction scores or defect rates are published, and the attractor repo holds three specs and no code.
+- **Worth knowing:** In November 2026 the person who built it told a conference to "please stop building software factories", partly as a joke, and meant new ideas: "most of the time we don't know what we want". For a product that already has users, they still want one ([talk](https://ai.engineer/code/2026/talks/justin-mccarthy)).
 - **Primary Links:** [receipt 1](https://factory.strongdm.ai/) · [receipt 2](https://github.com/strongdm/attractor) · [receipt 3](https://simonwillison.net/2026/Feb/7/software-factory)
 
 ---

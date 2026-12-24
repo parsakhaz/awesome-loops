@@ -1133,8 +1133,8 @@ Autonomous defensive security audit loop (authorized repos only):
 2. Require every candidate vulnerability to be paired with a deterministic reproducer / crash / test oracle (eliminating speculative false positives).
 3. Triage by severity, verify against latest main, draft minimal patches, and route verified disclosures to maintainers.""",
         "verifier": "Deterministic crash/exploit reproducer + sanitizer verification + maintainer triage.",
-        "outcome": "Claude Opus 4.6 found 22 Firefox vulnerabilities in two weeks. Mozilla rated 14 of them high severity and shipped most fixes in Firefox 148. Separately, Anthropic said in May 2026 that its Glasswing partners had found more than 10,000 high or critical vulnerabilities in their own software. In Anthropic's own open source scan, 1,752 high or critical findings were checked, mostly by outside firms, and 90.6% were real.",
-        "receipts": ["https://www.anthropic.com/news/mozilla-firefox-security", "https://www.firefox.com/en-US/blog/hardening-firefox-anthropic-red-team/", "https://www.anthropic.com/news/glasswing-initial-update", "https://anthropic.com/research/oss-scanner-dec-2026"],
+        "outcome": "Claude Opus 4.6 found 22 Firefox vulnerabilities in two weeks. With Mythos Preview, Mozilla then fixed 271 in Firefox 150 (April 2026), 180 of them high severity. In Anthropic's open source scan, outside firms had checked 6,265 findings by December 5, 2026 and confirmed 94.1%. Of 5,279 reported to maintainers, 1,424 were patched. Anthropic also says partners found over 10,000 high or critical flaws in their own software.",
+        "receipts": ["https://www.anthropic.com/news/mozilla-firefox-security", "https://hacks.mozilla.org/2026/05/behind-the-scenes-hardening-firefox/", "https://red.anthropic.com/2026/cvd/", "https://www.firefox.com/en-US/blog/hardening-firefox-anthropic-red-team/", "https://www.anthropic.com/news/glasswing-initial-update"],
         "tags": ["anthropic", "firefox", "glasswing", "zero-day", "security"]
     },
     {
@@ -1658,7 +1658,7 @@ Multi-agent long-running app harness:
 2. Generator: Implement one vertical slice per session, leaving durable git commits + progress handoff notes.
 3. Independent Evaluator (no write tools): Launch the live app in a real browser, test every interactive flow, grade both functional correctness and visual craft against a concrete rubric, and reject with specific defects until all criteria pass.""",
         "verifier": "A separate agent uses the live app in a browser and scores it against set limits.",
-        "outcome": "One run each: a single agent took 20 minutes and $9, and play was broken. The harness took 6 hours and $200, and it worked.",
+        "outcome": "One run each: a single agent took 20 minutes and $9, and play was broken. The harness took 6 hours and $200, and it worked. With a newer model the author dropped the sprints: 4 hours and $124, on a different app.",
         "receipts": [
             "https://www.anthropic.com/research/harness-design-long-running-apps",
             "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents"
@@ -1735,7 +1735,8 @@ Hierarchical swarm architecture for week-long greenfield builds (e.g. browser en
 - Workers execute in isolated sandboxes with zero awareness of the global swarm, pushing verified changes.
 - Judge agents evaluate progress at cycle boundaries and decide whether to continue, redirect, or stop.""",
         "verifier": "Rust compiler + screenshots compared with a reference. Commits could break.",
-        "outcome": "Agents wrote over 3 million lines of a rough demo browser in about a week. Reviewers found commits that did not compile, and SIG scored its maintainability 1.3 out of 5.",
+        "outcome": "Agents wrote a rough demo browser in about a week. Reviewers found commits that did not compile, and SIG scored its maintainability 1.3 out of 5. Cursor later said it \"fell far short of polished software\".",
+        "note": "In July 2026 Cursor ran its old and new swarms on the same task (SQLite in Rust, from the documentation alone) with the same models and time. The new one passed more of a hidden test suite with every model mix. What changed: several reviewers that look at different things, and a neutral agent that settles merge conflicts. Cursor sells it ([post](https://cursor.com/blog/agent-swarm-model-economics)).",
         "receipts": ["https://cursor.com/blog/scaling-agents", "https://cursor.com/blog/self-driving-codebases", "https://github.com/wilsonzlin/fastrender", "https://simonwillison.net/2026/Jan/23/fastrender/", "https://www.softwareimprovementgroup.com/blog/quality-of-fastrender/"],
         "tags": ["cursor", "swarm", "hierarchy", "fastrender", "multi-agent"]
     },
@@ -1971,7 +1972,7 @@ Closed-loop background agent contract:
 2. Pull live production context (Datadog/Sentry traces, feature flags).
 3. Implement fix + tests; for UI changes, boot a live preview and visually inspect screenshots to verify the fix before opening a PR.""",
         "verifier": "Tests + telemetry correlation + live visual preview screenshots attached to PR.",
-        "outcome": "By late 2026, Ramp's Inspect accounts for ~75% of all merged pull requests at Ramp.",
+        "outcome": "In October 2026 Ramp said Inspect made 74% of its merged pull requests. Ramp now sells it. No defect rate is published.",
         "receipts": ["https://builders.ramp.com/post/why-we-built-our-background-agent", "https://newsletter.pragmaticengineer.com/p/why-ramp-built-inspect", "https://ramp.com/blog/introducing-inspect"],
         "tags": ["ramp", "inspect", "cloud-vm", "visual-verification", "enterprise"]
     },
@@ -1992,6 +1993,7 @@ Closed-loop background agent contract:
 3. Open clean, owner-routed PRs with automated test proof; track fleet convergence centrally.""",
         "verifier": "Per-repo build & test suites + central fleet-migration dashboard.",
         "outcome": "Spotify merged more than 1,500 agent pull requests by November 2025 and says migrations took 60 to 90% less time than by hand. It now merges 1,000 in about 10 days, by its own count. In one later migration it opened 240 pull requests but gave up on one of three frameworks because the code varied too much, and most target repositories had no tests, so owners checked by hand (April 22, 2026).",
+        "note": "By March 2026 Spotify had taken the AI judge out of this loop. As the models got better, checks in the prompt, the build and the tests were enough: \"we haven't really looked back\" ([talk](https://www.infoq.com/presentations/spotify-ai-codebase-migration-agent/)).",
         "tags": ["spotify", "honk", "fleet-migrations", "context-engineering", "enterprise"]
     },
     {
@@ -2203,7 +2205,7 @@ Overnight skill evolution loop (GEPA / Darwin-skill pattern):
         "evidence": "measured",
         "runtimes": ["Claude Code", "Codex", "Any Agent"],
         "channels": ["youtube", "oss-forensics"],
-        "author": "Dex Horthy (HumanLayer · AI Engineer)",
+        "author": "Dex Horthy (HumanLayer, now Factory)",
         "source_url": "https://www.youtube.com/watch?v=rmvDxxNubIg",
         "prompt": """[Our summary. The author's essay aims for 40 to 60% context use, and the 40% mark depends on model and task]
 
@@ -2213,6 +2215,7 @@ Phase 2: PLAN: In a fresh context reading ONLY `research.md`, write a step-by-st
 Phase 3: IMPLEMENT: In a fresh context reading `plan.md`, execute one slice at a time, compacting progress back to disk whenever context approaches ~40%.""",
         "verifier": "Human-reviewed `plan.md` + deterministic tests/lints after every implementation slice + context stayed <40%.",
         "outcome": "On BAML, a 300k-line Rust codebase, one bug fix and a cancellation feature were merged. The third PR (WASM) was closed without merging.",
+        "note": "In March 2026 the author gave a talk called [Everything We Got Wrong About Research-Plan-Implement](https://www.youtube.com/watch?v=YwZR6tc7qYg) and moved to more and smaller steps, with a person answering for each one.",
         "receipts": ["https://www.youtube.com/watch?v=rmvDxxNubIg", "https://github.com/humanlayer/advanced-context-engineering-for-coding-agents/blob/main/ace-fca.md", "https://github.com/BoundaryML/baml/pull/2259", "https://github.com/BoundaryML/baml/pull/2357", "https://github.com/BoundaryML/baml/pull/2330", "https://newsletter.pragmaticengineer.com/p/context-engineering-with-dex-horthy"],
         "tags": ["rpi", "context-compaction", "brownfield", "humanlayer", "youtube"]
     },
@@ -2509,8 +2512,8 @@ Two loops:
 - Inner loop, one per ticket or pull request, in a cloud sandbox: triage, spec, code, check, review.
 - Outer loop, every few hours or once a day: judge agents score a sample of past runs, group the failures that repeat, and open a pull request that fixes the factory's own skills, prompts or tools. A person reviews each one.""",
         "verifier": "Judge agents score a sample of runs, and a person reviews each proposed change.",
-        "outcome": "In one week Warp's factory opened 310 pull requests in 1,857 runs, at $17.63 and 16.6 human interactions each. Warp does not show that its self-made fixes cut failures.",
-        "receipts": ["https://www.youtube.com/watch?v=nKjPBAw_N_0", "https://www.warp.dev/blog/engineering-self-improving-software-factories", "https://www.warp.dev/blog/build-self-improving-software-factory", "https://claude.com/blog/how-warp-builds-self-improving-agents-on-claude"],
+        "outcome": "In one week Warp's factory opened 310 pull requests in 1,857 runs, at $17.63 and 16.6 human interactions each. The CEO says each cost about $80 at launch. Warp does not show that its self-made fixes cut failures.",
+        "receipts": ["https://www.youtube.com/watch?v=nKjPBAw_N_0", "https://www.warp.dev/blog/engineering-self-improving-software-factories", "https://www.warp.dev/blog/build-self-improving-software-factory", "https://claude.com/blog/how-warp-builds-self-improving-agents-on-claude", "https://finance.biggo.com/news/a3742fcaf1df3c66"],
         "tags": ["software-factory", "warp", "outer-loop", "self-improving", "youtube"]
     },
     {
@@ -2621,6 +2624,7 @@ Run 5 to 10 agents side by side:
 3. Steer by talking about architecture, feel and edge cases. Keep `AGENTS.md` short, and let agents run cleanup passes between bursts of features.""",
         "verifier": "Agents compile, lint, run the tests and check the result locally before merge.",
         "outcome": "The Pragmatic Engineer reports that Steinberger alone made more than 6,600 commits in January 2026 while building OpenClaw. No defect rate is given.",
+        "note": "By August 31, 2026 the OpenClaw team had moved on: from local terminals to one shared agent that knows what everyone is working on. The author now calls local set-ups \"relics of the past\" ([post](https://x.com/steipete/status/2094290652649636173)).",
         "receipts": ["https://www.youtube.com/watch?v=8lF7HmQ_RgY", "https://newsletter.pragmaticengineer.com/p/the-creator-of-clawd-i-ship-code", "https://steipete.me/posts/just-talk-to-it", "https://github.com/openclaw/openclaw"],
         "tags": ["parallel-terminals", "openclaw", "steipete", "orchestration", "youtube"]
     },
@@ -2651,6 +2655,7 @@ Implement Attractor as described by https://github.com/strongdm/attractor
 4. Compute probabilistic satisfaction scores via independent judge harnesses against the holdout scenarios before automated promotion.""",
         "verifier": "Independent satisfaction-score evaluation against hidden external holdout scenarios running on a Digital Twin Universe.",
         "outcome": "StrongDM says it built twins of Okta, Jira, Slack, Google Docs, Drive and Sheets and can run thousands of scenarios per hour against them. Simon Willison saw working demos in October 2025. Outside writers place it at Level 5, the top of Dan Shapiro's scale. No satisfaction scores or defect rates are published, and the attractor repo holds three specs and no code.",
+        "note": "In November 2026 the person who built it told a conference to \"please stop building software factories\", partly as a joke, and meant new ideas: \"most of the time we don't know what we want\". For a product that already has users, they still want one ([talk](https://ai.engineer/code/2026/talks/justin-mccarthy)).",
         "receipts": ["https://factory.strongdm.ai/", "https://github.com/strongdm/attractor", "https://simonwillison.net/2026/Feb/7/software-factory"],
         "tags": ["dark-factory", "strongdm", "digital-twin", "holdout-scenarios", "nlspec", "anti-goodhart"]
     },
@@ -2762,8 +2767,8 @@ Work through an implementation plan without stopping, with one fresh agent per t
 3. 'Rulings, not stalls': do not wait for a person over a small doubt. Decide with the spec as the authority, write down `Ruling: <decision>, <why>, <cost if wrong>`, and go on. Stop only for destructive actions, security limits, outside pushes or merges, or a plan that is broken at its core.
 4. When all tasks are done, review the whole branch once.""",
         "verifier": "Per-task spec + quality review passes + explicit rulings ledger + whole-branch final review.",
-        "outcome": "In the author's evals, version 6 took about 50% less time and 60% fewer tokens than before.",
-        "receipts": ["https://github.com/obra/superpowers/blob/main/skills/subagent-driven-development/SKILL.md", "https://blog.fsck.com/2026/06/15/Superpowers-6/"],
+        "outcome": "In the author's evals, version 6 took about half the time and almost 50% fewer tokens than before.",
+        "receipts": ["https://github.com/obra/superpowers/blob/main/skills/subagent-driven-development/SKILL.md", "https://github.com/obra/superpowers/blob/main/RELEASE-NOTES.md", "https://blog.fsck.com/2026/06/15/Superpowers-6/"],
         "tags": ["superpowers", "subagents", "two-stage-review", "rulings", "fresh-context"]
     },
     {
@@ -2833,8 +2838,8 @@ Large-scale automated migration state-machine loop (per file in parallel):
 // 2. Deterministic `verifyCompletion` callback checks whether the objective is ACTUALLY met.
 // 3. If not met -> inject structured failure feedback -> launch next outer iteration until pass or maxIterations.""",
         "verifier": "Programmatic `verifyCompletion` TypeScript predicate + sandboxed Playwright/DB assertions + iteration cap.",
-        "outcome": "Recipe only. Vercel Labs calls the package experimental and says its APIs may change. The README reports no result from a run.",
-        "receipts": ["https://github.com/vercel-labs/ralph-loop-agent"],
+        "outcome": "Recipe only, with no result from a run. Vercel Labs now lists it as a past experiment, no longer in development, because modern harnesses handle long loops themselves.",
+        "receipts": ["https://github.com/vercel-labs/ralph-loop-agent", "https://vercel.com/labs"],
         "tags": ["vercel", "ralph", "ai-sdk", "typescript", "sandbox", "playwright"]
     },
     {
@@ -4997,11 +5002,8 @@ CONSTRAINTS & EVALUATION HARNESS:
 4. Sandboxed Implementation With Strict Human Merge Gate:
    - Only for high-confidence actionable reports, launch an isolated cloud sandbox agent that reproduces the issue, writes the fix/feature, runs full CI/branch checks, and attaches a ready PR directly to the Inbox report. Robots never press Merge.""",
         "verifier": "Cross-source corroboration (error trace + session replay user-blocking proof) + isolated cloud sandbox CI/branch-protection checks + mandatory human merge gate optimizing for signal-to-noise rather than raw PR volume.",
-        "outcome": "The title of PostHog's talk says its agents shipped 6,000 PRs. The product page does not say how many of them came from this scout loop. PostHog sells this product.",
-        "receipts": [
-            "https://posthog.com/self-driving",
-            "https://www.youtube.com/watch?v=bQp756z71R0"
-        ],
+        "outcome": "PostHog had merged more than 6,500 pull requests in October 2026 by the 28th. It says 11% of them were opened by this loop on its own, after a scout found something. PostHog sells this product.",
+        "receipts": ["https://posthog.com/self-driving", "https://posthog.com/blog/self-driving-ci", "https://www.youtube.com/watch?v=bQp756z71R0"],
         "tags": ["posthog", "self-driving", "telemetry-loop", "scouts", "session-replay", "sandboxed-prs", "production"]
     },
     {

@@ -294,7 +294,7 @@ Multi-agent long-running app harness:
 ```
 
 - **Verifier / Stop Signal:** A separate agent uses the live app in a browser and scores it against set limits.
-- **Observed Outcome / Receipts:** One run each: a single agent took 20 minutes and $9, and play was broken. The harness took 6 hours and $200, and it worked.
+- **Observed Outcome / Receipts:** One run each: a single agent took 20 minutes and $9, and play was broken. The harness took 6 hours and $200, and it worked. With a newer model the author dropped the sprints: 4 hours and $124, on a different app.
 - **Primary Links:** [receipt 1](https://www.anthropic.com/research/harness-design-long-running-apps) · [receipt 2](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents)
 
 ---
@@ -374,7 +374,8 @@ Hierarchical swarm architecture for week-long greenfield builds (e.g. browser en
 ```
 
 - **Verifier / Stop Signal:** Rust compiler + screenshots compared with a reference. Commits could break.
-- **Observed Outcome / Receipts:** Agents wrote over 3 million lines of a rough demo browser in about a week. Reviewers found commits that did not compile, and SIG scored its maintainability 1.3 out of 5.
+- **Observed Outcome / Receipts:** Agents wrote a rough demo browser in about a week. Reviewers found commits that did not compile, and SIG scored its maintainability 1.3 out of 5. Cursor later said it "fell far short of polished software".
+- **Worth knowing:** In July 2026 Cursor ran its old and new swarms on the same task (SQLite in Rust, from the documentation alone) with the same models and time. The new one passed more of a hidden test suite with every model mix. What changed: several reviewers that look at different things, and a neutral agent that settles merge conflicts. Cursor sells it ([post](https://cursor.com/blog/agent-swarm-model-economics)).
 - **Primary Links:** [receipt 1](https://cursor.com/blog/scaling-agents) · [receipt 2](https://cursor.com/blog/self-driving-codebases) · [receipt 3](https://github.com/wilsonzlin/fastrender) · [receipt 4](https://simonwillison.net/2026/Jan/23/fastrender/) · [receipt 5](https://www.softwareimprovementgroup.com/blog/quality-of-fastrender/)
 
 ---
@@ -422,7 +423,7 @@ Closed-loop background agent contract:
 ```
 
 - **Verifier / Stop Signal:** Tests + telemetry correlation + live visual preview screenshots attached to PR.
-- **Observed Outcome / Receipts:** By late 2026, Ramp's Inspect accounts for ~75% of all merged pull requests at Ramp.
+- **Observed Outcome / Receipts:** In October 2026 Ramp said Inspect made 74% of its merged pull requests. Ramp now sells it. No defect rate is published.
 - **Primary Links:** [receipt 1](https://builders.ramp.com/post/why-we-built-our-background-agent) · [receipt 2](https://newsletter.pragmaticengineer.com/p/why-ramp-built-inspect) · [receipt 3](https://ramp.com/blog/introducing-inspect)
 
 ---
@@ -445,6 +446,7 @@ Fleet migration loop:
 
 - **Verifier / Stop Signal:** Per-repo build & test suites + central fleet-migration dashboard.
 - **Observed Outcome / Receipts:** Spotify merged more than 1,500 agent pull requests by November 2025 and says migrations took 60 to 90% less time than by hand. It now merges 1,000 in about 10 days, by its own count. In one later migration it opened 240 pull requests but gave up on one of three frameworks because the code varied too much, and most target repositories had no tests, so owners checked by hand (April 22, 2026).
+- **Worth knowing:** By March 2026 Spotify had taken the AI judge out of this loop. As the models got better, checks in the prompt, the build and the tests were enough: "we haven't really looked back" ([talk](https://www.infoq.com/presentations/spotify-ai-codebase-migration-agent/)).
 
 ---
 
@@ -489,7 +491,7 @@ Fleet migration loop:
 
 *Stay below the 40% context 'dumb zone' on complex brownfield repos by compacting Research and Plan into reviewable Markdown artifacts before fresh-context implementation.*
 
-- **Author / Source:** Dex Horthy (HumanLayer · AI Engineer) · [https://www.youtube.com/watch?v=rmvDxxNubIg](https://www.youtube.com/watch?v=rmvDxxNubIg)
+- **Author / Source:** Dex Horthy (HumanLayer, now Factory) · [https://www.youtube.com/watch?v=rmvDxxNubIg](https://www.youtube.com/watch?v=rmvDxxNubIg)
 - **Evidence:** `measured` (the method and data are public)
 - **Ambition:** `production` · **Runtimes:** `Claude Code`, `Codex`, `Any Agent` · **Discovery Channels:** `youtube`, `oss-forensics`
 
@@ -504,6 +506,7 @@ Phase 3: IMPLEMENT: In a fresh context reading `plan.md`, execute one slice at a
 
 - **Verifier / Stop Signal:** Human-reviewed `plan.md` + deterministic tests/lints after every implementation slice + context stayed <40%.
 - **Observed Outcome / Receipts:** On BAML, a 300k-line Rust codebase, one bug fix and a cancellation feature were merged. The third PR (WASM) was closed without merging.
+- **Worth knowing:** In March 2026 the author gave a talk called [Everything We Got Wrong About Research-Plan-Implement](https://www.youtube.com/watch?v=YwZR6tc7qYg) and moved to more and smaller steps, with a person answering for each one.
 - **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=rmvDxxNubIg) · [receipt 2](https://github.com/humanlayer/advanced-context-engineering-for-coding-agents/blob/main/ace-fca.md) · [receipt 3](https://github.com/BoundaryML/baml/pull/2259) · [receipt 4](https://github.com/BoundaryML/baml/pull/2357) · [receipt 5](https://github.com/BoundaryML/baml/pull/2330) · [receipt 6](https://newsletter.pragmaticengineer.com/p/context-engineering-with-dex-horthy)
 
 ---
@@ -623,8 +626,8 @@ Two loops:
 ```
 
 - **Verifier / Stop Signal:** Judge agents score a sample of runs, and a person reviews each proposed change.
-- **Observed Outcome / Receipts:** In one week Warp's factory opened 310 pull requests in 1,857 runs, at $17.63 and 16.6 human interactions each. Warp does not show that its self-made fixes cut failures.
-- **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=nKjPBAw_N_0) · [receipt 2](https://www.warp.dev/blog/engineering-self-improving-software-factories) · [receipt 3](https://www.warp.dev/blog/build-self-improving-software-factory) · [receipt 4](https://claude.com/blog/how-warp-builds-self-improving-agents-on-claude)
+- **Observed Outcome / Receipts:** In one week Warp's factory opened 310 pull requests in 1,857 runs, at $17.63 and 16.6 human interactions each. The CEO says each cost about $80 at launch. Warp does not show that its self-made fixes cut failures.
+- **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=nKjPBAw_N_0) · [receipt 2](https://www.warp.dev/blog/engineering-self-improving-software-factories) · [receipt 3](https://www.warp.dev/blog/build-self-improving-software-factory) · [receipt 4](https://claude.com/blog/how-warp-builds-self-improving-agents-on-claude) · [receipt 5](https://finance.biggo.com/news/a3742fcaf1df3c66)
 
 ---
 
@@ -671,6 +674,7 @@ Run 5 to 10 agents side by side:
 
 - **Verifier / Stop Signal:** Agents compile, lint, run the tests and check the result locally before merge.
 - **Observed Outcome / Receipts:** The Pragmatic Engineer reports that Steinberger alone made more than 6,600 commits in January 2026 while building OpenClaw. No defect rate is given.
+- **Worth knowing:** By August 31, 2026 the OpenClaw team had moved on: from local terminals to one shared agent that knows what everyone is working on. The author now calls local set-ups "relics of the past" ([post](https://x.com/steipete/status/2094290652649636173)).
 - **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=8lF7HmQ_RgY) · [receipt 2](https://newsletter.pragmaticengineer.com/p/the-creator-of-clawd-i-ship-code) · [receipt 3](https://steipete.me/posts/just-talk-to-it) · [receipt 4](https://github.com/openclaw/openclaw)
 
 ---
@@ -744,8 +748,8 @@ Work through an implementation plan without stopping, with one fresh agent per t
 ```
 
 - **Verifier / Stop Signal:** Per-task spec + quality review passes + explicit rulings ledger + whole-branch final review.
-- **Observed Outcome / Receipts:** In the author's evals, version 6 took about 50% less time and 60% fewer tokens than before.
-- **Primary Links:** [receipt 1](https://github.com/obra/superpowers/blob/main/skills/subagent-driven-development/SKILL.md) · [receipt 2](https://blog.fsck.com/2026/06/15/Superpowers-6/)
+- **Observed Outcome / Receipts:** In the author's evals, version 6 took about half the time and almost 50% fewer tokens than before.
+- **Primary Links:** [receipt 1](https://github.com/obra/superpowers/blob/main/skills/subagent-driven-development/SKILL.md) · [receipt 2](https://github.com/obra/superpowers/blob/main/RELEASE-NOTES.md) · [receipt 3](https://blog.fsck.com/2026/06/15/Superpowers-6/)
 
 ---
 
@@ -795,8 +799,8 @@ Large-scale automated migration state-machine loop (per file in parallel):
 ```
 
 - **Verifier / Stop Signal:** Programmatic `verifyCompletion` TypeScript predicate + sandboxed Playwright/DB assertions + iteration cap.
-- **Observed Outcome / Receipts:** Recipe only. Vercel Labs calls the package experimental and says its APIs may change. The README reports no result from a run.
-- **Primary Links:** [receipt 1](https://github.com/vercel-labs/ralph-loop-agent)
+- **Observed Outcome / Receipts:** Recipe only, with no result from a run. Vercel Labs now lists it as a past experiment, no longer in development, because modern harnesses handle long loops themselves.
+- **Primary Links:** [receipt 1](https://github.com/vercel-labs/ralph-loop-agent) · [receipt 2](https://vercel.com/labs)
 
 ---
 
@@ -1094,8 +1098,8 @@ Force every parallel swarm thread to vet its proposed diff with Neon (or a separ
 ```
 
 - **Verifier / Stop Signal:** Cross-source corroboration (error trace + session replay user-blocking proof) + isolated cloud sandbox CI/branch-protection checks + mandatory human merge gate optimizing for signal-to-noise rather than raw PR volume.
-- **Observed Outcome / Receipts:** The title of PostHog's talk says its agents shipped 6,000 PRs. The product page does not say how many of them came from this scout loop. PostHog sells this product.
-- **Primary Links:** [receipt 1](https://posthog.com/self-driving) · [receipt 2](https://www.youtube.com/watch?v=bQp756z71R0)
+- **Observed Outcome / Receipts:** PostHog had merged more than 6,500 pull requests in October 2026 by the 28th. It says 11% of them were opened by this loop on its own, after a scout found something. PostHog sells this product.
+- **Primary Links:** [receipt 1](https://posthog.com/self-driving) · [receipt 2](https://posthog.com/blog/self-driving-ci) · [receipt 3](https://www.youtube.com/watch?v=bQp756z71R0)
 
 ---
 

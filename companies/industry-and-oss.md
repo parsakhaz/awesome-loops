@@ -29,11 +29,11 @@
 - **Headline Receipt:** Hundreds of concurrent agents wrote **over 1 million lines of code in about a week** (Cursor's figure; outsiders disputed how well it built and how much was from scratch) building **FastRender**, a demo web browser. A [code analysis firm](https://www.softwareimprovementgroup.com/blog/quality-of-fastrender/) scored its maintainability 1.3 out of 5. Separately, Cursor says its **Cloud Agents** wrote [more than 40%](https://cursor.com/blog/cloud-agent-lessons) of its own pull requests in June 2026 and [more than half](https://cursor.com/blog/cloud-agent-environment) by the end of July.
 - **Core Loop Architecture:**
   - Flat self-coordination (shared lockfiles) failed due to lock contention, deadlocks, and risk-aversion.
-  - What they kept: **a root planner → sub-planners → isolated workers**. In a [later post](https://cursor.com/blog/self-driving-codebases) Cursor says it removed both the judge and the integrator, because the simpler system worked better.
+  - What they kept: **a root planner → sub-planners → isolated workers**. In February 2026 Cursor [removed the judge and the integrator](https://cursor.com/blog/self-driving-codebases), because the simpler system worked better. In July [a new swarm](https://cursor.com/blog/agent-swarm-model-economics) brought review back in another form: several reviewers that each look at something different.
 
 ### Ramp: *Inspect*
 - **Source:** Ramp Builders Blog (`builders.ramp.com`)
-- **Headline Receipt:** By late 2026, Ramp's background coding agent **Inspect** accounts for **~75% of all merged pull requests at Ramp**.
+- **Headline Receipt:** In October 2026 Ramp said its background coding agent **Inspect** made [**74% of its merged pull requests**](https://ramp.com/blog/introducing-inspect), and began to sell it.
 - **Core Loop Architecture:**
   - Runs asynchronously in cloud sandboxed VMs (Modal + Cloudflare Durable Objects), triggered from Slack, GitHub, and Linear.
   - **Closed-loop verification:** queries real Datadog/Sentry telemetry and LaunchDarkly flags for backend fixes, and boots live previews to visually inspect screenshots for frontend changes before opening a PR.
@@ -53,17 +53,17 @@
 ### Google & DeepMind: *LLM Code Migrations & Gemini 4 Neon Swarms*
 - **Sources:** Google Research (FSE 2025, `arxiv.org/abs/2504.09691`) · `@PatrickToulme` / Antigravity
 - **Headline Receipts:**
-  - **Google Migrations:** across 39 real migrations / 595 changelists / 93,574 edits, **74.45%–80% of landed code was AI-authored** with **~50% faster completion**.
+  - **Google Migrations:** across 39 real migrations / 595 changelists / 93,574 edits, **74.45%–80% of landed code was AI-authored** with **~50% faster completion**. In May 2026 Google said three kinds of agent moved YouTube models from TensorFlow to JAX [6.4 to 8 times faster than by hand](https://cloud.google.com/blog/topics/developers-practitioners/6x-faster-migration-from-tensorflow-to-jax). That is another kind of migration, so not a trend.
   - **Gemini 4 Neon Swarms (Antigravity):** native coordinator + isolated worktrees + parallel workers driving 3h–24h autonomous optimization runs (NBR wire bytes, mobile latency, Lean math).
 
 ### Cloudflare, Augment & Factory
 - **Cloudflare (`vinext` & CI Reviewer):** Engineering manager Steve Faulkner rebuilt the Next.js API surface on Vite in **1 week (~800 coding sessions, ~$1,100 in tokens)** ([`cloudflare/vinext`](https://github.com/cloudflare/vinext), 9.4k★, [blog](https://blog.cloudflare.com/vinext/)); Cloudflare also runs an AI Code Reviewer in GitLab CI keeping `AGENTS.md` synced alongside code changes.
-- **StrongDM ([*Software Factory*](https://factory.strongdm.ai/) & `attractor`):** The idea that others call a "dark factory": *"Code must not be written by humans. Code must not be reviewed by humans."* Uses a **Digital Twin Universe** (local clones of Okta, Jira, Slack, Google Workspace) plus **Scenarios**, often stored *outside* the codebase, as the test of whether users would be satisfied. No defect rates are published ([`strongdm/attractor`](https://github.com/strongdm/attractor), pure NLSpecs).
+- **StrongDM ([*Software Factory*](https://factory.strongdm.ai/) & `attractor`):** The idea that others call a "dark factory": *"Code must not be written by humans. Code must not be reviewed by humans."* Uses a **Digital Twin Universe** (local clones of Okta, Jira, Slack, Google Workspace) plus **Scenarios**, often stored *outside* the codebase, as the test of whether users would be satisfied. No defect rates are published ([`strongdm/attractor`](https://github.com/strongdm/attractor), pure NLSpecs). In November 2026 its builder [said factories suit products that already have users](https://ai.engineer/code/2026/talks/justin-mccarthy), not new ideas.
 - **LangChain (*Improving Deep Agents with Harness Engineering*):** Boosted the exact same base model (`gpt-5.2-codex`) on **Terminal-Bench 2.0** from **52.8% (outside Top 30) → 66.5% (Top 5)** by changing only the harness: prompt guidance, context about the environment, time warnings, reasoning budget, `PreCompletionChecklistMiddleware` (a last check before exit) and `LoopDetectionMiddleware` (breaking doom loops). The [post](https://langchain.com/blog/improving-deep-agents-with-harness-engineering) does not say how much each one added.
 - **Airbnb (*Accelerating Large-Scale Test Migration with LLMs*):** Migrated **~3,500 React test files** from Enzyme to React Testing Library in **6 weeks** (vs 1.5 years estimated) using a per-file state-machine pipeline (`Refactor → Jest → Lint/TS → Done`) with error-feedback retry loops and 40k–100k token rich context.
 - **Mitchell Hashimoto (*Ghostty*):** *"My AI Adoption Journey"* Step 5 ("Engineer the Harness"), every agent mistake gets a fix in the tools or in `AGENTS.md`, paired with research and triage agents started in the last 30 minutes of the day.
 - **Augment Code (Cosmos):** cut large-PR review from **6–7 hours → 45 minutes**, time-to-first-RCA **30m → 6m**, handling **81.3%** of incidents (`augmentcode.com/blog`).
-- **Factory (Factory 2.0):** "AI Software Factories" pulling issues from backlogs into sandboxed implementation → independent review → human approval pipelines.
+- **Factory:** in November 2026 it said standing [Workstreams](https://ai.engineer/code/2026/talks/luke-alvoeiro) replace its one-shot Missions. A mission planned everything up front, and review at each milestone could grow it from about 60 features to over 200.
 - **goose (begun at Block, now at the [Agentic AI Foundation](https://github.com/aaif-goose/goose)):** Open-source, model-agnostic MCP CLI agent packaging repeatable autonomous loops as portable recipes.
 
 ---
@@ -87,4 +87,4 @@ Working backwards from public repositories shows how real teams operationalize l
 | [`strongdm/attractor`](https://github.com/strongdm/attractor) | 1.3k+ | Three natural-language specs, no source code | A coding agent can be shared as a specification that another agent builds from. |
 | [`gastownhall/gastown`](https://github.com/gastownhall/gastown) & [`beads`](https://github.com/gastownhall/beads) | 19k / 29.5k | Mayor/Polecats/Witness/Refinery + Git-backed Beads ledger | The README claims 20 to 30 agents at once. In August 2026 the author said Gas Town had only ever been used to build itself and [fell apart with Opus 4.7](https://simonwillison.net/2026/Aug/4/steve-yegge/). |
 | [`obra/superpowers`](https://github.com/obra/superpowers) |, | `subagent-driven-development`, `verification-before-completion` | "Rulings, not stalls", one review per task with two verdicts, and no claim of done without fresh evidence. |
-| [`vercel-labs/ralph-loop-agent`](https://github.com/vercel-labs/ralph-loop-agent) |, | Programmable AI SDK outer/inner Ralph loop + Sandbox | Brings `verifyCompletion` feedback injection directly into TypeScript applications. |
+| [`vercel-labs/ralph-loop-agent`](https://github.com/vercel-labs/ralph-loop-agent) |, | Programmable AI SDK outer/inner Ralph loop + Sandbox | [No longer in development](https://vercel.com/labs): Vercel says modern harnesses now handle long loops. |

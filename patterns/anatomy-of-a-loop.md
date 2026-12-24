@@ -51,7 +51,7 @@ while :; do cat PROMPT.md | claude -p --dangerously-skip-permissions; done
 - **Anthropic's GAN-style harness**: Planner → Generator → separate Evaluator.
 - **Theo's `sol-loop` & `council`**: Claude implements, GPT Sol adversarially reviews (budgeted 3–5 rounds), or a 3-provider council (Claude + GPT + Muse) votes until consensus.
 - **Cap the rounds.** On the Claude Code team, [one pull request went through more than fifty rounds](https://claude.dev/blog/solving-code-review-at-anthropic/) of review and fixes in a night. After three rounds the reviewer now asks for a new approach.
-- Empirical proof (Sentry 4-reviewer study over 146 PRs): **93.4% of bugs were caught by only one of four different reviewers**, heterogeneity beats running the same model 4 times.
+- On one small team's 146 PRs, **93.4% of the flagged lines were caught by only one of four different AI reviewers** ([study](https://dev.to/_vjk/best-ai-code-reviewer-in-2026-we-ran-4-in-parallel-for-3-weeks-146-prs-679-findings-1c0f), written by a Sentry employee). It counts flagged lines, not proven bugs, and it did not test one model run four times.
 
 ### 6. The Proof-of-Possibility Cross-Model Handoff
 1. Unleash a relentless explorer model (e.g., Gemini 4 Neon) for 3–12 hours to prove a "delusional" target is achievable (e.g., Theo's 12-hour mobile run, reported at 86% faster). Expect to keep only part of it: [that pull request](https://github.com/pingdotgg/t3code/pull/47395) was closed without merging. Fable then put the biggest win into about 300 lines, which were merged ([by Theo's account](https://viewrankai.com/tools/youtube-transcript/DkNUoPbqdQ4)), and [a later one](https://github.com/pingdotgg/t3code/pull/51419) shipped about 25%.
