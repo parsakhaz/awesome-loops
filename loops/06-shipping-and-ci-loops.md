@@ -1256,6 +1256,7 @@ After each ingest, run a script that finds every quoted passage in its source. E
 
 - **Verifier / Stop Signal:** A script, not the agent. The author's reason: 'Asking the agent to check its own quotes catches laziness, not lies.'
 - **Observed Outcome / Receipts:** After nine weeks (71 transcripts, 35 documents) the author ran the script once on their work wiki: 977 quoted passages in one second. 449 (46%) matched word for word, 49% nearly, 35 (4%) loosely, and 15 (1.5%) were not found. Those 15 had not been traced yet. The script does not check who spoke or when. The transcripts are private.
+- **Worth knowing:** A quote check proves that the words are there, not that they support the claim. In [one law project](https://vanja.io/burden-of-proof/), two planted mistakes of law passed all three checking programs, and reading agents found both (December 22, 2026). Two is too few for a rate.
 - **Primary Links:** [receipt 1](https://felipefontoura.com/articles/llm-wiki/) · [receipt 2](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)
 
 ---

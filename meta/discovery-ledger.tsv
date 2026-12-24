@@ -88,3 +88,5 @@ date	channel	source_id	status	loops_added	notes
 2026-12-24	papers and vendor docs	Can a cheaper model or a lower effort do the second read?	merged	0	On the review rounds page. The first reader's rule, lower the effort first, failed on a search for planted defects. Savings on other work were 3 to 24%
 2026-12-24	papers, docs and logs	Where the tokens go in long runs, and what cuts them	merged	0	On one-agent-or-many. The first reader's top advice, turn helpers off, rested on one Codex test where helpers were forced on. No test measured a saving on a plan's weekly limit
 2026-12-24	papers	How one person checks a night of agent work in 30 minutes	merged	0	On green-then-what. Built from studies, not tested as a whole
+2026-12-24	papers	Which parts of a loop earn their cost?	merged	0	On anatomy-of-a-loop. A context reset between groups of tasks was cut: no significant difference in the one coding test. All tests are short tasks, not overnight runs
+2026-12-24	blog	Every Sentence Stands Trial (vanja.io/burden-of-proof)	merged	0	A note on fontoura-llm-wiki-quote-drift-check. Two planted errors, a secret case, and the harness prompts are not public

@@ -78,6 +78,26 @@ Popularized by Stripe's **Minions** and OpenAI's **Harness Engineering**:
 
 ---
 
+## Which parts earn their cost?
+
+All short coding tasks, not overnight runs.
+
+| Part | Effect | Cost | Model | Test |
+|---|---|---|---|---|
+| One fresh reviewer that runs the code | +3.9 to 9.5 points on average; single models -3.4 to +20.7 | 0 to 25% more | Seven; no Claude, GPT or Gemini | [Alibaba (sells Qwen) and Cornell, Oct 2026](https://arxiv.org/abs/2610.34577) |
+| Stop once a patch passes its tests twice | -1 point, maybe worse | 23% less | Qwen3.6-27B, replayed runs | [Huawei, Dec 2026](https://arxiv.org/abs/2611.22901) |
+| Model-written instructions file | -0.5 and -2 points, maybe chance | 20 and 23% more | Sonnet 4.5, GPT-5.2, two smaller | [ETH Zurich, Sep 2026](https://arxiv.org/abs/2602.11988) |
+| Always-loaded rules cut from 1,500 lines to about 200 | Same 24 of 24 fixes | 42% less | Claude Opus, version unstated | [One developer, Dec 2026](https://hackernoon.com/i-gave-my-coding-agent-fewer-rules-it-started-taking-fewer-steps) |
+| New chat after every task, not every third | Same: all tests passed | 34% more | Sonnet 5 | [One developer, Oct 2026](https://hackernoon.com/an-experimental-comparison-of-six-ai-agent-session-reset-policies) |
+
+**Keep:** a limit outside the agent, and one reviewer at the end. The limit saves money but adds no quality. A plain turn cap lost Huawei 8 to 16 points.
+
+**Drop first:** a model-written instructions file, if the repo has other docs. Without them, it helped a little.
+
+**We found no test** of removing parts from an overnight run, or this stop rule on Claude 5, GPT-6 or Gemini 4. Two small reviewer tests on newer models ([Nov](https://arxiv.org/abs/2611.10098) and [Dec 2026](https://arxiv.org/abs/2612.31933)) showed no gain, but most tasks failed or passed regardless.
+
+---
+
 ## Pre-Flight Checklist Before You Walk Away
 
 - [ ] **Machine-checkable exit condition**: Can a script, test, compiler, profiler, or separate judge prove "done" with exit code 0?
