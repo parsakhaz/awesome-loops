@@ -2,7 +2,7 @@
   "name": "awesome-loops",
   "repository": "https://github.com/parsakhaz/awesome-loops",
   "updated_at": "2026-12-24",
-  "total_loops": 259,
+  "total_loops": 261,
   "categories": [
     {
       "id": "01-delusional-mega-prompts",
@@ -6364,6 +6364,7 @@
       "prompt": "[Reconstructed from the README and the paper's abstract]\n\n# MLEvolver Self-Evolving Autoresearch Loop (Context Folding + Active Skill Deletion)\n\nRun up to 100 verifier-scored optimization attempts per task (GPU kernels, ML pipelines, or algorithms) with two explicit memory hygiene rules:\n1. Context Folding (Attempt Memory): After every attempt, compress the full trace into a concise structured digest (hypothesis, diff summary, verifier score/error) and fold raw logs out of the active prompt. Give the agent an explicit `reopen(attempt_id)` tool to inspect full details of only the specific past attempts it chooses.\n2. Skill Accumulation with Deletion (Procedural Memory): Distill reusable lessons from wins and failures into a persistent skill library, tracking how often the agent retrieves or skips each skill. Automatically DELETE any skill after 20 consecutive skips so stale or low-utility heuristics never pollute future prompts.\n3. Propose -> Verify -> Update: On every step, propose, refine, or debug a candidate using only folded context + surviving high-utility skills, score against the benchmark verifier, and update both memories.",
       "verifier": "Automated benchmark verifier across 100 attempts per task (KernelBench Level 3 correctness + speedup `fast_1`; MLE-Bench Lite Kaggle medal thresholds) with systematic ablation against AIDE and OpenEvolve.",
       "outcome": "With the same 100 attempts per task: a 72.7% medal rate on MLE-Bench Lite (22 competitions; AIDE 59.1%, OpenEvolve 63.6%) and 94% on KernelBench Level 3 (50 problems; AIDE 78%, OpenEvolve 70%). Paper from November 20, 2026.",
+      "note": "Keep the exact broken line in a lesson, also when you merge lessons. In one run, three merges turned several skills into one general tip about brackets. The broken line was lost, the same syntax error came back at attempt 79, and the next fix failed too ([paper, appendix E.3](https://arxiv.org/abs/2611.28244)). In another team's test with the agent AIDE, a shared list that names each broken call and its fix helped raise the steps that ran from 55% to 79% ([paper](https://arxiv.org/abs/2608.10424)).",
       "receipts": [
         "https://github.com/HKUST-KnowComp/MLEvolver",
         "https://arxiv.org/abs/2611.28244"
@@ -8613,6 +8614,72 @@
         "evals",
         "production-logs",
         "root-cause"
+      ]
+    },
+    {
+      "id": "microsoft-fork-and-flush-four-empty-chats",
+      "title": "A Long Run Gets Stuck on Its First Idea. Give the Same Files to Four Empty Chats",
+      "tagline": "At one third and two thirds of the budget, copy the folder four times and start an empty chat in each. Give each a short turn, then go on with the best one. Microsoft Research calls it Fork-and-Flush.",
+      "category": "05-autoresearch-and-science",
+      "ambition": "frontier",
+      "evidence": "measured",
+      "runtimes": [
+        "GitHub Copilot CLI",
+        "Any Agent"
+      ],
+      "channels": [
+        "papers"
+      ],
+      "author": "Ziyang Cai, Christos Ziakas, Vasilis Kontonis and others (Microsoft Research)",
+      "source_url": "https://arxiv.org/abs/2610.07447",
+      "prompt": "[Our summary of the paper. The lines in quotes are the authors' own prompts, word for word. Steps 10 and 11 are ours]\n\n1. You need a scoring script that the agents cannot edit and that gives the same file the same score every time. Set a budget in money or tokens, long enough that one run alone would stop getting better. A script outside the agents counts the spending and starts and stops the chats. The authors never tell the agents the budget.\n2. Opening round: start 4 agents, each in an empty folder with an empty chat and the task text. Give each about 6% of the budget. The folder with the best score becomes the leader. Drop the other three.\n3. The leader works alone. Each time it stops, send: \"Continue -- this task is open-ended and continuously scored; there is no fixed 'done'. Keep working in /app. Do not stop.\"\n4. When 33% of the whole budget is spent, stop the leader at the end of its turn. Go by the budget, not by a stall. An early version waited for a stall, and 15 of its 25 runs spent their budget before it came.\n5. Copy the leader's folder four times. Start an empty chat in each copy. Give it the task text, the best score so far and the place where that best file is kept. Keep that file read-only, so that no script can overwrite it.\n6. Give each copy about 6% of the budget. You may add this to two of the four: \"Before continuing, deliberately pick a DIFFERENT approach from the one currently implemented. Do not spend this session incrementally tuning what is already there. Ask whether a fundamentally different algorithm, data structure, or representation would do better, and if it would, implement that instead. It is acceptable for the measured result to get worse before it gets better.\" In the paper it made no clear difference: copies with this text won 81 of 178 rounds.\n7. The copy with the best score is the new leader. Drop the others and go back to step 3.\n8. Do steps 4 to 7 once more at 66% of the budget.\n9. When the budget is spent, stop every chat. Take the best scored file of the whole run, not the last one.\n10. Know the split: three rounds of four short turns take about 72% of the budget. The leader works alone for the rest.\n11. Give one single long run the same budget and compare. If your scores are noisy, score the top copies several times before you pick one.",
+      "verifier": "A fixed scoring script outside the agents' reach that gives the same file the same score every time. The run stops when the budget is spent. The paper did not test noisy scores.",
+      "outcome": "13 optimisation tasks, same token budget, five runs each (four on one). The average was 0.78, against 0.47 for one long run and 0.54 for the best of four short ones. The scale is relative: 0 is the worst result on a task, 1 the best. Real gains ran from tiny (72.59 to 72.81) to large but uneven (23.71 to 57.46). One long run won on a code-breaking task (155.3 against 144.6). On 11 tasks, copies alone gave 0.57, empty chats alone 0.55, both 0.71.",
+      "note": "A run cost about $60 to $1,000 in tokens. The budget was set where one long run stops gaining, so try this only on runs that long. Microsoft sells the agent used. On the task with the largest gain, the appendix shows one long run at 59.8, but the main table stops at 39.35 and does not say why. A Berkeley and Stanford team kept only the best program, not the files, and gained too ([paper](https://arxiv.org/abs/2610.20563)). On 29 Kaggle tasks, one long session won more medals than chains of fresh ones ([paper](https://arxiv.org/abs/2609.40303)).",
+      "receipts": [
+        "https://arxiv.org/abs/2610.07447",
+        "https://arxiv.org/abs/2610.20563",
+        "https://arxiv.org/abs/2609.40303"
+      ],
+      "tags": [
+        "autoresearch",
+        "fresh-context",
+        "parallel",
+        "fixed-schedule",
+        "optimization"
+      ]
+    },
+    {
+      "id": "columbia-shared-list-of-broken-calls",
+      "title": "One Branch Crashes, Every Branch Learns the Fix. Steps That Ran Rose from 55% to 79%",
+      "tagline": "When one try crashes, write down the broken call and what fixed it, and give that list to every other try before it writes code. Keep timeouts off the list.",
+      "category": "05-autoresearch-and-science",
+      "ambition": "production",
+      "evidence": "measured",
+      "runtimes": [
+        "AIDE",
+        "ML-Master",
+        "Any Agent"
+      ],
+      "channels": [
+        "papers"
+      ],
+      "author": "Au Kwok Chun, Abhigyan Acherjee, Amrutha Rao and others (Columbia, Georgetown and Capital One)",
+      "source_url": "https://arxiv.org/abs/2608.10424",
+      "prompt": "[Our summary of the paper. Steps 2 to 6 are the authors' method, and the BANNED and USE lines are their own example. Step 1, the file name and steps 7 to 10 are ours]\n\n1. Use this inside a search you already run: many tries at one scored task, a fixed time limit for the whole run (the authors used 2 hours), and a hidden test set that the agents cannot read. A script outside the agents runs the code and keeps the crash logs.\n2. Keep one file, `broken-calls.md`, that every try in the run gets.\n3. When a try crashes, cut the error down to one short record: the error type, the call that broke, and what was tried.\n4. When any other try gets past that error, write the fix next to it:\n   BANNED: lgb.train(..., verbose_eval=N) -> TypeError\n   USE: callbacks=[lgb.log_evaluation(period=N)]\n5. Before an agent writes new code, put the whole list in its prompt. When an agent repairs a crash, give it only the records about that error: what failed (\"never do this\") and what worked.\n6. After a timeout or an empty log, end that branch and do not retry it.\n7. Do not put timeouts on the list. Log them apart, with the time limit, so that nobody reads \"too slow today\" as \"never use a large model\".\n8. Do not rely on the prompt alone. Before each try, let a script search the new code for the banned calls and send it back if it finds one.\n9. The list is for broken calls only, not for ideas. \"This idea does not work\" needs repeated runs and the numbers beside it.\n10. Stop at the time limit. Then run the same tasks with and without the list, with the same limit, several times each. Keep the list only if the hidden test score goes up. Fewer crashes alone do not count.",
+      "verifier": "Two numbers side by side, from runs with and without the list under the same time limit: the share of steps that ran without a crash, and the score on hidden test data. Fewer crashes alone do not count as better.",
+      "outcome": "Nine table-data tasks, ten runs each, two hours per run, GPT-5-mini. With the agent AIDE, steps that ran without a crash rose from 54.7% to 79.0%, runs with a valid answer from 73 to 90 of 90, and gold medals from 22 to 38. A second agent, ML-Master, went from 18 to 29 golds. On one task per agent, medals went from 0 to 10 of 10 runs, which is much of the gain. The new version also ended a branch after a timeout, so the list was not tested alone.",
+      "note": "Open question: at the first step the list should be empty, yet 69% of the new runs already worked, against 3% of the old ones. The paper does not say why. It can also hurt. In a 24-hour test with OpenAI's o3 (22 Kaggle tasks, 16 runs each), a similar memory made AIDE crash less, but runs with a medal fell from 34% to 23%. The four table tasks gained on average, image tasks lost. The authors blame less variety. On one image task, 41% of the records were timeouts, which pushed the agent to models too small for the job ([paper](https://aclanthology.org/2026.findings-acl.525/)).",
+      "receipts": [
+        "https://arxiv.org/abs/2608.10424",
+        "https://aclanthology.org/2026.findings-acl.525/"
+      ],
+      "tags": [
+        "autoresearch",
+        "shared-memory",
+        "error-list",
+        "tree-search",
+        "kaggle"
       ]
     }
   ]
