@@ -848,12 +848,12 @@ Converting long documents with this library is slow. Find out why. Measure it fi
 - **Ambition:** `delusional` · **Runtimes:** `Claude Code`, `Codex`, `Multi-Agent Swarm` · **Discovery Channels:** `forums`
 
 ```text
-[Reconstructed from the post, attempts 3 and 4. The last line is ours]
+[Reconstructed from the post, attempts 3 and 4. The test on outside projects is from the later v0.3 post. The last line is ours]
 
 Port this C codebase to idiomatic Rust, one crate at a time. Keep three skills:
 1. find-next-crate: pick a crate that is not ported and whose dependencies are all ported. Put crates that fill an open join first, so a mismatch shows up early.
 2. port-crate: port that one crate. Read the C source, the machine translation, and the log of mistakes from earlier attempts.
-3. audit-crate: a fresh check of the port against both sources. Look for missing functions, unsafe code, and any join whose type differs from the function it points to.
+3. audit-crate: a check of the port against both sources. Look for missing functions, unsafe code, and any join whose type differs from the function it points to.
 
 Count functions before and after. "Done" with 11 of 228 functions is not done.
 Fix a mismatched join the moment it is found. Do not let them pile up.
@@ -862,7 +862,7 @@ Stop when the original project's full regression suite passes. Then test on case
 ```
 
 - **Verifier / Stop Signal:** The official PostgreSQL regression suite, then a later test on cases from outside projects.
-- **Observed Outcome / Receipts:** Two people, four attempts. Attempt 1 stuck at 96% of the Postgres tests ($1,600). Attempt 3 was thrown away after $50,000. Attempt 4 used the same three skills, did the joins first, and passed 100% of the regression suite for about $50,000 (July 2026). It was about 8 times slower than Postgres, and a faster version cost $200,000 more. On 164,000 cases from 50 outside projects, that newer code differed from Postgres in 1,454 cases, then 11 in the next version (September 2026). All costs are the author's own round figures, and the project says it is not ready for production.
+- **Observed Outcome / Receipts:** Two people, four attempts. Attempt 1 stuck at 96% of the Postgres tests ($1,600). Attempt 2, a machine translation, passed 100% of the regression suite at about the speed of Postgres, but it was unsafe Rust, and turning one function into safe Rust took hours. Attempt 3 was thrown away after $50,000. Attempt 4 changed two of the three skills: crates that fill an open join got priority, and the audit looked for joins that do not fit. It passed 100% of the regression suite for about $50,000 (June 2026). It was about 8 times slower than Postgres, and a faster version had cost $200,000 more by July. On 164,000 cases from 50 outside projects, that newer code differed from Postgres in 1,454 cases, then 11 in the next version (September 2026). All costs are the author's own round figures, and the project says it is not ready for production.
 - **Primary Links:** [receipt 1](https://malisper.me/postgres-in-rust-regression-suite/) · [receipt 2](https://pgrust.com/blog/pgrust-v0-3) · [receipt 3](https://github.com/malisper/pgrust)
 
 ---

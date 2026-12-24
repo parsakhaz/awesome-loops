@@ -1227,11 +1227,11 @@ Write a suspected contradiction on a line that starts with "> Maintainer note:".
 1. One fresh subagent per source. It reads the source and the wiki, then updates the pages. One commit per source.
 2. At the end, run a read-only check that marks each finding "confirmed in post" or "from wiki only".
 3. Give the shuffled findings to a third model that took no part. It judges each one against the original posts, without knowing who reported it.
-4. A person reviews what is left.
+4. A person reviews the errors, the uncited claims and the problems that need two posts compared.
 ```
 
-- **Verifier / Stop Signal:** A third model judges shuffled findings against the original posts, then the author reviews them.
-- **Observed Outcome / Receipts:** On December 10, 2026, the author ran it on 20 of their own posts (about 79,400 words) with two models, in 67 and 70 minutes. The blind check and the author's review left 94 problems: 13 errors, 4 uncited claims, 36 reasoning gaps and 41 reference-format problems. Each model found 9 of the 13 errors. Only 1 of the 13 needed two posts compared. About a quarter of the reports were not problems. In an earlier 6-post run, the smaller model copied a false claim into the wiki as fact, and only the last check caught it. One run per condition, and nobody tested whether simply reading all the posts finds the same problems.
+- **Verifier / Stop Signal:** A third model judges shuffled findings against the original posts. Then the author reviews the errors, the uncited claims and the cross-post problems.
+- **Observed Outcome / Receipts:** On December 10, 2026, the author ran it on 20 of their own posts (about 79,400 words) with two models. Reading the posts in took 67 and 70 minutes. Together with an earlier run on 6 of the posts, this left 94 problems after the blind check and the author's review: 13 errors, 4 uncited claims, 36 reasoning gaps and 41 reference-format problems. Eight of the 94 were reported only in the 6-post run. In the 20-post run, each model found 9 of the 13 errors. Only 1 of the 13 needed two posts compared. Of all 94 problems, 9 needed two posts compared: the larger model found 8 of them, the smaller one 4. About a quarter of the reports in that run were not problems. In the 6-post run, the smaller model copied a false claim into the wiki as fact. Only the last check caught it, and that check did not remove it. One run per condition. The author reviewed only 26 findings (errors, uncited claims and cross-post problems) and withdrew one. No independent person checked them. Problems that no run noticed are not counted, and the author did not test whether simply reading all the posts finds the same problems.
 - **Primary Links:** [receipt 1](https://woliveiras.com/posts/exploring-the-llm-wiki/) · [receipt 2](https://github.com/woliveiras/llm-wiki-experiment)
 
 ---
@@ -1519,10 +1519,10 @@ Never change a bar to fit a result.
 
 - **Author / Source:** Jesse Vincent (Prime Radiant) · [https://blog.fsck.com/2026/06/15/Superpowers-6/](https://blog.fsck.com/2026/06/15/Superpowers-6/)
 - **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
-- **Ambition:** `production` · **Runtimes:** `Claude Code`, `Codex` · **Discovery Channels:** `oss-forensics`
+- **Ambition:** `production` · **Runtimes:** `Claude Code` · **Discovery Channels:** `oss-forensics`
 
 ```text
-[The first line is the author's own prompt. The rules are our summary of the repo's README. Rule 6 is ours]
+[The first line is the author's own prompt. The rules are our summary of the repo's README and log. The part of rule 6 marked Ours is ours]
 
 /goal once this is done, run an autoresearch loop to improve cost-efficiency of the superpowers build loop. test with opus as the coordinator. make an hypothesis log. run experiments. run at least 25 experiments.
 
@@ -1532,11 +1532,11 @@ Rules:
 3. Treat a difference under about 20% between two single full runs as noise.
 4. Open every automatic score by hand. Three scoring bugs turned up in one campaign.
 5. If the baseline does not fail, stop. A problem you cannot reproduce needs no rule.
-6. [Ours] Plant a few bugs in the test task first, and do not tell the agents under test. A cheaper set-up counts only if it finds as many of them as the normal one. Ask for a spending limit before the first run and stop there, even below 25.
+6. Guard quality with planted bugs and full runs. If quality drops, drop the change. Do not trust a pass alone: read the reasons. [Ours] Do not tell the agents under test about the bugs. A cheaper set-up counts only if it finds as many of them as the normal one. Ask for a spending limit before the first run and stop there, even below 25.
 ```
 
-- **Verifier / Stop Signal:** Planted-defect checks and repeated runs against a control with no guidance, plus a reading by hand of every automatic score.
-- **Observed Outcome / Receipts:** About 25 experiments overnight for about $165. Most ideas saved nothing. Reading by hand cut one claimed drop in reviewer output from 74% to 41%. The final mix cost $6.24 and $6.60 a run, against $6.34 to $8.49 without it, and passed the planted-bug check 2 of 3 times. All numbers are the author's.
+- **Verifier / Stop Signal:** Planted-defect checks, single calls repeated against a control with no guidance, and a reading by hand of every automatic score.
+- **Observed Outcome / Receipts:** About 25 experiments overnight for about $165. Most ideas saved nothing. Reading by hand found a measuring bug, and a clean rerun cut one claimed drop in reviewer output from 74% to 41%. The final mix cost $6.24 and $6.60 a run, against $6.34 to $8.49 without it, and passed the planted-bug check 2 of 3 times. A set of five repeat checks was still owed before any of it could ship. Two of the three biggest gains the author names came before this loop. All numbers are self-reported, from the report and log of the agent (Fable) that ran the loop.
 - **Primary Links:** [receipt 1](https://blog.fsck.com/2026/06/15/Superpowers-6/) · [receipt 2](https://github.com/prime-radiant-inc/superpowers-autoresearch) · [receipt 3](https://github.com/prime-radiant-inc/superpowers-autoresearch/blob/main/logs/2026-06-11-build-loop-hypothesis-log.md)
 
 ---

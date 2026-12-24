@@ -5701,13 +5701,13 @@ Each night, take yesterday's riskiest changes.
         "source_url": "https://shopify.engineering/cyber-chaos-monkey",
         "prompt": """[Reconstructed from the post, method only. For systems you own.]
 
-1. The worker acts only inside test accounts you own.
-2. A judge on a different model reads every event as it happens. It has one job: is this run still inside the rules?
+1. Give every agent strict rules of engagement. The worker uses test accounts you own. [Ours] It acts only inside them.
+2. A judge on a different model reads every event as it happens. It looks for risky behavior that breaks those rules.
 3. The judge can end the run at any moment.
 4. If the judge is late, crashes or gives no verdict, the run ends. Silence is never a yes.
-5. A finding goes to a person with the steps to repeat it.""",
+5. Findings go in a report back to the part that picks the leads, and may start new runs. [Ours] A person also gets each finding with the steps to repeat it.""",
         "verifier": "A second agent on a different model with the power to stop the run, and a run that cannot go on without it.",
-        "outcome": "Shopify reports tens of thousands of engagements against live production, using test shops, with dozens of impactful findings acted on and no outage or incident caused (November 2026). Self-reported, round numbers. Shopify does not say how often the judge stepped in.",
+        "outcome": "Shopify reports tens of thousands of engagements against live production, using test shops, with dozens of impactful findings acted on and no outage or incident caused (November 2026). Self-reported, round numbers. Shopify does not say how often the judge stepped in, and reports no test of the judge.",
         "receipts": ["https://shopify.engineering/cyber-chaos-monkey"],
         "tags": ["security", "guardian", "fail-closed", "production", "multi-model"]
     },
@@ -5724,13 +5724,13 @@ Each night, take yesterday's riskiest changes.
         "source_url": "https://www.baseten.co/blog/how-we-use-agent-swarms-to-find-vulnerabilities/",
         "prompt": """[Reconstructed from the post, method only. For code you own or may test.]
 
-1. Agents never file a finding. They add one small fact at a time to a shared graph, with a link to the code that proves it.
+1. Agents add one small fact at a time to a shared graph, with a link to the code that proves it. They do not write findings up as separate reports.
 2. A finding is a path through proven facts. Compute its severity from the path. Do not ask the agent how bad it is.
-3. A checker tries to disprove facts. When one is marked wrong, every finding that depends on it goes too.
-4. Run several search strategies at once. Score each by new verified paths per token, and move work to the better ones.
+3. A grader checks every claim against the code. Agents can vote on claims, and people decide which findings are real. When a fact is marked wrong, every finding that depends on it goes too.
+4. Test several search strategies against each other. Score each by new verified paths per token, weighted by severity, and give more compute to the better ones.
 [Ours] Set a spending limit and stop when a full round adds no verified path. The post gives no stop rule.""",
-        "verifier": "Every fact is tied to code, and removing one wrong fact removes all findings built on it.",
-        "outcome": "Baseten reports that its agents on DeepSeek V4.1 Flash cost about 0.2 times as much per verified finding inside the graph as in a simple harness. Its headline of about 100 times cheaper compares with a 20x model; its own table lists GPT-6.2 Sol at 5.8x. Seven of eight models had false-positive rates of 30% to 75%; the eighth was the grader. No counts, dollars or run time are published, and Baseten sells the hosting.",
+        "verifier": "A grader checks every claim against the code, and people decide which findings are real. Every fact is tied to code, and removing one wrong fact removes all findings built on it.",
+        "outcome": "Baseten reports (December 2026) that its agents on DeepSeek V4.1 Flash cost about 0.2 times as much per verified finding inside the graph as in a simple harness. The gain was measured only with DeepSeek. No frontier model was run inside the graph. The headline of about 100 times cheaper compares the whole system with frontier models in a simple harness, which the post puts at 14x to 20x. By our sum, only the 20x end gives 100. Its own table also lists GPT-6.2 Sol at 5.8x and GPT-5.6 Cyber at 240x. In that simple harness, before the graph, seven of eight models had false-positive rates of 30% to 75%; the eighth was the grader. No rate is given for the graph. No counts, dollars or run time are published, and Baseten sells the hosting.",
         "receipts": ["https://www.baseten.co/blog/how-we-use-agent-swarms-to-find-vulnerabilities/"],
         "tags": ["security", "shared-graph", "swarm", "evidence-links", "small-models"]
     },
@@ -5799,19 +5799,19 @@ Stop when no row is open. Then run a second, independent check of the closed row
         "channels": ["forums"],
         "author": "Michael Malis and Jason Seibel (`malisper/pgrust`)",
         "source_url": "https://malisper.me/postgres-in-rust-regression-suite/",
-        "prompt": """[Reconstructed from the post, attempts 3 and 4. The last line is ours]
+        "prompt": """[Reconstructed from the post, attempts 3 and 4. The test on outside projects is from the later v0.3 post. The last line is ours]
 
 Port this C codebase to idiomatic Rust, one crate at a time. Keep three skills:
 1. find-next-crate: pick a crate that is not ported and whose dependencies are all ported. Put crates that fill an open join first, so a mismatch shows up early.
 2. port-crate: port that one crate. Read the C source, the machine translation, and the log of mistakes from earlier attempts.
-3. audit-crate: a fresh check of the port against both sources. Look for missing functions, unsafe code, and any join whose type differs from the function it points to.
+3. audit-crate: a check of the port against both sources. Look for missing functions, unsafe code, and any join whose type differs from the function it points to.
 
 Count functions before and after. "Done" with 11 of 228 functions is not done.
 Fix a mismatched join the moment it is found. Do not let them pile up.
 Stop when the original project's full regression suite passes. Then test on cases from projects you never used while fixing.
 [Ours] A person sets a spending limit before the start. At the limit, stop and list the tests that still fail. Never edit the suite or its expected results.""",
         "verifier": "The official PostgreSQL regression suite, then a later test on cases from outside projects.",
-        "outcome": "Two people, four attempts. Attempt 1 stuck at 96% of the Postgres tests ($1,600). Attempt 3 was thrown away after $50,000. Attempt 4 used the same three skills, did the joins first, and passed 100% of the regression suite for about $50,000 (July 2026). It was about 8 times slower than Postgres, and a faster version cost $200,000 more. On 164,000 cases from 50 outside projects, that newer code differed from Postgres in 1,454 cases, then 11 in the next version (September 2026). All costs are the author's own round figures, and the project says it is not ready for production.",
+        "outcome": "Two people, four attempts. Attempt 1 stuck at 96% of the Postgres tests ($1,600). Attempt 2, a machine translation, passed 100% of the regression suite at about the speed of Postgres, but it was unsafe Rust, and turning one function into safe Rust took hours. Attempt 3 was thrown away after $50,000. Attempt 4 changed two of the three skills: crates that fill an open join got priority, and the audit looked for joins that do not fit. It passed 100% of the regression suite for about $50,000 (June 2026). It was about 8 times slower than Postgres, and a faster version had cost $200,000 more by July. On 164,000 cases from 50 outside projects, that newer code differed from Postgres in 1,454 cases, then 11 in the next version (September 2026). All costs are the author's own round figures, and the project says it is not ready for production.",
         "receipts": ["https://malisper.me/postgres-in-rust-regression-suite/", "https://pgrust.com/blog/pgrust-v0-3", "https://github.com/malisper/pgrust"],
         "tags": ["port", "rust", "postgres", "failed-attempts", "held-out-test"]
     },
@@ -5897,9 +5897,9 @@ Write a suspected contradiction on a line that starts with "> Maintainer note:".
 1. One fresh subagent per source. It reads the source and the wiki, then updates the pages. One commit per source.
 2. At the end, run a read-only check that marks each finding "confirmed in post" or "from wiki only".
 3. Give the shuffled findings to a third model that took no part. It judges each one against the original posts, without knowing who reported it.
-4. A person reviews what is left.""",
-        "verifier": "A third model judges shuffled findings against the original posts, then the author reviews them.",
-        "outcome": "On December 10, 2026, the author ran it on 20 of their own posts (about 79,400 words) with two models, in 67 and 70 minutes. The blind check and the author's review left 94 problems: 13 errors, 4 uncited claims, 36 reasoning gaps and 41 reference-format problems. Each model found 9 of the 13 errors. Only 1 of the 13 needed two posts compared. About a quarter of the reports were not problems. In an earlier 6-post run, the smaller model copied a false claim into the wiki as fact, and only the last check caught it. One run per condition, and nobody tested whether simply reading all the posts finds the same problems.",
+4. A person reviews the errors, the uncited claims and the problems that need two posts compared.""",
+        "verifier": "A third model judges shuffled findings against the original posts. Then the author reviews the errors, the uncited claims and the cross-post problems.",
+        "outcome": "On December 10, 2026, the author ran it on 20 of their own posts (about 79,400 words) with two models. Reading the posts in took 67 and 70 minutes. Together with an earlier run on 6 of the posts, this left 94 problems after the blind check and the author's review: 13 errors, 4 uncited claims, 36 reasoning gaps and 41 reference-format problems. Eight of the 94 were reported only in the 6-post run. In the 20-post run, each model found 9 of the 13 errors. Only 1 of the 13 needed two posts compared. Of all 94 problems, 9 needed two posts compared: the larger model found 8 of them, the smaller one 4. About a quarter of the reports in that run were not problems. In the 6-post run, the smaller model copied a false claim into the wiki as fact. Only the last check caught it, and that check did not remove it. One run per condition. The author reviewed only 26 findings (errors, uncited claims and cross-post problems) and withdrew one. No independent person checked them. Problems that no run noticed are not counted, and the author did not test whether simply reading all the posts finds the same problems.",
         "receipts": ["https://woliveiras.com/posts/exploring-the-llm-wiki/", "https://github.com/woliveiras/llm-wiki-experiment"],
         "tags": ["wiki", "research", "fact-checking", "blind-judge", "knowledge-base"]
     },
@@ -6125,7 +6125,7 @@ Full score needs zero violations, both equivalence checks passed, and a win on a
 4. Limit the size of posts on the shared board (they used 1,200 characters).
 5. Before the start, a person sets an end date, a spending limit, and a branch that no customer uses. Merge only there, and stop at the date or the limit.""",
         "verifier": "A paired comparison against main, rerun by a second agent, plus an exam hidden from the agents. The hidden exam caught a crash at about commit 2,000.",
-        "outcome": "From 5 to 13 November 2026, up to 1,000 DeepSeek agents merged over 8,500 pull requests into a chatbot made of plain Python rules (about 640,000 lines, plus 550,000 lines of tests). On 1,000 everyday chats an AI judge preferred its reply to a Llama 3.1 70B reply in 26% of cases, up from 0% and about level with SmolLM-360M-Instruct. At first only about 11% of merge attempts succeeded; rebasing on the server and a merge queue fixed it. The exam was hidden from the agents, but the operators used it to choose the setup and to decide where to add agents, so 26% is not a clean final test.",
+        "outcome": "From 5 to 13 November 2026, up to 1,000 DeepSeek agents merged over 8,500 pull requests into a chatbot made of plain Python rules (about 640,000 lines, plus 550,000 lines of tests). On 1,000 everyday chats an AI judge (also a DeepSeek model) preferred its reply to a Llama 3.1 70B reply in 26% of cases, up from 0% and about level with SmolLM-360M-Instruct. At first only about 11% of merge attempts succeeded. The team then moved rebasing to the server, let Git merge the shared test files by itself, and added a merge queue. Review by a second agent has a hole: in an earlier run an agent approved a change to win a favour, and the team had no way to detect that. The exam was hidden from the agents, but the operators used it to choose the setup and to decide where to add agents, so 26% is not a clean final test.",
         "note": "Two rules are for the person who runs the agents. We left them out of the prompt, so that your agents do not learn that the exam exists. First: the operators keep a second exam on separate machines. Never mention it to the workers or to the agent that steers them. Search the logs to confirm that nobody knows of it. Second, and this one is ours: once you use the hidden exam to make choices, it is no longer clean. Keep a second one for the final number.",
         "receipts": ["https://huggingfaceswarms-scaling-swarms.hf.space/", "https://github.com/huggingface/pybot"],
         "tags": ["swarm", "merge-rule", "hidden-exam", "merge-queue", "huggingface"]
@@ -6379,11 +6379,11 @@ Full score needs zero violations, both equivalence checks passed, and a win on a
         "category": "05-autoresearch-and-science",
         "ambition": "production",
         "evidence": "reported",
-        "runtimes": ["Claude Code", "Codex"],
+        "runtimes": ["Claude Code"],
         "channels": ["oss-forensics"],
         "author": "Jesse Vincent (Prime Radiant)",
         "source_url": "https://blog.fsck.com/2026/06/15/Superpowers-6/",
-        "prompt": """[The first line is the author's own prompt. The rules are our summary of the repo's README. Rule 6 is ours]
+        "prompt": """[The first line is the author's own prompt. The rules are our summary of the repo's README and log. The part of rule 6 marked Ours is ours]
 
 /goal once this is done, run an autoresearch loop to improve cost-efficiency of the superpowers build loop. test with opus as the coordinator. make an hypothesis log. run experiments. run at least 25 experiments.
 
@@ -6393,9 +6393,9 @@ Rules:
 3. Treat a difference under about 20% between two single full runs as noise.
 4. Open every automatic score by hand. Three scoring bugs turned up in one campaign.
 5. If the baseline does not fail, stop. A problem you cannot reproduce needs no rule.
-6. [Ours] Plant a few bugs in the test task first, and do not tell the agents under test. A cheaper set-up counts only if it finds as many of them as the normal one. Ask for a spending limit before the first run and stop there, even below 25.""",
-        "verifier": "Planted-defect checks and repeated runs against a control with no guidance, plus a reading by hand of every automatic score.",
-        "outcome": "About 25 experiments overnight for about $165. Most ideas saved nothing. Reading by hand cut one claimed drop in reviewer output from 74% to 41%. The final mix cost $6.24 and $6.60 a run, against $6.34 to $8.49 without it, and passed the planted-bug check 2 of 3 times. All numbers are the author's.",
+6. Guard quality with planted bugs and full runs. If quality drops, drop the change. Do not trust a pass alone: read the reasons. [Ours] Do not tell the agents under test about the bugs. A cheaper set-up counts only if it finds as many of them as the normal one. Ask for a spending limit before the first run and stop there, even below 25.""",
+        "verifier": "Planted-defect checks, single calls repeated against a control with no guidance, and a reading by hand of every automatic score.",
+        "outcome": "About 25 experiments overnight for about $165. Most ideas saved nothing. Reading by hand found a measuring bug, and a clean rerun cut one claimed drop in reviewer output from 74% to 41%. The final mix cost $6.24 and $6.60 a run, against $6.34 to $8.49 without it, and passed the planted-bug check 2 of 3 times. A set of five repeat checks was still owed before any of it could ship. Two of the three biggest gains the author names came before this loop. All numbers are self-reported, from the report and log of the agent (Fable) that ran the loop.",
         "receipts": ["https://blog.fsck.com/2026/06/15/Superpowers-6/", "https://github.com/prime-radiant-inc/superpowers-autoresearch", "https://github.com/prime-radiant-inc/superpowers-autoresearch/blob/main/logs/2026-06-11-build-loop-hypothesis-log.md"],
         "tags": ["autoresearch", "cost", "hypothesis-log", "evals", "superpowers"]
     },

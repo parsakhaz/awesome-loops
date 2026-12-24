@@ -1130,15 +1130,15 @@ Each night, take yesterday's riskiest changes.
 ```text
 [Reconstructed from the post, method only. For systems you own.]
 
-1. The worker acts only inside test accounts you own.
-2. A judge on a different model reads every event as it happens. It has one job: is this run still inside the rules?
+1. Give every agent strict rules of engagement. The worker uses test accounts you own. [Ours] It acts only inside them.
+2. A judge on a different model reads every event as it happens. It looks for risky behavior that breaks those rules.
 3. The judge can end the run at any moment.
 4. If the judge is late, crashes or gives no verdict, the run ends. Silence is never a yes.
-5. A finding goes to a person with the steps to repeat it.
+5. Findings go in a report back to the part that picks the leads, and may start new runs. [Ours] A person also gets each finding with the steps to repeat it.
 ```
 
 - **Verifier / Stop Signal:** A second agent on a different model with the power to stop the run, and a run that cannot go on without it.
-- **Observed Outcome / Receipts:** Shopify reports tens of thousands of engagements against live production, using test shops, with dozens of impactful findings acted on and no outage or incident caused (November 2026). Self-reported, round numbers. Shopify does not say how often the judge stepped in.
+- **Observed Outcome / Receipts:** Shopify reports tens of thousands of engagements against live production, using test shops, with dozens of impactful findings acted on and no outage or incident caused (November 2026). Self-reported, round numbers. Shopify does not say how often the judge stepped in, and reports no test of the judge.
 - **Primary Links:** [receipt 1](https://shopify.engineering/cyber-chaos-monkey)
 
 ---
@@ -1155,15 +1155,15 @@ Each night, take yesterday's riskiest changes.
 ```text
 [Reconstructed from the post, method only. For code you own or may test.]
 
-1. Agents never file a finding. They add one small fact at a time to a shared graph, with a link to the code that proves it.
+1. Agents add one small fact at a time to a shared graph, with a link to the code that proves it. They do not write findings up as separate reports.
 2. A finding is a path through proven facts. Compute its severity from the path. Do not ask the agent how bad it is.
-3. A checker tries to disprove facts. When one is marked wrong, every finding that depends on it goes too.
-4. Run several search strategies at once. Score each by new verified paths per token, and move work to the better ones.
+3. A grader checks every claim against the code. Agents can vote on claims, and people decide which findings are real. When a fact is marked wrong, every finding that depends on it goes too.
+4. Test several search strategies against each other. Score each by new verified paths per token, weighted by severity, and give more compute to the better ones.
 [Ours] Set a spending limit and stop when a full round adds no verified path. The post gives no stop rule.
 ```
 
-- **Verifier / Stop Signal:** Every fact is tied to code, and removing one wrong fact removes all findings built on it.
-- **Observed Outcome / Receipts:** Baseten reports that its agents on DeepSeek V4.1 Flash cost about 0.2 times as much per verified finding inside the graph as in a simple harness. Its headline of about 100 times cheaper compares with a 20x model; its own table lists GPT-6.2 Sol at 5.8x. Seven of eight models had false-positive rates of 30% to 75%; the eighth was the grader. No counts, dollars or run time are published, and Baseten sells the hosting.
+- **Verifier / Stop Signal:** A grader checks every claim against the code, and people decide which findings are real. Every fact is tied to code, and removing one wrong fact removes all findings built on it.
+- **Observed Outcome / Receipts:** Baseten reports (December 2026) that its agents on DeepSeek V4.1 Flash cost about 0.2 times as much per verified finding inside the graph as in a simple harness. The gain was measured only with DeepSeek. No frontier model was run inside the graph. The headline of about 100 times cheaper compares the whole system with frontier models in a simple harness, which the post puts at 14x to 20x. By our sum, only the 20x end gives 100. Its own table also lists GPT-6.2 Sol at 5.8x and GPT-5.6 Cyber at 240x. In that simple harness, before the graph, seven of eight models had false-positive rates of 30% to 75%; the eighth was the grader. No rate is given for the graph. No counts, dollars or run time are published, and Baseten sells the hosting.
 - **Primary Links:** [receipt 1](https://www.baseten.co/blog/how-we-use-agent-swarms-to-find-vulnerabilities/)
 
 ---
