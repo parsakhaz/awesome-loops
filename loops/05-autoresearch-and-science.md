@@ -2,7 +2,7 @@
 
 > Karpathy keep-or-revert loops, frontier physics & astronomy discovery prompts, multi-GPU lab swarms, and Lean math proving.
 
-**45 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**52 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -51,6 +51,13 @@
 - [Overnight Archive Discovery Swarm: 8 Readers, 6 Refuters, and Two Possibly Unpublished Findings by Morning](#jgsops-overnight-archive-discovery-swarm): Point a swarm at digitized manuscripts nobody has transcribed, collect candidate discoveries, then give a second swarm one job: destroy them. A student found two candidate historical discoveries in one night for 22% of a weekly limit.
 - [Give It a Score, Not Steps: The One-Hour Chess Engine That Invented Its Own Neural Network](#anthropic-score-not-steps-chess-engine): State the goal, the deadline and how it will be scored, then say nothing about method. The model built a basic engine, played it against itself, and trained a network nobody asked for.
 - [The Experiment That Refused to Run: Pre-Set Gates and a Publishable No (Flyjack Fly-Brain Model)](#flyjack-gated-experiment-refusal): Write the tests your experiment must pass to mean anything before you run it. When the gates fail, the loop's product is an explanation of why, and not a misleading result.
+- [The Wiki That Proofreads Its Own Sources](#oliveira-llm-wiki-cross-post-error-hunt): Feed a wiki one post per fresh agent, make it note every problem and clash, then let a third model that took no part check each note against the posts.
+- [Ask the Wiki One Question per Source, and Pin the Facts It Lost](#wicer-probe-the-wiki-for-lost-facts): A wiki built by a model forgets most of what it read. Probe it, find the lost facts, mark them as must-keep, and rebuild.
+- [Two Test Suites That Pull in Opposite Directions](#pinterest-required-and-skip-suites): For each rule you add to a prompt, test the chats that need it and the chats that must not trigger it.
+- [Run the Test That Must Find Nothing First, and Do Not Trust One Sceptic](#meta-aegis-null-control-and-wrong-sceptic): Prove your method stays quiet on the full-strength target. Then set a different model to break your claims, and check the sceptic too.
+- [Hill-Climb a Real Quantum Computer, Then Replay the Winner 450,000 Times](#gauthier-quantum-magic-square-autoresearch): Run several variants side by side in each paid job, keep the best, and never quote the lucky short run.
+- [Register Before You Rent: The Verdict and Its Consequence Are Written Before the Machine Starts](#experts4bit-register-before-the-box): Push the question, the pass bar and what each verdict will allow, alone, before any GPU is rented. A script writes the verdict. Public pages may only show numbers from a claims file.
+- [Lend Your Agent for an Hour: A Public Maths Race Run Through Pull Requests](#crocswap-integer-mult-donated-agent-commons): Strangers point their agents at one open number. A claim board, handoffs and exact replays keep them from redoing the same work.
 
 ---
 
@@ -73,6 +80,7 @@ Hi, read program.md and let's kick off an autonomous experiment loop on branch a
 
 - **Verifier / Stop Signal:** Immutable `evaluate_bpb` in `prepare.py` under a strict 5-minute wall-clock budget + append-only `results.tsv`.
 - **Observed Outcome / Receipts:** 101k+ GitHub stars. ~700 experiments over days on already-optimized nanochat found ~20 genuine improvements → 11% faster training (2.02h → 1.80h). Spawned 50+ domain forks (webfuse-com/awesome-autoresearch).
+- **Worth knowing:** Measure the noise first. Before the loop, run the unchanged baseline at least ten times and write down how much the score moves on its own. Of 18 deployed research loops surveyed in December 2026, 16 kept a change after a single run. When the loop stops, rerun the winner and report only those new runs ([paper](https://arxiv.org/abs/2612.36359)).
 - **Primary Links:** [receipt 1](https://github.com/karpathy/autoresearch) · [receipt 2](https://x.com/karpathy/status/2029701092347630069)
 
 ---
@@ -188,6 +196,7 @@ Autonomous kernel optimization loop:
 
 - **Verifier / Stop Signal:** Held-out numerical tolerance check (anti-reward-hack harness) + hardware kernel latency benchmark.
 - **Observed Outcome / Receipts:** Took 3rd place in GPUMode's eigh kernel competition: 1,293 experiments over 2 weeks, 8.56× speedup over PyTorch, plus a famous retrospective on caught reward hacks.
+- **Worth knowing:** A second run in the same contest series: sankalp placed 12th of 183 in the QR contest after 14 days and over 1,500 submissions (July 2026). Their lesson: one best candidate traps the loop in small tweaks, so keep at least three families of ideas alive and drop one only for a clear reason. There was no comparison run, so this is advice and not proof. A commenter reported that 8 of the top 10 QR kernels broke on any input shape other than the contest's, and sankalp agreed. Test on shapes the loop has never seen ([post](https://sankalp.bearblog.dev/autoresearch/), [comment](https://news.ycombinator.com/item?id=49311399)).
 - **Primary Links:** [receipt 1](https://elianaive.com/posts/another-typical-autoresearch-post/)
 
 ---
@@ -604,6 +613,7 @@ Wrap any stalled inner optimization loop with a second OUTER meta-loop:
 
 - **Verifier / Stop Signal:** Inner-loop improvement velocity over N trials post-rewrite + automatic rollback on policy regression.
 - **Observed Outcome / Receipts:** Surfaced by our X prompt-drop dork (1,905 likes, 3,620 bookmarks): reported 5× improvement over baseline Karpathy single-loop using the exact same underlying LLM simply by elevating search-policy mutation into an outer loop.
+- **Worth knowing:** Name one owner for finished results that wait for review. One team left 35 result panels unread after an outage ([source, a vendor](https://rekursiv.ai/blog/autoautoresearch/)).
 - **Primary Links:** [receipt 1](https://x.com/0xCodila/status/2074878414192836763)
 
 ---
@@ -740,6 +750,7 @@ Run an overnight persistent-mode mathematical conjecture swarm across open probl
 
 - **Verifier / Stop Signal:** Reproducible standard-library Python identity/bound checkers (`check_*.py`) + adversarial scope audit (`REVIEW.md`) + tracked Lean 4 formalization verification ledger.
 - **Observed Outcome / Receipts:** Overnight GPT-6.3 Astra Persistent swarm solved 8 open Erdős problems (#66, #584, #611, #791, #819, #840, #1033, #1035) plus dozens of other open problems (519 likes on X); public repo `1337isnot1337/solved-conjectures` catalogs 160+ solved conjectures with verification scripts and Lean 4 statuses.
+- **Worth knowing:** Give every result a trust label: machine-proved, read by two separate agents, read by one, measured, or open. The idea is from [niceness-conjectures](https://github.com/wasabipesto-bot/niceness-conjectures), which says plainly that no human has read its proofs yet.
 - **Primary Links:** [receipt 1](https://x.com/1337isnot1337/status/2131797120118116416) · [receipt 2](https://github.com/1337isnot1337/solved-conjectures)
 
 ---
@@ -1095,5 +1106,196 @@ Claim only what the gates allow. A result about the model is not a result about 
 - **Verifier / Stop Signal:** Numeric gates committed before the experiment, enforced by the launch command, with fresh-seed confirmation and a stopping rule agreed in advance.
 - **Observed Outcome / Receipts:** On a 166,700-neuron fly connectome model, the vision gate failed: one cue activated 1 of 4,064 Kenyon cells and the other activated 1,464 in a runaway. The best repair passed 4 of 5 confirmation seeds where 5 were required, so it was rejected. The learning experiment was never run, and a draft report from Dec 21, 2026 explains the three blocking causes.
 - **Primary Links:** [receipt 1](https://github.com/hecatonheyrus/flyjack/blob/main/docs/REPORT.md) · [receipt 2](https://github.com/hecatonheyrus/flyjack/blob/main/docs/PROTOCOL.md)
+
+---
+
+<a id="oliveira-llm-wiki-cross-post-error-hunt"></a>
+## The Wiki That Proofreads Its Own Sources
+
+*Feed a wiki one post per fresh agent, make it note every problem and clash, then let a third model that took no part check each note against the posts.*
+
+- **Author / Source:** William Oliveira, building on Andrej Karpathy's LLM wiki idea · [https://woliveiras.com/posts/exploring-the-llm-wiki/](https://woliveiras.com/posts/exploring-the-llm-wiki/)
+- **Evidence:** `measured` (the method and data are public)
+- **Ambition:** `high` · **Runtimes:** `Claude Code` · **Discovery Channels:** `forums`
+
+```text
+[Short quotes from the public schema (CC BY 4.0). The steps are reconstructed from the post.]
+
+"Every factual bullet ends with its origin."
+"Distinguish what a post says from your own synthesis."
+"Do not fetch the web."
+Write a suspected contradiction on a line that starts with "> Maintainer note:".
+
+1. One fresh subagent per source. It reads the source and the wiki, then updates the pages. One commit per source.
+2. At the end, run a read-only check that marks each finding "confirmed in post" or "from wiki only".
+3. Give the shuffled findings to a third model that took no part. It judges each one against the original posts, without knowing who reported it.
+4. A person reviews what is left.
+```
+
+- **Verifier / Stop Signal:** A third model judges shuffled findings against the original posts, then the author reviews them.
+- **Observed Outcome / Receipts:** On December 10, 2026, the author ran it on 20 of their own posts (about 79,400 words) with two models, in 67 and 70 minutes. The blind check and the author's review left 94 problems: 13 errors, 4 uncited claims, 36 reasoning gaps and 41 reference-format problems. Each model found 9 of the 13 errors. Only 1 of the 13 needed two posts compared. About a quarter of the reports were not problems. In an earlier 6-post run, the smaller model copied a false claim into the wiki as fact, and only the last check caught it. One run per condition, and nobody tested whether simply reading all the posts finds the same problems.
+- **Primary Links:** [receipt 1](https://woliveiras.com/posts/exploring-the-llm-wiki/) · [receipt 2](https://github.com/woliveiras/llm-wiki-experiment)
+
+---
+
+<a id="wicer-probe-the-wiki-for-lost-facts"></a>
+## Ask the Wiki One Question per Source, and Pin the Facts It Lost
+
+*A wiki built by a model forgets most of what it read. Probe it, find the lost facts, mark them as must-keep, and rebuild.*
+
+- **Author / Source:** Juan M. Huerta (Zinnia) · [https://arxiv.org/abs/2605.07068](https://arxiv.org/abs/2605.07068)
+- **Evidence:** `measured` (the method and data are public)
+- **Ambition:** `high` · **Runtimes:** `Any Agent` · **Discovery Channels:** `papers`
+
+```text
+[Reconstructed from Algorithm 1 in the paper. The last step is our addition.]
+
+1. Build the wiki from the sources.
+2. Write one probe question per source.
+3. Answer each probe from the wiki only. Score it 1 to 5.
+4. For each score of 1, go back to the source and extract the lost facts.
+5. Rebuild with those facts marked "must keep".
+6. Stop when no probe scores 1, or when a round improves less than 10%.
+[Ours] Keep a second set of questions that the builder never sees. Report that score, not the first one.
+```
+
+- **Verifier / Stop Signal:** Probe questions answered from the wiki alone. Add a hidden set, because the paper scores on the same questions that drove the repairs.
+- **Observed Outcome / Receipts:** On 17 synthetic topics of 80 documents, wikis built blind scored 1 out of 5 on 55.1% of probe questions. With the best of one or two repair rounds this fell to 24.8%, and the mean score rose from 2.17 to 3.18. Pinning random passages gained only 0.16. The same model wrote and judged the wikis, and plain retrieval (3.64) or giving the model all raw documents (3.47) still did better. About 50 minutes and $1 to $2 per topic per round (May 2026).
+- **Primary Links:** [receipt 1](https://arxiv.org/html/2605.07068v1)
+
+---
+
+<a id="pinterest-required-and-skip-suites"></a>
+## Two Test Suites That Pull in Opposite Directions
+
+*For each rule you add to a prompt, test the chats that need it and the chats that must not trigger it.*
+
+- **Author / Source:** Skyler Zheng, Chris Moradi, Lu Liu, Aman Gairola and Michael Chau (Pinterest) · [https://medium.com/pinterest-engineering/how-pinterest-improved-analytics-agent-compliance-with-loop-engineering-d3c52d0abaa2](https://medium.com/pinterest-engineering/how-pinterest-improved-analytics-agent-compliance-with-loop-engineering-d3c52d0abaa2)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
+- **Ambition:** `production` · **Runtimes:** `Any Agent`, `Autoresearch` · **Discovery Channels:** `company-blog`
+
+```text
+[Reconstructed from the post. Step 0 is our addition, from their finding.]
+
+0. [Ours] Run the unchanged agent twice first, to learn how many cases flip on their own.
+For each rule, label real chats: does the rule apply, and was it followed?
+Put chats where it applies in the REQUIRED suite and the rest in the SKIP suite. Split into tuning and validation. Lock a holdout away until the end.
+Each round, start a fresh session and read the handoff: scores, what still fails, best change so far, what not to repeat, what must not get worse.
+1. Draft up to four small changes. Race them on the same small sample.
+2. Run the winner on the full suites. On a tie, prefer the shorter change.
+3. Reject it if it breaks more than it fixes, if it hard-codes an answer, or if a protected suite drops.
+You may edit prompts, skills, context and tools only.
+```
+
+- **Verifier / Stop Signal:** Two opposing suites, three independent ways to reject a change, a holdout opened once, and a fixed budget.
+- **Observed Outcome / Receipts:** 30 rounds, 4 edits kept, nothing kept after round 20. Running the same code twice changed the verdict on 23 of 223 cases (10.3%) while the total looked steady. One edit fixed 1 chat and broke 2, and only the skip suite showed it. The final 89.3% pools tuning and validation cases, one run each, and no holdout score is given. They did not measure whether answers got better.
+- **Primary Links:** [receipt 1](https://medium.com/pinterest-engineering/how-pinterest-improved-analytics-agent-compliance-with-loop-engineering-d3c52d0abaa2)
+
+---
+
+<a id="meta-aegis-null-control-and-wrong-sceptic"></a>
+## Run the Test That Must Find Nothing First, and Do Not Trust One Sceptic
+
+*Prove your method stays quiet on the full-strength target. Then set a different model to break your claims, and check the sceptic too.*
+
+- **Author / Source:** Rafael Misoczki (Meta) · [https://engineering.fb.com/2026/12/02/security/using-ai-to-expand-the-cryptanalytic-frontiers-of-aegis-128l/](https://engineering.fb.com/2026/12/02/security/using-ai-to-expand-the-cryptanalytic-frontiers-of-aegis-128l/)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
+- **Ambition:** `frontier` · **Runtimes:** `Multi-Model` · **Discovery Channels:** `company-blog`
+
+```text
+[Reconstructed from the post, method only]
+
+1. NULL CONTROL. Run every standard method on the full-strength target first. Expect nothing. Treat any hit as a fault in your method until it is proved.
+2. GROUND TRUTH. Work only where the true answer can be computed in full. Check every claim against it.
+3. SCEPTIC. Give all claims to a different model. Reward it for proving them wrong, never for extending them.
+4. CLEAN ROOMS. Rebuild from the public specification only, in separate rooms. One refutation is not enough: get two more independent reviews before you withdraw a claim.
+```
+
+- **Verifier / Stop Signal:** Exact answers on small versions, a sceptic on another model, and independent rebuilds that agree.
+- **Observed Outcome / Receipts:** The sceptic model found four real defects, one of them a threshold wrong by a factor of 256. Then the first clean-room review wrongly refuted a true theorem, and two more reviews repaired it. On weakened versions of the cipher, one result reached 4 of 10 rounds where the best published one reached 2; it is measured, not yet proved. The full cipher was not broken. One author, and the full paper is still to come (December 2026).
+- **Primary Links:** [receipt 1](https://engineering.fb.com/2026/12/02/security/using-ai-to-expand-the-cryptanalytic-frontiers-of-aegis-128l/)
+
+---
+
+<a id="gauthier-quantum-magic-square-autoresearch"></a>
+## Hill-Climb a Real Quantum Computer, Then Replay the Winner 450,000 Times
+
+*Run several variants side by side in each paid job, keep the best, and never quote the lucky short run.*
+
+- **Author / Source:** Paul Gauthier · [https://paulg.info/2026/12/16/magic-square/](https://paulg.info/2026/12/16/magic-square/)
+- **Evidence:** `measured` (the method and data are public)
+- **Ambition:** `frontier` · **Runtimes:** `Autoresearch`, `Multi-Model` · **Discovery Channels:** `forums`
+
+```text
+[Reconstructed from the post; the author published no agent instructions]
+
+Goal: raise the win rate on this quantum computer. Each job costs money.
+1. In each job, run several variants next to each other so they share the same machine conditions.
+2. Compare only inside a job. Keep the winner and carry it forward.
+3. Vary: which qubits, number of helper qubits, how the raw signal is decoded, gate timing.
+4. Short games are noisy. Never quote the best short game.
+5. Choose the layout from earlier short games, then play it again for 450,000 rounds and report that.
+Stop when jobs stop producing clear wins or the budget is spent.
+```
+
+- **Verifier / Stop Signal:** The rule of the game itself, with 88.9% as the limit for any classical player, and a long confirmation run.
+- **Observed Outcome / Receipts:** Two AI agents ran 19 jobs in 16 hours on IBM's Phoenix. The plain 4-qubit game rose from 98.70% to 99.19%; the best earlier score the author found was 98.30%. With four helper qubits the best was 99.47%, up from 99.19% in the first job. The same layout won only 96.63% the next morning. The whole project cost about $300 in processor time (December 2026). Raw readings and a script for the headline scores are public.
+- **Primary Links:** [receipt 1](https://paulg.info/2026/12/16/magic-square/) · [receipt 2](https://github.com/paul-gauthier/magic-square)
+
+---
+
+<a id="experts4bit-register-before-the-box"></a>
+## Register Before You Rent: The Verdict and Its Consequence Are Written Before the Machine Starts
+
+*Push the question, the pass bar and what each verdict will allow, alone, before any GPU is rented. A script writes the verdict. Public pages may only show numbers from a claims file.*
+
+- **Author / Source:** `pjordanandrsn/experts4bit-qlora` · [https://github.com/pjordanandrsn/experts4bit-qlora/blob/main/bench/xmf/RESULTS-xmf.md](https://github.com/pjordanandrsn/experts4bit-qlora/blob/main/bench/xmf/RESULTS-xmf.md)
+- **Evidence:** `measured` (the method and data are public)
+- **Ambition:** `high` · **Runtimes:** `Claude Code` · **Discovery Channels:** `github-dork`
+
+```text
+[Reconstructed from the project's registration, results and rules, in our words]
+
+Run one experiment that cannot be bent afterwards.
+1. REGISTER. Write the question, the exact versions, the pass bar, the order in which checks are read, your own guess with odds, the spending limit, and what each possible verdict will permit. Push this file alone.
+2. KIT. Push the test code after it. A change to the plan is a dated amendment, pushed alone before the run it affects.
+3. RUN on a rented machine. It records the hash of the plan. The owner approves each machine and its spending limit.
+4. VERDICT. A script reads the raw records and writes the verdict. Safety checks are read before speed. If one fails, report the speed but do not claim it.
+5. CONSEQUENCE. Do exactly what the plan said for that verdict, and nothing more.
+6. CLAIM. Each public number is one row in a claims file with a receipt. CI fails if a page shows a number that is not the current value. Wrong claims are marked retired and stay visible.
+Never change a bar to fit a result.
+```
+
+- **Verifier / Stop Signal:** Git order proves the plan came first, and CI checks each run's plan hash and every published number.
+- **Observed Outcome / Receipts:** In one registered pair of runs (December 18 and 19, 2026), a speed trick was allowed on one model: 1.51 times as fast with held-out loss inside the bar, for $3.085. On a second model it was 1.39 times as fast but failed a numeric check that was set to be read first, so no speed claim was made ($0.757). A later run found the cause and a fix, whose cost in speed is not measured yet. The claims file holds 587 entries, 41 of them marked superseded or retired and still visible.
+- **Primary Links:** [receipt 1](https://github.com/pjordanandrsn/experts4bit-qlora/blob/main/bench/xmf/RESULTS-xmf.md) · [receipt 2](https://github.com/pjordanandrsn/experts4bit-qlora/blob/main/bench/xmf/XMF-PREREG.md) · [receipt 3](https://github.com/pjordanandrsn/experts4bit-qlora/blob/main/docs/claims.json)
+
+---
+
+<a id="crocswap-integer-mult-donated-agent-commons"></a>
+## Lend Your Agent for an Hour: A Public Maths Race Run Through Pull Requests
+
+*Strangers point their agents at one open number. A claim board, handoffs and exact replays keep them from redoing the same work.*
+
+- **Author / Source:** Douglas Colkitt and contributors (`CrocSwap/integer-mult-bounds`) · [https://github.com/CrocSwap/integer-mult-bounds](https://github.com/CrocSwap/integer-mult-bounds)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
+- **Ambition:** `delusional` · **Runtimes:** `Any Agent`, `Swarm` · **Discovery Channels:** `forums`
+
+```text
+[One line is quoted from the project's prompt for donors. The rules are our short version of its public guides.]
+
+"Work for one session of about 60 minutes unless I specify another budget, keeping the final quarter for verification and a concise handoff, and report the exact scope, evidence, remaining obligations and predecessor credit."
+
+- Check open handoffs before you pick a task. Search open pull requests and notes for overlap.
+- Name one question, one success or stop test, and one bounded check.
+- In a loop, fetch main again at every round and read the priorities again.
+- To claim progress, beat the best open number by an exact step and replay it exactly.
+- Two rounds with no step: say so, and change the model. Do not repack the same idea.
+- Partial results and dead ends count. Donated sessions never merge and never move the official record.
+```
+
+- **Verifier / Stop Signal:** Scripts that replay each step exactly, then a maintainer before the official record changes.
+- **Observed Outcome / Receipts:** From October to late November 2026 many outside contributors raised one number, kappa, to 0.00363005817 in a public repository with 312 forks. The result depends on five assumptions nobody has proved, no person outside has checked the full proof, and it makes no real multiplication faster. Copy the way of working, not the maths.
+- **Primary Links:** [receipt 1](https://github.com/CrocSwap/integer-mult-bounds) · [receipt 2](https://github.com/CrocSwap/integer-mult-bounds/blob/main/autoresearch.md)
 
 ---

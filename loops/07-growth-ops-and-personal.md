@@ -2,7 +2,7 @@
 
 > Loops beyond standard CRUD: autonomous SEO, stackable deal radars, machine hygiene, 3D visual critique, and hardware firmware/PCB loops.
 
-**25 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**26 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -31,6 +31,7 @@
 - [`PhyHarness`: Pre-Solver SMT/MUS Contract Check & L0-L3 Backtracking Loop for Multi-Physics RF/Power Hardware](#phyharness-smt-mus-multiphysics-hardware-loop): Teach hardware agents to obey Maxwell's equations and thermal limits without burning LLM tokens on impossible geometries: run a <1 ms formal SMT/MUS pre-check, then escalate L0 numerical optimizer (0 LLM tokens) -> L1 LLM topology upgrade -> L2 constitutional arbitration -> L3 physics circuit-breaker.
 - [Anthropic + Arm `Model Hardware Standard` (MHS): Safety-Bounded Physical Lab, Quantum Laser & Robot Fleet Loops](#anthropic-mhs-physical-ai-hardware-loops): Give AI agents one device-enforced safety protocol to close physical loops across networked sensors, wet-lab liquid handlers, collaborative robot arms, and neutral-atom quantum lasers, from single benches to multi-vendor factory fleets.
 - [The Blue-Pen Change Request: Redesign a Circuit Board That Is Also a Motor Without Breaking 70 Checks](#anthropic-blue-pen-pcb-motor-change-request): Finish a hardware design, then send back a marked-up drawing. Whatever is not marked must stay, and the original pass list still applies.
+- [Write the Whole Chip Layout Tool From an Empty Folder, With a Referee Outside the Box](#nju-huawei-chip-layout-tool-from-scratch): No engine to call and no code to copy. Just a judge the agent cannot reach, which says how good the layout is.
 
 ---
 
@@ -174,6 +175,7 @@ Design a complete manufacturable hardware device (e.g., USB speakerphone or voic
 
 - **Verifier / Stop Signal:** Zero ERC/DRC violations + manufacturable Gerber/BOM validation + physical prototype bring-up.
 - **Observed Outcome / Receipts:** Three prototypes (a USB speakerphone, a voice-assistant hub and a handheld pet) worked without circuit fixes, and Diode made the boards straight from the design files. Anthropic, which sells the model, reports this. The devices have not been through electrical validation, thermal testing or certification (November 9, 2026).
+- **Worth knowing:** Do not count a run as better because fewer wires are open. Reject it if it broke USB, thinned a power line or moved a fixed part ([source, a vendor](https://iluvatarlabs.com/blog/2026/08/how-we-cloned-openai-codex-micro/)).
 
 ---
 
@@ -237,6 +239,7 @@ Bounded Research-to-Artifact / Competitor Delta Loop:
 
 - **Verifier / Stop Signal:** Structured health receipt with spend velocity, stalled worker list, and concrete actions.
 - **Observed Outcome / Receipts:** Prevents '$1.3M token bill' runaway disasters by giving multi-agent fleets a continuous cost & liveness governor.
+- **Worth knowing:** Do not poll. In one 158-million-token night, a coordinator asked 'done yet?' 89 times and 66 of those timed out. That was 6.5% of the tokens and 12.7% of the list price ([source](https://community.openai.com/t/two-agents-one-night-158-million-tokens-what-it-cost-and-what-we-are-fixing/1398068)).
 
 ---
 
@@ -589,5 +592,30 @@ FINAL ROUND: Here are your test results and the review feedback. One last pass.
 - **Verifier / Stop Signal:** An automated pass list (70 checks) run against the changed design, plus an automated design review. An engineer should review the result before anything is built.
 - **Observed Outcome / Receipts:** At max effort, Opus 5.6's changed board passed all 70 checks (as later corrected) in 3 of 5 runs, and in 4 of 5 after one last feedback round; Opus 5.5 passed in 0 of 5 both times. Anthropic discloses that some checks were corrected after the runs began: on the original checks, Opus 5.6 passed 2 of 5 after the last round. The boards are simulated and have not been built.
 - **Primary Links:** [receipt 1](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/) · [receipt 2](https://x.com/JinghanOng/status/2135123001603707327)
+
+---
+
+<a id="nju-huawei-chip-layout-tool-from-scratch"></a>
+## Write the Whole Chip Layout Tool From an Empty Folder, With a Referee Outside the Box
+
+*No engine to call and no code to copy. Just a judge the agent cannot reach, which says how good the layout is.*
+
+- **Author / Source:** Ming Chen, Chengrui Gao, Rong-Xi Tan and others (Nanjing University and Huawei Noah's Ark Lab) · [https://arxiv.org/abs/2612.35488](https://arxiv.org/abs/2612.35488)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
+- **Ambition:** `delusional` · **Runtimes:** `Autonomous Harness` · **Discovery Channels:** `papers`
+
+```text
+[Reconstructed from section 3.2 and appendix B; the paper has the full prompts]
+
+You are in a container with no network, a compiler and the chip's input files. There is no layout tool.
+Write one. Each time, submit the layout and netlist to the referee outside the container.
+The referee runs commercial checks you cannot reach: rule violations, two equivalence checks, timing and power. It returns a report.
+Fix the tool, not the layout, and submit again until time is up.
+Full score needs zero violations, both equivalence checks passed, and a win on all five measures.
+```
+
+- **Verifier / Stop Signal:** Commercial sign-off outside the container, plus a fixed time budget.
+- **Observed Outcome / Receipts:** On seven RISC-V designs at two sizes, the best submission beat OpenROAD and one commercial flow on all five measures in all 14 cases. Setup timing was met in 12 of 14, against 10 for the commercial flow. A separate repair stage after the time budget removed the last electrical violations. In a rerun of the ISPD 2026 contest, one tool written in 8 hours beat the winner's published scores on all 12 designs, four of them never shown to the agent. The tool was fitted to each chip, we found no public code, and nobody outside has repeated it (preprint, December 2026).
+- **Primary Links:** [receipt 1](https://arxiv.org/html/2612.35488v1)
 
 ---

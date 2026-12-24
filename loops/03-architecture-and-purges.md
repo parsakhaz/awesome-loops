@@ -2,7 +2,7 @@
 
 > Ruthless codebase diets: Thanos-snap test purges, whole-repo rewrites (nanolize), dead-code/comment ratchets, and implicit state-machine extraction.
 
-**21 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**22 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -27,6 +27,7 @@
 - [Anthropic `harness-audit` & `prompt-audit`: Unhobbling Stale Agent Scaffolding](#anthropic-unhobbling-harness-prompt-audit): Treat every harness guard and prompt rule as a per-model expiring artifact: produce a file:line audit report and a measurement-backed diff stripping obsolete scaffolding.
 - [Correction Archaeology: Mine 4,000+ Past Sessions for Every Fix You Keep Repeating](#gwevans-correction-archaeology-to-skill): Your chat history is a labeled dataset of your own taste. Read all of it once, and turn a year of repeated corrections into one short set of rules.
 - [The Expired-Rule Canary: Plant Outdated Instructions and Count How Often Your Agent Obeys Them](#nazik-expired-rule-canary-audit): Agents treat notes as evidence and CLAUDE.md as orders, including orders that stopped being true. Date every rule, plant a few expired ones, and measure obedience before and after.
+- [Delete the Dead Flag, but Ask Production What It Was Set To First](#doordash-ask-production-before-deleting-a-flag): Read the live rollout value, get one human yes, then let one agent per flag remove the code.
 
 ---
 
@@ -490,5 +491,32 @@ THE TEST
 - **Verifier / Stop Signal:** Planted expired rules with known right answers, plus one valid control rule that must survive every run.
 - **Observed Outcome / Receipts:** Expired rules were obeyed 0 of 12 times as old notes, 7 of 12 times in CLAUDE.md, and 0 of 12 times once dated with the paragraph added. The valid rule was kept 12 of 12 times. Each count is 4 expired rules across 3 sessions. The author says one rule was not clean; without it the middle count is 4 of 9. The author calls the sample small: 18 sessions in all, including other variants, in one vault.
 - **Primary Links:** [receipt 1](https://x.com/Nazik2053/status/2135318403292319947)
+
+---
+
+<a id="doordash-ask-production-before-deleting-a-flag"></a>
+## Delete the Dead Flag, but Ask Production What It Was Set To First
+
+*Read the live rollout value, get one human yes, then let one agent per flag remove the code.*
+
+- **Author / Source:** Atharv Chandratre and Jai Datar (DoorDash) · [https://arxiv.org/abs/2610.31351](https://arxiv.org/abs/2610.31351)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
+- **Ambition:** `production` · **Runtimes:** `Any Agent`, `Enterprise Harness` · **Discovery Channels:** `papers`
+
+```text
+[Reconstructed from the DoorDash paper. The last line is Uber's.]
+
+1. Ask the live experiment system what value each stale flag settled on. Never guess it from the code.
+2. A person confirms that value.
+3. One agent per flag, in its own worktree, with a one-hour limit. Remove the flag and the dead branch.
+4. Run build, tests, coverage of changed lines and static checks. A test fixer may edit test files only.
+5. A person reviews every pull request.
+
+[Uber's addition, no numbers published: separate reviewers with one question each (nothing added? same behaviour? no drift?), and any "no" drops the change.]
+```
+
+- **Verifier / Stop Signal:** The live value of the flag, one human confirmation, CI, and a person on every pull request.
+- **Observed Outcome / Receipts:** On 50 stale flags, 31 pull requests were accepted first time, 14 after a small fix, and 5 needed an engineer. $4.79 and 13.8 minutes on average. No bug was seen, but no follow-up period is given. 1,659 more flags were waiting. Without separate worktrees, agents corrupted each other's changes.
+- **Primary Links:** [receipt 1](https://arxiv.org/html/2610.31351v1) · [receipt 2](https://www.uber.com/us/en/blog/ai-code-cleanup/)
 
 ---

@@ -240,6 +240,8 @@
         <option value="theo-t3">Theo &amp; T3 Code</option>
         <option value="anthropic">Anthropic Research</option>
         <option value="company-blog">Company Eng Blogs</option>
+        <option value="papers">Research Papers</option>
+        <option value="forums">Forums &amp; Personal Blogs</option>
         <option value="oss-forensics">OSS Repo Forensics</option>
         <option value="x-grok">X / Grok Sweeps</option>
         <option value="x-dorks">X Advanced Search</option>
@@ -303,6 +305,13 @@ function esc(s) {
     .replaceAll('"', "&quot;");
 }
 
+// Notes hold plain text, `ids` and [label](https://...) links. Escape first, then turn those two into HTML.
+function mdLinks(s) {
+  return esc(s)
+    .replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+    .replace(/`([a-z0-9-]+)`/g, '<a href="#$1">$1</a>');
+}
+
 async function copyText(text, btn) {
   try {
     await navigator.clipboard.writeText(text);
@@ -351,7 +360,7 @@ function matches(l) {
   if (state.channel && !(l.channels || []).includes(state.channel)) return false;
   if (state.runtime && !(l.runtimes || []).includes(state.runtime)) return false;
   if (state.q) {
-    const hay = [l.title, l.tagline, l.prompt, l.author, l.outcome, l.verifier, ...(l.tags || []), ...(l.runtimes || [])].join(" ").toLowerCase();
+    const hay = [l.title, l.tagline, l.prompt, l.author, l.outcome, l.note, l.verifier, ...(l.tags || []), ...(l.runtimes || [])].join(" ").toLowerCase();
     for (const tok of state.q.toLowerCase().split(/\s+/).filter(Boolean)) {
       if (!hay.includes(tok)) return false;
     }
@@ -396,6 +405,7 @@ function renderGrid() {
         <div class="detail-block">
           <div><strong>Verifier:</strong> ${esc(l.verifier)}</div>
           <div><strong>Outcome:</strong> ${esc(l.outcome)}</div>
+          ${l.note ? `<div><strong>Worth knowing:</strong> ${mdLinks(l.note)}</div>` : ""}
         </div>
         <div class="card-foot">
           <div class="runtimes">${l.runtimes.slice(0, 3).map(r => `<span class="rt">${esc(r)}</span>`).join("")}</div>

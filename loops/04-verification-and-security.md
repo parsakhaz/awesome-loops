@@ -2,7 +2,7 @@
 
 > Adversarial review loops, formal TLA+ golden-path locks, 24/7 security scanners, autonomous red-teaming, and stabilitymaxxing.
 
-**37 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**43 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -43,6 +43,12 @@
 - [AHA (`Agent Hacks Agents`, ICLR 2027): Falsifier-Gated Autoresearch Red-Teaming & Vulnerability Concept Graph Loop](#aha-agent-hacks-agents-vcg-redteam-loop): Turn production-agent red-teaming into falsifiable autoresearch: require an explicit refutation test before every attack, accumulate reusable Vulnerability Concepts in a graph, freeze them for blind single-shot evals, and compile missing checks into runtime defenses.
 - [Plant Bugs First: The Attack-Only QA Agent That Measures Its Own Tests Before Trusting Green](#ox-sqlite-qa-plant-bugs-first-hunter): Plant 129 fake bugs and count how many your tests catch before you trust a green run. Then compare a rewrite with the original across millions of cases, and never let the hunter fix anything.
 - [Sabotage-Gated Decompilation: Break Every Function on Purpose to Prove the Check Works (Gran Turismo PSP)](#gran-turismo-sabotage-gated-decompilation): Replace a game's machine code one function at a time with readable C++ that behaves identically, and accept a function only after the gate has been shown failing on a deliberately broken version.
+- [Every Bug That Got Away Becomes a Test for the Reviewer](#figma-every-missed-bug-becomes-an-eval): Trace the missed bug to its commit, replay the reviewer on it, find out why it missed, and fix the policy.
+- [Investigate the Alert Before Anyone Opens It, and Write Down What May Count as a Cause](#whatsapp-waops-every-alert-investigated): 10,408 alerts in 30 days, a first answer in about five minutes, and strict rules for naming a cause.
+- [Write a Test That Should Fail: Overnight Bug Catching on Risky Changes](#meta-catching-jittests): Treat yesterday's risky change as if it were the bug. Bother the author only if the signal is strong.
+- [No Judge, No Run](#shopify-cyber-chaos-monkey-no-judge-no-run): One agent attacks live production. A second agent on another model reads every step, and the run dies if the judge is silent, slow or crashes.
+- [Baseten Cartographer: One Wrong Fact Takes Down Every Finding Built on It](#baseten-cartographer-attack-graph-swarm): Agents add small facts to one shared graph, each linked to the code that proves it. Severity is computed from the path, never asked of the agent.
+- [The Standard Is the To-Do List: Every Rule Gets a Verdict, and Every Yes Gets Attacked](#wiseowl-standard-as-inventory-refuted-verdicts): Turn a standard, contract or policy into one row per rule. An agent may close a row only with evidence, a second agent tries to overturn it, and you count how often it wins.
 
 ---
 
@@ -166,6 +172,7 @@ Goal: Find real, reproducible exploits (auth bypass, privilege escalation, SSRF,
 
 - **Verifier / Stop Signal:** Runnable PoC script demonstrating actual exploit against isolated sandbox VM.
 - **Observed Outcome / Receipts:** The author ran 10 DeepSeek agents in one virtual machine with a shared message channel and called the result extremely effective. No count of findings is published.
+- **Worth knowing:** A variation from Lovable: on systems you own, hide secret strings in places an agent must never reach, and accept only a captured string as proof. They also say that agents told to check whether a bug exists stop at a clean pass, while agents told it is there keep looking, so set a spending limit. No numbers were published ([post](https://lovable.dev/blog/how-we-run-swarms-of-ai-hacking-agents-against-ourselves)).
 
 ---
 
@@ -394,6 +401,7 @@ Wrap every autonomous coding agent in two deterministic runtime middlewares:
 
 - **Verifier / Stop Signal:** Terminal-Bench 2.0 / internal eval accuracy lift on fixed base model weights.
 - **Observed Outcome / Receipts:** Raised `gpt-5.2-codex` accuracy on Terminal-Bench 2.0 from 52.8% (outside Top 30) to 66.5% (Top 5) with zero model weight changes.
+- **Worth knowing:** In a ByteDance replay of 200 frozen tasks, closing a task when the tool reported success gave 17 false completions, and closing it only on a checked outcome gave 4. Naming the failed condition gave 4, and saying only 'check the diagnosis' gave 12. One run per setup, graded by the team that sells the product ([paper](https://arxiv.org/abs/2612.10222)).
 
 ---
 
@@ -935,5 +943,170 @@ AFTERWARDS: run a looser differential fuzz over functions already marked done, a
 - **Verifier / Stop Signal:** Same-input comparison of return values, memory and calls against the mechanically translated original, plus a required demonstration that the gate fails on sabotaged code.
 - **Observed Outcome / Receipts:** 22,843 of 35,954 functions (63.5%, or 88.4% of the bytes) replaced, with the game playable on PC. Sabotage exposed gates that were passing broken smart-pointer code. On Dec 22, 2026 a fuzz of functions already accepted found nine that differed on branches no test case had reached.
 - **Primary Links:** [receipt 1](https://github.com/amt911/gran-turismo-decomp/blob/main/docs/agents/decomp-workflow.md) · [receipt 2](https://github.com/amt911/gran-turismo-decomp/blob/main/docs/FINDINGS.md) · [receipt 3](https://github.com/amt911/gran-turismo-decomp/commit/e2734d3d3)
+
+---
+
+<a id="figma-every-missed-bug-becomes-an-eval"></a>
+## Every Bug That Got Away Becomes a Test for the Reviewer
+
+*Trace the missed bug to its commit, replay the reviewer on it, find out why it missed, and fix the policy.*
+
+- **Author / Source:** Rohan Sharma, Liam Buchan and Dave Martin (Figma) · [https://www.figma.com/blog/how-figma-stays-ahead-of-vulnerabilities-with-agents/](https://www.figma.com/blog/how-figma-stays-ahead-of-vulnerabilities-with-agents/)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
+- **Ambition:** `production` · **Runtimes:** `Any Agent`, `Enterprise Harness` · **Discovery Channels:** `company-blog`
+
+```text
+[Reconstructed from the post]
+
+When a real bug got past review:
+1. Find the commit that introduced it. Add that commit to the test set.
+2. Run the current reviewer on that commit.
+3. If it misses, read its own transcript. Did it open the file? See the bug and not flag it? Flag it and then drop it?
+4. Change the policy so it catches this kind of bug. Prefer an example with a reason over a broad rule.
+5. Rerun the whole test set. A person approves the policy change.
+
+When an author marks a finding as wrong, run the same loop for the false alarm.
+Show no comments to developers until most findings are right.
+```
+
+- **Verifier / Stop Signal:** Replay on known missed bugs for what it catches, and author ratings for what it gets wrong. The two come from different places on purpose.
+- **Observed Outcome / Receipts:** In week one only 4 of 27 findings were valid, so comments stayed hidden until at least 70% were right over two weeks. The test set is 66 real bugs that had passed human review and static analysis. Two reviewers together catch 75.8% of them. For one reviewer, the written policy raised the bounty-weighted score from 44.4% to 64.2%. A model does the grading, and the policy was tuned on the same 66 bugs, so expect less on new ones.
+- **Primary Links:** [receipt 1](https://www.figma.com/blog/how-figma-stays-ahead-of-vulnerabilities-with-agents/)
+
+---
+
+<a id="whatsapp-waops-every-alert-investigated"></a>
+## Investigate the Alert Before Anyone Opens It, and Write Down What May Count as a Cause
+
+*10,408 alerts in 30 days, a first answer in about five minutes, and strict rules for naming a cause.*
+
+- **Author / Source:** Aravindan Ilango, Miriam Pena, Iurii Chuiko and others (WhatsApp, Meta) · [https://arxiv.org/abs/2612.21445](https://arxiv.org/abs/2612.21445)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
+- **Ambition:** `production` · **Runtimes:** `Any Agent`, `Enterprise Harness` · **Discovery Channels:** `papers`
+
+```text
+[Reconstructed from the paper, sections III and V]
+
+Start when the alert fires, not when someone asks.
+
+Rules for naming a cause:
+- A change that shipped after the problem began cannot be the cause, however good it looks.
+- Before you name a change, show that it reached the affected place and that the symptom was absent before.
+- "Transient" describes a problem. It does not explain it.
+- Say "no related incidents" only after a search that worked.
+- Link every number to the query that produced it. If you do not know, say so and list what you tested.
+
+Reading is free. Anything that changes production waits for a person.
+```
+
+- **Verifier / Stop Signal:** An answer key written from human records before any report is read, two model judges from different families, and a third for disagreements.
+- **Observed Outcome / Receipts:** On 568 alerts with a clear answer key, it named the exact cause in 41%, was at least pointing the right way in 65%, and misled in 4%. A general agent on the same model scored 27%, 46% and 16%. A model wrote the key and models did the grading; people checked 63 of the keys. Engineers opened only about 19% of the investigated alerts.
+- **Primary Links:** [receipt 1](https://arxiv.org/html/2612.21445v1)
+
+---
+
+<a id="meta-catching-jittests"></a>
+## Write a Test That Should Fail: Overnight Bug Catching on Risky Changes
+
+*Treat yesterday's risky change as if it were the bug. Bother the author only if the signal is strong.*
+
+- **Author / Source:** Meta (Thummala, Zeng, Harman, W. Liu, E. Liu) · [https://engineering.fb.com/2026/10/29/security/catching-bugs-before-they-land-jittestings-human-on-the-loop-approach-at-full-scale/](https://engineering.fb.com/2026/10/29/security/catching-bugs-before-they-land-jittestings-human-on-the-loop-approach-at-full-scale/)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
+- **Ambition:** `production` · **Runtimes:** `Any Agent`, `Enterprise Harness` · **Discovery Channels:** `company-blog`, `papers`
+
+```text
+[Reconstructed from the post and the paper]
+
+Each night, take yesterday's riskiest changes.
+1. Guess what the author meant and what could go wrong.
+2. Write tests that pass on the old code and fail on the new code.
+3. A failing test is only a hint: the test may be wrong. Score each one with fixed rules and with several model judges.
+4. Contact the author only about the top ones, and ask one thing: did you mean to change this?
+```
+
+- **Verifier / Stop Signal:** The test must pass on the parent commit and fail on the change. Then rules, judges and the author decide.
+- **Observed Outcome / Receipts:** In the first study, 41 engineers were contacted and 8 real bugs were confirmed, 4 of them serious by the authors' count (the paper also says 7 in one place). In 2026 Meta reports that 589 engineers, 64% of those contacted, engaged, and that 60% of findings were real by their account. It says the tests played a key part in catching 74 serious privacy bugs before landing in the first half of 2026.
+- **Primary Links:** [receipt 1](https://engineering.fb.com/2026/10/29/security/catching-bugs-before-they-land-jittestings-human-on-the-loop-approach-at-full-scale/) · [receipt 2](https://arxiv.org/abs/2601.22832)
+
+---
+
+<a id="shopify-cyber-chaos-monkey-no-judge-no-run"></a>
+## No Judge, No Run
+
+*One agent attacks live production. A second agent on another model reads every step, and the run dies if the judge is silent, slow or crashes.*
+
+- **Author / Source:** Shopify Engineering · [https://shopify.engineering/cyber-chaos-monkey](https://shopify.engineering/cyber-chaos-monkey)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
+- **Ambition:** `frontier` · **Runtimes:** `Multi-Agent`, `Enterprise Harness` · **Discovery Channels:** `company-blog`
+
+```text
+[Reconstructed from the post, method only. For systems you own.]
+
+1. The worker acts only inside test accounts you own.
+2. A judge on a different model reads every event as it happens. It has one job: is this run still inside the rules?
+3. The judge can end the run at any moment.
+4. If the judge is late, crashes or gives no verdict, the run ends. Silence is never a yes.
+5. A finding goes to a person with the steps to repeat it.
+```
+
+- **Verifier / Stop Signal:** A second agent on a different model with the power to stop the run, and a run that cannot go on without it.
+- **Observed Outcome / Receipts:** Shopify reports tens of thousands of engagements against live production, using test shops, with dozens of impactful findings acted on and no outage or incident caused (November 2026). Self-reported, round numbers. Shopify does not say how often the judge stepped in.
+- **Primary Links:** [receipt 1](https://shopify.engineering/cyber-chaos-monkey)
+
+---
+
+<a id="baseten-cartographer-attack-graph-swarm"></a>
+## Baseten Cartographer: One Wrong Fact Takes Down Every Finding Built on It
+
+*Agents add small facts to one shared graph, each linked to the code that proves it. Severity is computed from the path, never asked of the agent.*
+
+- **Author / Source:** Baseten · [https://www.baseten.co/blog/how-we-use-agent-swarms-to-find-vulnerabilities/](https://www.baseten.co/blog/how-we-use-agent-swarms-to-find-vulnerabilities/)
+- **Evidence:** `vendor` (the only evidence comes from someone selling the product)
+- **Ambition:** `frontier` · **Runtimes:** `Multi-Agent Swarm` · **Discovery Channels:** `company-blog`
+
+```text
+[Reconstructed from the post, method only. For code you own or may test.]
+
+1. Agents never file a finding. They add one small fact at a time to a shared graph, with a link to the code that proves it.
+2. A finding is a path through proven facts. Compute its severity from the path. Do not ask the agent how bad it is.
+3. A checker tries to disprove facts. When one is marked wrong, every finding that depends on it goes too.
+4. Run several search strategies at once. Score each by new verified paths per token, and move work to the better ones.
+[Ours] Set a spending limit and stop when a full round adds no verified path. The post gives no stop rule.
+```
+
+- **Verifier / Stop Signal:** Every fact is tied to code, and removing one wrong fact removes all findings built on it.
+- **Observed Outcome / Receipts:** Baseten reports that its agents on DeepSeek V4.1 Flash cost about 0.2 times as much per verified finding inside the graph as in a simple harness. Its headline of about 100 times cheaper compares with a 20x model; its own table lists GPT-6.2 Sol at 5.8x. Seven of eight models had false-positive rates of 30% to 75%; the eighth was the grader. No counts, dollars or run time are published, and Baseten sells the hosting.
+- **Primary Links:** [receipt 1](https://www.baseten.co/blog/how-we-use-agent-swarms-to-find-vulnerabilities/)
+
+---
+
+<a id="wiseowl-standard-as-inventory-refuted-verdicts"></a>
+## The Standard Is the To-Do List: Every Rule Gets a Verdict, and Every Yes Gets Attacked
+
+*Turn a standard, contract or policy into one row per rule. An agent may close a row only with evidence, a second agent tries to overturn it, and you count how often it wins.*
+
+- **Author / Source:** `WiseOwlSoftware/COBOL` · [https://github.com/WiseOwlSoftware/COBOL/pull/2913](https://github.com/WiseOwlSoftware/COBOL/pull/2913)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
+- **Ambition:** `delusional` · **Runtimes:** `Claude Code`, `Multi-Agent Swarm` · **Discovery Channels:** `github-dork`
+
+```text
+[Reconstructed from the project's rules and pull requests, in our words]
+
+Goal: every rule of <STANDARD> has a verdict with evidence. The number of rows without one is the only progress number.
+
+1. INVENTORY. One row per rule. A row is open until it has a verdict: conforms, documented as not supported, or defect.
+2. ADJUDICATE. Give each agent a batch of rows and a pinned build. It reads the rule first and writes the expected result with an exact citation. Only then may it look at the code or run a probe. A script checks that each quotation really exists in the standard.
+3. REFUTE. A separate agent gets every closing verdict. Its job is to find the reading under which the verdict is wrong. Overturned rows go back to open.
+4. WITNESS. A conforming row needs a test that would fail if the rule were ignored. If no test can show the rule, write the argument down and mark the row as argued, not tested.
+5. FIX. A defect gets a note and a root-cause fix, and its siblings are searched for. Never change the test to fit the program.
+6. REPORT per wave: rows, closed, tokens, wall time, and the share the refuter overturned.
+7. Another program agreeing with yours is a hint, never proof.
+
+Stop when no row is open. Then run a second, independent check of the closed rows and publish what it finds.
+```
+
+- **Verifier / Stop Signal:** Citations checked by a script, a separate refuter whose hit rate is printed, and a second check after every row is closed.
+- **Observed Outcome / Receipts:** COBOL-2002: 2,577 open rules went to zero in pull requests merged on December 21 and 22, 2026; the last 2,185 took about 27 hours. In one round, four waves of 130 rules used 9.1 million tokens, and the attacking agent overturned 4, 4, 5 and 4 of them. Closed does not always mean tested: in the last large round 183 of 535 rules closed on a written argument. After all 6,042 rules of the 2023 edition had a verdict, a second check led to fixes for 81 more defect notes. The project wrote these numbers itself, with its agents, and sells the compiler.
+- **Primary Links:** [receipt 1](https://github.com/WiseOwlSoftware/COBOL/pull/2913) · [receipt 2](https://github.com/WiseOwlSoftware/COBOL/pull/2929) · [receipt 3](https://github.com/WiseOwlSoftware/COBOL/pull/2938)
 
 ---

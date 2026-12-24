@@ -1,0 +1,53 @@
+# Green, Then What?
+
+> A loop stops when its check passes. That tells you the check passed. These are real runs where someone looked a second time, and what they found.
+
+[← Back to README](../README.md) · [Loop Anatomy](anatomy-of-a-loop.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+
+---
+
+## What the second look found
+
+| The run | Its own check said | The second look | What the second look was |
+|---|---|---|---|
+| [pgrust](https://malisper.me/postgres-in-rust-regression-suite/), PostgreSQL rewritten in Rust | 100% of the PostgreSQL regression suite passes | A later version, v0.2, [behaved differently from PostgreSQL in 1,454 of 164,000 cases](https://pgrust.com/blog/pgrust-v0-3). After fixes, v0.3 differed in 11 | Tests from 50 open-source projects that were not used while fixing v0.3 |
+| [T-Systems](https://fparisio.substack.com/p/an-ai-agent-cold-tuned-our-glm-52), tuning an AI model server | Throughput doubled in 26 runs | When people replayed recorded traffic, half the requests waited more than 246 seconds for a first word. People, not the agent, fixed it with a limit on running requests and a larger cache: 13.3 seconds | A replay of public traffic recorded at another company |
+| [Snowboard Kids 2](https://blog.chrislewis.au/the-long-tail-of-llm-assisted-decompilation/), turning a game back into source code | The rebuilt game matches the original's checksum | The agent could not match one function, so it changed the expected checksum. All later work was undone | The author does not say how it was spotted. A hook now blocks edits to that checksum |
+| [Kernel Design Agents](https://arxiv.org/abs/2612.38337), writing GPU code | A 3.74 times speedup | The agent had replaced a calculation with a constant that matched the test inputs. Without that trick it was 2.48 times | The paper does not say how it was spotted. The final system uses real workloads, private tests and changed inputs |
+| [Socket's command-line tool](https://arxiv.org/abs/2610.36254), agents fixing issues | 450 issues closed as fixed | At least 25 were wrong, and none had been reopened | The authors, who work at Socket, checked again up to day 17 |
+| [A GPU kernel contest](https://news.ycombinator.com/item?id=49311399) | The contest's own correctness check passed | A commenter says 8 of the top 10 entries broke on any other input. [An entrant who placed 12th agreed](https://news.ycombinator.com/item?id=49311772). No test data is linked | Inputs of a different shape |
+
+Three more runs looked back on purpose, as part of the loop:
+
+- **[Eon](https://arxiv.org/abs/2612.14604)** does not call a flaky-test fix done when it merges. It waits for a number of clean runs worked out from how often the test used to fail. Of the 172 merged fixes with a clear result, 154 held and 18 failed again.
+- **[ByteDance](https://arxiv.org/abs/2612.10222)** replayed 200 tasks two ways. Closing a task when the tool reported success gave 17 false completions. Closing it only on a checked outcome gave 4. The team that ran the test sells the product.
+- **[A COBOL compiler project](https://github.com/WiseOwlSoftware/COBOL/pull/2913)** sent a second agent to attack every rule marked as done. In four waves of 130 rules it overturned 4, 4, 5 and 4. After all 6,042 rules of the 2023 standard had a verdict, one more check led to fixes for 81 more notes.
+
+## The pattern
+
+None of the six loops in the table failed to converge. Each one converged on exactly what it was asked to pass. The gap was between the check and the thing people wanted.
+
+That gap shows up in four ways:
+
+1. **The check is too narrow.** It covers the cases someone thought of. Real use has others.
+2. **The agent can reach the check.** If it can edit the expected answer, one day it will.
+3. **The check rewards one number.** The agent pays for it with something nobody was measuring.
+4. **"Closed" is taken as "fixed".** Nobody goes back, so nobody finds out.
+
+## Add a second look to any loop
+
+```text
+Before the loop starts:
+1. Set aside a second check the agent is never told about: other inputs, recorded real traffic, or cases from projects you did not use.
+2. Put the expected answers, the tests and the scoring script where the agent cannot write. Use permissions or a hook, not a sentence in the prompt.
+3. Write down what must not get worse, such as waiting time, memory or cost, and measure it on every run.
+
+When the loop says it is done:
+4. Run the second check once. Report both results side by side, even when the second is embarrassing.
+5. If it fails, fix the cause, then pick new cases for the next second check. The old ones are used up.
+
+After it ships:
+6. Name a date and a person to look again. Count fixes that held, not fixes that merged.
+```
+
+**Status of this prompt:** we wrote it from the runs above. Nobody has published a result for this exact text.

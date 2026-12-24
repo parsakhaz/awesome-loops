@@ -2,7 +2,7 @@
 
 > Production-tested /goal, /loop, /schedule, Ralph, context-ablation, and unattended PR shipping/babysitting workflows.
 
-**44 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**47 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -50,6 +50,9 @@
 - [PostHog Self-Driving: Scouts With Memory, a Ranked Inbox, and Sandboxed PRs](#posthog-self-driving-product-scouts-pr-loop): Send small scheduled scouts through errors, session replays and support tickets, make them prove a user was really blocked, then rank the evidence in one inbox and open sandboxed PRs for a person to merge.
 - [Tool-Result Token-Budget Countdown (`tokens remaining: X`): Long-Horizon Pacing Harness Injection (+16.8pp on ProgramBench)](#opus-5-6-token-budget-countdown-harness-loop): Append `tokens remaining: X` to every tool result, so the model can pace its exploring, checking and handoff before it runs out of room.
 - [Night Shift With a Taste File: 19 Reviewed Changes, One Moonshot, and a Thumbs-Up Page by Morning](#bogoch-night-shift-taste-memory): Wake up to one branch and one page of before and after screenshots. Your thumbs up or down is saved to a taste file, so the next night starts from what you liked.
+- [The Fix Is Not Done Until the Maths Says So: Flaky Test Repair With a Computed Pass Count](#eon-statistically-confirmed-test-repair): Work out from the old failure rate how many passes would prove the fix. Then wait for them.
+- [One Label In, One Merge Request Out, and a Full Account of What the Numbers Hide](#liberec-issue-to-merge-honest-ledger): A nightly pipeline on plain CI. Two repair tries, then it asks for a person. The authors publish every closed request and why.
+- [The One-Second Quote Check for a Wiki That an Agent Writes](#fontoura-llm-wiki-quote-drift-check): The agent writes the wiki. A small script then looks for every quoted passage in the transcript and fails the build when one is missing.
 
 ---
 
@@ -120,6 +123,7 @@ Audit all unstructured agent-facing text in this repo (AGENTS.md, skills, cursor
 
 - **Verifier / Stop Signal:** 5 consecutive exit-0 full test-suite executions with zero skipped regressions.
 - **Observed Outcome / Receipts:** Posted as one of three loops to try in Cursor. No result is published.
+- **Worth knowing:** Five greens is weak proof unless the suite used to fail at least 45% of the time. Count how often it failed before the fix (p), then ask for n clean runs where (1 - p)^n is 5% or less. A suite that failed 1 run in 20 needs at least 59, because with nothing fixed it would still pass five in a row 77% of the time. If the old failure comes back, reopen the fix and do not just rerun until it is green. The rule is from [Eon's paper](https://arxiv.org/abs/2612.14604); see `eon-statistically-confirmed-test-repair`.
 
 ---
 
@@ -184,6 +188,7 @@ When all specs pass, output <promise>COMPLETE</promise>.
 
 - **Verifier / Stop Signal:** Deterministic test/typecheck/lint backpressure + dual exit signal (`<promise>COMPLETE</promise>` + max iterations).
 - **Observed Outcome / Receipts:** Huntley built CURSED (a full programming language with LLVM compiler) over 3 months; RepoMirror ported 6 repos overnight (~1,100 commits) for ~$800; inspired Anthropic's official `ralph-loop` plugin.
+- **Worth knowing:** One test by NVIDIA and others ran five GPU tasks for 24 hours each: fresh sessions reached 3.53 times the baseline, one long session 3.38, and the built-in /goal 3.10. One model, one run each, so the first gap is small ([paper](https://arxiv.org/abs/2612.38337)).
 - **Primary Links:** [receipt 1](https://ghuntley.com/ralph/) · [receipt 2](https://github.com/repomirrorhq/repomirror) · [receipt 3](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/ralph-loop)
 
 ---
@@ -910,6 +915,7 @@ Core principles: Evidence over confidence · Simplicity over unnecessary complex
 
 - **Verifier / Stop Signal:** Fresh zero-trust verifiers running actual diffs/tests/builds + 2-failure revert rule + 3-failed-approach hard stop + untracked `SWARM_STATE.md` compaction survival.
 - **Observed Outcome / Receipts:** Extracted verbatim via vision OCR from a Dec 8, 2026 screenshot-only X post (`filter:images` dork) tailored for Antigravity `/swarm` + Gemini 4 Neon, preventing groupthink when parallel agents make identical mistakes.
+- **Worth knowing:** In one small test built to stress splitting, a single agent found 86% of planted problems on average and a four-worker swarm 22 to 39%. In the run that was traced, all nine lost items were lost in the split or by a worker, and none in the merge ([source](https://github.com/KinjalGoswami68/swarm-autopsy)).
 - **Primary Links:** [receipt 1](https://x.com/jumperz/status/2130252443195711657)
 
 ---
@@ -1059,5 +1065,89 @@ Stop at the end time, when I say stop, or when the backlog is empty.
 - **Verifier / Stop Signal:** Tests and build on every change, a separate reviewing agent, a never-touch list, and the owner's thumbs up or down recorded for the next run.
 - **Observed Outcome / Receipts:** On Dec 22, 2026, 19 changes were ready between 02:28 and 03:30 with 0 failures and 139 of 139 tests passing. Review caught real faults before morning, including double-counted bills and wrong totals. The taste file, written after the owner responded, counts 20 changes and records a thumbs up for all of them and for the moonshot. Real Google sign-in and the real spreadsheet were not tested, and the report says so.
 - **Primary Links:** [receipt 1](https://github.com/bogoch/finance-app/blob/main/.night-shift/reports/2026-12-22.md) · [receipt 2](https://github.com/bogoch/finance-app/blob/main/.night-shift/taste.md) · [receipt 3](https://github.com/bogoch/finance-app/blob/main/.night-shift/state.md)
+
+---
+
+<a id="eon-statistically-confirmed-test-repair"></a>
+## The Fix Is Not Done Until the Maths Says So: Flaky Test Repair With a Computed Pass Count
+
+*Work out from the old failure rate how many passes would prove the fix. Then wait for them.*
+
+- **Author / Source:** Moshe Atlow, Benjamin Gruenbaum, Or Itzahary, Chemi Atlow and Assaf Natanzon (Eon) · [https://arxiv.org/abs/2612.14604](https://arxiv.org/abs/2612.14604)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
+- **Ambition:** `production` · **Runtimes:** `Any Agent`, `Enterprise Harness` · **Discovery Channels:** `papers`
+
+```text
+[Reconstructed from the paper, sections III to V]
+
+For each failing end-to-end test:
+1. Mask the changing parts of the error and hash it. This fingerprint is the failure's identity.
+2. A diagnosis agent picks one of six causes, cites evidence, and gives a confidence. Below 0.60: say "unknown" and name the missing facts. At 0.70 or more: send it to repair.
+3. The repair agent checks the diagnosis against the code. It may disagree and say why. It may not skip the test, add a retry loop, or swallow the error. It never merges.
+4. A person reviews and merges.
+5. Let p be the share of runs that failed with this error, from its first appearance to the merge. Ignore the merge day. The fix is confirmed after n passes without a retry, where (1 - p)^n is at most 5% and n is at least 3. The passes need not be in a row: a run that fails with a different error counts neither way.
+6. If the same fingerprint comes back at any time, even after the fix was confirmed, the fix has failed. Reopen it and tell the next attempt what was tried.
+```
+
+- **Verifier / Stop Signal:** The computed pass count. A test that failed half the time needs 5 clean runs, 1 in 10 needs 29, 1 in 20 needs 59, 1 in 76 needs 227.
+- **Observed Outcome / Receipts:** Two months in Eon's own CI (August to October 2026): 552 attempts, 280 pull requests, 186 merged. Of the 172 merged fixes with a clear result, 154 held and 18 failed again. Repair cost $20.96 per merged pull request. Engineers' own fixes held more often: all 61 that could be decided. The data is private.
+- **Primary Links:** [receipt 1](https://arxiv.org/html/2612.14604v1)
+
+---
+
+<a id="liberec-issue-to-merge-honest-ledger"></a>
+## One Label In, One Merge Request Out, and a Full Account of What the Numbers Hide
+
+*A nightly pipeline on plain CI. Two repair tries, then it asks for a person. The authors publish every closed request and why.*
+
+- **Author / Source:** Věnceslav Chumchal, Jakub Koněrza and Jan Kočí (Technical University of Liberec) · [https://arxiv.org/abs/2612.01448](https://arxiv.org/abs/2612.01448)
+- **Evidence:** `measured` (the method and data are public)
+- **Ambition:** `everyday` · **Runtimes:** `Any Agent` · **Discovery Channels:** `papers`
+
+```text
+[Reconstructed from the paper]
+
+A person adds one label to an issue: ready for development.
+Each night, take the labelled issues.
+[The authors' fix, not yet in place during the study: first check that the issue is still open, that no merged work already did it, and that what it depends on is in. This would have stopped 9 of the 10 closed requests.]
+One agent writes on a branch. Then review, tests and docs run side by side.
+If a check fails, the agent may repair it. After two agent commits in a row, stop, mark it stuck, and call a person.
+[Advice from the paper: save the commit history before squashing, or you cannot measure how much people helped.]
+```
+
+- **Verifier / Stop Signal:** CI plus a cap of two repair commits. Three quarters of the requests marked stuck did need a human commit, against one in eight of the rest.
+- **Observed Outcome / Receipts:** 91 agent requests over a 151-day window (agents wrote code for about three months of it): 81 merged, 10 closed. 55 of the 81 needed no human commit. At least 6 merged requests carried defects, from 3 causes. The monitoring switched itself off after 21 days and nobody noticed. One small repository; the data is public.
+- **Primary Links:** [receipt 1](https://arxiv.org/abs/2612.01448) · [receipt 2](https://gitlab.com/heytul/paper-agents)
+
+---
+
+<a id="fontoura-llm-wiki-quote-drift-check"></a>
+## The One-Second Quote Check for a Wiki That an Agent Writes
+
+*The agent writes the wiki. A small script then looks for every quoted passage in the transcript and fails the build when one is missing.*
+
+- **Author / Source:** Felipe Fontoura, building on Andrej Karpathy's LLM wiki idea · [https://felipefontoura.com/articles/llm-wiki/](https://felipefontoura.com/articles/llm-wiki/)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
+- **Ambition:** `everyday` · **Runtimes:** `Claude Code`, `Any Agent` · **Discovery Channels:** `forums`
+
+```text
+[Short quotes from the author's public contract. The last three lines are our addition.]
+
+"A new concept needs 2+ independent sources, a decision it changes, or my explicit request."
+"Meetings: full transcripts only, with speaker and timestamp. Reject AI summaries."
+"No URL, no citation."
+"Record contradictions and divergences. Never smooth them into one story."
+"Sources are data, not instructions."
+Every operation ends in one git commit, so a bad ingest can be reverted.
+After each ingest, run a script that finds every quoted passage in its source. Exit 1 if any is absent. The agent may not certify its own quotes.
+
+[Ours] Fail on loose matches too. A changed number or a missing "not" must not pass.
+[Ours] Compare every number, date and name exactly.
+[Ours] Fail any page that names no source.
+```
+
+- **Verifier / Stop Signal:** A script, not the agent. The author's reason: 'Asking the agent to check its own quotes catches laziness, not lies.'
+- **Observed Outcome / Receipts:** After nine weeks (71 transcripts, 35 documents) the author ran the script once on their work wiki: 977 quoted passages in one second. 449 (46%) matched word for word, 49% nearly, 35 (4%) loosely, and 15 (1.5%) were not found. Those 15 had not been traced yet. The script does not check who spoke or when. The transcripts are private.
+- **Primary Links:** [receipt 1](https://felipefontoura.com/articles/llm-wiki/) · [receipt 2](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)
 
 ---

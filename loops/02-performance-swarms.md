@@ -2,7 +2,7 @@
 
 > Multi-hour autonomous optimization runs targeting wire bytes, binary size, cold start, SQL queries, async hot paths, and GPU/Metal kernels.
 
-**31 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**34 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -37,6 +37,9 @@
 - [TensorFold `Myelin Hive`: Kernel Search While Your Mac Is Idle, Shared as Signed Kernel Genomes](#tensorfold-myelin-hive-p2p-kernel-genomes): While your Mac's GPU sits idle, search for faster Metal kernels within a heat budget, reject any candidate whose output differs by one bit on the test inputs, then sign the winners so other machines can check them again.
 - [The Identical-Output Speed Audit: A Performance Hunt That Exposed a Bug in About 90% of the Training Games](#big2-identical-output-speed-audit): Sort every speedup into identical, equivalent, or changes-the-experiment. Demanding identical output turns a performance pass into a correctness oracle.
 - [Measure First, Fix the Biggest Cause, Keep Only Clear Wins: Python-Markdown 3.96s to 0.03s](#anthropic-python-markdown-measure-first-speedup): Five plain sentences that found the same hidden quadratic slowdown in five runs out of five, each in 4 to 11 minutes at medium effort.
+- [Three Failed Ports of Postgres, Then Wire the Risky Joins First](#malisper-pgrust-wire-the-joins-first): Port one piece at a time, audit each piece against the original, and connect the pieces as you go. The third try left the joins for last, and about ten thousand of them did not fit.
+- [Know How Far You Are From the Floor: An LP Solver Rebuilt Overnight and Tested on Problems Picked by Hash](#convexfeld-know-your-floor-lp-solver): Prove the least time the job could take, so every gap has a name. Freeze the code, draw new test problems by the hash of their names, and print the score again without your best case.
+- [Overnight Query Hunt: Campaigns, Lanes and a Written Reflection After Every Experiment](#posthog-campaign-lanes-query-autoresearch): Give the loop one slow query, one branch and named lanes. Overnight it found a time zone wrapper that had slowed queries with a time filter for almost three years.
 
 ---
 
@@ -749,5 +752,95 @@ Converting long documents with this library is slow. Find out why. Measure it fi
 - **Verifier / Stop Signal:** Before and after timings plus the project's full test suite. A change that is not clearly faster is dropped.
 - **Observed Outcome / Receipts:** On a paragraph with 1,000 links, conversion fell from about 4 seconds to 0.03 seconds. Each run took 4 to 11 minutes at medium effort. Opus 5.6 found the cause (re-reading the whole paragraph after each link) in 5 of 5 runs; Opus 5.5 found it in 2 of 5 and otherwise fixed a smaller slowdown. The maintainers have since fixed the same slowdown.
 - **Primary Links:** [receipt 1](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/)
+
+---
+
+<a id="malisper-pgrust-wire-the-joins-first"></a>
+## Three Failed Ports of Postgres, Then Wire the Risky Joins First
+
+*Port one piece at a time, audit each piece against the original, and connect the pieces as you go. The third try left the joins for last, and about ten thousand of them did not fit.*
+
+- **Author / Source:** Michael Malis and Jason Seibel (`malisper/pgrust`) · [https://malisper.me/postgres-in-rust-regression-suite/](https://malisper.me/postgres-in-rust-regression-suite/)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
+- **Ambition:** `delusional` · **Runtimes:** `Claude Code`, `Codex`, `Multi-Agent Swarm` · **Discovery Channels:** `forums`
+
+```text
+[Reconstructed from the post, attempts 3 and 4]
+
+Port this C codebase to idiomatic Rust, one crate at a time. Keep three skills:
+1. find-next-crate: pick a crate that is not ported and whose dependencies are all ported. Put crates that fill an open join first, so a mismatch shows up early.
+2. port-crate: port that one crate. Read the C source, the machine translation, and the log of mistakes from earlier attempts.
+3. audit-crate: a fresh check of the port against both sources. Look for missing functions, unsafe code, and any join whose type differs from the function it points to.
+
+Count functions before and after. "Done" with 11 of 228 functions is not done.
+Fix a mismatched join the moment it is found. Do not let them pile up.
+Stop when the original project's full regression suite passes. Then test on cases from projects you never used while fixing.
+```
+
+- **Verifier / Stop Signal:** The official PostgreSQL regression suite, then a later test on cases from outside projects.
+- **Observed Outcome / Receipts:** Two people, four attempts. Attempt 1 stuck at 96% of the Postgres tests ($1,600). Attempt 3 was thrown away after $50,000. Attempt 4 used the same three skills, did the joins first, and passed 100% of the regression suite for about $50,000 (July 2026). It was about 8 times slower than Postgres, and a faster version cost $200,000 more. On 164,000 cases from 50 outside projects, that newer code differed from Postgres in 1,454 cases, then 11 in the next version (September 2026). All costs are the author's own round figures, and the project says it is not ready for production.
+- **Primary Links:** [receipt 1](https://malisper.me/postgres-in-rust-regression-suite/) · [receipt 2](https://pgrust.com/blog/pgrust-v0-3) · [receipt 3](https://github.com/malisper/pgrust)
+
+---
+
+<a id="convexfeld-know-your-floor-lp-solver"></a>
+## Know How Far You Are From the Floor: An LP Solver Rebuilt Overnight and Tested on Problems Picked by Hash
+
+*Prove the least time the job could take, so every gap has a name. Freeze the code, draw new test problems by the hash of their names, and print the score again without your best case.*
+
+- **Author / Source:** `tobiasosborne/convexfeld` · [https://github.com/tobiasosborne/convexfeld/blob/master/PRD.md](https://github.com/tobiasosborne/convexfeld/blob/master/PRD.md)
+- **Evidence:** `measured` (the method and data are public)
+- **Ambition:** `delusional` · **Runtimes:** `Claude Opus 5.6`, `Multi-Agent Swarm` · **Discovery Channels:** `github-dork`
+
+```text
+[Reconstructed from the project's PRD, plan and rules, in our words]
+
+Build the fastest correct <SOLVER> for this machine.
+
+CORRECT FIRST
+- Every answer carries a certificate. A separate checker that shares no code with the solver reads the original input and verifies it exactly. "Could not certify" is always better than wrong. One wrong answer stops all other work.
+
+KNOW THE FLOOR
+- Work out the least work the task needs and divide by the hardware's ceiling. Someone who did not write the proof reviews it.
+- Split the gap: slow code, too many steps, or a better method may exist.
+
+THE LEDGER
+- One line per idea: effect, where it helps, where it hurts, evidence commit, and what would have to change before trying it again. Read it before starting an idea.
+- [Planned by the project, not yet in force when it paused] Each frozen problem has a ceiling in counted work, not seconds. A merge that raises it fails.
+
+THE HONEST TEST
+- Freeze the code. Draw new problems by the hash of their names. Report the result with and without the case that flatters you most.
+```
+
+- **Verifier / Stop Signal:** A separate checker that shares no code with the solver, and a held-out sample drawn by hash after the freeze.
+- **Observed Outcome / Receipts:** About six hours after a fresh start, the frozen solver took 0.78 times as long as the simplex method of HiGHS on the 12 held-out problems both could solve, and 0.94 without one problem that suited it. On 29 problems known during development the ratio was 0.43, so the known set flattered it. The sample is incomplete (16 of 24 drawn). The solver is still hundreds of times slower than its own proven lower bounds. The project measured all of this itself (December 23, 2026).
+- **Primary Links:** [receipt 1](https://github.com/tobiasosborne/convexfeld/blob/master/bench/results/compare-second-sample.txt) · [receipt 2](https://github.com/tobiasosborne/convexfeld/blob/master/PLAN.md) · [receipt 3](https://github.com/tobiasosborne/convexfeld/blob/master/lab/ledger.tsv)
+
+---
+
+<a id="posthog-campaign-lanes-query-autoresearch"></a>
+## Overnight Query Hunt: Campaigns, Lanes and a Written Reflection After Every Experiment
+
+*Give the loop one slow query, one branch and named lanes. Overnight it found a time zone wrapper that had slowed queries with a time filter for almost three years.*
+
+- **Author / Source:** Robbie Coomber (PostHog) · [https://posthog.com/blog/autoresearch-query-bug](https://posthog.com/blog/autoresearch-query-bug)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
+- **Ambition:** `production` · **Runtimes:** `Pi`, `Autoresearch` · **Discovery Channels:** `forums`, `company-blog`
+
+```text
+[Reconstructed from the post]
+
+Campaign: one slow query, one git branch.
+Lanes: one per suspected bottleneck (predicate order, JSON parsing, time zones, key use). Pause a lane with no signal. Split a lane that holds two ideas. Merge lanes whose wins combine.
+Hypothesis: concrete and testable, inside one lane.
+Experiment: one run, one benchmark, one verdict. Then write a reflection before the next one.
+If the query times out, halve the date range (30, 14, 7, 3, 1 days) until it takes 1 to 10 seconds.
+Retest the current best at full range now and then. When it completes there, go back to full range.
+Run only on a throwaway cluster with anonymised data of the same shape as production.
+```
+
+- **Verifier / Stop Signal:** A benchmark and the query plan on a separate cluster, then five runs each of old and new on the same production data.
+- **Observed Outcome / Receipts:** On one real 7-day query, five runs each, the trimmed mean fell from 4,694 to 2,954 ms (37% less). The gain is smaller on long date ranges. People picked the slow queries by hand, and the post gives no cost and no count of experiments (June 2026).
+- **Primary Links:** [receipt 1](https://posthog.com/blog/autoresearch-query-bug)
 
 ---
