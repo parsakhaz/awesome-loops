@@ -1,6 +1,6 @@
 # Anatomy of an Effective AI Loop
 
-> *"I don't prompt Claude anymore. I create loops, and the loops do the work. My job is to create loops."* - **Boris Cherny**, creator of Claude Code
+> *"I don't prompt Claude anymore. I have loops that are running. They're the ones that are prompting Claude… My job is to write loops."* - **Boris Cherny**, creator of Claude Code, [in an interview published June 2, 2026](https://www.youtube.com/watch?v=RkQQ7WEor7w)
 >
 > *"How prompt engineering has changed: February: You are a professional engineer... June: `/goal` Please read xx.md... December: I'm going to bed, Neon. I want to see results when I wake up tomorrow."* - **@Fei2411**
 
