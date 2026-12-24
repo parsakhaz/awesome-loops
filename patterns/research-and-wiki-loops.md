@@ -59,7 +59,7 @@ Rules 1 and 3 to 8 rest on measured work, some of it small. So does the warning 
 Use it on anything already written: a wiki, a README, a report, a directory like this one.
 
 ```text
-You are the lead. Give the AUDITOR part to a fresh agent. Do the LEAD part yourself.
+You are the lead. Split <TEXT> into batches of about 20 entries. Give each one, with the AUDITOR part, to a fresh agent. Do the LEAD part yourself.
 
 AUDITOR
 You are an auditor. You did not write this text and you gain nothing if it passes.
