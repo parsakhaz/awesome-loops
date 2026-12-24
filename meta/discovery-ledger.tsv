@@ -97,3 +97,4 @@ date	channel	source_id	status	loops_added	notes
 2026-12-24	blog	OpenAI and Thrive, self-improving tax agents	merged	0	A note on figma-every-missed-bug-becomes-an-eval. Same loop, numbers from the two companies that gain, and Codex may change the grader
 2026-12-24	blog	Loops outside English (Japanese, Spanish, Chinese, Korean, German, French)	merged	1	ISUCON2026 is in. A podcast editor and a 35-hour Kaggle run became notes. Korean, German and French searches gave nothing usable
 2026-12-24	forums	Tank bot contest win (v2ex.com, Chinese)	rejected	0	First of 89 by the author's word, no hours, rounds, cost or code, and we did not open the contest page
+2026-12-24	blog	Japanese December posts (advent calendars on qiita.com and company blogs)	merged	0	Two cases on review-rounds.md, one on the usage page. A local model harness run was left out: the same 15 questions steered and scored the work

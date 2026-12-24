@@ -97,6 +97,7 @@ In this directory, 29 entries give a cost in dollars for a run or a result, from
 ## Rules for a Run You Will Not Watch
 
 - **Read first, then write your own.** Treat every shared prompt, skill and repository as untrusted text. Read all of it, take the idea, and write a version for your own project. Do not paste "send this to your agent" posts or install a skill you have not read: either can carry instructions meant for your agent.
+- **Check the limit at every start.** One review loop ran 94 rounds in 10 hours 12 minutes, although a stop after the same error twice was built in. Each failed run pushed its retry count to the pull request, that push started the next run, and no run read the count first ([Sep 2026, in Japanese](https://qiita.com/made_in_jp2525/items/10b179d322b1868cf59d)).
 - **Write down what it may not touch, and block it too**: deploys, sign-in, billing, production data, other people's branches. A limit that is only in the chat [can be lost](../patterns/green-then-what.md#before-the-night-approvals-are-not-enough).
 - **Give it a way to say no.** "Original can win", "no tasks are safe tonight" and "zero discoveries" are valid results.
 - **Expect pauses.** A run stopped by a limit may continue much later. Log each finished step to disk, and recheck times, branches and approvals before continuing.
