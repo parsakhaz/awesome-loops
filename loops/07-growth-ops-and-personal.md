@@ -34,7 +34,7 @@
 - [Write the Whole Chip Layout Tool From an Empty Folder, With a Referee Outside the Box](#nju-huawei-chip-layout-tool-from-scratch): No engine to call and no code to copy. Just a judge the agent cannot reach, which says how good the layout is.
 - [Twelve Products Advertised, One Kept, and Still a Loss: An Agent Runs a Small Shop](#enrich-labs-shop-twelve-products-one-kept): Give each product about $150 of ads, judge it only by money in the shop's own till, and walk the checkout like a customer every morning. Then compare the score with your real break-even, which this team's stop line did not do.
 - [Why Did This Ticket Go to a Human? Ask Every Week, Then Fix the Biggest Reason](#ambrook-pylon-why-did-a-human-get-this-ticket): Once a week, agents read every support chat the bot could not finish, find the article that is missing or wrong, and draft the fix. A person approves it. Some reasons no article can fix.
-- [Book Ads Every Three Days: Never Judge the Last Two Days, Never Outbid Yourself](#danonino80-book-ads-never-judge-the-last-two-days): An agent changes Amazon ad bids inside a rules file that it must read before every action. Sales reach the report about three days late, so the newest two days never count against a keyword.
+- [Book Ads Every Three Days: Never Judge the Last Two Days, Never Outbid Yourself](#danonino80-book-ads-never-judge-the-last-two-days): An agent changes Amazon ad bids inside a rules file that it must read before every action. Sales reach the report about three days late, so its rule is to leave the newest two days out of every decision to cut a keyword.
 - [What Each Check Misses: Ten AI-Coded Films and More Than 100 Logged Mistakes](#m4lkxx-what-each-check-misses-ten-films): Sheets of stills looked clean for three rounds while a mug sat inside the character's body. The maker noticed only by watching the film. Now a script tests every frame, and a person still judges taste.
 - [Two AI Reviewers, a Fresh Grade, and a Pile That Nobody Fixes](#mollick-review-team-and-a-pile-nobody-fixes): Two reviewers with different jobs list what is wrong, the writer answers every point, and new graders judge the result. Grade a second pile twice with nothing fixed, to see how much of the gain is only the grader.
 - [The Judge's Complaint Is the Next Instruction: Slide Edits in Three Rounds at Most](#ace-slides-complaint-is-the-next-instruction): One model edits the deck. A model from another company reads what changed, gives 0 to 5 and says in one sentence what is wrong. That sentence is the next instruction.
@@ -760,14 +760,14 @@ Full score needs zero violations, both equivalence checks passed, and a win on a
 <a id="danonino80-book-ads-never-judge-the-last-two-days"></a>
 ## Book Ads Every Three Days: Never Judge the Last Two Days, Never Outbid Yourself
 
-*An agent changes Amazon ad bids inside a rules file that it must read before every action. Sales reach the report about three days late, so the newest two days never count against a keyword.*
+*An agent changes Amazon ad bids inside a rules file that it must read before every action. Sales reach the report about three days late, so its rule is to leave the newest two days out of every decision to cut a keyword.*
 
 - **Author / Source:** Danonino80 (Indie Hackers) · [https://www.indiehackers.com/post/8e75244e04](https://www.indiehackers.com/post/8e75244e04)
 - **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `everyday` · **Runtimes:** `Claude Code`, `Any Agent` · **Discovery Channels:** `forums`
 
 ```text
-[Reconstructed from the post and the author's comments. Line 8 is planned by the author. Lines 9 and 10 are our addition.]
+[Reconstructed from the post and the author's comments. Lines 7 and 8 are work the author was just starting. In line 9 the monthly replay is the author's plan, and switching the agent off is our addition. Line 10 is our addition.]
 
 1. Read the rules file before every single action: monthly cap, biggest bid change per run, most new campaigns in 72 hours. To change a rule, change the file, not the prompt.
 2. Every 3 days, pull the ad reports.
@@ -777,12 +777,12 @@ Full score needs zero violations, both equivalence checks passed, and a win on a
 6. Write every action to a log that is only added to. After a crash, read it and carry on from there.
 7. The agent may draft changes to the product page. A person approves them.
 8. Price tests: judge after 14 days against the old price. Go back if units fall more than 30% and the margin does not make up for it. At most 2 tests at once.
-9. Once a month, replay the month with fixed rules, such as "pause at 15 clicks and no sale". If they do as well, keep the rules and switch the agent off.
+9. Once a month, replay the month with fixed rules, such as "pause at 15 clicks/0 sales". If they do as well, keep the rules and switch the agent off.
 10. Only a person writes or changes the rules file, and a person approves each new price. If there is no file, or no monthly cap in it, stop and ask.
 ```
 
 - **Verifier / Stop Signal:** Royalties, including page reads, minus ad spend. The ad console does not show page reads, so it can make a good campaign look bad. There is no comparison with simple fixed rules yet.
-- **Observed Outcome / Receipts:** One self-publisher with 10 books has run this on Claude every three days since May 2026. In June it earned about $680 in royalties and spent about $757 on ads. The author says it was worse before, when it also took about 6 hours a week, but gives no figure. An early version copied its best keywords into a new campaign with higher bids, outbid itself, and silenced the main campaign for two days. Then it reached about break-even and stopped improving, because the product page was the real limit. The author writes 'I don't have proof it beats a dumb rulebook yet' and promised a monthly test. We found no result of it by December 24, 2026.
+- **Observed Outcome / Receipts:** One self-publisher with 10 books built this on Claude in May 2026. It ran every three days, and the author posted the numbers on July 6, 2026. In June the books earned about $680 in royalties and the ads cost about $757. The author puts the loss at $75. The author says it was worse before, when it also took about 6 hours a week, but gives no figure. An early version copied its best keywords into a new campaign with higher bids, outbid itself, and silenced the main campaign for two days. The author says it then reached about break-even and stopped improving, and blames the product page. Even with the two-day rule, they say it sometimes still judges too early. The author writes 'I don't have proof it beats a dumb rulebook yet' and promised a monthly test. We found no result of it by December 24, 2026.
 - **Primary Links:** [receipt 1](https://www.indiehackers.com/post/8e75244e04)
 
 ---
@@ -794,25 +794,25 @@ Full score needs zero violations, both equivalence checks passed, and a win on a
 
 - **Author / Source:** @m4lkxx · [https://x.com/m4lkxx/status/2116504147465757161](https://x.com/m4lkxx/status/2116504147465757161)
 - **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
-- **Ambition:** `everyday` · **Runtimes:** `Claude Code`, `Claude Opus 5.5`, `Three.js`, `Blender` · **Discovery Channels:** `x-grok`
+- **Ambition:** `everyday` · **Runtimes:** `Claude Opus 5.5`, `Three.js`, `Blender` · **Discovery Channels:** `x-grok`
 
 ```text
-[Shortened from the article's checklist. Lines 6 and 8 are our wording of the author's advice. The stop rule in line 9 is our addition.]
+[Shortened from the article's checklist. Line 6 is what the maker did, in our words. It is not in the checklist. Line 8 is our wording of the author's advice. The stop rule in line 9 is our addition.]
 
 1. Real logos, texts and screens are files. Never draw a stand-in. List what is missing before you write any scene code.
 2. Write the beats with times. Each one names what must be visible. Frame 1 must work muted, at phone size.
 3. Any frame can be drawn from its time alone. Render 3 frames twice in a fresh page: the pixels must match.
 4. Make a sheet: a still at every beat, plus 3 frames around every transition.
 5. "Review these frames as a viewer would. List the defects." For each: the frame, what can be seen, whether it is observed, inferred or unknown, the likely cause, and the smallest fix. Render again only the frames that changed.
-6. Then watch the whole film. The sheet cannot see what happens between its frames.
-7. Measure: colour of the lit body against the brand value, contact on every frame for anything held or touching, the loop seam, and sound and loudness in the finished file.
-8. A defect that comes back becomes a rule and a check that can fail.
-9. Stop when two sheets in a row show nothing new, all measurements pass, and a person has watched the final file. List what is still weak.
+6. Then watch the whole film. The sheet cannot see what happens between its frames. Watching can miss a mistake that lasts about a second, so do line 7 too.
+7. Measure: colour of the lit body against the brand value, contact on every frame for anything held or touching, the loop seam, and sound timing and loudness in the finished file.
+8. Every defect becomes a rule and a check that can fail, so the same kind does not cost you twice.
+9. Stop when two sheets in a row show nothing new, all measurements pass, and a person has watched the final file. End with a short list of what still needs a human eye.
 ```
 
 - **Verifier / Stop Signal:** Measurements on the render: the same frame rendered twice must match, colour against the brand value, contact on every frame, the loop seam, sound against picture, and a last check on the finished file. A person judges the first frame and whether the thing looks right.
-- **Observed Outcome / Receipts:** One maker went through their notes on ten short films coded with Opus 5.5 in Three.js and Blender: more than 100 logged defects in ten classes. A review sheet shows about 20 frames. In one film every sheet looked fine, the maker then saw the problem while watching, and a script found the mug inside the body on 373 of 420 frames. Nine of ten films missed the brand orange on the first measurement. A rocket film went from 12 defects to 6 to 5 and was then rendered, so it did not reach zero. The defect log and the scripts are not public, and no time, cost or comparison is given (October 31, 2026).
-- **Worth knowing:** Test a face checker on pairs you know. At Luma, which sells an image agent, the old match score passed 277 of 281 pairs of the same person, but also 50 of 60 pairs of different people ([post](https://lumalabs.ai/news/how-luma-agents-keep-a-character-consistent), December 17, 2026). Luma tested itself and shows no data.
+- **Observed Outcome / Receipts:** One maker went through their notes on ten short films coded with Opus 5.5 in Three.js and Blender: more than 100 logged defects in ten classes. A review sheet shows about 20 frames. In one film every sheet looked fine, the maker then saw the problem while watching, and a script found the mug inside the body on 373 of 420 frames. Nine of ten films missed the brand orange on the first measurement. A rocket film went from 12 defects to 6 to 5 and was then rendered. The article does not say if the last 5 were fixed. The defect log and the scripts are not in the article. The author offers the brief, the beats and the checks of every film as free PDFs on their Telegram, which we did not open. No time, cost or comparison is given (October 31, 2026).
+- **Worth knowing:** Test a face checker on pairs you know. At Luma, which sells an image agent, the old match score passed 277 of 281 pairs of the same person, but also 50 of 60 pairs of different people ([post](https://lumalabs.ai/news/how-luma-agents-keep-a-character-consistent), December 17, 2026). Luma says its old judge caught people who looked clearly different and missed similar faces. Luma tested itself. It shows a chart of the scores, but not the faces.
 - **Primary Links:** [receipt 1](https://x.com/m4lkxx/status/2116504147465757161)
 
 ---
