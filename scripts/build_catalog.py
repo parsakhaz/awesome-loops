@@ -6342,6 +6342,67 @@ Rules:
         "outcome": "About 25 experiments overnight for about $165. Most ideas saved nothing. Reading by hand cut one claimed drop in reviewer output from 74% to 41%. The final mix cost $6.24 and $6.60 a run, against $6.34 to $8.49 without it, and passed the planted-bug check 2 of 3 times. All numbers are the author's.",
         "receipts": ["https://blog.fsck.com/2026/06/15/Superpowers-6/", "https://github.com/prime-radiant-inc/superpowers-autoresearch", "https://github.com/prime-radiant-inc/superpowers-autoresearch/blob/main/logs/2026-06-11-build-loop-hypothesis-log.md"],
         "tags": ["autoresearch", "cost", "hypothesis-log", "evals", "superpowers"]
+    },
+    {
+        "id": "octra-expert-rules-become-guards",
+        "title": "The Night That Went in the Bin: Turn the Expert's Objections Into Checks",
+        "tagline": "Run the swarm, show the result to someone who knows the field, turn every objection into a check, and run again.",
+        "category": "02-performance-swarms",
+        "ambition": "moonshot",
+        "evidence": "reported",
+        "runtimes": ["Claude Code", "Any Agent"],
+        "channels": ["x-dorks", "company-blog"],
+        "author": "chief of autism (for Octra)",
+        "source_url": "https://chiefofautism.com/blog/autoresearch-loops",
+        "prompt": """[The first block is the author's agent instructions, word for word. The steps are our summary of the author's "cleaned-up" set-up]
+
+You are making decrypt faster. The number is decrypt_ms, lower is better.
+Edit only the prover code. Never touch bench/, tests/ or anything listed as frozen.
+After every change run: python3 ../eval.py ../spec.json "one line on what you tried"
+The eval commits, measures and keeps or reverts your change. Read the verdict and move on.
+You never keep or revert anything yourself.
+Hard rules from the people who own this code:
+- never use loose field coordinates or lazy carries
+- every new scalar operation goes through the rule the caller passes in
+- speed comes from structure: better algorithms, less repeated work, parallelism
+Same number with less code is a win. Small ideas are fine. Never stop to ask.
+
+Set-up:
+1. Freeze the benchmark, the tests and the core maths files. A script rejects any change that touches them.
+2. Write one spec file: the number to improve, the limits that must hold, and a smallest gain that is above the noise.
+3. The script, not the agent, measures three times, takes the middle value, and keeps or undoes the change.
+4. Before the night, ask one agent how it would beat the number without doing the work. Every answer becomes a limit.
+5. Run the agents in a sandbox where only their own copy is writable.
+6. Start fresh agents from the best version at about 40% and 70% of the night.
+7. In the morning a person who knows the field reads the kept changes. Their answer is the spec for the next night.""",
+        "verifier": "Proofs identical byte for byte, the old verifier accepts them, checking at most 10% slower, core files frozen, and an expert who reads the kept changes.",
+        "outcome": "The first night was many times faster and passed every check. The project's CTO said some changes broke the proofs' safety, so all of it was thrown away. Those rules became checks. The next run took 6 hours: 151 attempts, 31 kept, 102 seconds down to 6.3. The author says 12 to 15 shipped. We found no timing from Octra and no outside audit.",
+        "note": "Identical output is not always enough. Tests use honest inputs, and an attacker picks others. `big2-identical-output-speed-audit` relies on identical output, which works when nobody is trying to cheat.",
+        "receipts": ["https://chiefofautism.com/blog/autoresearch-loops", "https://github.com/octra-labs/webcli/commit/a9a6ce6"],
+        "tags": ["autoresearch", "zero-knowledge", "guards", "expert-review", "hidden-invariants"]
+    },
+    {
+        "id": "t3code-mistakes-become-a-test-then-cut-text",
+        "title": "Turn Old Mistakes Into a Test, Then Delete Text: T3 Code's Tools",
+        "tagline": "Turn past mistakes into a test. Cut the text, run the test, and put back any line whose loss breaks a case.",
+        "category": "03-architecture-and-purges",
+        "ambition": "production",
+        "evidence": "measured",
+        "runtimes": ["Claude Code", "Codex", "Any Agent"],
+        "channels": ["theo-t3", "oss-forensics"],
+        "author": "@theo and the T3 Code team",
+        "source_url": "https://github.com/pingdotgg/t3code/pull/24850",
+        "prompt": """[Our summary of the pull requests. Step 4 is our advice]
+
+1. Collect real mistakes agents made with our tools. Turn each into a small test that fails today. Add cases where ordinary work is the right answer.
+2. Run each case 2 or 3 times. Improve the text, and compare with the old text on the same model.
+3. Cut the text and run the test again. Put back any line whose loss breaks a case.
+4. Do not cut text that no case covers. Write a case for it first.
+5. Run the short text on other models, and read user reports after release. Turn each new bug into a case.""",
+        "verifier": "85 replayed cases, 2 or 3 runs each, against the old text on the same model.",
+        "outcome": "On 85 cases from real mistakes, Sonnet went from 66 to 84 while tool descriptions shrank by 63%. Text no case covered was cut harder. Users found a bug the test missed: a new line stopped agents starting two helpers on one model. It was fixed in days. All the team's numbers.",
+        "receipts": ["https://github.com/pingdotgg/t3code/pull/24850", "https://github.com/pingdotgg/t3code/pull/24635", "https://github.com/pingdotgg/t3code/pull/25423", "https://github.com/pingdotgg/t3code/issues/24967"],
+        "tags": ["evals", "tool-descriptions", "context", "ablation", "t3code"]
     }
 ]
 

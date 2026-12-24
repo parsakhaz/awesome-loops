@@ -2,7 +2,7 @@
 
 > Multi-hour autonomous optimization runs targeting wire bytes, binary size, cold start, SQL queries, async hot paths, and GPU/Metal kernels.
 
-**34 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**35 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -40,6 +40,7 @@
 - [Three Failed Ports of Postgres, Then Wire the Risky Joins First](#malisper-pgrust-wire-the-joins-first): Port one piece at a time, audit each piece against the original, and connect the pieces as you go. The third try left the joins for last, and about ten thousand of them did not fit.
 - [Know How Far You Are From the Floor: An LP Solver Rebuilt Overnight and Tested on Problems Picked by Hash](#convexfeld-know-your-floor-lp-solver): Prove the least time the job could take, so every gap has a name. Freeze the code, draw new test problems by the hash of their names, and print the score again without your best case.
 - [Overnight Query Hunt: Campaigns, Lanes and a Written Reflection After Every Experiment](#posthog-campaign-lanes-query-autoresearch): Give the loop one slow query, one branch and named lanes. Overnight it found a time zone wrapper that had slowed queries with a time filter for almost three years.
+- [The Night That Went in the Bin: Turn the Expert's Objections Into Checks](#octra-expert-rules-become-guards): Run the swarm, show the result to someone who knows the field, turn every objection into a check, and run again.
 
 ---
 
@@ -908,5 +909,45 @@ Run only on a throwaway cluster with anonymised data of the same shape as produc
 - **Verifier / Stop Signal:** A benchmark and the query plan on a separate cluster, then five runs each of old and new on the same production data.
 - **Observed Outcome / Receipts:** On one real 7-day query, five runs each, the trimmed mean fell from 4,694 to 2,954 ms (37% less). The gain is smaller on long date ranges. People picked the slow queries by hand, and the post gives no cost and no count of experiments (June 2026).
 - **Primary Links:** [receipt 1](https://posthog.com/blog/autoresearch-query-bug)
+
+---
+
+<a id="octra-expert-rules-become-guards"></a>
+## The Night That Went in the Bin: Turn the Expert's Objections Into Checks
+
+*Run the swarm, show the result to someone who knows the field, turn every objection into a check, and run again.*
+
+- **Author / Source:** chief of autism (for Octra) · [https://chiefofautism.com/blog/autoresearch-loops](https://chiefofautism.com/blog/autoresearch-loops)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
+- **Ambition:** `moonshot` · **Runtimes:** `Claude Code`, `Any Agent` · **Discovery Channels:** `x-dorks`, `company-blog`
+
+```text
+[The first block is the author's agent instructions, word for word. The steps are our summary of the author's "cleaned-up" set-up]
+
+You are making decrypt faster. The number is decrypt_ms, lower is better.
+Edit only the prover code. Never touch bench/, tests/ or anything listed as frozen.
+After every change run: python3 ../eval.py ../spec.json "one line on what you tried"
+The eval commits, measures and keeps or reverts your change. Read the verdict and move on.
+You never keep or revert anything yourself.
+Hard rules from the people who own this code:
+- never use loose field coordinates or lazy carries
+- every new scalar operation goes through the rule the caller passes in
+- speed comes from structure: better algorithms, less repeated work, parallelism
+Same number with less code is a win. Small ideas are fine. Never stop to ask.
+
+Set-up:
+1. Freeze the benchmark, the tests and the core maths files. A script rejects any change that touches them.
+2. Write one spec file: the number to improve, the limits that must hold, and a smallest gain that is above the noise.
+3. The script, not the agent, measures three times, takes the middle value, and keeps or undoes the change.
+4. Before the night, ask one agent how it would beat the number without doing the work. Every answer becomes a limit.
+5. Run the agents in a sandbox where only their own copy is writable.
+6. Start fresh agents from the best version at about 40% and 70% of the night.
+7. In the morning a person who knows the field reads the kept changes. Their answer is the spec for the next night.
+```
+
+- **Verifier / Stop Signal:** Proofs identical byte for byte, the old verifier accepts them, checking at most 10% slower, core files frozen, and an expert who reads the kept changes.
+- **Observed Outcome / Receipts:** The first night was many times faster and passed every check. The project's CTO said some changes broke the proofs' safety, so all of it was thrown away. Those rules became checks. The next run took 6 hours: 151 attempts, 31 kept, 102 seconds down to 6.3. The author says 12 to 15 shipped. We found no timing from Octra and no outside audit.
+- **Worth knowing:** Identical output is not always enough. Tests use honest inputs, and an attacker picks others. `big2-identical-output-speed-audit` relies on identical output, which works when nobody is trying to cheat.
+- **Primary Links:** [receipt 1](https://chiefofautism.com/blog/autoresearch-loops) · [receipt 2](https://github.com/octra-labs/webcli/commit/a9a6ce6)
 
 ---

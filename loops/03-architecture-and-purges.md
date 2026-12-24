@@ -2,7 +2,7 @@
 
 > Ruthless codebase diets: Thanos-snap test purges, whole-repo rewrites (nanolize), dead-code/comment ratchets, and implicit state-machine extraction.
 
-**22 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**23 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -28,6 +28,7 @@
 - [Correction Archaeology: Mine 4,000+ Past Sessions for Every Fix You Keep Repeating](#gwevans-correction-archaeology-to-skill): Your chat history is a labeled dataset of your own taste. Read all of it once, and turn a year of repeated corrections into one short set of rules.
 - [The Expired-Rule Canary: Plant Outdated Instructions and Count How Often Your Agent Obeys Them](#nazik-expired-rule-canary-audit): Agents treat notes as evidence and CLAUDE.md as orders, including orders that stopped being true. Date every rule, plant a few expired ones, and measure obedience before and after.
 - [Delete the Dead Flag, but Ask Production What It Was Set To First](#doordash-ask-production-before-deleting-a-flag): Read the live rollout value, get one human yes, then let one agent per flag remove the code.
+- [Turn Old Mistakes Into a Test, Then Delete Text: T3 Code's Tools](#t3code-mistakes-become-a-test-then-cut-text): Turn past mistakes into a test. Cut the text, run the test, and put back any line whose loss breaks a case.
 
 ---
 
@@ -550,5 +551,30 @@ THE TEST
 - **Verifier / Stop Signal:** The live value of the flag, one human confirmation, CI, and a person on every pull request.
 - **Observed Outcome / Receipts:** On 50 stale flags, 31 pull requests were accepted first time, 14 after a small fix, and 5 needed an engineer. $4.79 and 13.8 minutes on average. No bug was seen, but no follow-up period is given. 1,659 more flags were waiting. Without separate worktrees, agents corrupted each other's changes.
 - **Primary Links:** [receipt 1](https://arxiv.org/html/2610.31351v1) · [receipt 2](https://www.uber.com/us/en/blog/ai-code-cleanup/)
+
+---
+
+<a id="t3code-mistakes-become-a-test-then-cut-text"></a>
+## Turn Old Mistakes Into a Test, Then Delete Text: T3 Code's Tools
+
+*Turn past mistakes into a test. Cut the text, run the test, and put back any line whose loss breaks a case.*
+
+- **Author / Source:** @theo and the T3 Code team · [https://github.com/pingdotgg/t3code/pull/24850](https://github.com/pingdotgg/t3code/pull/24850)
+- **Evidence:** `measured` (the method and data are public)
+- **Ambition:** `production` · **Runtimes:** `Claude Code`, `Codex`, `Any Agent` · **Discovery Channels:** `theo-t3`, `oss-forensics`
+
+```text
+[Our summary of the pull requests. Step 4 is our advice]
+
+1. Collect real mistakes agents made with our tools. Turn each into a small test that fails today. Add cases where ordinary work is the right answer.
+2. Run each case 2 or 3 times. Improve the text, and compare with the old text on the same model.
+3. Cut the text and run the test again. Put back any line whose loss breaks a case.
+4. Do not cut text that no case covers. Write a case for it first.
+5. Run the short text on other models, and read user reports after release. Turn each new bug into a case.
+```
+
+- **Verifier / Stop Signal:** 85 replayed cases, 2 or 3 runs each, against the old text on the same model.
+- **Observed Outcome / Receipts:** On 85 cases from real mistakes, Sonnet went from 66 to 84 while tool descriptions shrank by 63%. Text no case covered was cut harder. Users found a bug the test missed: a new line stopped agents starting two helpers on one model. It was fixed in days. All the team's numbers.
+- **Primary Links:** [receipt 1](https://github.com/pingdotgg/t3code/pull/24850) · [receipt 2](https://github.com/pingdotgg/t3code/pull/24635) · [receipt 3](https://github.com/pingdotgg/t3code/pull/25423) · [receipt 4](https://github.com/pingdotgg/t3code/issues/24967)
 
 ---
