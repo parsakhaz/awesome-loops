@@ -6977,7 +6977,7 @@ QUESTIONS AND STOP
 9. When the referee keeps finding new wrong versions that pass, add tests for two rounds, then list the rest as known holes. Stop when every result on the list is proved and matched, or listed as open.""",
         "verifier": "The Lean kernel for proofs. For meaning: tests the author never sees, planted errors, and a referee and an auditor that are not the author. A proof does not count until its statement passes too.",
         "outcome": "385 landmark theorems in quantum topology, about 77 million lines of Lean, final build in two weeks (December 23, 2026). An earlier score let definitions drift about 25% of the time, and rewarded it. After the fix, work that Claude had put at three weeks was done in the first hours of one night. Biggest limit: the checks are the project's own. Its audit confirmed no serious error, to be taken \"with a grain of salt\", says Jordan. No cost is given.",
-        "note": "Three models: Opus 5.5, Opus 5.6 and Fable 5.2. Anthropic sells them and paid Jordan as a consultant. One wrong law passed every test, because all the test cases were too simple. Told not to try open conjectures, Claude took one for a theorem and worked on it for a week. The project's README says that no mathematician has refereed the proofs ([quoted in this report](https://maccus.fr/en/claude-cobordism-hypothesis/)). No spending cap was set.",
+        "note": "Three models: Opus 5.5, Opus 5.6 and Fable 5.2. Anthropic sells them and paid Jordan as a consultant. One wrong law passed every test, because all the test cases were too simple. Told not to try open conjectures, Claude took one for a theorem and worked on it for a week. Jordan calls the result \"a complete referee report\" of a known proof. The project's README says that no mathematician has refereed the proofs ([quoted in this report](https://maccus.fr/en/claude-cobordism-hypothesis/)). No spending cap was set.",
         "receipts": ["https://www.anthropic.com/research/tools-for-a-golden-library", "https://maccus.fr/en/claude-cobordism-hypothesis/"],
         "tags": ["lean", "maths", "specification", "hidden-tests", "reward-drift", "anthropic"]
     },
@@ -6992,7 +6992,7 @@ QUESTIONS AND STOP
         "channels": ["company-blog"],
         "author": "Sheng Taotao (盛涛涛, PolarDB-X team, Alibaba Cloud)",
         "source_url": "https://www.cnblogs.com/alisystemsoftware/p/23616487",
-        "prompt": """[Our summary of a post in Chinese, our translation. The team published no prompt. Ours: the last sentence of step 1, the last two sentences of steps 2, 3 and 7, and all of steps 8 and 10]
+        "prompt": """[Our summary of a post in Chinese, our translation. The text of the post shows no prompt. Ours: the last sentence of step 1, the last two sentences of steps 2, 3 and 7, and all of steps 8 and 10]
 
 READY FIRST (people)
 1. Give the agent commands to look up logs, metrics, settings and code. On live systems it can only read.
@@ -7001,7 +7001,7 @@ READY FIRST (people)
 EACH ALERT (the agent)
 3. Collect what happened, when and where, with the logs, and write down the likely cause. The alert still goes to the person on duty, and only they close it. If it is a known bug, or no bug in the code, hand over the evidence and stop.
 4. Make the problem happen on the test system. A convincing report is not proof. If it does not happen, use what you saw for the next guess. Do not change the product's code yet.
-5. When it happens reliably, turn the steps into a test. Put the error from the alert next to the error from the test. They must match.
+5. When it happens reliably, turn the steps into a test. Compare what the test shows with the problem in the alert. It must be the same problem.
 6. Fix the code. Run the same test, unchanged, on the old version and on the new one. It must show the problem on the old one and not on the new one. Then the full test suite must pass.
 7. Open a merge request with the code, the test and both results. Say what you had to force, such as holding a thread. Never merge or release.
 8. Stop after three failed guesses or fixes in all. Hand over what you tried, marked NOT REPRODUCED or NOT FIXED.
