@@ -1038,7 +1038,7 @@ AFTERWARDS: run a looser differential fuzz over functions already marked done, a
 - **Ambition:** `production` · **Runtimes:** `Any Agent`, `Enterprise Harness` · **Discovery Channels:** `company-blog`
 
 ```text
-[Reconstructed from the post]
+[Reconstructed from the post. The last line is ours]
 
 When a real bug got past review:
 1. Find the commit that introduced it. Add that commit to the test set.
@@ -1049,6 +1049,7 @@ When a real bug got past review:
 
 When an author marks a finding as wrong, run the same loop for the false alarm.
 Show no comments to developers until most findings are right.
+[Ours] Take the example in step 4 from another bug of the same kind. Keep some missed bugs that the policy writer never sees, and report the score on those too.
 ```
 
 - **Verifier / Stop Signal:** Replay on known missed bugs for what it catches, and author ratings for what it gets wrong. The two come from different places on purpose.
@@ -1271,7 +1272,7 @@ The test before the AI reviewer may replace a person:
 6. Write down the pass mark before the first run. Amazon's: clear at least one in five, and never one that needed a real change.
 7. Use a fresh context for each old change. Show the change, but not the old comments. Do not say what the answer is for. Ask: "will a human reviewer request at least one change to this before it merges? Answer exactly yes or no." Then: "estimate the probability, as an integer from 0 to 100, that a human reviewer will request at least one change to this before it merges."
 8. Give the same changes a simple score, such as the number of added lines. If the agent ranks them no better, it has not earned the job.
-9. If it passes, let it clear that one kind of change, and have a person check a sample every week. If it fails, keep the people and use the agent for comments only.
+9. Write down the cut-off for the probability in step 6 too. If it passes, stop and report: a person decides whether it may clear that one kind of change, and then checks a sample every week. If it fails, keep the people and use the agent for comments only.
 ```
 
 - **Verifier / Stop Signal:** Old reviews with a known result, a pass mark written before the first run, and a simple score to beat. In live use, two people approve every draft.

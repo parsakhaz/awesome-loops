@@ -5536,14 +5536,15 @@ For each failing end-to-end test:
         "channels": ["papers"],
         "author": "Věnceslav Chumchal, Jakub Koněrza and Jan Kočí (Technical University of Liberec)",
         "source_url": "https://arxiv.org/abs/2612.01448",
-        "prompt": """[Reconstructed from the paper]
+        "prompt": """[Reconstructed from the paper. The last line is ours]
 
 A person adds one label to an issue: ready for development.
 Each night, take the labelled issues.
 [The authors' fix, not yet in place during the study: first check that the issue is still open, that no merged work already did it, and that what it depends on is in. This would have stopped 9 of the 10 closed requests.]
 One agent writes on a branch. Then review, tests and docs run side by side.
 If a check fails, the agent may repair it. After two agent commits in a row, stop, mark it stuck, and call a person.
-[Advice from the paper: save the commit history before squashing, or you cannot measure how much people helped.]""",
+[Advice from the paper: save the commit history before squashing, or you cannot measure how much people helped.]
+[Ours] Repair the code, not the check. Open one merge request per issue. A person merges it.""",
         "verifier": "CI plus a cap of two repair commits. Three quarters of the requests marked stuck did need a human commit, against one in eight of the rest.",
         "outcome": "91 agent requests over a 151-day window (agents wrote code for about three months of it): 81 merged, 10 closed. 55 of the 81 needed no human commit. At least 6 merged requests carried defects, from 3 causes. The monitoring switched itself off after 21 days and nobody noticed. One small repository; the data is public.",
         "receipts": ["https://arxiv.org/abs/2612.01448", "https://gitlab.com/heytul/paper-agents"],
@@ -5560,7 +5561,7 @@ If a check fails, the agent may repair it. After two agent commits in a row, sto
         "channels": ["forums"],
         "author": "Felipe Fontoura, building on Andrej Karpathy's LLM wiki idea",
         "source_url": "https://felipefontoura.com/articles/llm-wiki/",
-        "prompt": """[Short quotes from the author's public contract. The last three lines are our addition.]
+        "prompt": """[Short quotes from the author's public contract. The last four lines are our addition.]
 
 "A new concept needs 2+ independent sources, a decision it changes, or my explicit request."
 "Meetings: full transcripts only, with speaker and timestamp. Reject AI summaries."
@@ -5572,7 +5573,8 @@ After each ingest, run a script that finds every quoted passage in its source. E
 
 [Ours] Fail on loose matches too. A changed number or a missing "not" must not pass.
 [Ours] Compare every number, date and name exactly.
-[Ours] Fail any page that names no source.""",
+[Ours] Fail any page that names no source.
+[Ours] When a quote fails, copy it again from the source or cut the claim. Do not just remove the quote marks, and never edit a source.""",
         "verifier": "A script, not the agent. The author's reason: 'Asking the agent to check its own quotes catches laziness, not lies.'",
         "outcome": "After nine weeks (71 transcripts, 35 documents) the author ran the script once on their work wiki: 977 quoted passages in one second. 449 (46%) matched word for word, 49% nearly, 35 (4%) loosely, and 15 (1.5%) were not found. Those 15 had not been traced yet. The script does not check who spoke or when. The transcripts are private.",
         "note": "A quote check proves that the words are there, not that they support the claim. In [one law project](https://vanja.io/burden-of-proof/), two planted mistakes of law passed all three checking programs, and reading agents found both (December 22, 2026). Two is too few for a rate.",
@@ -5590,7 +5592,7 @@ After each ingest, run a script that finds every quoted passage in its source. E
         "channels": ["company-blog"],
         "author": "Rohan Sharma, Liam Buchan and Dave Martin (Figma)",
         "source_url": "https://www.figma.com/blog/how-figma-stays-ahead-of-vulnerabilities-with-agents/",
-        "prompt": """[Reconstructed from the post]
+        "prompt": """[Reconstructed from the post. The last line is ours]
 
 When a real bug got past review:
 1. Find the commit that introduced it. Add that commit to the test set.
@@ -5600,7 +5602,8 @@ When a real bug got past review:
 5. Rerun the whole test set. A person approves the policy change.
 
 When an author marks a finding as wrong, run the same loop for the false alarm.
-Show no comments to developers until most findings are right.""",
+Show no comments to developers until most findings are right.
+[Ours] Take the example in step 4 from another bug of the same kind. Keep some missed bugs that the policy writer never sees, and report the score on those too.""",
         "verifier": "Replay on known missed bugs for what it catches, and author ratings for what it gets wrong. The two come from different places on purpose.",
         "outcome": "In week one only 4 of 27 findings were valid, so comments stayed hidden until at least 70% were right over two weeks. The test set is 66 real bugs that had passed human review and static analysis. Two reviewers together catch 75.8% of them. For one reviewer, the written policy raised the bounty-weighted score from 44.4% to 64.2%. A model does the grading, and the policy was tuned on the same 66 bugs, so expect less on new ones.",
         "note": "The same loop in office work: OpenAI and Thrive Holdings compare an agent's draft tax return with the one that was filed. First they set aside changes that were not the agent's mistake, such as a preference or a value from last year. Only repeated mistakes become tests. Codex may also change the grader there. We would not allow that ([post](https://openai.com/index/building-self-improving-tax-agents-with-codex/), May 2026; both companies gain from the story).",
@@ -5769,7 +5772,7 @@ Stop when no row is open. Then run a second, independent check of the closed row
         "channels": ["forums"],
         "author": "Michael Malis and Jason Seibel (`malisper/pgrust`)",
         "source_url": "https://malisper.me/postgres-in-rust-regression-suite/",
-        "prompt": """[Reconstructed from the post, attempts 3 and 4]
+        "prompt": """[Reconstructed from the post, attempts 3 and 4. The last line is ours]
 
 Port this C codebase to idiomatic Rust, one crate at a time. Keep three skills:
 1. find-next-crate: pick a crate that is not ported and whose dependencies are all ported. Put crates that fill an open join first, so a mismatch shows up early.
@@ -5778,7 +5781,8 @@ Port this C codebase to idiomatic Rust, one crate at a time. Keep three skills:
 
 Count functions before and after. "Done" with 11 of 228 functions is not done.
 Fix a mismatched join the moment it is found. Do not let them pile up.
-Stop when the original project's full regression suite passes. Then test on cases from projects you never used while fixing.""",
+Stop when the original project's full regression suite passes. Then test on cases from projects you never used while fixing.
+[Ours] A person sets a spending limit before the start. At the limit, stop and list the tests that still fail. Never edit the suite or its expected results.""",
         "verifier": "The official PostgreSQL regression suite, then a later test on cases from outside projects.",
         "outcome": "Two people, four attempts. Attempt 1 stuck at 96% of the Postgres tests ($1,600). Attempt 3 was thrown away after $50,000. Attempt 4 used the same three skills, did the joins first, and passed 100% of the regression suite for about $50,000 (July 2026). It was about 8 times slower than Postgres, and a faster version cost $200,000 more. On 164,000 cases from 50 outside projects, that newer code differed from Postgres in 1,454 cases, then 11 in the next version (September 2026). All costs are the author's own round figures, and the project says it is not ready for production.",
         "receipts": ["https://malisper.me/postgres-in-rust-regression-suite/", "https://pgrust.com/blog/pgrust-v0-3", "https://github.com/malisper/pgrust"],
@@ -5828,7 +5832,7 @@ THE HONEST TEST
         "channels": ["forums", "company-blog"],
         "author": "Robbie Coomber (PostHog)",
         "source_url": "https://posthog.com/blog/autoresearch-query-bug",
-        "prompt": """[Reconstructed from the post]
+        "prompt": """[Reconstructed from the post. The last two lines are ours]
 
 Campaign: one slow query, one git branch.
 Lanes: one per suspected bottleneck (predicate order, JSON parsing, time zones, key use). Pause a lane with no signal. Split a lane that holds two ideas. Merge lanes whose wins combine.
@@ -5836,7 +5840,9 @@ Hypothesis: concrete and testable, inside one lane.
 Experiment: one run, one benchmark, one verdict. Then write a reflection before the next one.
 If the query times out, halve the date range (30, 14, 7, 3, 1 days) until it takes 1 to 10 seconds.
 Retest the current best at full range now and then. When it completes there, go back to full range.
-Run only on a throwaway cluster with anonymised data of the same shape as production.""",
+Run only on a throwaway cluster with anonymised data of the same shape as production.
+[Ours] Compare the rows of the old and new query every time. Different rows mean the experiment failed.
+[Ours] Set an end time and a spending limit before the start. Then stop, and hand a person the branch, the old and new times, and the reflections.""",
         "verifier": "A benchmark and the query plan on a separate cluster, then five runs each of old and new on the same production data.",
         "outcome": "On one real 7-day query, five runs each, the trimmed mean fell from 4,694 to 2,954 ms (37% less). The gain is smaller on long date ranges. People picked the slow queries by hand, and the post gives no cost and no count of experiments (June 2026).",
         "receipts": ["https://posthog.com/blog/autoresearch-query-bug"],
@@ -6079,7 +6085,7 @@ Full score needs zero violations, both equivalence checks passed, and a win on a
         "channels": ["company-blog"],
         "author": "Carlos Miguel Patiño, Lewis Tunstall, Ben Burtenshaw and Leandro von Werra (Hugging Face)",
         "source_url": "https://huggingfaceswarms-scaling-swarms.hf.space/",
-        "prompt": """[Rule 1 is quoted from the team. The rest is reconstructed from their report.]
+        "prompt": """[Rule 1 is quoted from the team. The rest is reconstructed from their report. Ours: delete rules 5 and 6 and both notes in brackets before you paste. They are for the person, not for the agents.]
 
 1. "Open the PR only if head is better more often than it is worse and no multi-turn conversation got worse". Put the score line in the description.
 2. A different agent reruns the comparison before merge.
@@ -6087,9 +6093,11 @@ Full score needs zero violations, both equivalence checks passed, and a win on a
 4. Limit the size of posts on the shared board (they used 1,200 characters).
 5. The operators keep a second exam on separate machines. Never mention it to the workers or to the agent that steers them. Search the logs to confirm that nobody knows of it.
 6. Once you use the hidden exam to make choices, it is no longer clean. Keep a second one for the final number.
-[Rule 6 is our addition.]""",
+7. Before the start, a person sets an end date, a spending limit, and a branch that no customer uses. Merge only there, and stop at the date or the limit.
+[Rules 6 and 7 are our addition.]""",
         "verifier": "A paired comparison against main, rerun by a second agent, plus an exam hidden from the agents. The hidden exam caught a crash at about commit 2,000.",
         "outcome": "From 5 to 13 November 2026, up to 1,000 DeepSeek agents merged over 8,500 pull requests into a chatbot made of plain Python rules (about 640,000 lines, plus 550,000 lines of tests). On 1,000 everyday chats an AI judge preferred its reply to a Llama 3.1 70B reply in 26% of cases, up from 0% and about level with SmolLM-360M-Instruct. At first only about 11% of merge attempts succeeded; rebasing on the server and a merge queue fixed it. The exam was hidden from the agents, but the operators used it to choose the setup and to decide where to add agents, so 26% is not a clean final test.",
+        "note": "Rules 5 and 6 are for the person who runs the agents. Delete them before you paste, or your agents learn that the exam exists.",
         "receipts": ["https://huggingfaceswarms-scaling-swarms.hf.space/", "https://github.com/huggingface/pybot"],
         "tags": ["swarm", "merge-rule", "hidden-exam", "merge-queue", "huggingface"]
     },
@@ -6214,10 +6222,11 @@ Full score needs zero violations, both equivalence checks passed, and a win on a
 4. Test for 3 days or about $150, whichever comes first. At most 10 tests at once.
 5. Score = shop revenue for that product, divided by that campaign's ad cost. Ignore the ad platform's score.
 6. No orders, or a score under 0.7: stop. Unclear: two more days at $50. Otherwise propose $100 a day, and a person decides.
-   Ours: 0.7 is not profit. Break-even is the price divided by the number from line 1 (about 1.7 in this shop). Never raise a budget below break-even without writing down why. No product is exempt.
+   Ours: 0.7 is not profit. Break-even is the price divided by the number from line 1 (about 1.7 in this shop). Never raise a budget below break-even without writing down why. No product is exempt. Give the two more days only once, then stop or ask a person.
 7. Every morning, open each live page that has ads and walk the buying path as a customer. Check the page, not the task log.
+   Ours: stop before you pay. If a step is broken, pause that product's ads and tell a person.
 8. Write each lesson into the rules file on the day it costs money.
-9. Ours: before day one, set the most the whole shop may lose. At that number, everything stops.""",
+9. Ours: before day one, a person sets the most the whole shop may lose. At that number, everything stops.""",
         "verifier": "Money in the shop's own till for one product, divided by what that product's campaign cost. The ad platform's score is ignored. Every morning the agent also walks the live path from page to checkout. A person approves each change of budget.",
         "outcome": "Enrich Labs, which sells the agent, let it run a small online shop from July 14 to September 8, 2026. A person approved every launch and every budget rise. It made $10,242 in sales from 156 orders, and no profit. It built 26 product pages, 12 of them got ads, and one kept a bigger budget. That one, a $59 workout band, brought in about $7,400 against about $6,200 of ads and $2,000 of product cost. One morning the checkout was broken while the ads kept spending and the ad tracking looked healthy. The ad cost of the whole shop is not published, and nobody outside has checked the numbers.",
         "note": "A $150 test is noisy. At the $77.54 per purchase that the ad platform counted for the best product, it buys fewer than two orders on average, so even a good product can end with none. The best product was also exempt from the stop rule.",
@@ -6235,7 +6244,7 @@ Full score needs zero violations, both equivalence checks passed, and a win on a
         "channels": ["company-blog"],
         "author": "Ambrook (the weekly agent loop); Pylon (the weekly count of reasons)",
         "source_url": "https://ambrook.com/blog/inside-ambrook/from-inbox-to-pull-request",
-        "prompt": """[Reconstructed from the two posts. Lines 7 and 8 are our addition.]
+        "prompt": """[Reconstructed from the two posts. Lines 7 to 9 are our addition.]
 
 1. Once a week, take every chat from the last 7 days that the bot handed over or did not fully solve. For each one ask: "Why did this one get handed to a human?"
 2. Count the reasons. Set aside those a bot should never win: bug reports, account changes, a customer who asks for a named person.
@@ -6244,7 +6253,8 @@ Full score needs zero violations, both equivalence checks passed, and a win on a
 5. A person reviews every change before it goes live.
 6. If no article can fix the reason, give the bot an action. For a feature request: attach the ticket to that request and tell the customer it is logged. Never write an article that promises it.
 7. Report confirmed answers and silent customers as two numbers.
-8. Stop when two weeks bring no gain in confirmed answers, or when the biggest reason left is one a bot should not win.""",
+8. Stop when two weeks bring no gain in confirmed answers, or when the biggest reason left is one a bot should not win.
+9. Run the test in step 4 on saved chats, so that no customer sees the new text. A person approves every new action and every message to a customer.""",
         "verifier": "Run the bot with the new articles on a fresh week of tickets, never on the tickets the articles came from. A person approves every article. Ours: read a sample of chats that closed in silence and count how many were really solved.",
         "outcome": "Ambrook, a bookkeeping company with a four-person support team, says its bot (Fin, made by Intercom) went from solving about 20% of questions to 50% (June 2026). Part of that came from first removing contradictions between help articles. It gives no ticket counts. Pylon, which sells a support bot, counted the reasons on its own queue for seven weeks in early 2026: tickets handed over for missing knowledge fell from about 100 a week to 26 in the best week, and the bot's rate settled at 40.9%. Most of Pylon's 'resolved' tickets are customers who stopped replying, and Intercom also counts a customer who simply leaves. Pylon's later pages give a different starting point. Neither team publishes customer satisfaction.",
         "note": "Do not trust the word \"fixed\" in a tracker. In a 43-day pilot at Amazon, all 92 gaps in the docs were marked as fixed, but only 7 had a commit that named the gap. When 35 old questions were answered again, 29 answers still reported a gap. Close a gap only when a commit names it ([paper](https://arxiv.org/abs/2611.23142), December 2026).",
@@ -6262,7 +6272,7 @@ Full score needs zero violations, both equivalence checks passed, and a win on a
         "channels": ["forums"],
         "author": "Danonino80 (Indie Hackers)",
         "source_url": "https://www.indiehackers.com/post/8e75244e04",
-        "prompt": """[Reconstructed from the post and the author's comments. Line 8 is planned by the author. Line 9 is our addition.]
+        "prompt": """[Reconstructed from the post and the author's comments. Line 8 is planned by the author. Lines 9 and 10 are our addition.]
 
 1. Read the rules file before every single action: monthly cap, biggest bid change per run, most new campaigns in 72 hours. To change a rule, change the file, not the prompt.
 2. Every 3 days, pull the ad reports.
@@ -6272,7 +6282,8 @@ Full score needs zero violations, both equivalence checks passed, and a win on a
 6. Write every action to a log that is only added to. After a crash, read it and carry on from there.
 7. The agent may draft changes to the product page. A person approves them.
 8. Price tests: judge after 14 days against the old price. Go back if units fall more than 30% and the margin does not make up for it. At most 2 tests at once.
-9. Once a month, replay the month with fixed rules, such as "pause at 15 clicks and no sale". If they do as well, keep the rules and switch the agent off.""",
+9. Once a month, replay the month with fixed rules, such as "pause at 15 clicks and no sale". If they do as well, keep the rules and switch the agent off.
+10. Only a person writes or changes the rules file, and a person approves each new price. If there is no file, or no monthly cap in it, stop and ask.""",
         "verifier": "Royalties, including page reads, minus ad spend. The ad console does not show page reads, so it can make a good campaign look bad. There is no comparison with simple fixed rules yet.",
         "outcome": "One self-publisher with 10 books has run this on Claude every three days since May 2026. In June it earned about $680 in royalties and spent about $757 on ads. The author says it was worse before, when it also took about 6 hours a week, but gives no figure. An early version copied its best keywords into a new campaign with higher bids, outbid itself, and silenced the main campaign for two days. Then it reached about break-even and stopped improving, because the product page was the real limit. The author writes 'I don't have proof it beats a dumb rulebook yet' and promised a monthly test. We found no result of it by December 24, 2026.",
         "receipts": ["https://www.indiehackers.com/post/8e75244e04"],
@@ -6367,7 +6378,7 @@ Rules:
         "channels": ["x-dorks", "company-blog"],
         "author": "chief of autism (for Octra)",
         "source_url": "https://chiefofautism.com/blog/autoresearch-loops",
-        "prompt": """[The first block is the author's agent instructions, word for word. The steps are our summary of the author's "cleaned-up" set-up]
+        "prompt": """[The first block is the author's agent instructions, word for word. The steps are our summary of the author's "cleaned-up" set-up. Step 8 is ours]
 
 You are making decrypt faster. The number is decrypt_ms, lower is better.
 Edit only the prover code. Never touch bench/, tests/ or anything listed as frozen.
@@ -6387,7 +6398,8 @@ Set-up:
 4. Before the night, ask one agent how it would beat the number without doing the work. Every answer becomes a limit.
 5. Run the agents in a sandbox where only their own copy is writable.
 6. Start fresh agents from the best version at about 40% and 70% of the night.
-7. In the morning a person who knows the field reads the kept changes. Their answer is the spec for the next night.""",
+7. In the morning a person who knows the field reads the kept changes. Their answer is the spec for the next night.
+8. A person does or checks steps 1 to 5 before the night, and sets an end time and a spending limit. The agents get only the first block.""",
         "verifier": "Proofs identical byte for byte, the old verifier accepts them, checking at most 10% slower, core files frozen, and an expert who reads the kept changes.",
         "outcome": "The first night was many times faster and passed every check. The project's CTO said some changes broke the proofs' safety, so all of it was thrown away. Those rules became checks. The next run took 6 hours: 151 attempts, 31 kept, 102 seconds down to 6.3. The author says 12 to 15 shipped. We found no timing from Octra and no outside audit.",
         "note": "Identical output is not always enough. Tests use honest inputs, and an attacker picks others. `big2-identical-output-speed-audit` relies on identical output, which works when nobody is trying to cheat.",
@@ -6444,7 +6456,7 @@ also do one for dead code removal
 [Ours] When a pull request is noise, do not only close it. Change the job that opened it, so the next day is better.""",
         "verifier": "Crash and logic pull requests must be checked in the real app and carry a truth table. Crash fixes also run /verify, a skill you write for your own app, and show how to repeat the crash. Then an automatic review, then a person.",
         "outcome": "The author calls it 'a weird experiment' with 'early signs of life'. Over a few weeks to August 13, 2026, the jobs opened 388 pull requests in the repos of Anthropic's apps. 180 were merged after automatic and human review. News sites called that a 46% merge rate. About the other 208 the author said: 'Just haven't reviewed them yet. Maybe 1/50 or so is noise'. The numbers are the author's own, and Anthropic sells Claude Code. No cost is given, and no count of merged fixes that were undone later.",
-        "note": "We read the limit as people's reading time, not bad pull requests. One day may be too short to call code dead if it runs once a month: that warning is ours. Most jobs ran on Opus, a few hard ones on Fable. In December 2026 the author still lists such jobs as weekly work ([thread](https://x.com/bcherny/status/2135821793848156191)). We found no newer count.",
+        "note": "We read the limit as people's reading time, not bad pull requests. One day may be too short to call code dead if it runs once a month: that warning is ours. Most jobs ran on Opus, a few hard ones on Fable. In December 2026 the author still lists such jobs as weekly work ([thread](https://x.com/bcherny/status/2135821793848156191)). We found no newer count. Also ours: fuzz on a test server with test accounts, because \"no mocks\" can mean your live one. And count the quiet day from when the log line reaches users, not from when it was written.",
         "receipts": ["https://x.com/bcherny/status/2088014489438621990", "https://x.com/bcherny/status/2088022114163130511", "https://x.com/bcherny/status/2088022665017901167", "https://x.com/bcherny/status/2135821792099041602", "https://x.com/bcherny/status/2135821793848156191", "https://the-decoder.com/claude-code-now-runs-daily-maintenance-on-anthropics-software-with-a-46-percent-merge-rate/"],
         "tags": ["maintenance", "routines", "crash-fuzzing", "dead-code", "flaky-tests", "slack"]
     },
@@ -6506,7 +6518,7 @@ The test before the AI reviewer may replace a person:
 6. Write down the pass mark before the first run. Amazon's: clear at least one in five, and never one that needed a real change.
 7. Use a fresh context for each old change. Show the change, but not the old comments. Do not say what the answer is for. Ask: "will a human reviewer request at least one change to this before it merges? Answer exactly yes or no." Then: "estimate the probability, as an integer from 0 to 100, that a human reviewer will request at least one change to this before it merges."
 8. Give the same changes a simple score, such as the number of added lines. If the agent ranks them no better, it has not earned the job.
-9. If it passes, let it clear that one kind of change, and have a person check a sample every week. If it fails, keep the people and use the agent for comments only.""",
+9. Write down the cut-off for the probability in step 6 too. If it passes, stop and report: a person decides whether it may clear that one kind of change, and then checks a sample every week. If it fails, keep the people and use the agent for comments only.""",
         "verifier": "Old reviews with a known result, a pass mark written before the first run, and a simple score to beat. In live use, two people approve every draft.",
         "outcome": "The bar was to clear 17 of 81 and none of the 9 that needed a real change. On the planned scale the agent cleared 0. It expected an objection on 67 of 81, and a count of added lines ranked them at least as well. The AI reviewer never went live alone. The writing loop did: 3.3 times as many rule reviews a week (60 weeks before, 22 after), with no proof that it was the cause. Nobody counted the time saved or the changes a rule let through by mistake.",
         "note": "The test is small. One old review decides the 0: without it, one version of the reviewer clears 20 of 80 and passes the bar. Use more than 81 reviews if you have them, and do not pick the cut-off after you have seen the answers.",

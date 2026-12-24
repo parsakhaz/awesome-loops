@@ -1216,7 +1216,7 @@ For each failing end-to-end test:
 - **Ambition:** `everyday` · **Runtimes:** `Any Agent` · **Discovery Channels:** `papers`
 
 ```text
-[Reconstructed from the paper]
+[Reconstructed from the paper. The last line is ours]
 
 A person adds one label to an issue: ready for development.
 Each night, take the labelled issues.
@@ -1224,6 +1224,7 @@ Each night, take the labelled issues.
 One agent writes on a branch. Then review, tests and docs run side by side.
 If a check fails, the agent may repair it. After two agent commits in a row, stop, mark it stuck, and call a person.
 [Advice from the paper: save the commit history before squashing, or you cannot measure how much people helped.]
+[Ours] Repair the code, not the check. Open one merge request per issue. A person merges it.
 ```
 
 - **Verifier / Stop Signal:** CI plus a cap of two repair commits. Three quarters of the requests marked stuck did need a human commit, against one in eight of the rest.
@@ -1242,7 +1243,7 @@ If a check fails, the agent may repair it. After two agent commits in a row, sto
 - **Ambition:** `everyday` · **Runtimes:** `Claude Code`, `Any Agent` · **Discovery Channels:** `forums`
 
 ```text
-[Short quotes from the author's public contract. The last three lines are our addition.]
+[Short quotes from the author's public contract. The last four lines are our addition.]
 
 "A new concept needs 2+ independent sources, a decision it changes, or my explicit request."
 "Meetings: full transcripts only, with speaker and timestamp. Reject AI summaries."
@@ -1255,6 +1256,7 @@ After each ingest, run a script that finds every quoted passage in its source. E
 [Ours] Fail on loose matches too. A changed number or a missing "not" must not pass.
 [Ours] Compare every number, date and name exactly.
 [Ours] Fail any page that names no source.
+[Ours] When a quote fails, copy it again from the source or cut the claim. Do not just remove the quote marks, and never edit a source.
 ```
 
 - **Verifier / Stop Signal:** A script, not the agent. The author's reason: 'Asking the agent to check its own quotes catches laziness, not lies.'
@@ -1274,7 +1276,7 @@ After each ingest, run a script that finds every quoted passage in its source. E
 - **Ambition:** `frontier` · **Runtimes:** `Custom Harness`, `Any Agent` · **Discovery Channels:** `company-blog`
 
 ```text
-[Rule 1 is quoted from the team. The rest is reconstructed from their report.]
+[Rule 1 is quoted from the team. The rest is reconstructed from their report. Ours: delete rules 5 and 6 and both notes in brackets before you paste. They are for the person, not for the agents.]
 
 1. "Open the PR only if head is better more often than it is worse and no multi-turn conversation got worse". Put the score line in the description.
 2. A different agent reruns the comparison before merge.
@@ -1282,11 +1284,13 @@ After each ingest, run a script that finds every quoted passage in its source. E
 4. Limit the size of posts on the shared board (they used 1,200 characters).
 5. The operators keep a second exam on separate machines. Never mention it to the workers or to the agent that steers them. Search the logs to confirm that nobody knows of it.
 6. Once you use the hidden exam to make choices, it is no longer clean. Keep a second one for the final number.
-[Rule 6 is our addition.]
+7. Before the start, a person sets an end date, a spending limit, and a branch that no customer uses. Merge only there, and stop at the date or the limit.
+[Rules 6 and 7 are our addition.]
 ```
 
 - **Verifier / Stop Signal:** A paired comparison against main, rerun by a second agent, plus an exam hidden from the agents. The hidden exam caught a crash at about commit 2,000.
 - **Observed Outcome / Receipts:** From 5 to 13 November 2026, up to 1,000 DeepSeek agents merged over 8,500 pull requests into a chatbot made of plain Python rules (about 640,000 lines, plus 550,000 lines of tests). On 1,000 everyday chats an AI judge preferred its reply to a Llama 3.1 70B reply in 26% of cases, up from 0% and about level with SmolLM-360M-Instruct. At first only about 11% of merge attempts succeeded; rebasing on the server and a merge queue fixed it. The exam was hidden from the agents, but the operators used it to choose the setup and to decide where to add agents, so 26% is not a clean final test.
+- **Worth knowing:** Rules 5 and 6 are for the person who runs the agents. Delete them before you paste, or your agents learn that the exam exists.
 - **Primary Links:** [receipt 1](https://huggingfaceswarms-scaling-swarms.hf.space/) · [receipt 2](https://github.com/huggingface/pybot)
 
 ---
@@ -1318,7 +1322,7 @@ also do one for dead code removal
 
 - **Verifier / Stop Signal:** Crash and logic pull requests must be checked in the real app and carry a truth table. Crash fixes also run /verify, a skill you write for your own app, and show how to repeat the crash. Then an automatic review, then a person.
 - **Observed Outcome / Receipts:** The author calls it 'a weird experiment' with 'early signs of life'. Over a few weeks to August 13, 2026, the jobs opened 388 pull requests in the repos of Anthropic's apps. 180 were merged after automatic and human review. News sites called that a 46% merge rate. About the other 208 the author said: 'Just haven't reviewed them yet. Maybe 1/50 or so is noise'. The numbers are the author's own, and Anthropic sells Claude Code. No cost is given, and no count of merged fixes that were undone later.
-- **Worth knowing:** We read the limit as people's reading time, not bad pull requests. One day may be too short to call code dead if it runs once a month: that warning is ours. Most jobs ran on Opus, a few hard ones on Fable. In December 2026 the author still lists such jobs as weekly work ([thread](https://x.com/bcherny/status/2135821793848156191)). We found no newer count.
+- **Worth knowing:** We read the limit as people's reading time, not bad pull requests. One day may be too short to call code dead if it runs once a month: that warning is ours. Most jobs ran on Opus, a few hard ones on Fable. In December 2026 the author still lists such jobs as weekly work ([thread](https://x.com/bcherny/status/2135821793848156191)). We found no newer count. Also ours: fuzz on a test server with test accounts, because "no mocks" can mean your live one. And count the quiet day from when the log line reaches users, not from when it was written.
 - **Primary Links:** [receipt 1](https://x.com/bcherny/status/2088014489438621990) · [receipt 2](https://x.com/bcherny/status/2088022114163130511) · [receipt 3](https://x.com/bcherny/status/2088022665017901167) · [receipt 4](https://x.com/bcherny/status/2135821792099041602) · [receipt 5](https://x.com/bcherny/status/2135821793848156191) · [receipt 6](https://the-decoder.com/claude-code-now-runs-daily-maintenance-on-anthropics-software-with-a-46-percent-merge-rate/)
 
 ---

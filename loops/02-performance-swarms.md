@@ -842,7 +842,7 @@ Converting long documents with this library is slow. Find out why. Measure it fi
 - **Ambition:** `delusional` · **Runtimes:** `Claude Code`, `Codex`, `Multi-Agent Swarm` · **Discovery Channels:** `forums`
 
 ```text
-[Reconstructed from the post, attempts 3 and 4]
+[Reconstructed from the post, attempts 3 and 4. The last line is ours]
 
 Port this C codebase to idiomatic Rust, one crate at a time. Keep three skills:
 1. find-next-crate: pick a crate that is not ported and whose dependencies are all ported. Put crates that fill an open join first, so a mismatch shows up early.
@@ -852,6 +852,7 @@ Port this C codebase to idiomatic Rust, one crate at a time. Keep three skills:
 Count functions before and after. "Done" with 11 of 228 functions is not done.
 Fix a mismatched join the moment it is found. Do not let them pile up.
 Stop when the original project's full regression suite passes. Then test on cases from projects you never used while fixing.
+[Ours] A person sets a spending limit before the start. At the limit, stop and list the tests that still fail. Never edit the suite or its expected results.
 ```
 
 - **Verifier / Stop Signal:** The official PostgreSQL regression suite, then a later test on cases from outside projects.
@@ -905,7 +906,7 @@ THE HONEST TEST
 - **Ambition:** `production` · **Runtimes:** `Pi`, `Autoresearch` · **Discovery Channels:** `forums`, `company-blog`
 
 ```text
-[Reconstructed from the post]
+[Reconstructed from the post. The last two lines are ours]
 
 Campaign: one slow query, one git branch.
 Lanes: one per suspected bottleneck (predicate order, JSON parsing, time zones, key use). Pause a lane with no signal. Split a lane that holds two ideas. Merge lanes whose wins combine.
@@ -914,6 +915,8 @@ Experiment: one run, one benchmark, one verdict. Then write a reflection before 
 If the query times out, halve the date range (30, 14, 7, 3, 1 days) until it takes 1 to 10 seconds.
 Retest the current best at full range now and then. When it completes there, go back to full range.
 Run only on a throwaway cluster with anonymised data of the same shape as production.
+[Ours] Compare the rows of the old and new query every time. Different rows mean the experiment failed.
+[Ours] Set an end time and a spending limit before the start. Then stop, and hand a person the branch, the old and new times, and the reflections.
 ```
 
 - **Verifier / Stop Signal:** A benchmark and the query plan on a separate cluster, then five runs each of old and new on the same production data.
@@ -932,7 +935,7 @@ Run only on a throwaway cluster with anonymised data of the same shape as produc
 - **Ambition:** `moonshot` · **Runtimes:** `Claude Code`, `Any Agent` · **Discovery Channels:** `x-dorks`, `company-blog`
 
 ```text
-[The first block is the author's agent instructions, word for word. The steps are our summary of the author's "cleaned-up" set-up]
+[The first block is the author's agent instructions, word for word. The steps are our summary of the author's "cleaned-up" set-up. Step 8 is ours]
 
 You are making decrypt faster. The number is decrypt_ms, lower is better.
 Edit only the prover code. Never touch bench/, tests/ or anything listed as frozen.
@@ -953,6 +956,7 @@ Set-up:
 5. Run the agents in a sandbox where only their own copy is writable.
 6. Start fresh agents from the best version at about 40% and 70% of the night.
 7. In the morning a person who knows the field reads the kept changes. Their answer is the spec for the next night.
+8. A person does or checks steps 1 to 5 before the night, and sets an end time and a spending limit. The agents get only the first block.
 ```
 
 - **Verifier / Stop Signal:** Proofs identical byte for byte, the old verifier accepts them, checking at most 10% slower, core files frozen, and an expert who reads the kept changes.

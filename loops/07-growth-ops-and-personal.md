@@ -709,10 +709,11 @@ Full score needs zero violations, both equivalence checks passed, and a win on a
 4. Test for 3 days or about $150, whichever comes first. At most 10 tests at once.
 5. Score = shop revenue for that product, divided by that campaign's ad cost. Ignore the ad platform's score.
 6. No orders, or a score under 0.7: stop. Unclear: two more days at $50. Otherwise propose $100 a day, and a person decides.
-   Ours: 0.7 is not profit. Break-even is the price divided by the number from line 1 (about 1.7 in this shop). Never raise a budget below break-even without writing down why. No product is exempt.
+   Ours: 0.7 is not profit. Break-even is the price divided by the number from line 1 (about 1.7 in this shop). Never raise a budget below break-even without writing down why. No product is exempt. Give the two more days only once, then stop or ask a person.
 7. Every morning, open each live page that has ads and walk the buying path as a customer. Check the page, not the task log.
+   Ours: stop before you pay. If a step is broken, pause that product's ads and tell a person.
 8. Write each lesson into the rules file on the day it costs money.
-9. Ours: before day one, set the most the whole shop may lose. At that number, everything stops.
+9. Ours: before day one, a person sets the most the whole shop may lose. At that number, everything stops.
 ```
 
 - **Verifier / Stop Signal:** Money in the shop's own till for one product, divided by what that product's campaign cost. The ad platform's score is ignored. Every morning the agent also walks the live path from page to checkout. A person approves each change of budget.
@@ -732,7 +733,7 @@ Full score needs zero violations, both equivalence checks passed, and a win on a
 - **Ambition:** `everyday` · **Runtimes:** `Claude Code`, `Any Agent` · **Discovery Channels:** `company-blog`
 
 ```text
-[Reconstructed from the two posts. Lines 7 and 8 are our addition.]
+[Reconstructed from the two posts. Lines 7 to 9 are our addition.]
 
 1. Once a week, take every chat from the last 7 days that the bot handed over or did not fully solve. For each one ask: "Why did this one get handed to a human?"
 2. Count the reasons. Set aside those a bot should never win: bug reports, account changes, a customer who asks for a named person.
@@ -742,6 +743,7 @@ Full score needs zero violations, both equivalence checks passed, and a win on a
 6. If no article can fix the reason, give the bot an action. For a feature request: attach the ticket to that request and tell the customer it is logged. Never write an article that promises it.
 7. Report confirmed answers and silent customers as two numbers.
 8. Stop when two weeks bring no gain in confirmed answers, or when the biggest reason left is one a bot should not win.
+9. Run the test in step 4 on saved chats, so that no customer sees the new text. A person approves every new action and every message to a customer.
 ```
 
 - **Verifier / Stop Signal:** Run the bot with the new articles on a fresh week of tickets, never on the tickets the articles came from. A person approves every article. Ours: read a sample of chats that closed in silence and count how many were really solved.
@@ -761,7 +763,7 @@ Full score needs zero violations, both equivalence checks passed, and a win on a
 - **Ambition:** `everyday` · **Runtimes:** `Claude Code`, `Any Agent` · **Discovery Channels:** `forums`
 
 ```text
-[Reconstructed from the post and the author's comments. Line 8 is planned by the author. Line 9 is our addition.]
+[Reconstructed from the post and the author's comments. Line 8 is planned by the author. Lines 9 and 10 are our addition.]
 
 1. Read the rules file before every single action: monthly cap, biggest bid change per run, most new campaigns in 72 hours. To change a rule, change the file, not the prompt.
 2. Every 3 days, pull the ad reports.
@@ -772,6 +774,7 @@ Full score needs zero violations, both equivalence checks passed, and a win on a
 7. The agent may draft changes to the product page. A person approves them.
 8. Price tests: judge after 14 days against the old price. Go back if units fall more than 30% and the margin does not make up for it. At most 2 tests at once.
 9. Once a month, replay the month with fixed rules, such as "pause at 15 clicks and no sale". If they do as well, keep the rules and switch the agent off.
+10. Only a person writes or changes the rules file, and a person approves each new price. If there is no file, or no monthly cap in it, stop and ask.
 ```
 
 - **Verifier / Stop Signal:** Royalties, including page reads, minus ad spend. The ad console does not show page reads, so it can make a good campaign look bad. There is no comparison with simple fixed rules yet.
