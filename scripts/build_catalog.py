@@ -6299,6 +6299,7 @@ Full score needs zero violations, both equivalence checks passed, and a win on a
 9. Stop when two sheets in a row show nothing new, all measurements pass, and a person has watched the final file. List what is still weak.""",
         "verifier": "Measurements on the render: the same frame rendered twice must match, colour against the brand value, contact on every frame, the loop seam, sound against picture, and a last check on the finished file. A person judges the first frame and whether the thing looks right.",
         "outcome": "One maker went through their notes on ten short films coded with Opus 5.5 in Three.js and Blender: more than 100 logged defects in ten classes. A review sheet shows about 20 frames. In one film every sheet looked fine, the maker then saw the problem while watching, and a script found the mug inside the body on 373 of 420 frames. Nine of ten films missed the brand orange on the first measurement. A rocket film went from 12 defects to 6 to 5 and was then rendered, so it did not reach zero. The defect log and the scripts are not public, and no time, cost or comparison is given (October 31, 2026).",
+        "note": "Test a face checker on pairs you know. At Luma, which sells an image agent, the old match score passed 277 of 281 pairs of the same person, but also 50 of 60 pairs of different people ([post](https://lumalabs.ai/news/how-luma-agents-keep-a-character-consistent), December 17, 2026). Luma tested itself and shows no data.",
         "receipts": ["https://x.com/m4lkxx/status/2116504147465757161"],
         "tags": ["video", "visual-review", "checklist", "three-js", "blender"]
     },
@@ -6686,6 +6687,63 @@ Stop when every candidate is fixed, refuted or on the NOT PROVEN list.""",
         "note": "Judges from other companies were stricter: 45% against 54% on 837 everyday pieces, 7% against 12% on 835 hard ones. In the ten-round test, reviewers called 971 changes necessary and a checker found about one in five wrong, but the agent turned down none. On everyday work, one more look with no reviewers did as well as the team (63% against 64%, 100 tasks), so start with that. Cost is not published. [More rounds](https://github.com/emollick/onet-tasks/tree/main/fixing-mistakes/more-rounds). Published December 21, 2026.",
         "receipts": ["https://github.com/emollick/onet-tasks", "https://github.com/emollick/onet-tasks/blob/main/factory/README.md", "https://github.com/emollick/onet-tasks/blob/main/fixing-mistakes/code/loop_prompts.py", "https://github.com/emollick/onet-tasks/tree/main/fixing-mistakes/more-rounds", "https://www.oneusefulthing.org/p/machines-i-built-in-my-sleep"],
         "tags": ["review-loop", "control-group", "office-work", "ai-judge", "review-rounds"]
+    },
+    {
+        "id": "riken-video-judge-sees-frames-only",
+        "title": "Do Not Show the Judge the Plan: A Video Loop That Passed Its Own Failures",
+        "tagline": "A judge that also read the agent's log passed 22 of 31 clips that were wrong. Show it only the frames and the one thing to check, and the same loop starts to repair them.",
+        "category": "04-verification-and-security",
+        "ambition": "frontier",
+        "evidence": "reported",
+        "runtimes": ["Any Agent"],
+        "channels": ["papers"],
+        "author": "Jian Xu, Delu Zeng and Qibin Zhao (RIKEN and South China University of Technology)",
+        "source_url": "https://arxiv.org/abs/2609.28564",
+        "prompt": """[Our summary of the paper. The words in quotes are the authors' own, and "..." marks a cut. The end of step 6 and all of step 8 are ours]
+
+1. Write each requirement as one sentence. Beside it, write what can settle it: the frames, the sound or the log. If it is about anything that must be seen, write "frames".
+2. Make the clip.
+3. Start a fresh judge call. Give it 16 frames, evenly spread over the clip, and one requirement. Leave out the plan, the prompt, the log, "status: success" and what any earlier checker said. If a caption was laid over the picture, blur it first.
+4. Tell the judge: "You are a strict video verifier for a video-generation agent. ... Decide whether the stated requirement is satisfied." Then: "Requirement: In the video, <WHAT MUST BE SEEN>." It answers yes or no.
+5. If no, make the clip again with a new seed and go back to step 3.
+6. Stop at the first yes, or after four rounds. After four rounds without a yes, hand the clip over as NOT PASSED.
+7. Questions about the work itself ("was the plan written before the clip?") go to another call. That one reads only the log.
+8. Before you trust the judge, take 20 clips that people have already judged, half of them bad. Run the judge with the log and without it. Count two things: bad clips it passed, and good clips it sent back.""",
+        "verifier": "A judge model that sees only frames and one requirement. In the test, three people labelled every clip without seeing the judge's answers.",
+        "outcome": "31 clips known to be wrong, up to four rounds each. When the judge (Qwen3-VL-8B) also read the agent's log, it passed 22 at first look and only 8 runs ended on a right clip. With frames only, 2 passed and 27 ended right. A bigger judge (32B) went from 21 to 28. The test was built for this: each first clip was made from a different prompt than its log said. Making the clips again with no judge did as well (28 of 30 right), because every start was bad.",
+        "note": "The judge earns its place when some clips are good. On 143 clips (76 good, 67 bad), the small judge with frames only sent back 47 bad and 6 good ones. With plan and status in view: 15 bad, 1 good. Telling it to ignore the log helped only in part. Not every model has the problem. The full log hardly moved GPT-5.4-mini and GPT-5.5, but one lone line, \"all events present: true\", raised GPT-5.4-mini's wrong passes from 13% to 39%. Claude Opus 5 passed hardly more bad clips, but a log that named another action made it accept fewer good ones (75%, before 88%). For the 32B judge the gain came from 3 of 12 prompts. One video model, and the three people work in the authors' lab. The paper promises the clips and the code, so nobody outside can check them yet. Version 2, December 22, 2026.",
+        "receipts": ["https://arxiv.org/abs/2609.28564", "https://arxiv.org/html/2609.28564v2"],
+        "tags": ["video", "ai-judge", "judge-bias", "least-privilege", "repair-loop"]
+    },
+    {
+        "id": "ace-slides-complaint-is-the-next-instruction",
+        "title": "The Judge's Complaint Is the Next Instruction: Slide Edits in Three Rounds at Most",
+        "tagline": "One model edits the deck. A model from another company reads what changed, gives 0 to 5 and says in one sentence what is wrong. That sentence is the next instruction.",
+        "category": "07-growth-ops-and-personal",
+        "ambition": "everyday",
+        "evidence": "measured",
+        "runtimes": ["Claude Sonnet 4.6", "GPT-5.5", "Any Agent"],
+        "channels": ["papers"],
+        "author": "JooYoung Jang, Taegyeong Lee, Jihyeon Park and Nojun Kwak (Miridih and Seoul National University)",
+        "source_url": "https://arxiv.org/abs/2608.24103",
+        "prompt": """[Our summary of the paper. The words in quotes are from the authors' judge prompt. Steps 1 and 7 are ours]
+
+1. Keep the original deck. Save a copy after every round.
+2. The editor model changes the deck as the person asked, in one batch of edits.
+3. Make a list of what is different from the original: removed, added, modified. If something changed that people can see, add pictures of the new slides.
+4. Give a judge model from another company the person's request, the list and the pictures. Do not give it a "perfect" answer to compare with. Tell it: "Accept different valid approaches." "Choose the lower score when uncertain." It gives a score and one sentence with the evidence:
+   "5: Every requested change exists and is exactly correct; nothing missing / misapplied; no extra edits."
+   "4: All requested changes exist and are mostly correct; only a tiny inaccuracy."
+   "3: Most requested changes exist but at least one is incomplete / incorrect / missing detail."
+   "0: Contradicts or ignores the instruction entirely."
+5. At 4 or 5, stop. Below 4, give the judge's sentence to the editor, word for word, as the next instruction. The editor goes on from the changed deck.
+6. Stop after three rounds in any case. Hand in the last version. If an earlier version had a higher score, hand in that one.
+7. A person looks at the finished deck, also when it passed in round one.""",
+        "verifier": "A judge model from another company scores what changed against the request, from 0 to 5. In the test, people who did not know the judge's scores also compared the decks.",
+        "outcome": "53 editing tasks. Claude Sonnet 4.6 edited, GPT-5.5 judged. 35 passed in round one. Of the other 18, the judge scored 13 higher at the end, 2 the same and 3 lower. People who did not know the scores compared 17 of these decks before and after: 48% of the votes went to the corrected deck, 11% to the first one, 41% were a tie. Two other judges saw only about two thirds of the gain. We found no count of bad decks among the 35 that passed at once.",
+        "note": "Going back to an earlier version did little: the mean score went from 4.45 to 4.49. The same judge gave 35 unchanged decks 0.14 more on a second look, so this step is not proven. No person checked it. The judge agreed with most people in 78% of 50 cases without a tie, and people often disagreed with each other. On 9 new tasks the mean score was only 3.78. Miridih sells the design tool MiriCanvas; the test ran on Figma Slides. The [94 tasks](https://huggingface.co/datasets/BloomBerry/figma-slide-benchmark) are public. We did not open the code. Published August 25, 2026.",
+        "receipts": ["https://arxiv.org/abs/2608.24103", "https://arxiv.org/html/2608.24103", "https://huggingface.co/datasets/BloomBerry/figma-slide-benchmark"],
+        "tags": ["slides", "design", "ai-judge", "human-preference", "round-limit"]
     }
 ]
 

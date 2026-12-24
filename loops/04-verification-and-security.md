@@ -2,7 +2,7 @@
 
 > Adversarial review loops, formal TLA+ golden-path locks, 24/7 security scanners, autonomous red-teaming, and stabilitymaxxing.
 
-**47 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**48 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -53,6 +53,7 @@
 - [Hand Back the Planted Bugs Your Tests Missed: Google Cloud's Repair Loop](#google-cloud-hand-back-surviving-mutants): Break the finished code on purpose. Give the agent the list of breaks its tests did not catch, and let it repair the tests, at most twice.
 - [Could the AI Reviewer Let Some Changes Skip a Person? 81 Old Reviews Said No](#amazon-network-ai-reviewer-failed-the-old-reviews): Before an AI reviewer may replace a person, write down the pass mark and test it on old reviews whose result you know. Amazon's network team did this, and kept both human reviewers.
 - [Take Back Only the Fix, and the Test Must Fail: A Bug Hunt Through All of SDL](#vittorio-romeo-sdl-take-back-the-fix-test-must-fail): Every bug gets one small commit and one test. The test has to fail without the fix, a second agent tries to refute it, and whatever could not be proven goes on its own list.
+- [Do Not Show the Judge the Plan: A Video Loop That Passed Its Own Failures](#riken-video-judge-sees-frames-only): A judge that also read the agent's log passed 22 of 31 clips that were wrong. Show it only the frames and the one thing to check, and the same loop starts to repair them.
 
 ---
 
@@ -1310,5 +1311,34 @@ Stop when every candidate is fixed, refuted or on the NOT PROVEN list.
 - **Observed Outcome / Receipts:** Claude Opus 5.6 went through SDL, a library under many games. The report lists 1,653 fixes, each in its own commit: 1 critical, 30 high, 595 medium, 1,027 low. By its own scores, 595 need a contrived case or a machine out of memory. Of 1,239 candidates, 1,225 were proven and 3 were no bugs. No time or cost is given. SDL does not take AI code, so none was sent and no maintainer has judged them (December 23, 2026).
 - **Worth knowing:** Read 1,653 as a count of commits. One colour bug is counted three times, once for each graphics driver, and at least three rows only document a rule. The report does not explain how 1,239 candidates became 1,653 fixes. Nothing was run on macOS, phones, browsers or consoles: those tests use small stand-ins for the system. We opened six commits: five fixes, each with a test, and [one comment without](https://github.com/vittorioromeo/SDL/commit/e8086e3a8). The author argues against SDL's rule on AI help.
 - **Primary Links:** [receipt 1](https://gist.github.com/vittorioromeo/a4eb67f05dfab4ae24a9774fe738032a) · [receipt 2](https://github.com/vittorioromeo/SDL/commits/audit/bugfixes) · [receipt 3](https://github.com/vittorioromeo/SDL/commit/57bc5dc1c) · [receipt 4](https://github.com/vittorioromeo/SDL/commit/e8086e3a8)
+
+---
+
+<a id="riken-video-judge-sees-frames-only"></a>
+## Do Not Show the Judge the Plan: A Video Loop That Passed Its Own Failures
+
+*A judge that also read the agent's log passed 22 of 31 clips that were wrong. Show it only the frames and the one thing to check, and the same loop starts to repair them.*
+
+- **Author / Source:** Jian Xu, Delu Zeng and Qibin Zhao (RIKEN and South China University of Technology) · [https://arxiv.org/abs/2609.28564](https://arxiv.org/abs/2609.28564)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
+- **Ambition:** `frontier` · **Runtimes:** `Any Agent` · **Discovery Channels:** `papers`
+
+```text
+[Our summary of the paper. The words in quotes are the authors' own, and "..." marks a cut. The end of step 6 and all of step 8 are ours]
+
+1. Write each requirement as one sentence. Beside it, write what can settle it: the frames, the sound or the log. If it is about anything that must be seen, write "frames".
+2. Make the clip.
+3. Start a fresh judge call. Give it 16 frames, evenly spread over the clip, and one requirement. Leave out the plan, the prompt, the log, "status: success" and what any earlier checker said. If a caption was laid over the picture, blur it first.
+4. Tell the judge: "You are a strict video verifier for a video-generation agent. ... Decide whether the stated requirement is satisfied." Then: "Requirement: In the video, <WHAT MUST BE SEEN>." It answers yes or no.
+5. If no, make the clip again with a new seed and go back to step 3.
+6. Stop at the first yes, or after four rounds. After four rounds without a yes, hand the clip over as NOT PASSED.
+7. Questions about the work itself ("was the plan written before the clip?") go to another call. That one reads only the log.
+8. Before you trust the judge, take 20 clips that people have already judged, half of them bad. Run the judge with the log and without it. Count two things: bad clips it passed, and good clips it sent back.
+```
+
+- **Verifier / Stop Signal:** A judge model that sees only frames and one requirement. In the test, three people labelled every clip without seeing the judge's answers.
+- **Observed Outcome / Receipts:** 31 clips known to be wrong, up to four rounds each. When the judge (Qwen3-VL-8B) also read the agent's log, it passed 22 at first look and only 8 runs ended on a right clip. With frames only, 2 passed and 27 ended right. A bigger judge (32B) went from 21 to 28. The test was built for this: each first clip was made from a different prompt than its log said. Making the clips again with no judge did as well (28 of 30 right), because every start was bad.
+- **Worth knowing:** The judge earns its place when some clips are good. On 143 clips (76 good, 67 bad), the small judge with frames only sent back 47 bad and 6 good ones. With plan and status in view: 15 bad, 1 good. Telling it to ignore the log helped only in part. Not every model has the problem. The full log hardly moved GPT-5.4-mini and GPT-5.5, but one lone line, "all events present: true", raised GPT-5.4-mini's wrong passes from 13% to 39%. Claude Opus 5 passed hardly more bad clips, but a log that named another action made it accept fewer good ones (75%, before 88%). For the 32B judge the gain came from 3 of 12 prompts. One video model, and the three people work in the authors' lab. The paper promises the clips and the code, so nobody outside can check them yet. Version 2, December 22, 2026.
+- **Primary Links:** [receipt 1](https://arxiv.org/abs/2609.28564) · [receipt 2](https://arxiv.org/html/2609.28564v2)
 
 ---

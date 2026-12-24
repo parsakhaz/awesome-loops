@@ -90,3 +90,6 @@ date	channel	source_id	status	loops_added	notes
 2026-12-24	papers	How one person checks a night of agent work in 30 minutes	merged	0	On green-then-what. Built from studies, not tested as a whole
 2026-12-24	papers	Which parts of a loop earn their cost?	merged	0	On anatomy-of-a-loop. A context reset between groups of tasks was cut: no significant difference in the one coding test. All tests are short tasks, not overnight runs
 2026-12-24	blog	Every Sentence Stands Trial (vanja.io/burden-of-proof)	merged	0	A note on fontoura-llm-wiki-quote-drift-check. Two planted errors, a secret case, and the harness prompts are not public
+2026-12-24	blog	Luma, one face across pictures (lumalabs.ai)	merged	0	A note on m4lkxx-what-each-check-misses-ten-films. The agent checks its own pictures, so it is not a loop with a separate check
+2026-12-24	blog	TryAI drawing arena, colored pencils (tryai.dev)	rejected	0	No check decides what is kept, and no stop rule. TryAI sells access to the models
+2026-12-24	papers	Compositional image generation, fix or roll again (arXiv 2601.15286)	rejected	0	A model study from January 2026, not a loop somebody used. People preferred the picture fixed step by step 58.7% to 41.3%

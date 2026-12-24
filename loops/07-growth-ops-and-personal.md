@@ -2,7 +2,7 @@
 
 > Loops beyond standard CRUD: autonomous SEO, stackable deal radars, machine hygiene, 3D visual critique, and hardware firmware/PCB loops.
 
-**31 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**32 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -37,6 +37,7 @@
 - [Book Ads Every Three Days: Never Judge the Last Two Days, Never Outbid Yourself](#danonino80-book-ads-never-judge-the-last-two-days): An agent changes Amazon ad bids inside a rules file that it must read before every action. Sales reach the report about three days late, so the newest two days never count against a keyword.
 - [What Each Check Misses: Ten AI-Coded Films and More Than 100 Logged Mistakes](#m4lkxx-what-each-check-misses-ten-films): Sheets of stills looked clean for three rounds while a mug sat inside the character's body. The maker noticed only by watching the film. Now a script tests every frame, and a person still judges taste.
 - [Two AI Reviewers, a Fresh Grade, and a Pile That Nobody Fixes](#mollick-review-team-and-a-pile-nobody-fixes): Two reviewers with different jobs list what is wrong, the writer answers every point, and new graders judge the result. Grade a second pile twice with nothing fixed, to see how much of the gain is only the grader.
+- [The Judge's Complaint Is the Next Instruction: Slide Edits in Three Rounds at Most](#ace-slides-complaint-is-the-next-instruction): One model edits the deck. A model from another company reads what changed, gives 0 to 5 and says in one sentence what is wrong. That sentence is the next instruction.
 
 ---
 
@@ -803,6 +804,7 @@ Full score needs zero violations, both equivalence checks passed, and a win on a
 
 - **Verifier / Stop Signal:** Measurements on the render: the same frame rendered twice must match, colour against the brand value, contact on every frame, the loop seam, sound against picture, and a last check on the finished file. A person judges the first frame and whether the thing looks right.
 - **Observed Outcome / Receipts:** One maker went through their notes on ten short films coded with Opus 5.5 in Three.js and Blender: more than 100 logged defects in ten classes. A review sheet shows about 20 frames. In one film every sheet looked fine, the maker then saw the problem while watching, and a script found the mug inside the body on 373 of 420 frames. Nine of ten films missed the brand orange on the first measurement. A rocket film went from 12 defects to 6 to 5 and was then rendered, so it did not reach zero. The defect log and the scripts are not public, and no time, cost or comparison is given (October 31, 2026).
+- **Worth knowing:** Test a face checker on pairs you know. At Luma, which sells an image agent, the old match score passed 277 of 281 pairs of the same person, but also 50 of 60 pairs of different people ([post](https://lumalabs.ai/news/how-luma-agents-keep-a-character-consistent), December 17, 2026). Luma tested itself and shows no data.
 - **Primary Links:** [receipt 1](https://x.com/m4lkxx/status/2116504147465757161)
 
 ---
@@ -836,5 +838,37 @@ Full score needs zero violations, both equivalence checks passed, and a win on a
 - **Observed Outcome / Receipts:** Claude did 10,643 invented office tasks and graded them itself. On 5,310 hard ones, work that needs no fix rose from 11.4% to 33.1% after two rounds. Mistakes that matter fell from 2.73 to 1.37 per task. 164 first versions graded twice with nothing fixed went from 6.7% to 8.5%, which can be chance. Everyday work went from 52.0% to 69.8% after one round. On 50 tasks taken to ten rounds, the graders saw no gain after round two or three. No person checked the work or the grades.
 - **Worth knowing:** Judges from other companies were stricter: 45% against 54% on 837 everyday pieces, 7% against 12% on 835 hard ones. In the ten-round test, reviewers called 971 changes necessary and a checker found about one in five wrong, but the agent turned down none. On everyday work, one more look with no reviewers did as well as the team (63% against 64%, 100 tasks), so start with that. Cost is not published. [More rounds](https://github.com/emollick/onet-tasks/tree/main/fixing-mistakes/more-rounds). Published December 21, 2026.
 - **Primary Links:** [receipt 1](https://github.com/emollick/onet-tasks) · [receipt 2](https://github.com/emollick/onet-tasks/blob/main/factory/README.md) · [receipt 3](https://github.com/emollick/onet-tasks/blob/main/fixing-mistakes/code/loop_prompts.py) · [receipt 4](https://github.com/emollick/onet-tasks/tree/main/fixing-mistakes/more-rounds) · [receipt 5](https://www.oneusefulthing.org/p/machines-i-built-in-my-sleep)
+
+---
+
+<a id="ace-slides-complaint-is-the-next-instruction"></a>
+## The Judge's Complaint Is the Next Instruction: Slide Edits in Three Rounds at Most
+
+*One model edits the deck. A model from another company reads what changed, gives 0 to 5 and says in one sentence what is wrong. That sentence is the next instruction.*
+
+- **Author / Source:** JooYoung Jang, Taegyeong Lee, Jihyeon Park and Nojun Kwak (Miridih and Seoul National University) · [https://arxiv.org/abs/2608.24103](https://arxiv.org/abs/2608.24103)
+- **Evidence:** `measured` (the method and data are public)
+- **Ambition:** `everyday` · **Runtimes:** `Claude Sonnet 4.6`, `GPT-5.5`, `Any Agent` · **Discovery Channels:** `papers`
+
+```text
+[Our summary of the paper. The words in quotes are from the authors' judge prompt. Steps 1 and 7 are ours]
+
+1. Keep the original deck. Save a copy after every round.
+2. The editor model changes the deck as the person asked, in one batch of edits.
+3. Make a list of what is different from the original: removed, added, modified. If something changed that people can see, add pictures of the new slides.
+4. Give a judge model from another company the person's request, the list and the pictures. Do not give it a "perfect" answer to compare with. Tell it: "Accept different valid approaches." "Choose the lower score when uncertain." It gives a score and one sentence with the evidence:
+   "5: Every requested change exists and is exactly correct; nothing missing / misapplied; no extra edits."
+   "4: All requested changes exist and are mostly correct; only a tiny inaccuracy."
+   "3: Most requested changes exist but at least one is incomplete / incorrect / missing detail."
+   "0: Contradicts or ignores the instruction entirely."
+5. At 4 or 5, stop. Below 4, give the judge's sentence to the editor, word for word, as the next instruction. The editor goes on from the changed deck.
+6. Stop after three rounds in any case. Hand in the last version. If an earlier version had a higher score, hand in that one.
+7. A person looks at the finished deck, also when it passed in round one.
+```
+
+- **Verifier / Stop Signal:** A judge model from another company scores what changed against the request, from 0 to 5. In the test, people who did not know the judge's scores also compared the decks.
+- **Observed Outcome / Receipts:** 53 editing tasks. Claude Sonnet 4.6 edited, GPT-5.5 judged. 35 passed in round one. Of the other 18, the judge scored 13 higher at the end, 2 the same and 3 lower. People who did not know the scores compared 17 of these decks before and after: 48% of the votes went to the corrected deck, 11% to the first one, 41% were a tie. Two other judges saw only about two thirds of the gain. We found no count of bad decks among the 35 that passed at once.
+- **Worth knowing:** Going back to an earlier version did little: the mean score went from 4.45 to 4.49. The same judge gave 35 unchanged decks 0.14 more on a second look, so this step is not proven. No person checked it. The judge agreed with most people in 78% of 50 cases without a tie, and people often disagreed with each other. On 9 new tasks the mean score was only 3.78. Miridih sells the design tool MiriCanvas; the test ran on Figma Slides. The [94 tasks](https://huggingface.co/datasets/BloomBerry/figma-slide-benchmark) are public. We did not open the code. Published August 25, 2026.
+- **Primary Links:** [receipt 1](https://arxiv.org/abs/2608.24103) · [receipt 2](https://arxiv.org/html/2608.24103) · [receipt 3](https://huggingface.co/datasets/BloomBerry/figma-slide-benchmark)
 
 ---
