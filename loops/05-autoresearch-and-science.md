@@ -1651,7 +1651,7 @@ Lessons:
 - **Ambition:** `frontier` · **Runtimes:** `Claude`, `Codex` · **Discovery Channels:** `papers`
 
 ```text
-[Our summary of the paper. Steps 2 to 5 and 9 follow the contest run. Steps 6 to 8 follow the author's advice, which was written afterwards and has not been tested. Steps 1 and 10 are ours]
+[Our summary of the paper. Steps 2 to 5 and 9 follow the contest run, but there a program could be kept before the fresh cases of step 5 were run. Steps 6 to 8 follow the author's advice, which was written afterwards and has not been tested. Steps 1 and 10 are ours]
 
 1. Use this for many small tasks that a script can score exactly. Write down the deadline and the budget. If you have neither, ask before you start. In a contest, first check that the rules allow AI agents and other people's public solutions.
 2. Start from the best full set of solutions you may use. Write down its score and where it came from.
@@ -1666,7 +1666,7 @@ Lessons:
 ```
 
 - **Verifier / Stop Signal:** Kaggle's scorer, which the author does not control: correct output and low cost on all 400 puzzles. Before that, a local gate: right on the stored cases and strictly cheaper. A timer ends each try after 25 minutes, and the contest deadline ends the run.
-- **Observed Outcome / Receipts:** One person with Claude and Codex, July 2026, about 213.5 hours: from 7,240.26 to 7,655.34 points. The author says the end score matches Kaggle's final table. Of 394 puzzles with full records, 348 got cheaper. The notes held 97 costs marked with at least two failed searches. At the deadline 51 had been beaten, 35 stood, 11 final programs cost more. Biggest limit: it started from another person's public package and used other public work too, so the agents' own share is unknown.
+- **Observed Outcome / Receipts:** One person with Claude and Codex, July 2026, about 213.5 hours: from 7,240.26 to 7,655.34 points. The author says the end score matches Kaggle's final table. Of 394 puzzles with full records, 348 got cheaper. The notes held 97 costs marked with at least two failed searches. At the deadline 51 had been beaten, 35 stood, 11 final programs cost more. For 14 of the 51, a cheaper program was already on record before the note appears. Biggest limit: it started from another person's public package and used other public work too, so the agents' own share is unknown.
 - **Worth knowing:** The person sent 444 messages and steered the process, but did not review single solutions. $800 is the price of four subscriptions for a month, not the use. We could not open Kaggle's table or rules. A beaten cost does not prove that a note was wrong or stopped anybody. One worker accepted a program that an earlier worker had rejected under the same name (10 wrong of 2,000 fresh cases). A team with 330 ChatGPT agents came seventh here, [its university says](https://www.hse.ru/en/news/edu/1189861913.html).
 - **Primary Links:** [receipt 1](https://arxiv.org/html/2609.13299) · [receipt 2](https://www.hse.ru/en/news/edu/1189861913.html)
 
