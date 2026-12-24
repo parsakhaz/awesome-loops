@@ -1304,16 +1304,16 @@ Stop when you reach the targets, or when the budget you set before the start run
 - **Ambition:** `frontier` · **Runtimes:** `Multi-Model` · **Discovery Channels:** `company-blog`
 
 ```text
-[Reconstructed from the post, method only]
+[Reconstructed from the post, method only. The last sentences of steps 1 and 4 are ours]
 
-1. NULL CONTROL. Run every standard method on the full-strength target first. Expect nothing. Treat any hit as a fault in your method until it is proved.
+1. NULL CONTROL. Run the standard methods (they used 17) on the full-strength target first. Expect nothing. Treat any hit as a fault in your method until it is proved.
 2. GROUND TRUTH. Work only where the true answer can be computed in full. Check every claim against it.
 3. SCEPTIC. Give all claims to a different model. Reward it for proving them wrong, never for extending them.
 4. CLEAN ROOMS. Rebuild from the public specification only, in separate rooms. One refutation is not enough: get two more independent reviews before you withdraw a claim.
 ```
 
 - **Verifier / Stop Signal:** Exact answers on small versions, a sceptic on another model, and independent rebuilds that agree.
-- **Observed Outcome / Receipts:** The sceptic model found four real defects, one of them a threshold wrong by a factor of 256. Then the first clean-room review wrongly refuted a true theorem, and two more reviews repaired it. On weakened versions of the cipher, one result reached 4 of 10 rounds where the best published one reached 2; it is measured, not yet proved. The full cipher was not broken. One author, and the full paper is still to come (December 2026).
+- **Observed Outcome / Receipts:** First, 17 standard attacks on the full cipher found nothing. The sceptic model found four real defects, one of them a threshold wrong by a factor of 256. Then the first clean-room review wrongly refuted a true theorem, and two more reviews repaired it. On weakened versions of the cipher, one result reached 4 of 10 rounds where the best published one reached 2; it is measured, not yet proved. It assumes that the attacker picks the nonce (a public number sent with each message), which real deployments do not allow. The full cipher was not broken. Claude Opus 5 did the search, a Meta model was the sceptic, and Claude Opus 5 and GPT-5.6 did the clean-room reviews. One author, and the full paper is still to come (December 2026).
 - **Primary Links:** [receipt 1](https://engineering.fb.com/2026/12/02/security/using-ai-to-expand-the-cryptanalytic-frontiers-of-aegis-128l/)
 
 ---
@@ -1412,18 +1412,18 @@ Never change a bar to fit a result.
 - **Ambition:** `frontier` · **Runtimes:** `Codex`, `Lean 4` · **Discovery Channels:** `papers`
 
 ```text
-[Reconstructed from the paper and the public session rules. The last sentence of step 3 is ours]
+[Reconstructed from the paper and the public session rules. The last two sentences of step 2 are ours]
 
 1. Keep a blueprint: the goal, the literature checked, the route as a list of lemmas, the one bottleneck, and what to do first next time.
-2. Write the bottleneck as a formal statement in the library. Pick the smallest step the route truly needs, and write down why the route needs it. An easy side step is not a bottleneck.
-3. A session moved only if that statement is proved before the next session begins. Lemmas around it do not count. "Lean decides whether it moved, not the note." [Ours] Proved means a clean Lean build with only the three standard axioms, so no `sorry`.
-4. After the first five sessions, two sessions in a row with no such progress earn one last session to write up. Then the campaign ends.
+2. Write the bottleneck as a formal statement in the library. Pick the smallest step the route truly needs. [Ours] Write down why the route needs it. An easy side step is not a bottleneck.
+3. A session moved only if that statement is proved before the next session begins. Lemmas around it do not count. "Lean decides whether it moved, not the note." Proved means a clean Lean build with only the three standard axioms, so no `sorry`.
+4. After the first five sessions, two sessions in a row with no such progress earn one last session to write up. Then the campaign ends. Fifteen sessions end it in any case.
 5. The goal must be the general statement. Small cases are steps on the way, not goals.
 6. When giving up, record where it stopped and what the next session should try.
 ```
 
 - **Verifier / Stop Signal:** A clean offline Lean build with only the three standard axioms, plus the two-miss stop rule.
-- **Observed Outcome / Receipts:** AFTD worked on open maths problems for 73 days (4 October to 15 December 2026). While the agent's own notes judged progress, they said 'moved' in 43 of 113 sessions, 41 of them in campaigns that never reached their goal. Those first fifteen campaigns took 123 sessions and 413 hours; one reached its goal later, after it was picked again under the new rules. Of 25 goals picked from 28 November to 15 December, with Lean as the judge, 14 were settled (11 proved, 3 refuted) in 85 sessions and 327 hours. The model, the type of goal and who chose the goals changed too, so this shows 'what the combination delivered, not the effect of each part'. The proofs can be rebuilt; no outside expert has judged the results blind.
+- **Observed Outcome / Receipts:** AFTD worked on open maths problems for 73 days (4 October to 15 December 2026). While the agent's own notes judged progress, they said 'moved' in 43 of 113 sessions, 41 of them in campaigns that never reached their goal. Those first fifteen campaigns took 123 sessions and 413 hours; one reached its goal later, after it was picked again under the new rules. Of 25 goals picked from 28 November to 15 December, with Lean as the judge, 14 were settled (11 proved, 3 refuted). All 25 together took 85 sessions and 327 hours. One of the proved goals turned out to be known already. A newer model came on 12 December: 6 of the 9 goals picked from then on were settled, against 8 of the 16 before. The model, the type of goal and who chose the goals changed too, so this shows 'what the combination delivered, not the effect of each part'. The proofs can be rebuilt, but whether a statement says what its source means is 'checked, not proved'. No outside expert has judged the results blind.
 - **Worth knowing:** For code, the same rule would be: write the bottleneck as a failing test, freeze it, let a separate runner decide, and stop after two misses. We found nobody who has published a result for that version, so treat it as an untested idea.
 - **Primary Links:** [receipt 1](https://arxiv.org/html/2612.25922v1) · [receipt 2](https://github.com/rainwangphy/aftd) · [receipt 3](https://raw.githubusercontent.com/rainwangphy/aftd/master/scripts/codex_deep.md)
 
@@ -1467,7 +1467,7 @@ Never change a bar to fit a result.
 - **Ambition:** `frontier` · **Runtimes:** `Codex`, `Claude Code` · **Discovery Channels:** `papers`
 
 ```text
-[Reconstructed from the paper and the authors' slides. Step 10 is ours]
+[Reconstructed from the paper and the authors' slides, first version, July 2026. The second sentence of step 9 and step 10 are ours]
 
 1. A lead agent plans, assigns and writes reports. It does no maths and has no tool to submit a fact.
 2. Run 3 to 9 workers. Each owns one claim at a time. Split them about evenly between two effort levels ("high" and "xhigh" in their runs), to get breadth.
@@ -1477,12 +1477,12 @@ Never change a bar to fit a result.
 6. If a fact turns out wrong, remove it and everything built on it.
 7. Progress reports may not give a percentage or say "almost done".
 8. Ask the most expensive model for strategy at most once an hour.
-9. Stop only when the target statement, or its refutation, is an accepted fact. Compare it word by word with the request, because an easier version can look like success. Then send the finished paper through the verifier too.
+9. Stop only when the target statement, or its refutation, is an accepted fact. [Ours] Compare it word by word with the request, because an easier version can look like success. Then send the finished paper through the verifier too.
 10. [Ours] Ask for a time and money limit before you start. If it runs out first, stop anyway. Say that the target is not proved, and hand over the accepted facts and the open gaps.
 ```
 
 - **Verifier / Stop Signal:** A verifier with no memory for every claim, a removal rule, a stop tied to the exact target statement, and people who check the final paper.
-- **Observed Outcome / Receipts:** Six research problems in geometry, singularity theory and combinatorics, all with people in the loop. Largest run: seven workers, about five days, 3,157 accepted facts, of which 664 support the final theorem. It first said it was finished after proving an easier version; people noticed and sent it back. On one problem, an older single loop with the same worker and verifier models failed three times out of three, but Danus also had a lead agent and advice from GPT-5.5-pro, and compute was not matched. In an August 2026 preprint, a newer Danus working alone wrote a disproof of the Yau-Tian-Donaldson conjecture in 5 hours 29 minutes. Six other AI systems, Codex and Claude Code among them, gave no valid answer. The authors ran that comparison themselves, after AI systems and a person had already found the counterexample together. The verifier is a language model, and no error rate is given.
+- **Observed Outcome / Receipts:** Six research problems in geometry, singularity theory and combinatorics, all with people in the loop, though on one of them people gave no maths help. Largest run: seven workers, about five days, 3,157 accepted facts, of which 664 support the final theorem. It first said it was finished after proving an easier version; people noticed and sent it back. People also found errors that had passed the verifier: on one problem a wrong definition from a cited paper (23 facts removed), and in the largest run one lemma without a valid argument, though the lemma is true. On one problem, an older single loop with the same worker and verifier models failed three times out of three, but Danus also had a lead agent and advice from GPT-5.5-pro, and compute was not matched. In an August 2026 preprint, a newer Danus working alone wrote a disproof of the Yau-Tian-Donaldson conjecture (the general form; the version for Fano varieties is not affected) in 5 hours 29 minutes. That newer version dropped steps 1 and 8 above: its lead agent does the maths itself and asks no outside model for strategy. Six other AI systems, Codex and Claude Code among them, gave no valid answer. The authors ran that comparison themselves, after AI systems and a person had already found the counterexample together. The verifier is a language model. The authors say they saw only a handful of verifier errors, and no error rate is given.
 - **Primary Links:** [receipt 1](https://arxiv.org/html/2607.06447) · [receipt 2](https://arxiv.org/abs/2608.19301) · [receipt 3](https://github.com/frenzymath/Danus) · [receipt 4](https://srliu.com/math_papers/cursor_talk_danus.pdf)
 
 ---
