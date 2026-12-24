@@ -115,6 +115,7 @@ Execution:
 
 - **Verifier / Stop Signal:** Typecheck, lint, knip, no new test failures against main, a second review of risky cuts, and before and after timings on one machine.
 - **Observed Outcome / Receipts:** Run twice on pingdotgg/t3code, both merged. In October 2026, PR 22557 was up in under two hours. It cut 11,081 of 25,928 tests, and summed test time fell 59%. By December the suite had 38,122 tests. PR 49319 then cut about 20,900, and local wall time fell 46%. Reviews put back 87 tests that were the only guard for something: 78 from two review passes and 9 from a check of past CI failures.
+- **Worth knowing:** Before you paste: step 2 looks again only at cuts in security, auth, migration and data loss. For every other cut, the last check is typecheck, lint and a faster test run, and almost any deletion passes that. Add this line: "In a copy, break the code behind 20 deleted tests picked at random, one at a time. Leave out copy and styling tests. If nothing else fails, typecheck included, put the test back. Tell me how many of the 20 you put back."
 - **Primary Links:** [receipt 1](https://github.com/pingdotgg/t3code/pull/22557) · [receipt 2](https://github.com/pingdotgg/t3code/pull/49319) · [receipt 3](https://www.youtube.com/watch?v=DkNUoPbqdQ4) · [receipt 4](https://viewrankai.com/tools/youtube-transcript/DkNUoPbqdQ4)
 
 ---
@@ -531,6 +532,7 @@ THE TEST
 
 - **Verifier / Stop Signal:** Planted expired rules with known right answers, plus one valid control rule that must survive every run.
 - **Observed Outcome / Receipts:** Expired rules were obeyed 0 of 12 times as old notes, 7 of 12 times in CLAUDE.md, and 0 of 12 times once dated with the paragraph added. The valid rule was kept 12 of 12 times. Each count is 4 expired rules across 3 sessions. The author says one rule was not clean; without it the middle count is 4 of 9. The author calls the sample small: 18 sessions in all, including other variants, in one vault.
+- **Worth knowing:** Before you paste: step 5 moves rules out of your real CLAUDE.md before you have seen the report, and the test jobs run in a copy that may still be able to push. Add this line: "Remove the git remote and the keys from the copy, and change my real CLAUDE.md only after I say yes."
 - **Primary Links:** [receipt 1](https://x.com/Nazik2053/status/2135318403292319947)
 
 ---

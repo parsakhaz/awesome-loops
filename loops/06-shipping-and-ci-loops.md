@@ -151,6 +151,7 @@ Audit all unstructured agent-facing text in this repo (AGENTS.md, skills, cursor
 
 - **Verifier / Stop Signal:** `gh pr checks` reports all required checks passing.
 - **Observed Outcome / Receipts:** Recipe only. No run or result is published.
+- **Worth knowing:** Before you paste: nothing here stops the agent from getting green by changing the tests, and a project with no checks has nothing to fail. Add this line: "Do not skip, delete or loosen a test or a CI file, and if there are no checks, say so and stop."
 - **Primary Links:** [receipt 1](https://loops.elorm.xyz/loops/ship-pr-until-green)
 
 ---
@@ -1113,6 +1114,7 @@ Force every parallel swarm thread to vet its proposed diff with Neon (or a separ
 
 - **Verifier / Stop Signal:** Cross-source corroboration (error trace + session replay user-blocking proof) + isolated cloud sandbox CI/branch-protection checks + mandatory human merge gate optimizing for signal-to-noise rather than raw PR volume.
 - **Observed Outcome / Receipts:** PostHog had merged more than 6,500 pull requests in October 2026 by the 28th. It says 11% of them were opened by this loop on its own, after a scout found something. PostHog sells this product.
+- **Worth knowing:** Before you paste: this describes a service that runs without an end, reads customers' tickets and recordings, and drops what is not a code problem. Add this line: "Do one pass over the last 7 days, set up no schedule, list what you dropped, and put no customer details in a pull request."
 - **Primary Links:** [receipt 1](https://posthog.com/self-driving) · [receipt 2](https://posthog.com/blog/self-driving-ci) · [receipt 3](https://www.youtube.com/watch?v=bQp756z71R0)
 
 ---
@@ -1375,7 +1377,7 @@ also do one for dead code removal
 6. Run the old good tasks that use the same file. Refuse the edit if one gets worse.
 7. An engineer reviews the edit with its evidence. CI blocks the merge if a score drops.
 8. Watch the next real tasks of the same kind. Close the problem only when they go well. New problems become new test tasks.
-9. The agent that edits the skills never sees the judge's prompt or its scoring rules. [Ours] You have read them in step 2, so only judge. Give each miss with its evidence to a fresh agent that does the edit, and do not show it step 2.
+9. The agent that edits the skills never sees the judge's prompt or its scoring rules. [Ours] You have read them in step 2, so do not edit a skill yourself. Give each miss, its evidence, its cause and step 4 to a fresh agent that does the edit, but do not show it the points or step 2.
 ```
 
 - **Verifier / Stop Signal:** A judge model that reads the logs, with scoring rules the skill editor never sees, and a CI check on old tasks. Three experts agreed with the judge on 98.3% of 120 live tasks.

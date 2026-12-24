@@ -4,7 +4,7 @@
 
 **A curated, receipt-backed, self-updating directory of ambitious, kick-off-and-walk-away AI loops.** Spanning Gemini 4 Neon `/goal` swarms, Claude Code `/goal`, `/loop`, `/schedule`, and Cloud Routines, Codex `/goal`, Ralph loops, Karpathy autoresearch, "delusional" mega-prompts, and production harnesses from Anthropic, OpenAI, Stripe, Cursor, Ramp, Spotify, Shopify, Cloudflare, StrongDM, and T3.
 
-A loop keeps an agent working until a check passes or a limit stops it. New here? Read the [checklist before you walk away](patterns/anatomy-of-a-loop.md#pre-flight-checklist-before-you-walk-away), then try [one of these five](#start-here-5-loops-worth-trying-first).
+A loop keeps an agent working until a check passes or a limit stops it. New here? Read [One Minute Before You Paste](patterns/anatomy-of-a-loop.md#one-minute-before-you-paste) and the [checklist before you walk away](patterns/anatomy-of-a-loop.md#pre-flight-checklist-before-you-walk-away), then try [one of these five](#start-here-5-loops-worth-trying-first).
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 [![Interactive Site](https://img.shields.io/badge/Interactive_Directory-GitHub_Pages-4ee1b3?style=flat-square)](https://parsakhaz.github.io/awesome-loops/)

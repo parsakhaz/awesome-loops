@@ -736,6 +736,7 @@ INVARIANT ("This has to stay React"): An app must not notice it runs on this bra
 
 - **Verifier / Stop Signal:** React's own test suite, random apps and random pages compared step by step with React today, and all heavy runs sent through one queue so that timings are not disturbed.
 - **Observed Outcome / Receipts:** As of December 23, 2026: 145 open React issues fixed. Opening a page while someone types takes 0.97 s instead of 5.9 s, and 10,000 rows need about 40% less memory after an update. Of 122 timings in Chrome, 65 are faster and 9 slower; long lists in Firefox are up to 45% slower. The bundle did not shrink: about the same size with `createRoot`, 9% larger with `hydrateRoot`. Of the last 4,000 random apps and pages, two differed from React today without being meant to. Written by Claude Opus 5.6 and directed by the author, apart from a few outside commits. Not part of React: the upstream pull request is still open.
+- **Worth knowing:** Before you paste: "as small and as fast as possible" has no end, and the commands come from the author's own branch of React. Add this line: "Work in a copy of github.com/sebmck/react, branch sebmck/one-update-path, and stop after 3 kept changes or 5 hours."
 - **Primary Links:** [receipt 1](https://github.com/sebmck/react/blob/sebmck/one-update-path/BRANCH.md) · [receipt 2](https://github.com/sebmck/react/blob/sebmck/one-update-path/BRANCH_PERFORMANCE.md) · [receipt 3](https://github.com/react/react/pull/38863)
 
 ---
@@ -889,7 +890,7 @@ THE LEDGER
 
 THE HONEST TEST
 - Freeze the code. Draw new problems by the hash of their names. Report the result with and without the case that flatters you most.
-- [Ours] Ask for a time and money limit before you start. When it is spent, run this test once, hand over the score, the ledger and the gaps that are left, and stop.
+- [Ours] Ask for a time and money limit before you start, and keep enough of it for this test. When the rest is spent, run the test once, hand over the score, the ledger and the gaps that are left, and stop.
 ```
 
 - **Verifier / Stop Signal:** A separate checker that shares no code with the solver, and a held-out sample drawn by hash after the freeze.

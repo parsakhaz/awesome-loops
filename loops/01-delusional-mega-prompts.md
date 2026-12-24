@@ -128,6 +128,7 @@ Full playbook & 6.5h forensic receipt table: meta/faithful-game-recreation-loop.
 
 - **Verifier / Stop Signal:** Physical feel oracles (foot slide m/s, 4,437-frame bit-exact movement parity, 217k-pose camera/reticle sweeps), headless DSP audio checks (< -0.8 dBTP, <0.5 dB L/R bias, directional pan delta), p95/p99 + heap + synthetic-load adaptive recovery benchmarks, 2,000-match AI & 208-spawn walk-clearance simulations, scripted real-input playthroughs, cross-engine + WebGL-loss + 230-viewport matrix, and two-browser WebRTC→relay failover duels.
 - **Observed Outcome / Receipts:** From one 6.5-hour unattended Codex run that improved an existing game (1,856 commands, 226 iterations, 49 commits). Foot slide fell from 3.08 to 0.55 m/s, floor clips after an elimination from 2,234 to 0, retained memory from 35.9 to 8.1 MiB, and blocked spawns from 38 to 0. The start-from-a-title mode and the hour of footage study were added after that run and have no published run yet. Self-reported by this repo's maintainer; the run logs are not public.
+- **Worth knowing:** Before you paste: Phase 1 repeats "UNTIL INDISTINGUISHABLE FROM NATIVE", and no time limit is given. Add this line: "Spend at most 2 hours on Phase 1. Stop after 6 hours in all, and list what still fails and which phases you did not reach."
 - **Primary Links:** [receipt 1](https://github.com/parsakhaz/awesome-loops/blob/main/meta/faithful-game-recreation-loop.md) · [receipt 2](https://crossfall-spillway.parsakhaz.chatgpt.site/)
 
 ---

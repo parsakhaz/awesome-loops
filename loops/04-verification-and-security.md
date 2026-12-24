@@ -990,6 +990,7 @@ RULES
 
 - **Verifier / Stop Signal:** Exact agreement with the original engine, a harness self-test on planted differences, a two-run reproduction gate before any issue is filed, and a merge gate that fails on untriaged or flaky results.
 - **Observed Outcome / Receipts:** First, 5,939,879 matching results across all 622 sqllogictest files found no bug. Then 129 planted bugs showed where the tests were blind: 112 caught, 16 survived, 1 partly tried, which led to 79 new scenarios. The largest fuzz run covered 191,944 cases and 8,046,343 statements in 35 minutes on nine runners. By December 24, 2026, four variant hunts (read a past bug, then look for the same mistake elsewhere) had filed 75 issues against the engine.
+- **Worth knowing:** Before you paste: this lets the agent merge its own pull requests and lets a workflow file issues, and no step asks a person. It does not say where the planted bugs go. Add this line: "Plant bugs only on a branch that is never merged. Merge nothing and file nothing until I say yes."
 - **Primary Links:** [receipt 1](https://github.com/timur-shaikhulin/ox-sqlite-qa/blob/main/coverage.md) · [receipt 2](https://github.com/timur-shaikhulin/ox-sqlite-qa/blob/main/.agents/skills/ox-sqlite-qa/references/checks/variant-hunt.md)
 
 ---
@@ -1176,7 +1177,7 @@ Each night, take yesterday's riskiest changes.
 - **Ambition:** `delusional` · **Runtimes:** `Claude Code`, `Multi-Agent Swarm` · **Discovery Channels:** `github-dork`
 
 ```text
-[Reconstructed from the project's rules and pull requests, in our words. The last sentence of step 6 is ours]
+[Reconstructed from the project's rules and pull requests, in our words. The last sentence of step 6 and the person in the stop line are ours]
 
 Goal: every rule of <STANDARD> has a verdict with evidence. The number of rows without one is the only progress number.
 
@@ -1188,7 +1189,7 @@ Goal: every rule of <STANDARD> has a verdict with evidence. The number of rows w
 6. REPORT per wave: rows, closed, tokens, wall time, and the share the refuter overturned. [Ours] Also count the rows closed as argued and the rows closed as not supported.
 7. Another program agreeing with yours is a hint, never proof.
 
-Stop when no row is open. Then run a second, independent check of the closed rows and publish what it finds.
+Stop when no row is open. Then run a second, independent check of the closed rows and hand a person what it finds, ready to publish.
 ```
 
 - **Verifier / Stop Signal:** Citations checked by a script, a separate refuter whose hit rate is printed, and a second check after every row is closed.

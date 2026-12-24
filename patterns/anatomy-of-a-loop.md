@@ -110,6 +110,20 @@ All short coding tasks, not overnight runs.
 
 ---
 
+## One Minute Before You Paste
+
+Look at the prompt and answer five questions. If an answer is no, add the words, with your own numbers.
+
+1. **Does it say when to stop?** (No for 19 of 65.) Add: "Stop after 3 hours or 10 rounds, whichever comes first. Then list what is done and what is not."
+2. **Does it ask you before anything that is hard to undo?** (No for 16.) Add: "Before you merge, publish, buy, write to people, change a live system or wipe my files, stop and wait for my yes."
+3. **Is the final check out of the agent's hands?** (No for 16.) Add: "Never change the tests, the scoring or the expected answers. Let a fresh agent that saw none of your work do the final check."
+4. **Would the check fail if the work were wrong or half done?** (No for 8.) Add: "First break a copy on purpose. If the check still passes, stop and tell me."
+5. **Does it say what must be ready first, such as a test server, a scoring script or a second AI model?** (No for 8.) Add: "If something you need is missing, stop and ask me. Do not build a replacement."
+
+**How we know:** on December 24, 2026, AI readers asked about 65 of our prompts: if somebody pastes this and leaves, what goes wrong? 22 were fine, 34 needed an added line, and 9 needed a person. Some had several holes. Questions 3 and 4 are both about the check: together 23 prompts. 49 were new and now have their added lines. The other 16 are ones we send newcomers to, so they are no fair sample of our older prompts. Nine of them now carry a warning in their note. The readers only read: nothing was run, our words are not tested, and nobody measured how often such a hole does harm in real life.
+
+---
+
 ## Pre-Flight Checklist Before You Walk Away
 
 - [ ] **Machine-checkable exit condition**: Can a script, test, compiler or profiler prove "done" with exit code 0? If only an AI judge can tell, do not trust one ask.

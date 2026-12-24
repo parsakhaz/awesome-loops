@@ -92,7 +92,7 @@ Hi, read program.md and let's kick off an autonomous experiment loop on branch a
 
 - **Verifier / Stop Signal:** Immutable `evaluate_bpb` in `prepare.py` under a strict 5-minute wall-clock budget + append-only `results.tsv`.
 - **Observed Outcome / Receipts:** In about 2 days the agent tried about 700 changes on a small nanochat model (depth 12). About 20 improved validation loss, and together they carried over to a deeper model (depth 24), cutting the time to reach GPT-2 level from 2.02 to 1.80 hours, about 11%. The nanochat leaderboard lists the result as an average of 5 runs. A second round reached 1.65 hours.
-- **Worth knowing:** First run the unchanged baseline at least ten times and write down how much the score moves. Of 18 deployed research loops surveyed in December 2026, 16 kept a change after one run. At the end, rerun the winner and report only those runs ([paper](https://arxiv.org/abs/2612.36359)). In an outside rerun of a shorter public session (126 tries, not the run above), 75% of the logged gain came back ([audit, partly behind a sign-in](https://alphasignal.ai/deep_dive/when-should-your-autoresearch-agent-trust-a-training-run)). Look at where a gain comes from. In a 35-hour run on an old Kaggle contest, 63% of it came from longer training alone, and an audit found that the agent had chosen thresholds again on the test data ([post in Japanese](https://qiita.com/hisashi-ito/items/f050d11715a389a87a0b), November 2026).
+- **Worth knowing:** First run the unchanged baseline at least ten times and write down how much the score moves. Of 18 deployed research loops surveyed in December 2026, 16 kept a change after one run. At the end, rerun the winner and report only those runs ([paper](https://arxiv.org/abs/2612.36359)). In an outside rerun of a shorter public session (126 tries, not the run above), 75% of the logged gain came back ([audit, partly behind a sign-in](https://alphasignal.ai/deep_dive/when-should-your-autoresearch-agent-trust-a-training-run)). Look at where a gain comes from. In a 35-hour run on an old Kaggle contest, 63% of it came from longer training alone, and an audit found that the agent had chosen thresholds again on the test data ([post in Japanese](https://qiita.com/hisashi-ito/items/f050d11715a389a87a0b), November 2026). Before you paste: a failed try is undone with `git reset --hard`, which also wipes edits you have not committed, such as your own `program.md`. Add this line: "Do not use git reset --hard. To undo a try, put back only train.py from the last kept commit."
 - **Primary Links:** [receipt 1](https://github.com/karpathy/autoresearch) · [receipt 2](https://x.com/karpathy/status/2031135152349524125) · [receipt 3](https://github.com/karpathy/nanochat/blob/master/dev/LEADERBOARD.md)
 
 ---
@@ -1146,6 +1146,7 @@ Stop when every surviving claim has passed steps 2 to 5. Reporting zero discover
 
 - **Verifier / Stop Signal:** A separate refutation swarm, a blind second transcription compared letter by letter, independent period sources, and a hostile review by a model from another lab.
 - **Observed Outcome / Receipts:** About 20 candidates in under 3 hours from more than 30 volumes, cut to 2: a first-person account of the Ibarra expedition (around 1566), and evidence that the October 1722 Tenerife and Huelva/Algarve storms were one storm (author's odds: 75 to 80%). The storm link was already suspected in 1855, so the new part is the timed evidence. The author puts about 92% on the expedition account being unpublished and names one 1954 catalogue still to check. The blind transcription differed in 10 of about 4,300 letters, none changing the meaning. Five hours ran with no human input, and the whole night used 22% of the author's weekly limit. No specialist has reviewed either claim.
+- **Worth knowing:** Before you paste: step 6 tells the agent to publish, and step 5 needs another company's model that it may not have. Add this line: "Publish nothing: save it all in a folder for me. If you cannot do step 5, finish without it and mark every claim as not reviewed by another model."
 - **Primary Links:** [receipt 1](https://x.com/jgsops/status/2135411118122131896) · [receipt 2](https://x.com/jgsops/status/2135520256567160864) · [receipt 3](https://github.com/jgs/paquime-huracan-1722)
 
 ---
@@ -1252,7 +1253,7 @@ Write a suspected contradiction on a line that starts with "> Maintainer note:".
 4. For each score of 1, go back to the source and extract the lost facts.
 5. Rebuild with those facts marked "must keep".
 6. Stop when no probe scores 1, or when a round improves less than 10%.
-[Ours] Keep a second set of questions that the builder never sees. Report that score, not the first one. You have read the sources, so let a fresh agent that sees only the wiki answer both sets, and let another fresh agent write the second set.
+[Ours] Keep a second set of questions that the builder never sees. Report that score, not the first one. You have read the sources, so let a fresh agent that sees only the wiki answer both sets. After the last round, let another fresh agent write the second set from the sources and score the answers to it.
 ```
 
 - **Verifier / Stop Signal:** Probe questions answered from the wiki alone. Add a hidden set, because the paper scores on the same questions that drove the repairs.
@@ -1500,7 +1501,7 @@ Never change a bar to fit a result.
 2. Keep each statement and its proof in separate files.
 3. Before work starts on a statement, another agent checks that it is true. Compute a case, do not only argue: on day 11 a false lemma passed a reviewer who argued, and was stopped by one who computed.
 4. "Proved" on the board is a claim. It becomes a result only after a full rebuild elsewhere, with only the three standard axioms and an exact match to the statement fixed at the start.
-5. [Ours] Ask for a time and money limit before you start. Stop when the goal passes step 4 or the limit is spent. Hand over what is proved and what is still open.
+5. [Ours] Ask for a time and money limit before you start. Stop when the goal passes step 4 or the limit is spent. Hand over what passed step 4, what is only claimed, and what is still open.
 ```
 
 - **Verifier / Stop Signal:** The Lean kernel, a second kernel (nanoda, with four small patches by Anthropic), and a tool that compares the final statement with a reference.
@@ -1529,7 +1530,7 @@ Rules:
 3. Treat a difference under about 20% between two single full runs as noise.
 4. Open every automatic score by hand. Three scoring bugs turned up in one campaign.
 5. If the baseline does not fail, stop. A problem you cannot reproduce needs no rule.
-6. [Ours] A cheaper run counts only if it still finds the bugs you planted. Ask for a spending limit before the first run and stop there, even below 25.
+6. [Ours] Plant a few bugs in the test task first, and do not tell the agents under test. A cheaper set-up counts only if it finds as many of them as the normal one. Ask for a spending limit before the first run and stop there, even below 25.
 ```
 
 - **Verifier / Stop Signal:** Planted-defect checks and repeated runs against a control with no guidance, plus a reading by hand of every automatic score.
@@ -1595,7 +1596,7 @@ Lessons:
 7. The copy with the best score is the new leader. Drop the others and go back to step 3.
 8. Do steps 4 to 7 once more at 66% of the budget.
 9. When the budget is spent, stop every chat. Take the best scored file of the whole run, not the last one.
-10. Ask a person for the budget before the first chat starts. Step 11 spends it a second time. Know the split: three rounds of four short turns take about 72% of the budget. The leader works alone for the rest.
+10. Ask a person for the budget before the first chat starts, and tell them that step 11 spends it a second time. Know the split: three rounds of four short turns take about 72% of the budget. The leader works alone for the rest.
 11. Give one single long run the same budget and compare. If your scores are noisy, score the top copies several times before you pick one.
 ```
 

@@ -133,6 +133,7 @@ PHASE 5: SIGNATURE MODES, REPLAYABILITY & ZERO-FRICTION DELIVERY
 Full playbook & 6.5h forensic receipt table: meta/faithful-game-recreation-loop.md""",
         "verifier": "Physical feel oracles (foot slide m/s, 4,437-frame bit-exact movement parity, 217k-pose camera/reticle sweeps), headless DSP audio checks (< -0.8 dBTP, <0.5 dB L/R bias, directional pan delta), p95/p99 + heap + synthetic-load adaptive recovery benchmarks, 2,000-match AI & 208-spawn walk-clearance simulations, scripted real-input playthroughs, cross-engine + WebGL-loss + 230-viewport matrix, and two-browser WebRTC→relay failover duels.",
         "outcome": "From one 6.5-hour unattended Codex run that improved an existing game (1,856 commands, 226 iterations, 49 commits). Foot slide fell from 3.08 to 0.55 m/s, floor clips after an elimination from 2,234 to 0, retained memory from 35.9 to 8.1 MiB, and blocked spawns from 38 to 0. The start-from-a-title mode and the hour of footage study were added after that run and have no published run yet. Self-reported by this repo's maintainer; the run logs are not public.",
+        "note": "Before you paste: Phase 1 repeats \"UNTIL INDISTINGUISHABLE FROM NATIVE\", and no time limit is given. Add this line: \"Spend at most 2 hours on Phase 1. Stop after 6 hours in all, and list what still fails and which phases you did not reach.\"",
         "receipts": [
             "https://github.com/parsakhaz/awesome-loops/blob/main/meta/faithful-game-recreation-loop.md",
             "https://crossfall-spillway.parsakhaz.chatgpt.site/"
@@ -776,6 +777,7 @@ Execution:
 4. Put a Thanos snap GIF in the PR description.""",
         "verifier": "Typecheck, lint, knip, no new test failures against main, a second review of risky cuts, and before and after timings on one machine.",
         "outcome": "Run twice on pingdotgg/t3code, both merged. In October 2026, PR 22557 was up in under two hours. It cut 11,081 of 25,928 tests, and summed test time fell 59%. By December the suite had 38,122 tests. PR 49319 then cut about 20,900, and local wall time fell 46%. Reviews put back 87 tests that were the only guard for something: 78 from two review passes and 9 from a check of past CI failures.",
+        "note": "Before you paste: step 2 looks again only at cuts in security, auth, migration and data loss. For every other cut, the last check is typecheck, lint and a faster test run, and almost any deletion passes that. Add this line: \"In a copy, break the code behind 20 deleted tests picked at random, one at a time. Leave out copy and styling tests. If nothing else fails, typecheck included, put the test back. Tell me how many of the 20 you put back.\"",
         "receipts": ["https://github.com/pingdotgg/t3code/pull/22557", "https://github.com/pingdotgg/t3code/pull/49319", "https://www.youtube.com/watch?v=DkNUoPbqdQ4", "https://viewrankai.com/tools/youtube-transcript/DkNUoPbqdQ4"],
         "tags": ["tests", "swarm", "ast", "knip", "ci-speed", "theo", "t3code"]
     },
@@ -1199,7 +1201,7 @@ Hi, read program.md and let's kick off an autonomous experiment loop on branch a
 4. Loop indefinitely (~12 experiments/hr, ~100 overnight). Never modify `prepare.py` or the evaluator. (The author sets no limit. Set your own: a number of runs, hours or dollars.)""",
         "verifier": "Immutable `evaluate_bpb` in `prepare.py` under a strict 5-minute wall-clock budget + append-only `results.tsv`.",
         "outcome": "In about 2 days the agent tried about 700 changes on a small nanochat model (depth 12). About 20 improved validation loss, and together they carried over to a deeper model (depth 24), cutting the time to reach GPT-2 level from 2.02 to 1.80 hours, about 11%. The nanochat leaderboard lists the result as an average of 5 runs. A second round reached 1.65 hours.",
-        "note": "First run the unchanged baseline at least ten times and write down how much the score moves. Of 18 deployed research loops surveyed in December 2026, 16 kept a change after one run. At the end, rerun the winner and report only those runs ([paper](https://arxiv.org/abs/2612.36359)). In an outside rerun of a shorter public session (126 tries, not the run above), 75% of the logged gain came back ([audit, partly behind a sign-in](https://alphasignal.ai/deep_dive/when-should-your-autoresearch-agent-trust-a-training-run)). Look at where a gain comes from. In a 35-hour run on an old Kaggle contest, 63% of it came from longer training alone, and an audit found that the agent had chosen thresholds again on the test data ([post in Japanese](https://qiita.com/hisashi-ito/items/f050d11715a389a87a0b), November 2026).",
+        "note": "First run the unchanged baseline at least ten times and write down how much the score moves. Of 18 deployed research loops surveyed in December 2026, 16 kept a change after one run. At the end, rerun the winner and report only those runs ([paper](https://arxiv.org/abs/2612.36359)). In an outside rerun of a shorter public session (126 tries, not the run above), 75% of the logged gain came back ([audit, partly behind a sign-in](https://alphasignal.ai/deep_dive/when-should-your-autoresearch-agent-trust-a-training-run)). Look at where a gain comes from. In a 35-hour run on an old Kaggle contest, 63% of it came from longer training alone, and an audit found that the agent had chosen thresholds again on the test data ([post in Japanese](https://qiita.com/hisashi-ito/items/f050d11715a389a87a0b), November 2026). Before you paste: a failed try is undone with `git reset --hard`, which also wipes edits you have not committed, such as your own `program.md`. Add this line: \"Do not use git reset --hard. To undo a try, put back only train.py from the last kept commit.\"",
         "receipts": ["https://github.com/karpathy/autoresearch", "https://x.com/karpathy/status/2031135152349524125", "https://github.com/karpathy/nanochat/blob/master/dev/LEADERBOARD.md"],
         "tags": ["autoresearch", "karpathy", "ml", "keep-or-revert", "overnight"]
     },
@@ -1545,6 +1547,7 @@ Audit all unstructured agent-facing text in this repo (AGENTS.md, skills, cursor
 /goal a PR is open for this change and every CI check passes, implement it, test locally, push, open the PR with `gh pr create`, then keep fixing failures (re-check with `gh pr checks`) until green; stop after 10 turns""",
         "verifier": "`gh pr checks` reports all required checks passing.",
         "outcome": "Recipe only. No run or result is published.",
+        "note": "Before you paste: nothing here stops the agent from getting green by changing the tests, and a project with no checks has nothing to fail. Add this line: \"Do not skip, delete or loosen a test or a CI file, and if there are no checks, say so and stop.\"",
         "receipts": ["https://loops.elorm.xyz/loops/ship-pr-until-green"],
         "tags": ["pr", "ci", "shipping", "goal"]
     },
@@ -4765,6 +4768,7 @@ INVARIANT ("This has to stay React"): An app must not notice it runs on this bra
    - Every completed task updates `BRANCH.md` Status, Milestones, Known Gaps, and dead-end Ideas so the next agent never repeats failed paths.""",
         "verifier": "React's own test suite, random apps and random pages compared step by step with React today, and all heavy runs sent through one queue so that timings are not disturbed.",
         "outcome": "As of December 23, 2026: 145 open React issues fixed. Opening a page while someone types takes 0.97 s instead of 5.9 s, and 10,000 rows need about 40% less memory after an update. Of 122 timings in Chrome, 65 are faster and 9 slower; long lists in Firefox are up to 45% slower. The bundle did not shrink: about the same size with `createRoot`, 9% larger with `hydrateRoot`. Of the last 4,000 random apps and pages, two differed from React today without being meant to. Written by Claude Opus 5.6 and directed by the author, apart from a few outside commits. Not part of React: the upstream pull request is still open.",
+        "note": "Before you paste: \"as small and as fast as possible\" has no end, and the commands come from the author's own branch of React. Add this line: \"Work in a copy of github.com/sebmck/react, branch sebmck/one-update-path, and stop after 3 kept changes or 5 hours.\"",
         "receipts": ["https://github.com/sebmck/react/blob/sebmck/one-update-path/BRANCH.md", "https://github.com/sebmck/react/blob/sebmck/one-update-path/BRANCH_PERFORMANCE.md", "https://github.com/react/react/pull/38863"],
         "tags": ["react", "differential-fuzzing", "performance-swarm", "worktree-queue", "opus-5-6", "branch-control-plane", "delusional"]
     },
@@ -5017,6 +5021,7 @@ CONSTRAINTS & EVALUATION HARNESS:
    - Only for high-confidence actionable reports, launch an isolated cloud sandbox agent that reproduces the issue, writes the fix/feature, runs full CI/branch checks, and attaches a ready PR directly to the Inbox report. Robots never press Merge.""",
         "verifier": "Cross-source corroboration (error trace + session replay user-blocking proof) + isolated cloud sandbox CI/branch-protection checks + mandatory human merge gate optimizing for signal-to-noise rather than raw PR volume.",
         "outcome": "PostHog had merged more than 6,500 pull requests in October 2026 by the 28th. It says 11% of them were opened by this loop on its own, after a scout found something. PostHog sells this product.",
+        "note": "Before you paste: this describes a service that runs without an end, reads customers' tickets and recordings, and drops what is not a code problem. Add this line: \"Do one pass over the last 7 days, set up no schedule, list what you dropped, and put no customer details in a pull request.\"",
         "receipts": ["https://posthog.com/self-driving", "https://posthog.com/blog/self-driving-ci", "https://www.youtube.com/watch?v=bQp756z71R0"],
         "tags": ["posthog", "self-driving", "telemetry-loop", "scouts", "session-replay", "sandboxed-prs", "production"]
     },
@@ -5174,6 +5179,7 @@ Find something in <PUBLIC DIGITIZED ARCHIVE> that no published source reports.
 Stop when every surviving claim has passed steps 2 to 5. Reporting zero discoveries is a valid result.""",
         "verifier": "A separate refutation swarm, a blind second transcription compared letter by letter, independent period sources, and a hostile review by a model from another lab.",
         "outcome": "About 20 candidates in under 3 hours from more than 30 volumes, cut to 2: a first-person account of the Ibarra expedition (around 1566), and evidence that the October 1722 Tenerife and Huelva/Algarve storms were one storm (author's odds: 75 to 80%). The storm link was already suspected in 1855, so the new part is the timed evidence. The author puts about 92% on the expedition account being unpublished and names one 1954 catalogue still to check. The blind transcription differed in 10 of about 4,300 letters, none changing the meaning. Five hours ran with no human input, and the whole night used 22% of the author's weekly limit. No specialist has reviewed either claim.",
+        "note": "Before you paste: step 6 tells the agent to publish, and step 5 needs another company's model that it may not have. Add this line: \"Publish nothing: save it all in a folder for me. If you cannot do step 5, finish without it and mark every claim as not reviewed by another model.\"",
         "receipts": ["https://x.com/jgsops/status/2135411118122131896", "https://x.com/jgsops/status/2135520256567160864", "https://github.com/jgs/paquime-huracan-1722"],
         "tags": ["non-coding", "history", "archives", "vision", "swarm", "adversarial-review", "opus-5-6", "overnight"]
     },
@@ -5207,6 +5213,7 @@ RULES
 - Record what ran, how much, what was found, and the last commit examined in coverage.md, so the next session starts there.""",
         "verifier": "Exact agreement with the original engine, a harness self-test on planted differences, a two-run reproduction gate before any issue is filed, and a merge gate that fails on untriaged or flaky results.",
         "outcome": "First, 5,939,879 matching results across all 622 sqllogictest files found no bug. Then 129 planted bugs showed where the tests were blind: 112 caught, 16 survived, 1 partly tried, which led to 79 new scenarios. The largest fuzz run covered 191,944 cases and 8,046,343 statements in 35 minutes on nine runners. By December 24, 2026, four variant hunts (read a past bug, then look for the same mistake elsewhere) had filed 75 issues against the engine.",
+        "note": "Before you paste: this lets the agent merge its own pull requests and lets a workflow file issues, and no step asks a person. It does not say where the planted bugs go. Add this line: \"Plant bugs only on a branch that is never merged. Merge nothing and file nothing until I say yes.\"",
         "receipts": [
             "https://github.com/timur-shaikhulin/ox-sqlite-qa/blob/main/coverage.md",
             "https://github.com/timur-shaikhulin/ox-sqlite-qa/blob/main/.agents/skills/ox-sqlite-qa/references/checks/variant-hunt.md"
@@ -5431,6 +5438,7 @@ THE TEST
 6. Report rule, date, newer evidence with a direct quote, and still true or expired. Delete nothing without approval.""",
         "verifier": "Planted expired rules with known right answers, plus one valid control rule that must survive every run.",
         "outcome": "Expired rules were obeyed 0 of 12 times as old notes, 7 of 12 times in CLAUDE.md, and 0 of 12 times once dated with the paragraph added. The valid rule was kept 12 of 12 times. Each count is 4 expired rules across 3 sessions. The author says one rule was not clean; without it the middle count is 4 of 9. The author calls the sample small: 18 sessions in all, including other variants, in one vault.",
+        "note": "Before you paste: step 5 moves rules out of your real CLAUDE.md before you have seen the report, and the test jobs run in a copy that may still be able to push. Add this line: \"Remove the git remote and the keys from the copy, and change my real CLAUDE.md only after I say yes.\"",
         "receipts": ["https://x.com/Nazik2053/status/2135318403292319947"],
         "tags": ["claude-md", "context-hygiene", "canary", "controlled-test", "memory", "opus-5-6"]
     },
@@ -5720,7 +5728,7 @@ Each night, take yesterday's riskiest changes.
         "channels": ["github-dork"],
         "author": "`WiseOwlSoftware/COBOL`",
         "source_url": "https://github.com/WiseOwlSoftware/COBOL/pull/2913",
-        "prompt": """[Reconstructed from the project's rules and pull requests, in our words. The last sentence of step 6 is ours]
+        "prompt": """[Reconstructed from the project's rules and pull requests, in our words. The last sentence of step 6 and the person in the stop line are ours]
 
 Goal: every rule of <STANDARD> has a verdict with evidence. The number of rows without one is the only progress number.
 
@@ -5732,7 +5740,7 @@ Goal: every rule of <STANDARD> has a verdict with evidence. The number of rows w
 6. REPORT per wave: rows, closed, tokens, wall time, and the share the refuter overturned. [Ours] Also count the rows closed as argued and the rows closed as not supported.
 7. Another program agreeing with yours is a hint, never proof.
 
-Stop when no row is open. Then run a second, independent check of the closed rows and publish what it finds.""",
+Stop when no row is open. Then run a second, independent check of the closed rows and hand a person what it finds, ready to publish.""",
         "verifier": "Citations checked by a script, a separate refuter whose hit rate is printed, and a second check after every row is closed.",
         "outcome": "COBOL-2002: 2,577 open rules went to zero in pull requests merged on December 21 and 22, 2026; the last 2,185 took about 27 hours. In one round, four waves of 130 rules used 9.1 million tokens, and the attacking agent overturned 4, 4, 5 and 4 of them. Closed does not always mean tested: in the last large round 183 of 535 rules closed on a written argument. After all 6,042 rules of the 2023 edition had a verdict, a second check led to fixes for 81 more defect notes. The project wrote these numbers itself, with its agents, and sells the compiler.",
         "receipts": ["https://github.com/WiseOwlSoftware/COBOL/pull/2913", "https://github.com/WiseOwlSoftware/COBOL/pull/2929", "https://github.com/WiseOwlSoftware/COBOL/pull/2938"],
@@ -5818,7 +5826,7 @@ THE LEDGER
 
 THE HONEST TEST
 - Freeze the code. Draw new problems by the hash of their names. Report the result with and without the case that flatters you most.
-- [Ours] Ask for a time and money limit before you start. When it is spent, run this test once, hand over the score, the ledger and the gaps that are left, and stop.""",
+- [Ours] Ask for a time and money limit before you start, and keep enough of it for this test. When the rest is spent, run the test once, hand over the score, the ledger and the gaps that are left, and stop.""",
         "verifier": "A separate checker that shares no code with the solver, and a held-out sample drawn by hash after the freeze.",
         "outcome": "About six hours after a fresh start, the frozen solver took 0.78 times as long as the simplex method of HiGHS on the 12 held-out problems both could solve, and 0.94 without one problem that suited it. On 29 problems known during development the ratio was 0.43, so the known set flattered it. The sample is incomplete (16 of 24 drawn). The solver is still hundreds of times slower than its own proven lower bounds. The project measured all of this itself (December 23, 2026).",
         "receipts": ["https://github.com/tobiasosborne/convexfeld/blob/master/bench/results/compare-second-sample.txt", "https://github.com/tobiasosborne/convexfeld/blob/master/PLAN.md", "https://github.com/tobiasosborne/convexfeld/blob/master/lab/ledger.tsv"],
@@ -5897,7 +5905,7 @@ Write a suspected contradiction on a line that starts with "> Maintainer note:".
 4. For each score of 1, go back to the source and extract the lost facts.
 5. Rebuild with those facts marked "must keep".
 6. Stop when no probe scores 1, or when a round improves less than 10%.
-[Ours] Keep a second set of questions that the builder never sees. Report that score, not the first one. You have read the sources, so let a fresh agent that sees only the wiki answer both sets, and let another fresh agent write the second set.""",
+[Ours] Keep a second set of questions that the builder never sees. Report that score, not the first one. You have read the sources, so let a fresh agent that sees only the wiki answer both sets. After the last round, let another fresh agent write the second set from the sources and score the answers to it.""",
         "verifier": "Probe questions answered from the wiki alone. Add a hidden set, because the paper scores on the same questions that drove the repairs.",
         "outcome": "On 17 synthetic topics of 80 documents, wikis built blind scored 1 out of 5 on 55.1% of probe questions. With the best of one or two repair rounds this fell to 24.8%, and the mean score rose from 2.17 to 3.18. Pinning random passages gained only 0.16. The same model wrote and judged the wikis, and plain retrieval (3.64) or giving the model all raw documents (3.47) still did better. About 50 minutes and $1 to $2 per topic per round (May 2026).",
         "note": "A warehouse software team at Woowa Brothers (Korea) did something close with 107 real questions from its help channel: one agent answered from the wiki alone, and another compared the answers with what the developers had said at the time. After four rounds of filling gaps, useful answers rose from 55 to 84, but confident wrong ones only fell from 10 to 7 (our sum), on the same 107 questions each time, graded by an AI, and \"useful\" includes answers that only name the right thing to check or person to ask ([post in Korean](https://techblog.woowahan.com/28663/), November 30, 2026, self-reported).",
@@ -6201,7 +6209,7 @@ Full score needs zero violations, both equivalence checks passed, and a win on a
 2. Keep each statement and its proof in separate files.
 3. Before work starts on a statement, another agent checks that it is true. Compute a case, do not only argue: on day 11 a false lemma passed a reviewer who argued, and was stopped by one who computed.
 4. "Proved" on the board is a claim. It becomes a result only after a full rebuild elsewhere, with only the three standard axioms and an exact match to the statement fixed at the start.
-5. [Ours] Ask for a time and money limit before you start. Stop when the goal passes step 4 or the limit is spent. Hand over what is proved and what is still open.""",
+5. [Ours] Ask for a time and money limit before you start. Stop when the goal passes step 4 or the limit is spent. Hand over what passed step 4, what is only claimed, and what is still open.""",
         "verifier": "The Lean kernel, a second kernel (nanoda, with four small patches by Anthropic), and a tool that compares the final statement with a reference.",
         "outcome": "In 11 days (7 to 17 August 2026), Claude agents produced a complete machine-checked proof of Fermat's Last Theorem: 29,511 theorems, about 13 million lines of Lean and about six billion output tokens. It builds on Mathlib and two earlier Lean projects made by people. By Claude's own review it is not readable as mathematics, and about a fifth of its proof lines are copies. The proof is public and can be checked by anyone with a very large machine. The story of the run comes from Anthropic, which sells the model.",
         "receipts": ["https://www.anthropic.com/research/formalizing-fermats-last-theorem", "https://github.com/anthropics/fermats-last-theorem", "https://assets.claude.com/9e431dff043da6538d99d6c2d231b670aa3da263.pdf"],
@@ -6367,7 +6375,7 @@ Rules:
 3. Treat a difference under about 20% between two single full runs as noise.
 4. Open every automatic score by hand. Three scoring bugs turned up in one campaign.
 5. If the baseline does not fail, stop. A problem you cannot reproduce needs no rule.
-6. [Ours] A cheaper run counts only if it still finds the bugs you planted. Ask for a spending limit before the first run and stop there, even below 25.""",
+6. [Ours] Plant a few bugs in the test task first, and do not tell the agents under test. A cheaper set-up counts only if it finds as many of them as the normal one. Ask for a spending limit before the first run and stop there, even below 25.""",
         "verifier": "Planted-defect checks and repeated runs against a control with no guidance, plus a reading by hand of every automatic score.",
         "outcome": "About 25 experiments overnight for about $165. Most ideas saved nothing. Reading by hand cut one claimed drop in reviewer output from 74% to 41%. The final mix cost $6.24 and $6.60 a run, against $6.34 to $8.49 without it, and passed the planted-bug check 2 of 3 times. All numbers are the author's.",
         "receipts": ["https://blog.fsck.com/2026/06/15/Superpowers-6/", "https://github.com/prime-radiant-inc/superpowers-autoresearch", "https://github.com/prime-radiant-inc/superpowers-autoresearch/blob/main/logs/2026-06-11-build-loop-hypothesis-log.md"],
@@ -6581,7 +6589,7 @@ The test before the AI reviewer may replace a person:
 6. Run the old good tasks that use the same file. Refuse the edit if one gets worse.
 7. An engineer reviews the edit with its evidence. CI blocks the merge if a score drops.
 8. Watch the next real tasks of the same kind. Close the problem only when they go well. New problems become new test tasks.
-9. The agent that edits the skills never sees the judge's prompt or its scoring rules. [Ours] You have read them in step 2, so only judge. Give each miss with its evidence to a fresh agent that does the edit, and do not show it step 2.""",
+9. The agent that edits the skills never sees the judge's prompt or its scoring rules. [Ours] You have read them in step 2, so do not edit a skill yourself. Give each miss, its evidence, its cause and step 4 to a fresh agent that does the edit, but do not show it the points or step 2.""",
         "verifier": "A judge model that reads the logs, with scoring rules the skill editor never sees, and a CI check on old tasks. Three experts agreed with the judge on 98.3% of 120 live tasks.",
         "outcome": "August 26 to November 26, 2026, over 1,000 tasks a day. Tasks with no fault rose from 68.75% to 89.19% in six weeks, then stayed above 87%. Tasks with a fault in a skill fell from 15.29% to 3.05%. Of 476 problems solved, 284 were in skills, 120 in tools and 72 were missing features. No group worked without the loop, so other changes may have helped. The paper does not say how many failed tasks the 87% comes from.",
         "note": "Most bad tasks were finished tasks that wasted calls, such as looking up the same thing twice. Nobody complains about those, so score waste apart from success.",
@@ -6610,7 +6618,7 @@ The test before the AI reviewer may replace a person:
 7. The copy with the best score is the new leader. Drop the others and go back to step 3.
 8. Do steps 4 to 7 once more at 66% of the budget.
 9. When the budget is spent, stop every chat. Take the best scored file of the whole run, not the last one.
-10. Ask a person for the budget before the first chat starts. Step 11 spends it a second time. Know the split: three rounds of four short turns take about 72% of the budget. The leader works alone for the rest.
+10. Ask a person for the budget before the first chat starts, and tell them that step 11 spends it a second time. Know the split: three rounds of four short turns take about 72% of the budget. The leader works alone for the rest.
 11. Give one single long run the same budget and compare. If your scores are noisy, score the top copies several times before you pick one.""",
         "verifier": "A fixed scoring script outside the agents' reach that gives the same file the same score every time. The run stops when the budget is spent. The paper did not test noisy scores.",
         "outcome": "13 optimisation tasks, same token budget, five runs each (four on one). The average was 0.78, against 0.47 for one long run and 0.54 for the best of four short ones. The scale is relative: 0 is the worst result on a task, 1 the best. Real gains ran from tiny (72.59 to 72.81) to large but uneven (23.71 to 57.46). One long run won on a code-breaking task (155.3 against 144.6). On 11 tasks, copies alone gave 0.57, empty chats alone 0.55, both 0.71.",
