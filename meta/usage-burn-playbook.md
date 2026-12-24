@@ -84,6 +84,25 @@ One long agent spends slowly because it mostly waits for tools. To use a limit u
 - **Limit reviews by reading time.** Ten branches nobody reads are waste. Ask for one page with evidence.
 - **Some work gets blocked.** Users report Opus 5.6 safeguards stopping or downgrading machine learning research, number theory, biology and security tasks. Try one short task in the area before planning a night around it. For AI training and kernel loops, plan on another model.
 
+### If the limit stops the run
+
+**What Claude Code does by itself** (Anthropic sells it; pages read Dec 24, 2026):
+
+- **Open session on a claude.ai plan:** [waits, then continues](https://code.claude.com/docs/en/interactive-mode#wait-for-a-usage-limit-to-reset), three times at most. If the reset is over 24 hours away, as a weekly one can be, you must choose the wait yourself.
+- **Workflow in an open session:** [same rule, two waits](https://code.claude.com/docs/en/workflows#when-a-run-hits-your-usage-limit).
+- **`claude -p`:** no such wait. [`CLAUDE_CODE_RETRY_WATCHDOG=1`](https://code.claude.com/docs/en/errors#tune-retry-behavior) makes it wait, even for a weekly reset.
+- **Helpers:** [fail and report it](https://code.claude.com/docs/en/sub-agents#api-errors-in-subagents).
+
+**Before you leave:**
+
+1. Check `/usage`. Settle permissions. Keep the session open and the computer awake. (Makers)
+2. Commit each step. Keep a file: done, half done, next, failed tries. ([Makers, Mar 23, 2026](https://www.anthropic.com/research/long-running-claude))
+3. Put this in the first prompt, because the run continues without you: "After a limit, read the file and the diff first. Resume cut helpers by id. Never replace a helper before stopping the old one." (Resuming: makers. Rest: ours)
+
+**After the reset:** look for work done twice. One user counted 449 helpers cut off, 438 redone ([about Sep 26, 2026](https://news.ycombinator.com/item?id=49831324); they sell a $29 fix).
+
+**Not tested:** four searches found no test of this setup, or of resuming helpers after a real limit. Closest: three open models solved 1 to 11 points more stopped coding tasks with notes than with code alone ([Aug 30, 2026](https://arxiv.org/html/2606.02875)).
+
 ## What People Are Pointing Opus 5.6 At
 
 Claude Code signs commits with the model's name, so GitHub commit search shows what a new model is used for. We counted public commits containing each word and signed by Opus 5.6 in its first 29 hours (December 21, 18:00 UTC to December 22, 23:00 UTC), then did the same for Opus 5.5 exactly one week earlier. The last column compares each word's growth with the typical (median) word.
