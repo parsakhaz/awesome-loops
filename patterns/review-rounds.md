@@ -1,0 +1,80 @@
+# How Many Review Rounds?
+
+> It depends on what does the checking. With an AI reviewer, the first review and fix usually gives the most. Later rounds often add little, and the loop may never end. But not always: on one pull request, two rounds found only 7 of 21 bugs. With a real test, more rounds can keep paying: one model finished 46% of 50 web projects after two fixes, and all of them after seven. Nobody has shown the right number of review rounds.
+
+[← Back to README](../README.md) · [One Agent or Many?](one-agent-or-many.md) · [Loops Their Makers Switched Off](switched-off.md) · [Green, Then What?](green-then-what.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+
+---
+
+On December 24, 2026 we looked for people who counted what each round adds. One round here means one review and one fix. **We found no test that gives the same work two, three and five rounds and counts the bugs that got through.** So the numbers below show where gains shrink. They do not show where to stop.
+
+## When an AI reviewer gives the feedback
+
+| Kind of work | Round 1 | Round 2 | Later | Evidence |
+|---|---|---|---|---|
+| Bug fixes, three writers from weak to strong. Share solved | 27.5% to 52.6%, 50.9% to 67.3%, 72.2% to 75.2% | Not given alone | All later rounds together: up to 56.9%, 68.8%, 75.4% | Hidden tests decide, 422 to 500 fixes per writer. We did not find how many rounds the full loop ran ([SWE-Review, Jul 2026](https://arxiv.org/abs/2607.06065); their own method) |
+| Bug fixes, a small model trained to review itself | 34.8% to 40.6% | 43.0% | 43.4%, then 44.0% | Same study |
+| Real pull requests, share of the critical bugs their reviews ever found | 80% | +15 points | +3, then about +2 | About 40 finds in all, so +3 is about one. 71% of pull requests passed at the first review, so few had a late look ([Ekamyth, Dec 2026](https://dev.to/anupam_pandey_69afdee47e8/we-ran-11563-ai-code-reviews-endless-review-rounds-dont-pay-4gl1); they sell it) |
+| One huge overnight app build, new blocking finds | 37 | 19 | 16, 18, 16, 20 | Every round read everything. The run's own report says stopping after round two or three would have cost about a third ([Very Good Ventures, Dec 2026](https://verygood.ventures/blog/building-with-an-agent-fleet/)) |
+| One pull request, confirmed bugs | 5 | 2 | 3, 3, 3, 2, 2, 1, 0 | 21 bugs. The three worst came in rounds 1, 3 and 4 ([Zylos, Feb 2026](https://zylos.ai/research/2026-02-17-multi-model-ai-code-review/)) |
+| 7,152 lines of agent instructions, defects | 15 | 8 | 12, 2, 8, 1, 4, 1, 0 | All five of the most serious came in rounds 4 to 8. From round 4 the reviewer read files together, not one by one, so a new way of looking found them, not one more round ([Calboreanu, May 2026](https://arxiv.org/abs/2605.12280)) |
+
+## When a test or a tool gives the feedback
+
+| Kind of work | What each repair added | Evidence |
+|---|---|---|
+| 50 web projects, an agent tests them in a browser | Finished projects: 6% as first built, then 24, 46, 60, 74, 84, 92 and 100% after one to seven fixes | Sonnet 4.6, one run. The same tester gives the feedback and the score ([Asuka-Bench, Figure 4, Jun 2026](https://arxiv.org/abs/2606.05920)) |
+| Code repaired from test errors | Most of the gain is in the first three or four repairs. Later ones add "only marginal improvements" | Cheap models, up to ten repairs ([Humboldt and Korea University, Jul 2026](https://arxiv.org/abs/2607.05197)) |
+| Cloud setup files, repaired from a security scanner | Checks passed: 73.2% at first, then 74.7, 81.7, 83.1, 83.4 and 82.6% | Older models. The second repair gave the most. The authors call three the best place to stop. But finished files leave the count, so each step measures a different set ([Agyekum and Santos, Aug 2026](https://arxiv.org/abs/2608.13404)) |
+
+## The case for more rounds
+
+- **A cap of two would have missed most of them.** On the Zylos pull request, 14 of 21 bugs came after round 2 (our sum). The authors advise 3 to 5 rounds for new features of 100 to 500 lines, and going on until a clean round for security work.
+- **The last round before "clean" still found real problems.** One researcher had another company's model review nine research reports, not code. They passed at rounds 3, 3, 4, 6, 7, 9, 10, 11 and 21. Each time, the round before "still returned substantive findings", some of them caused by the repairs ([Dong, Sep 2026](https://arxiv.org/abs/2611.23250)).
+- **A fix is new code that nobody has read.** ZenBusiness says two rounds is the least whenever code changes. On one branch, rounds 2, 3 and 4 each caught damage from the fix before ([Dec 2026](https://tech.zenbusiness.com/wash-your-code-before-claude-has-to-smell-it/)).
+- **Anthropic agrees for risky work:** each pass finds something new, which "can be worthwhile on a risky change, but not on every PR".
+- **What a round costs:** $2.50 to $4.20 at ZenBusiness, about $0.10 to $0.50 plus the fix at Zylos. For [one developer](https://www.crichter.io/blog/claude-code-review-loop/), a median of $0.79 to review and $2.00 to fix, at list prices (updated Dec 2026).
+
+## Stop rules and their evidence
+
+| Rule | What happened | From data? |
+|---|---|---|
+| After three rounds, step back and rethink, with [three other changes](green-then-what.md#the-opposite-problem-a-check-that-is-never-green) | Pull requests with five or more rounds fell from 8.9% to 1.5% ([Anthropic, Oct 2026](https://claude.dev/blog/solving-code-review-at-anthropic/)) | Before and after, for all four together. No count of missed bugs, no reason given for three |
+| Three rounds. Only a critical bug goes past | Three rounds held 98% of the critical bugs their reviews ever found (Ekamyth) | Yes, about 40 finds |
+| Three rounds, five for risky code | [Theo's sol-loop](../loops/04-verification-and-security.md#theo-sol-loop-adversarial-review) | No count published |
+| Three tries for Claude, six for Qwen, with tests | "essentially flat past attempt 3" for Claude. The first try counts, so that is two repairs ([Codens, May 2026](https://dev.to/zoetaka38/claude-3-qwen-6-why-we-set-a-different-fixverify-retry-cap-per-model-oce)) | They say yes. The curve is not published |
+| Fix only what breaks something written down | Loops that hit the cap of five: 2 of 3 before, 3 of 28 after (the one developer above) | Before and after, but later tasks were smaller |
+| One clean round | Small repos at ZenBusiness got there in a median of 2.5 rounds. Two pull requests at Zylos took 9 and 11 | Yes, but their own tools |
+| Two clean rounds in a row | Never happened in six rounds (Very Good Ventures), nor in 39 (below) | Two failures |
+
+Anthropic, Ekamyth and Codens sell agent or review tools. Zylos makes a free one and offers it hosted. Very Good Ventures and Lotfi sell services.
+
+## How it goes wrong
+
+- **It feeds on its own fixes.** A 179-line change grew to 37,451 lines in about 46 hours. The author stopped it by hand in round 39. Of 289 confirmed findings, about 260 were in code the loop had written. Everything the author kept existed after 23 minutes. The rule was "two rounds in a row find nothing", with no limit on rounds or time ([Vornholt, Aug 2026](https://david.vornholt.online/posts/review-loop-ran-for-46-hours)). For the one developer above, one change gave 4, 5, 5, 8 and 8 findings, and 23 of the last 26 pointed at lines a fix had just touched.
+- **Reading only the change hides damage.** One fix broke two callers on lines that did not change. Five rounds of Opus missed them every time. A cheaper model with a list of every caller caught both on every replay (ZenBusiness).
+- **The change is too big.** Pull requests over 2,500 lines took 5 to 29 rounds, and those under 800 took 0 to 2. Split into pieces of 300 to 500 lines, each piece still needs 3 to 5 ([Lotfi, Dec 2026](https://dev.to/taoufiqlotfi/ending-the-infinite-ai-code-review-loop-1nb4); one team).
+- **The reviewer is too weak.** Qwen3-30B, not trained to review, cut GLM-5's solved bugs from 72.2% to 64.9% (SWE-Review).
+- **It checks itself with nothing new.** After four rechecks of school maths, GPT-5 went from 96.2% to 94.4% and Opus 4.6 from 97.6% to 98.2% ([May 2026](https://arxiv.org/abs/2604.22273)). It depends on the model.
+
+## The prompt
+
+**Nobody has tested this prompt. We wrote it.** "About 500 lines" is what ZenBusiness aims for. "Three" is a common habit with little data behind it. When to run round 3, and "two tries with no gain", are our guesses.
+
+```text
+Task: <TASK>. Test command: <COMMAND>. Money limit: <LIMIT>. Risky code (security, payments, data loss): <YES or NO>.
+Before review: keep the change under about 500 lines, or split it. Get the tests to pass first. That is not a review round:
+keep going while each try turns more tests green and breaks none. After two tries with no gain, stop and ask me.
+Round 1: a fresh reviewer that can run the code reads every changed file and reports everything at once.
+Each finding needs a failing case or the written rule it breaks. Fix what is proven, everywhere it occurs. Run the tests.
+Round 2: the reviewer reads your fixes and every place that calls a function you changed. Hand over that list. No repeats.
+Round 3: only if round 2 proved a serious bug, or the code is risky. Look at something no round has read yet.
+Then stop. If round 3 still proved a serious bug, do not patch again: say what keeps breaking, and ask me.
+Report: files read, proven findings per round, how many your own fixes caused, what is open, time, cost.
+```
+
+## What we do not know
+
+- How many real bugs a cap of two or three lets through. After six rounds on three heavy branches, ZenBusiness still counted 15 real defects. Some came from later commits, but six were in code the loop had read six times.
+- What each real find costs in round 1, 2 and 3. Ekamyth says it is measuring the cost of each round next.
+- **Our first draft was wrong in its first line.** It said "Plan for two", and that later rounds with a real test were "not tested". A second reader found them in the same paper: eight rounds, up to 100%.

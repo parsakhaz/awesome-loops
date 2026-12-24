@@ -110,6 +110,25 @@ This is not the error rate of all our cuts. The first defender began with the do
 - In 4, our sentence was wrong in another way.
 - 41 stand. 3 could not be checked yet.
 
+**What had been wrong, counted by two blind readers.** Earlier AI hunts wrote the 219 older entries that are still here. After the audit, two fresh agents compared the old and new text of each one. Neither saw the other's work. Each gave one main fault per entry, and they chose the same one for 191 of 219 (87%).
+
+| Main fault in the old text | Both readers said so |
+|---|---|
+| Something real, made bigger or surer than its source | 58 |
+| A wrong number, name, date or project | 38 |
+| Likes, stars or views where a result should be | 31 |
+| All true, but a limit was left out | 24 |
+| No result, and the text did not say so | 14 |
+| Nothing that would mislead a reader | 13 |
+| A result that never happened, or that the source does not mention | 7 |
+| Right once, then changed by the author | 6 |
+
+- **Would the old text have misled a reader?** Both said yes for 123 entries (56%), and at least one did for 141.
+- **Our prompt, shown as if it were the source's:** 157 entries (72%). Labels now say whose words each prompt is.
+- **A detail that no source had:** 15 entries (7%).
+
+So invention was the rare fault. Making things sound bigger was the common one. The readers judged from the old text, the new text and the auditor's reasons, not from the sources. They were one model with one set of instructions, so the count shares the audit's blind spots.
+
 ## Loop 2: The research swarm with a hostile checker
 
 Use it to find new things. The finder and the judge must never be the same agent.

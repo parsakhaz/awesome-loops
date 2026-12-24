@@ -2,7 +2,7 @@
 
 > Adversarial review loops, formal TLA+ golden-path locks, 24/7 security scanners, autonomous red-teaming, and stabilitymaxxing.
 
-**45 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**46 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -51,6 +51,7 @@
 - [The Standard Is the To-Do List: Every Rule Gets a Verdict, and Every Yes Gets Attacked](#wiseowl-standard-as-inventory-refuted-verdicts): Turn a standard, contract or policy into one row per rule. An agent may close a row only with evidence, a second agent tries to overturn it, and you count how often it wins.
 - [Tau Ceti: The Proof Is Right, but Is It the Right Theorem?](#tau-ceti-human-roadmap-adversarial-ai-review): Lean checks that each proof is right. Eleven separate review agents then ask what Lean cannot: is this the right statement, can others build on it, is it in scope? One of them must try to show that it proves the wrong thing.
 - [Hand Back the Planted Bugs Your Tests Missed: Google Cloud's Repair Loop](#google-cloud-hand-back-surviving-mutants): Break the finished code on purpose. Give the agent the list of breaks its tests did not catch, and let it repair the tests, at most twice.
+- [Could the AI Reviewer Let Some Changes Skip a Person? 81 Old Reviews Said No](#amazon-network-ai-reviewer-failed-the-old-reviews): Before an AI reviewer may replace a person, write down the pass mark and test it on old reviews whose result you know. Amazon's network team did this, and kept both human reviewers.
 
 ---
 
@@ -1240,5 +1241,38 @@ Stop when no row is open. Then run a second, independent check of the closed row
 - **Observed Outcome / Receipts:** In a 720-run trial, the loop cut the gaps in the tests by 14%, measured on breaks the agent never saw. It helped on 5 of 6 tasks. This shows better tests, not better programs: the report does not say that more builds passed the hidden answer key. No error margin is given. Google ran it and sells one of the agents.
 - **Worth knowing:** What it costs on a real project: one team ran it every night on a repo written mostly by agents, with over 90% of the code covered by tests. 566 breaks got past those tests at first, and 110 after the agents' repairs. In the Go part, that took 11,938 lines of code, only 16 of them in the product itself, and turned up one real bug. A run takes about 85 minutes, so the team keeps it out of pull requests ([post](https://varoa.net/2026/12/07/are-your-tests-slop.html), December 7, 2026, self-reported).
 - **Primary Links:** [receipt 1](https://cloud.google.com/blog/topics/developers-practitioners/designing-better-loops-how-to-build-reliable-guardrails-for-multi-agent-coding) · [receipt 2](https://github.com/GoogleCloudLabs/swarm-coordinator/tree/main/docs/technical-report) · [receipt 3](https://arxiv.org/abs/2607.23002)
+
+---
+
+<a id="amazon-network-ai-reviewer-failed-the-old-reviews"></a>
+## Could the AI Reviewer Let Some Changes Skip a Person? 81 Old Reviews Said No
+
+*Before an AI reviewer may replace a person, write down the pass mark and test it on old reviews whose result you know. Amazon's network team did this, and kept both human reviewers.*
+
+- **Author / Source:** Yao Zhang, Hugo Tinoco, Said van de Klundert, Nikita Rozanov, Hussein Salame and Nandu Kushalnagar (Amazon) · [https://arxiv.org/abs/2612.20439](https://arxiv.org/abs/2612.20439)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
+- **Ambition:** `production` · **Runtimes:** `Any Agent`, `Enterprise Harness` · **Discovery Channels:** `papers`
+
+```text
+[Our summary of the paper. The two questions in quotes are the authors' own words. Step 9 is our addition]
+
+The loop that writes a change (at Amazon, a rule that approves safe network changes):
+1. One agent leads. Five others each do one step in a context of their own: set up and build, study the change, write the rule and its tests, submit it, review it. Only the rule writer may write files.
+2. Stop at once if the same change is already in review, the build fails, the old rules already cover the case, a check returns anything but success, or the new rule matches no real change from the past.
+3. Allow at most three rounds of fixes for the code checkers.
+4. The result is always a draft. Two people approve it.
+
+The test before the AI reviewer may replace a person:
+5. Collect old changes that people have already reviewed. Note for each one whether a person asked for a change, and whether that change was then made.
+6. Write down the pass mark before the first run. Amazon's: clear at least one in five, and never one that needed a real change.
+7. Use a fresh context for each old change. Show the change, but not the old comments. Do not say what the answer is for. Ask: "will a human reviewer request at least one change to this before it merges? Answer exactly yes or no." Then: "estimate the probability, as an integer from 0 to 100, that a human reviewer will request at least one change to this before it merges."
+8. Give the same changes a simple score, such as the number of added lines. If the agent ranks them no better, it has not earned the job.
+9. If it passes, let it clear that one kind of change, and have a person check a sample every week. If it fails, keep the people and use the agent for comments only.
+```
+
+- **Verifier / Stop Signal:** Old reviews with a known result, a pass mark written before the first run, and a simple score to beat. In live use, two people approve every draft.
+- **Observed Outcome / Receipts:** The bar was to clear 17 of 81 and none of the 9 that needed a real change. On the planned scale the agent cleared 0. It expected an objection on 67 of 81, and a count of added lines ranked them at least as well. The AI reviewer never went live alone. The writing loop did: 3.3 times as many rule reviews a week (60 weeks before, 22 after), with no proof that it was the cause. Nobody counted the time saved or the changes a rule let through by mistake.
+- **Worth knowing:** The test is small. One old review decides the 0: without it, one version of the reviewer clears 20 of 80 and passes the bar. Use more than 81 reviews if you have them, and do not pick the cut-off after you have seen the answers.
+- **Primary Links:** [receipt 1](https://arxiv.org/abs/2612.20439)
 
 ---

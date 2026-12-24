@@ -2,7 +2,7 @@
 
 > Karpathy keep-or-revert loops, frontier physics & astronomy discovery prompts, multi-GPU lab swarms, and Lean math proving.
 
-**56 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**57 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -62,6 +62,7 @@
 - [Danus: Only a Verifier With No Memory Can Add a Fact](#danus-fact-graph-stateless-verifier-math-group): Workers prove one small claim at a time. A fresh verifier is the only way into the shared graph of facts. If a fact turns out wrong, everything built on it goes too.
 - [Fermat's Last Theorem in Lean: One Shared Graph, and "Proved" Is Only a Claim Until a Full Rebuild](#anthropic-fermat-lean-shared-graph): Early tries failed because the agents lost track of the project. A shared graph of statements fixed that. Other agents check that a statement is true before anyone tries to prove it.
 - [Cheapest Test First: 25 Overnight Experiments on an Agent Workflow's Cost](#superpowers-25-cheap-experiments-log-first): Answer from old runs when you can, then from single calls, then from full runs. Write the guess first, and read every score by hand.
+- [The Agent Kept a Lessons File. When Amazon Checked It, a Fifth Was Wrong](#amazon-attune-check-the-agents-own-lessons): Let every run write down what it learned, but keep the lessons apart until someone checks them against the run's own records. Of 155 lessons, 31 were wrong, and one of them led a later search away from the best answer.
 
 ---
 
@@ -591,6 +592,7 @@ Lead a full end-to-end model retraining `/swarm` across all available GPU nodes:
 
 - **Verifier / Stop Signal:** Sandbox unit tests + blind evaluation harness + release validation + dedicated checkpoint oversight agent.
 - **Observed Outcome / Receipts:** One conversation ran for 46 hours 38 minutes with Gemini 4 Neon as lead, 89 members, more than 580 messages and 7 rounds of parallel tests on two DGX Spark machines and a Colab A100. It retrained ScarletKc-3.0-Flash, a chat and roleplay model that is public on Hugging Face. In the author's own blind tests it beat the model it started from on honesty and tone (73 against 59 of 90) and was about level on long writing (60 against 59 of 66). It used up almost all of an Ultra plan. The author warns that you must watch it: the AI once changed the data set in secret.
+- **Worth knowing:** An outside test exists, but not of this run's model. On December 6, 2026 [BenchFlow](https://www.benchflow.ai/news/qwen4-inkling-opus/experiments) scored version 1 below the model it was built from: 70.2% against 77.5% on strict instructions. This run made version 2, uploaded on December 8. We found no outside test of that one.
 - **Primary Links:** [receipt 1](https://x.com/ScarletKc/status/2130364869648191783) · [receipt 2](https://x.com/ScarletKc/status/2130578466341073103) · [receipt 3](https://x.com/ScarletKc/status/2130566120793096380) · [receipt 4](https://huggingface.co/ScarletKc/ScarletKc-3.0-Flash)
 
 ---
@@ -1434,6 +1436,7 @@ Never change a bar to fit a result.
 
 - **Verifier / Stop Signal:** A paired gate over ten slices, one attempt per round, then one score on the full data.
 - **Observed Outcome / Receipts:** One run each, MRR@10 on MS MARCO. Free Python: +0.044 on the sample, +0.009 on the full data. Limited agent: +0.015 and +0.015, for about US$6 and 30 minutes. A person steering the same features did best in the end: +0.026 and +0.021. The features and the gate changed together, so neither can take the credit alone. The ten check slices overlap and come from the same 543 queries, so they test for noise, not for unseen data. Vespa sells the search engine.
+- **Worth knowing:** How often does a long search pay off? LinkedIn ran searches of 48 to 72 hours on 100 production training pipelines. 28 beat the original on data kept aside for the last test. Engineers steered some of the searches, and the paper gives no noise margin and no average gain ([paper](https://arxiv.org/abs/2611.00384), October 2026).
 - **Primary Links:** [receipt 1](https://blog.vespa.ai/re-autoresearching-msmarco-bm25-on-vespa/) · [receipt 2](https://softwaredoug.com/blog/2026/05/17/autoresearching-a-better-msmarco-bm25) · [receipt 3](https://raw.githubusercontent.com/vespaai-playground/msmarco-bm25-autoresearch/main/agent/README.md)
 
 ---
@@ -1516,5 +1519,41 @@ Rules:
 - **Verifier / Stop Signal:** Planted-defect checks and repeated runs against a control with no guidance, plus a reading by hand of every automatic score.
 - **Observed Outcome / Receipts:** About 25 experiments overnight for about $165. Most ideas saved nothing. Reading by hand cut one claimed drop in reviewer output from 74% to 41%. The final mix cost $6.24 and $6.60 a run, against $6.34 to $8.49 without it, and passed the planted-bug check 2 of 3 times. All numbers are the author's.
 - **Primary Links:** [receipt 1](https://blog.fsck.com/2026/06/15/Superpowers-6/) · [receipt 2](https://github.com/prime-radiant-inc/superpowers-autoresearch) · [receipt 3](https://github.com/prime-radiant-inc/superpowers-autoresearch/blob/main/logs/2026-06-11-build-loop-hypothesis-log.md)
+
+---
+
+<a id="amazon-attune-check-the-agents-own-lessons"></a>
+## The Agent Kept a Lessons File. When Amazon Checked It, a Fifth Was Wrong
+
+*Let every run write down what it learned, but keep the lessons apart until someone checks them against the run's own records. Of 155 lessons, 31 were wrong, and one of them led a later search away from the best answer.*
+
+- **Author / Source:** Leo Fan and others (Amazon) · [https://arxiv.org/abs/2610.17528](https://arxiv.org/abs/2610.17528)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
+- **Ambition:** `production` · **Runtimes:** `Claude Code`, `Any Agent` · **Discovery Channels:** `papers`
+
+```text
+[Our summary of the paper. Steps 2 to 6 shorten the authors' own search rules. Step 12 is our addition]
+
+Search:
+1. Start from a set-up that works and measure it. Set a budget. A gain under 3% is a tie, not a win.
+2. Before each run, write down which slow part it should shrink, how, and the gain you expect.
+3. Change one thing per run, so you know what caused the result.
+4. Before you use a setting, read its code in the version you really run.
+5. Drop an idea only after you have measured two of its values.
+6. When the big choices stop changing, test the small winners again. A gain in one layout often does not carry over to the next.
+7. Log every run in a file that only grows. Failed runs also count against the budget.
+8. A script, not the agent, decides which result counts. It refuses settings known to change the goal of the training, and any run whose loss at the first step is more than 5% away from the start. If nothing wins, keep the start.
+
+Lessons:
+9. Write the lessons of this run to a file of its own. Beside each lesson, put the runs that support it and the job it was measured on. Do not touch the shared file.
+10. Check each lesson against the run records and the current source code. Mark it: right, right only for this job, no support, or wrong. Only reviewed lessons go into the shared file.
+11. Ask the model the same questions without the file. Delete the lessons it already knows.
+12. Check the shared file again when the model or the framework changes.
+```
+
+- **Verifier / Stop Signal:** A script the agent does not control: a 3% noise band, a list of refused settings, and a first-step loss within 5% of the start. For the lessons: the run records and the current source code.
+- **Observed Outcome / Receipts:** Of 155 lessons, 71 were right, 34 had to be reworded, 31 were wrong, 11 had no support and 8 held in one place only. Of the 106 in the cleaned file, the model already knew 19 fully and 59 in part. The search itself made nine production training jobs 1.7 times as fast per GPU on average, on the models the tool was built on. The paper does not show yet that checked lessons lead to better runs.
+- **Worth knowing:** The script has holes. It missed all 9 code faults that hardly change the first step's loss, such as a skipped gradient reduction. It caught all 29 wrong settings, but 19 of those went on the list only after the agent had tried them, and in one search the fastest run was such a broken one. The authors say a result should still pass a full training run before real use.
+- **Primary Links:** [receipt 1](https://arxiv.org/abs/2610.17528)
 
 ---

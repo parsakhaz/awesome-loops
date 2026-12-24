@@ -2,7 +2,7 @@
 
 > Production-tested /goal, /loop, /schedule, Ralph, context-ablation, and unattended PR shipping/babysitting workflows.
 
-**47 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**50 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -53,6 +53,9 @@
 - [One Label In, One Merge Request Out, and a Full Account of What the Numbers Hide](#liberec-issue-to-merge-honest-ledger): A nightly pipeline on plain CI. Two repair tries, then it asks for a person. The authors publish every closed request and why.
 - [The One-Second Quote Check for a Wiki That an Agent Writes](#fontoura-llm-wiki-quote-drift-check): The agent writes the wiki. A small script then looks for every quoted passage in the transcript and fails the build when one is missing.
 - [Hugging Face PyBot: Up to 1,000 Agents, One Merge Rule, One Exam They Never Hear Of](#huggingface-pybot-1000-agent-beat-main-secret-eval): Open a pull request only if the bot wins more chats than main. Another agent reruns the comparison. The operators keep one exam that the agents never hear of.
+- [Claude Maintains Our Apps: One Small Daily Job per Kind of Mess](#boris-claude-maintains-our-apps-daily): At least 11 kinds of small daily jobs, each looking for one problem: crashes, duplicates, dead code, flaky tests. Each opens small pull requests, and the bug fixes must carry proof.
+- [Google's Agent Found Fixes for 421,818 Failing Changes. People Applied 28,554](#google-flowagent-the-fix-came-too-late): An agent repairs failing tests before a change is merged. Three in ten of its working fixes were thrown away, because the author had already moved on. Measure how long people wait, and finish before that.
+- [The Agent Said It Had Worked in 87% of the Tasks It Failed. Judge by the Logs](#tencent-skilltide-who-owns-the-failure): Take failures from real use, judge them by the logs, and find out who can fix each one before you edit a skill. At Tencent, four in ten problems were not in the skills at all.
 
 ---
 
@@ -778,6 +781,7 @@ Large-scale automated migration state-machine loop (per file in parallel):
 
 - **Verifier / Stop Signal:** Per-file Jest + ESLint + TypeScript compiler exit 0 before advancing state.
 - **Observed Outcome / Receipts:** Moved nearly 3,500 test files from Enzyme to RTL in 6 weeks (estimate by hand: 1.5 years). 75% passed in 4 hours and 97% four days later.
+- **Worth knowing:** Plan the hand-over too. In a 2026 study, one developer and a coding agent sent one commit per file: 639 commits, which jammed the build queue. The same kind of fix went up again as 24 commits, grouped by folder. After that the developer kept to 60 files per commit, about five minutes of reading, and waited 15 minutes between uploads ([paper](https://arxiv.org/abs/2609.29172); it does not name the company).
 - **Primary Links:** [receipt 1](https://medium.com/airbnb-engineering/accelerating-large-scale-test-migration-with-llms-9565c208023b)
 
 ---
@@ -1277,5 +1281,96 @@ After each ingest, run a script that finds every quoted passage in its source. E
 - **Verifier / Stop Signal:** A paired comparison against main, rerun by a second agent, plus an exam hidden from the agents. The hidden exam caught a crash at about commit 2,000.
 - **Observed Outcome / Receipts:** From 5 to 13 November 2026, up to 1,000 DeepSeek agents merged over 8,500 pull requests into a chatbot made of plain Python rules (about 640,000 lines, plus 550,000 lines of tests). On 1,000 everyday chats an AI judge preferred its reply to a Llama 3.1 70B reply in 26% of cases, up from 0% and about level with SmolLM-360M-Instruct. At first only about 11% of merge attempts succeeded; rebasing on the server and a merge queue fixed it. The exam was hidden from the agents, but the operators used it to choose the setup and to decide where to add agents, so 26% is not a clean final test.
 - **Primary Links:** [receipt 1](https://huggingfaceswarms-scaling-swarms.hf.space/) · [receipt 2](https://github.com/huggingface/pybot)
+
+---
+
+<a id="boris-claude-maintains-our-apps-daily"></a>
+## Claude Maintains Our Apps: One Small Daily Job per Kind of Mess
+
+*At least 11 kinds of small daily jobs, each looking for one problem: crashes, duplicates, dead code, flaky tests. Each opens small pull requests, and the bug fixes must carry proof.*
+
+- **Author / Source:** Boris Cherny (Anthropic) · [https://x.com/bcherny/status/2088014489438621990](https://x.com/bcherny/status/2088014489438621990)
+- **Evidence:** `vendor` (the only evidence comes from someone selling the product)
+- **Ambition:** `production` · **Runtimes:** `Claude Code`, `Cloud Routines` · **Discovery Channels:** `anthropic`, `x-dorks`
+
+```text
+[Word for word from the picture in the post: four Slack messages to Claude. The two paragraphs marked "Ours" are our wording of the author's post and replies]
+
+lets start new daily routines for crash fuzzing ios, android, and desktop apps e2e. make routines for each that use workflows to run the real apps (no mocks) and fuzz them to trigger crashes, then put up fix prs for those crashes. each pr must run /verify and post a repro and truth table to the pr. post updates in a new top level Fuzzer thread in this channel
+
+also make business-logic-bugfixer-daily and business-logic-simplifier-daily and dup-unifier. same story -- separate routine per app, top level thread with updates, always verify e2e with truth table. for all of these, remember to formally model the logic also to spot gaps and duplication and to make sure all edge cases are well tested
+
+also do this for finding and fixing root causes of flaky tests, and deleting useless tests
+
+also do one for dead code removal
+
+[Ours] If you suspect code is dead but cannot prove it, add a log line today, and remove the code the next day if nothing called it.
+
+[Ours] When a pull request is noise, do not only close it. Change the job that opened it, so the next day is better.
+```
+
+- **Verifier / Stop Signal:** Crash and logic pull requests must be checked in the real app and carry a truth table. Crash fixes also run /verify, a skill you write for your own app, and show how to repeat the crash. Then an automatic review, then a person.
+- **Observed Outcome / Receipts:** The author calls it 'a weird experiment' with 'early signs of life'. Over a few weeks to August 13, 2026, the jobs opened 388 pull requests in the repos of Anthropic's apps. 180 were merged after automatic and human review. News sites called that a 46% merge rate. About the other 208 the author said: 'Just haven't reviewed them yet. Maybe 1/50 or so is noise'. The numbers are the author's own, and Anthropic sells Claude Code. No cost is given, and no count of merged fixes that were undone later.
+- **Worth knowing:** We read the limit as people's reading time, not bad pull requests. One day may be too short to call code dead if it runs once a month: that warning is ours. Most jobs ran on Opus, a few hard ones on Fable. In December 2026 the author still lists such jobs as weekly work ([thread](https://x.com/bcherny/status/2135821793848156191)). We found no newer count.
+- **Primary Links:** [receipt 1](https://x.com/bcherny/status/2088014489438621990) · [receipt 2](https://x.com/bcherny/status/2088022114163130511) · [receipt 3](https://x.com/bcherny/status/2088022665017901167) · [receipt 4](https://x.com/bcherny/status/2135821792099041602) · [receipt 5](https://x.com/bcherny/status/2135821793848156191) · [receipt 6](https://the-decoder.com/claude-code-now-runs-daily-maintenance-on-anthropics-software-with-a-46-percent-merge-rate/)
+
+---
+
+<a id="google-flowagent-the-fix-came-too-late"></a>
+## Google's Agent Found Fixes for 421,818 Failing Changes. People Applied 28,554
+
+*An agent repairs failing tests before a change is merged. Three in ten of its working fixes were thrown away, because the author had already moved on. Measure how long people wait, and finish before that.*
+
+- **Author / Source:** Celal Ziftci, Spencer Greene, Ray Liu, Livio Dalloro and Lorenzo Dini (Google) · [https://arxiv.org/abs/2610.07289](https://arxiv.org/abs/2610.07289)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
+- **Ambition:** `production` · **Runtimes:** `Any Agent`, `Enterprise Harness` · **Discovery Channels:** `papers`
+
+```text
+[Our summary of the paper. The quoted line is from the prompt the authors printed. Steps 6 and 8 are our additions]
+
+1. Tests fail on an open change. Skip it if the build is broken, the test failed before this change too, the test is flaky, a bot wrote the change, it has more than 100 files or 1,000 lines, or the author has already edited it again.
+2. Set the time limit from your own data: how long after a failure does the author edit the code? At Google the middle value was 27 minutes. Their limits are 30 minutes and 100 tool calls.
+3. Give the agent the description of the change, the diff and the error logs. "Fix the following tests that produced errors:"
+4. The agent edits and runs the failing tests again, until they pass or the limit is reached.
+5. Before you show the fix, look again. If the author has changed or merged the code, throw the fix away.
+6. Refuse any fix that removes, skips or loosens a test, hides a failed check in a try/catch, or undoes the author's change. Do this in a script, not in the prompt.
+7. Show the fix as a suggestion, with the cause in five sentences or fewer. Only the author applies it.
+8. Every week, count: tried, fixed, too late, opened, applied, undone later. Work on the step that loses the most.
+```
+
+- **Verifier / Stop Signal:** The failing tests pass when they run again, the author has not touched the change since, and the author decides. Passing tests alone are not enough: see the note.
+- **Observed Outcome / Receipts:** From October 2025, on 2,567,829 changes with failing tests; the paper gives no end date. Filters skipped 1,785,955. Of 781,874 tried, 421,818 got a passing fix. 126,310 of those came too late. People opened 65,069 and applied 28,554: 44% of those opened, 1% of all. Before launch, three developers judged 131 of 195 fixes right. A run used about 424,000 tokens. The paper does not say how many applied fixes were undone later.
+- **Worth knowing:** Some fixes only hide the failure. The authors saw a test switched off with `@Ignore`, a check swallowed by a try/catch, a check made weaker, and the author's own change undone. They say this happens "even though there are clear instructions in its system prompt", but the prompt they printed has no such instruction. An automatic check was still a plan. Build that one first.
+- **Primary Links:** [receipt 1](https://arxiv.org/abs/2610.07289)
+
+---
+
+<a id="tencent-skilltide-who-owns-the-failure"></a>
+## The Agent Said It Had Worked in 87% of the Tasks It Failed. Judge by the Logs
+
+*Take failures from real use, judge them by the logs, and find out who can fix each one before you edit a skill. At Tencent, four in ten problems were not in the skills at all.*
+
+- **Author / Source:** Xiaokai Zhou, Qihang He, Keyao Ding and others (the SkillTide paper, on Tencent's machine learning platform) · [https://arxiv.org/abs/2612.04441](https://arxiv.org/abs/2612.04441)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
+- **Ambition:** `production` · **Runtimes:** `Any Agent`, `Enterprise Harness` · **Discovery Channels:** `papers`
+
+```text
+[Our summary of the paper. The authors printed no prompt]
+
+1. Cut long chats into tasks, one goal each. Keep retries and corrections with their task: they show where the agent went wrong.
+2. Judge each task by the tool calls and their results, never by the agent's own reply. Give 0, 1 or 2 points for: understood the goal, finished it, wasted no calls, stayed safe, asked only when needed, had the tools it needed.
+3. For each miss, name the cause and the owner before any edit. Wrong skill chosen, a missing rule, a missing step, a missing check or a script bug: edit the skill. A broken tool or a missing feature: open a ticket for the team that owns it.
+4. Edit only the one place where the cause lives. Never write in a ready answer, an id, or an exception for one question.
+5. Test the new skill on old tasks. If a task only reads, run it again, and first replace things that no longer exist. If it writes, do not run it. Play it through from old records.
+6. Run the old good tasks that use the same file. Refuse the edit if one gets worse.
+7. An engineer reviews the edit with its evidence. CI blocks the merge if a score drops.
+8. Watch the next real tasks of the same kind. Close the problem only when they go well. New problems become new test tasks.
+9. The agent that edits the skills never sees the judge's prompt or its scoring rules.
+```
+
+- **Verifier / Stop Signal:** A judge model that reads the logs, with scoring rules the skill editor never sees, and a CI check on old tasks. Three experts agreed with the judge on 98.3% of 120 live tasks.
+- **Observed Outcome / Receipts:** August 26 to November 26, 2026, over 1,000 tasks a day. Tasks with no fault rose from 68.75% to 89.19% in six weeks, then stayed above 87%. Tasks with a fault in a skill fell from 15.29% to 3.05%. Of 476 problems solved, 284 were in skills, 120 in tools and 72 were missing features. No group worked without the loop, so other changes may have helped. The paper does not say how many failed tasks the 87% comes from.
+- **Worth knowing:** Most bad tasks were finished tasks that wasted calls, such as looking up the same thing twice. Nobody complains about those, so score waste apart from success.
+- **Primary Links:** [receipt 1](https://arxiv.org/abs/2612.04441)
 
 ---

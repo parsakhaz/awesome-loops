@@ -2,7 +2,7 @@
 
 > Anthropic calls every part of a harness a guess about what the model cannot do alone. Guesses go stale. These are loops and steps that their builders took out again, with the reason they gave.
 
-[← Back to README](../README.md) · [One Agent or Many?](one-agent-or-many.md) · [Green, Then What?](green-then-what.md) · [Loop Anatomy](anatomy-of-a-loop.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+[← Back to README](../README.md) · [One Agent or Many?](one-agent-or-many.md) · [How Many Review Rounds?](review-rounds.md) · [Green, Then What?](green-then-what.md) · [Loop Anatomy](anatomy-of-a-loop.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ---
 

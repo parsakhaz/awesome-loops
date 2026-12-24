@@ -69,3 +69,10 @@ date	channel	source_id	status	loops_added	notes
 2026-12-24	x-dorks	72 entries that said no result was published, read again for later posts by the author and by users	corrected	0	Author had one in 8, users in 16, our sentence wrong in another way in 4, 41 stand, 3 not checked. Try the prompt's name plus 'tried', 'ran it', 'tested' before you write 'no result'
 2026-12-24	x-dorks	Boris Cherny's 12 tips thread (December 23, 2026) and the 388 pull request post (August 13, 2026)	candidate	0	New loop drafted: boris-claude-maintains-our-apps-daily. The author's reply shows that the unmerged pull requests were waiting for review, not rejected. Waits for a fresh checker
 2026-12-24	papers	arXiv 2607.25152: when do agent loops mistake stagnation for progress (v2, September 29, 2026)	keep	0	Used on patterns/green-then-what.md. Real service: 57 of 57 judged cycles accepted while outside numbers were flat. Lab: draft paper, simulated users, 3 repeats, plan not frozen before the runs
+2026-12-24	anthropic	Boris Cherny: daily routines that maintain Anthropic's apps (August 13, 2026)	keep	1	388 pull requests opened, 180 merged, the rest not reviewed yet by the author's account
+2026-12-24	papers	arXiv 2612.20439: Amazon, agents write network review rules	keep	1	The AI reviewer cleared 0 of 81 old reviews on the planned scale. One review decides that 0
+2026-12-24	papers	arXiv 2610.07289: Google FlowAgent	keep	1	421,818 fixes, 126,310 too late, 28,554 applied
+2026-12-24	papers	arXiv 2610.17528: Amazon ATTUNE	keep	1	31 of 155 lessons wrong. Code is on GitHub, not opened by us
+2026-12-24	papers	arXiv 2612.04441: Tencent SkillTide	keep	1	Agent claims success in 87% of failed tasks. No control group
+2026-12-24	papers	arXiv 2611.00384 LinkedIn, 2611.23142 Amazon docs, 2609.29172 (company not named)	merged	0	Notes on vespa-turnbull, ambrook-pylon and airbnb-3500
+2026-12-24	papers	arXiv 2611.40842 Sola, 2612.30146 Google Regional Sandbox, 2611.09291 Meta AutoRefine, 2612.21382 eBay AIRun	ledger only	0	Replayed on their own batch, no counts for the agent part, or a very small test

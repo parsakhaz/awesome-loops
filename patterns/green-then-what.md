@@ -83,6 +83,8 @@ What the team changed:
 - It names the class of bug, so every case is fixed at once.
 - It never repeats a finding it has already posted.
 
+[How Many Review Rounds?](review-rounds.md) has the numbers we found for each round, and a case that ran for 46 hours.
+
 ## Add a second look to any loop
 
 ```text

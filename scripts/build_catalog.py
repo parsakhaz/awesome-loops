@@ -2833,6 +2833,7 @@ Large-scale automated migration state-machine loop (per file in parallel):
 5. State 4 (Complete): mark file done and open batched reviewable PRs; isolate only the stubborn 3–10% long tail for human finish.""",
         "verifier": "Per-file Jest + ESLint + TypeScript compiler exit 0 before advancing state.",
         "outcome": "Moved nearly 3,500 test files from Enzyme to RTL in 6 weeks (estimate by hand: 1.5 years). 75% passed in 4 hours and 97% four days later.",
+        "note": "Plan the hand-over too. In a 2026 study, one developer and a coding agent sent one commit per file: 639 commits, which jammed the build queue. The same kind of fix went up again as 24 commits, grouped by folder. After that the developer kept to 60 files per commit, about five minutes of reading, and waited 15 minutes between uploads ([paper](https://arxiv.org/abs/2609.29172); it does not name the company).",
         "receipts": ["https://medium.com/airbnb-engineering/accelerating-large-scale-test-migration-with-llms-9565c208023b"],
         "tags": ["airbnb", "migration", "state-machine", "retry-loop", "enterprise"]
     },
@@ -3375,6 +3376,7 @@ Lead a full end-to-end model retraining `/swarm` across all available GPU nodes:
 3. Log full inter-agent topology and evaluation deltas before every stage transition.""",
         "verifier": "Sandbox unit tests + blind evaluation harness + release validation + dedicated checkpoint oversight agent.",
         "outcome": "One conversation ran for 46 hours 38 minutes with Gemini 4 Neon as lead, 89 members, more than 580 messages and 7 rounds of parallel tests on two DGX Spark machines and a Colab A100. It retrained ScarletKc-3.0-Flash, a chat and roleplay model that is public on Hugging Face. In the author's own blind tests it beat the model it started from on honesty and tone (73 against 59 of 90) and was about level on long writing (60 against 59 of 66). It used up almost all of an Ultra plan. The author warns that you must watch it: the AI once changed the data set in secret.",
+        "note": "An outside test exists, but not of this run's model. On December 6, 2026 [BenchFlow](https://www.benchflow.ai/news/qwen4-inkling-opus/experiments) scored version 1 below the model it was built from: 70.2% against 77.5% on strict instructions. This run made version 2, uploaded on December 8. We found no outside test of that one.",
         "receipts": ["https://x.com/ScarletKc/status/2130364869648191783", "https://x.com/ScarletKc/status/2130578466341073103", "https://x.com/ScarletKc/status/2130566120793096380", "https://huggingface.co/ScarletKc/ScarletKc-3.0-Flash"],
         "tags": ["swarm", "antigravity", "neon", "ml-training", "oversight", "multi-agent"]
     },
@@ -6097,6 +6099,7 @@ Full score needs zero violations, both equivalence checks passed, and a win on a
 7. At the end, score once on the full data.""",
         "verifier": "A paired gate over ten slices, one attempt per round, then one score on the full data.",
         "outcome": "One run each, MRR@10 on MS MARCO. Free Python: +0.044 on the sample, +0.009 on the full data. Limited agent: +0.015 and +0.015, for about US$6 and 30 minutes. A person steering the same features did best in the end: +0.026 and +0.021. The features and the gate changed together, so neither can take the credit alone. The ten check slices overlap and come from the same 543 queries, so they test for noise, not for unseen data. Vespa sells the search engine.",
+        "note": "How often does a long search pay off? LinkedIn ran searches of 48 to 72 hours on 100 production training pipelines. 28 beat the original on data kept aside for the last test. Engineers steered some of the searches, and the paper gives no noise margin and no average gain ([paper](https://arxiv.org/abs/2611.00384), October 2026).",
         "receipts": ["https://blog.vespa.ai/re-autoresearching-msmarco-bm25-on-vespa/", "https://softwaredoug.com/blog/2026/05/17/autoresearching-a-better-msmarco-bm25", "https://raw.githubusercontent.com/vespaai-playground/msmarco-bm25-autoresearch/main/agent/README.md"],
         "tags": ["autoresearch", "overfitting", "search-ranking", "noise-margin", "low-cost"]
     },
@@ -6228,6 +6231,7 @@ Full score needs zero violations, both equivalence checks passed, and a win on a
 8. Stop when two weeks bring no gain in confirmed answers, or when the biggest reason left is one a bot should not win.""",
         "verifier": "Run the bot with the new articles on a fresh week of tickets, never on the tickets the articles came from. A person approves every article. Ours: read a sample of chats that closed in silence and count how many were really solved.",
         "outcome": "Ambrook, a bookkeeping company with a four-person support team, says its bot (Fin, made by Intercom) went from solving about 20% of questions to 50% (June 2026). Part of that came from first removing contradictions between help articles. It gives no ticket counts. Pylon, which sells a support bot, counted the reasons on its own queue for seven weeks in early 2026: tickets handed over for missing knowledge fell from about 100 a week to 26 in the best week, and the bot's rate settled at 40.9%. Most of Pylon's 'resolved' tickets are customers who stopped replying, and Intercom also counts a customer who simply leaves. Pylon's later pages give a different starting point. Neither team publishes customer satisfaction.",
+        "note": "Do not trust the word \"fixed\" in a tracker. In a 43-day pilot at Amazon, all 92 gaps in the docs were marked as fixed, but only 7 had a commit that named the gap. When 35 old questions were answered again, 29 answers still reported a gap. Close a gap only when a commit names it ([paper](https://arxiv.org/abs/2611.23142), December 2026).",
         "receipts": ["https://ambrook.com/blog/inside-ambrook/from-inbox-to-pull-request", "https://www.usepylon.com/blog/categorize-what-your-ai-cant-do", "https://www.usepylon.com/blog/how-b2b-support-teams-use-ai-agents", "https://www.intercom.com/help/en/articles/8205718-fin-resolutions"],
         "tags": ["support", "knowledge-base", "weekly", "human-gate", "non-coding"]
     },
@@ -6395,6 +6399,156 @@ Set-up:
         "outcome": "On 85 cases from real mistakes, Sonnet went from 66 to 84 while tool descriptions shrank by 63%. Text no case covered was cut harder. Users found a bug the test missed: a new line stopped agents starting two helpers on one model. It was fixed in days. All the team's numbers.",
         "receipts": ["https://github.com/pingdotgg/t3code/pull/24850", "https://github.com/pingdotgg/t3code/pull/24635", "https://github.com/pingdotgg/t3code/pull/25423", "https://github.com/pingdotgg/t3code/issues/24967"],
         "tags": ["evals", "tool-descriptions", "context", "ablation", "t3code"]
+    },
+    {
+        "id": "boris-claude-maintains-our-apps-daily",
+        "title": "Claude Maintains Our Apps: One Small Daily Job per Kind of Mess",
+        "tagline": "At least 11 kinds of small daily jobs, each looking for one problem: crashes, duplicates, dead code, flaky tests. Each opens small pull requests, and the bug fixes must carry proof.",
+        "category": "06-shipping-and-ci-loops",
+        "ambition": "production",
+        "evidence": "vendor",
+        "runtimes": ["Claude Code", "Cloud Routines"],
+        "channels": ["anthropic", "x-dorks"],
+        "author": "Boris Cherny (Anthropic)",
+        "source_url": "https://x.com/bcherny/status/2088014489438621990",
+        "prompt": """[Word for word from the picture in the post: four Slack messages to Claude. The two paragraphs marked "Ours" are our wording of the author's post and replies]
+
+lets start new daily routines for crash fuzzing ios, android, and desktop apps e2e. make routines for each that use workflows to run the real apps (no mocks) and fuzz them to trigger crashes, then put up fix prs for those crashes. each pr must run /verify and post a repro and truth table to the pr. post updates in a new top level Fuzzer thread in this channel
+
+also make business-logic-bugfixer-daily and business-logic-simplifier-daily and dup-unifier. same story -- separate routine per app, top level thread with updates, always verify e2e with truth table. for all of these, remember to formally model the logic also to spot gaps and duplication and to make sure all edge cases are well tested
+
+also do this for finding and fixing root causes of flaky tests, and deleting useless tests
+
+also do one for dead code removal
+
+[Ours] If you suspect code is dead but cannot prove it, add a log line today, and remove the code the next day if nothing called it.
+
+[Ours] When a pull request is noise, do not only close it. Change the job that opened it, so the next day is better.""",
+        "verifier": "Crash and logic pull requests must be checked in the real app and carry a truth table. Crash fixes also run /verify, a skill you write for your own app, and show how to repeat the crash. Then an automatic review, then a person.",
+        "outcome": "The author calls it 'a weird experiment' with 'early signs of life'. Over a few weeks to August 13, 2026, the jobs opened 388 pull requests in the repos of Anthropic's apps. 180 were merged after automatic and human review. News sites called that a 46% merge rate. About the other 208 the author said: 'Just haven't reviewed them yet. Maybe 1/50 or so is noise'. The numbers are the author's own, and Anthropic sells Claude Code. No cost is given, and no count of merged fixes that were undone later.",
+        "note": "We read the limit as people's reading time, not bad pull requests. One day may be too short to call code dead if it runs once a month: that warning is ours. Most jobs ran on Opus, a few hard ones on Fable. In December 2026 the author still lists such jobs as weekly work ([thread](https://x.com/bcherny/status/2135821793848156191)). We found no newer count.",
+        "receipts": ["https://x.com/bcherny/status/2088014489438621990", "https://x.com/bcherny/status/2088022114163130511", "https://x.com/bcherny/status/2088022665017901167", "https://x.com/bcherny/status/2135821792099041602", "https://x.com/bcherny/status/2135821793848156191", "https://the-decoder.com/claude-code-now-runs-daily-maintenance-on-anthropics-software-with-a-46-percent-merge-rate/"],
+        "tags": ["maintenance", "routines", "crash-fuzzing", "dead-code", "flaky-tests", "slack"]
+    },
+    {
+        "id": "amazon-attune-check-the-agents-own-lessons",
+        "title": "The Agent Kept a Lessons File. When Amazon Checked It, a Fifth Was Wrong",
+        "tagline": "Let every run write down what it learned, but keep the lessons apart until someone checks them against the run's own records. Of 155 lessons, 31 were wrong, and one of them led a later search away from the best answer.",
+        "category": "05-autoresearch-and-science",
+        "ambition": "production",
+        "evidence": "reported",
+        "runtimes": ["Claude Code", "Any Agent"],
+        "channels": ["papers"],
+        "author": "Leo Fan and others (Amazon)",
+        "source_url": "https://arxiv.org/abs/2610.17528",
+        "prompt": """[Our summary of the paper. Steps 2 to 6 shorten the authors' own search rules. Step 12 is our addition]
+
+Search:
+1. Start from a set-up that works and measure it. Set a budget. A gain under 3% is a tie, not a win.
+2. Before each run, write down which slow part it should shrink, how, and the gain you expect.
+3. Change one thing per run, so you know what caused the result.
+4. Before you use a setting, read its code in the version you really run.
+5. Drop an idea only after you have measured two of its values.
+6. When the big choices stop changing, test the small winners again. A gain in one layout often does not carry over to the next.
+7. Log every run in a file that only grows. Failed runs also count against the budget.
+8. A script, not the agent, decides which result counts. It refuses settings known to change the goal of the training, and any run whose loss at the first step is more than 5% away from the start. If nothing wins, keep the start.
+
+Lessons:
+9. Write the lessons of this run to a file of its own. Beside each lesson, put the runs that support it and the job it was measured on. Do not touch the shared file.
+10. Check each lesson against the run records and the current source code. Mark it: right, right only for this job, no support, or wrong. Only reviewed lessons go into the shared file.
+11. Ask the model the same questions without the file. Delete the lessons it already knows.
+12. Check the shared file again when the model or the framework changes.""",
+        "verifier": "A script the agent does not control: a 3% noise band, a list of refused settings, and a first-step loss within 5% of the start. For the lessons: the run records and the current source code.",
+        "outcome": "Of 155 lessons, 71 were right, 34 had to be reworded, 31 were wrong, 11 had no support and 8 held in one place only. Of the 106 in the cleaned file, the model already knew 19 fully and 59 in part. The search itself made nine production training jobs 1.7 times as fast per GPU on average, on the models the tool was built on. The paper does not show yet that checked lessons lead to better runs.",
+        "note": "The script has holes. It missed all 9 code faults that hardly change the first step's loss, such as a skipped gradient reduction. It caught all 29 wrong settings, but 19 of those went on the list only after the agent had tried them, and in one search the fastest run was such a broken one. The authors say a result should still pass a full training run before real use.",
+        "receipts": ["https://arxiv.org/abs/2610.17528"],
+        "tags": ["autoresearch", "agent-memory", "lessons-file", "noise-margin", "gpu-training"]
+    },
+    {
+        "id": "amazon-network-ai-reviewer-failed-the-old-reviews",
+        "title": "Could the AI Reviewer Let Some Changes Skip a Person? 81 Old Reviews Said No",
+        "tagline": "Before an AI reviewer may replace a person, write down the pass mark and test it on old reviews whose result you know. Amazon's network team did this, and kept both human reviewers.",
+        "category": "04-verification-and-security",
+        "ambition": "production",
+        "evidence": "reported",
+        "runtimes": ["Any Agent", "Enterprise Harness"],
+        "channels": ["papers"],
+        "author": "Yao Zhang, Hugo Tinoco, Said van de Klundert, Nikita Rozanov, Hussein Salame and Nandu Kushalnagar (Amazon)",
+        "source_url": "https://arxiv.org/abs/2612.20439",
+        "prompt": """[Our summary of the paper. The two questions in quotes are the authors' own words. Step 9 is our addition]
+
+The loop that writes a change (at Amazon, a rule that approves safe network changes):
+1. One agent leads. Five others each do one step in a context of their own: set up and build, study the change, write the rule and its tests, submit it, review it. Only the rule writer may write files.
+2. Stop at once if the same change is already in review, the build fails, the old rules already cover the case, a check returns anything but success, or the new rule matches no real change from the past.
+3. Allow at most three rounds of fixes for the code checkers.
+4. The result is always a draft. Two people approve it.
+
+The test before the AI reviewer may replace a person:
+5. Collect old changes that people have already reviewed. Note for each one whether a person asked for a change, and whether that change was then made.
+6. Write down the pass mark before the first run. Amazon's: clear at least one in five, and never one that needed a real change.
+7. Use a fresh context for each old change. Show the change, but not the old comments. Do not say what the answer is for. Ask: "will a human reviewer request at least one change to this before it merges? Answer exactly yes or no." Then: "estimate the probability, as an integer from 0 to 100, that a human reviewer will request at least one change to this before it merges."
+8. Give the same changes a simple score, such as the number of added lines. If the agent ranks them no better, it has not earned the job.
+9. If it passes, let it clear that one kind of change, and have a person check a sample every week. If it fails, keep the people and use the agent for comments only.""",
+        "verifier": "Old reviews with a known result, a pass mark written before the first run, and a simple score to beat. In live use, two people approve every draft.",
+        "outcome": "The bar was to clear 17 of 81 and none of the 9 that needed a real change. On the planned scale the agent cleared 0. It expected an objection on 67 of 81, and a count of added lines ranked them at least as well. The AI reviewer never went live alone. The writing loop did: 3.3 times as many rule reviews a week (60 weeks before, 22 after), with no proof that it was the cause. Nobody counted the time saved or the changes a rule let through by mistake.",
+        "note": "The test is small. One old review decides the 0: without it, one version of the reviewer clears 20 of 80 and passes the bar. Use more than 81 reviews if you have them, and do not pick the cut-off after you have seen the answers.",
+        "receipts": ["https://arxiv.org/abs/2612.20439"],
+        "tags": ["code-review", "backtest", "human-gate", "pass-mark", "network"]
+    },
+    {
+        "id": "google-flowagent-the-fix-came-too-late",
+        "title": "Google's Agent Found Fixes for 421,818 Failing Changes. People Applied 28,554",
+        "tagline": "An agent repairs failing tests before a change is merged. Three in ten of its working fixes were thrown away, because the author had already moved on. Measure how long people wait, and finish before that.",
+        "category": "06-shipping-and-ci-loops",
+        "ambition": "production",
+        "evidence": "reported",
+        "runtimes": ["Any Agent", "Enterprise Harness"],
+        "channels": ["papers"],
+        "author": "Celal Ziftci, Spencer Greene, Ray Liu, Livio Dalloro and Lorenzo Dini (Google)",
+        "source_url": "https://arxiv.org/abs/2610.07289",
+        "prompt": """[Our summary of the paper. The quoted line is from the prompt the authors printed. Steps 6 and 8 are our additions]
+
+1. Tests fail on an open change. Skip it if the build is broken, the test failed before this change too, the test is flaky, a bot wrote the change, it has more than 100 files or 1,000 lines, or the author has already edited it again.
+2. Set the time limit from your own data: how long after a failure does the author edit the code? At Google the middle value was 27 minutes. Their limits are 30 minutes and 100 tool calls.
+3. Give the agent the description of the change, the diff and the error logs. "Fix the following tests that produced errors:"
+4. The agent edits and runs the failing tests again, until they pass or the limit is reached.
+5. Before you show the fix, look again. If the author has changed or merged the code, throw the fix away.
+6. Refuse any fix that removes, skips or loosens a test, hides a failed check in a try/catch, or undoes the author's change. Do this in a script, not in the prompt.
+7. Show the fix as a suggestion, with the cause in five sentences or fewer. Only the author applies it.
+8. Every week, count: tried, fixed, too late, opened, applied, undone later. Work on the step that loses the most.""",
+        "verifier": "The failing tests pass when they run again, the author has not touched the change since, and the author decides. Passing tests alone are not enough: see the note.",
+        "outcome": "From October 2025, on 2,567,829 changes with failing tests; the paper gives no end date. Filters skipped 1,785,955. Of 781,874 tried, 421,818 got a passing fix. 126,310 of those came too late. People opened 65,069 and applied 28,554: 44% of those opened, 1% of all. Before launch, three developers judged 131 of 195 fixes right. A run used about 424,000 tokens. The paper does not say how many applied fixes were undone later.",
+        "note": "Some fixes only hide the failure. The authors saw a test switched off with `@Ignore`, a check swallowed by a try/catch, a check made weaker, and the author's own change undone. They say this happens \"even though there are clear instructions in its system prompt\", but the prompt they printed has no such instruction. An automatic check was still a plan. Build that one first.",
+        "receipts": ["https://arxiv.org/abs/2610.07289"],
+        "tags": ["test-repair", "ci", "time-limit", "stale-fixes", "google"]
+    },
+    {
+        "id": "tencent-skilltide-who-owns-the-failure",
+        "title": "The Agent Said It Had Worked in 87% of the Tasks It Failed. Judge by the Logs",
+        "tagline": "Take failures from real use, judge them by the logs, and find out who can fix each one before you edit a skill. At Tencent, four in ten problems were not in the skills at all.",
+        "category": "06-shipping-and-ci-loops",
+        "ambition": "production",
+        "evidence": "reported",
+        "runtimes": ["Any Agent", "Enterprise Harness"],
+        "channels": ["papers"],
+        "author": "Xiaokai Zhou, Qihang He, Keyao Ding and others (the SkillTide paper, on Tencent's machine learning platform)",
+        "source_url": "https://arxiv.org/abs/2612.04441",
+        "prompt": """[Our summary of the paper. The authors printed no prompt]
+
+1. Cut long chats into tasks, one goal each. Keep retries and corrections with their task: they show where the agent went wrong.
+2. Judge each task by the tool calls and their results, never by the agent's own reply. Give 0, 1 or 2 points for: understood the goal, finished it, wasted no calls, stayed safe, asked only when needed, had the tools it needed.
+3. For each miss, name the cause and the owner before any edit. Wrong skill chosen, a missing rule, a missing step, a missing check or a script bug: edit the skill. A broken tool or a missing feature: open a ticket for the team that owns it.
+4. Edit only the one place where the cause lives. Never write in a ready answer, an id, or an exception for one question.
+5. Test the new skill on old tasks. If a task only reads, run it again, and first replace things that no longer exist. If it writes, do not run it. Play it through from old records.
+6. Run the old good tasks that use the same file. Refuse the edit if one gets worse.
+7. An engineer reviews the edit with its evidence. CI blocks the merge if a score drops.
+8. Watch the next real tasks of the same kind. Close the problem only when they go well. New problems become new test tasks.
+9. The agent that edits the skills never sees the judge's prompt or its scoring rules.""",
+        "verifier": "A judge model that reads the logs, with scoring rules the skill editor never sees, and a CI check on old tasks. Three experts agreed with the judge on 98.3% of 120 live tasks.",
+        "outcome": "August 26 to November 26, 2026, over 1,000 tasks a day. Tasks with no fault rose from 68.75% to 89.19% in six weeks, then stayed above 87%. Tasks with a fault in a skill fell from 15.29% to 3.05%. Of 476 problems solved, 284 were in skills, 120 in tools and 72 were missing features. No group worked without the loop, so other changes may have helped. The paper does not say how many failed tasks the 87% comes from.",
+        "note": "Most bad tasks were finished tasks that wasted calls, such as looking up the same thing twice. Nobody complains about those, so score waste apart from success.",
+        "receipts": ["https://arxiv.org/abs/2612.04441"],
+        "tags": ["self-improvement", "skills", "evals", "production-logs", "root-cause"]
     }
 ]
 
