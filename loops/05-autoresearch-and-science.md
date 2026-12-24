@@ -2,7 +2,7 @@
 
 > Karpathy keep-or-revert loops, frontier physics & astronomy discovery prompts, multi-GPU lab swarms, and Lean math proving.
 
-**60 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**61 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -66,6 +66,7 @@
 - [A Long Run Gets Stuck on Its First Idea. Give the Same Files to Four Empty Chats](#microsoft-fork-and-flush-four-empty-chats): At one third and two thirds of the budget, copy the folder four times and start an empty chat in each. Give each a short turn, then go on with the best one. Microsoft Research calls it Fork-and-Flush.
 - [One Branch Crashes, Every Branch Learns the Fix. Steps That Ran Rose from 55% to 79%](#columbia-shared-list-of-broken-calls): When one try crashes, write down the broken call and what fixed it, and give that list to every other try before it writes code. Keep timeouts off the list.
 - [A Failed Search Is Not a Limit: 400 Contest Puzzles, One Idea at a Time](#cheng-neurogolf-failed-search-is-not-a-limit): Give each worker one puzzle, one idea and about 20 minutes. Keep a program only if it is correct and cheaper. Write down how far a failed search went: of 97 costs that searches had failed to beat, 51 were beaten by the deadline.
+- [The Agent Writes the Idea, the Pipeline Keeps the Answers (ZOZO)](#zozo-pipeline-keeps-the-answers): An agent writes new versions of a live prediction model, but it cannot run its own code or see the answers. A separate pipeline scores every idea. In the end, most of the gain came from data that people added.
 
 ---
 
@@ -1256,6 +1257,7 @@ Write a suspected contradiction on a line that starts with "> Maintainer note:".
 
 - **Verifier / Stop Signal:** Probe questions answered from the wiki alone. Add a hidden set, because the paper scores on the same questions that drove the repairs.
 - **Observed Outcome / Receipts:** On 17 synthetic topics of 80 documents, wikis built blind scored 1 out of 5 on 55.1% of probe questions. With the best of one or two repair rounds this fell to 24.8%, and the mean score rose from 2.17 to 3.18. Pinning random passages gained only 0.16. The same model wrote and judged the wikis, and plain retrieval (3.64) or giving the model all raw documents (3.47) still did better. About 50 minutes and $1 to $2 per topic per round (May 2026).
+- **Worth knowing:** A warehouse software team at Woowa Brothers (Korea) did something close with 107 real questions from its help channel: one agent answered from the wiki alone, and another compared the answers with what the developers had said at the time. After four rounds of filling gaps, useful answers rose from 55 to 84, but confident wrong ones only fell from 10 to 7 (our sum), on the same 107 questions each time, graded by an AI, and "useful" includes answers that only name the right thing to check or person to ask ([post in Korean](https://techblog.woowahan.com/28663/), November 30, 2026, self-reported).
 - **Primary Links:** [receipt 1](https://arxiv.org/html/2605.07068v1)
 
 ---
@@ -1660,5 +1662,40 @@ Lessons:
 - **Observed Outcome / Receipts:** One person with Claude and Codex, July 2026, about 213.5 hours: from 7,240.26 to 7,655.34 points. The author says the end score matches Kaggle's final table. Of 394 puzzles with full records, 348 got cheaper. The notes held 97 costs marked with at least two failed searches. At the deadline 51 had been beaten, 35 stood, 11 final programs cost more. Biggest limit: it started from another person's public package and used other public work too, so the agents' own share is unknown.
 - **Worth knowing:** The person sent 444 messages and steered the process, but did not review single solutions. $800 is the price of four subscriptions for a month, not the use. We could not open Kaggle's table or rules. A beaten cost does not prove that a note was wrong or stopped anybody. One worker accepted a program that an earlier worker had rejected under the same name (10 wrong of 2,000 fresh cases). A team with 330 ChatGPT agents came seventh here, [its university says](https://www.hse.ru/en/news/edu/1189861913.html).
 - **Primary Links:** [receipt 1](https://arxiv.org/html/2609.13299) · [receipt 2](https://www.hse.ru/en/news/edu/1189861913.html)
+
+---
+
+<a id="zozo-pipeline-keeps-the-answers"></a>
+## The Agent Writes the Idea, the Pipeline Keeps the Answers (ZOZO)
+
+*An agent writes new versions of a live prediction model, but it cannot run its own code or see the answers. A separate pipeline scores every idea. In the end, most of the gain came from data that people added.*
+
+- **Author / Source:** 吉本 (data science team, ZOZO) · [https://techblog.zozo.com/entry/ai-agent-model-exploration](https://techblog.zozo.com/entry/ai-agent-model-exploration)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
+- **Ambition:** `production` · **Runtimes:** `Any Agent` · **Discovery Channels:** `company-blog`
+
+```text
+[Our summary of a post in Japanese. ZOZO published no prompt. The words in quotes are ZOZO's, the translation is ours. Ours: step 9]
+
+SET UP (people)
+1. People build the data table and decide which inputs are in it. The agent can reshape these inputs. It cannot add new ones.
+2. Give the agent read-only tools: the list of the best ideas, the details of one idea, totals for the inputs. Give it no shell. Fix the list of libraries it may use.
+
+EACH IDEA (the agent writes, a pipeline runs)
+3. A person starts the agent and sets how many ideas it writes this time. The agent first reads the past results, the failed ones too.
+4. One idea is three files: a description, the settings, and the code. The description has four parts: the guess, the one change, the risks, and the expected result. The expected result is a number, written before the run.
+5. Two checks come before any run: a code scan, and a second AI session that has no tools and reads the code. If either finds a problem, the idea does not run.
+6. The pipeline runs the code under an account that can reach almost nothing else. The code gets the test data without the answers and gives back only its predictions. The pipeline compares them with the answers, which it alone holds.
+7. "We do not use the estimate the agent wrote in its description. Pass or fail is decided only by the numbers the pipeline measured." Every score becomes one row in the table, also when the idea failed. The next agent reads that table.
+
+STOP AND SHIP
+8. A person picks the winner from the table. The code is rewritten for live use and a person reviews it. Measure the winner again on days later than those used to train and choose.
+9. When new ideas on the same inputs no longer beat the best one, stop. Ask people for better data, not the agent for more ideas.
+```
+
+- **Verifier / Stop Signal:** A separate pipeline that alone holds the true answers. The agent cannot run its own code. The final score comes from later days that were not used to train or to choose.
+- **Observed Outcome / Receipts:** About 150 ideas scored in about a month from the end of May 2026, about 200 in all, nearly 90% written by the agent. The model now in use scores about 37% higher offline than the old one (Qini AUC, 95% range +32% to +40%), on 6 later days. Biggest limit: most of that came from people, who raised the inputs from 4 to 97. The new method added nothing on the 4 and about 8% on the 97, and people steered part of that. The post does not claim more sales.
+- **Worth knowing:** Source in Japanese, our translation. The numbers are ZOZO's own (December 15, 2026). The 8% has a 95% range of +5% to +12%. By the end of the month, new methods on the same inputs hardly beat the best one any more. Then people added inputs, and scores rose again. A person started every batch, sometimes with a direction. Not given: the cost, how often the agent's forecasts were right, and what a plain automatic search finds in as many tries. The agent is built with the Claude Agent SDK.
+- **Primary Links:** [receipt 1](https://techblog.zozo.com/entry/ai-agent-model-exploration)
 
 ---

@@ -2,7 +2,7 @@
 
 > /goal, /loop, /schedule, Ralph, context ablation, and pull requests that ship while you are away. Some are used in production. Those marked recipe have no published result.
 
-**50 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**51 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -56,6 +56,7 @@
 - [Claude Maintains Our Apps: One Small Daily Job per Kind of Mess](#boris-claude-maintains-our-apps-daily): At least 11 kinds of small daily jobs, each looking for one problem: crashes, duplicates, dead code, flaky tests. Each opens small pull requests, and the bug fixes must carry proof.
 - [Google's Agent Found Fixes for 421,818 Failing Changes. People Applied 28,554](#google-flowagent-the-fix-came-too-late): An agent repairs failing tests before a change is merged. Three in ten of its working fixes were thrown away, because the author had already moved on. Measure how long people wait, and finish before that.
 - [The Agent Said It Had Worked in 87% of the Tasks It Failed. Judge by the Logs](#tencent-skilltide-who-owns-the-failure): Take failures from real use, judge them by the logs, and find out who can fix each one before you edit a skill. At Tencent, four in ten problems were not in the skills at all.
+- [Nobody Knows the Old Rules, So the Old Server Is the Answer Key (CyberAgent)](#cyberagent-old-server-is-the-answer-key): Agents first wrote specs from the code of an app more than ten years old, and nobody could tell if they were right. Then the team recorded what the old server really does, and checked every rebuilt API against that.
 
 ---
 
@@ -1378,5 +1379,39 @@ also do one for dead code removal
 - **Observed Outcome / Receipts:** August 26 to November 26, 2026, over 1,000 tasks a day. Tasks with no fault rose from 68.75% to 89.19% in six weeks, then stayed above 87%. Tasks with a fault in a skill fell from 15.29% to 3.05%. Of 476 problems solved, 284 were in skills, 120 in tools and 72 were missing features. No group worked without the loop, so other changes may have helped. The paper does not say how many failed tasks the 87% comes from.
 - **Worth knowing:** Most bad tasks were finished tasks that wasted calls, such as looking up the same thing twice. Nobody complains about those, so score waste apart from success.
 - **Primary Links:** [receipt 1](https://arxiv.org/abs/2612.04441)
+
+---
+
+<a id="cyberagent-old-server-is-the-answer-key"></a>
+## Nobody Knows the Old Rules, So the Old Server Is the Answer Key (CyberAgent)
+
+*Agents first wrote specs from the code of an app more than ten years old, and nobody could tell if they were right. Then the team recorded what the old server really does, and checked every rebuilt API against that.*
+
+- **Author / Source:** Yutaka Uchiyama and tsuchiya (CyberAgent Developers Blog) · [https://developers.cyberagent.co.jp/blog/archives/68521/](https://developers.cyberagent.co.jp/blog/archives/68521/)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
+- **Ambition:** `production` · **Runtimes:** `Any Agent` · **Discovery Channels:** `company-blog`
+
+```text
+[Our summary of a talk between two engineers, published in Japanese. They published no prompt. This is the server part. Ours: step 8]
+
+RECORD THE OLD SERVER
+1. Run the old server in a container, with test data in its database. Replace outside services, such as social login and email, with stand-ins, so that every run is the same.
+2. Send requests and save the replies. For requests that write, also save what is in the database afterwards.
+
+EACH API
+3. An agent reads the old code and writes a design. A person reviews it.
+4. Write the tests first and see them fail. Then write the new code.
+5. Check in this order: lint and unit tests, a review by another AI, the match with the recorded replies. If a check fails, go back a step and take the finding along. If it still fails after several tries, the API goes to a person.
+6. Keep one shared list of what will not be moved, such as features nobody uses. Only people decide what goes on it. If the agent leaves out anything that is not on the list, the check fails.
+
+GO LIVE
+7. Move one part at a time and keep a way back. This team moved the batch jobs, the search, the API and then the database. It raised the share of app traffic on the new API bit by bit.
+8. Count the mismatches the match finds and the APIs that go to a person. If the new API has another shape, write down how each new reply maps to the old one before you compare.
+```
+
+- **Verifier / Stop Signal:** The recorded replies and database contents of the old server, after lint, unit tests and a review by another AI. Leaving something out fails unless people put it on the list. People review every design.
+- **Observed Outcome / Receipts:** The old server had about 210 APIs. Some were dropped or merged, and about 160 were rebuilt in Go, 80 of them in September 2026. The new app shipped in October, still on the old API. Traffic then moved step by step, and the database in December, the team says without big problems. Biggest limit: no count of mismatches found or of APIs handed to people. The new API has another shape, and the post does not say how the match deals with that.
+- **Worth knowing:** Source in Japanese, our translation. The numbers are the team's own (December 21, 2026). What failed first: one spec took hours to write, and people approved specs that could not be built. The app team stayed with that plan until the end of July. An outside firm tested the new app, but that app still used the old API. The recorded cases were picked from tests an AI had written, so what those miss stays unseen. Five people at the end, a little over a year in all. No cost figure.
+- **Primary Links:** [receipt 1](https://developers.cyberagent.co.jp/blog/archives/68521/)
 
 ---

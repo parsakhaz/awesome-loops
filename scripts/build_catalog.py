@@ -593,7 +593,7 @@ Do a deep scan of all hot paths in this codebase and fix any unnecessary sequent
 Go through my API routes and trace every database query they run. Find the tables that are missing indexes, any N+1 queries, and anything that does a full table scan, then add the right indexes and query fixes (verified with EXPLAIN ANALYZE where possible) so the slow endpoints get faster.""",
         "verifier": "EXPLAIN ANALYZE query plans showing index scans + migration validation + route tests passing.",
         "outcome": "Shared as a prompt of the day. No result is published.",
-        "note": "In PostgreSQL, `EXPLAIN ANALYZE` [really runs the query](https://www.postgresql.org/docs/current/sql-explain.html), so on an UPDATE or DELETE it changes your data. The prompt does not say which database to use: give the agent a copy, never the live one.",
+        "note": "In PostgreSQL, `EXPLAIN ANALYZE` [really runs the query](https://www.postgresql.org/docs/current/sql-explain.html), so on an UPDATE or DELETE it changes your data. The prompt does not say which database to use: give the agent a copy, never the live one. SmartHR, a Japanese software company, runs a related hunt twice a month: before the fix the agent breaks the old code on purpose and adds a test where none fails, and afterwards old and new code must give the same return values and database writes on the same data. [Its post](https://tech.smarthr.jp/entry/2026/12/24/125610) (in Japanese, December 24, 2026, self-reported) says the nine processes the AI improved all send fewer queries, 33% to 111% of the cut the AI had forecast, but gives no query counts, no times and no number of tries.",
         "tags": ["sql", "database", "indexes", "n+1", "api-performance"]
     },
     {
@@ -5891,6 +5891,7 @@ Write a suspected contradiction on a line that starts with "> Maintainer note:".
 [Ours] Keep a second set of questions that the builder never sees. Report that score, not the first one.""",
         "verifier": "Probe questions answered from the wiki alone. Add a hidden set, because the paper scores on the same questions that drove the repairs.",
         "outcome": "On 17 synthetic topics of 80 documents, wikis built blind scored 1 out of 5 on 55.1% of probe questions. With the best of one or two repair rounds this fell to 24.8%, and the mean score rose from 2.17 to 3.18. Pinning random passages gained only 0.16. The same model wrote and judged the wikis, and plain retrieval (3.64) or giving the model all raw documents (3.47) still did better. About 50 minutes and $1 to $2 per topic per round (May 2026).",
+        "note": "A warehouse software team at Woowa Brothers (Korea) did something close with 107 real questions from its help channel: one agent answered from the wiki alone, and another compared the answers with what the developers had said at the time. After four rounds of filling gaps, useful answers rose from 55 to 84, but confident wrong ones only fell from 10 to 7 (our sum), on the same 107 questions each time, graded by an AI, and \"useful\" includes answers that only name the right thing to check or person to ask ([post in Korean](https://techblog.woowahan.com/28663/), November 30, 2026, self-reported).",
         "receipts": ["https://arxiv.org/html/2605.07068v1"],
         "tags": ["wiki", "research", "lost-facts", "probe-questions", "knowledge-base"]
     },
@@ -6837,6 +6838,71 @@ AFTERWARDS
         "note": "The person sent 444 messages and steered the process, but did not review single solutions. $800 is the price of four subscriptions for a month, not the use. We could not open Kaggle's table or rules. A beaten cost does not prove that a note was wrong or stopped anybody. One worker accepted a program that an earlier worker had rejected under the same name (10 wrong of 2,000 fresh cases). A team with 330 ChatGPT agents came seventh here, [its university says](https://www.hse.ru/en/news/edu/1189861913.html).",
         "receipts": ["https://arxiv.org/html/2609.13299", "https://www.hse.ru/en/news/edu/1189861913.html"],
         "tags": ["contest", "failed-search-notes", "code-golf", "parallel", "public-start"]
+    },
+    {
+        "id": "zozo-pipeline-keeps-the-answers",
+        "title": "The Agent Writes the Idea, the Pipeline Keeps the Answers (ZOZO)",
+        "tagline": "An agent writes new versions of a live prediction model, but it cannot run its own code or see the answers. A separate pipeline scores every idea. In the end, most of the gain came from data that people added.",
+        "category": "05-autoresearch-and-science",
+        "ambition": "production",
+        "evidence": "reported",
+        "runtimes": ["Any Agent"],
+        "channels": ["company-blog"],
+        "author": "吉本 (data science team, ZOZO)",
+        "source_url": "https://techblog.zozo.com/entry/ai-agent-model-exploration",
+        "prompt": """[Our summary of a post in Japanese. ZOZO published no prompt. The words in quotes are ZOZO's, the translation is ours. Ours: step 9]
+
+SET UP (people)
+1. People build the data table and decide which inputs are in it. The agent can reshape these inputs. It cannot add new ones.
+2. Give the agent read-only tools: the list of the best ideas, the details of one idea, totals for the inputs. Give it no shell. Fix the list of libraries it may use.
+
+EACH IDEA (the agent writes, a pipeline runs)
+3. A person starts the agent and sets how many ideas it writes this time. The agent first reads the past results, the failed ones too.
+4. One idea is three files: a description, the settings, and the code. The description has four parts: the guess, the one change, the risks, and the expected result. The expected result is a number, written before the run.
+5. Two checks come before any run: a code scan, and a second AI session that has no tools and reads the code. If either finds a problem, the idea does not run.
+6. The pipeline runs the code under an account that can reach almost nothing else. The code gets the test data without the answers and gives back only its predictions. The pipeline compares them with the answers, which it alone holds.
+7. "We do not use the estimate the agent wrote in its description. Pass or fail is decided only by the numbers the pipeline measured." Every score becomes one row in the table, also when the idea failed. The next agent reads that table.
+
+STOP AND SHIP
+8. A person picks the winner from the table. The code is rewritten for live use and a person reviews it. Measure the winner again on days later than those used to train and choose.
+9. When new ideas on the same inputs no longer beat the best one, stop. Ask people for better data, not the agent for more ideas.""",
+        "verifier": "A separate pipeline that alone holds the true answers. The agent cannot run its own code. The final score comes from later days that were not used to train or to choose.",
+        "outcome": "About 150 ideas scored in about a month from the end of May 2026, about 200 in all, nearly 90% written by the agent. The model now in use scores about 37% higher offline than the old one (Qini AUC, 95% range +32% to +40%), on 6 later days. Biggest limit: most of that came from people, who raised the inputs from 4 to 97. The new method added nothing on the 4 and about 8% on the 97, and people steered part of that. The post does not claim more sales.",
+        "note": "Source in Japanese, our translation. The numbers are ZOZO's own (December 15, 2026). The 8% has a 95% range of +5% to +12%. By the end of the month, new methods on the same inputs hardly beat the best one any more. Then people added inputs, and scores rose again. A person started every batch, sometimes with a direction. Not given: the cost, how often the agent's forecasts were right, and what a plain automatic search finds in as many tries. The agent is built with the Claude Agent SDK.",
+        "receipts": ["https://techblog.zozo.com/entry/ai-agent-model-exploration"],
+        "tags": ["machine-learning", "hidden-answers", "forecast-first", "human-gate", "production"]
+    },
+    {
+        "id": "cyberagent-old-server-is-the-answer-key",
+        "title": "Nobody Knows the Old Rules, So the Old Server Is the Answer Key (CyberAgent)",
+        "tagline": "Agents first wrote specs from the code of an app more than ten years old, and nobody could tell if they were right. Then the team recorded what the old server really does, and checked every rebuilt API against that.",
+        "category": "06-shipping-and-ci-loops",
+        "ambition": "production",
+        "evidence": "reported",
+        "runtimes": ["Any Agent"],
+        "channels": ["company-blog"],
+        "author": "Yutaka Uchiyama and tsuchiya (CyberAgent Developers Blog)",
+        "source_url": "https://developers.cyberagent.co.jp/blog/archives/68521/",
+        "prompt": """[Our summary of a talk between two engineers, published in Japanese. They published no prompt. This is the server part. Ours: step 8]
+
+RECORD THE OLD SERVER
+1. Run the old server in a container, with test data in its database. Replace outside services, such as social login and email, with stand-ins, so that every run is the same.
+2. Send requests and save the replies. For requests that write, also save what is in the database afterwards.
+
+EACH API
+3. An agent reads the old code and writes a design. A person reviews it.
+4. Write the tests first and see them fail. Then write the new code.
+5. Check in this order: lint and unit tests, a review by another AI, the match with the recorded replies. If a check fails, go back a step and take the finding along. If it still fails after several tries, the API goes to a person.
+6. Keep one shared list of what will not be moved, such as features nobody uses. Only people decide what goes on it. If the agent leaves out anything that is not on the list, the check fails.
+
+GO LIVE
+7. Move one part at a time and keep a way back. This team moved the batch jobs, the search, the API and then the database. It raised the share of app traffic on the new API bit by bit.
+8. Count the mismatches the match finds and the APIs that go to a person. If the new API has another shape, write down how each new reply maps to the old one before you compare.""",
+        "verifier": "The recorded replies and database contents of the old server, after lint, unit tests and a review by another AI. Leaving something out fails unless people put it on the list. People review every design.",
+        "outcome": "The old server had about 210 APIs. Some were dropped or merged, and about 160 were rebuilt in Go, 80 of them in September 2026. The new app shipped in October, still on the old API. Traffic then moved step by step, and the database in December, the team says without big problems. Biggest limit: no count of mismatches found or of APIs handed to people. The new API has another shape, and the post does not say how the match deals with that.",
+        "note": "Source in Japanese, our translation. The numbers are the team's own (December 21, 2026). What failed first: one spec took hours to write, and people approved specs that could not be built. The app team stayed with that plan until the end of July. An outside firm tested the new app, but that app still used the old API. The recorded cases were picked from tests an AI had written, so what those miss stays unseen. Five people at the end, a little over a year in all. No cost figure.",
+        "receipts": ["https://developers.cyberagent.co.jp/blog/archives/68521/"],
+        "tags": ["migration", "legacy-code", "recorded-replies", "human-gate", "production"]
     }
 ]
 

@@ -204,7 +204,7 @@ Go through my API routes and trace every database query they run. Find the table
 
 - **Verifier / Stop Signal:** EXPLAIN ANALYZE query plans showing index scans + migration validation + route tests passing.
 - **Observed Outcome / Receipts:** Shared as a prompt of the day. No result is published.
-- **Worth knowing:** In PostgreSQL, `EXPLAIN ANALYZE` [really runs the query](https://www.postgresql.org/docs/current/sql-explain.html), so on an UPDATE or DELETE it changes your data. The prompt does not say which database to use: give the agent a copy, never the live one.
+- **Worth knowing:** In PostgreSQL, `EXPLAIN ANALYZE` [really runs the query](https://www.postgresql.org/docs/current/sql-explain.html), so on an UPDATE or DELETE it changes your data. The prompt does not say which database to use: give the agent a copy, never the live one. SmartHR, a Japanese software company, runs a related hunt twice a month: before the fix the agent breaks the old code on purpose and adds a test where none fails, and afterwards old and new code must give the same return values and database writes on the same data. [Its post](https://tech.smarthr.jp/entry/2026/12/24/125610) (in Japanese, December 24, 2026, self-reported) says the nine processes the AI improved all send fewer queries, 33% to 111% of the cut the AI had forecast, but gives no query counts, no times and no number of tries.
 
 ---
 
