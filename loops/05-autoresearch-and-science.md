@@ -64,7 +64,7 @@
 - [Cheapest Test First: 25 Overnight Experiments on an Agent Workflow's Cost](#superpowers-25-cheap-experiments-log-first): Answer from old runs when you can, then from single calls, then from full runs. Write the guess first, and read every score by hand.
 - [The Agent Kept a Lessons File. When Amazon Checked It, a Fifth Was Wrong](#amazon-attune-check-the-agents-own-lessons): Let every run write down what it learned, but keep the lessons apart until someone checks them against the run's own records. Of 155 lessons, 31 were wrong, and one of them led a later search away from the best answer.
 - [A Long Run Gets Stuck on Its First Idea. Give the Same Files to Four Empty Chats](#microsoft-fork-and-flush-four-empty-chats): At one third and two thirds of the budget, copy the folder four times and start an empty chat in each. Give each a short turn, then go on with the best one. Microsoft Research calls it Fork-and-Flush.
-- [One Branch Crashes, Every Branch Learns the Fix. Steps That Ran Rose from 55% to 79%](#columbia-shared-list-of-broken-calls): When one try crashes, write down the broken call and what fixed it, and give that list to every other try before it writes code. Keep timeouts off the list.
+- [One Branch Crashes, Every Branch Learns the Fix. Steps That Ran Rose from 55% to 79%](#columbia-shared-list-of-broken-calls): When one try crashes, write down the broken call and what fixed it, and give that list to every other try before it writes code. Our advice: keep timeouts off the list.
 - [A Failed Search Is Not a Limit: 400 Contest Puzzles, One Idea at a Time](#cheng-neurogolf-failed-search-is-not-a-limit): Give each worker one puzzle, one idea and about 20 minutes. Keep a program only if it is correct and cheaper. Write down how far a failed search went: of 97 costs that searches had failed to beat, 51 were beaten by the deadline.
 - [The Agent Writes the Idea, the Pipeline Keeps the Answers (ZOZO)](#zozo-pipeline-keeps-the-answers): An agent writes new versions of a live prediction model, but it cannot run its own code or see the answers. A separate pipeline scores every idea that passes two checks. In the end, most of the gain came from data that people added.
 
@@ -1586,7 +1586,7 @@ Lessons:
 - **Ambition:** `frontier` · **Runtimes:** `GitHub Copilot CLI`, `Any Agent` · **Discovery Channels:** `papers`
 
 ```text
-[Our summary of the paper. The lines in quotes are the authors' own prompts, word for word. Steps 10 and 11 are ours]
+[Our summary of the paper. The lines in quotes are the authors' own prompts, word for word. Steps 10 and 11 are ours, and so is the rule in step 1 that the agents cannot edit the scoring script]
 
 1. You need a scoring script that the agents cannot edit and that gives the same file the same score every time. Set a budget in money or tokens, long enough that one run alone would stop getting better. A script outside the agents counts the spending and starts and stops the chats. The authors never tell the agents the budget.
 2. Opening round: start 4 agents, each in an empty folder with an empty chat and the task text. Give each about 6% of the budget. The folder with the best score becomes the leader. Drop the other three.
@@ -1602,8 +1602,8 @@ Lessons:
 ```
 
 - **Verifier / Stop Signal:** A fixed scoring script outside the agents' reach that gives the same file the same score every time. The run stops when the budget is spent. The paper did not test noisy scores.
-- **Observed Outcome / Receipts:** 13 optimisation tasks, same token budget, five runs each (four on one). The average was 0.78, against 0.47 for one long run and 0.54 for the best of four short ones. The scale is relative: 0 is the worst result on a task, 1 the best. Real gains ran from tiny (72.59 to 72.81) to large but uneven (23.71 to 57.46). One long run won on a code-breaking task (155.3 against 144.6). On 11 tasks, copies alone gave 0.57, empty chats alone 0.55, both 0.71.
-- **Worth knowing:** A run cost about $60 to $1,000 in tokens. The budget was set where one long run stops gaining, so try this only on runs that long. Microsoft sells the agent used. On the task with the largest gain, the appendix shows one long run at 59.8, but the main table stops at 39.35 and does not say why. A Berkeley and Stanford team kept only the best program, not the files, and gained too ([paper](https://arxiv.org/abs/2610.20563)). On 29 Kaggle tasks, one long session won more medals than chains of fresh ones ([paper](https://arxiv.org/abs/2609.40303)).
+- **Observed Outcome / Receipts:** 13 optimisation tasks, same token budget, five runs of the new method on each (four on one). The average was 0.78, against 0.47 for one long run and 0.54 for the best of four short ones. The scale is relative: 0 is the worst result on a task, 1 the best. Real gains ran from tiny (72.59 to 72.81) to large but uneven (23.71 to 57.46). One long run won on a code-breaking task (155.3 against 144.6). On 11 tasks, one long run gave 0.45, copies alone 0.57, empty chats alone 0.55, both 0.71.
+- **Worth knowing:** A run cost about $60 to $1,000 in tokens. The budget was set where one long run stops gaining, so try this only on runs that long. Microsoft sells the agent used. On the task with the largest gain, the appendix shows one long run at 59.8, but the main table stops at 39.35. Another table counts only seven of the eight long runs on that task. The paper does not say why. A Berkeley and Stanford team kept only the best program, not the files, and gained too ([paper](https://arxiv.org/abs/2610.20563)). On 29 Kaggle tasks, one long session won more medals than chains of fresh ones ([paper](https://arxiv.org/abs/2609.40303)).
 - **Primary Links:** [receipt 1](https://arxiv.org/abs/2610.07447) · [receipt 2](https://arxiv.org/abs/2610.20563) · [receipt 3](https://arxiv.org/abs/2609.40303)
 
 ---
@@ -1611,7 +1611,7 @@ Lessons:
 <a id="columbia-shared-list-of-broken-calls"></a>
 ## One Branch Crashes, Every Branch Learns the Fix. Steps That Ran Rose from 55% to 79%
 
-*When one try crashes, write down the broken call and what fixed it, and give that list to every other try before it writes code. Keep timeouts off the list.*
+*When one try crashes, write down the broken call and what fixed it, and give that list to every other try before it writes code. Our advice: keep timeouts off the list.*
 
 - **Author / Source:** Au Kwok Chun, Abhigyan Acherjee, Amrutha Rao and others (Columbia, Georgetown and Capital One) · [https://arxiv.org/abs/2608.10424](https://arxiv.org/abs/2608.10424)
 - **Evidence:** `measured` (the method and data are public)
@@ -1635,8 +1635,8 @@ Lessons:
 ```
 
 - **Verifier / Stop Signal:** Two numbers side by side, from runs with and without the list under the same time limit: the share of steps that ran without a crash, and the score on hidden test data. Fewer crashes alone do not count as better.
-- **Observed Outcome / Receipts:** Nine table-data tasks, ten runs each, two hours per run, GPT-5-mini. With the agent AIDE, steps that ran without a crash rose from 54.7% to 79.0%, runs with a valid answer from 73 to 90 of 90, and gold medals from 22 to 38. A second agent, ML-Master, went from 18 to 29 golds. On one task per agent, medals went from 0 to 10 of 10 runs, which is much of the gain. The new version also ended a branch after a timeout, so the list was not tested alone.
-- **Worth knowing:** Open question: at the first step the list should be empty, yet 69% of the new runs already worked, against 3% of the old ones. The paper does not say why. It can also hurt. In a 24-hour test with OpenAI's o3 (22 Kaggle tasks, 16 runs each), a similar memory made AIDE crash less, but runs with a medal fell from 34% to 23%. The four table tasks gained on average, image tasks lost. The authors blame less variety. On one image task, 41% of the records were timeouts, which pushed the agent to models too small for the job ([paper](https://aclanthology.org/2026.findings-acl.525/)).
+- **Observed Outcome / Receipts:** Nine table-data tasks, ten runs each, two hours per run, GPT-5-mini. With the agent AIDE, steps that ran without a crash rose from 54.7% to 79.0%, runs with a valid answer from 73 to 90 of 90, and gold medals from 22 to 38. A second agent, ML-Master, went from 18 to 29 golds. Each agent scored better on six of the nine tasks, not on all. On one task per agent, medals went from 0 to 10 of 10 runs, which is much of the gain. The new version also ended a branch after a timeout, so the list was not tested alone.
+- **Worth knowing:** Open question: at the first step the list should be empty, yet 69% of the new runs already worked, against 3% of the old ones. The paper says the list helps before the first line of code, but not how it was filled by then. It can also hurt. In a 24-hour test with OpenAI's o3 (22 Kaggle tasks, 16 runs each), a similar memory made AIDE crash less, but runs with a medal fell from 34% to 23%. The four table tasks gained on average, image tasks lost. The authors blame less variety. On one image task, 41% of the records were timeouts, which pushed the agent to models too small for the job ([paper](https://aclanthology.org/2026.findings-acl.525/)).
 - **Primary Links:** [receipt 1](https://arxiv.org/abs/2608.10424) · [receipt 2](https://aclanthology.org/2026.findings-acl.525/)
 
 ---
