@@ -104,6 +104,7 @@ Clean up stale agent sessions and coding worktrees on my machine. Scan my activi
 
 - **Verifier / Stop Signal:** Itemized audit report before any destructive kill/delete + zero exposed plaintext secrets.
 - **Observed Outcome / Receipts:** The author says it finds things that make you feel a bit gross. No list of what it found is published.
+- **Worth knowing:** The prompt asks for a list only for skills, MCPs and instructions. Worktrees and sessions are cleaned up without asking, and a deleted worktree can take uncommitted work with it, so add: show me the list first, skip any worktree with uncommitted changes, and delete only what I approve.
 
 ---
 
@@ -340,7 +341,7 @@ Apply Karpathy's autoresearch pattern to outbound / ad creatives via an hourly o
 
 - **Verifier / Stop Signal:** Live API reply/conversion rate with minimum sample size + hard spend cap + append-only `results.tsv`.
 - **Observed Outcome / Receipts:** Recipe only. The video builds the loop for cold email with Instantly. We found no reply-rate result from it that we could check.
-- **Worth knowing:** Hourly is too fast when sales arrive late. A builder who ran 589 Meta ads in four weeks gives each idea seven days before any verdict, and lets only one agent change budgets: 'When four Claude sessions all scaled the same ad set, it went 9x in 36 hours' ([post](https://x.com/joshiii999/status/2131409568496336969), December 2026; ad spend and profit are not published). See also [danonino80-book-ads-never-judge-the-last-two-days](07-growth-ops-and-personal.md#danonino80-book-ads-never-judge-the-last-two-days).
+- **Worth knowing:** Hourly is too fast when sales arrive late. A builder who ran 589 Meta ads in four weeks gives each idea seven days before any verdict, and lets only one agent change budgets: 'When four Claude sessions all scaled the same ad set, it went 9x in 36 hours' ([post](https://x.com/joshiii999/status/2131409568496336969), December 2026; ad spend and profit are not published). See also [danonino80-book-ads-never-judge-the-last-two-days](07-growth-ops-and-personal.md#danonino80-book-ads-never-judge-the-last-two-days). The prompt can send new text to real people without anyone reading it first, and a spend cap does not limit the number of emails. Set a daily limit on emails, and approve each new text before it goes out.
 - **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=4Cb_l2LJAW8)
 
 ---

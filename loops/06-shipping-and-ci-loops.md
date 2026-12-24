@@ -274,6 +274,7 @@ Schedule an offline 'dreaming' pass between active sessions:
 
 - **Verifier / Stop Signal:** Score on a fixed set of questions, compared across memory setups.
 - **Observed Outcome / Receipts:** Score on 25 questions rose from 13% (2 dreamed sessions) to 48% (128) in Anthropic's own test. Search alone scored 53%, and both together 61%. Anthropic also says that completion rates went up about 6 times in tests by Harvey, a customer that makes legal software.
+- **Worth knowing:** The prompt cuts old entries from memory files without asking, and those files may not be in git. Copy them before each pass, or let the agent only suggest what to cut.
 - **Primary Links:** [receipt 1](https://www.anthropic.com/research/components-of-agent-memory) · [receipt 2](https://claude.com/blog/new-in-claude-managed-agents) · [receipt 3](https://platform.claude.com/docs/en/managed-agents/dreams)
 
 ---

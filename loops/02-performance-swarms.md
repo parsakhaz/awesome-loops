@@ -203,6 +203,7 @@ Go through my API routes and trace every database query they run. Find the table
 
 - **Verifier / Stop Signal:** EXPLAIN ANALYZE query plans showing index scans + migration validation + route tests passing.
 - **Observed Outcome / Receipts:** Shared as a prompt of the day. No result is published.
+- **Worth knowing:** In PostgreSQL, `EXPLAIN ANALYZE` [really runs the query](https://www.postgresql.org/docs/current/sql-explain.html), so on an UPDATE or DELETE it changes your data. The prompt does not say which database to use: give the agent a copy, never the live one.
 
 ---
 
@@ -507,6 +508,7 @@ You have full access to our DevOps infrastructure, networking topology, and sign
 
 - **Verifier / Stop Signal:** Time from local price receipt to order sent, median and p95, as shown in the author's table.
 - **Observed Outcome / Receipts:** Self-reported, from an 8-hour run. The author's table shows the time from local price receipt to order sent at 2.91 ms median and 5.64 ms p95, down from 121 ms on one request. Signing fell from 43.8 ms to 0.02 ms by preparing the signature early. The 50 ms target was not met: the author later wrote that the full trip averages about 200 ms, because the other side's server is slow. They report about 283 trades in a month with a 75% win rate, until a rival with colocation pushed them out.
+- **Worth knowing:** This prompt gives the agent your cloud setup and the key that signs real orders, and it sets no limit on money, orders or hours. Use a test account or a key that can only sign small orders, and set a cap on cloud cost and on time before you leave it alone.
 - **Primary Links:** [receipt 1](https://x.com/danielsapkota/status/2129975495286738959) · [receipt 2](https://x.com/danielsapkota/status/2130054026603417711)
 
 ---

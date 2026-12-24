@@ -593,6 +593,7 @@ Do a deep scan of all hot paths in this codebase and fix any unnecessary sequent
 Go through my API routes and trace every database query they run. Find the tables that are missing indexes, any N+1 queries, and anything that does a full table scan, then add the right indexes and query fixes (verified with EXPLAIN ANALYZE where possible) so the slow endpoints get faster.""",
         "verifier": "EXPLAIN ANALYZE query plans showing index scans + migration validation + route tests passing.",
         "outcome": "Shared as a prompt of the day. No result is published.",
+        "note": "In PostgreSQL, `EXPLAIN ANALYZE` [really runs the query](https://www.postgresql.org/docs/current/sql-explain.html), so on an UPDATE or DELETE it changes your data. The prompt does not say which database to use: give the agent a copy, never the live one.",
         "tags": ["sql", "database", "indexes", "n+1", "api-performance"]
     },
     {
@@ -1657,6 +1658,7 @@ Schedule an offline 'dreaming' pass between active sessions:
 3. Distill verified operational learnings into concise memory notes preemptively loaded into future runs, without hoarding raw transcripts.""",
         "verifier": "Score on a fixed set of questions, compared across memory setups.",
         "outcome": "Score on 25 questions rose from 13% (2 dreamed sessions) to 48% (128) in Anthropic's own test. Search alone scored 53%, and both together 61%. Anthropic also says that completion rates went up about 6 times in tests by Harvey, a customer that makes legal software.",
+        "note": "The prompt cuts old entries from memory files without asking, and those files may not be in git. Copy them before each pass, or let the agent only suggest what to cut.",
         "receipts": ["https://www.anthropic.com/research/components-of-agent-memory", "https://claude.com/blog/new-in-claude-managed-agents", "https://platform.claude.com/docs/en/managed-agents/dreams"],
         "tags": ["anthropic", "memory", "dreaming", "self-improvement", "offline-loop"]
     },
@@ -1820,6 +1822,7 @@ Loop: edit shaders/lighting/physics/geometry → launch headless browser → cap
         "prompt": """Clean up stale agent sessions and coding worktrees on my machine. Scan my activity monitor / running processes for suspicious or forgotten background processes from apps or packages I installed once and no longer use. Audit any skills, MCPs, or agent instructions with exposed credentials or instructions >4 months old and list them for review/deletion.""",
         "verifier": "Itemized audit report before any destructive kill/delete + zero exposed plaintext secrets.",
         "outcome": "The author says it finds things that make you feel a bit gross. No list of what it found is published.",
+        "note": "The prompt asks for a list only for skills, MCPs and instructions. Worktrees and sessions are cleaned up without asking, and a deleted worktree can take uncommitted work with it, so add: show me the list first, skip any worktree with uncommitted changes, and delete only what I approve.",
         "tags": ["hygiene", "security", "worktrees", "credentials", "personal-ops"]
     },
     {
@@ -2377,7 +2380,7 @@ Apply Karpathy's autoresearch pattern to outbound / ad creatives via an hourly o
 3. Promote winning variants into the control baseline and archive losing angles so the agent never repeats dead copy. Require human approval before raising spend caps.""",
         "verifier": "Live API reply/conversion rate with minimum sample size + hard spend cap + append-only `results.tsv`.",
         "outcome": "Recipe only. The video builds the loop for cold email with Instantly. We found no reply-rate result from it that we could check.",
-        "note": "Hourly is too fast when sales arrive late. A builder who ran 589 Meta ads in four weeks gives each idea seven days before any verdict, and lets only one agent change budgets: 'When four Claude sessions all scaled the same ad set, it went 9x in 36 hours' ([post](https://x.com/joshiii999/status/2131409568496336969), December 2026; ad spend and profit are not published). See also `danonino80-book-ads-never-judge-the-last-two-days`.",
+        "note": "Hourly is too fast when sales arrive late. A builder who ran 589 Meta ads in four weeks gives each idea seven days before any verdict, and lets only one agent change budgets: 'When four Claude sessions all scaled the same ad set, it went 9x in 36 hours' ([post](https://x.com/joshiii999/status/2131409568496336969), December 2026; ad spend and profit are not published). See also `danonino80-book-ads-never-judge-the-last-two-days`. The prompt can send new text to real people without anyone reading it first, and a spend cap does not limit the number of emails. Set a daily limit on emails, and approve each new text before it goes out.",
         "receipts": ["https://www.youtube.com/watch?v=4Cb_l2LJAW8"],
         "tags": ["growth", "cold-email", "ads", "autoresearch", "revenue", "youtube"]
     },
@@ -3316,6 +3319,7 @@ You have full access to our DevOps infrastructure, networking topology, and sign
 - Never stop at incremental 10% wins; re-architect until the latency floor is physically bounded by speed-of-light.""",
         "verifier": "Time from local price receipt to order sent, median and p95, as shown in the author's table.",
         "outcome": "Self-reported, from an 8-hour run. The author's table shows the time from local price receipt to order sent at 2.91 ms median and 5.64 ms p95, down from 121 ms on one request. Signing fell from 43.8 ms to 0.02 ms by preparing the signature early. The 50 ms target was not met: the author later wrote that the full trip averages about 200 ms, because the other side's server is slow. They report about 283 trades in a month with a 75% win rate, until a rival with colocation pushed them out.",
+        "note": "This prompt gives the agent your cloud setup and the key that signs real orders, and it sets no limit on money, orders or hours. Use a test account or a key that can only sign small orders, and set a cap on cloud cost and on time before you leave it alone.",
         "receipts": ["https://x.com/danielsapkota/status/2129975495286738959", "https://x.com/danielsapkota/status/2130054026603417711"],
         "tags": ["latency", "hft", "quant", "devops", "delusional", "networking"]
     },
