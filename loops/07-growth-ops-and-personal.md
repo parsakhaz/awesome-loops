@@ -16,13 +16,13 @@
 - [ATLAS: Keep-or-Revert Prompt Changes for Trading Agents](#atlas-trading-sharpe-autoresearch): Karpathy's keep-or-revert loop on prompts, scored by each trading agent's Sharpe over 5 trading days.
 - [Research-to-Public-Artifact and Competitor Delta Loops](#research-to-public-artifact-loop): Turn bounded web/market research into claim-checked, source-mapped public artifacts with an explicit no-auto-post approval gate.
 - [Agent Cost Budget Watch & Mesh Health Loop](#cost-budget-and-mesh-health-loop): Two read-only checks: one compares agent spend with your limits, the other shows which agents and machines are alive.
-- [Overnight Prompt and Skill Improvement From Failed Runs](#self-improving-client-delivery-loop): Replay failed runs overnight and keep a prompt change only if a test set of past tasks improves.
+- [GEPA: Rewrite a Prompt From Its Failed Runs, and Keep It Only If Old Tasks Improve](#self-improving-client-delivery-loop): Replay failed runs overnight and keep a prompt change only if a test set of past tasks improves.
 - [Loop-Me: Relentless Interview to Turn Recurring Life/Work Patterns Into Specs](#matt-pocock-loop-me-life-workflows): Use a 'loop lens' to grill yourself on repeatable daily/weekly activities and compile them into concrete delegable `workflows/*.md` specs.
 - [24×/Day Cold-Email & Ad-Creative Autoresearch Loop](#nick-saraev-cold-email-ad-autoresearch): Adapt Karpathy's keep-or-revert loop (`orchestrator.py`) to live outbound & ad APIs so an agent tests new copy/campaigns hourly and hill-climbs reply & conversion rates.
 - [Beyond Code: Agents for PII in Logs, Page Triage, and Runbooks Turned Into Fixes](#openai-beyond-code-ops-loops): Once coding is delegated, point autonomous loops at the 'squishy' half of engineering: hunting PII leaks in prod logs, triaging pages, and turning ops runbooks into permanent code fixes.
 - [The '$100 Budget → Real Revenue' Autonomous Business Loop](#openclaw-100-dollar-autonomous-business): Give an agent $100 and a money goal. Its first idea sold nothing. After a viral video, $10 deposits tested a paid club before it was built.
 - [OpenROAD Autoresearch: Physical RTL-to-GDSII ASIC PPA Loop (Ibex RISC-V)](#openroad-autoresearch-ibex-asic): Karpathy-style physical chip design loop optimizing SkyWater 130nm ASIC Power-Performance-Area with a scout-promote Global Routing filter.
-- [Nunchi Auto-ResearchTrading: 103-Experiment Autonomous Quant Backtest Loop](#nunchi-hyperliquid-autoresearch): Apply Karpathy's single-file autoresearch loop to Hyperliquid perpetual futures strategies with locked historical data and zero human intervention.
+- [Nunchi: 103 Backtests, a Huge Score, and a Bug That Means You Should Not Trust It](#nunchi-hyperliquid-autoresearch): Apply Karpathy's single-file autoresearch loop to Hyperliquid perpetual futures strategies with locked historical data and zero human intervention.
 - [Microduck Sim2Real Robotics RL Loop (`mjlab` MuJoCo Warp → Real Bipedal Hardware)](#pollen-microduck-sim2real-rl-loop): Train bipedal robot policies at 50 Hz in GPU-accelerated MuJoCo Warp with actuator physics & domain randomization, export ONNX, and deploy straight to physical hardware.
 - [Landing-Page Copy Skill Autoresearch: 56% → 92% Pass Rate in 4 Rounds](#ole-lehmann-marketing-skill-autoresearch): Apply Karpathy's keep-or-revert loop to a landing-page copy skill, scored with a short list of yes or no checks.
 - [PostHog Built-In `products/autoresearch`: Holdout-AUC Predictive Modeling Inside SaaS Analytics](#posthog-builtin-autoresearch-product): Karpathy's keep-or-revert loop built into PostHog as an alpha feature: pick a target event, population and horizon, and a sandboxed agent tries features and models against holdout AUC, then scores users on a schedule.
@@ -271,7 +271,7 @@ Bounded Research-to-Artifact / Competitor Delta Loop:
 ---
 
 <a id="self-improving-client-delivery-loop"></a>
-## Overnight Prompt and Skill Improvement From Failed Runs
+## GEPA: Rewrite a Prompt From Its Failed Runs, and Keep It Only If Old Tasks Improve
 
 *Replay failed runs overnight and keep a prompt change only if a test set of past tasks improves.*
 
@@ -419,7 +419,7 @@ Run a closed-loop OpenROAD RTL-to-GDSII design-space exploration on the 32-bit I
 ---
 
 <a id="nunchi-hyperliquid-autoresearch"></a>
-## Nunchi Auto-ResearchTrading: 103-Experiment Autonomous Quant Backtest Loop
+## Nunchi: 103 Backtests, a Huge Score, and a Bug That Means You Should Not Trust It
 
 *Apply Karpathy's single-file autoresearch loop to Hyperliquid perpetual futures strategies with locked historical data and zero human intervention.*
 

@@ -56,6 +56,7 @@ Every entry in `catalog.json` and `loops/*.md` is normalized to the same high-si
 2. **Explicit Verifier / Stop Signal**: how the loop proves "done" without self-grading vibes.
 3. **Observed Outcome & Primary Receipts**: real PR numbers, measured speedups/reductions, engagement, or published engineering numbers, linked directly to primary sources.
 4. **Evidence Grade**: `measured`, `reported`, `vendor` or `recipe`, defined in [CONTRIBUTING.md](CONTRIBUTING.md). Added on December 24, 2026, when we reopened the sources of older entries and found that some outcomes described popularity, or a hope, instead of a result.
+   Many sources are posts on X. On December 24, 2026 we read them through a public copy service, not on X itself. Open the link to confirm the wording.
 5. **Structured Metadata**: `category`, `ambition` tier (`delusional`, `moonshot`, `production`, `everyday`), `runtimes`, `channels`, and `tags` powering both the Markdown directory and the interactive GitHub Pages site (`docs/index.html`).
 
 All generated files (`catalog.json`, `docs/catalog.json`, and `loops/01-*.md` through `loops/07-*.md`) are validated and built deterministically via [`scripts/build_catalog.py`](scripts/build_catalog.py).

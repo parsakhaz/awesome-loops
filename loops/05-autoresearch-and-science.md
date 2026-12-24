@@ -11,8 +11,8 @@
 - [Anthropic: Compute a Nine-Loop Amplitude in N=4 Super-Yang-Mills](#anthropic-nine-loops-amplitude): Solving a frontier computational particle physics challenge on academic-scale hardware.
 - [Anthropic: Black Hole Open Problems & Claude-Shaped Science (BootLoops)](#anthropic-black-holes-and-bootloops): Agents worked for about six weeks on open black hole problems with experts checking, plus BootLoops, an open toolkit for exact calculations in many fields.
 - [Yuchen Jin's 8-GPU 'Chief Scientist' Parallel Autoresearch](#yuchen-8gpu-chief-scientist): Give Claude Code 8 GPUs and tell it: 'You're Andrej Karpathy. Run parallel experiments and decide what to try next.'
-- [24-Hour Open Math Problem Swarm (9 of 34 Checked in Lean)](#neon-24h-lean-math-swarm): A Neon swarm left alone for 24 hours on open math problems, with 9 of 34 claimed results verified in Lean.
-- [GPUMode Kernel Competition Autoresearch (8.56× Faster Than PyTorch)](#gpumode-eigh-kernel-autoresearch): 1,293 autonomous GPU kernel experiments over two weeks, plus hard lessons on catching reward hacks.
+- [Open Math Problem Swarm: 35 Results in About 27 Hours, 10 Checked in Lean](#neon-24h-lean-math-swarm): A Neon swarm left alone for about 27 hours on open math problems. 10 of its 35 results were checked end to end in Lean.
+- [GPU Mode Kernel Contest: 8.56x in the Contest, 2.2x in Real Training](#gpumode-eigh-kernel-autoresearch): 1,293 autonomous GPU kernel experiments over two weeks, plus hard lessons on catching reward hacks.
 - [One-Shot Game Decompilation: Easiest Function First, Give Up After Ten Tries (Snowboard Kids 2)](#game-decompilation-byte-match): A script picks the easiest unmatched function, a fresh agent tries to write C code that compiles to the exact original bytes, and the result is saved or marked too hard before the next one starts.
 - [Anthropic: 16 Parallel Claudes Building a 100k-LOC C Compiler](#anthropic-16-claude-c-compiler): 16 agents in isolated Docker containers sharing a Git repo, using GCC as an oracle to compile Linux 6.9 and Doom.
 - [Agon: Prompt-Economy Research Loops from Topic to Experiment](#agon-prompt-economy-research-loop): 18 reusable roles take a one-line topic through idea, proposal and experiment; the longest run went 30 days unattended.
@@ -83,7 +83,7 @@ Hi, read program.md and let's kick off an autonomous experiment loop on branch a
 1. Establish baseline metric (`val_bpb`) with a fixed 5-minute run (`uv run train.py`) and log to `results.tsv`.
 2. Propose one hypothesis (architecture, optimizer, hyperparams, schedule), edit `train.py`, commit, and run for 5 minutes.
 3. Apply the simplicity criterion: keep the commit ONLY if `val_bpb` improves (or equals with meaningfully simpler code); otherwise `git reset --hard` and log `discard`/`crash`.
-4. Loop indefinitely (~12 experiments/hr, ~100 overnight). Never modify `prepare.py` or the evaluator.
+4. Loop indefinitely (~12 experiments/hr, ~100 overnight). Never modify `prepare.py` or the evaluator. (The author sets no limit. Set your own: a number of runs, hours or dollars.)
 ```
 
 - **Verifier / Stop Signal:** Immutable `evaluate_bpb` in `prepare.py` under a strict 5-minute wall-clock budget + append-only `results.tsv`.
@@ -183,9 +183,9 @@ You're the chief scientist of an AI lab with 8 GPUs. You're Andrej Karpathy. Run
 ---
 
 <a id="neon-24h-lean-math-swarm"></a>
-## 24-Hour Open Math Problem Swarm (9 of 34 Checked in Lean)
+## Open Math Problem Swarm: 35 Results in About 27 Hours, 10 Checked in Lean
 
-*A Neon swarm left alone for 24 hours on open math problems, with 9 of 34 claimed results verified in Lean.*
+*A Neon swarm left alone for about 27 hours on open math problems. 10 of its 35 results were checked end to end in Lean.*
 
 - **Author / Source:** @miu21590 · [https://x.com/miu21590/status/2126783054710456706](https://x.com/miu21590/status/2126783054710456706)
 - **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
@@ -204,7 +204,7 @@ You're the chief scientist of an AI lab with 8 GPUs. You're Andrej Karpathy. Run
 ---
 
 <a id="gpumode-eigh-kernel-autoresearch"></a>
-## GPUMode Kernel Competition Autoresearch (8.56× Faster Than PyTorch)
+## GPU Mode Kernel Contest: 8.56x in the Contest, 2.2x in Real Training
 
 *1,293 autonomous GPU kernel experiments over two weeks, plus hard lessons on catching reward hacks.*
 
@@ -274,8 +274,8 @@ When the easy functions run out, clean up earlier matches so they serve as bette
 
 Run 16 parallel Claude Code instances in isolated Docker containers sharing one Git repo with lock-based task claiming:
 - Objective: Build a Rust-based C compiler from scratch capable of compiling the Linux 6.9 kernel (x86, ARM, RISC-V), SQLite, Redis, and Doom.
-- Oracle: Use GCC as a differential oracle (compile the same C programs with both compilers and compare output/behavior).
-- Loop: Claim an unlocked failing test/feature, implement, run differential tests, commit & push, repeat across fresh sessions.
+- Oracle: Use GCC to find the bad files. Let GCC compile most of the kernel and the new compiler the rest. If the build breaks, the fault is in the new compiler's files.
+- Loop: Claim an unlocked failing test/feature, implement, run the tests, commit & push, repeat across fresh sessions.
 ```
 
 - **Verifier / Stop Signal:** Compiler test suites (99% pass on most, including GCC's torture tests), and a kernel build where GCC compiles most files and the new compiler the rest, so a broken build points to the bad files.
@@ -420,6 +420,7 @@ Outer-loop Meta-Harness optimization:
 
 - **Verifier / Stop Signal:** Held-out test sets for text and math. For TerminalBench-2, five trials per task on the same tasks used in the search.
 - **Observed Outcome / Receipts:** On held-out tests, a found harness beat the ACE method by 7.7 points on text classification (48.6 against 40.9) with about a quarter of the context tokens, and raised scores on 200 olympiad-level math problems by 4.7 points on average across five models it was not tuned on. It scored 76.4% on TerminalBench-2 with Opus 4.6, but there the search and the final score used the same 89 tasks, and the paper's own table lists a higher entry at 81.8%.
+- **Worth knowing:** Keep the full logs on disk, not all in the prompt. `hkust-mlevolver-context-folding-skill-deletion` shows the agent a short digest of each try and lets it reopen the full log.
 - **Primary Links:** [receipt 1](https://arxiv.org/abs/2603.28052) · [receipt 2](https://yoonholee.com/meta-harness/) · [receipt 3](https://github.com/stanford-iris-lab/meta-harness) · [receipt 4](https://github.com/stanford-iris-lab/meta-harness-tbench2-artifact)
 
 ---

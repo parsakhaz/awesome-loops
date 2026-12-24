@@ -1,6 +1,6 @@
 # Shipping, CI & Daily Engineering Loops
 
-> Production-tested /goal, /loop, /schedule, Ralph, context-ablation, and unattended PR shipping/babysitting workflows.
+> /goal, /loop, /schedule, Ralph, context ablation, and pull requests that ship while you are away. Some are used in production. Those marked recipe have no published result.
 
 **50 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
@@ -487,6 +487,7 @@ Fleet migration loop:
 
 - **Verifier / Stop Signal:** Coverage tool reports >=80% on `src/core/` + all tests exit 0.
 - **Observed Outcome / Receipts:** Listed in public loop catalogues. No result of running it is published.
+- **Worth knowing:** Coverage shows which lines ran, not whether a test would notice a bug. One team had over 90% coverage, and 566 planted bugs still got past its tests at first ([post](https://varoa.net/2026/12/07/are-your-tests-slop.html)). Use coverage to find untested code, then plant bugs: see `google-cloud-hand-back-surviving-mutants`.
 
 ---
 
@@ -881,6 +882,7 @@ You are working on this repo alone overnight. Your job:
 
 - **Verifier / Stop Signal:** Codebase issue verification + `/ship` pipeline (review agent → gate → rail check → merge → deploy verification).
 - **Observed Outcome / Receipts:** On Oct 19, 2026, 37 pull requests with a `Decisions made overnight` section were opened and merged within 5 hours. The first version of the command got almost nothing done.
+- **Worth knowing:** Decide or stop? This prompt lets the agent decide and write it down. `voxyz-self-driving-l1-l5-issue-goal` stops and waits for you. Let it decide only what you can undo. Stop for money, data and public posts.
 - **Primary Links:** [receipt 1](https://github.com/2anki/server/blob/main/.claude/commands/overnight-prs.md) · [receipt 2](https://github.com/2anki/server/pull/4861) · [receipt 3](https://github.com/2anki/server/pull/4876) · [receipt 4](https://github.com/2anki/server/pull/3017)
 
 ---
@@ -909,6 +911,7 @@ Anything that changes code gets its own git worktree, and it isn't done until te
 
 - **Verifier / Stop Signal:** Per-issue git worktree isolation + passing test suite + explicit L1–L5 risk boundary.
 - **Observed Outcome / Receipts:** Recipe only. The author posted the prompt on Nov 6, 2026 and reports no run, repo or result.
+- **Worth knowing:** Decide or stop? This prompt stops and waits for you. `2anki-overnight-issue-to-deploy` lets the agent decide and write it down. Let it decide only what you can undo. Stop for money, data and public posts.
 - **Primary Links:** [receipt 1](https://x.com/Voxyz_ai/status/2118689868016713934)
 
 ---
@@ -1120,7 +1123,7 @@ Force every parallel swarm thread to vet its proposed diff with Neon (or a separ
 - **Evidence:** `vendor` (the only evidence comes from someone selling the product)
 - **Ambition:** `everyday` · **Runtimes:** `Claude Opus 5.6`, `Claude Code`, `Custom Agent Harnesses` · **Discovery Channels:** `x-dorks`
 
-```text
+````text
 # Harness Middleware: Tool-Result Token-Budget Countdown Injection
 
 In your agent loop's tool-execution wrapper, compute remaining context window budget after every tool call and append a single footer line to EVERY tool result returned to the model:
@@ -1134,7 +1137,7 @@ In your agent loop's tool-execution wrapper, compute remaining context window bu
 CONVERGENCE RULE FOR LONG-HORIZON LOOPS:
 - Never let a long-running agent fly blind into abrupt context compaction or hard token limits.
 - Exposing live remaining context budget on every tool turn lets frontier models (especially Opus 5.6) dynamically shift from broad exploration to focused implementation, full test verification, and clean disk checkpointing before budget runs out.
-```
+````
 
 - **Verifier / Stop Signal:** Hidden-test pass rate on 166 ProgramBench tasks, with and without the counter, run by Anthropic. It does not say how many runs it made.
 - **Observed Outcome / Receipts:** In Anthropic's own test (166 ProgramBench tasks, December 2026), Claude Opus 5.6 went from 78.6% to 95.4% when it saw the tokens left after each step. Without that, it ran out of room before handing in on 52% of tasks. Sonnet 5.6 went from 80.5% to 92.6% and Fable 5.2 from 85.6% to 91.6%. Opus 5.5 did not gain (91.2% to 91.1%). One reader reports the opposite effect with 24 agents while auto-compaction was on.

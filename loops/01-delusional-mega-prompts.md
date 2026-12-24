@@ -65,7 +65,7 @@ Full OSINT playbook & examples: meta/loop-hunter.md
 ```
 
 - **Verifier / Stop Signal:** Each find needs a source link we opened, a reason why the loop converges, a row in meta/discovery-ledger.tsv, and since December 24 a second reader who tries to get it rejected.
-- **Observed Outcome / Receipts:** We use it for this catalogue. Hunts in December 2026 brought it to 221 entries. When we then reopened the sources, most of the older entries needed a correction, and 32 had been kept with no real result. Finding loops was the easy part. Checking them was not.
+- **Observed Outcome / Receipts:** We use it for this catalogue. Hunts up to December 23, 2026 brought it to 221 entries. When we then reopened the sources, most of the older entries needed a correction, and 32 had been kept with no real result. Finding loops was the easy part. Checking them was not.
 - **Primary Links:** [receipt 1](https://github.com/parsakhaz/awesome-loops/blob/main/meta/loop-hunter.md) · [receipt 2](https://github.com/parsakhaz/awesome-loops/blob/main/meta/discovery-ledger.tsv)
 
 ---
@@ -310,7 +310,7 @@ Last, split my refactors into "provably equivalent" and "trust me". For each "tr
 *High-density single-sentence vectors targeting race conditions, fuzzing, memory, and unrepresentable bug states.*
 
 - **Author / Source:** @hooeem · [https://x.com/hooeem/status/2127099443304436191](https://x.com/hooeem/status/2127099443304436191)
-- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
 - **Ambition:** `delusional` · **Runtimes:** `Any Agent`, `Claude Code`, `Neon Swarm`, `Codex` · **Discovery Channels:** `x-grok`
 
 ```text

@@ -9,7 +9,7 @@
 - [Find All Implicit State Machines in My App](#implicit-state-machines-one-liner): A 10-word prompt that makes an agent list the hidden states your code tracks with loose flags.
 - [Explicit State-Machine Transition Table & Concurrency Bug Loop](#expanded-state-machine-audit-fix): Document every explicit/implicit state machine, find reachable invalid states under retries & concurrency, and fix with regression tests.
 - [Implicit State Machines → Explicit + TLA+ Verification](#state-machines-tla-plus): Turn messy app state into explicit state machines and mathematically model-check them with TLA+.
-- [Thanos Snap: Multi-Pass Swarm Test-Suite Purge (-43% to -55% Tests)](#theo-thanos-snap-test-purge): Fan out 165+ parallel subagents with a strict rubric + over-cut security reviewers + AST deletion to delete 424k LOC of low-signal tests.
+- [Thanos Snap: Multi-Pass Swarm Test-Suite Purge (-43% to -55% Tests)](#theo-thanos-snap-test-purge): Many cheap agents vote on every test with a strict rubric, reviewers put back risky cuts, and a script deletes the rest.
 - [Nanolize: Rewrite a Whole Repository Into Half the Tokens](#nanolize-whole-repo-rewrite): Don't trim. Rewrite an entire repo from scratch into a minimal nano version, and check every selected behavior against the original.
 - [Bug-History Retrospective: 'Start Over to Obviate All Bugs'](#post-mortem-start-over-architecture): Feed the last week of bugfixes to a frontier model and ask what architectural shift eliminates the entire bug class.
 - [Comment Triage, ADR Extraction & Ratchet-Delete Loop](#matt-pocock-comment-ratchet-delete): Classify every comment (Tautology / Excuse / Stale / Decision Record), delete junk, turn excuses into issues, and add a lint ratchet.
@@ -93,7 +93,7 @@ Find all implicit state machines in this codebase, make them explicit discrimina
 <a id="theo-thanos-snap-test-purge"></a>
 ## Thanos Snap: Multi-Pass Swarm Test-Suite Purge (-43% to -55% Tests)
 
-*Fan out 165+ parallel subagents with a strict rubric + over-cut security reviewers + AST deletion to delete 424k LOC of low-signal tests.*
+*Many cheap agents vote on every test with a strict rubric, reviewers put back risky cuts, and a script deletes the rest.*
 
 - **Author / Source:** @theo (pingdotgg/t3code) · [https://github.com/pingdotgg/t3code/pull/49319](https://github.com/pingdotgg/t3code/pull/49319)
 - **Evidence:** `measured` (the method and data are public)
@@ -445,7 +445,7 @@ Apply the Bitter Lesson directly to your agent harness (for frontier models only
 ```
 
 - **Verifier / Stop Signal:** End-to-end task benchmark suite + live context/cost/time meter inside container/VM isolation.
-- **Observed Outcome / Receipts:** Averaged over ten settings (five benchmarks with GPT-6 Astra and Claude Opus 5.5), Freehand scored 63.2% at $3.41 per task. The models' own harnesses, Codex and Claude Code, scored 58.4% at $6.48. With weaker models the order flips and the models' own harnesses win.
+- **Observed Outcome / Receipts:** It won in all 11 settings. The averages cover the ten with GPT-6 Astra and Claude Opus 5.5 (five benchmarks each) and leave out the one with Gemini: Freehand scored 63.2% at $3.41 per task. The models' own harnesses, Codex and Claude Code, scored 58.4% at $6.48. With weaker models the order flips and the models' own harnesses win.
 - **Primary Links:** [receipt 1](https://github.com/microsoft/FreeHand) · [receipt 2](https://arxiv.org/abs/2612.02442)
 
 ---
@@ -473,6 +473,7 @@ Prime directive: a harness setting is a per-model artifact. A component that is 
 
 - **Verifier / Stop Signal:** Before/after eval suite measuring accuracy, token spend, and latency on each hypothesized removal (no blind deletions).
 - **Observed Outcome / Receipts:** Anthropic's post of 8 December 2026 says that a reviewer checking every tool call raised cost per ticket by about 89% and did not improve accuracy on its own toy support-desk benchmark (44 tickets), and that Claude Code removed over 80% of its system prompt with no measurable loss on coding evaluations. In a second Fermat run, Git and a SQL database replaced a custom platform. The 1,000-agent team finished faster and used one third of the output tokens, but it started from parts of the earlier proof and used a different model, so the saving cannot be credited to the simpler harness alone. The two audit commands cut cost by about 23% on problems that Anthropic had planted itself.
+- **Worth knowing:** Test before you remove a token countdown. In Anthropic's own test, a plain `tokens remaining` line took Opus 5.6 from 78.6% to 95.4%, and did nothing for Opus 5.5. See `opus-5-6-token-budget-countdown-harness-loop`.
 - **Primary Links:** [receipt 1](https://claude.dev/blog/unhobbling-agent-harnesses/) · [receipt 2](https://github.com/anthropics/skills/blob/main/skills/claude-api/shared/harness-audit.md) · [receipt 3](https://github.com/anthropics/skills/blob/main/skills/claude-api/shared/prompt-audit.md)
 
 ---

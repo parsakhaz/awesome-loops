@@ -15,7 +15,7 @@ CATEGORIES = [
     ("03-architecture-and-purges", "Architecture, Simplification & Codebase Purges", "Ruthless codebase diets: Thanos-snap test purges, whole-repo rewrites (nanolize), dead-code/comment ratchets, and implicit state-machine extraction."),
     ("04-verification-and-security", "Verification, Formal Methods & Security Loops", "Adversarial review loops, formal TLA+ golden-path locks, 24/7 security scanners, autonomous red-teaming, and stabilitymaxxing."),
     ("05-autoresearch-and-science", "Autoresearch & Scientific Discovery Loops", "Karpathy keep-or-revert loops, frontier physics & astronomy discovery prompts, multi-GPU lab swarms, and Lean math proving."),
-    ("06-shipping-and-ci-loops", "Shipping, CI & Daily Engineering Loops", "Production-tested /goal, /loop, /schedule, Ralph, context-ablation, and unattended PR shipping/babysitting workflows."),
+    ("06-shipping-and-ci-loops", "Shipping, CI & Daily Engineering Loops", "/goal, /loop, /schedule, Ralph, context ablation, and pull requests that ship while you are away. Some are used in production. Those marked recipe have no published result."),
     ("07-growth-ops-and-personal", "Growth, Ops, Hardware & Wild Moonshots", "Loops beyond standard CRUD: autonomous SEO, stackable deal radars, machine hygiene, 3D visual critique, and hardware firmware/PCB loops."),
 ]
 
@@ -68,7 +68,7 @@ SEARCH-EXPERT DORK & GRAPH PLAYBOOK:
 
 Full OSINT playbook & examples: meta/loop-hunter.md""",
         "verifier": "Each find needs a source link we opened, a reason why the loop converges, a row in meta/discovery-ledger.tsv, and since December 24 a second reader who tries to get it rejected.",
-        "outcome": "We use it for this catalogue. Hunts in December 2026 brought it to 221 entries. When we then reopened the sources, most of the older entries needed a correction, and 32 had been kept with no real result. Finding loops was the easy part. Checking them was not.",
+        "outcome": "We use it for this catalogue. Hunts up to December 23, 2026 brought it to 221 entries. When we then reopened the sources, most of the older entries needed a correction, and 32 had been kept with no real result. Finding loops was the easy part. Checking them was not.",
         "receipts": [
             "https://github.com/parsakhaz/awesome-loops/blob/main/meta/loop-hunter.md",
             "https://github.com/parsakhaz/awesome-loops/blob/main/meta/discovery-ledger.tsv"
@@ -312,7 +312,7 @@ Last, split my refactors into "provably equivalent" and "trust me". For each "tr
         "tagline": "High-density single-sentence vectors targeting race conditions, fuzzing, memory, and unrepresentable bug states.",
         "category": "01-delusional-mega-prompts",
         "ambition": "delusional",
-        "evidence": "reported",
+        "evidence": "recipe",
         "runtimes": ["Any Agent", "Claude Code", "Neon Swarm", "Codex"],
         "channels": ["x-grok"],
         "author": "@hooeem",
@@ -541,14 +541,14 @@ Step 3: If the resulting diff is huge, split it cleanly into independently verif
         "channels": ["readwise", "oss-forensics"],
         "author": "EL4CTEO (fast-anything)",
         "source_url": "https://github.com/EL4CTEO/fast-anything",
-        "prompt": """[Our own version of the idea, not the tool's text. The 2x limit is ours.]
+        "prompt": """[Our own version of the idea, not the tool's text.]
 
 Profile this repository to locate the top real-world CPU/latency bottlenecks.
 For each verified hot path (and ONLY the hot paths: leave the rest of the app untouched):
 1. Write a strict parity test suite capturing current behavior and edge cases.
 2. Rewrite the hot path in Rust with clean FFI / N-API / PyO3 bindings.
 3. Verify 100% output equivalence against the original implementation.
-4. Benchmark before/after throughput and latency; revert if speedup is <2x.""",
+4. Benchmark before and after. Revert if the gain is not clear of the noise.""",
         "verifier": "The project's checks pass, the output is the same and the time gain is clear of the noise. If not, the change cannot be applied.",
         "outcome": "The tool publishes three results on Windows x64: 1.71x on Zod numeric enums, 1.31x on Zod from source and 1.13x on Vue class and style code. Version 1 ported hot functions to Rust. Version 3 also tries fixes in the same language.",
         "receipts": ["https://github.com/EL4CTEO/fast-anything", "https://github.com/EL4CTEO/fast-anything/blob/main/docs/benchmarks.md", "https://github.com/EL4CTEO/fast-anything/blob/main/docs/migrating-from-v1.md", "https://x.com/rammcodes/status/2124218896546992453"],
@@ -750,7 +750,7 @@ Find all implicit state machines in this codebase, make them explicit discrimina
     {
         "id": "theo-thanos-snap-test-purge",
         "title": "Thanos Snap: Multi-Pass Swarm Test-Suite Purge (-43% to -55% Tests)",
-        "tagline": "Fan out 165+ parallel subagents with a strict rubric + over-cut security reviewers + AST deletion to delete 424k LOC of low-signal tests.",
+        "tagline": "Many cheap agents vote on every test with a strict rubric, reviewers put back risky cuts, and a script deletes the rest.",
         "category": "03-architecture-and-purges",
         "ambition": "delusional",
         "evidence": "measured",
@@ -1190,7 +1190,7 @@ Hi, read program.md and let's kick off an autonomous experiment loop on branch a
 1. Establish baseline metric (`val_bpb`) with a fixed 5-minute run (`uv run train.py`) and log to `results.tsv`.
 2. Propose one hypothesis (architecture, optimizer, hyperparams, schedule), edit `train.py`, commit, and run for 5 minutes.
 3. Apply the simplicity criterion: keep the commit ONLY if `val_bpb` improves (or equals with meaningfully simpler code); otherwise `git reset --hard` and log `discard`/`crash`.
-4. Loop indefinitely (~12 experiments/hr, ~100 overnight). Never modify `prepare.py` or the evaluator.""",
+4. Loop indefinitely (~12 experiments/hr, ~100 overnight). Never modify `prepare.py` or the evaluator. (The author sets no limit. Set your own: a number of runs, hours or dollars.)""",
         "verifier": "Immutable `evaluate_bpb` in `prepare.py` under a strict 5-minute wall-clock budget + append-only `results.tsv`.",
         "outcome": "In about 2 days the agent tried about 700 changes on a small nanochat model (depth 12). About 20 improved validation loss, and together they carried over to a deeper model (depth 24), cutting the time to reach GPT-2 level from 2.02 to 1.80 hours, about 11%. The nanochat leaderboard lists the result as an average of 5 runs. A second round reached 1.65 hours.",
         "note": "First run the unchanged baseline at least ten times and write down how much the score moves. Of 18 deployed research loops surveyed in December 2026, 16 kept a change after one run. At the end, rerun the winner and report only those runs ([paper](https://arxiv.org/abs/2612.36359)). In an outside rerun of a shorter public session (126 tries, not the run above), 75% of the logged gain came back ([audit, partly behind a sign-in](https://alphasignal.ai/deep_dive/when-should-your-autoresearch-agent-trust-a-training-run)).",
@@ -1280,8 +1280,8 @@ You're the chief scientist of an AI lab with 8 GPUs. You're Andrej Karpathy. Run
     },
     {
         "id": "neon-24h-lean-math-swarm",
-        "title": "24-Hour Open Math Problem Swarm (9 of 34 Checked in Lean)",
-        "tagline": "A Neon swarm left alone for 24 hours on open math problems, with 9 of 34 claimed results verified in Lean.",
+        "title": "Open Math Problem Swarm: 35 Results in About 27 Hours, 10 Checked in Lean",
+        "tagline": "A Neon swarm left alone for about 27 hours on open math problems. 10 of its 35 results were checked end to end in Lean.",
         "category": "05-autoresearch-and-science",
         "ambition": "moonshot",
         "evidence": "reported",
@@ -1299,7 +1299,7 @@ You're the chief scientist of an AI lab with 8 GPUs. You're Andrej Karpathy. Run
     },
     {
         "id": "gpumode-eigh-kernel-autoresearch",
-        "title": "GPUMode Kernel Competition Autoresearch (8.56× Faster Than PyTorch)",
+        "title": "GPU Mode Kernel Contest: 8.56x in the Contest, 2.2x in Real Training",
         "tagline": "1,293 autonomous GPU kernel experiments over two weeks, plus hard lessons on catching reward hacks.",
         "category": "05-autoresearch-and-science",
         "ambition": "moonshot",
@@ -1365,8 +1365,8 @@ When the easy functions run out, clean up earlier matches so they serve as bette
 
 Run 16 parallel Claude Code instances in isolated Docker containers sharing one Git repo with lock-based task claiming:
 - Objective: Build a Rust-based C compiler from scratch capable of compiling the Linux 6.9 kernel (x86, ARM, RISC-V), SQLite, Redis, and Doom.
-- Oracle: Use GCC as a differential oracle (compile the same C programs with both compilers and compare output/behavior).
-- Loop: Claim an unlocked failing test/feature, implement, run differential tests, commit & push, repeat across fresh sessions.""",
+- Oracle: Use GCC to find the bad files. Let GCC compile most of the kernel and the new compiler the rest. If the build breaks, the fault is in the new compiler's files.
+- Loop: Claim an unlocked failing test/feature, implement, run the tests, commit & push, repeat across fresh sessions.""",
         "verifier": "Compiler test suites (99% pass on most, including GCC's torture tests), and a kernel build where GCC compiles most files and the new compiler the rest, so a broken build points to the bad files.",
         "outcome": "Nearly 2,000 Claude Code sessions over two weeks, just under $20,000, made a 100,000-line C compiler in Rust. Anthropic says it builds Linux 6.9 on x86, ARM and RISC-V and passes 99% of most compiler test suites. Limits in the post: it called GCC for the 16-bit x86 boot code, and its output is slower than GCC with optimizations off. In one outside test it compiled every kernel C file but the build failed at the link step. The repo warns that the code has not been validated for correctness.",
         "receipts": ["https://www.anthropic.com/engineering/building-c-compiler", "https://github.com/anthropics/claudes-c-compiler", "https://harshanu.space/en/tech/ccc-vs-gcc/"],
@@ -2065,6 +2065,7 @@ Phase 2 (Craftsman: Claude Opus / Fable):
         "prompt": """/goal test coverage on `src/core/` is at least 80% with all tests passing, add focused behavioral tests (no trivial mock mirrors or type-redundant checks) for the least-covered real branches, re-run coverage each turn, and stop at 80% or after 12 turns.""",
         "verifier": "Coverage tool reports >=80% on `src/core/` + all tests exit 0.",
         "outcome": "Listed in public loop catalogues. No result of running it is published.",
+        "note": "Coverage shows which lines ran, not whether a test would notice a bug. One team had over 90% coverage, and 566 planted bugs still got past its tests at first ([post](https://varoa.net/2026/12/07/are-your-tests-slop.html)). Use coverage to find untested code, then plant bugs: see `google-cloud-hand-back-surviving-mutants`.",
         "tags": ["coverage", "testing", "goal", "bounded"]
     },
     {
@@ -2188,7 +2189,7 @@ Overnight mechanistic interpretability & steering loop:
     },
     {
         "id": "self-improving-client-delivery-loop",
-        "title": "Overnight Prompt and Skill Improvement From Failed Runs",
+        "title": "GEPA: Rewrite a Prompt From Its Failed Runs, and Keep It Only If Old Tasks Improve",
         "tagline": "Replay failed runs overnight and keep a prompt change only if a test set of past tasks improves.",
         "category": "07-growth-ops-and-personal",
         "ambition": "production",
@@ -2464,6 +2465,7 @@ Outer-loop Meta-Harness optimization:
 3. Propose a targeted code edit to the harness (retrieval, context packing, retry logic, tool descriptions), evaluate on the benchmark suite, and keep only verified score improvements.""",
         "verifier": "Held-out test sets for text and math. For TerminalBench-2, five trials per task on the same tasks used in the search.",
         "outcome": "On held-out tests, a found harness beat the ACE method by 7.7 points on text classification (48.6 against 40.9) with about a quarter of the context tokens, and raised scores on 200 olympiad-level math problems by 4.7 points on average across five models it was not tuned on. It scored 76.4% on TerminalBench-2 with Opus 4.6, but there the search and the final score used the same 89 tasks, and the paper's own table lists a higher entry at 81.8%.",
+        "note": "Keep the full logs on disk, not all in the prompt. `hkust-mlevolver-context-folding-skill-deletion` shows the agent a short digest of each try and lets it reopen the full log.",
         "receipts": ["https://arxiv.org/abs/2603.28052", "https://yoonholee.com/meta-harness/", "https://github.com/stanford-iris-lab/meta-harness", "https://github.com/stanford-iris-lab/meta-harness-tbench2-artifact"],
         "tags": ["meta-harness", "stanford", "traces", "outer-loop", "optimization", "youtube"]
     },
@@ -2995,7 +2997,7 @@ Run a closed-loop OpenROAD RTL-to-GDSII design-space exploration on the 32-bit I
 Point AutoKernel at a target PyTorch model:
 1. Profile the model to rank hotspot operators by wall-clock GPU latency.
 2. Isolate the top bottleneck op into a single mutable Triton / CUDA C++ kernel file with a locked PyTorch reference correctness & numerical-tolerance harness.
-3. Run an unbounded keep-or-revert loop overnight: mutate tiling, shared-memory layout, warp specialization, or op fusion → verify numerical match against PyTorch reference → benchmark latency/bandwidth → keep improvements, git-revert regressions, repeat forever.""",
+3. Run an unbounded keep-or-revert loop overnight: mutate tiling, shared-memory layout, warp specialization, or op fusion → verify numerical match against PyTorch reference → benchmark latency/bandwidth → keep improvements, git-revert regressions, repeat forever. (The authors set no limit. Set your own: a number of runs, hours or dollars.)""",
         "verifier": "Five correctness checks against a fixed PyTorch reference, then a fixed benchmark. A change must gain at least 1% to be kept, unless it is equal in speed and simpler.",
         "outcome": "The repo's chart shows one run on an H100 GPU: 95 experiments in about 8 hours, 40 kept, 46 reverted and 9 crashed. A 4096 by 4096 matrix multiply went from 18.3 to 187.1 TFLOPS, 1.31 times PyTorch's own version. The raw log is not in the repo, and the maker now sells this as a service.",
         "receipts": ["https://github.com/RightNow-AI/autokernel"],
@@ -3070,7 +3072,7 @@ Replace greedy single-branch hill climbing with quality-diversity program evolut
     },
     {
         "id": "nunchi-hyperliquid-autoresearch",
-        "title": "Nunchi Auto-ResearchTrading: 103-Experiment Autonomous Quant Backtest Loop",
+        "title": "Nunchi: 103 Backtests, a Huge Score, and a Bug That Means You Should Not Trust It",
         "tagline": "Apply Karpathy's single-file autoresearch loop to Hyperliquid perpetual futures strategies with locked historical data and zero human intervention.",
         "category": "07-growth-ops-and-personal",
         "ambition": "high",
@@ -3160,12 +3162,13 @@ You are working on this repo alone overnight. Your job:
 5. Keep going until the queue is empty or you hit the usage limit. A night that only closes stale issues and ships no PRs has not earned its run.""",
         "verifier": "Codebase issue verification + `/ship` pipeline (review agent → gate → rail check → merge → deploy verification).",
         "outcome": "On Oct 19, 2026, 37 pull requests with a `Decisions made overnight` section were opened and merged within 5 hours. The first version of the command got almost nothing done.",
+        "note": "Decide or stop? This prompt lets the agent decide and write it down. `voxyz-self-driving-l1-l5-issue-goal` stops and waits for you. Let it decide only what you can undo. Stop for money, data and public posts.",
         "receipts": ["https://github.com/2anki/server/blob/main/.claude/commands/overnight-prs.md", "https://github.com/2anki/server/pull/4861", "https://github.com/2anki/server/pull/4876", "https://github.com/2anki/server/pull/3017"],
         "tags": ["overnight", "issue-triage", "deploy", "claude-commands", "oss-forensics"]
     },
     {
         "id": "depyler-overnight-compiler-80",
-        "title": "Depyler Overnight 80% Single-Shot Compile Loop (`.claude/commands/overnight-80.md`)",
+        "title": "Depyler: An Overnight Command That Aims for 80% (the Goal Took Two Months)",
         "tagline": "Checked-in 50-iteration overnight compiler-convergence loop for a Python→Rust transpiler that self-heals dirty git state and grinds corpus compile pass rate all night.",
         "category": "02-performance-swarms",
         "ambition": "high",
@@ -3404,6 +3407,7 @@ Lead a full end-to-end model retraining `/swarm` across all available GPU nodes:
 Anything that changes code gets its own git worktree, and it isn't done until tests pass. Never publish, spend money, delete data, or push irreversible changes: stop at L4 for those.""",
         "verifier": "Per-issue git worktree isolation + passing test suite + explicit L1–L5 risk boundary.",
         "outcome": "Recipe only. The author posted the prompt on Nov 6, 2026 and reports no run, repo or result.",
+        "note": "Decide or stop? This prompt stops and waits for you. `2anki-overnight-issue-to-deploy` lets the agent decide and write it down. Let it decide only what you can undo. Stop for money, data and public posts.",
         "receipts": ["https://x.com/Voxyz_ai/status/2118689868016713934"],
         "tags": ["autonomy-levels", "worktree", "issues", "bedtime", "goal"]
     },
@@ -3771,7 +3775,7 @@ Apply the Bitter Lesson directly to your agent harness (for frontier models only
    - Live telemetry meters for remaining context, dollar cost, and wall-clock time
 3. Let the frontier model plan, script, verify, and compact its own workspace autonomously via bash.""",
         "verifier": "End-to-end task benchmark suite + live context/cost/time meter inside container/VM isolation.",
-        "outcome": "Averaged over ten settings (five benchmarks with GPT-6 Astra and Claude Opus 5.5), Freehand scored 63.2% at $3.41 per task. The models' own harnesses, Codex and Claude Code, scored 58.4% at $6.48. With weaker models the order flips and the models' own harnesses win.",
+        "outcome": "It won in all 11 settings. The averages cover the ten with GPT-6 Astra and Claude Opus 5.5 (five benchmarks each) and leave out the one with Gemini: Freehand scored 63.2% at $3.41 per task. The models' own harnesses, Codex and Claude Code, scored 58.4% at $6.48. With weaker models the order flips and the models' own harnesses win.",
         "receipts": ["https://github.com/microsoft/FreeHand", "https://arxiv.org/abs/2612.02442"],
         "tags": ["bitter-lesson", "minimal-harness", "bash-only", "microsoft-research", "context-engineering"]
     },
@@ -3797,6 +3801,7 @@ Prime directive: a harness setting is a per-model artifact. A component that is 
 4. Deliver two artifacts: (a) the full Audit Report, and (b) a Proposed Diff (never auto-applied without user consent). Frame: "Every token earns its place", not "make it short".""",
         "verifier": "Before/after eval suite measuring accuracy, token spend, and latency on each hypothesized removal (no blind deletions).",
         "outcome": "Anthropic's post of 8 December 2026 says that a reviewer checking every tool call raised cost per ticket by about 89% and did not improve accuracy on its own toy support-desk benchmark (44 tickets), and that Claude Code removed over 80% of its system prompt with no measurable loss on coding evaluations. In a second Fermat run, Git and a SQL database replaced a custom platform. The 1,000-agent team finished faster and used one third of the output tokens, but it started from parts of the earlier proof and used a different model, so the saving cannot be credited to the simpler harness alone. The two audit commands cut cost by about 23% on problems that Anthropic had planted itself.",
+        "note": "Test before you remove a token countdown. In Anthropic's own test, a plain `tokens remaining` line took Opus 5.6 from 78.6% to 95.4%, and did nothing for Opus 5.5. See `opus-5-6-token-budget-countdown-harness-loop`.",
         "receipts": ["https://claude.dev/blog/unhobbling-agent-harnesses/", "https://github.com/anthropics/skills/blob/main/skills/claude-api/shared/harness-audit.md", "https://github.com/anthropics/skills/blob/main/skills/claude-api/shared/prompt-audit.md"],
         "tags": ["anthropic", "harness-audit", "prompt-audit", "unhobbling", "token-efficiency"]
     },
@@ -6621,9 +6626,10 @@ def main():
                 lines.append(f"- **Evidence:** `{it['evidence']}` ({EVIDENCE[it['evidence']]})")
             lines.append(f"- **Ambition:** `{it['ambition']}` · **Runtimes:** {runtimes} · **Discovery Channels:** {channels}")
             lines.append("")
-            lines.append("```text")
+            fence = "````" if "```" in it["prompt"] else "```"
+            lines.append(fence + "text")
             lines.append(it["prompt"].strip())
-            lines.append("```")
+            lines.append(fence)
             lines.append("")
             lines.append(f"- **Verifier / Stop Signal:** {it['verifier']}")
             lines.append(f"- **Observed Outcome / Receipts:** {it['outcome']}")

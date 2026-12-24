@@ -32,7 +32,7 @@
     {
       "id": "06-shipping-and-ci-loops",
       "title": "Shipping, CI & Daily Engineering Loops",
-      "description": "Production-tested /goal, /loop, /schedule, Ralph, context-ablation, and unattended PR shipping/babysitting workflows."
+      "description": "/goal, /loop, /schedule, Ralph, context ablation, and pull requests that ship while you are away. Some are used in production. Those marked recipe have no published result."
     },
     {
       "id": "07-growth-ops-and-personal",
@@ -65,7 +65,7 @@
       "source_url": "https://github.com/parsakhaz/awesome-loops/blob/main/meta/loop-hunter.md",
       "prompt": "[Short version of our own prompt in meta/loop-hunter.md]\n\nHunt like an elite OSINT / search expert for genuinely ambitious, mind-blowing AI loops, prompts, multi-hour goals, swarms, and autonomous systems someone can kick off and walk away from. Assume every great loop you miss costs thousands of dollars and thousands of hours.\n\nINTENT & TASTE BAR (skip generic \"fix lint\" & prompt-engineering fluff):\nLook for (1) delusional ambition or ultra-dense framing, (2) real convergence mechanics (why it doesn't spin or hallucinate), (3) primary real-world receipts (PRs, hours run, % gains, CVEs, discoveries, revenue), and (4) novelty vs `catalog.json`.\n\nSEARCH-EXPERT DORK & GRAPH PLAYBOOK:\n1. X / Twitter + Grok (Native Dorks + Graph + Screenshot OCR):\n   - Outcome + floor: (\"ran for\" OR \"while I slept\" OR \"overnight\") (\"/goal\" OR \"claude code\" OR \"codex\" OR \"neon\" OR \"swarm\") min_faves:50 -filter:replies\n   - Receipt-backed GitHub drops: (\"loop\" OR \"/goal\" OR \"autoresearch\" OR \"AGENTS.md\") url:github.com min_faves:30\n   - Screenshot-only prompts (huge blind spot of text search!): (\"woke up to\" OR \"ran overnight\" OR \"/goal\" OR \"prompt\") (\"claude\" OR \"neon\" OR \"codex\") filter:images min_faves:50 → read images with vision!\n   - Quote-tweet & reply graph: quoted_tweet_id:<id> and conversation_id:<id> min_faves:10 under viral seeds.\n   - Temporal slicing (`since:`/`until:`) + escalating Grok exclusion/taste-seeded waves.\n2. YouTube (Up-Next Recommendation Graph + Descriptions & Top Comments + Transcripts):\n   - Walk 1–2 hops of YouTube's \"Up Next\" sidebar from top seed videos to uncover small practitioner channels keyword search never ranks.\n   - Mine video descriptions & pinned/top comments first (zero 429s; packed with repos, gists, viewer loops), plus Google `site:youtube.com/watch` dorks and full transcripts.\n3. GitHub Global Code, Gist & PR Forensics:\n   - Code dorks: `filename:program.md \"keep or revert\"`, `filename:GOAL.md`, `path:.claude/commands`, `path:.agents/skills`, `filename:AGENTS.md (\"benchmark\" OR \"rollback\")`, plus `site:gist.github.com` dorks and merged PR burst analysis across high-velocity AI-native orgs.\n4. Google Advanced Dorks (HN, Reddit, Substacks, Sitemaps):\n   - `site:news.ycombinator.com`, `site:reddit.com/r/ClaudeAI` / `r/codex` / `r/LocalLLaMA`, `site:substack.com`, `site:lesswrong.com`, `site:arxiv.org`, `intitle:\"awesome\" \"loops\"`, and full `sitemap.xml` crawls of top AI lab & company eng blogs.\n5. Non-Coding Frontiers & 3-Way Snowballing:\n   - Hunt hard-oracle domains outside CRUD (security/CTF/bug-bounty, quant backtesting, hardware/RTL/FPGA/PCB, bio/physics/Lean 4, growth/revenue oracles, 24/7 personal ops). Pivot every hit 3 ways: author's other work, cited links/repos, and replies/comments. Stop a vector only after 3 consecutive refined queries hit saturation.\n\nFull OSINT playbook & examples: meta/loop-hunter.md",
       "verifier": "Each find needs a source link we opened, a reason why the loop converges, a row in meta/discovery-ledger.tsv, and since December 24 a second reader who tries to get it rejected.",
-      "outcome": "We use it for this catalogue. Hunts in December 2026 brought it to 221 entries. When we then reopened the sources, most of the older entries needed a correction, and 32 had been kept with no real result. Finding loops was the easy part. Checking them was not.",
+      "outcome": "We use it for this catalogue. Hunts up to December 23, 2026 brought it to 221 entries. When we then reopened the sources, most of the older entries needed a correction, and 32 had been kept with no real result. Finding loops was the easy part. Checking them was not.",
       "receipts": [
         "https://github.com/parsakhaz/awesome-loops/blob/main/meta/loop-hunter.md",
         "https://github.com/parsakhaz/awesome-loops/blob/main/meta/discovery-ledger.tsv"
@@ -294,7 +294,7 @@
       "tagline": "High-density single-sentence vectors targeting race conditions, fuzzing, memory, and unrepresentable bug states.",
       "category": "01-delusional-mega-prompts",
       "ambition": "delusional",
-      "evidence": "reported",
+      "evidence": "recipe",
       "runtimes": [
         "Any Agent",
         "Claude Code",
@@ -649,7 +649,7 @@
       ],
       "author": "EL4CTEO (fast-anything)",
       "source_url": "https://github.com/EL4CTEO/fast-anything",
-      "prompt": "[Our own version of the idea, not the tool's text. The 2x limit is ours.]\n\nProfile this repository to locate the top real-world CPU/latency bottlenecks.\nFor each verified hot path (and ONLY the hot paths: leave the rest of the app untouched):\n1. Write a strict parity test suite capturing current behavior and edge cases.\n2. Rewrite the hot path in Rust with clean FFI / N-API / PyO3 bindings.\n3. Verify 100% output equivalence against the original implementation.\n4. Benchmark before/after throughput and latency; revert if speedup is <2x.",
+      "prompt": "[Our own version of the idea, not the tool's text.]\n\nProfile this repository to locate the top real-world CPU/latency bottlenecks.\nFor each verified hot path (and ONLY the hot paths: leave the rest of the app untouched):\n1. Write a strict parity test suite capturing current behavior and edge cases.\n2. Rewrite the hot path in Rust with clean FFI / N-API / PyO3 bindings.\n3. Verify 100% output equivalence against the original implementation.\n4. Benchmark before and after. Revert if the gain is not clear of the noise.",
       "verifier": "The project's checks pass, the output is the same and the time gain is clear of the noise. If not, the change cannot be applied.",
       "outcome": "The tool publishes three results on Windows x64: 1.71x on Zod numeric enums, 1.31x on Zod from source and 1.13x on Vue class and style code. Version 1 ported hot functions to Rust. Version 3 also tries fixes in the same language.",
       "receipts": [
@@ -983,7 +983,7 @@
     {
       "id": "theo-thanos-snap-test-purge",
       "title": "Thanos Snap: Multi-Pass Swarm Test-Suite Purge (-43% to -55% Tests)",
-      "tagline": "Fan out 165+ parallel subagents with a strict rubric + over-cut security reviewers + AST deletion to delete 424k LOC of low-signal tests.",
+      "tagline": "Many cheap agents vote on every test with a strict rubric, reviewers put back risky cuts, and a script deletes the rest.",
       "category": "03-architecture-and-purges",
       "ambition": "delusional",
       "evidence": "measured",
@@ -1606,7 +1606,7 @@
       ],
       "author": "@karpathy (Andrej Karpathy)",
       "source_url": "https://github.com/karpathy/autoresearch",
-      "prompt": "[Our summary of the repo's program.md, not a prompt by Karpathy. The README's own start prompt is: Hi have a look at program.md and let's kick off a new experiment! let's do the setup first.]\n\n# Human edits ONLY program.md; agent edits ONLY train.py (prepare.py is read-only).\nHi, read program.md and let's kick off an autonomous experiment loop on branch autoresearch/<tag>:\n1. Establish baseline metric (`val_bpb`) with a fixed 5-minute run (`uv run train.py`) and log to `results.tsv`.\n2. Propose one hypothesis (architecture, optimizer, hyperparams, schedule), edit `train.py`, commit, and run for 5 minutes.\n3. Apply the simplicity criterion: keep the commit ONLY if `val_bpb` improves (or equals with meaningfully simpler code); otherwise `git reset --hard` and log `discard`/`crash`.\n4. Loop indefinitely (~12 experiments/hr, ~100 overnight). Never modify `prepare.py` or the evaluator.",
+      "prompt": "[Our summary of the repo's program.md, not a prompt by Karpathy. The README's own start prompt is: Hi have a look at program.md and let's kick off a new experiment! let's do the setup first.]\n\n# Human edits ONLY program.md; agent edits ONLY train.py (prepare.py is read-only).\nHi, read program.md and let's kick off an autonomous experiment loop on branch autoresearch/<tag>:\n1. Establish baseline metric (`val_bpb`) with a fixed 5-minute run (`uv run train.py`) and log to `results.tsv`.\n2. Propose one hypothesis (architecture, optimizer, hyperparams, schedule), edit `train.py`, commit, and run for 5 minutes.\n3. Apply the simplicity criterion: keep the commit ONLY if `val_bpb` improves (or equals with meaningfully simpler code); otherwise `git reset --hard` and log `discard`/`crash`.\n4. Loop indefinitely (~12 experiments/hr, ~100 overnight). Never modify `prepare.py` or the evaluator. (The author sets no limit. Set your own: a number of runs, hours or dollars.)",
       "verifier": "Immutable `evaluate_bpb` in `prepare.py` under a strict 5-minute wall-clock budget + append-only `results.tsv`.",
       "outcome": "In about 2 days the agent tried about 700 changes on a small nanochat model (depth 12). About 20 improved validation loss, and together they carried over to a deeper model (depth 24), cutting the time to reach GPT-2 level from 2.02 to 1.80 hours, about 11%. The nanochat leaderboard lists the result as an average of 5 runs. A second round reached 1.65 hours.",
       "note": "First run the unchanged baseline at least ten times and write down how much the score moves. Of 18 deployed research loops surveyed in December 2026, 16 kept a change after one run. At the end, rerun the winner and report only those runs ([paper](https://arxiv.org/abs/2612.36359)). In an outside rerun of a shorter public session (126 tries, not the run above), 75% of the logged gain came back ([audit, partly behind a sign-in](https://alphasignal.ai/deep_dive/when-should-your-autoresearch-agent-trust-a-training-run)).",
@@ -1747,8 +1747,8 @@
     },
     {
       "id": "neon-24h-lean-math-swarm",
-      "title": "24-Hour Open Math Problem Swarm (9 of 34 Checked in Lean)",
-      "tagline": "A Neon swarm left alone for 24 hours on open math problems, with 9 of 34 claimed results verified in Lean.",
+      "title": "Open Math Problem Swarm: 35 Results in About 27 Hours, 10 Checked in Lean",
+      "tagline": "A Neon swarm left alone for about 27 hours on open math problems. 10 of its 35 results were checked end to end in Lean.",
       "category": "05-autoresearch-and-science",
       "ambition": "moonshot",
       "evidence": "reported",
@@ -1780,7 +1780,7 @@
     },
     {
       "id": "gpumode-eigh-kernel-autoresearch",
-      "title": "GPUMode Kernel Competition Autoresearch (8.56× Faster Than PyTorch)",
+      "title": "GPU Mode Kernel Contest: 8.56x in the Contest, 2.2x in Real Training",
       "tagline": "1,293 autonomous GPU kernel experiments over two weeks, plus hard lessons on catching reward hacks.",
       "category": "05-autoresearch-and-science",
       "ambition": "moonshot",
@@ -1862,7 +1862,7 @@
       ],
       "author": "Nicholas Carlini (Anthropic)",
       "source_url": "https://www.anthropic.com/research/building-c-compiler",
-      "prompt": "[Our summary of the setup, not Carlini's prompt. In the post GCC compiled most of the kernel files so that each agent could find the broken ones. It did not compare program output.]\n\nRun 16 parallel Claude Code instances in isolated Docker containers sharing one Git repo with lock-based task claiming:\n- Objective: Build a Rust-based C compiler from scratch capable of compiling the Linux 6.9 kernel (x86, ARM, RISC-V), SQLite, Redis, and Doom.\n- Oracle: Use GCC as a differential oracle (compile the same C programs with both compilers and compare output/behavior).\n- Loop: Claim an unlocked failing test/feature, implement, run differential tests, commit & push, repeat across fresh sessions.",
+      "prompt": "[Our summary of the setup, not Carlini's prompt. In the post GCC compiled most of the kernel files so that each agent could find the broken ones. It did not compare program output.]\n\nRun 16 parallel Claude Code instances in isolated Docker containers sharing one Git repo with lock-based task claiming:\n- Objective: Build a Rust-based C compiler from scratch capable of compiling the Linux 6.9 kernel (x86, ARM, RISC-V), SQLite, Redis, and Doom.\n- Oracle: Use GCC to find the bad files. Let GCC compile most of the kernel and the new compiler the rest. If the build breaks, the fault is in the new compiler's files.\n- Loop: Claim an unlocked failing test/feature, implement, run the tests, commit & push, repeat across fresh sessions.",
       "verifier": "Compiler test suites (99% pass on most, including GCC's torture tests), and a kernel build where GCC compiles most files and the new compiler the rest, so a broken build points to the bad files.",
       "outcome": "Nearly 2,000 Claude Code sessions over two weeks, just under $20,000, made a 100,000-line C compiler in Rust. Anthropic says it builds Linux 6.9 on x86, ARM and RISC-V and passes 99% of most compiler test suites. Limits in the post: it called GCC for the 16-bit x86 boot code, and its output is slower than GCC with optimizations off. In one outside test it compiled every kernel C file but the build failed at the link step. The repo warns that the code has not been validated for correctness.",
       "receipts": [
@@ -2839,6 +2839,7 @@
       "prompt": "/goal test coverage on `src/core/` is at least 80% with all tests passing, add focused behavioral tests (no trivial mock mirrors or type-redundant checks) for the least-covered real branches, re-run coverage each turn, and stop at 80% or after 12 turns.",
       "verifier": "Coverage tool reports >=80% on `src/core/` + all tests exit 0.",
       "outcome": "Listed in public loop catalogues. No result of running it is published.",
+      "note": "Coverage shows which lines ran, not whether a test would notice a bug. One team had over 90% coverage, and 566 planted bugs still got past its tests at first ([post](https://varoa.net/2026/12/07/are-your-tests-slop.html)). Use coverage to find untested code, then plant bugs: see `google-cloud-hand-back-surviving-mutants`.",
       "tags": [
         "coverage",
         "testing",
@@ -3035,7 +3036,7 @@
     },
     {
       "id": "self-improving-client-delivery-loop",
-      "title": "Overnight Prompt and Skill Improvement From Failed Runs",
+      "title": "GEPA: Rewrite a Prompt From Its Failed Runs, and Keep It Only If Old Tasks Improve",
       "tagline": "Replay failed runs overnight and keep a prompt change only if a test set of past tasks improves.",
       "category": "07-growth-ops-and-personal",
       "ambition": "production",
@@ -3420,6 +3421,7 @@
       "prompt": "[Our summary of the method in the paper, not the authors' prompt.]\n\nOuter-loop Meta-Harness optimization:\n1. Store every prior candidate harness's complete source code, benchmark scores, and FULL raw execution traces on disk (never compress failures down to 1-line summaries).\n2. Point a coding agent at the filesystem: inspect failing traces directly to diagnose the exact retrieval, memory, prompt, or tool-calling decision that caused failure.\n3. Propose a targeted code edit to the harness (retrieval, context packing, retry logic, tool descriptions), evaluate on the benchmark suite, and keep only verified score improvements.",
       "verifier": "Held-out test sets for text and math. For TerminalBench-2, five trials per task on the same tasks used in the search.",
       "outcome": "On held-out tests, a found harness beat the ACE method by 7.7 points on text classification (48.6 against 40.9) with about a quarter of the context tokens, and raised scores on 200 olympiad-level math problems by 4.7 points on average across five models it was not tuned on. It scored 76.4% on TerminalBench-2 with Opus 4.6, but there the search and the final score used the same 89 tasks, and the paper's own table lists a higher entry at 81.8%.",
+      "note": "Keep the full logs on disk, not all in the prompt. `hkust-mlevolver-context-folding-skill-deletion` shows the agent a short digest of each try and lets it reopen the full log.",
       "receipts": [
         "https://arxiv.org/abs/2603.28052",
         "https://yoonholee.com/meta-harness/",
@@ -4206,7 +4208,7 @@
       ],
       "author": "RightNow-AI (RightNow-AI/autokernel)",
       "source_url": "https://github.com/RightNow-AI/autokernel",
-      "prompt": "[Our summary of program.md in the repo. The repo's own start line is: Read program.md and let's kick off a new experiment. Start with setup.]\n\nPoint AutoKernel at a target PyTorch model:\n1. Profile the model to rank hotspot operators by wall-clock GPU latency.\n2. Isolate the top bottleneck op into a single mutable Triton / CUDA C++ kernel file with a locked PyTorch reference correctness & numerical-tolerance harness.\n3. Run an unbounded keep-or-revert loop overnight: mutate tiling, shared-memory layout, warp specialization, or op fusion → verify numerical match against PyTorch reference → benchmark latency/bandwidth → keep improvements, git-revert regressions, repeat forever.",
+      "prompt": "[Our summary of program.md in the repo. The repo's own start line is: Read program.md and let's kick off a new experiment. Start with setup.]\n\nPoint AutoKernel at a target PyTorch model:\n1. Profile the model to rank hotspot operators by wall-clock GPU latency.\n2. Isolate the top bottleneck op into a single mutable Triton / CUDA C++ kernel file with a locked PyTorch reference correctness & numerical-tolerance harness.\n3. Run an unbounded keep-or-revert loop overnight: mutate tiling, shared-memory layout, warp specialization, or op fusion → verify numerical match against PyTorch reference → benchmark latency/bandwidth → keep improvements, git-revert regressions, repeat forever. (The authors set no limit. Set your own: a number of runs, hours or dollars.)",
       "verifier": "Five correctness checks against a fixed PyTorch reference, then a fixed benchmark. A change must gain at least 1% to be kept, unless it is equal in speed and simpler.",
       "outcome": "The repo's chart shows one run on an H100 GPU: 95 experiments in about 8 hours, 40 kept, 46 reverted and 9 crashed. A 4096 by 4096 matrix multiply went from 18.3 to 187.1 TFLOPS, 1.31 times PyTorch's own version. The raw log is not in the repo, and the maker now sells this as a service.",
       "receipts": [
@@ -4323,7 +4325,7 @@
     },
     {
       "id": "nunchi-hyperliquid-autoresearch",
-      "title": "Nunchi Auto-ResearchTrading: 103-Experiment Autonomous Quant Backtest Loop",
+      "title": "Nunchi: 103 Backtests, a Huge Score, and a Bug That Means You Should Not Trust It",
       "tagline": "Apply Karpathy's single-file autoresearch loop to Hyperliquid perpetual futures strategies with locked historical data and zero human intervention.",
       "category": "07-growth-ops-and-personal",
       "ambition": "high",
@@ -4440,6 +4442,7 @@
       "prompt": "[Shortened by us from the linked command]\n\nYou are working on this repo alone overnight. Your job:\n1. Check each open GitHub issue against the real codebase. Close the ones that no longer apply, with evidence.\n2. Turn every issue that still matters into one merged, deployed PR through `/ship`: review agent, tests and lint, checks on risky paths, merge, check the deploy.\n3. If an issue needs a product, design or wording decision, do not skip it. Ask three agents at once (product, design, engineering), take the decision, and write it under `## Decisions made overnight` in the PR so a person can review or undo it.\n4. Open a DRAFT PR only when it rests on something only the owner knows: a price, a contract, new spending, or a risky assumption with no safe default.\n5. Keep going until the queue is empty or you hit the usage limit. A night that only closes stale issues and ships no PRs has not earned its run.",
       "verifier": "Codebase issue verification + `/ship` pipeline (review agent → gate → rail check → merge → deploy verification).",
       "outcome": "On Oct 19, 2026, 37 pull requests with a `Decisions made overnight` section were opened and merged within 5 hours. The first version of the command got almost nothing done.",
+      "note": "Decide or stop? This prompt lets the agent decide and write it down. `voxyz-self-driving-l1-l5-issue-goal` stops and waits for you. Let it decide only what you can undo. Stop for money, data and public posts.",
       "receipts": [
         "https://github.com/2anki/server/blob/main/.claude/commands/overnight-prs.md",
         "https://github.com/2anki/server/pull/4861",
@@ -4456,7 +4459,7 @@
     },
     {
       "id": "depyler-overnight-compiler-80",
-      "title": "Depyler Overnight 80% Single-Shot Compile Loop (`.claude/commands/overnight-80.md`)",
+      "title": "Depyler: An Overnight Command That Aims for 80% (the Goal Took Two Months)",
       "tagline": "Checked-in 50-iteration overnight compiler-convergence loop for a Python→Rust transpiler that self-heals dirty git state and grinds corpus compile pass rate all night.",
       "category": "02-performance-swarms",
       "ambition": "high",
@@ -4770,6 +4773,7 @@
       "prompt": "[Shortened. The level list is the author's. We reworded the last paragraph and left out the permissions step and the one-page Overnight Review board]\n\n/goal Go through every open issue and TODO in this repo. Grade each one like self-driving levels, by how far you can take it without me, then take it that far:\n→ L1: get the full story, find the relevant code\n→ L2: write a plan, down to which files change\n→ L3: do the parts you can decide, stop where I need to pick a direction\n→ L4: finish everything except the one step that's my call\n→ L5: done, tested, ready to merge\n\nAnything that changes code gets its own git worktree, and it isn't done until tests pass. Never publish, spend money, delete data, or push irreversible changes: stop at L4 for those.",
       "verifier": "Per-issue git worktree isolation + passing test suite + explicit L1–L5 risk boundary.",
       "outcome": "Recipe only. The author posted the prompt on Nov 6, 2026 and reports no run, repo or result.",
+      "note": "Decide or stop? This prompt stops and waits for you. `2anki-overnight-issue-to-deploy` lets the agent decide and write it down. Let it decide only what you can undo. Stop for money, data and public posts.",
       "receipts": [
         "https://x.com/Voxyz_ai/status/2118689868016713934"
       ],
@@ -5278,7 +5282,7 @@
       "source_url": "https://github.com/microsoft/FreeHand",
       "prompt": "[Our summary of the Freehand README and paper. The authors did not publish this as a prompt]\n\nApply the Bitter Lesson directly to your agent harness (for frontier models only, run inside an isolated container/VM):\n1. Delete preset multi-stage workflows, rigid tool catalogs, and defensive orchestration scaffolding that were patches for weaker models.\n2. Give the model ONLY:\n   - A ~200-word runtime description\n   - One single tool: `bash`\n   - Direct ownership over its own context file/state\n   - Live telemetry meters for remaining context, dollar cost, and wall-clock time\n3. Let the frontier model plan, script, verify, and compact its own workspace autonomously via bash.",
       "verifier": "End-to-end task benchmark suite + live context/cost/time meter inside container/VM isolation.",
-      "outcome": "Averaged over ten settings (five benchmarks with GPT-6 Astra and Claude Opus 5.5), Freehand scored 63.2% at $3.41 per task. The models' own harnesses, Codex and Claude Code, scored 58.4% at $6.48. With weaker models the order flips and the models' own harnesses win.",
+      "outcome": "It won in all 11 settings. The averages cover the ten with GPT-6 Astra and Claude Opus 5.5 (five benchmarks each) and leave out the one with Gemini: Freehand scored 63.2% at $3.41 per task. The models' own harnesses, Codex and Claude Code, scored 58.4% at $6.48. With weaker models the order flips and the models' own harnesses win.",
       "receipts": [
         "https://github.com/microsoft/FreeHand",
         "https://arxiv.org/abs/2612.02442"
@@ -5313,6 +5317,7 @@
       "prompt": "[The two commands are real. The steps below them are our summary of the linked skill files]\n\nRun `/claude-api harness-audit` and `/claude-api prompt-audit` against your agent repo:\n\nPrime directive: a harness setting is a per-model artifact. A component that is dead weight on today's model may have been load-bearing on the previous generation.\n1. Inventory all harness components (loops, per-tool-call reviewers, forced `think` scaffolds, tight token countdowns, ALL-CAPS boosters, narrow single-purpose tools, sub-agent handoffs).\n2. For each finding, record `file:line`, the anti-pattern family it matches, the older model generation it was tuned for, and confidence level.\n3. Never delete effort, `max_tokens`, caps, timeouts, budgets, or compaction thresholds blindly: turn every removal into a falsifiable A/B hypothesis to measure against your eval suite.\n4. Deliver two artifacts: (a) the full Audit Report, and (b) a Proposed Diff (never auto-applied without user consent). Frame: \"Every token earns its place\", not \"make it short\".",
       "verifier": "Before/after eval suite measuring accuracy, token spend, and latency on each hypothesized removal (no blind deletions).",
       "outcome": "Anthropic's post of 8 December 2026 says that a reviewer checking every tool call raised cost per ticket by about 89% and did not improve accuracy on its own toy support-desk benchmark (44 tickets), and that Claude Code removed over 80% of its system prompt with no measurable loss on coding evaluations. In a second Fermat run, Git and a SQL database replaced a custom platform. The 1,000-agent team finished faster and used one third of the output tokens, but it started from parts of the earlier proof and used a different model, so the saving cannot be credited to the simpler harness alone. The two audit commands cut cost by about 23% on problems that Anthropic had planted itself.",
+      "note": "Test before you remove a token countdown. In Anthropic's own test, a plain `tokens remaining` line took Opus 5.6 from 78.6% to 95.4%, and did nothing for Opus 5.5. See `opus-5-6-token-budget-countdown-harness-loop`.",
       "receipts": [
         "https://claude.dev/blog/unhobbling-agent-harnesses/",
         "https://github.com/anthropics/skills/blob/main/skills/claude-api/shared/harness-audit.md",

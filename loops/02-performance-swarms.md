@@ -23,7 +23,7 @@
 - [Cloudflare vinext: Next.js Rebuilt on Vite in One Week for About $1,100 in Tokens](#cloudflare-vinext-1100-framework-rewrite): Use a framework's public API and its own tests as the specification, and rebuild it on a new base over about 800 coding sessions.
 - [AutoKernel: Sleep-to-Optimized Triton & CUDA GPU Kernel Autoresearch](#rightnow-autokernel-triton): Hand it any PyTorch model, go to sleep, and wake up to profiled Triton or CUDA C++ kernels that were checked against PyTorch.
 - [Evo: Turn Any Codebase Into a Parallel Tree-Search Autoresearch Loop](#evo-codebase-tree-search): Two commands that discover what to measure in your repo, instrument the benchmark automatically, and run parallel subagent tree search.
-- [Depyler Overnight 80% Single-Shot Compile Loop (`.claude/commands/overnight-80.md`)](#depyler-overnight-compiler-80): Checked-in 50-iteration overnight compiler-convergence loop for a Python→Rust transpiler that self-heals dirty git state and grinds corpus compile pass rate all night.
+- [Depyler: An Overnight Command That Aims for 80% (the Goal Took Two Months)](#depyler-overnight-compiler-80): Checked-in 50-iteration overnight compiler-convergence loop for a Python→Rust transpiler that self-heals dirty git state and grinds corpus compile pass rate all night.
 - [Tobi Lütke's DGX Station Autoresearch: Scratch-Built Rust + SM103 CUDA Inference Engine](#tobi-dgx-station-autoresearch-500toks): No portability layer, no model zoo: let Gemini 4 Neon + autoresearch build a hardware-specialized Rust/CUDA serving engine from scratch for ~$500 of tokens.
 - [Asked for a 50 ms Round Trip Without Colocation: an 8-Hour Latency Loop](#danielsapkota-50ms-polymarket-hft): Give an agent your cloud setup and a latency target that sounds impossible, then let it work on every layer for hours.
 - [Single-Prompt Overnight Metal/C++ Kernel Synthesis (7× MLX Decode Speed on Old M2 Ultra)](#mycharmspace-m2-ultra-7x-metal-kernels): Ask Neon overnight to squeeze 20k lines of custom Metal & C++ kernels out of 3-year-old consumer hardware lacking native FP4/FP8 units.
@@ -146,14 +146,14 @@ Step 3: If the resulting diff is huge, split it cleanly into independently verif
 - **Ambition:** `production` · **Runtimes:** `Claude Code`, `Codex`, `Neon Swarm` · **Discovery Channels:** `readwise`, `oss-forensics`
 
 ```text
-[Our own version of the idea, not the tool's text. The 2x limit is ours.]
+[Our own version of the idea, not the tool's text.]
 
 Profile this repository to locate the top real-world CPU/latency bottlenecks.
 For each verified hot path (and ONLY the hot paths: leave the rest of the app untouched):
 1. Write a strict parity test suite capturing current behavior and edge cases.
 2. Rewrite the hot path in Rust with clean FFI / N-API / PyO3 bindings.
 3. Verify 100% output equivalence against the original implementation.
-4. Benchmark before/after throughput and latency; revert if speedup is <2x.
+4. Benchmark before and after. Revert if the gain is not clear of the noise.
 ```
 
 - **Verifier / Stop Signal:** The project's checks pass, the output is the same and the time gain is clear of the noise. If not, the change cannot be applied.
@@ -400,7 +400,7 @@ Phase 2 (Craftsman: Claude Opus / Fable):
 Point AutoKernel at a target PyTorch model:
 1. Profile the model to rank hotspot operators by wall-clock GPU latency.
 2. Isolate the top bottleneck op into a single mutable Triton / CUDA C++ kernel file with a locked PyTorch reference correctness & numerical-tolerance harness.
-3. Run an unbounded keep-or-revert loop overnight: mutate tiling, shared-memory layout, warp specialization, or op fusion → verify numerical match against PyTorch reference → benchmark latency/bandwidth → keep improvements, git-revert regressions, repeat forever.
+3. Run an unbounded keep-or-revert loop overnight: mutate tiling, shared-memory layout, warp specialization, or op fusion → verify numerical match against PyTorch reference → benchmark latency/bandwidth → keep improvements, git-revert regressions, repeat forever. (The authors set no limit. Set your own: a number of runs, hours or dollars.)
 ```
 
 - **Verifier / Stop Signal:** Five correctness checks against a fixed PyTorch reference, then a fixed benchmark. A change must gain at least 1% to be kept, unless it is equal in speed and simpler.
@@ -434,7 +434,7 @@ Turn any codebase into a tree-search optimization loop:
 ---
 
 <a id="depyler-overnight-compiler-80"></a>
-## Depyler Overnight 80% Single-Shot Compile Loop (`.claude/commands/overnight-80.md`)
+## Depyler: An Overnight Command That Aims for 80% (the Goal Took Two Months)
 
 *Checked-in 50-iteration overnight compiler-convergence loop for a Python→Rust transpiler that self-heals dirty git state and grinds corpus compile pass rate all night.*
 

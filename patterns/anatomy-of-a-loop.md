@@ -60,7 +60,7 @@ while :; do cat PROMPT.md | claude -p --dangerously-skip-permissions; done
 ### 7. The Hybrid Blueprint (Deterministic Rails + Bounded Agent Loops)
 Popularized by Stripe's **Minions** and OpenAI's **Harness Engineering**:
 - Wrap creative agent loops inside deterministic code nodes for setup, linting, security scans, and merge gates.
-- Convert every recurring agent mistake into a **linter, type check, or test**, never another paragraph of prose in `AGENTS.md`.
+- Convert every recurring agent mistake into a **linter, type check, or test** when a machine can check it. When it cannot, one short line in `AGENTS.md` can work: [Mitchell Hashimoto](../loops/06-shipping-and-ci-loops.md#mitchell-hashimoto-engineer-the-harness) reports that such lines almost completely fixed the bad habits, with no counts given.
 
 ---
 
