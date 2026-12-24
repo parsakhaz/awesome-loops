@@ -19,7 +19,7 @@
 - [Delete → Simplify → Optimize → Automate Hierarchy Audit](#prefer-deleting-over-simplifying): Force the model to challenge weak assumptions and prioritize deletion above all else.
 - [Scrap & Implement the Elegant Solution (+ Grill & Diff-Proof)](#boris-scrap-and-implement-elegant): Three follow-up prompts from the Claude Code team for the moment after a first working draft.
 - [Theo's Boldness Suffix and the 'How Insane Is This?' Check](#theo-bold-recommendations-suffix): One sentence that asks for bold recommendations, and one that asks the model to push back on a wild idea.
-- [1000× Your Game: Blind-Judge Footage-Comparison Gauntlet Loop](#mattshumer-1000x-game-gauntlet-loop): Orchestrate GPT-6.3 Astra Persistent Codex sub-agents with visual playtesting, real web footage baselines, an independent blind judge, and per-subcomponent gauntlet fan-out ("make me cry happy tears").
+- [1000× Your Game: Blind-Judge Footage-Comparison Gauntlet Loop](#mattshumer-1000x-game-gauntlet-loop): Orchestrate GPT-6.3 Astra Persistent Codex sub-agents with visual playtesting, real web footage baselines, an independent blind judge, and per-subcomponent gauntlet fan-out ("make me cry happy tears"). 1000× is the goal, not a result.
 - [Cinematic City (`cinematic-blender-shots` Skill): 21-Agent Pure-Code 8K Photoreal Blender Loop](#cinematic-city-21-agent-8k-blender-code-loop): 'Measure, do not guess. Then look at actual pixels, not previews.' 21 Claude agents wrote 100% procedural Blender code (zero downloaded assets) to render 10 seconds of 8K Midtown Manhattan on a fanless MacBook Air.
 - [Anthropic 100+ Opus 5.6 Manhattan Swarm (`bikearoundnyc.com`): Micro-Scoped Workers + Self-Built Robot Cyclist QA Loop](#anmoltukrel-100-agent-manhattan-robot-cyclist-swarm): Give each of 100+ agents one very small job (trees only, bike docks only), have agents build a robot cyclist that rides the map to find places to get stuck, and keep a couple of agents only on 'make it faster'.
 - [Alex Albert's Reference-Study & Picky-Expert Fresh-Subagent Visual Critique Prompt (Opus 5.6 3D/Game Loop)](#alexalbert-opus-3d-reference-critic-loop): A verbatim quality prompt from Anthropic's Head of Claude Relations: study real references first, check back-to-back frames for flicker, throw out weak parts, and have a fresh subagent critique the result after 'done'.
@@ -454,7 +454,7 @@ And before kicking off a truly unhinged rewrite, calibrate with:
 <a id="mattshumer-1000x-game-gauntlet-loop"></a>
 ## 1000× Your Game: Blind-Judge Footage-Comparison Gauntlet Loop
 
-*Orchestrate GPT-6.3 Astra Persistent Codex sub-agents with visual playtesting, real web footage baselines, an independent blind judge, and per-subcomponent gauntlet fan-out ("make me cry happy tears").*
+*Orchestrate GPT-6.3 Astra Persistent Codex sub-agents with visual playtesting, real web footage baselines, an independent blind judge, and per-subcomponent gauntlet fan-out ("make me cry happy tears"). 1000× is the goal, not a result.*
 
 - **Author / Source:** Matt Shumer (`@mattshumer_`, with `@PalmerLuckey` Carmack variant) · [https://x.com/mattshumer_/status/2132208873868292126](https://x.com/mattshumer_/status/2132208873868292126)
 - **Evidence:** `recipe` (a real public prompt or method with no published result)

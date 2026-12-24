@@ -662,7 +662,7 @@ Connect specialized peer agents across machines over a lightweight socket/RPC bu
 ```
 
 - **Verifier / Stop Signal:** None built in. The repo limits message hops to 5 and logs who sent each message, but not its text.
-- **Observed Outcome / Receipts:** Recipe with working code. In the author's demo, on test data, the production agent sent only redacted rows and the dev agent reproduced the bug.
+- **Observed Outcome / Receipts:** Recipe with working code. In the author's demo, on test data, the production agent sent only redacted rows and the dev agent reproduced the bug. No result from a real task is published.
 - **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=PIdETjcXNIk) · [receipt 2](https://github.com/disler/pi-vs-claude-code) · [receipt 3](https://sparsenotes.com/posts/2026/05/2026-05-23-pi-to-pi-agent-orchestration/)
 
 ---

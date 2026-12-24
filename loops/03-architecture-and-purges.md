@@ -274,7 +274,7 @@ Fewer, deeper modules, smaller interfaces. Check data once where it comes in, th
 ```
 
 - **Verifier / Stop Signal:** None in the post. We suggest passing tests and typecheck, with fewer exported names.
-- **Observed Outcome / Receipts:** Vox says the line count drops and duplicate code goes away. The post names no repo and gives no numbers.
+- **Observed Outcome / Receipts:** Vox says the line count drops and duplicate code goes away. The post names no repo and gives no numbers, so this is a claim, not a result.
 - **Primary Links:** [receipt 1](https://x.com/Voxyz_ai/status/2119777023845417175)
 
 ---

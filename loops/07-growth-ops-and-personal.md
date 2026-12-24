@@ -18,7 +18,7 @@
 - [Agent Cost Budget Watch & Mesh Health Loop](#cost-budget-and-mesh-health-loop): Two read-only checks: one compares agent spend with your limits, the other shows which agents and machines are alive.
 - [GEPA: Rewrite a Prompt From Its Failed Runs, and Keep It Only If Old Tasks Improve](#self-improving-client-delivery-loop): Replay failed runs overnight and keep a prompt change only if a test set of past tasks improves.
 - [Loop-Me: Relentless Interview to Turn Recurring Life/Work Patterns Into Specs](#matt-pocock-loop-me-life-workflows): Use a 'loop lens' to grill yourself on repeatable daily/weekly activities and compile them into concrete delegable `workflows/*.md` specs.
-- [24×/Day Cold-Email & Ad-Creative Autoresearch Loop](#nick-saraev-cold-email-ad-autoresearch): Adapt Karpathy's keep-or-revert loop (`orchestrator.py`) to live outbound & ad APIs so an agent tests new copy/campaigns hourly and hill-climbs reply & conversion rates.
+- [24×/Day Cold-Email & Ad-Creative Autoresearch Loop](#nick-saraev-cold-email-ad-autoresearch): Adapt Karpathy's keep-or-revert loop (`orchestrator.py`) to live outbound & ad APIs so an agent tests new copy/campaigns hourly and tries to raise reply & conversion rates.
 - [Beyond Code: Agents for PII in Logs, Page Triage, and Runbooks Turned Into Fixes](#openai-beyond-code-ops-loops): Once coding is delegated, point autonomous loops at the 'squishy' half of engineering: hunting PII leaks in prod logs, triaging pages, and turning ops runbooks into permanent code fixes.
 - [The '$100 Budget → Real Revenue' Autonomous Business Loop](#openclaw-100-dollar-autonomous-business): Give an agent $100 and a money goal. Its first idea sold nothing. After a viral video, $10 deposits tested a paid club before it was built.
 - [OpenROAD Autoresearch: Physical RTL-to-GDSII ASIC PPA Loop (Ibex RISC-V)](#openroad-autoresearch-ibex-asic): Karpathy-style physical chip design loop optimizing SkyWater 130nm ASIC Power-Performance-Area with a scout-promote Global Routing filter.
@@ -332,7 +332,7 @@ Interview me to find the recurring work in my week that an agent could take over
 <a id="nick-saraev-cold-email-ad-autoresearch"></a>
 ## 24×/Day Cold-Email & Ad-Creative Autoresearch Loop
 
-*Adapt Karpathy's keep-or-revert loop (`orchestrator.py`) to live outbound & ad APIs so an agent tests new copy/campaigns hourly and hill-climbs reply & conversion rates.*
+*Adapt Karpathy's keep-or-revert loop (`orchestrator.py`) to live outbound & ad APIs so an agent tests new copy/campaigns hourly and tries to raise reply & conversion rates.*
 
 - **Author / Source:** Nick Saraev · [https://www.youtube.com/watch?v=4Cb_l2LJAW8](https://www.youtube.com/watch?v=4Cb_l2LJAW8)
 - **Evidence:** `recipe` (a real public prompt or method with no published result)

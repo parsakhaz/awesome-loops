@@ -929,7 +929,7 @@ Question every single big-picture abstraction, and ruthlessly cut the number of 
         "source_url": "https://x.com/Voxyz_ai/status/2119777023845417175",
         "prompt": """Fewer, deeper modules, smaller interfaces. Check data once where it comes in, then just use it. Write one-off logic right where it's used instead of splitting it into a function ahead of time. Skip try/catch wherever you can.""",
         "verifier": "None in the post. We suggest passing tests and typecheck, with fewer exported names.",
-        "outcome": "Vox says the line count drops and duplicate code goes away. The post names no repo and gives no numbers.",
+        "outcome": "Vox says the line count drops and duplicate code goes away. The post names no repo and gives no numbers, so this is a claim, not a result.",
         "receipts": ["https://x.com/Voxyz_ai/status/2119777023845417175"],
         "tags": ["ousterhout", "deep-modules", "refactoring", "interfaces"]
     },
@@ -2394,7 +2394,7 @@ Output a visual HTML report ranking the top deepening refactors by leverage, the
     {
         "id": "nick-saraev-cold-email-ad-autoresearch",
         "title": "24×/Day Cold-Email & Ad-Creative Autoresearch Loop",
-        "tagline": "Adapt Karpathy's keep-or-revert loop (`orchestrator.py`) to live outbound & ad APIs so an agent tests new copy/campaigns hourly and hill-climbs reply & conversion rates.",
+        "tagline": "Adapt Karpathy's keep-or-revert loop (`orchestrator.py`) to live outbound & ad APIs so an agent tests new copy/campaigns hourly and tries to raise reply & conversion rates.",
         "category": "07-growth-ops-and-personal",
         "ambition": "delusional",
         "evidence": "recipe",
@@ -2609,7 +2609,7 @@ Connect specialized peer agents across machines over a lightweight socket/RPC bu
 - Agent A (prod/staging observer on Mac Mini): has read-only access to live logs/metrics, zero write access to code.
 - Agent B (dev builder on workstation): writes code & tests, queries Agent A to verify schema/log traces and confirm staging parity without ever touching prod credentials.""",
         "verifier": "None built in. The repo limits message hops to 5 and logs who sent each message, but not its text.",
-        "outcome": "Recipe with working code. In the author's demo, on test data, the production agent sent only redacted rows and the dev agent reproduced the bug.",
+        "outcome": "Recipe with working code. In the author's demo, on test data, the production agent sent only redacted rows and the dev agent reproduced the bug. No result from a real task is published.",
         "receipts": ["https://www.youtube.com/watch?v=PIdETjcXNIk", "https://github.com/disler/pi-vs-claude-code", "https://sparsenotes.com/posts/2026/05/2026-05-23-pi-to-pi-agent-orchestration/"],
         "tags": ["p2p", "multi-machine", "pi", "orchestration", "indydevdan", "youtube"]
     },
@@ -4416,7 +4416,7 @@ Deploy a multi-client content/growth agency loop directly inside client Slack ro
     {
         "id": "mattshumer-1000x-game-gauntlet-loop",
         "title": "1000× Your Game: Blind-Judge Footage-Comparison Gauntlet Loop",
-        "tagline": "Orchestrate GPT-6.3 Astra Persistent Codex sub-agents with visual playtesting, real web footage baselines, an independent blind judge, and per-subcomponent gauntlet fan-out (\"make me cry happy tears\").",
+        "tagline": "Orchestrate GPT-6.3 Astra Persistent Codex sub-agents with visual playtesting, real web footage baselines, an independent blind judge, and per-subcomponent gauntlet fan-out (\"make me cry happy tears\"). 1000× is the goal, not a result.",
         "category": "01-delusional-mega-prompts",
         "ambition": "delusional",
         "evidence": "recipe",
