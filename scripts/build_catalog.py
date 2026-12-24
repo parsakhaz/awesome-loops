@@ -6797,7 +6797,7 @@ Stop when every candidate is fixed, refuted or on the NOT PROVEN list.""",
     {
         "id": "mateev-imoto-books-leave-every-doubt-open",
         "title": "Leave Every Doubt Open: A Month of Books, and the Mistakes the Agent Did Not Flag",
-        "tagline": "The agent finds the receipt for each payment. If it is not sure, it leaves the item open and says why. In one real month its own doubt list held 7 of the 11 known mistakes, so a person must sample the other rows too.",
+        "tagline": "The agent finds the receipt for each payment. If it is not sure, it leaves the item open and says why. In one real month its own doubt list held 7 of the 11 wrong categories that were found, so a person must sample the other rows too.",
         "category": "07-growth-ops-and-personal",
         "ambition": "everyday",
         "evidence": "reported",
@@ -6816,7 +6816,7 @@ Stop when every candidate is fixed, refuted or on the NOT PROVEN list.""",
 7. A person reads every open or flagged row and a sample of the rows the agent was sure about. A trained person, such as your accountant, checks everything that touches tax.
 8. The month is done when every payment has a receipt or a written reason, and step 7 is finished. If the sample shows a mistake, check more rows and add that case to the practice month.""",
         "verifier": "A practice month with known answers tests the instructions. In a real month, a person reads every open or flagged row and samples the others. The agent's own doubt is not enough.",
-        "outcome": "Imoto, one real month (post of June 2026): 200 bank rows, 11 in a wrong category, no sums wrong. The agent had flagged 18 rows, and 7 of the 11 were among them. Imoto found the other 4 in a sample. The post does not give its size, so there may be more. Mateev, one made-up month (July 2026): 100% of the checks passed with the written skill, 90% without it. Mateev wrote both the skill and the checks, and does not say how many checks there were.",
+        "outcome": "Imoto, one real month (post of June 2026): 200 bank rows, 11 in a wrong category, no sums wrong. The agent had flagged 18 rows, and 7 of the 11 were among them. Imoto found the other 4 in a sample. The post does not give its size, so there may be more. Mateev, one made-up month (post of summer 2026): 100% of the checks passed with the written skill, 90% without it. The only failure Mateev names without the skill is a refund reported as a missing receipt. So the post does not show that the quoted rule stopped a wrong match. Mateev wrote both the skill and the checks, and does not say how many checks there were.",
         "note": "This is not tax or bookkeeping advice. Rules differ by country, so a trained person must check the result. Imoto's 11 mistakes: 5 about what a purchase was for, 4 about local tax rules the agent had not been given, 2 payments that covered two things. Neither post shows its data or says that an accountant checked the result. Mateev's full skill is not in the post. Imoto had Claude Code build a script that can run again, and sells a book on Claude Code.",
         "receipts": ["https://buttondown.com/benmateev/archive/a-month-of-invoices-in-one-command/", "https://dev.to/kenimo49/i-let-claude-code-run-a-month-of-my-business-books-it-reconciled-200-transactions-and-513d"],
         "tags": ["bookkeeping", "receipts", "human-gate", "sampling", "non-coding"]

@@ -38,7 +38,7 @@
 - [What Each Check Misses: Ten AI-Coded Films and More Than 100 Logged Mistakes](#m4lkxx-what-each-check-misses-ten-films): Sheets of stills looked clean for three rounds while a mug sat inside the character's body. The maker noticed only by watching the film. Now a script tests every frame, and a person still judges taste.
 - [Two AI Reviewers, a Fresh Grade, and a Pile That Nobody Fixes](#mollick-review-team-and-a-pile-nobody-fixes): Two reviewers with different jobs list what is wrong, the writer answers every point, and new graders judge the result. Grade a second pile twice with nothing fixed, to see how much of the gain is only the grader.
 - [The Judge's Complaint Is the Next Instruction: Slide Edits in Three Rounds at Most](#ace-slides-complaint-is-the-next-instruction): One model edits the deck. A model from another company reads what changed, gives 0 to 5 and says in one sentence what is wrong. That sentence is the next instruction.
-- [Leave Every Doubt Open: A Month of Books, and the Mistakes the Agent Did Not Flag](#mateev-imoto-books-leave-every-doubt-open): The agent finds the receipt for each payment. If it is not sure, it leaves the item open and says why. In one real month its own doubt list held 7 of the 11 known mistakes, so a person must sample the other rows too.
+- [Leave Every Doubt Open: A Month of Books, and the Mistakes the Agent Did Not Flag](#mateev-imoto-books-leave-every-doubt-open): The agent finds the receipt for each payment. If it is not sure, it leaves the item open and says why. In one real month its own doubt list held 7 of the 11 wrong categories that were found, so a person must sample the other rows too.
 
 ---
 
@@ -884,7 +884,7 @@ Full score needs zero violations, both equivalence checks passed, and a win on a
 <a id="mateev-imoto-books-leave-every-doubt-open"></a>
 ## Leave Every Doubt Open: A Month of Books, and the Mistakes the Agent Did Not Flag
 
-*The agent finds the receipt for each payment. If it is not sure, it leaves the item open and says why. In one real month its own doubt list held 7 of the 11 known mistakes, so a person must sample the other rows too.*
+*The agent finds the receipt for each payment. If it is not sure, it leaves the item open and says why. In one real month its own doubt list held 7 of the 11 wrong categories that were found, so a person must sample the other rows too.*
 
 - **Author / Source:** Benjamin Mateev (the four stages and the test month); Ken Imoto (one real month, counted) · [https://buttondown.com/benmateev/archive/a-month-of-invoices-in-one-command/](https://buttondown.com/benmateev/archive/a-month-of-invoices-in-one-command/)
 - **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
@@ -904,7 +904,7 @@ Full score needs zero violations, both equivalence checks passed, and a win on a
 ```
 
 - **Verifier / Stop Signal:** A practice month with known answers tests the instructions. In a real month, a person reads every open or flagged row and samples the others. The agent's own doubt is not enough.
-- **Observed Outcome / Receipts:** Imoto, one real month (post of June 2026): 200 bank rows, 11 in a wrong category, no sums wrong. The agent had flagged 18 rows, and 7 of the 11 were among them. Imoto found the other 4 in a sample. The post does not give its size, so there may be more. Mateev, one made-up month (July 2026): 100% of the checks passed with the written skill, 90% without it. Mateev wrote both the skill and the checks, and does not say how many checks there were.
+- **Observed Outcome / Receipts:** Imoto, one real month (post of June 2026): 200 bank rows, 11 in a wrong category, no sums wrong. The agent had flagged 18 rows, and 7 of the 11 were among them. Imoto found the other 4 in a sample. The post does not give its size, so there may be more. Mateev, one made-up month (post of summer 2026): 100% of the checks passed with the written skill, 90% without it. The only failure Mateev names without the skill is a refund reported as a missing receipt. So the post does not show that the quoted rule stopped a wrong match. Mateev wrote both the skill and the checks, and does not say how many checks there were.
 - **Worth knowing:** This is not tax or bookkeeping advice. Rules differ by country, so a trained person must check the result. Imoto's 11 mistakes: 5 about what a purchase was for, 4 about local tax rules the agent had not been given, 2 payments that covered two things. Neither post shows its data or says that an accountant checked the result. Mateev's full skill is not in the post. Imoto had Claude Code build a script that can run again, and sells a book on Claude Code.
 - **Primary Links:** [receipt 1](https://buttondown.com/benmateev/archive/a-month-of-invoices-in-one-command/) · [receipt 2](https://dev.to/kenimo49/i-let-claude-code-run-a-month-of-my-business-books-it-reconciled-200-transactions-and-513d)
 
