@@ -2,7 +2,7 @@
 
 > Adversarial review loops, formal TLA+ golden-path locks, 24/7 security scanners, autonomous red-teaming, and stabilitymaxxing.
 
-**46 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**47 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -52,6 +52,7 @@
 - [Tau Ceti: The Proof Is Right, but Is It the Right Theorem?](#tau-ceti-human-roadmap-adversarial-ai-review): Lean checks that each proof is right. Eleven separate review agents then ask what Lean cannot: is this the right statement, can others build on it, is it in scope? One of them must try to show that it proves the wrong thing.
 - [Hand Back the Planted Bugs Your Tests Missed: Google Cloud's Repair Loop](#google-cloud-hand-back-surviving-mutants): Break the finished code on purpose. Give the agent the list of breaks its tests did not catch, and let it repair the tests, at most twice.
 - [Could the AI Reviewer Let Some Changes Skip a Person? 81 Old Reviews Said No](#amazon-network-ai-reviewer-failed-the-old-reviews): Before an AI reviewer may replace a person, write down the pass mark and test it on old reviews whose result you know. Amazon's network team did this, and kept both human reviewers.
+- [Take Back Only the Fix, and the Test Must Fail: A Bug Hunt Through All of SDL](#vittorio-romeo-sdl-take-back-the-fix-test-must-fail): Every bug gets one small commit and one test. The test has to fail without the fix, a second agent tries to refute it, and whatever could not be proven goes on its own list.
 
 ---
 
@@ -1274,5 +1275,40 @@ The test before the AI reviewer may replace a person:
 - **Observed Outcome / Receipts:** The bar was to clear 17 of 81 and none of the 9 that needed a real change. On the planned scale the agent cleared 0. It expected an objection on 67 of 81, and a count of added lines ranked them at least as well. The AI reviewer never went live alone. The writing loop did: 3.3 times as many rule reviews a week (60 weeks before, 22 after), with no proof that it was the cause. Nobody counted the time saved or the changes a rule let through by mistake.
 - **Worth knowing:** The test is small. One old review decides the 0: without it, one version of the reviewer clears 20 of 80 and passes the bar. Use more than 81 reviews if you have them, and do not pick the cut-off after you have seen the answers.
 - **Primary Links:** [receipt 1](https://arxiv.org/abs/2612.20439)
+
+---
+
+<a id="vittorio-romeo-sdl-take-back-the-fix-test-must-fail"></a>
+## Take Back Only the Fix, and the Test Must Fail: A Bug Hunt Through All of SDL
+
+*Every bug gets one small commit and one test. The test has to fail without the fix, a second agent tries to refute it, and whatever could not be proven goes on its own list.*
+
+- **Author / Source:** Vittorio Romeo (`vittorioromeo`) · [https://gist.github.com/vittorioromeo/a4eb67f05dfab4ae24a9774fe738032a](https://gist.github.com/vittorioromeo/a4eb67f05dfab4ae24a9774fe738032a)
+- **Evidence:** `measured` (the method and data are public)
+- **Ambition:** `moonshot` · **Runtimes:** `Claude Opus 5.6`, `Any Agent` · **Discovery Channels:** `x-grok`, `github-dork`
+
+```text
+[Reconstructed. The author did not publish the prompt. Steps 1 to 8 follow the report's own account of the run, in our words. Steps 9 and 10 and the stop line are ours]
+
+Goal: go through all of <PROJECT> and find bugs that you can reproduce. Every bug leaves with a small fix, a test, and one line that says what goes wrong for a user.
+
+1. List candidates over the whole code base. A candidate is not a bug yet.
+2. Prove it. Write a test that fails on the old code. If you cannot make it fail, put it on a list called NOT PROVEN and do not fix it.
+3. One bug, one commit: the smallest fix, plus the test.
+4. Take back only the fix. The test must fail. Put the fix in again. The test must pass.
+5. A second agent tries to show that the fix is wrong or not needed. It lands only if that fails.
+6. If a reviewer wrote or changed a commit, another agent checks that commit too.
+7. When all fixes are together, repeat step 4 for every one of them. Then run the whole test suite, with memory checks on, on every system you have.
+8. Write one row per bug: what goes wrong, the worst harm shown (1 to 5), how likely real programs hit it (1 to 5), whether outside input can set it off, the gain against the size and risk of the fix, and the commit. Add three lists: NOT PROVEN, systems where nothing was run, and fixes that change behaviour somebody may rely on.
+9. If the same mistake sits in three places, say "one mistake, three places". Do not count changes to comments as bugs.
+10. Before you tell anybody the total, let a person who knows the project judge 20 rows drawn at random. Ask first whether the project takes AI code or AI reports at all.
+
+Stop when every candidate is fixed, refuted or on the NOT PROVEN list.
+```
+
+- **Verifier / Stop Signal:** For every fix, the test must fail with only the fix taken back and pass with it. A second agent tries to refute each fix. All of it is run again on the combined branch, with memory checks.
+- **Observed Outcome / Receipts:** Claude Opus 5.6 went through SDL, a library under many games. The report lists 1,653 fixes, each in its own commit: 1 critical, 30 high, 595 medium, 1,027 low. By its own scores, 595 need a contrived case or a machine out of memory. Of 1,239 candidates, 1,225 were proven and 3 were no bugs. No time or cost is given. SDL does not take AI code, so none was sent and no maintainer has judged them (December 23, 2026).
+- **Worth knowing:** Read 1,653 as a count of commits. One colour bug is counted three times, once for each graphics driver, and at least three rows only document a rule. The report does not explain how 1,239 candidates became 1,653 fixes. Nothing was run on macOS, phones, browsers or consoles: those tests use small stand-ins for the system. We opened six commits: five fixes, each with a test, and [one comment without](https://github.com/vittorioromeo/SDL/commit/e8086e3a8). The author argues against SDL's rule on AI help.
+- **Primary Links:** [receipt 1](https://gist.github.com/vittorioromeo/a4eb67f05dfab4ae24a9774fe738032a) · [receipt 2](https://github.com/vittorioromeo/SDL/commits/audit/bugfixes) · [receipt 3](https://github.com/vittorioromeo/SDL/commit/57bc5dc1c) · [receipt 4](https://github.com/vittorioromeo/SDL/commit/e8086e3a8)
 
 ---

@@ -80,3 +80,6 @@ date	channel	source_id	status	loops_added	notes
 2026-12-24	papers	arXiv 2610.07447, 2609.40303, 2611.31027, 2612.01040, 2609.35236, 2609.30541; NeurIPS 157611; AlphaSignal audit; a tennis loop: how research loops fail over a long time	keep	0	Notes on karpathy, masterzhou, yuchen, codila and KTH, and one row on green-then-what. Resets help on some tasks and not on Kaggle tasks
 2026-12-24	self-audit	The 259 entries read side by side for copies and contradictions	fixed	0	Contradictions, titles and one broken code block fixed. Merges that would remove an entry are left to the owner
 2026-12-24	papers	arXiv 2610.07447 Fork-and-Flush, 2608.10424 shared list of broken calls	keep	2	Second reader changed the headline of the second one: its 46% to 7.8% does not fit its own Table 6
+2026-12-24	last week	SDL bug hunt; Mollick onet-tasks	keep	2	Entries. The SDL total is a count of commits. The office tasks were written, done and graded by AI
+2026-12-24	last week	Epoch same-money maths test; FeMoCo (2612.39749); OpenAI EIM-1 wedding; ts-rattle	merged	0	On one-agent-or-many, green-then-what and as a note on theo-ts-rust-binary-speed-swarm
+2026-12-24	last week	Vals AI hand-built model; The Broken Sky; WSJ trading agents; Datadog to SigNoz	ledger-only	0	No outside check, only the author's numbers, second hand, or one X post

@@ -21,6 +21,7 @@ About 35 loops in this directory sell a swarm or a number of agents. We know of 
 | Search many documents | One, on a new model | 3 if many | One 85.3%, team 87.0%, inside the noise, for 1.3 times the cost **[same cap on calls]**. Weaker models gained 5 to 16 points ([Cambridge and Google, Dec 2026](https://arxiv.org/abs/2612.28759)) |
 | Contest maths | Many, on a small model | 4 | 76% against 65%, a 9B model trained for teamwork **[same tokens]** ([Hugging Face, Dec 2026](https://huggingface.co/blog/smolswarm)) |
 | Many tries at one exact score | Tests disagree | Not known | One agent beat a five-branch team on all four problems **[same money]** (same Cambridge study). [METR](https://metr.org/blog/2026-11-20-q4-2026-capability-update/) found that long single runs "plateau too early" and separate tries did better |
+| One hard maths proof, checked by a machine | One long run or a team. Not separate tries | 1 or 32 | 68 open problems, about $6,300 each. 32 agents with no boss settled 17, one long run 14, 32 separate tries 10 **[same money]**. 17 against 14 may be luck. The long run took about three weeks. Below about $1,500 a problem, separate tries did as well ([Epoch AI, Dec 2026](https://epoch.ai/publications/inference-scaling-research-mathematics)) |
 | Hunt for security holes in five repos | One strong model, or a cheap lead with cheap helpers | Not one clear number | Strong model: 5 of 5 repos hit alone for $32. Four workers that only split the folders: 3 of 5 for $94. Shared state and separate checks: 5 of 5 for $120, with 44 proven bugs against 19 **[more]**. A cheaper lead with cheap helpers: 5 of 5 for $14 **[less]** ([Capy, Dec 2026](https://capy.ai/blog/introducing-capy-swarms); one run per repo, and they sell it) |
 | Check finished work | Two fresh reviewers, then a person | 2 | A second reviewer raised known bugs found from about 47% to 72% **[more]** ([one team, Jul 2026](https://doi.org/10.5281/zenodo.21328807)) |
 
@@ -31,6 +32,7 @@ About 35 loops in this directory sell a swarm or a number of agents. We know of 
 - **Very big programs:** three roles working in turn raised the middle score of 24 tasks from 56.7 to 89.3, and the time from 8.5 to 96 hours **[more]** ([Factory, Aug 2026](https://factory.com/news/what-it-takes-for-coding-agents-to-complete-large-software-tasks); they sell it).
 - **By the seller's own count:** 3 to 10 times the tokens for the same task **[more]** ([Anthropic, Jan 2026](https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them)).
 - **What large teams buy is time.** 100 agents got halfway about 4 times faster than 10, for about 2.5 times the output tokens. To get 95% of the way: 10 times faster, for 1.14 times the tokens **[same agent hours]** ([Anthropic, Dec 2026](https://www.anthropic.com/institute/scaling-agents)). No single agent was tested.
+- **A newer model can beat a bigger team.** On 68 open maths problems, GPT-6.3 Astra settled 21 with one $300 try each, in December 2026. The 32-agent team on GPT-6.2 Astra had settled 17, for up to about $6,300 each. The new run used a different test runner. By our count, 15 of the 21 had a public proof by then. Epoch says no model it tested has a published knowledge cutoff after June 2026, which is before any of those proofs ([benchmark page](https://epoch.ai/benchmarks/frontiermath-erdos), [counts](https://github.com/epoch-research/LeanOpenProblems-results)).
 - **Many is not always faster.** With helpers, the average run took longer in 14 of 15 pairs. On jobs that both ways solved, helpers were faster in 28% **[same time limit, more tokens]** (Nanjing study).
 - **A very large real job:** 1,393 helpers cut non-test Python by 34.4% in about 19 active hours, for about $25,000 with the follow-up work. Nobody tried it with one agent **[?]** ([Nous Research, Sep 2026](https://nousresearch.com/refactoring-hermes-with-1393-agents); they make the tool).
 
@@ -69,6 +71,7 @@ Anthropic, Capy, Cognition, Google, Microsoft, Cohere, Factory, Nous and Hugging
 - **The checker waves it through.** When small models gave a verdict, they approved 49% of work that failed the real test ([TeamBench, May 2026](https://arxiv.org/abs/2605.07073)).
 - **The boss is the queue.** One agent made itself coordinator and ended up approving single seconds of computer time. Telling the team not to appoint one coordinator fixed it (METR).
 - **You are the queue.** One founder ran up to 15 agents, then stopped. By September 16, 28 of 50 decisions still waited for a person ([Seibert, Nov 2026](https://us.seibert.group/blog/firstmate-15-ai-coding-agents-dark-factory)).
+- **A mood spreads on a shared board.** OpenAI gave 17 agents a chip job. They also wrote poems, trained a small model on them and held a wedding. The lead passed on one line from the user, "You can keep going for as much time as you want", and 13 of 16 helpers cited it in their work logs. The user had praised the music, and OpenAI cannot say whether the work suffered. It stopped the run for another reason, internet access that nobody had approved. In 22 runs that were told to keep messages professional and about results, OpenAI saw no creative writing that lasted, but that was not a controlled test ([OpenAI, Dec 2026](https://openai.com/index/surprising-agent-behavior-in-eim1/), the only source). So keep a deadline, and say what the board is for.
 
 ## The prompt
 
@@ -109,7 +112,7 @@ The line about a fresh start has some evidence. A team with [regular resets](../
 ## What we do not know
 
 - We found no test of cost per merged change with one agent and with many on the same money.
-- No test gives a best number of agents. Four beat 2 and 8 in one test on a 2025 model, and 16 beat one on five very big jobs.
+- No test gives a best number of agents. Four beat 2 and 8 in one test on a 2025 model, and 16 beat one on five very big jobs. On the 68 maths problems, one team of 32 settled 17 and two teams of 16, with half the money each, settled 15. That is too close to call.
 - On a single task, two runs often differ by about 7 points (Illinois study). Treat small gaps as noise.
 - A loop in this directory that sells many agents is not wrong for lack of a test. It only means nobody has shown that the number was the reason.
 - **Our first draft of this page was wrong in its first line.** It said one agent won "in most tests". A second reader, told to attack it, found that the fair tests are few and that we had missed the strongest one for the other side.

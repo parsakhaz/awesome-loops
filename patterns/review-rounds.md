@@ -6,7 +6,7 @@
 
 ---
 
-On December 24, 2026 we looked for people who counted what each round adds. One round here means one review and one fix. **We found no test that gives the same work two, three and five rounds and counts the bugs that got through.** So the numbers below show where gains shrink. They do not show where to stop.
+On December 24, 2026 we looked for people who counted what each round adds. One round here means one review and one fix. **For code, we found no test that gives the same work two, three and five rounds and counts the real bugs that got through.** For office tasks there is one that goes to ten rounds, but AI wrote the tasks, did them and graded them. So the numbers below show where gains shrink. They do not show where to stop.
 
 ## When an AI reviewer gives the feedback
 
@@ -18,6 +18,8 @@ On December 24, 2026 we looked for people who counted what each round adds. One 
 | One huge overnight app build, new blocking finds | 37 | 19 | 16, 18, 16, 20 | Every round read everything. The run's own report says stopping after round two or three would have cost about a third ([Very Good Ventures, Dec 2026](https://verygood.ventures/blog/building-with-an-agent-fleet/)) |
 | One pull request, confirmed bugs | 5 | 2 | 3, 3, 3, 2, 2, 1, 0 | 21 bugs. The three worst came in rounds 1, 3 and 4 ([Zylos, Feb 2026](https://zylos.ai/research/2026-02-17-multi-model-ai-code-review/)) |
 | 7,152 lines of agent instructions, defects | 15 | 8 | 12, 2, 8, 1, 4, 1, 0 | All five of the most serious came in rounds 4 to 8. From round 4 the reviewer read files together, not one by one, so a new way of looking found them, not one more round ([Calboreanu, May 2026](https://arxiv.org/abs/2605.12280)) |
+| Hard office tasks, share that needs no fix, graded by AI | 12.5% to 26.5% | 33.7% | Not run | The same 1,105 tasks each time. Mistakes that matter per task: 2.68, 1.70, 1.39. In a control, 164 first versions were graded twice with nothing fixed: 6.7%, then 8.5%, so little of the gain is a kinder grader. No person checked it ([onet-tasks, Dec 2026](https://github.com/emollick/onet-tasks/blob/main/factory/README.md)) |
+| 25 hard office tasks, taken to ten rounds | 16% to 36% | 36% | 38, 50, 46, 42, 38, 30, 42, 32% | One task is 4 points, so the ups and downs may be chance. The authors say "the curve has flattened, as far as 25 assignments of each kind can show". Judges from other companies still preferred the last version to round three every time ([same study](https://github.com/emollick/onet-tasks/tree/main/fixing-mistakes/more-rounds)) |
 
 ## When a test or a tool gives the feedback
 
@@ -56,6 +58,7 @@ Anthropic, Ekamyth and Codens sell agent or review tools. Zylos makes a free one
 - **The change is too big.** Pull requests over 2,500 lines took 5 to 29 rounds, and those under 800 took 0 to 2. Split into pieces of 300 to 500 lines, each piece still needs 3 to 5 ([Lotfi, Dec 2026](https://dev.to/taoufiqlotfi/ending-the-infinite-ai-code-review-loop-1nb4); one team).
 - **The reviewer is too weak.** Qwen3-30B, not trained to review, cut GLM-5's solved bugs from 72.2% to 64.9% (SWE-Review).
 - **It checks itself with nothing new.** After four rechecks of school maths, GPT-5 went from 96.2% to 94.4% and Opus 4.6 from 97.6% to 98.2% ([May 2026](https://arxiv.org/abs/2604.22273)). It depends on the model.
+- **It never says no.** In the ten-round office test, reviewers called 971 changes necessary. A checker found about one in five of those comments wrong. The agent turned down none, although its prompt said "Where a point is wrong, leave the work as it is." Most of the mistakes left at the end had come in with a revision: 77% on everyday tasks, 68% on hard ones. And the reviewers never ran dry. In round ten they still asked for about two changes per hard task ([onet-tasks, Dec 2026](https://github.com/emollick/onet-tasks/tree/main/fixing-mistakes/more-rounds)).
 
 ## The prompt
 

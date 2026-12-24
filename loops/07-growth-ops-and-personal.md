@@ -2,7 +2,7 @@
 
 > Loops beyond standard CRUD: autonomous SEO, stackable deal radars, machine hygiene, 3D visual critique, and hardware firmware/PCB loops.
 
-**30 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**31 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -36,6 +36,7 @@
 - [Why Did This Ticket Go to a Human? Ask Every Week, Then Fix the Biggest Reason](#ambrook-pylon-why-did-a-human-get-this-ticket): Once a week, agents read every support chat the bot could not finish, find the article that is missing or wrong, and draft the fix. A person approves it. Some reasons no article can fix.
 - [Book Ads Every Three Days: Never Judge the Last Two Days, Never Outbid Yourself](#danonino80-book-ads-never-judge-the-last-two-days): An agent changes Amazon ad bids inside a rules file that it must read before every action. Sales reach the report about three days late, so the newest two days never count against a keyword.
 - [What Each Check Misses: Ten AI-Coded Films and More Than 100 Logged Mistakes](#m4lkxx-what-each-check-misses-ten-films): Sheets of stills looked clean for three rounds while a mug sat inside the character's body. The maker noticed only by watching the film. Now a script tests every frame, and a person still judges taste.
+- [Two AI Reviewers, a Fresh Grade, and a Pile That Nobody Fixes](#mollick-review-team-and-a-pile-nobody-fixes): Two reviewers with different jobs list what is wrong, the writer answers every point, and new graders judge the result. Grade a second pile twice with nothing fixed, to see how much of the gain is only the grader.
 
 ---
 
@@ -802,5 +803,37 @@ Full score needs zero violations, both equivalence checks passed, and a win on a
 - **Verifier / Stop Signal:** Measurements on the render: the same frame rendered twice must match, colour against the brand value, contact on every frame, the loop seam, sound against picture, and a last check on the finished file. A person judges the first frame and whether the thing looks right.
 - **Observed Outcome / Receipts:** One maker went through their notes on ten short films coded with Opus 5.5 in Three.js and Blender: more than 100 logged defects in ten classes. A review sheet shows about 20 frames. In one film every sheet looked fine, the maker then saw the problem while watching, and a script found the mug inside the body on 373 of 420 frames. Nine of ten films missed the brand orange on the first measurement. A rocket film went from 12 defects to 6 to 5 and was then rendered, so it did not reach zero. The defect log and the scripts are not public, and no time, cost or comparison is given (October 31, 2026).
 - **Primary Links:** [receipt 1](https://x.com/m4lkxx/status/2116504147465757161)
+
+---
+
+<a id="mollick-review-team-and-a-pile-nobody-fixes"></a>
+## Two AI Reviewers, a Fresh Grade, and a Pile That Nobody Fixes
+
+*Two reviewers with different jobs list what is wrong, the writer answers every point, and new graders judge the result. Grade a second pile twice with nothing fixed, to see how much of the gain is only the grader.*
+
+- **Author / Source:** Claude, overseen by Ethan Mollick (`emollick/onet-tasks`) · [https://github.com/emollick/onet-tasks/blob/main/factory/README.md](https://github.com/emollick/onet-tasks/blob/main/factory/README.md)
+- **Evidence:** `measured` (the method and data are public)
+- **Ambition:** `frontier` · **Runtimes:** `Claude Opus 5.6`, `Any Agent` · **Discovery Channels:** `github-dork`
+
+```text
+[Shortened from the repository's own prompts (MIT licence). The pieces in quotes are word for word, and "..." marks a cut. The steps around them are our summary. Steps 6 and 7 are ours]
+
+1. Do the work once. Keep this first version.
+2. Start two fresh reviewers. They see the request, its files and the work, and no grade.
+   Both are told: "You look over a colleague's work before it goes out to the person who asked for it. ... You have learned that work can look finished and still be wrong, so you try it out instead of going by its looks."
+   Reviewer A, is it right: "Start from the request and inputs/ alone: reach the main answers on your own, with code where that helps, and only then open the work and see whether you agree. After that take the work piece by piece. Redo its arithmetic and follow its formulas to their sources."
+   Reviewer B, does it do its job: "Read it first as the person who asked for it, and then as each of the people who will have to act on it. ... If somebody acted on it tomorrow, what would go wrong?"
+   Both: "Say whether it has to be put right before the work goes out, or is small and could stay. Leave out what you would only have done differently. If there is nothing to put right, hand back an empty list, and the work goes out as it is."
+3. Hand the points to the agent that did the work: "Look into each point yourself before you act on it, because whoever checks work can be wrong too. Where a point is right, put it right everywhere it appears ... Where a point is wrong, leave the work as it is." For each point it writes yes, partly or no, and why.
+4. One round for everyday work, two for hard work.
+5. Fresh graders judge the new version. They are not told that there was an earlier one. Give the same graders a second pile: first versions that nobody touched. If that pile goes up as well, that part of the gain is only the grader.
+6. Step 3 did not work as written: in the long test the agent never turned a point down. So let a third agent check each point against the files before anybody acts on it. Nobody has tested this step.
+7. A person checks a small random sample. Stop at the fixed number of rounds. Do not wait for an empty list.
+```
+
+- **Verifier / Stop Signal:** Three graders and a check for mistakes. A piece passes only if at least two graders leave nothing to do and no mistake that matters was confirmed. A control pile is graded twice with nothing changed.
+- **Observed Outcome / Receipts:** Claude did 10,643 invented office tasks and graded them itself. On 5,310 hard ones, work that needs no fix rose from 11.4% to 33.1% after two rounds. Mistakes that matter fell from 2.73 to 1.37 per task. 164 first versions graded twice with nothing fixed went from 6.7% to 8.5%, which can be chance. Everyday work went from 52.0% to 69.8% after one round. On 50 tasks taken to ten rounds, the graders saw no gain after round two or three. No person checked the work or the grades.
+- **Worth knowing:** Judges from other companies were stricter: 45% against 54% on 837 everyday pieces, 7% against 12% on 835 hard ones. In the ten-round test, reviewers called 971 changes necessary and a checker found about one in five wrong, but the agent turned down none. On everyday work, one more look with no reviewers did as well as the team (63% against 64%, 100 tasks), so start with that. Cost is not published. [More rounds](https://github.com/emollick/onet-tasks/tree/main/fixing-mistakes/more-rounds). Published December 21, 2026.
+- **Primary Links:** [receipt 1](https://github.com/emollick/onet-tasks) · [receipt 2](https://github.com/emollick/onet-tasks/blob/main/factory/README.md) · [receipt 3](https://github.com/emollick/onet-tasks/blob/main/fixing-mistakes/code/loop_prompts.py) · [receipt 4](https://github.com/emollick/onet-tasks/tree/main/fixing-mistakes/more-rounds) · [receipt 5](https://www.oneusefulthing.org/p/machines-i-built-in-my-sleep)
 
 ---

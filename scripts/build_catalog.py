@@ -508,7 +508,8 @@ Step 3: If the resulting diff is huge, split it cleanly into independently verif
 /goal Minimize release binary size and maximize cold & warm type-checking speed on real-world TypeScript monorepos while maintaining 100% diagnostic compatibility against tsc 7. Run continuous benchmark sweeps against the full compatibility suite and keep only verified wins.""",
         "verifier": "Full tsc 7 compatibility test suite + release binary byte count + median wall-clock timing on T3 Code with Effect diagnostics.",
         "outcome": "Opus 5.5 ported the compiler in about 2 weeks for about $24,000 of tokens at API prices. In November 2026 Theo reported that Gemini 4 Neon cut the binary from 47.44 to 7.97 MB in 10 hours, with up to 20 times faster warm starts. We do not see that build in the repo. A new core merged on 2026-12-21 is 12.19 MB, and its fast mode is 6.7 times as fast as tsc 7 on 11 projects (geometric mean, 6 cores).",
-        "receipts": ["https://github.com/pingdotgg/ts-rust", "https://github.com/pingdotgg/ts-rust/pull/215", "https://www.youtube.com/watch?v=HQlk9RGx2dk", "https://youtubesummary.com/summary/HQlk9RGx2dk", "https://viewrankai.com/tools/youtube-transcript/DkNUoPbqdQ4"],
+        "note": "In December 2026 Opus 5.6 moved ts-rust to Anthropic's language Rattle in three days. [ts-rattle](https://github.com/pingdotgg/ts-rattle) gave the same output as ts-rust on 98,000 test cases and took 5.8% less time on average on 11 projects, five of them folders of Ping's own T3 Code. The makers say: \"Don't use it for real work\". The trick to copy: keep one source that both compilers can build. \"With the same bug in both builds, the port is wrong. In one, it is the compiler or our use of it.\"",
+        "receipts": ["https://github.com/pingdotgg/ts-rust", "https://github.com/pingdotgg/ts-rust/pull/215", "https://www.youtube.com/watch?v=HQlk9RGx2dk", "https://youtubesummary.com/summary/HQlk9RGx2dk", "https://viewrankai.com/tools/youtube-transcript/DkNUoPbqdQ4", "https://github.com/pingdotgg/ts-rattle", "https://github.com/pingdotgg/ts-rattle/blob/main/docs/rattle-and-rust.md"],
         "tags": ["rust", "compiler", "binary-size", "wasm", "ts-rust", "theo"]
     },
     {
@@ -6615,6 +6616,69 @@ The test before the AI reviewer may replace a person:
         "note": "Open question: at the first step the list should be empty, yet 69% of the new runs already worked, against 3% of the old ones. The paper does not say why. It can also hurt. In a 24-hour test with OpenAI's o3 (22 Kaggle tasks, 16 runs each), a similar memory made AIDE crash less, but runs with a medal fell from 34% to 23%. The four table tasks gained on average, image tasks lost. The authors blame less variety. On one image task, 41% of the records were timeouts, which pushed the agent to models too small for the job ([paper](https://aclanthology.org/2026.findings-acl.525/)).",
         "receipts": ["https://arxiv.org/abs/2608.10424", "https://aclanthology.org/2026.findings-acl.525/"],
         "tags": ["autoresearch", "shared-memory", "error-list", "tree-search", "kaggle"]
+    },
+    {
+        "id": "vittorio-romeo-sdl-take-back-the-fix-test-must-fail",
+        "title": "Take Back Only the Fix, and the Test Must Fail: A Bug Hunt Through All of SDL",
+        "tagline": "Every bug gets one small commit and one test. The test has to fail without the fix, a second agent tries to refute it, and whatever could not be proven goes on its own list.",
+        "category": "04-verification-and-security",
+        "ambition": "moonshot",
+        "evidence": "measured",
+        "runtimes": ["Claude Opus 5.6", "Any Agent"],
+        "channels": ["x-grok", "github-dork"],
+        "author": "Vittorio Romeo (`vittorioromeo`)",
+        "source_url": "https://gist.github.com/vittorioromeo/a4eb67f05dfab4ae24a9774fe738032a",
+        "prompt": """[Reconstructed. The author did not publish the prompt. Steps 1 to 8 follow the report's own account of the run, in our words. Steps 9 and 10 and the stop line are ours]
+
+Goal: go through all of <PROJECT> and find bugs that you can reproduce. Every bug leaves with a small fix, a test, and one line that says what goes wrong for a user.
+
+1. List candidates over the whole code base. A candidate is not a bug yet.
+2. Prove it. Write a test that fails on the old code. If you cannot make it fail, put it on a list called NOT PROVEN and do not fix it.
+3. One bug, one commit: the smallest fix, plus the test.
+4. Take back only the fix. The test must fail. Put the fix in again. The test must pass.
+5. A second agent tries to show that the fix is wrong or not needed. It lands only if that fails.
+6. If a reviewer wrote or changed a commit, another agent checks that commit too.
+7. When all fixes are together, repeat step 4 for every one of them. Then run the whole test suite, with memory checks on, on every system you have.
+8. Write one row per bug: what goes wrong, the worst harm shown (1 to 5), how likely real programs hit it (1 to 5), whether outside input can set it off, the gain against the size and risk of the fix, and the commit. Add three lists: NOT PROVEN, systems where nothing was run, and fixes that change behaviour somebody may rely on.
+9. If the same mistake sits in three places, say "one mistake, three places". Do not count changes to comments as bugs.
+10. Before you tell anybody the total, let a person who knows the project judge 20 rows drawn at random. Ask first whether the project takes AI code or AI reports at all.
+
+Stop when every candidate is fixed, refuted or on the NOT PROVEN list.""",
+        "verifier": "For every fix, the test must fail with only the fix taken back and pass with it. A second agent tries to refute each fix. All of it is run again on the combined branch, with memory checks.",
+        "outcome": "Claude Opus 5.6 went through SDL, a library under many games. The report lists 1,653 fixes, each in its own commit: 1 critical, 30 high, 595 medium, 1,027 low. By its own scores, 595 need a contrived case or a machine out of memory. Of 1,239 candidates, 1,225 were proven and 3 were no bugs. No time or cost is given. SDL does not take AI code, so none was sent and no maintainer has judged them (December 23, 2026).",
+        "note": "Read 1,653 as a count of commits. One colour bug is counted three times, once for each graphics driver, and at least three rows only document a rule. The report does not explain how 1,239 candidates became 1,653 fixes. Nothing was run on macOS, phones, browsers or consoles: those tests use small stand-ins for the system. We opened six commits: five fixes, each with a test, and [one comment without](https://github.com/vittorioromeo/SDL/commit/e8086e3a8). The author argues against SDL's rule on AI help.",
+        "receipts": ["https://gist.github.com/vittorioromeo/a4eb67f05dfab4ae24a9774fe738032a", "https://github.com/vittorioromeo/SDL/commits/audit/bugfixes", "https://github.com/vittorioromeo/SDL/commit/57bc5dc1c", "https://github.com/vittorioromeo/SDL/commit/e8086e3a8"],
+        "tags": ["bug-hunt", "regression-test", "refuter", "one-bug-one-commit", "sdl", "c", "audit"]
+    },
+    {
+        "id": "mollick-review-team-and-a-pile-nobody-fixes",
+        "title": "Two AI Reviewers, a Fresh Grade, and a Pile That Nobody Fixes",
+        "tagline": "Two reviewers with different jobs list what is wrong, the writer answers every point, and new graders judge the result. Grade a second pile twice with nothing fixed, to see how much of the gain is only the grader.",
+        "category": "07-growth-ops-and-personal",
+        "ambition": "frontier",
+        "evidence": "measured",
+        "runtimes": ["Claude Opus 5.6", "Any Agent"],
+        "channels": ["github-dork"],
+        "author": "Claude, overseen by Ethan Mollick (`emollick/onet-tasks`)",
+        "source_url": "https://github.com/emollick/onet-tasks/blob/main/factory/README.md",
+        "prompt": """[Shortened from the repository's own prompts (MIT licence). The pieces in quotes are word for word, and "..." marks a cut. The steps around them are our summary. Steps 6 and 7 are ours]
+
+1. Do the work once. Keep this first version.
+2. Start two fresh reviewers. They see the request, its files and the work, and no grade.
+   Both are told: "You look over a colleague's work before it goes out to the person who asked for it. ... You have learned that work can look finished and still be wrong, so you try it out instead of going by its looks."
+   Reviewer A, is it right: "Start from the request and inputs/ alone: reach the main answers on your own, with code where that helps, and only then open the work and see whether you agree. After that take the work piece by piece. Redo its arithmetic and follow its formulas to their sources."
+   Reviewer B, does it do its job: "Read it first as the person who asked for it, and then as each of the people who will have to act on it. ... If somebody acted on it tomorrow, what would go wrong?"
+   Both: "Say whether it has to be put right before the work goes out, or is small and could stay. Leave out what you would only have done differently. If there is nothing to put right, hand back an empty list, and the work goes out as it is."
+3. Hand the points to the agent that did the work: "Look into each point yourself before you act on it, because whoever checks work can be wrong too. Where a point is right, put it right everywhere it appears ... Where a point is wrong, leave the work as it is." For each point it writes yes, partly or no, and why.
+4. One round for everyday work, two for hard work.
+5. Fresh graders judge the new version. They are not told that there was an earlier one. Give the same graders a second pile: first versions that nobody touched. If that pile goes up as well, that part of the gain is only the grader.
+6. Step 3 did not work as written: in the long test the agent never turned a point down. So let a third agent check each point against the files before anybody acts on it. Nobody has tested this step.
+7. A person checks a small random sample. Stop at the fixed number of rounds. Do not wait for an empty list.""",
+        "verifier": "Three graders and a check for mistakes. A piece passes only if at least two graders leave nothing to do and no mistake that matters was confirmed. A control pile is graded twice with nothing changed.",
+        "outcome": "Claude did 10,643 invented office tasks and graded them itself. On 5,310 hard ones, work that needs no fix rose from 11.4% to 33.1% after two rounds. Mistakes that matter fell from 2.73 to 1.37 per task. 164 first versions graded twice with nothing fixed went from 6.7% to 8.5%, which can be chance. Everyday work went from 52.0% to 69.8% after one round. On 50 tasks taken to ten rounds, the graders saw no gain after round two or three. No person checked the work or the grades.",
+        "note": "Judges from other companies were stricter: 45% against 54% on 837 everyday pieces, 7% against 12% on 835 hard ones. In the ten-round test, reviewers called 971 changes necessary and a checker found about one in five wrong, but the agent turned down none. On everyday work, one more look with no reviewers did as well as the team (63% against 64%, 100 tasks), so start with that. Cost is not published. [More rounds](https://github.com/emollick/onet-tasks/tree/main/fixing-mistakes/more-rounds). Published December 21, 2026.",
+        "receipts": ["https://github.com/emollick/onet-tasks", "https://github.com/emollick/onet-tasks/blob/main/factory/README.md", "https://github.com/emollick/onet-tasks/blob/main/fixing-mistakes/code/loop_prompts.py", "https://github.com/emollick/onet-tasks/tree/main/fixing-mistakes/more-rounds", "https://www.oneusefulthing.org/p/machines-i-built-in-my-sleep"],
+        "tags": ["review-loop", "control-group", "office-work", "ai-judge", "review-rounds"]
     }
 ]
 
