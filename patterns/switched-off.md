@@ -63,7 +63,7 @@ Work in a copy that cannot merge, publish or send anything.
    against, when it was added, and for which model.
 2. Pick at least 10 past tasks with a known good result, hidden from the agent. Include some where the
    loop once failed, and one for every rule that must never be broken.
-3. Run the full loop on them, each task at least twice. Record the result, the time and the tokens.
+3. Run the full loop on them, each task at least twice. Record the result, the time and, if you can see them, the tokens.
    This is the line to beat.
 4. Take out ONE part. Run each task as often as in step 3. Look at which tasks changed, not only at the total.
 5. No worse AND cheaper? Leave it out: the shorter loop is the new line to beat. If not, put it back.

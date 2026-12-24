@@ -129,7 +129,7 @@ Look at the prompt and answer five questions. If an answer is no, add the words,
 ## Pre-Flight Checklist Before You Walk Away
 
 - [ ] **Machine-checkable exit condition**: Can a script, test, compiler or profiler prove "done" with exit code 0? If only an AI judge can tell, do not trust one ask.
-- [ ] **Hard stop / budget**: Max turns, max hours, or max USD spend set?
+- [ ] **Hard stop / budget**: Max turns or max hours set, and a max USD spend outside the prompt?
 - [ ] **Isolation**: Running in a container or virtual machine with zero prod credentials? A git worktree or branch keeps changes apart, but does not limit [what a command can reach](green-then-what.md#before-the-night-approvals-are-not-enough).
 - [ ] **Campaign prefix / receipt**: Tagged PR titles (e.g., `[NBR]`) and a structured log (`results.tsv`, `LOOP_PROGRESS.md`, or PR benchmark table)?
 - [ ] **Human gate on irreversible actions**: Merges, deploys, external posts, and billing remain human-approved unless explicitly granted (`full-send`).

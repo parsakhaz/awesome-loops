@@ -94,7 +94,7 @@ Round 2: the reviewer reads your fixes and every place that calls a function you
 Fix what is proven and run the tests.
 Round 3: only if round 2 proved a serious bug, or the code is risky. Read the fixes from round 2, then something no round has read yet.
 Then stop, or sooner at the money limit. If round 3 still proved a serious bug, do not patch again: say what keeps breaking, and ask me.
-Report: files read, proven findings per round, how many your own fixes caused, what is open, time, cost.
+Report: files read, proven findings per round, how many your own fixes caused, what is open, time, and cost if you can see it.
 ```
 
 ## When you correct finished work

@@ -62,7 +62,7 @@ In this directory, 30 entries give a cost in dollars for a run or a result, from
 | [Postgres port](../loops/02-performance-swarms.md#malisper-pgrust-wire-the-joins-first) | about $50,000 | not given | Regression suite passed, about 8 times slower than Postgres. A faster version cost $200,000 more. Two earlier tries cost $1,600 and $50,000 | reported |
 | [Kernel contest](../loops/05-autoresearch-and-science.md#gpumode-eigh-kernel-autoresearch) | about $280,000 at API prices | two weeks | Third place. Run on subscriptions | measured |
 
-**Our advice:** do not use a row as your price. Run a few units of your own job, divide the whole cost, failed tries included, by the results you accept, multiply by tonight's number, and make that the hard stop.
+**Our advice:** do not use a row as your price. Run a few units of your own job, divide the whole cost, failed tries included, by the results you accept, multiply by tonight's number, and make that the hard stop, set outside the prompt. In the prompt, set hours or rounds.
 
 ## What to Run, in Order
 

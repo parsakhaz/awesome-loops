@@ -108,7 +108,7 @@ If you use helpers:
   not with your report.
 
 Do not merge to main or publish. At the end, report: the last full test result, who wrote the tests,
-which parts are missing, helpers started, finished and dropped, time, cost,
+which parts are missing, helpers started, finished and dropped, time, cost if you can see it,
 and whether one agent would have been enough.
 ```
 
