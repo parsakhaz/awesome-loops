@@ -1957,7 +1957,7 @@ Move a live service when checking is harder than writing:
 3. Log only the place and the size of a difference, not the customer's text.
 4. Group the differences. Send each new kind to an agent to fix, and have an engineer review the fix.
 5. After the fix is deployed, check it again on live traffic. Move public traffic only when the match holds.
-[Ours] Until then, users get only the old version's reply, and the new version must not save, send or charge anything. Move traffic in small steps, and keep a quick way back.""",
+[Ours] Until then, users get only the old version's reply, and the new version must not save, send or charge anything. A person moves the traffic, in small steps, with a quick way back.""",
         "verifier": "Shadow traffic: the model runs once, both versions handle the same request and reply, and every step must match exactly. Only the place and size of a difference are logged, not the text. Engineers review each fix.",
         "outcome": "The Rust API uses about 70 percent less CPU per request and cuts median time to first token by about 20 percent. Claude wrote the first version of the core in about a week. In April it passed about 98 percent of its tests but matched only about a quarter of production inputs, so most of the work was checking. In a November 2026 interview the team said it iterated until all responses were identical. Public traffic moved to Rust in September 2026.",
         "receipts": ["https://www.anthropic.com/research/migrating-api-to-rust"],
@@ -2292,7 +2292,7 @@ Interview me to find the recurring work in my week that an agent could take over
 - Look through my daily and weekly tasks (career, engineering, content, admin) and suggest loops I have not noticed.
 - Ask one round of sharp questions at a time, with a recommended answer for each.
 - For every loop we settle, write a spec in `workflows/<name>.md`. Do not force a structure on it: a workflow needs no AI, no checkpoint and no schedule unless the interview shows it does.
-- [Ours] If a workflow sends, pays, posts or deletes, the spec says which person approves that step first.
+- [Ours] One exception: if a workflow sends, pays, posts or deletes, the spec names the person who must say yes before that step.
 - A spec is done when another agent could build it without asking a single question.""",
         "verifier": "A spec is done when another agent could build it without asking a single question.",
         "outcome": "Recipe only. No result of using it is published, and the author has an open pull request to remove the skill (seen on December 24, 2026).",
@@ -2658,7 +2658,7 @@ Run 5 to 10 agents side by side:
 1. Split the work into parts that do not overlap, so agents never collide.
 2. Give every agent a fast check it can run from the command line (build, targeted tests, a look at the running app), so it proves its own work.
 3. Steer by talking about architecture, feel and edge cases. Keep `AGENTS.md` short, and let agents run cleanup passes between bursts of features.
-[Ours] In a shared folder, each agent commits only its own files. None may run `git reset`, `git stash`, `git clean` or `git checkout`, because they can wipe another agent's work.""",
+[Ours] In a shared folder, each agent commits only its own files. None may run a git command that can wipe another agent's work, such as `git reset`, `git stash`, `git clean`, `git checkout` or `git restore`.""",
         "verifier": "Agents compile, lint, run the tests and check the result locally before merge.",
         "outcome": "The Pragmatic Engineer reports that Steinberger alone made more than 6,600 commits in January 2026 while building OpenClaw. No defect rate is given.",
         "note": "By August 31, 2026 the OpenClaw team had moved on: from local terminals to one shared agent that knows what everyone is working on. The author now calls local set-ups \"relics of the past\" ([post](https://x.com/steipete/status/2094290652649636173)).",

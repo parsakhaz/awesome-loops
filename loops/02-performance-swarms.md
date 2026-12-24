@@ -333,7 +333,7 @@ Move a live service when checking is harder than writing:
 3. Log only the place and the size of a difference, not the customer's text.
 4. Group the differences. Send each new kind to an agent to fix, and have an engineer review the fix.
 5. After the fix is deployed, check it again on live traffic. Move public traffic only when the match holds.
-[Ours] Until then, users get only the old version's reply, and the new version must not save, send or charge anything. Move traffic in small steps, and keep a quick way back.
+[Ours] Until then, users get only the old version's reply, and the new version must not save, send or charge anything. A person moves the traffic, in small steps, with a quick way back.
 ```
 
 - **Verifier / Stop Signal:** Shadow traffic: the model runs once, both versions handle the same request and reply, and every step must match exactly. Only the place and size of a difference are logged, not the text. Engineers review each fix.

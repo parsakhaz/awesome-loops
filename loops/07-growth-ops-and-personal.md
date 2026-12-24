@@ -315,7 +315,7 @@ Interview me to find the recurring work in my week that an agent could take over
 - Look through my daily and weekly tasks (career, engineering, content, admin) and suggest loops I have not noticed.
 - Ask one round of sharp questions at a time, with a recommended answer for each.
 - For every loop we settle, write a spec in `workflows/<name>.md`. Do not force a structure on it: a workflow needs no AI, no checkpoint and no schedule unless the interview shows it does.
-- [Ours] If a workflow sends, pays, posts or deletes, the spec says which person approves that step first.
+- [Ours] One exception: if a workflow sends, pays, posts or deletes, the spec names the person who must say yes before that step.
 - A spec is done when another agent could build it without asking a single question.
 ```
 
