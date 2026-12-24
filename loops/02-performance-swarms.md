@@ -65,7 +65,7 @@ First establish an automated RX+TX transfer-budget baseline scoreboard, then aud
 
 - **Verifier / Stop Signal:** Automated RX+TX wire transfer scoreboard across representative session buckets + regression checks in CI.
 - **Observed Outcome / Receipts:** In pingdotgg/t3code, Neon opened 16 pull requests marked [NBR]. 14 were merged and 2 were closed, including the scoreboard and a binary message format. Theo reports 69.1% fewer bytes in a video; the merged result may be smaller, because two parts were left out.
-- **Worth knowing:** Before you paste: this says "Aim for 50% reduction", but not when to stop if your app cannot get there. Add this line: "Stop after 10 pull requests, 12 hours or $AMOUNT, whichever comes first, and report what you reached."
+- **Worth knowing:** Before you paste: this says "Aim for 50% reduction", but not when to stop if your app cannot get there. Add this line: "Stop after 20 pull requests, 12 hours or $AMOUNT, whichever comes first, and report what you reached."
 - **Primary Links:** [receipt 1](https://github.com/pingdotgg/t3code/pull/48441) · [receipt 2](https://github.com/pingdotgg/t3code/pull/48480) · [receipt 3](https://github.com/pingdotgg/t3code/pull/48522) · [receipt 4](https://www.youtube.com/watch?v=fpjDwg-1ATA)
 
 ---

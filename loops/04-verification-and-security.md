@@ -1162,7 +1162,7 @@ Each night, take yesterday's riskiest changes.
 2. A finding is a path through proven facts. Compute its severity from the path. Do not ask the agent how bad it is.
 3. A grader checks every claim against the code. Agents can vote on claims, and people decide which findings are real. When a fact is marked wrong, every finding that depends on it goes too.
 4. Test several search strategies against each other. Score each by new verified paths per token, weighted by severity, and give more compute to the better ones.
-[Ours] One lead agent counts the full rounds in a file. Stop after 10 rounds, or sooner when a full round adds no verified path. A person also sets a spending limit in the account, because the agents may not see what they spend. The post gives no stop rule.
+[Ours] One lead agent counts the full rounds in a file. One full round means that all the code has been searched once. Stop after 10 rounds, or sooner when a full round adds no verified path. A person also sets a spending limit in the account, because the agents may not see what they spend. The post gives no stop rule.
 ```
 
 - **Verifier / Stop Signal:** A grader checks every claim against the code, and people decide which findings are real. Every fact is tied to code, and removing one wrong fact removes all findings built on it.

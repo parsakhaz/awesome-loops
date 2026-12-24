@@ -124,7 +124,7 @@ This is not the error rate of all our cuts. The first defender began with the do
 - In 4, our sentence was wrong in another way.
 - 42 stand. 2 could not be checked yet.
 
-**What had been wrong, counted by two blind readers.** Earlier AI hunts wrote the 219 older entries that are still here. After the audit, two fresh agents compared the old and new text of each one. Neither saw the other's work. Each gave one main fault per entry, and they chose the same one for 191 of 219 (87%).
+**What had been wrong, counted by two blind readers.** Earlier AI hunts wrote the 219 older entries counted here. After the audit, two fresh agents compared the old and new text of each one. Neither saw the other's work. Each gave one main fault per entry, and they chose the same one for 191 of 219 (87%).
 
 | Main fault in the old text | Both readers said so |
 |---|---|
