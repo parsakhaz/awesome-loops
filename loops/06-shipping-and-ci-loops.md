@@ -265,7 +265,7 @@ When all specs pass, output <promise>COMPLETE</promise>.
 *Batch offline reflection loop scanning recent agent transcripts to fix recurring mistakes, prune stale notes, and upgrade future sessions.*
 
 - **Author / Source:** Lance Martin (Anthropic) · [https://www.anthropic.com/research/components-of-agent-memory](https://www.anthropic.com/research/components-of-agent-memory)
-- **Evidence:** `vendor` (the only evidence comes from someone selling the product)
+- **Evidence:** `vendor` (the main result comes from someone who sells the agent, model or tool)
 - **Ambition:** `production` · **Runtimes:** `Enterprise Harness`, `Claude Code` · **Discovery Channels:** `anthropic`
 
 ```text
@@ -290,7 +290,7 @@ Schedule an offline 'dreaming' pass between active sessions:
 *For app builds that take hours. A model loses the thread as its context fills, and it is too kind to its own work. So a planner, a builder and a separate strict judge share the job.*
 
 - **Author / Source:** Prithvi Rajasekaran (Anthropic) · [https://www.anthropic.com/research/harness-design-long-running-apps](https://www.anthropic.com/research/harness-design-long-running-apps)
-- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
+- **Evidence:** `vendor` (the main result comes from someone who sells the agent, model or tool)
 - **Ambition:** `delusional` · **Runtimes:** `Claude Code`, `Multi-Model`, `Enterprise Harness` · **Discovery Channels:** `anthropic`
 
 ```text
@@ -315,7 +315,7 @@ Multi-agent long-running app harness:
 *Several agents hunt for bugs at once, a separate group votes on each finding, open findings block the merge, and an agent often fixes them overnight.*
 
 - **Author / Source:** Anthropic Claude Code Team · [https://claude.dev/blog/solving-code-review-at-anthropic/](https://claude.dev/blog/solving-code-review-at-anthropic/)
-- **Evidence:** `vendor` (the only evidence comes from someone selling the product)
+- **Evidence:** `vendor` (the main result comes from someone who sells the agent, model or tool)
 - **Ambition:** `production` · **Runtimes:** `Enterprise Harness`, `Claude Code` · **Discovery Channels:** `anthropic`, `theo-t3`
 
 ```text
@@ -370,7 +370,7 @@ Started from Slack or an issue:
 *To run hundreds of coding agents at once, swap the shared lock file for planners, sub-planners and workers with one task each.*
 
 - **Author / Source:** Cursor Research (Wilson Lin et al.) · [https://cursor.com/blog/scaling-agents](https://cursor.com/blog/scaling-agents)
-- **Evidence:** `measured` (the method and data are public)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `moonshot` · **Runtimes:** `Swarm`, `Enterprise Harness` · **Discovery Channels:** `company-blog`
 
 ```text
@@ -396,7 +396,7 @@ Hierarchical swarm architecture for week-long greenfield builds (e.g. browser en
 *When an agent keeps failing, change its surroundings: add the missing tool, doc, lint rule or test to the repo, not another retry.*
 
 - **Author / Source:** Ryan Lopopolo (OpenAI) · [https://openai.com/index/harness-engineering/](https://openai.com/index/harness-engineering/)
-- **Evidence:** `vendor` (the only evidence comes from someone selling the product)
+- **Evidence:** `vendor` (the main result comes from someone who sells the agent, model or tool)
 - **Ambition:** `moonshot` · **Runtimes:** `Codex`, `Enterprise Harness` · **Discovery Channels:** `company-blog`
 
 ```text
@@ -420,7 +420,7 @@ Harness engineering operating loop:
 *Background coding agent in a Modal cloud VM that checks Datadog/Sentry, LaunchDarkly flags, and live UI screenshots before opening a PR.*
 
 - **Author / Source:** Ramp Engineering · [https://builders.ramp.com/post/why-we-built-our-background-agent](https://builders.ramp.com/post/why-we-built-our-background-agent)
-- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
+- **Evidence:** `vendor` (the main result comes from someone who sells the agent, model or tool)
 - **Ambition:** `production` · **Runtimes:** `Enterprise Harness` · **Discovery Channels:** `company-blog`
 
 ```text
@@ -505,7 +505,7 @@ Fleet migration loop:
 *Stay below the 40% context 'dumb zone' on complex brownfield repos by compacting Research and Plan into reviewable Markdown artifacts before fresh-context implementation.*
 
 - **Author / Source:** Dex Horthy (HumanLayer, now Factory) · [https://www.youtube.com/watch?v=rmvDxxNubIg](https://www.youtube.com/watch?v=rmvDxxNubIg)
-- **Evidence:** `measured` (the method and data are public)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `production` · **Runtimes:** `Claude Code`, `Codex`, `Any Agent` · **Discovery Channels:** `youtube`, `oss-forensics`
 
 ```text
@@ -605,7 +605,7 @@ Conduct a retrospective on my recent coding agent session logs to improve the ag
 *Connect a cloud `/schedule` routine to BOTH your source repo and your separate docs repo so weekly merged changes automatically become docs PRs.*
 
 - **Author / Source:** Anthropic (Claude Official Walkthrough) · [https://www.youtube.com/watch?v=eSP7PLTXNy8](https://www.youtube.com/watch?v=eSP7PLTXNy8)
-- **Evidence:** `vendor` (the only evidence comes from someone selling the product)
+- **Evidence:** `vendor` (the main result comes from someone who sells the agent, model or tool)
 - **Ambition:** `everyday` · **Runtimes:** `Claude Code`, `Cloud Routine` · **Discovery Channels:** `youtube`, `anthropic`
 
 ```text
@@ -627,7 +627,7 @@ Review all commits merged to `main` in `source-repo` over the last 7 days, compa
 *Pair an inner cloud loop (triage, spec, code, review) with an outer loop that grades past runs and proposes fixes to its own skills for a person to approve.*
 
 - **Author / Source:** Zach Lloyd (Warp · AI Engineer) · [https://www.youtube.com/watch?v=nKjPBAw_N_0](https://www.youtube.com/watch?v=nKjPBAw_N_0)
-- **Evidence:** `vendor` (the only evidence comes from someone selling the product)
+- **Evidence:** `vendor` (the main result comes from someone who sells the agent, model or tool)
 - **Ambition:** `moonshot` · **Runtimes:** `Enterprise Harness`, `Cloud Routine` · **Discovery Channels:** `youtube`, `company-blog`
 
 ```text
@@ -877,7 +877,7 @@ Run a full-lifecycle Ralph PR loop on a scoped backlog/plan:
 *Real production OSS command: audit every open GitHub issue against the live codebase, close stale ones, and ship valid ones through review → gate → merge → deploy until exhausted.*
 
 - **Author / Source:** Alexander, 2anki/server · [https://github.com/2anki/server/blob/main/.claude/commands/overnight-prs.md](https://github.com/2anki/server/blob/main/.claude/commands/overnight-prs.md)
-- **Evidence:** `measured` (the method and data are public)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `high` · **Runtimes:** `Claude Code` · **Discovery Channels:** `oss-forensics`
 
 ```text
@@ -957,7 +957,7 @@ If you run out of useful beads to work on, you can also use the various skills w
 *Move from interactive local babysitting to unattended Cloud Routines (schedule, GitHub webhook, API), prune stale CLAUDE.md bloat, and enforce `exit 2` verification hooks.*
 
 - **Author / Source:** Anthropic (Lydia Hallie) · [https://www.youtube.com/watch?v=vlfCjWuv4es](https://www.youtube.com/watch?v=vlfCjWuv4es)
-- **Evidence:** `vendor` (the only evidence comes from someone selling the product)
+- **Evidence:** `vendor` (the main result comes from someone who sells the agent, model or tool)
 - **Ambition:** `production` · **Runtimes:** `Claude Code`, `Cloud Routines` · **Discovery Channels:** `anthropic`, `youtube`
 
 ```text
@@ -1100,7 +1100,7 @@ Force every parallel swarm thread to vet its proposed diff with Neon (or a separ
 *Send small scheduled scouts through errors, session replays and support tickets, make them prove a user was really blocked, then rank the evidence in one inbox and open sandboxed PRs for a person to merge.*
 
 - **Author / Source:** Alex Lebedev & PostHog (`posthog.com/self-driving`) · [https://posthog.com/self-driving](https://posthog.com/self-driving)
-- **Evidence:** `vendor` (the only evidence comes from someone selling the product)
+- **Evidence:** `vendor` (the main result comes from someone who sells the agent, model or tool)
 - **Ambition:** `production` · **Runtimes:** `PostHog Self-Driving`, `Cloud Sandboxes`, `PostHog MCP / CLI` · **Discovery Channels:** `youtube`, `company-blog`
 
 ```text
@@ -1135,7 +1135,7 @@ Force every parallel swarm thread to vet its proposed diff with Neon (or a separ
 *Append `tokens remaining: X` to every tool result, so the model can pace its exploring, checking and handoff before it runs out of room.*
 
 - **Author / Source:** Anthropic (Claude 5.6 system card), shared by Harris (`@harris_p10`) · [https://x.com/harris_p10/status/2135154470426468435](https://x.com/harris_p10/status/2135154470426468435)
-- **Evidence:** `vendor` (the only evidence comes from someone selling the product)
+- **Evidence:** `vendor` (the main result comes from someone who sells the agent, model or tool)
 - **Ambition:** `everyday` · **Runtimes:** `Claude Opus 5.6`, `Claude Code`, `Custom Agent Harnesses` · **Discovery Channels:** `x-dorks`
 
 ````text
@@ -1166,7 +1166,7 @@ CONVERGENCE RULE FOR LONG-HORIZON LOOPS:
 *Wake up to one branch and one page of before and after screenshots. Your thumbs up or down is saved to a taste file, so the next night starts from what you liked.*
 
 - **Author / Source:** `bogoch/finance-app` · [https://github.com/bogoch/finance-app/tree/main/.night-shift](https://github.com/bogoch/finance-app/tree/main/.night-shift)
-- **Evidence:** `measured` (the method and data are public)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `production` · **Runtimes:** `Claude Code`, `Claude Opus 5.6`, `Claude Sonnet` · **Discovery Channels:** `github-dork`
 
 ```text
@@ -1224,7 +1224,7 @@ For each failing end-to-end test:
 *A nightly pipeline on plain CI. Two repair tries, then it asks for a person. The authors publish every closed request and why.*
 
 - **Author / Source:** Věnceslav Chumchal, Jakub Koněrza and Jan Kočí (Technical University of Liberec) · [https://arxiv.org/abs/2612.01448](https://arxiv.org/abs/2612.01448)
-- **Evidence:** `measured` (the method and data are public)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `everyday` · **Runtimes:** `Any Agent` · **Discovery Channels:** `papers`
 
 ```text
@@ -1285,7 +1285,7 @@ In CI or a pre-commit hook, run a script that looks for every timestamped quote 
 *Open a pull request only if the bot wins more chats than main. Another agent reruns the comparison. The operators keep one exam that the agents never hear of.*
 
 - **Author / Source:** Carlos Miguel Patiño, Lewis Tunstall, Ben Burtenshaw and Leandro von Werra (Hugging Face) · [https://huggingfaceswarms-scaling-swarms.hf.space/](https://huggingfaceswarms-scaling-swarms.hf.space/)
-- **Evidence:** `measured` (the method and data are public)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `frontier` · **Runtimes:** `Custom Harness`, `Any Agent` · **Discovery Channels:** `company-blog`
 
 ```text
@@ -1311,7 +1311,7 @@ In CI or a pre-commit hook, run a script that looks for every timestamped quote 
 *At least 11 kinds of small daily jobs, each looking for one problem: crashes, duplicates, dead code, flaky tests. Each opens small pull requests, and the bug fixes must carry proof.*
 
 - **Author / Source:** Boris Cherny (Anthropic) · [https://x.com/bcherny/status/2088014489438621990](https://x.com/bcherny/status/2088014489438621990)
-- **Evidence:** `vendor` (the only evidence comes from someone selling the product)
+- **Evidence:** `vendor` (the main result comes from someone who sells the agent, model or tool)
 - **Ambition:** `production` · **Runtimes:** `Claude Code`, `Cloud Routines` · **Discovery Channels:** `anthropic`, `x-dorks`
 
 ```text

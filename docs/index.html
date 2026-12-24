@@ -235,7 +235,7 @@
       </select>
       <select id="evidenceSelect" class="filter-select" aria-label="Filter by evidence">
         <option value="">All Evidence</option>
-        <option value="measured">Measured: public data</option>
+        <option value="measured">Measured: public method and numbers</option>
         <option value="reported">Reported: by the people who ran it</option>
         <option value="vendor">Vendor claim: by the seller</option>
         <option value="recipe">Recipe: no published result</option>
@@ -299,9 +299,9 @@ const CAT_SHORT = {
 };
 
 const EVIDENCE = {
-  measured: ["Measured", "The method and data are public"],
+  measured: ["Measured", "The method and the numbers are public; the raw data may not be"],
   reported: ["Reported", "The people who ran it say so; outsiders cannot check the data"],
-  vendor: ["Vendor claim", "The only evidence comes from someone selling the product"],
+  vendor: ["Vendor claim", "The main result comes from someone who sells the agent, model or tool"],
   recipe: ["Recipe", "A real public prompt or method with no published result"],
 };
 

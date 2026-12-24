@@ -14,9 +14,9 @@ Every loop entry in [`catalog.json`](catalog.json) should have:
 
    | Grade | Use it when |
    |---|---|
-   | `measured` | The method and data are public and you opened them: a repo, pull request, paper or table. |
+   | `measured` | The method and the numbers are public and you opened them: a repo, pull request, paper or table. If you know that outsiders cannot get the data, use `reported`. |
    | `reported` | The people who ran it say so in public, but outsiders cannot check the data. |
-   | `vendor` | The only evidence comes from someone selling the product. |
+   | `vendor` | Outsiders cannot check the main result, and it is told by people who sell the agent, model or tool that did the work or gets the credit, or who are paid by its seller. Selling only the product that the agent worked on does not count: that is `reported`. |
    | `recipe` | The prompt or method is real and public, but nobody has published a result. |
 
    Likes, views and stars are not outcomes. If there is no result, say so in the outcome text. If you change someone's prompt, label it, for example `[Adapted: we added the last sentence]`.

@@ -380,7 +380,7 @@ Proactive 'Near-the-Loop' On-Call Architecture:
 *Run live traffic through the old and the new service, send each new kind of mismatch to an agent to fix, let a classifier decide which pull requests need a person, and let an agent look at on-call alerts first.*
 
 - **Author / Source:** Katelyn Lesse (Head of Platform Engineering, Anthropic · Pragmatic Engineer) · [https://www.anthropic.com/research/migrating-api-to-rust](https://www.anthropic.com/research/migrating-api-to-rust)
-- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
+- **Evidence:** `vendor` (the main result comes from someone who sells the agent, model or tool)
 - **Ambition:** `moonshot` · **Runtimes:** `Enterprise Harness`, `Claude Code` · **Discovery Channels:** `youtube`, `anthropic`
 
 ```text
@@ -509,7 +509,7 @@ Before claiming tests pass, lint is clean, a bug is fixed, or a PR is ready:
 *Strip away brittle model-trick scaffolding (frontier models absorbed it) and invest harness engineering strictly in cloud runtimes, scoped secret isolation, and token/cache economics.*
 
 - **Author / Source:** Jediah Katz (SpaceXAI, ex-Cursor · AI Engineer) · [https://www.youtube.com/watch?v=7Y4sbZgBdnc](https://www.youtube.com/watch?v=7Y4sbZgBdnc)
-- **Evidence:** `vendor` (the only evidence comes from someone selling the product)
+- **Evidence:** `vendor` (the main result comes from someone who sells the agent, model or tool)
 - **Ambition:** `production` · **Runtimes:** `Enterprise Harness`, `Cloud Routine`, `Any Agent` · **Discovery Channels:** `youtube`
 
 ```text
@@ -611,7 +611,7 @@ Upgrade soft markdown instructions into deterministic pre-execution loop guardra
 *Stop guessing which coding agent is best for your repo: turn your merged pull requests into tests, run each agent on them several times, and keep only the setup changes that raise the merge-ready rate.*
 
 - **Author / Source:** Prof. Soheil Feizi & RELAI (relai-ai/agent-eval-loop) · [https://github.com/relai-ai/agent-eval-loop](https://github.com/relai-ai/agent-eval-loop)
-- **Evidence:** `measured` (the method and data are public)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `production` · **Runtimes:** `Claude Code`, `Codex`, `Antigravity`, `Any Agent` · **Discovery Channels:** `x-grok`, `oss-forensics`
 
 ```text
@@ -636,7 +636,7 @@ Run the `discover → eval → improve → repeat` loop on your own codebase:
 *Connect your coding agent to Ghidra, IDA, Hopper or Kuna through one MCP server, recover one function at a time, and compare the compiled code with the original program.*
 
 - **Author / Source:** REA Tools (morluto/rea) · [https://github.com/morluto/rea](https://github.com/morluto/rea)
-- **Evidence:** `measured` (the method and data are public)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `high` · **Runtimes:** `Claude Code`, `Codex`, `Any Agent` · **Discovery Channels:** `x-grok`, `oss-forensics`
 
 ```text
@@ -825,7 +825,7 @@ Run an autonomous, Kubernetes-native offensive security loop against an authoriz
 *Replace chat-based agent swarms with a few long-lived captains, one shared record of who owns what, and a separate checker that must reproduce every bug on a clean machine.*
 
 - **Author / Source:** Capy Team (`@capydotai`) · [https://capy.ai/blog/introducing-capy-swarms](https://capy.ai/blog/introducing-capy-swarms)
-- **Evidence:** `vendor` (the only evidence comes from someone selling the product)
+- **Evidence:** `vendor` (the main result comes from someone who sells the agent, model or tool)
 - **Ambition:** `production` · **Runtimes:** `Capy Swarms`, `Multi-Agent Swarm` · **Discovery Channels:** `x-dorks`, `company-blog`
 
 ```text
@@ -853,7 +853,7 @@ Run an autonomous, Kubernetes-native offensive security loop against an authoriz
 *Run a small second model beside a long coding session. Fixed rules block edits that skip or weaken tests, and the second model reminds a drifting agent what you asked for.*
 
 - **Author / Source:** Antinuous (`@antinuous_`) · [https://antinuous.com/monitor](https://antinuous.com/monitor)
-- **Evidence:** `vendor` (the only evidence comes from someone selling the product)
+- **Evidence:** `vendor` (the main result comes from someone who sells the agent, model or tool)
 - **Ambition:** `production` · **Runtimes:** `Claude Code`, `Codex`, `Neon Swarm`, `Any Agent` · **Discovery Channels:** `x-dorks`, `company-blog`
 
 ```text
@@ -879,7 +879,7 @@ Attach a dedicated sidecar monitor model (`Inkling 2 Mini` or an independent ver
 *Ask a model to test a known bug step by step in your own lab, so that you patch in the right order. A fixed exploit that fails does not mean the bug is safe.*
 
 - **Author / Source:** Dave Aitel (OpenAI Security Research) · [https://openai.com/index/dynamic-weird-machine-programming](https://openai.com/index/dynamic-weird-machine-programming)
-- **Evidence:** `vendor` (the only evidence comes from someone selling the product)
+- **Evidence:** `vendor` (the main result comes from someone who sells the agent, model or tool)
 - **Ambition:** `frontier` · **Runtimes:** `GPT-6 Cyber`, `Codex`, `Custom Harness` · **Discovery Channels:** `company-blog`
 
 ```text
@@ -937,7 +937,7 @@ conductor (evidence-driven planning & gap analysis)
 *Turn production-agent red-teaming into falsifiable autoresearch: require an explicit refutation test before every attack, accumulate reusable Vulnerability Concepts in a graph, freeze them for blind single-shot evals, and compile missing checks into runtime defenses.*
 
 - **Author / Source:** Xutao Mao, Rui Qian, Xiang Zheng and Cong Wang (`henrymao2004/Auto-research-red-teaming`) · [https://github.com/henrymao2004/Auto-research-red-teaming](https://github.com/henrymao2004/Auto-research-red-teaming)
-- **Evidence:** `measured` (the method and data are public)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `production` · **Runtimes:** `Claude Code`, `Codex`, `Docker Sandbox`, `AHA Harness` · **Discovery Channels:** `github-dork`
 
 ```text
@@ -969,7 +969,7 @@ conductor (evidence-driven planning & gap analysis)
 *Plant 129 fake bugs and count how many your tests catch before you trust a green run. Then compare a rewrite with the original across millions of cases, and never let the hunter fix anything.*
 
 - **Author / Source:** Timur Shaikhulin (`timur-shaikhulin/ox-sqlite-qa`) · [https://github.com/timur-shaikhulin/ox-sqlite-qa](https://github.com/timur-shaikhulin/ox-sqlite-qa)
-- **Evidence:** `measured` (the method and data are public)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `production` · **Runtimes:** `Google Antigravity`, `Claude Opus 5.6`, `GitHub Actions` · **Discovery Channels:** `github-dork`
 
 ```text
@@ -1005,7 +1005,7 @@ RULES
 *Replace a game's machine code one function at a time with readable C++ that behaves identically, and accept a function only after the gate has been shown failing on a deliberately broken version.*
 
 - **Author / Source:** amt911 (`amt911/gran-turismo-decomp`) · [https://github.com/amt911/gran-turismo-decomp](https://github.com/amt911/gran-turismo-decomp)
-- **Evidence:** `measured` (the method and data are public)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `moonshot` · **Runtimes:** `Claude Code`, `Claude Opus 5.6`, `PSPRecomp`, `Ghidra` · **Discovery Channels:** `github-dork`
 
 ```text
@@ -1152,7 +1152,7 @@ Each night, take yesterday's riskiest changes.
 *Agents add small facts to one shared graph, each linked to the code that proves it. Severity is computed from the path, never asked of the agent.*
 
 - **Author / Source:** Baseten · [https://www.baseten.co/blog/how-we-use-agent-swarms-to-find-vulnerabilities/](https://www.baseten.co/blog/how-we-use-agent-swarms-to-find-vulnerabilities/)
-- **Evidence:** `vendor` (the only evidence comes from someone selling the product)
+- **Evidence:** `vendor` (the main result comes from someone who sells the agent, model or tool)
 - **Ambition:** `frontier` · **Runtimes:** `Multi-Agent Swarm` · **Discovery Channels:** `company-blog`
 
 ```text
@@ -1236,7 +1236,7 @@ Stop when no row is open. Then run a second, independent check of the closed row
 *Break the finished code on purpose. Give the agent the list of breaks its tests did not catch, and let it repair the tests, at most twice.*
 
 - **Author / Source:** Google Cloud · [https://cloud.google.com/blog/topics/developers-practitioners/designing-better-loops-how-to-build-reliable-guardrails-for-multi-agent-coding](https://cloud.google.com/blog/topics/developers-practitioners/designing-better-loops-how-to-build-reliable-guardrails-for-multi-agent-coding)
-- **Evidence:** `vendor` (the only evidence comes from someone selling the product)
+- **Evidence:** `vendor` (the main result comes from someone who sells the agent, model or tool)
 - **Ambition:** `production` · **Runtimes:** `Any Agent` · **Discovery Channels:** `company-blog`
 
 ```text
@@ -1295,7 +1295,7 @@ The test before the AI reviewer may replace a person:
 *Every bug gets one small commit and one test. The test has to fail without the fix, a second agent tries to refute it, and whatever could not be proven goes on its own list.*
 
 - **Author / Source:** Vittorio Romeo (`vittorioromeo`) · [https://gist.github.com/vittorioromeo/a4eb67f05dfab4ae24a9774fe738032a](https://gist.github.com/vittorioromeo/a4eb67f05dfab4ae24a9774fe738032a)
-- **Evidence:** `measured` (the method and data are public)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `moonshot` · **Runtimes:** `Claude Opus 5.6`, `Any Agent` · **Discovery Channels:** `x-grok`, `github-dork`
 
 ```text
@@ -1359,7 +1359,7 @@ Stop when every candidate is fixed, refuted or on the NOT PROVEN list.
 *Lean checks a proof, not what the statement means. So the statement is locked once its proof has started, other agents test its meaning, and proofs are counted apart from meaning.*
 
 - **Author / Source:** David Jordan, Shayne Longpre and team (guest post for Anthropic) · [https://www.anthropic.com/research/tools-for-a-golden-library](https://www.anthropic.com/research/tools-for-a-golden-library)
-- **Evidence:** `vendor` (the only evidence comes from someone selling the product)
+- **Evidence:** `vendor` (the main result comes from someone who sells the agent, model or tool)
 - **Ambition:** `frontier` · **Runtimes:** `Claude`, `Lean 4` · **Discovery Channels:** `anthropic`
 
 ```text
@@ -1394,7 +1394,7 @@ QUESTIONS AND STOP
 *Every alert goes to an agent first, but a convincing report is not enough. It must make the problem happen on a test system before it may change code, and a person checks that it is the same problem.*
 
 - **Author / Source:** Sheng Taotao (盛涛涛, PolarDB-X team, Alibaba Cloud) · [https://www.cnblogs.com/alisystemsoftware/p/23616487](https://www.cnblogs.com/alisystemsoftware/p/23616487)
-- **Evidence:** `vendor` (the only evidence comes from someone selling the product)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `production` · **Runtimes:** `Any Agent`, `Enterprise Harness` · **Discovery Channels:** `company-blog`
 
 ```text

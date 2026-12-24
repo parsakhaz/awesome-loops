@@ -264,7 +264,7 @@
       "tagline": "Extract formal state, transitions, dependencies, hidden nondeterminism, and split refactors into 'provably equivalent' vs 'trust me'.",
       "category": "01-delusional-mega-prompts",
       "ambition": "delusional",
-      "evidence": "recipe",
+      "evidence": "reported",
       "runtimes": [
         "Any Agent",
         "Claude Code",
@@ -2281,7 +2281,7 @@
       "tagline": "For app builds that take hours. A model loses the thread as its context fills, and it is too kind to its own work. So a planner, a builder and a separate strict judge share the job.",
       "category": "06-shipping-and-ci-loops",
       "ambition": "delusional",
-      "evidence": "reported",
+      "evidence": "vendor",
       "runtimes": [
         "Claude Code",
         "Multi-Model",
@@ -2732,7 +2732,7 @@
       "tagline": "Background coding agent in a Modal cloud VM that checks Datadog/Sentry, LaunchDarkly flags, and live UI screenshots before opening a PR.",
       "category": "06-shipping-and-ci-loops",
       "ambition": "production",
-      "evidence": "reported",
+      "evidence": "vendor",
       "runtimes": [
         "Enterprise Harness"
       ],
@@ -3691,7 +3691,7 @@
       "tagline": "Run live traffic through the old and the new service, send each new kind of mismatch to an agent to fix, let a classifier decide which pull requests need a person, and let an agent look at on-call alerts first.",
       "category": "04-verification-and-security",
       "ambition": "moonshot",
-      "evidence": "reported",
+      "evidence": "vendor",
       "runtimes": [
         "Enterprise Harness",
         "Claude Code"
@@ -8020,7 +8020,7 @@
       "tagline": "Strangers point their agents at one open number. A claim board, handoffs and exact replays keep them from redoing the same work.",
       "category": "05-autoresearch-and-science",
       "ambition": "delusional",
-      "evidence": "reported",
+      "evidence": "measured",
       "runtimes": [
         "Any Agent",
         "Swarm"
@@ -9094,7 +9094,7 @@
       "tagline": "Every alert goes to an agent first, but a convincing report is not enough. It must make the problem happen on a test system before it may change code, and a person checks that it is the same problem.",
       "category": "04-verification-and-security",
       "ambition": "production",
-      "evidence": "vendor",
+      "evidence": "reported",
       "runtimes": [
         "Any Agent",
         "Enterprise Harness"

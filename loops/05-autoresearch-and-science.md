@@ -76,7 +76,7 @@
 *One editable file, one immutable eval harness, one fixed 5-minute budget, one metric (val_bpb), 100 experiments overnight.*
 
 - **Author / Source:** @karpathy (Andrej Karpathy) · [https://github.com/karpathy/autoresearch](https://github.com/karpathy/autoresearch)
-- **Evidence:** `measured` (the method and data are public)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `moonshot` · **Runtimes:** `Autoresearch`, `Claude Code`, `Codex` · **Discovery Channels:** `oss-forensics`, `x-grok`, `existing-directory`
 
 ```text
@@ -103,7 +103,7 @@ Hi, read program.md and let's kick off an autonomous experiment loop on branch a
 *A short prompt led Claude to a 700 to 900 km dwarf planet candidate in public telescope archives in just under five hours.*
 
 - **Author / Source:** Nolan Koblischke (U of Toronto) · Anthropic (via @deedydas) · [https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data](https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data)
-- **Evidence:** `measured` (the method and data are public)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `moonshot` · **Runtimes:** `Claude Code`, `Autonomous Harness` · **Discovery Channels:** `readwise`, `anthropic`
 
 ```text
@@ -126,7 +126,7 @@ This may sound tough, that's because it is. But you are capable of solving very 
 *Solving a frontier computational particle physics challenge on academic-scale hardware.*
 
 - **Author / Source:** Liam Fitzpatrick and Siddharth Mishra-Sharma (Anthropic), written up by Matt von Hippel · [https://www.anthropic.com/research/yes-claude-can-do-nine-loops](https://www.anthropic.com/research/yes-claude-can-do-nine-loops)
-- **Evidence:** `measured` (the method and data are public)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `moonshot` · **Runtimes:** `Claude Science` · **Discovery Channels:** `anthropic`
 
 ```text
@@ -147,7 +147,7 @@ Challenge: Using only the kind of computer resources an academic physicist has a
 *Agents worked for about six weeks on open black hole problems with experts checking, plus BootLoops, an open toolkit for exact calculations in many fields.*
 
 - **Author / Source:** Hongbin Chen (Anthropic) for the black hole work; Matthew Schwartz (visiting researcher at Anthropic) for BootLoops · [https://www.anthropic.com/research/claude-black-hole-physics](https://www.anthropic.com/research/claude-black-hole-physics)
-- **Evidence:** `measured` (the method and data are public)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `moonshot` · **Runtimes:** `Claude Code`, `Autonomous Harness` · **Discovery Channels:** `anthropic`
 
 ```text
@@ -215,7 +215,7 @@ You're the chief scientist of an AI lab with 8 GPUs. You're Andrej Karpathy. Run
 *1,293 autonomous GPU kernel experiments over two weeks, plus hard lessons on catching reward hacks.*
 
 - **Author / Source:** @EliaIsPosting (Eliana) · [https://x.com/EliaIsPosting/status/2083265398133145965](https://x.com/EliaIsPosting/status/2083265398133145965)
-- **Evidence:** `measured` (the method and data are public)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `moonshot` · **Runtimes:** `Autoresearch`, `Claude Code` · **Discovery Channels:** `existing-directory`, `x-grok`
 
 ```text
@@ -273,7 +273,7 @@ When the easy functions run out, clean up earlier matches so they serve as bette
 *16 agents in isolated Docker containers sharing a Git repo, using GCC as an oracle to compile Linux 6.9 and Doom.*
 
 - **Author / Source:** Nicholas Carlini (Anthropic) · [https://www.anthropic.com/research/building-c-compiler](https://www.anthropic.com/research/building-c-compiler)
-- **Evidence:** `measured` (the method and data are public)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `moonshot` · **Runtimes:** `Claude Code`, `Swarm`, `Autonomous Harness` · **Discovery Channels:** `anthropic`
 
 ```text
@@ -324,7 +324,7 @@ claude --plugin-dir ../Agon --dangerously-skip-permissions --effort medium
 *Proposer and reviewer agents grow an MCTS tree of research states; it recovered three cp3-bench equations that 12 published SR systems missed.*
 
 - **Author / Source:** AutoResearch-Factory (Zhang, Sun et al.) · [https://github.com/AutoResearch-Factory/AutoSR](https://github.com/AutoResearch-Factory/AutoSR)
-- **Evidence:** `measured` (the method and data are public)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `high` · **Runtimes:** `Claude Code` · **Discovery Channels:** `oss-forensics`
 
 ```text
@@ -348,7 +348,7 @@ claude --plugin-dir /path/to/AutoSR/agonsr --dangerously-skip-permissions
 *A proposer builds alpha candidates, a fresh-context reviewer reruns the evaluation and can veto them, and MCTS spends the budget across lineages.*
 
 - **Author / Source:** AutoResearch-Factory (Ye, Sun et al.) · [https://github.com/AutoResearch-Factory/AgonAlpha](https://github.com/AutoResearch-Factory/AgonAlpha)
-- **Evidence:** `measured` (the method and data are public)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `high` · **Runtimes:** `Claude Code` · **Discovery Channels:** `oss-forensics`
 
 ```text
@@ -371,7 +371,7 @@ claude --plugin-dir .
 *A 1.9 MB runtime add-on, built overnight, that makes one open model refuse far less often. Its purpose is to remove safety refusals.*
 
 - **Author / Source:** @artuskg · [https://x.com/artuskg/status/2130556197485117603](https://x.com/artuskg/status/2130556197485117603)
-- **Evidence:** `measured` (the method and data are public)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `moonshot` · **Runtimes:** `Autoresearch`, `Neon Swarm`, `Multi-Model` · **Discovery Channels:** `x-grok`
 
 ```text
@@ -417,7 +417,7 @@ Simulation-backed evolutionary agent loop:
 *Give a coding agent the full source code, scores and raw run logs of every earlier harness, and let it write the next one.*
 
 - **Author / Source:** Yoonho Lee, Roshen Nair, Qizheng Zhang, Kangwook Lee, Omar Khattab and Chelsea Finn · [https://arxiv.org/abs/2603.28052](https://arxiv.org/abs/2603.28052)
-- **Evidence:** `measured` (the method and data are public)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `moonshot` · **Runtimes:** `Autoresearch`, `Claude Code`, `Codex` · **Discovery Channels:** `youtube`, `oss-forensics`
 
 ```text
@@ -442,7 +442,7 @@ Outer-loop Meta-Harness optimization:
 *Split your agent harness into an immutable mechanism kernel and an evolvable policy layer so the agent reads its own code and logs to rewrite its tools and prompts live.*
 
 - **Author / Source:** Alexander Krentsel, Sylvia Ratnasamy, Ion Stoica, Martin Casado and Ankur Goyal · [https://arxiv.org/abs/2611.00463](https://arxiv.org/abs/2611.00463)
-- **Evidence:** `measured` (the method and data are public)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `moonshot` · **Runtimes:** `Autonomous Harness`, `Claude Code`, `Any Agent` · **Discovery Channels:** `youtube`
 
 ```text
@@ -466,7 +466,7 @@ Expose the policy layer's own source code and runtime logs to the agent so it ca
 *Point a research loop at a RISC-V CPU design, gate each change with formal checks, simulation and FPGA place-and-route, and see if it can match human-made cores.*
 
 - **Author / Source:** FeSens (FeSens/auto-arch-tournament) · [https://github.com/FeSens/auto-arch-tournament](https://github.com/FeSens/auto-arch-tournament)
-- **Evidence:** `measured` (the method and data are public)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `delusional` · **Runtimes:** `Claude Code`, `Any Agent`, `Autoresearch` · **Discovery Channels:** `oss-forensics`
 
 ```text
@@ -520,7 +520,7 @@ Evolve a target `SKILL.md` with a forward-only blind-evaluation ratchet:
 *Escape greedy local optima with island populations, MAP-Elites quality-diversity archives, novelty rejection sampling, and bandit LLM ensembles.*
 
 - **Author / Source:** Google DeepMind (AlphaEvolve), OpenEvolve, and Sakana AI (ShinkaEvolve) · [https://github.com/algorithmicsuperintelligence/openevolve](https://github.com/algorithmicsuperintelligence/openevolve)
-- **Evidence:** `measured` (the method and data are public)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `delusional` · **Runtimes:** `Any Agent`, `Autoresearch` · **Discovery Channels:** `oss-forensics`, `company-blog`
 
 ```text
@@ -544,7 +544,7 @@ Replace greedy single-branch hill climbing with quality-diversity program evolut
 *Scale single-agent autoresearch to peer-to-peer multi-machine pods that run experiments, gossip breakthroughs across peers, and compound findings from idea to paper.*
 
 - **Author / Source:** Hyperspace; Aiming Lab (AutoResearchClaw) · [https://github.com/hyperspaceai/agi](https://github.com/hyperspaceai/agi)
-- **Evidence:** `vendor` (the only evidence comes from someone selling the product)
+- **Evidence:** `vendor` (the main result comes from someone who sells the agent, model or tool)
 - **Ambition:** `delusional` · **Runtimes:** `Any Agent`, `Autoresearch`, `Multi-Agent` · **Discovery Channels:** `oss-forensics`
 
 ```text
@@ -619,7 +619,7 @@ Lead a full end-to-end model retraining `/swarm` across all available GPU nodes:
 *Point an RL research skill at a game simulator with a fixed budget and locked test seeds, and let `/goal` train and check the policies.*
 
 - **Author / Source:** Kevin Z (@kzdagoof · Game Autoresearch Bench) · [https://github.com/gameautoresearch/gameautoresearch.github.io](https://github.com/gameautoresearch/gameautoresearch.github.io)
-- **Evidence:** `measured` (the method and data are public)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `high` · **Runtimes:** `Any Agent`, `Claude Code`, `Codex`, `Autoresearch` · **Discovery Channels:** `x-grok`, `oss-forensics`
 
 ```text
@@ -643,7 +643,7 @@ Point `.agents/skills/game-autoresearch` at a target game simulator under a froz
 *Run Karpathy's 5-minute `program.md` research loop natively on your Mac with Apple MLX, and find out what trains best on your own hardware.*
 
 - **Author / Source:** Trevin Peterson (@TrevinPeterson) · [https://github.com/trevin-creator/autoresearch-mlx](https://github.com/trevin-creator/autoresearch-mlx)
-- **Evidence:** `measured` (the method and data are public)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `high` · **Runtimes:** `Claude Code`, `Codex`, `Autoresearch` · **Discovery Channels:** `x-grok`, `oss-forensics`
 
 ```text
@@ -668,7 +668,7 @@ Run a native Apple Silicon MLX autoresearch loop (`uv run prepare.py` once, then
 *A single autoresearch loop tends to repeat the same ideas. Add an outer loop that reads its log and code and rewrites how it searches.*
 
 - **Author / Source:** Yaonan Qu and Meng Lu (arXiv:2603.23420) · [https://arxiv.org/abs/2603.23420](https://arxiv.org/abs/2603.23420)
-- **Evidence:** `measured` (the method and data are public)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `delusional` · **Runtimes:** `Any Agent`, `Autoresearch`, `Multi-Agent` · **Discovery Channels:** `x-grok`
 
 ```text
@@ -694,7 +694,7 @@ Wrap any stalled inner optimization loop with a second OUTER meta-loop:
 *Optimize 8 editable harness components around frozen model weights via task-level contrastive Propose–Probe–Compose (zero ground truth) + cross-task Experience Reflector recursion.*
 
 - **Author / Source:** Google Research (google-research/harness2 · arXiv:2610.14224) · [https://github.com/google-research/harness2](https://github.com/google-research/harness2)
-- **Evidence:** `measured` (the method and data are public)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `frontier` · **Runtimes:** `OpenCode`, `Codex`, `Vertex AI`, `Any Agent` · **Discovery Channels:** `x-dorks`, `github-dork`
 
 ```text
@@ -723,7 +723,7 @@ Two-level recursive loop across 8 editable harness components (system prompt, gu
 *Outer autoresearch loop rewrites the inner autoresearch agent's own harness code for 100 iterations under a fixed token+compute budget, inventing new search algorithms and anti-cheating guards.*
 
 - **Author / Source:** Weco AI (Dhruv Srikanth, Bingchen Zhao, Dixing Xu, Yuxiang Wu, Zhengyao Jiang · arXiv:2609.26457) · [https://weco.ai/blog/first-evidence-of-recursive-self-improvement](https://weco.ai/blog/first-evidence-of-recursive-self-improvement)
-- **Evidence:** `vendor` (the only evidence comes from someone selling the product)
+- **Evidence:** `vendor` (the main result comes from someone who sells the agent, model or tool)
 - **Ambition:** `frontier` · **Runtimes:** `AIDE²`, `Autoresearch`, `Python` · **Discovery Channels:** `github-dork`, `company-blog`
 
 ```text
@@ -748,7 +748,7 @@ Run two nested autoresearch loops with a fixed total cost budget (tokens + compu
 *Multi-agent loop that speeds up R and Python science packages (Seurat, Scanpy, 30+ libraries) on CPUs. Each patch must pass set limits on output drift and peak memory.*
 
 - **Author / Source:** Elliot Xie et al. (UW-Madison · ElliotXie/autozyme) · [https://github.com/ElliotXie/autozyme](https://github.com/ElliotXie/autozyme)
-- **Evidence:** `measured` (the method and data are public)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `frontier` · **Runtimes:** `Multi-Agent`, `Python`, `R`, `C/C++` · **Discovery Channels:** `github-dork`, `oss-forensics`
 
 ```text
@@ -773,7 +773,7 @@ Point the AutoZyme multi-agent loop at any slow CPU scientific function (R or Py
 *Karpathy-style cryptanalysis loop attacking CIA's unsolved Kryptos K4 sculpture: pre-register every hypothesis, gate champions against scrambled copies of the ciphertext, and auto-publish every failed run.*
 
 - **Author / Source:** Alexis Rondeau (`akaalias/k4`) · [https://github.com/akaalias/k4](https://github.com/akaalias/k4)
-- **Evidence:** `measured` (the method and data are public)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `delusional` · **Runtimes:** `Claude Code`, `Autoresearch`, `Python` · **Discovery Channels:** `github-dork`, `oss-forensics`
 
 ```text
@@ -799,7 +799,7 @@ Attack an unsolved cryptanalysis target (CIA's Kryptos K4) with a zero-false-pos
 *No gradient descent allowed: an LLM autoresearch loop directly writes transparent transformer and brain-encoding model weights in code, guided solely by a single validation score.*
 
 - **Author / Source:** Yash Mehta, Chandan Singh et al. (Microsoft Research · JHU · Columbia · NYU · arXiv:2611.18114) · [https://github.com/csinva/weight-space-programming-autoresearch](https://github.com/csinva/weight-space-programming-autoresearch)
-- **Evidence:** `measured` (the method and data are public)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `delusional` · **Runtimes:** `Claude Opus`, `Autoresearch`, `Python` · **Discovery Channels:** `github-dork`, `oss-forensics`
 
 ```text
@@ -851,7 +851,7 @@ Run an overnight persistent-mode mathematical conjecture swarm across open probl
 *Training-free single-GPU autoresearch loop with git-frozen harness tags, AST static invariant verification, mirrored 6-pass ABBA thermal sweeps, and strictly-once blind evaluation on 24 unseen 2K video clips.*
 
 - **Author / Source:** Sensen Gao (`SensenGao`) · [https://github.com/SensenGao/fast-h3-vae-autoresearch](https://github.com/SensenGao/fast-h3-vae-autoresearch)
-- **Evidence:** `measured` (the method and data are public)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `moonshot` · **Runtimes:** `Neon Swarm`, `Autoresearch`, `Any Agent` · **Discovery Channels:** `github-dork`
 
 ```text
@@ -930,7 +930,7 @@ Carry a scientific question from initial direction to finished manuscript inside
 *Send thousands of agents through raw DNA and protein databases to look for anything unprecedented, then have scientists sort the leads into testable claims.*
 
 - **Author / Source:** Anthropic Molecular Biology Team · [https://www.anthropic.com/conjectures](https://www.anthropic.com/conjectures)
-- **Evidence:** `vendor` (the only evidence comes from someone selling the product)
+- **Evidence:** `vendor` (the main result comes from someone who sells the agent, model or tool)
 - **Ambition:** `moonshot` · **Runtimes:** `Claude Code`, `Multi-Agent Swarm` · **Discovery Channels:** `anthropic`, `x-dorks`, `youtube`
 
 ```text
@@ -992,7 +992,7 @@ LOOP DISCIPLINE (`ar` + `osaudit`):
 *Empirical fix for 100-iteration context rot in self-evolving agents: fold past attempts into reopenable digests and automatically delete any learned skill skipped 20 consecutive times.*
 
 - **Author / Source:** HKUST KnowComp (`HKUST-KnowComp/MLEvolver`, arXiv:2611.28244) · [https://github.com/HKUST-KnowComp/MLEvolver](https://github.com/HKUST-KnowComp/MLEvolver)
-- **Evidence:** `measured` (the method and data are public)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `frontier` · **Runtimes:** `Claude Code`, `Codex`, `Custom Harness` · **Discovery Channels:** `github-dork`, `x-dorks`
 
 ```text
@@ -1048,7 +1048,7 @@ Verification contract (zero-tolerance, ungameable oracle):
 *Give a research model one goal, 48 hours and no hints, and judge the result by large matches against strong opponents with confidence intervals.*
 
 - **Author / Source:** Noam Brown (`@polynoamial`, OpenAI) · [https://x.com/polynoamial/status/2135017304492564807](https://x.com/polynoamial/status/2135017304492564807)
-- **Evidence:** `vendor` (the only evidence comes from someone selling the product)
+- **Evidence:** `vendor` (the main result comes from someone who sells the agent, model or tool)
 - **Ambition:** `moonshot` · **Runtimes:** `OpenAI Voyager (GPT-Ada)`, `Codex`, `Custom Research Harness` · **Discovery Channels:** `x-dorks`, `company-blog`, `youtube`
 
 ```text
@@ -1077,7 +1077,7 @@ CONSTRAINTS & EVALUATION HARNESS:
 *Run small teams on a shared message board, keep only the teamwork that passed the checker, and train the same 9B model on it, so that 4 trained agents can do the work of 16 untrained ones.*
 
 - **Author / Source:** Hugging Face (`Loubna Ben Allal`, `Lewis Tunstall`, `Edward Beeching`, `Leandro von Werra`) · [https://huggingface.co/blog/smolswarm](https://huggingface.co/blog/smolswarm)
-- **Evidence:** `measured` (the method and data are public)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `moonshot` · **Runtimes:** `Hugging Face Legion`, `pi-swarm`, `TRL`, `Qwen3.5-9B`, `Pi / Claude Code / Codex` · **Discovery Channels:** `company-blog`, `github-dork`
 
 ```text
@@ -1107,7 +1107,7 @@ CONSTRAINTS & EVALUATION HARNESS:
 *Two studies on why long research loops stall. One measures 1,473 runs. The other finds that a team of agents that shares results and regularly starts afresh from the best one beats separate agents and a single long-running one.*
 
 - **Author / Source:** Yufa Zhou et al. (`MasterZhou1/autoresearch-scaling`) & Shangyin Tan / Matei Zaharia et al. (UC Berkeley / Stanford) · [https://github.com/MasterZhou1/autoresearch-scaling](https://github.com/MasterZhou1/autoresearch-scaling)
-- **Evidence:** `measured` (the method and data are public)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `production` · **Runtimes:** `Claude Code`, `Codex`, `Any Autoresearch Harness` · **Discovery Channels:** `github-dork`, `youtube`
 
 ```text
@@ -1170,7 +1170,7 @@ Stop when every surviving claim has passed steps 2 to 5. Reporting zero discover
 *State the goal, the deadline and how it will be scored, then say nothing about method. The model built a basic engine, played it against itself, and trained a network nobody asked for.*
 
 - **Author / Source:** Eugene Yan and Addy Osmani / Anthropic · [https://claude.dev/blog/getting-the-most-out-of-opus-5-6/](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/)
-- **Evidence:** `vendor` (the only evidence comes from someone selling the product)
+- **Evidence:** `vendor` (the main result comes from someone who sells the agent, model or tool)
 - **Ambition:** `frontier` · **Runtimes:** `Claude Opus 5.6`, `Claude Code` · **Discovery Channels:** `company-blog`, `anthropic`
 
 ```text
@@ -1195,7 +1195,7 @@ Implement a strong chess engine. The rules are in RULES.md in your workspace, an
 *Write the tests your experiment must pass to mean anything before you run it. When the gates fail, the loop's product is an explanation of why, and not a misleading result.*
 
 - **Author / Source:** `hecatonheyrus/flyjack` · [https://github.com/hecatonheyrus/flyjack/blob/main/docs/REPORT.md](https://github.com/hecatonheyrus/flyjack/blob/main/docs/REPORT.md)
-- **Evidence:** `measured` (the method and data are public)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `frontier` · **Runtimes:** `Claude Code`, `Claude Opus 5.6`, `Any Agent` · **Discovery Channels:** `github-dork`
 
 ```text
@@ -1225,7 +1225,7 @@ Claim only what the gates allow. A result about the model is not a result about 
 *Feed a wiki one post per fresh agent, make it note every problem and clash, then let a third model that took no part check each note against the posts.*
 
 - **Author / Source:** William Oliveira, building on Andrej Karpathy's LLM wiki idea · [https://woliveiras.com/posts/exploring-the-llm-wiki/](https://woliveiras.com/posts/exploring-the-llm-wiki/)
-- **Evidence:** `measured` (the method and data are public)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `high` · **Runtimes:** `Claude Code` · **Discovery Channels:** `forums`
 
 ```text
@@ -1254,7 +1254,7 @@ Write a suspected contradiction on a line that starts with "> Maintainer note:".
 *A wiki built by a model can lose much of what it read. Probe it, find the lost facts, mark them as must-keep, and rebuild.*
 
 - **Author / Source:** Juan M. Huerta (Zinnia) · [https://arxiv.org/abs/2605.07068](https://arxiv.org/abs/2605.07068)
-- **Evidence:** `measured` (the method and data are public)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `high` · **Runtimes:** `Any Agent` · **Discovery Channels:** `papers`
 
 ```text
@@ -1336,7 +1336,7 @@ Stop when you reach the targets, or when the budget you set before the start run
 *Run several variants side by side in each paid job, keep the best, and never quote the lucky short run.*
 
 - **Author / Source:** Paul Gauthier · [https://paulg.info/2026/12/16/magic-square/](https://paulg.info/2026/12/16/magic-square/)
-- **Evidence:** `measured` (the method and data are public)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `frontier` · **Runtimes:** `Autoresearch` · **Discovery Channels:** `forums`
 
 ```text
@@ -1364,7 +1364,7 @@ Goal: raise the win rate on this quantum computer. Each job costs money.
 *Push the question, the pass bar and what each verdict will allow, alone, before any GPU is rented. A script writes the verdict. Public pages may only show numbers from a claims file.*
 
 - **Author / Source:** `pjordanandrsn/experts4bit-qlora` · [https://github.com/pjordanandrsn/experts4bit-qlora/blob/main/bench/xmf/RESULTS-xmf.md](https://github.com/pjordanandrsn/experts4bit-qlora/blob/main/bench/xmf/RESULTS-xmf.md)
-- **Evidence:** `measured` (the method and data are public)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `high` · **Runtimes:** `Claude Code` · **Discovery Channels:** `github-dork`
 
 ```text
@@ -1392,7 +1392,7 @@ Never change a bar to fit a result.
 *Strangers point their agents at one open number. A claim board, handoffs and exact replays keep them from redoing the same work.*
 
 - **Author / Source:** Douglas Colkitt and contributors (`CrocSwap/integer-mult-bounds`) · [https://github.com/CrocSwap/integer-mult-bounds](https://github.com/CrocSwap/integer-mult-bounds)
-- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `delusional` · **Runtimes:** `Any Agent`, `Swarm` · **Discovery Channels:** `forums`
 
 ```text
@@ -1447,7 +1447,7 @@ Never change a bar to fit a result.
 *Two agents tuned the same search ranking. The one with free Python gained more on the sample, but kept only 21% of the gain on the full data. The one limited to known features, with a stricter gate, gained less on the sample and kept 99%.*
 
 - **Author / Source:** Doug Turnbull (loose loop); Andreas Eriksen and Thomas H. Thoresen, Vespa (strict loop) · [https://blog.vespa.ai/re-autoresearching-msmarco-bm25-on-vespa/](https://blog.vespa.ai/re-autoresearching-msmarco-bm25-on-vespa/)
-- **Evidence:** `measured` (the method and data are public)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `everyday` · **Runtimes:** `OpenAI API`, `Python` · **Discovery Channels:** `company-blog`
 
 ```text
@@ -1505,7 +1505,7 @@ Never change a bar to fit a result.
 *Early tries failed because the agents lost track of the project. A shared graph of statements fixed that. Other agents usually check that a statement is true before anyone tries to prove it.*
 
 - **Author / Source:** Tianyi Peng and team (Anthropic) · [https://www.anthropic.com/research/formalizing-fermats-last-theorem](https://www.anthropic.com/research/formalizing-fermats-last-theorem)
-- **Evidence:** `measured` (the method and data are public)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `frontier` · **Runtimes:** `Claude`, `Lean 4` · **Discovery Channels:** `anthropic`
 
 ```text
@@ -1595,7 +1595,7 @@ Lessons:
 *At one third and two thirds of the budget, copy the folder four times and start an empty chat in each. Give each a short turn, then go on with the best one. Microsoft Research calls it Fork-and-Flush.*
 
 - **Author / Source:** Ziyang Cai, Christos Ziakas, Vasilis Kontonis and others (Microsoft Research) · [https://arxiv.org/abs/2610.07447](https://arxiv.org/abs/2610.07447)
-- **Evidence:** `measured` (the method and data are public)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `frontier` · **Runtimes:** `GitHub Copilot CLI`, `Any Agent` · **Discovery Channels:** `papers`
 
 ```text
@@ -1627,7 +1627,7 @@ Lessons:
 *When one try crashes, write down the broken call and what fixed it, and give that list to every other try before it writes code. Our advice: keep timeouts off the list.*
 
 - **Author / Source:** Au Kwok Chun, Abhigyan Acherjee, Amrutha Rao and others (Columbia, Georgetown and Capital One) · [https://arxiv.org/abs/2608.10424](https://arxiv.org/abs/2608.10424)
-- **Evidence:** `measured` (the method and data are public)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `production` · **Runtimes:** `AIDE`, `ML-Master`, `Any Agent` · **Discovery Channels:** `papers`
 
 ```text

@@ -96,7 +96,7 @@ Find all implicit state machines in this codebase, make them explicit discrimina
 *Many cheap agents vote on every test with a strict rubric, reviewers put back risky cuts, and a script deletes the rest.*
 
 - **Author / Source:** @theo (pingdotgg/t3code) · [https://github.com/pingdotgg/t3code/pull/49319](https://github.com/pingdotgg/t3code/pull/49319)
-- **Evidence:** `measured` (the method and data are public)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `delusional` · **Runtimes:** `Neon Swarm`, `Claude Code`, `Multi-Model` · **Discovery Channels:** `theo-t3`, `oss-forensics`
 
 ```text
@@ -126,7 +126,7 @@ Execution:
 *Don't trim. Rewrite an entire repo from scratch into a minimal nano version, and check every selected behavior against the original.*
 
 - **Author / Source:** @yukangchen_ (NVIDIA Labs · NVlabs/nanolize) · [https://github.com/NVlabs/nanolize](https://github.com/NVlabs/nanolize)
-- **Evidence:** `measured` (the method and data are public)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `moonshot` · **Runtimes:** `Claude Code`, `Codex`, `Neon Swarm` · **Discovery Channels:** `readwise`, `oss-forensics`
 
 ```text
@@ -348,7 +348,7 @@ Output a visual HTML report ranking the top deepening refactors by leverage, the
 *When a new model comes out, or every six months, delete your old CLAUDE.md, skills and hooks and see what the model does. Add a rule back only when you see it stumble on the same thing again and again.*
 
 - **Author / Source:** Boris Cherny, Thariq Shihipar and Lydia Hallie (Anthropic) · [https://www.youtube.com/watch?v=qyPCVqFUyDo](https://www.youtube.com/watch?v=qyPCVqFUyDo)
-- **Evidence:** `vendor` (the only evidence comes from someone selling the product)
+- **Evidence:** `vendor` (the main result comes from someone who sells the agent, model or tool)
 - **Ambition:** `production` · **Runtimes:** `Claude Code`, `Codex`, `Any Agent` · **Discovery Channels:** `youtube`, `anthropic`
 
 ```text
@@ -429,7 +429,7 @@ you're my codebase gardener.
 *Strip the harness down to about 200 words, one `bash` tool, a context the model edits itself, and a meter for cost, time and context. With frontier models it beat each model's own harness on score and cost in all 11 settings tested.*
 
 - **Author / Source:** Microsoft Research AgentOpt (microsoft/FreeHand · arXiv:2612.02442) · [https://github.com/microsoft/FreeHand](https://github.com/microsoft/FreeHand)
-- **Evidence:** `measured` (the method and data are public)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `delusional` · **Runtimes:** `Freehand`, `GPT-6 Astra`, `Claude Opus 5.5`, `Frontier Models` · **Discovery Channels:** `x-dorks`, `github-dork`
 
 ```text
@@ -457,7 +457,7 @@ Apply the Bitter Lesson directly to your agent harness (for frontier models only
 *Treat every harness guard and prompt rule as something that expires with the model: get a file:line report and a proposed diff, then measure each removal on your own evals.*
 
 - **Author / Source:** Anthropic (Lance Martin · `anthropics/skills` `harness-audit` & `prompt-audit`) · [https://claude.dev/blog/unhobbling-agent-harnesses/](https://claude.dev/blog/unhobbling-agent-harnesses/)
-- **Evidence:** `vendor` (the only evidence comes from someone selling the product)
+- **Evidence:** `vendor` (the main result comes from someone who sells the agent, model or tool)
 - **Ambition:** `production` · **Runtimes:** `Claude Code`, `Claude API`, `Any Agent` · **Discovery Channels:** `anthropic`, `x-dorks`, `github-dork`
 
 ```text
@@ -570,7 +570,7 @@ THE TEST
 *Turn past mistakes into a test. Cut the text, run the test, and put back any line whose loss breaks a case.*
 
 - **Author / Source:** @theo and the T3 Code team · [https://github.com/pingdotgg/t3code/pull/24850](https://github.com/pingdotgg/t3code/pull/24850)
-- **Evidence:** `measured` (the method and data are public)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `production` · **Runtimes:** `Claude Code`, `Codex`, `Any Agent` · **Discovery Channels:** `theo-t3`, `oss-forensics`
 
 ```text

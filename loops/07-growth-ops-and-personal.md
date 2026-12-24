@@ -188,7 +188,7 @@ Alert me when unusually good, relevant deals go live. Target 2–5 high-quality 
 *Go from a short brief to schematics, PCB layout, BOM, firmware, and 3D enclosure that manufactures without manual schematic fixes.*
 
 - **Author / Source:** Anthropic & Diode Computers · [https://www.anthropic.com/research/claude-electronics-design](https://www.anthropic.com/research/claude-electronics-design)
-- **Evidence:** `vendor` (the only evidence comes from someone selling the product)
+- **Evidence:** `vendor` (the main result comes from someone who sells the agent, model or tool)
 - **Ambition:** `moonshot` · **Runtimes:** `Claude Code`, `Autonomous Harness` · **Discovery Channels:** `anthropic`
 
 ```text
@@ -411,7 +411,7 @@ You have $100 and 90 days to make $20,000. I click the buttons and pay the bills
 *Karpathy-style physical chip design loop optimizing SkyWater 130nm ASIC Power-Performance-Area with a scout-promote Global Routing filter.*
 
 - **Author / Source:** maxjohannn (openroad-autoresearch-ibex) · [https://github.com/maxjohannn/openroad-autoresearch-ibex](https://github.com/maxjohannn/openroad-autoresearch-ibex)
-- **Evidence:** `measured` (the method and data are public)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `delusional` · **Runtimes:** `Any Agent`, `Autoresearch` · **Discovery Channels:** `oss-forensics`
 
 ```text
@@ -436,7 +436,7 @@ Run a closed-loop OpenROAD RTL-to-GDSII design-space exploration on the 32-bit I
 *Apply Karpathy's single-file autoresearch loop to Hyperliquid perpetual futures strategies with locked historical data and zero human intervention.*
 
 - **Author / Source:** Nunchi Trade (Nunchi-trade/auto-researchtrading) · [https://github.com/Nunchi-trade/auto-researchtrading](https://github.com/Nunchi-trade/auto-researchtrading)
-- **Evidence:** `measured` (the method and data are public)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `high` · **Runtimes:** `Claude Code`, `Any Agent`, `Autoresearch` · **Discovery Channels:** `oss-forensics`
 
 ```text
@@ -538,7 +538,7 @@ Embed Karpathy's keep-or-revert loop directly into a product analytics data mode
 *Give each ghostwriting client a private Slack channel with `switch`: one Claude Code agent writes drafts, a second checks them against the client's written rules, and the founder replies approve or change.*
 
 - **Author / Source:** Rahul (`@sairahul1`) · [https://x.com/sairahul1/status/2130604405867311142](https://x.com/sairahul1/status/2130604405867311142)
-- **Evidence:** `vendor` (the only evidence comes from someone selling the product)
+- **Evidence:** `vendor` (the main result comes from someone who sells the agent, model or tool)
 - **Ambition:** `production` · **Runtimes:** `Claude Code`, `Slack`, `Switch` · **Discovery Channels:** `x-grok`
 
 ```text
@@ -624,7 +624,7 @@ Deploy a multi-client content/growth agency loop directly inside client Slack ro
 *Give AI agents one device-enforced safety protocol to close physical loops across networked sensors, wet-lab liquid handlers, collaborative robot arms, and neutral-atom quantum lasers, from single benches to multi-vendor factory fleets.*
 
 - **Author / Source:** Anthropic, Arm, HHMI Janelia & Partners (`QuEra`, `CMU`, `Tetsuwan`, `Genentech`) · [https://www.anthropic.com/news/model-hardware-standard-arm](https://www.anthropic.com/news/model-hardware-standard-arm)
-- **Evidence:** `vendor` (the only evidence comes from someone selling the product)
+- **Evidence:** `vendor` (the main result comes from someone who sells the agent, model or tool)
 - **Ambition:** `moonshot` · **Runtimes:** `Claude`, `Model Hardware Standard (MHS)`, `AWS Strands Agents`, `Arm Embedded / Lab Hardware` · **Discovery Channels:** `anthropic`, `company-blog`
 
 ```text
@@ -656,7 +656,7 @@ Deploy a multi-client content/growth agency loop directly inside client Slack ro
 *Finish a hardware design, then send back a marked-up drawing. Whatever is not marked must stay, and the original pass list still applies.*
 
 - **Author / Source:** Jing Ong / Anthropic · [https://claude.dev/blog/getting-the-most-out-of-opus-5-6/](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/)
-- **Evidence:** `vendor` (the only evidence comes from someone selling the product)
+- **Evidence:** `vendor` (the main result comes from someone who sells the agent, model or tool)
 - **Ambition:** `moonshot` · **Runtimes:** `Claude Opus 5.6`, `Electronics design tools` · **Discovery Channels:** `company-blog`, `anthropic`, `x-dorks`
 
 ```text
@@ -710,7 +710,7 @@ Full score needs zero violations, both equivalence checks passed, and a win over
 *Give each product about $150 of ads, judge it only by money in the shop's own till, and walk the checkout like a customer every morning. Then compare the score with your real break-even, which this team's stop line did not do.*
 
 - **Author / Source:** Enrich Labs · [https://www.enrichlabs.ai/research/project-fsd-can-ai-run-shopify-store](https://www.enrichlabs.ai/research/project-fsd-can-ai-run-shopify-store)
-- **Evidence:** `vendor` (the only evidence comes from someone selling the product)
+- **Evidence:** `vendor` (the main result comes from someone who sells the agent, model or tool)
 - **Ambition:** `production` · **Runtimes:** `Custom Harness`, `Any Agent` · **Discovery Channels:** `company-blog`
 
 ```text
@@ -833,7 +833,7 @@ Full score needs zero violations, both equivalence checks passed, and a win over
 *Two reviewers with different jobs list what is wrong, the writer answers every point, and new graders judge the result. Grade a second pile twice with nothing fixed, to see how much of the gain is only the grader.*
 
 - **Author / Source:** Claude, overseen by Ethan Mollick (`emollick/onet-tasks`) · [https://github.com/emollick/onet-tasks/blob/main/factory/README.md](https://github.com/emollick/onet-tasks/blob/main/factory/README.md)
-- **Evidence:** `measured` (the method and data are public)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `frontier` · **Runtimes:** `Claude Opus 5.6`, `Any Agent` · **Discovery Channels:** `github-dork`
 
 ```text
@@ -865,7 +865,7 @@ Full score needs zero violations, both equivalence checks passed, and a win over
 *One model edits the deck. A model from another company reads what changed, gives 0 to 5 and says in one sentence what is wrong. That sentence is the next instruction.*
 
 - **Author / Source:** JooYoung Jang, Taegyeong Lee, Jihyeon Park and Nojun Kwak (Miridih and Seoul National University) · [https://arxiv.org/abs/2608.24103](https://arxiv.org/abs/2608.24103)
-- **Evidence:** `measured` (the method and data are public)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `everyday` · **Runtimes:** `Claude Sonnet 4.6`, `GPT-5.5`, `Any Agent` · **Discovery Channels:** `papers`
 
 ```text

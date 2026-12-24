@@ -102,7 +102,7 @@ Step 3: If the resulting diff is huge, split it cleanly into independently verif
 *Port a compiler (tsc to Rust), then make it 6 times smaller, with the full compatibility suite as the judge.*
 
 - **Author / Source:** @theo (pingdotgg/ts-rust) · [https://github.com/pingdotgg/ts-rust](https://github.com/pingdotgg/ts-rust)
-- **Evidence:** `measured` (the method and data are public)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `moonshot` · **Runtimes:** `Neon Swarm`, `Claude Code`, `Codex` · **Discovery Channels:** `theo-t3`, `oss-forensics`, `x-grok`
 
 ```text
@@ -149,7 +149,7 @@ Step 3: If the resulting diff is huge, split it cleanly into independently verif
 *Do not rewrite the whole app. Profile it, change or port only the slow parts, check the output is the same, and measure.*
 
 - **Author / Source:** EL4CTEO (fast-anything) · [https://github.com/EL4CTEO/fast-anything](https://github.com/EL4CTEO/fast-anything)
-- **Evidence:** `measured` (the method and data are public)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `production` · **Runtimes:** `Claude Code`, `Codex`, `Neon Swarm` · **Discovery Channels:** `readwise`, `oss-forensics`
 
 ```text
@@ -217,7 +217,7 @@ Go through my API routes and trace every database query they run. Find the table
 *Construct a strict correctness/reasoning eval suite first, then let an agent loop hill-climb Metal GPU kernels.*
 
 - **Author / Source:** @taha_rafiq · [https://x.com/taha_rafiq/status/2130189937157030058](https://x.com/taha_rafiq/status/2130189937157030058)
-- **Evidence:** `measured` (the method and data are public)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `moonshot` · **Runtimes:** `Neon Swarm`, `Autoresearch` · **Discovery Channels:** `x-grok`
 
 ```text
@@ -284,7 +284,7 @@ Run an allocation-driven autoresearch loop on the template engine:
 *Turn a 6-second multi-DB dashboard load into sub-second via disk caches, selective decoding, and WAL stat short-circuits.*
 
 - **Author / Source:** @theo (pingdotgg/t3code) · [https://github.com/pingdotgg/t3code/pull/49160](https://github.com/pingdotgg/t3code/pull/49160)
-- **Evidence:** `measured` (the method and data are public)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `production` · **Runtimes:** `Neon Swarm`, `Claude Code` · **Discovery Channels:** `theo-t3`, `oss-forensics`
 
 ```text
@@ -325,7 +325,7 @@ Profile real traces on large datasets (hundreds of SQLite DBs + thousands of tra
 *How to loop on migrating a mission-critical production API when verifying edge-case parity is harder than writing the Rust code.*
 
 - **Author / Source:** Anthropic Engineering · [https://www.anthropic.com/research/migrating-api-to-rust](https://www.anthropic.com/research/migrating-api-to-rust)
-- **Evidence:** `vendor` (the only evidence comes from someone selling the product)
+- **Evidence:** `vendor` (the main result comes from someone who sells the agent, model or tool)
 - **Ambition:** `moonshot` · **Runtimes:** `Claude Code`, `Enterprise Harness` · **Discovery Channels:** `anthropic`
 
 ```text
@@ -378,7 +378,7 @@ Phase 2 (Craftsman: Claude Opus / Fable):
 *Use a framework's public API and its own tests as the specification, and rebuild it on a new base over about 800 coding sessions.*
 
 - **Author / Source:** Steve Faulkner (Cloudflare · cloudflare/vinext) · [https://github.com/cloudflare/vinext](https://github.com/cloudflare/vinext)
-- **Evidence:** `measured` (the method and data are public)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `moonshot` · **Runtimes:** `Claude Code`, `Autonomous Harness` · **Discovery Channels:** `oss-forensics`, `company-blog`
 
 ```text
@@ -402,7 +402,7 @@ Phase 2 (Craftsman: Claude Opus / Fable):
 *Hand it any PyTorch model, go to sleep, and wake up to profiled Triton or CUDA C++ kernels that were checked against PyTorch.*
 
 - **Author / Source:** RightNow-AI (RightNow-AI/autokernel) · [https://github.com/RightNow-AI/autokernel](https://github.com/RightNow-AI/autokernel)
-- **Evidence:** `vendor` (the only evidence comes from someone selling the product)
+- **Evidence:** `vendor` (the main result comes from someone who sells the agent, model or tool)
 - **Ambition:** `high` · **Runtimes:** `Claude Code`, `Codex`, `Autoresearch` · **Discovery Channels:** `oss-forensics`
 
 ```text
@@ -426,7 +426,7 @@ Point AutoKernel at a target PyTorch model:
 *Two commands that discover what to measure in your repo, instrument the benchmark automatically, and run parallel subagent tree search.*
 
 - **Author / Source:** evo-hq (evo-hq/evo) · [https://github.com/evo-hq/evo](https://github.com/evo-hq/evo)
-- **Evidence:** `vendor` (the only evidence comes from someone selling the product)
+- **Evidence:** `vendor` (the main result comes from someone who sells the agent, model or tool)
 - **Ambition:** `high` · **Runtimes:** `Any Agent`, `Claude Code`, `Codex`, `Autoresearch` · **Discovery Channels:** `oss-forensics`
 
 ```text
@@ -478,7 +478,7 @@ Autonomous 50-iteration compiler-convergence loop (handles ANY starting repo sta
 *No portability layer, no model zoo: let Gemini 4 Neon + autoresearch build a hardware-specialized Rust/CUDA serving engine from scratch for ~$500 of tokens.*
 
 - **Author / Source:** Tobi Lütke (@tobi, Shopify CEO) · [https://x.com/tobi/status/2127894467030253948](https://x.com/tobi/status/2127894467030253948)
-- **Evidence:** `measured` (the method and data are public)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `delusional` · **Runtimes:** `Neon Swarm`, `Autoresearch` · **Discovery Channels:** `x-grok`, `oss-forensics`
 
 ```text
@@ -578,7 +578,7 @@ Convert prose quality guidelines into continuous hill-climbing gauges with `uphi
 *Formal Algorithm Engineering skill for Codex (`$aae`) & Claude Code (`/aae`): state a falsifiable hypothesis & prediction, verify exact output equivalence, emit numbered `patches/` + per-hypothesis PDF report.*
 
 - **Author / Source:** CHSZLab (Heidelberg Algorithm Engineering · arXiv:2609.07204) · [https://github.com/CHSZLab/AgenticAlgorithmEngineering](https://github.com/CHSZLab/AgenticAlgorithmEngineering)
-- **Evidence:** `measured` (the method and data are public)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `frontier` · **Runtimes:** `Codex`, `Claude Code`, `Any Agent` · **Discovery Channels:** `github-dork`, `oss-forensics`
 
 ```text
@@ -661,7 +661,7 @@ Turn slow, brittle browser-clicking agents into an offline code-optimization loo
 *An agent opened 522 speed pull requests in open source projects. The maintainers' decisions were then used to train a model that predicts which ones get merged.*
 
 - **Author / Source:** Dixing Xu and Zhengyao Jiang (Weco AI) · [https://www.weco.ai/blog/performance-without-slop](https://www.weco.ai/blog/performance-without-slop)
-- **Evidence:** `measured` (the method and data are public)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `production` · **Runtimes:** `Any Agent`, `Codex`, `Claude Code`, `Autoresearch` · **Discovery Channels:** `x-grok`, `company-blog`
 
 ```text
@@ -718,7 +718,7 @@ SCALE UP:
 *Let Claude rewrite a core library, and check every change by running random apps on the old and the new version and comparing each step. One living `BRANCH.md` holds the status, the known gaps and the dead ends.*
 
 - **Author / Source:** Sebastian McKenzie (`@sebmck`) · [https://github.com/sebmck/react/blob/sebmck/one-update-path/BRANCH.md](https://github.com/sebmck/react/blob/sebmck/one-update-path/BRANCH.md)
-- **Evidence:** `measured` (the method and data are public)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `delusional` · **Runtimes:** `Claude Code`, `Claude Opus 5.6`, `Parallel Worktrees` · **Discovery Channels:** `x-dorks`, `github-dork`, `oss-forensics`
 
 ```text
@@ -829,7 +829,7 @@ Deliver one report and one patch. Do not commit or push.
 *Four plain sentences that found the same hidden slowdown in five runs out of five, each in 4 to 11 minutes at medium effort.*
 
 - **Author / Source:** Addy Osmani / Anthropic · [https://claude.dev/blog/getting-the-most-out-of-opus-5-6/](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/)
-- **Evidence:** `vendor` (the only evidence comes from someone selling the product)
+- **Evidence:** `vendor` (the main result comes from someone who sells the agent, model or tool)
 - **Ambition:** `everyday` · **Runtimes:** `Claude Opus 5.6`, `Claude Code` · **Discovery Channels:** `company-blog`, `anthropic`
 
 ```text
@@ -881,7 +881,7 @@ Stop when the original project's full regression suite passes. Then test on case
 *Prove the least time the job could take, so every gap has a name. Freeze the code, draw new test problems by the hash of their names, and print the score again without your best case.*
 
 - **Author / Source:** `tobiasosborne/convexfeld` · [https://github.com/tobiasosborne/convexfeld/blob/master/PRD.md](https://github.com/tobiasosborne/convexfeld/blob/master/PRD.md)
-- **Evidence:** `measured` (the method and data are public)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `delusional` · **Runtimes:** `Claude Opus 5.6`, `Multi-Agent Swarm` · **Discovery Channels:** `github-dork`
 
 ```text

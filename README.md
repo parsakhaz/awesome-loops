@@ -26,7 +26,7 @@ A loop keeps an agent working until a check passes or a limit stops it. New here
 
 ## Why This Directory Exists
 
-Most loop lists collect basic lint or test cron snippets. **`awesome-loops`** collects **ambitious loops with a public source**. Every entry has a **prompt to copy**, a **stop signal** (or a note that it has none), and a link to where it came from. We shortened or rebuilt many prompts, and a first line in [brackets] says so. Not every loop has a proven result, so each one has a grade: `measured` (public data), `reported` (the people who ran it say so), `vendor` (only the seller says so) or `recipe` (no published result).
+Most loop lists collect basic lint or test cron snippets. **`awesome-loops`** collects **ambitious loops with a public source**. Every entry has a **prompt to copy**, a **stop signal** (or a note that it has none), and a link to where it came from. We shortened or rebuilt many prompts, and a first line in [brackets] says so. Not every loop has a proven result, so each one has a grade: `measured` (public method and numbers), `reported` (the people who ran it say so), `vendor` (only the seller says so) or `recipe` (no published result).
 
 Every loop lives in [`catalog.json`](catalog.json), renders into categorized Markdown under [`loops/`](loops/), and is searchable with 1-click copy on the [**interactive GitHub Pages directory**](https://parsakhaz.github.io/awesome-loops/).
 
