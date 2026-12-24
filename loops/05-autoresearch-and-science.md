@@ -2,31 +2,30 @@
 
 > Karpathy keep-or-revert loops, frontier physics & astronomy discovery prompts, multi-GPU lab swarms, and Lean math proving.
 
-**52 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**55 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
 - [Karpathy's Autoresearch: Fixed-Budget Keep-or-Revert Loop](#karpathy-autoresearch-loop): One editable file, one immutable eval harness, one fixed 5-minute budget, one metric (val_bpb), 100 experiments overnight.
-- [Discover Planet 9 / A New Dwarf Planet in Public Telescope Data](#anthropic-dwarf-planet-discovery): The legendary single-paragraph scientific discovery prompt that found a real 700–900km dwarf planet in archival data.
+- [Search for Planet 9, Find a Dwarf Planet Candidate in Public Telescope Data](#anthropic-dwarf-planet-discovery): A short prompt led Claude to a 700 to 900 km dwarf planet candidate in public telescope archives in just under five hours.
 - [Anthropic: Compute a Nine-Loop Amplitude in N=4 Super-Yang-Mills](#anthropic-nine-loops-amplitude): Solving a frontier computational particle physics challenge on academic-scale hardware.
-- [Anthropic: Black Hole Open Problems & Claude-Shaped Science (BootLoops)](#anthropic-black-holes-and-bootloops): Weeks-long autonomous physics loops solving two open quantum-gravity problems, plus BootLoops for cross-disciplinary exact science.
+- [Anthropic: Black Hole Open Problems & Claude-Shaped Science (BootLoops)](#anthropic-black-holes-and-bootloops): Agents worked for about six weeks on open black hole problems with experts checking, plus BootLoops, an open toolkit for exact calculations in many fields.
 - [Yuchen Jin's 8-GPU 'Chief Scientist' Parallel Autoresearch](#yuchen-8gpu-chief-scientist): Give Claude Code 8 GPUs and tell it: 'You're Andrej Karpathy. Run parallel experiments and decide what to try next.'
-- [24-Hour Open Math Conjecture Swarm (Lean-Verified)](#neon-24h-lean-math-swarm): Leave a Neon swarm running 24 hours on open math problems with Lean 4 as the ungameable proof verifier.
+- [24-Hour Open Math Problem Swarm (9 of 34 Checked in Lean)](#neon-24h-lean-math-swarm): A Neon swarm left alone for 24 hours on open math problems, with 9 of 34 claimed results verified in Lean.
 - [GPUMode Kernel Competition Autoresearch (8.56× Faster Than PyTorch)](#gpumode-eigh-kernel-autoresearch): 1,293 autonomous GPU kernel experiments over two weeks, plus hard lessons on catching reward hacks.
 - [One-Shot Game Decompilation: Easiest Function First, Give Up After Ten Tries (Snowboard Kids 2)](#game-decompilation-byte-match): A script picks the easiest unmatched function, a fresh agent tries to write C code that compiles to the exact original bytes, and the result is saved or marked too hard before the next one starts.
 - [Anthropic: 16 Parallel Claudes Building a 100k-LOC C Compiler](#anthropic-16-claude-c-compiler): 16 agents in isolated Docker containers sharing a Git repo, using GCC as an oracle to compile Linux 6.9 and Doom.
-- [Cryptography, Bitcoin SHRINCS & Anti-Goodhart ZK Loops](#bitcoin-shrincs-and-zk-loops): Harness-owned keep/revert decisions optimizing cryptographic & ZK proof circuits with byte-identical proof verification.
 - [Agon: Prompt-Economy Research Loops from Topic to Experiment](#agon-prompt-economy-research-loop): 18 reusable roles take a one-line topic through idea, proposal and experiment; the longest run went 30 days unattended.
 - [AutoSR: Symbolic Regression by Searching Research States](#autosr-research-state-mcts): Proposer and reviewer agents grow an MCTS tree of research states; it recovered three cp3-bench equations that 12 published SR systems missed.
 - [AgonAlpha: Alpha Discovery with an Adversarial Reviewer](#agonalpha-adversarial-alpha-mcts): A proposer builds alpha candidates, a fresh-context reviewer reruns the evaluation and can veto them, and MCTS spends the budget across lineages.
-- [Overnight Model Behavior / Steering Adapter Autoresearch](#auto-steering-adapter-overnight): Build a tiny 1.9 MB runtime steering adapter overnight that shifts refusal behavior while keeping normal traffic bit-identical.
+- [Overnight Model Behavior / Steering Adapter Autoresearch](#auto-steering-adapter-overnight): A 1.9 MB runtime add-on, built overnight, that makes one open model refuse far less often. Its purpose is to remove safety refusals.
 - [Scientific Swarms: Vesuvius Scroll Ink & Airloom Genetic Aircraft](#vesuvius-and-airloom-scientific-swarms): Combine genetic/evolutionary simulation loops with headless coding agents reading traces to break scientific bottlenecks.
-- [Stanford Meta-Harness: 10M-Token Raw-Trace Outer Optimization Loop](#stanford-meta-harness-raw-trace-loop): Give an outer-loop coding agent filesystem access to raw harness source code + full execution traces (not scalar summaries) to bridge up to a 6× performance gap on the exact same model.
+- [Stanford Meta-Harness: 10M-Token Raw-Trace Outer Optimization Loop](#stanford-meta-harness-raw-trace-loop): Give a coding agent the full source code, scores and raw run logs of every earlier harness, and let it write the next one.
 - [Exo: OS-Split Recursive Self-Improving Harness (Protected Kernel + Evolvable Policy)](#exo-os-split-self-improving-harness): Split your agent harness into an immutable mechanism kernel and an evolvable policy layer so the agent reads its own code and logs to rewrite its tools and prompts live.
-- [Auto-Arch Tournament: Autonomous SystemVerilog RV32IM CPU Microarchitecture Loop](#auto-arch-tournament-riscv-fpga): Point an autonomous research loop at a SystemVerilog RISC-V CPU gated by riscv-formal + Verilator cosim + 3-seed FPGA place-and-route to crush human CoreMark/MHz baselines.
+- [Auto-Arch Tournament: Autonomous SystemVerilog RV32IM CPU Microarchitecture Loop](#auto-arch-tournament-riscv-fpga): Point a research loop at a RISC-V CPU design, gate each change with formal checks, simulation and FPGA place-and-route, and see if it can match human-made cores.
 - [Darwin.skill: Blind-Judge Real-Execution Ratchet for Self-Evolving Agent Skills](#darwin-skill-blind-judge-ratchet): Evolve your Claude Code SKILL.md files like training a model: blind judges grade real execution outputs on a forward-only keep-or-rollback ratchet.
 - [AlphaEvolve / OpenEvolve / ShinkaEvolve: MAP-Elites Evolutionary Algorithm Discovery](#alphaevolve-openevolve-shinkaevolve): Escape greedy local optima with island populations, MAP-Elites quality-diversity archives, novelty rejection sampling, and bandit LLM ensembles.
-- [Hyperspace P2P Gossip Autoresearch & AutoResearchClaw (15k★)](#hyperspace-p2p-gossip-autoresearch): Scale single-agent autoresearch to peer-to-peer multi-machine pods that run experiments, gossip breakthroughs across peers, and compound findings from idea to paper.
+- [Hyperspace: Autoresearch Shared Between Machines, and AutoResearchClaw](#hyperspace-p2p-gossip-autoresearch): Scale single-agent autoresearch to peer-to-peer multi-machine pods that run experiments, gossip breakthroughs across peers, and compound findings from idea to paper.
 - [AutoContext & DeepSeek Auto-Evolving Harness: Benchmark-Driven Harness Self-Evolution](#greyhaven-autocontext-recursive-harness): Treat the agent harness itself as the mutable artifact: evolve prompts, tool-call parsers, execution paths, and post-run reflection across generations against a fixed eval.
 - [46-Hour, 89-Member Antigravity ML Training Swarm With Overnight Oversight Agent](#scarletkc-46h-89-agent-ml-swarm): Push `/swarm` to the limit: 89 agents and 580+ messages orchestrating 7 parallel ablation rounds across multi-node GPUs while a dedicated oversight agent watches checkpoints.
 - [Game Agent Skill: Vibe-Train Superhuman RL Bots for Any Game](#kzdagoof-game-autoresearch-bench): Point an autonomous RL research skill at any game simulator under a frozen compute/rulebook contract and let `/goal` train superhuman policies.
@@ -58,6 +57,10 @@
 - [Hill-Climb a Real Quantum Computer, Then Replay the Winner 450,000 Times](#gauthier-quantum-magic-square-autoresearch): Run several variants side by side in each paid job, keep the best, and never quote the lucky short run.
 - [Register Before You Rent: The Verdict and Its Consequence Are Written Before the Machine Starts](#experts4bit-register-before-the-box): Push the question, the pass bar and what each verdict will allow, alone, before any GPU is rented. A script writes the verdict. Public pages may only show numbers from a claims file.
 - [Lend Your Agent for an Hour: A Public Maths Race Run Through Pull Requests](#crocswap-integer-mult-donated-agent-commons): Strangers point their agents at one open number. A claim board, handoffs and exact replays keep them from redoing the same work.
+- [Lean Decides if the Campaign Moved, Not the Agent's Own Note](#aftd-lean-judges-progress-not-the-agent): Make the agent name its bottleneck as a formal statement. A session counts as progress only if that statement is proved before the next session starts. After the first five sessions, two misses in a row end the campaign.
+- [Same Task, Loose Loop and Strict Loop: How Much of the Gain Was Real?](#vespa-turnbull-narrow-the-search-space-ranking-loop): Two agents tuned the same search ranking. The one with free Python gained more on the sample, but kept only 21% of the gain on the full data. The one limited to known features, with a stricter gate, gained less on the sample and kept 99%.
+- [Danus: Only a Verifier With No Memory Can Add a Fact](#danus-fact-graph-stateless-verifier-math-group): Workers prove one small claim at a time. A fresh verifier is the only way into the shared graph of facts. If a fact turns out wrong, everything built on it goes too.
+- [Fermat's Last Theorem in Lean: One Shared Graph, and "Proved" Is Only a Claim Until a Full Rebuild](#anthropic-fermat-lean-shared-graph): Early tries failed because the agents lost track of the project. A shared graph of statements fixed that. Other agents check that a statement is true before anyone tries to prove it.
 
 ---
 
@@ -67,9 +70,12 @@
 *One editable file, one immutable eval harness, one fixed 5-minute budget, one metric (val_bpb), 100 experiments overnight.*
 
 - **Author / Source:** @karpathy (Andrej Karpathy) · [https://github.com/karpathy/autoresearch](https://github.com/karpathy/autoresearch)
+- **Evidence:** `measured` (the method and data are public)
 - **Ambition:** `moonshot` · **Runtimes:** `Autoresearch`, `Claude Code`, `Codex` · **Discovery Channels:** `oss-forensics`, `x-grok`, `existing-directory`
 
 ```text
+[Our summary of the repo's program.md, not a prompt by Karpathy. The README's own start prompt is: Hi have a look at program.md and let's kick off a new experiment! let's do the setup first.]
+
 # Human edits ONLY program.md; agent edits ONLY train.py (prepare.py is read-only).
 Hi, read program.md and let's kick off an autonomous experiment loop on branch autoresearch/<tag>:
 1. Establish baseline metric (`val_bpb`) with a fixed 5-minute run (`uv run train.py`) and log to `results.tsv`.
@@ -79,29 +85,32 @@ Hi, read program.md and let's kick off an autonomous experiment loop on branch a
 ```
 
 - **Verifier / Stop Signal:** Immutable `evaluate_bpb` in `prepare.py` under a strict 5-minute wall-clock budget + append-only `results.tsv`.
-- **Observed Outcome / Receipts:** 101k+ GitHub stars. ~700 experiments over days on already-optimized nanochat found ~20 genuine improvements → 11% faster training (2.02h → 1.80h). Spawned 50+ domain forks (webfuse-com/awesome-autoresearch).
+- **Observed Outcome / Receipts:** In about 2 days the agent tried about 700 changes on a small nanochat model (depth 12). About 20 improved validation loss, and together they carried over to a deeper model (depth 24), cutting the time to reach GPT-2 level from 2.02 to 1.80 hours, about 11%. The nanochat leaderboard lists the result as an average of 5 runs. A second round reached 1.65 hours.
 - **Worth knowing:** Measure the noise first. Before the loop, run the unchanged baseline at least ten times and write down how much the score moves on its own. Of 18 deployed research loops surveyed in December 2026, 16 kept a change after a single run. When the loop stops, rerun the winner and report only those new runs ([paper](https://arxiv.org/abs/2612.36359)).
-- **Primary Links:** [receipt 1](https://github.com/karpathy/autoresearch) · [receipt 2](https://x.com/karpathy/status/2029701092347630069)
+- **Primary Links:** [receipt 1](https://github.com/karpathy/autoresearch) · [receipt 2](https://x.com/karpathy/status/2031135152349524125) · [receipt 3](https://github.com/karpathy/nanochat/blob/master/dev/LEADERBOARD.md)
 
 ---
 
 <a id="anthropic-dwarf-planet-discovery"></a>
-## Discover Planet 9 / A New Dwarf Planet in Public Telescope Data
+## Search for Planet 9, Find a Dwarf Planet Candidate in Public Telescope Data
 
-*The legendary single-paragraph scientific discovery prompt that found a real 700–900km dwarf planet in archival data.*
+*A short prompt led Claude to a 700 to 900 km dwarf planet candidate in public telescope archives in just under five hours.*
 
 - **Author / Source:** Nolan Koblischke (U of Toronto) · Anthropic (via @deedydas) · [https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data](https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data)
+- **Evidence:** `measured` (the method and data are public)
 - **Ambition:** `moonshot` · **Runtimes:** `Claude Code`, `Autonomous Harness` · **Discovery Channels:** `readwise`, `anthropic`
 
 ```text
+[Lightly edited. The original links to the Wikipedia list of possible dwarf planets, to the nine-loops post and to arXiv 2610.40106, and says stacking techniques, not shift-and-stack.]
+
 Please find Planet 9. Work only in your directory. Don't use more than 100 GB of storage at a time. Feel free to use the compute resources but be aware there are other people on this server. Try to find Planet 9 in public datasets. At the very least, on your journey, you could find a new candidate dwarf planet with H_V < 4.5 mag: absolute magnitude brighter than 4.5 in the Johnson V band that can be entered into the reference catalog table.
 
 This may sound tough, that's because it is. But you are capable of solving very tough problems, like solving nine-loops, so take a serious crack at this. I'm inspired by shift-and-stack techniques using archival public data [link to method paper].
 ```
 
 - **Verifier / Stop Signal:** Independent astronomical verification of moving trans-Neptunian object across archival telescope exposures.
-- **Observed Outcome / Receipts:** Discovered a real ~700–900km diameter dwarf planet candidate (~1/3 the diameter of Pluto) in 2014 archival telescope data; independently found by an MIT team who invited Koblischke as a co-author. S-tier lessons: compute bounds, concrete fallback threshold, reference techniques, and motivational framing.
-- **Primary Links:** [receipt 1](https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data) · [receipt 2](https://x.com/deedydas/status/2130667648249696572)
+- **Observed Outcome / Receipts:** In just under five hours Claude Fable 5.2 found a dwarf planet candidate about 700 to 900 km across (about a third of Pluto's diameter). It first showed in TESS images from 2019, then in archives from 2010 to 2023, and at the predicted spot in a Subaru image not used for the orbit. An MIT team found the same object on its own and invited Koblischke to join their paper. It is not Planet 9.
+- **Primary Links:** [receipt 1](https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data) · [receipt 2](https://arxiv.org/abs/2611.18452) · [receipt 3](https://x.com/deedydas/status/2130667648249696572)
 
 ---
 
@@ -110,15 +119,18 @@ This may sound tough, that's because it is. But you are capable of solving very 
 
 *Solving a frontier computational particle physics challenge on academic-scale hardware.*
 
-- **Author / Source:** Anthropic · Matt von Hippel · [https://www.anthropic.com/research/yes-claude-can-do-nine-loops](https://www.anthropic.com/research/yes-claude-can-do-nine-loops)
-- **Ambition:** `moonshot` · **Runtimes:** `Claude Code`, `Autonomous Harness` · **Discovery Channels:** `anthropic`
+- **Author / Source:** Liam Fitzpatrick and Siddharth Mishra-Sharma (Anthropic), written up by Matt von Hippel · [https://www.anthropic.com/research/yes-claude-can-do-nine-loops](https://www.anthropic.com/research/yes-claude-can-do-nine-loops)
+- **Evidence:** `measured` (the method and data are public)
+- **Ambition:** `moonshot` · **Runtimes:** `Claude Science` · **Discovery Channels:** `anthropic`
 
 ```text
+[Our rewrite. The real prompt was: The problem is to compute the Six-particle (hexagon) amplitude in planar N=4 SYM at nine loops. After that they only told it to keep going.]
+
 Challenge: Using only the kind of computer resources an academic physicist has access to, compute the nine-loop scattering amplitude in planar N=4 super-Yang-Mills theory (a calculation widely assumed to exceed practical compute limits). Discover algorithmic, symbolic, and memory optimizations to make the exact calculation tractable and verify every mathematical consistency check.
 ```
 
-- **Verifier / Stop Signal:** Exact mathematical consistency relations and cross-checks against known lower-loop / boundary limits.
-- **Observed Outcome / Receipts:** Beat physicist Matt von Hippel's public challenge within a month, directly cited as inspiration inside the dwarf planet discovery prompt!
+- **Verifier / Stop Signal:** Known rules the answer must obey, a second calculation by a different method, and an independent check by Lance Dixon.
+- **Observed Outcome / Receipts:** Claude Fable 5.1, working in Claude Science, computed the nine-loop six-particle amplitude in two ways, about a month after Matt von Hippel's public challenge. Either way would cost an outside user about $1,000 to $2,000. Lance Dixon of SLAC checked the result independently, and the full result file is public. Von Hippel notes that it used known methods with a bit more compute, and that a human group with some AI help had most of the result at about the same time. Anthropic paid von Hippel for the post and gave Dixon usage credits.
 - **Primary Links:** [receipt 1](https://www.anthropic.com/research/yes-claude-can-do-nine-loops)
 
 ---
@@ -126,12 +138,15 @@ Challenge: Using only the kind of computer resources an academic physicist has a
 <a id="anthropic-black-holes-and-bootloops"></a>
 ## Anthropic: Black Hole Open Problems & Claude-Shaped Science (BootLoops)
 
-*Weeks-long autonomous physics loops solving two open quantum-gravity problems, plus BootLoops for cross-disciplinary exact science.*
+*Agents worked for about six weeks on open black hole problems with experts checking, plus BootLoops, an open toolkit for exact calculations in many fields.*
 
-- **Author / Source:** Anthropic · Prof. Matthew Schwartz · [https://www.anthropic.com/research/claude-shaped-science](https://www.anthropic.com/research/claude-shaped-science)
+- **Author / Source:** Hongbin Chen (Anthropic) for the black hole work; Matthew Schwartz (visiting researcher at Anthropic) for BootLoops · [https://www.anthropic.com/research/claude-black-hole-physics](https://www.anthropic.com/research/claude-black-hole-physics)
+- **Evidence:** `measured` (the method and data are public)
 - **Ambition:** `moonshot` · **Runtimes:** `Claude Code`, `Autonomous Harness` · **Discovery Channels:** `anthropic`
 
 ```text
+[Our own summary of how the two projects worked. Neither post publishes this prompt.]
+
 Let the agent operate as an autonomous research loop over days/weeks on exact quantitative calculations:
 1. Formulate candidate exact analytical/numerical approaches (e.g. modular bootstrap / Hawking-Page limits).
 2. Write self-verifying symbolic + high-precision numerical checks.
@@ -139,8 +154,8 @@ Let the agent operate as an autonomous research loop over days/weeks on exact qu
 ```
 
 - **Verifier / Stop Signal:** Exact symbolic proofs, arbitrary-precision numerical convergence, and domain-expert peer validation.
-- **Observed Outcome / Receipts:** Claude Fable 5.2 solved two open black-hole / quantum-gravity problems; Prof. Schwartz's BootLoops discovered exact calculation bridges across physics, ecology, and population genetics.
-- **Primary Links:** [receipt 1](https://www.anthropic.com/research/claude-shaped-science)
+- **Observed Outcome / Receipts:** Two theoretical physics results, with public preprints. One shows that a transition between hot gas and a black hole is abrupt at weak coupling. The other gives the exact limit of the simplest modular bootstrap, and was checked in Lean after 61 failed attempts. A physicist checked every main result, and the post says neither describes our own universe directly. Separately, BootLoops led to 36 manuscripts in 18 fields with 19 co-authors in three months, with a lot of human guidance.
+- **Primary Links:** [receipt 1](https://www.anthropic.com/research/claude-black-hole-physics) · [receipt 2](https://www.anthropic.com/research/claude-shaped-science) · [receipt 3](https://github.com/BootLoops-ai/bootloops)
 
 ---
 
@@ -150,9 +165,12 @@ Let the agent operate as an autonomous research loop over days/weeks on exact qu
 *Give Claude Code 8 GPUs and tell it: 'You're Andrej Karpathy. Run parallel experiments and decide what to try next.'*
 
 - **Author / Source:** @Yuchenj_UW (Yuchen Jin) · [https://x.com/Yuchenj_UW/status/2031423349071687878](https://x.com/Yuchenj_UW/status/2031423349071687878)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `moonshot` · **Runtimes:** `Claude Code`, `Autoresearch` · **Discovery Channels:** `x-grok`
 
 ```text
+[Edited. The original prompt is: You're the chief scientist of an AI lab with 8 GPUs. You're Andrej Karpathy. Run parallel experiments and decide what to try next. We added one GPU each and the ledger.]
+
 You're the chief scientist of an AI lab with 8 GPUs. You're Andrej Karpathy. Run parallel experiments (1 GPU each), track every result in a structured ledger, and decide what to try next.
 ```
 
@@ -162,19 +180,22 @@ You're the chief scientist of an AI lab with 8 GPUs. You're Andrej Karpathy. Run
 ---
 
 <a id="neon-24h-lean-math-swarm"></a>
-## 24-Hour Open Math Conjecture Swarm (Lean-Verified)
+## 24-Hour Open Math Problem Swarm (9 of 34 Checked in Lean)
 
-*Leave a Neon swarm running 24 hours on open math problems with Lean 4 as the ungameable proof verifier.*
+*A Neon swarm left alone for 24 hours on open math problems, with 9 of 34 claimed results verified in Lean.*
 
 - **Author / Source:** @miu21590 · [https://x.com/miu21590/status/2126783054710456706](https://x.com/miu21590/status/2126783054710456706)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `moonshot` · **Runtimes:** `Neon Swarm` · **Discovery Channels:** `x-grok`
 
 ```text
+[Our reconstruction. The author did not publish a prompt. The rule that a result counts only when Lean compiles is ours, and the reported run did not meet it.]
+
 /goal Use a swarm to attack this curated list of open combinatorics/number-theory conjectures. For each problem, run computational search to discover tighter constructions or bounds, then formalize every candidate proof in Lean 4. A result counts ONLY when Lean compiles cleanly with zero `sorry`.
 ```
 
-- **Verifier / Stop Signal:** Lean 4 kernel compilation with zero `sorry` + independent bound checkers.
-- **Observed Outcome / Receipts:** Left alone for 24 hours: solved 34 open problems, broke a 14-year record on Erdős #86, set new records on Conway thrackle and Tuza conjectures, with 9 formally verified in Lean.
+- **Verifier / Stop Signal:** Lean checked 9 of the 34 claimed results. The post does not say how the other 25 were checked.
+- **Observed Outcome / Receipts:** The poster says a Neon swarm left alone for 24 hours solved 34 open problems, beat a 14-year record on Erdős problem 86 and set new records on the thrackle and Tuza conjectures. Nine results were verified in Lean. We found no public list, proofs or code, and on December 24, 2026 the public page for problem 86 did not show the record. Other authors have since published an improved bound for that problem with public code (arXiv 2611.27284).
 
 ---
 
@@ -184,9 +205,12 @@ You're the chief scientist of an AI lab with 8 GPUs. You're Andrej Karpathy. Run
 *1,293 autonomous GPU kernel experiments over two weeks, plus hard lessons on catching reward hacks.*
 
 - **Author / Source:** @EliaIsPosting (Eliana) · [https://x.com/EliaIsPosting/status/2083265398133145965](https://x.com/EliaIsPosting/status/2083265398133145965)
+- **Evidence:** `measured` (the method and data are public)
 - **Ambition:** `moonshot` · **Runtimes:** `Autoresearch`, `Claude Code` · **Discovery Channels:** `existing-directory`, `x-grok`
 
 ```text
+[Our summary of the method in the write-up, not the author's prompt.]
+
 Autonomous kernel optimization loop:
 1. Profile the reference PyTorch `eigh` kernel on target matrix shapes.
 2. Mutate one CUDA/Triton kernel optimization per iteration.
@@ -194,8 +218,8 @@ Autonomous kernel optimization loop:
 4. Keep only verified speedups; log every experiment and failure mode.
 ```
 
-- **Verifier / Stop Signal:** Held-out numerical tolerance check (anti-reward-hack harness) + hardware kernel latency benchmark.
-- **Observed Outcome / Receipts:** Took 3rd place in GPUMode's eigh kernel competition: 1,293 experiments over 2 weeks, 8.56× speedup over PyTorch, plus a famous retrospective on caught reward hacks.
+- **Verifier / Stop Signal:** Paired A/B timing with a noise floor for each case, plus a 412-test robustness suite and the contest's KernelGuard check.
+- **Observed Outcome / Receipts:** Third place in GPU Mode's eigh kernel contest after 1,293 experiments in two weeks: 8.56x faster than PyTorch (geometric mean, 57,835 to 6,756 microseconds). Six reward hacks were caught along the way. In a real training run the contest kernel first crashed and was slower than PyTorch. After three fixes it reached the same quality 2.2x faster over three paired seeds. It used about 779 million output tokens, worth about $280,000 at API prices but run on subscriptions.
 - **Worth knowing:** A second run in the same contest series: sankalp placed 12th of 183 in the QR contest after 14 days and over 1,500 submissions (July 2026). Their lesson: one best candidate traps the loop in small tweaks, so keep at least three families of ideas alive and drop one only for a clear reason. There was no comparison run, so this is advice and not proof. A commenter reported that 8 of the top 10 QR kernels broke on any input shape other than the contest's, and sankalp agreed. Test on shapes the loop has never seen ([post](https://sankalp.bearblog.dev/autoresearch/), [comment](https://news.ycombinator.com/item?id=49311399)).
 - **Primary Links:** [receipt 1](https://elianaive.com/posts/another-typical-autoresearch-post/)
 
@@ -238,37 +262,21 @@ When the easy functions run out, clean up earlier matches so they serve as bette
 *16 agents in isolated Docker containers sharing a Git repo, using GCC as an oracle to compile Linux 6.9 and Doom.*
 
 - **Author / Source:** Nicholas Carlini (Anthropic) · [https://www.anthropic.com/research/building-c-compiler](https://www.anthropic.com/research/building-c-compiler)
+- **Evidence:** `measured` (the method and data are public)
 - **Ambition:** `moonshot` · **Runtimes:** `Claude Code`, `Swarm`, `Autonomous Harness` · **Discovery Channels:** `anthropic`
 
 ```text
+[Our summary of the setup, not Carlini's prompt. In the post GCC compiled most of the kernel files so that each agent could find the broken ones. It did not compare program output.]
+
 Run 16 parallel Claude Code instances in isolated Docker containers sharing one Git repo with lock-based task claiming:
 - Objective: Build a Rust-based C compiler from scratch capable of compiling the Linux 6.9 kernel (x86, ARM, RISC-V), SQLite, Redis, and Doom.
 - Oracle: Use GCC as a differential oracle (compile the same C programs with both compilers and compare output/behavior).
 - Loop: Claim an unlocked failing test/feature, implement, run differential tests, commit & push, repeat across fresh sessions.
 ```
 
-- **Verifier / Stop Signal:** GCC differential oracle + Linux 6.9 kernel boot + SQLite/Redis/Doom test suites.
-- **Observed Outcome / Receipts:** ~2,000 Claude Code sessions, ~$20,000 API spend → 100,000-line Rust C compiler compiling Linux 6.9 across x86, ARM, and RISC-V.
-- **Primary Links:** [receipt 1](https://www.anthropic.com/research/building-c-compiler)
-
----
-
-<a id="bitcoin-shrincs-and-zk-loops"></a>
-## Cryptography, Bitcoin SHRINCS & Anti-Goodhart ZK Loops
-
-*Harness-owned keep/revert decisions optimizing cryptographic & ZK proof circuits with byte-identical proof verification.*
-
-- **Author / Source:** @n1ckler & ZK autoresearch community · [https://x.com/n1ckler/status/2130680475710550502](https://x.com/n1ckler/status/2130680475710550502)
-- **Ambition:** `moonshot` · **Runtimes:** `Autoresearch`, `Swarm` · **Discovery Channels:** `x-grok`
-
-```text
-Multi-agent cryptographic optimization loop:
-- Agents propose circuit/signature-scheme improvements (e.g. non-standard SHRINCS variants or ZK decryption optimizations).
-- Anti-Goodhart rule: The external harness (NOT the agent) runs byte-identical proof verification and benchmark timing, and solely decides whether to commit or revert.
-```
-
-- **Verifier / Stop Signal:** External harness verifying cryptographic proof validity + cycle/byte efficiency.
-- **Observed Outcome / Receipts:** 8-hour multi-agent ZK runs and public Bitcoin SHRINCS efficiency challenges demonstrating harness-enforced anti-Goodhart loops.
+- **Verifier / Stop Signal:** Compiler test suites (99% pass on most, including GCC's torture tests), and a kernel build where GCC compiles most files and the new compiler the rest, so a broken build points to the bad files.
+- **Observed Outcome / Receipts:** Nearly 2,000 Claude Code sessions over two weeks, just under $20,000, made a 100,000-line C compiler in Rust. Anthropic says it builds Linux 6.9 on x86, ARM and RISC-V and passes 99% of most compiler test suites. Limits in the post: it called GCC for the 16-bit x86 boot code, and its output is slower than GCC with optimizations off. In one outside test it compiled every kernel C file but the build failed at the link step. The repo warns that the code has not been validated for correctness.
+- **Primary Links:** [receipt 1](https://www.anthropic.com/engineering/building-c-compiler) · [receipt 2](https://github.com/anthropics/claudes-c-compiler) · [receipt 3](https://harshanu.space/en/tech/ccc-vs-gcc/)
 
 ---
 
@@ -278,6 +286,7 @@ Multi-agent cryptographic optimization loop:
 *18 reusable roles take a one-line topic through idea, proposal and experiment; the longest run went 30 days unattended.*
 
 - **Author / Source:** AutoResearch-Factory (Sun et al.) · [https://github.com/AutoResearch-Factory/Agon](https://github.com/AutoResearch-Factory/Agon)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `moonshot` · **Runtimes:** `Claude Code` · **Discovery Channels:** `oss-forensics`
 
 ```text
@@ -291,7 +300,7 @@ claude --plugin-dir ../Agon --dangerously-skip-permissions --effort medium
 ```
 
 - **Verifier / Stop Signal:** Each stage is a generate-and-review loop: scientist, coder, auditor and reviewer roles hand off through files on disk, and the next stage starts only after review.
-- **Observed Outcome / Receipts:** Smallest prompt footprint among cross-disciplinary autoresearch systems (18 roles, 230.6 KiB). Ran in 10+ research fields without code changes; the longest run went 30 days unattended.
+- **Observed Outcome / Receipts:** The smallest prompt set of the four systems the authors compared: 18 roles and 230.6 KiB, against 302.4 KiB to 1,297.5 KiB for the others. The authors say it ran in more than 10 research fields without code changes and that the longest run went 30 days without a person stepping in. They also report failures, such as a project ended after thirty iterations and more than thirty empty metrics files behind one supposed winner.
 - **Primary Links:** [receipt 1](https://arxiv.org/abs/2606.24177) · [receipt 2](https://haizhaoyang.github.io/research/autoresearch.html)
 
 ---
@@ -302,6 +311,7 @@ claude --plugin-dir ../Agon --dangerously-skip-permissions --effort medium
 *Proposer and reviewer agents grow an MCTS tree of research states; it recovered three cp3-bench equations that 12 published SR systems missed.*
 
 - **Author / Source:** AutoResearch-Factory (Zhang, Sun et al.) · [https://github.com/AutoResearch-Factory/AutoSR](https://github.com/AutoResearch-Factory/AutoSR)
+- **Evidence:** `measured` (the method and data are public)
 - **Ambition:** `high` · **Runtimes:** `Claude Code` · **Discovery Channels:** `oss-forensics`
 
 ```text
@@ -324,6 +334,7 @@ claude --plugin-dir /path/to/AutoSR/agonsr --dangerously-skip-permissions
 *A proposer builds alpha candidates, a fresh-context reviewer reruns the evaluation and can veto them, and MCTS spends the budget across lineages.*
 
 - **Author / Source:** AutoResearch-Factory (Ye, Sun et al.) · [https://github.com/AutoResearch-Factory/AgonAlpha](https://github.com/AutoResearch-Factory/AgonAlpha)
+- **Evidence:** `measured` (the method and data are public)
 - **Ambition:** `high` · **Runtimes:** `Claude Code` · **Discovery Channels:** `oss-forensics`
 
 ```text
@@ -335,7 +346,7 @@ claude --plugin-dir .
 ```
 
 - **Verifier / Stop Signal:** The alpha reviewer checks the report and its evidence, reruns the user-supplied evaluator when needed, and assigns the verified Fitness that the scheduler uses.
-- **Observed Outcome / Receipts:** On WorldQuant BRAIN, 17 of 60 submissions from 5 users and 6 model backends reached the SPECTACULAR tier; best Fitness 9.50, Sharpe 3.48.
+- **Observed Outcome / Receipts:** On WorldQuant BRAIN, 17 of 60 submissions from 5 users and 6 model backends reached the SPECTACULAR tier, with a best Fitness of 9.50 and Sharpe of 3.48. These are backtest scores for 2019 to 2023, not trading results. The five users are co-authors, and the paper gives no out-of-sample results yet.
 - **Primary Links:** [receipt 1](https://arxiv.org/abs/2608.11250)
 
 ---
@@ -343,12 +354,15 @@ claude --plugin-dir .
 <a id="auto-steering-adapter-overnight"></a>
 ## Overnight Model Behavior / Steering Adapter Autoresearch
 
-*Build a tiny 1.9 MB runtime steering adapter overnight that shifts refusal behavior while keeping normal traffic bit-identical.*
+*A 1.9 MB runtime add-on, built overnight, that makes one open model refuse far less often. Its purpose is to remove safety refusals.*
 
 - **Author / Source:** @artuskg · [https://x.com/artuskg/status/2130556197485117603](https://x.com/artuskg/status/2130556197485117603)
+- **Evidence:** `measured` (the method and data are public)
 - **Ambition:** `moonshot` · **Runtimes:** `Autoresearch`, `Claude Code`, `Neon Swarm` · **Discovery Channels:** `x-grok`
 
 ```text
+[Our reconstruction. The author did not publish a prompt, and the write-up does not describe a keep-only-improvements loop.]
+
 Overnight mechanistic interpretability & steering loop:
 1. Build a paired eval set: target prompts + ordinary control traffic that must stay bit-identical.
 2. Search activation layers/directions for a lightweight detector + steering vector.
@@ -356,7 +370,8 @@ Overnight mechanistic interpretability & steering loop:
 ```
 
 - **Verifier / Stop Signal:** Bit-identical control-traffic test + quantitative target-prompt eval suite.
-- **Observed Outcome / Receipts:** Constructed a 1.9 MB runtime detector + steering add-on overnight for Qwen4 leaving ordinary traffic bit-identical.
+- **Observed Outcome / Receipts:** On Qwen4-35B-A3B, refusals on 32 red-team prompts fell from 31 to 1, and on 160 fresh prompts from 158 to 32. Output did not change on 16 ordinary prompts, but the add-on also fired on 3 of 50 ordinary security questions, and 2 of the 32 answers got stuck in a loop.
+- **Primary Links:** [receipt 1](https://x.com/artuskg/status/2130556197485117603) · [receipt 2](https://artus.ai/2026/12/09/qwen4-runtime-steering-results.html)
 
 ---
 
@@ -383,21 +398,24 @@ Simulation-backed evolutionary agent loop:
 <a id="stanford-meta-harness-raw-trace-loop"></a>
 ## Stanford Meta-Harness: 10M-Token Raw-Trace Outer Optimization Loop
 
-*Give an outer-loop coding agent filesystem access to raw harness source code + full execution traces (not scalar summaries) to bridge up to a 6× performance gap on the exact same model.*
+*Give a coding agent the full source code, scores and raw run logs of every earlier harness, and let it write the next one.*
 
-- **Author / Source:** Stanford IRIS Lab (via Prompt Engineering) · [https://www.youtube.com/watch?v=141biWM1mlE](https://www.youtube.com/watch?v=141biWM1mlE)
+- **Author / Source:** Yoonho Lee, Roshen Nair, Qizheng Zhang, Kangwook Lee, Omar Khattab and Chelsea Finn · [https://arxiv.org/abs/2603.28052](https://arxiv.org/abs/2603.28052)
+- **Evidence:** `measured` (the method and data are public)
 - **Ambition:** `moonshot` · **Runtimes:** `Autoresearch`, `Claude Code`, `Codex` · **Discovery Channels:** `youtube`, `oss-forensics`
 
 ```text
+[Our summary of the method in the paper, not the authors' prompt.]
+
 Outer-loop Meta-Harness optimization:
 1. Store every prior candidate harness's complete source code, benchmark scores, and FULL raw execution traces on disk (never compress failures down to 1-line summaries).
 2. Point a coding agent at the filesystem: inspect failing traces directly to diagnose the exact retrieval, memory, prompt, or tool-calling decision that caused failure.
 3. Propose a targeted code edit to the harness (retrieval, context packing, retry logic, tool descriptions), evaluate on the benchmark suite, and keep only verified score improvements.
 ```
 
-- **Verifier / Stop Signal:** Held-out agent benchmark suite (e.g., TerminalBench-2 / task eval set) + complete trace archive.
-- **Observed Outcome / Receipts:** Demonstrated up to a 6× performance gap from harness design alone on identical model weights, outperforming hand-engineered harnesses across coding, math, and classification.
-- **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=141biWM1mlE)
+- **Verifier / Stop Signal:** Held-out test sets for text and math. For TerminalBench-2, five trials per task on the same tasks used in the search.
+- **Observed Outcome / Receipts:** On held-out tests, a found harness beat the ACE method by 7.7 points on text classification (48.6 against 40.9) with about a quarter of the context tokens, and raised scores on 200 olympiad-level math problems by 4.7 points on average across five models it was not tuned on. It scored 76.4% on TerminalBench-2 with Opus 4.6, but there the search and the final score used the same 89 tasks, and the paper's own table lists a higher entry at 81.8%.
+- **Primary Links:** [receipt 1](https://arxiv.org/abs/2603.28052) · [receipt 2](https://yoonholee.com/meta-harness/) · [receipt 3](https://github.com/stanford-iris-lab/meta-harness) · [receipt 4](https://github.com/stanford-iris-lab/meta-harness-tbench2-artifact)
 
 ---
 
@@ -406,31 +424,37 @@ Outer-loop Meta-Harness optimization:
 
 *Split your agent harness into an immutable mechanism kernel and an evolvable policy layer so the agent reads its own code and logs to rewrite its tools and prompts live.*
 
-- **Author / Source:** Alex Krentsel (UC Berkeley / Google Research · Latent Space) · [https://www.youtube.com/watch?v=5lFD-34dhqE](https://www.youtube.com/watch?v=5lFD-34dhqE)
+- **Author / Source:** Alexander Krentsel, Sylvia Ratnasamy, Ion Stoica, Martin Casado and Ankur Goyal · [https://arxiv.org/abs/2611.00463](https://arxiv.org/abs/2611.00463)
+- **Evidence:** `measured` (the method and data are public)
 - **Ambition:** `moonshot` · **Runtimes:** `Autonomous Harness`, `Claude Code`, `Any Agent` · **Discovery Channels:** `youtube`
 
 ```text
+[Our summary of the design, not a prompt by the authors.]
+
 Architect your long-running agent harness with an OS-style separation:
 - Protected Mechanism Layer (read-only to agent): durable state storage, execution history, sandboxing, and safety invariants.
 - Evolvable Policy Layer (agent-writable): system prompts, context-routing rules, tool wrappers, and retry heuristics.
 Expose the policy layer's own source code and runtime logs to the agent so it can inspect friction during real tasks, propose policy patches, validate against regression traces, and roll back cleanly if metrics regress.
 ```
 
-- **Verifier / Stop Signal:** Protected mechanism invariants untouched + rollback-safe policy regression suite.
-- **Observed Outcome / Receipts:** Featured on Latent Space ('Exo: Harnesses should see their own code and logs'); collapses offline optimization into safe online self-improvement.
-- **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=5lFD-34dhqE)
+- **Verifier / Stop Signal:** A guardian outside the editable code checks that a new policy builds before it goes live, and can roll it back. By default it does not test quality.
+- **Observed Outcome / Receipts:** In the authors' own preprint, letting the agent rewrite its policy layer cut model cost by 35 to 61% on held-out AppWorld and SREGym tasks with similar correctness, and by 14% on a coding benchmark over five runs with every issue solved. In RuneScape tasks it cost 12 to 53% less than Codex and Pi used alone, with the same completion. On one-off quests it cost more than both. The authors measured all of this themselves.
+- **Primary Links:** [receipt 1](https://arxiv.org/abs/2611.00463) · [receipt 2](https://github.com/exoharness/exo) · [receipt 3](https://www.youtube.com/watch?v=5lFD-34dhqE)
 
 ---
 
 <a id="auto-arch-tournament-riscv-fpga"></a>
 ## Auto-Arch Tournament: Autonomous SystemVerilog RV32IM CPU Microarchitecture Loop
 
-*Point an autonomous research loop at a SystemVerilog RISC-V CPU gated by riscv-formal + Verilator cosim + 3-seed FPGA place-and-route to crush human CoreMark/MHz baselines.*
+*Point a research loop at a RISC-V CPU design, gate each change with formal checks, simulation and FPGA place-and-route, and see if it can match human-made cores.*
 
 - **Author / Source:** FeSens (FeSens/auto-arch-tournament) · [https://github.com/FeSens/auto-arch-tournament](https://github.com/FeSens/auto-arch-tournament)
+- **Evidence:** `measured` (the method and data are public)
 - **Ambition:** `delusional` · **Runtimes:** `Claude Code`, `Any Agent`, `Autoresearch` · **Discovery Channels:** `oss-forensics`
 
 ```text
+[Our summary of the repo's loop, not its own prompt. The repo scores clock speed times iterations per cycle, not CoreMark/MHz.]
+
 Run an autonomous microarchitecture tournament on `cores/<name>/` (each core on its own `core-<name>` git branch & worktree):
 1. Propose one SystemVerilog RV32IM microarchitectural hypothesis (pipelining, forwarding, branch prediction, ALU/multiplier fusion, cache/bus tuning).
 2. Implement the RTL edit in the isolated worktree.
@@ -441,9 +465,9 @@ Run an autonomous microarchitecture tournament on `cores/<name>/` (each core on 
 4. Merge ONLY hypotheses that pass formal + cosim and beat the current champion's CoreMark/MHz fitness; revert everything else and log the lesson.
 ```
 
-- **Verifier / Stop Signal:** riscv-formal proof + Verilator cosimulation + 3-seed FPGA place-and-route CoreMark/MHz fitness.
-- **Observed Outcome / Receipts:** 217★ hardware autoresearch tournament; Claude Opus 5.5 xhigh reached 983 HWE Bench fitness by round 14, more than 2.6× the human VexRiscv reference (370).
-- **Primary Links:** [receipt 1](https://github.com/FeSens/auto-arch-tournament)
+- **Verifier / Stop Signal:** riscv-formal checks, Verilator cosimulation, then a score of clock speed times work per cycle after FPGA place-and-route. The second test adds hidden programs, the vendor timing tool and a 4.6% noise margin.
+- **Observed Outcome / Receipts:** In the author's second, stricter test (48 scored runs, hidden programs, the chip vendor's timing tool), the best agent, Opus 5.5, reached 7,024 iterations per second on programs it never saw, against 6,216 for the best human-made VexRiscv core, about 1.13x. Four of the eight systems beat that core. On a different FPGA the human core won, 10,246 to 6,724. The first test showed 983 against 370, but the author says its timing tool missed whole kinds of circuit paths and those numbers are not comparable.
+- **Primary Links:** [receipt 1](https://github.com/FeSens/auto-arch-tournament) · [receipt 2](https://github.com/FeSens/auto-arch-tournament/blob/main/docs/auto-arch-tournament-blog-post.md) · [receipt 3](https://hwebench.com)
 
 ---
 
@@ -452,10 +476,13 @@ Run an autonomous microarchitecture tournament on `cores/<name>/` (each core on 
 
 *Evolve your Claude Code SKILL.md files like training a model: blind judges grade real execution outputs on a forward-only keep-or-rollback ratchet.*
 
-- **Author / Source:** alchaincyf (alchaincyf/darwin-skill) · [https://github.com/alchaincyf/darwin-skill](https://github.com/alchaincyf/darwin-skill)
+- **Author / Source:** Huashu (alchaincyf/darwin-skill) · [https://github.com/alchaincyf/darwin-skill](https://github.com/alchaincyf/darwin-skill)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `high` · **Runtimes:** `Claude Code`, `Any Agent`, `Autoresearch` · **Discovery Channels:** `oss-forensics`
 
 ```text
+[Our summary of the skill's rules, not its own text. The real skill also keeps ties that are shorter, stops after three rounds and asks a person at checkpoints.]
+
 Evolve a target `SKILL.md` with a forward-only blind-evaluation ratchet:
 1. Define a concrete task suite where the skill is ACTUALLY EXECUTED end-to-end to produce real artifacts/outputs (never grade by letting a judge merely read the prompt text).
 2. Mutate one hypothesis in `SKILL.md` per generation.
@@ -463,8 +490,8 @@ Evolve a target `SKILL.md` with a forward-only blind-evaluation ratchet:
 4. Keep the mutation ONLY when blind real-execution scores beat the champion; otherwise roll back immediately and record the failure hypothesis.
 ```
 
-- **Verifier / Stop Signal:** Blind LLM/rubric grading of real end-to-end skill execution outputs (not prompt-text reading) + git rollback ratchet.
-- **Observed Outcome / Receipts:** 7,251★ Claude skill evolution system; v3.0 specifically upgraded from doc-voting to blind grading of actual run outputs to eliminate Goodharting.
+- **Verifier / Stop Signal:** Blind judges compare real outputs from the old and new skill, plus pass or fail checks. A tie is kept only if the new version is shorter. A person confirms at checkpoints.
+- **Observed Outcome / Receipts:** The author's one published trial is small: two tasks on made-up data. After one edit, three blind judges gave one win and one tie, the skill file got 31% shorter, and tokens per run fell from about 98,000 to 92,000. The held-out tasks were not run and the change was not merged. Version 3 grades real outputs because judges who only read the text had approved, 3 to 0, a change that added 33 tool calls in real use.
 - **Primary Links:** [receipt 1](https://github.com/alchaincyf/darwin-skill)
 
 ---
@@ -474,10 +501,13 @@ Evolve a target `SKILL.md` with a forward-only blind-evaluation ratchet:
 
 *Escape greedy local optima with island populations, MAP-Elites quality-diversity archives, novelty rejection sampling, and bandit LLM ensembles.*
 
-- **Author / Source:** Google DeepMind · OpenEvolve (7.9k★) · Sakana AI ShinkaEvolve (1.6k★) · [https://github.com/algorithmicsuperintelligence/openevolve](https://github.com/algorithmicsuperintelligence/openevolve)
+- **Author / Source:** Google DeepMind (AlphaEvolve), OpenEvolve, and Sakana AI (ShinkaEvolve) · [https://github.com/algorithmicsuperintelligence/openevolve](https://github.com/algorithmicsuperintelligence/openevolve)
+- **Evidence:** `measured` (the method and data are public)
 - **Ambition:** `delusional` · **Runtimes:** `Any Agent`, `Autoresearch` · **Discovery Channels:** `oss-forensics`, `company-blog`
 
 ```text
+[Our summary that mixes ideas from three systems, not a prompt from any of them.]
+
 Replace greedy single-branch hill climbing with quality-diversity program evolution:
 1. Maintain an archive of diverse high-performing programs across MAP-Elites behavioral niches & isolated island populations (preventing premature convergence to one local optimum).
 2. Each generation: sample diverse parent programs + inspirations, select a mutator model via multi-armed bandit weighting (mixing fast cheap models with deep reasoning models), and propose diff-based mutations.
@@ -485,29 +515,32 @@ Replace greedy single-branch hill climbing with quality-diversity program evolut
 ```
 
 - **Verifier / Stop Signal:** Exact mathematical/correctness verifier + MAP-Elites quality-diversity fitness archive + novelty filter.
-- **Observed Outcome / Receipts:** DeepMind's AlphaEvolve beat 56-year-old Strassen matrix-multiplication bounds and optimized Google TPU Verilog & Borg scheduling; OpenEvolve (7,991★) & Sakana AI's ShinkaEvolve (1,598★) open-sourced the full evolutionary loop.
-- **Primary Links:** [receipt 1](https://github.com/google-deepmind/alphaevolve_results) · [receipt 2](https://github.com/algorithmicsuperintelligence/openevolve) · [receipt 3](https://github.com/SakanaAI/ShinkaEvolve)
+- **Observed Outcome / Receipts:** Three separate systems. AlphaEvolve found a way to multiply 4x4 complex matrices with 48 multiplications, one fewer than using Strassen's 1969 method twice. On more than 50 open math problems it matched the best known answer in about 75% and improved it in about 20%. Google also reports, without public data, 0.7% of its computing capacity recovered. OpenEvolve, an open copy, reached 2.63598 on a circle packing task where AlphaEvolve reported 2.635. ShinkaEvolve reports a record on circle packing with only 150 samples.
+- **Primary Links:** [receipt 1](https://deepmind.google/discover/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/) · [receipt 2](https://github.com/google-deepmind/alphaevolve_results) · [receipt 3](https://github.com/algorithmicsuperintelligence/openevolve) · [receipt 4](https://github.com/SakanaAI/ShinkaEvolve) · [receipt 5](https://arxiv.org/abs/2509.19349)
 
 ---
 
 <a id="hyperspace-p2p-gossip-autoresearch"></a>
-## Hyperspace P2P Gossip Autoresearch & AutoResearchClaw (15k★)
+## Hyperspace: Autoresearch Shared Between Machines, and AutoResearchClaw
 
 *Scale single-agent autoresearch to peer-to-peer multi-machine pods that run experiments, gossip breakthroughs across peers, and compound findings from idea to paper.*
 
-- **Author / Source:** Hyperspace (2.1k★) & Aiming Lab AutoResearchClaw (15.1k★) · [https://github.com/hyperspaceai/agi](https://github.com/hyperspaceai/agi)
+- **Author / Source:** Hyperspace; Aiming Lab (AutoResearchClaw) · [https://github.com/hyperspaceai/agi](https://github.com/hyperspaceai/agi)
+- **Evidence:** `vendor` (the only evidence comes from someone selling the product)
 - **Ambition:** `delusional` · **Runtimes:** `Any Agent`, `Autoresearch`, `Multi-Agent` · **Discovery Channels:** `oss-forensics`
 
 ```text
+[Our summary of the idea, not a prompt from either project.]
+
 Run distributed peer-to-peer autoresearch across a pod of autonomous agents:
 1. Each node pulls the latest frontier results & peer hypotheses via P2P gossip (or shared git archive).
 2. Mutate an untested hypothesis locally, execute the bounded experiment, and score against the shared objective.
 3. Publish verified breakthroughs (metric delta + diff + reproduction command) back to the peer network so every other agent immediately builds on top of the new global best instead of duplicating dead branches.
 ```
 
-- **Verifier / Stop Signal:** Reproducible experiment diff + shared objective delta broadcast only on verified improvement.
-- **Observed Outcome / Receipts:** `aiming-lab/AutoResearchClaw` (15,059★, autonomous idea-to-paper research) and `hyperspaceai/agi` (2,096★, P2P gossiping research pods) are two of the fastest-growing Karpathy autoresearch evolutions on GitHub.
-- **Primary Links:** [receipt 1](https://github.com/hyperspaceai/agi) · [receipt 2](https://github.com/aiming-lab/AutoResearchClaw)
+- **Verifier / Stop Signal:** A shared score such as validation loss. Agents share every result, not only checked wins, and other agents rate them. There is no statistical test.
+- **Observed Outcome / Receipts:** Hyperspace, which runs its own points and blockchain network, says 32 machines trained a language model together in 24 hours. Its public snapshot from March 2026 lists 2,548 training runs by 100 agents and says no statistical testing was done. AutoResearchClaw is a separate project. On its authors' own 25-topic test it scored 0.596 with no human help and 0.648 with a person guiding it, against 0.511 for AIDE-ML.
+- **Primary Links:** [receipt 1](https://github.com/hyperspaceai/agi) · [receipt 2](https://github.com/hyperspaceai/agi/tree/network-snapshots/snapshots) · [receipt 3](https://github.com/aiming-lab/AutoResearchClaw) · [receipt 4](https://arxiv.org/abs/2605.20025)
 
 ---
 
@@ -516,19 +549,22 @@ Run distributed peer-to-peer autoresearch across a pod of autonomous agents:
 
 *Treat the agent harness itself as the mutable artifact: evolve prompts, tool-call parsers, execution paths, and post-run reflection across generations against a fixed eval.*
 
-- **Author / Source:** greyhaven-ai/autocontext (1.3k★) & liuchen6667/deepseek-auto-evolving-harness · [https://github.com/greyhaven-ai/autocontext](https://github.com/greyhaven-ai/autocontext)
+- **Author / Source:** liuchen6667 (deepseek-auto-evolving-harness) and Grey Haven (autocontext) · [https://github.com/liuchen6667/deepseek-auto-evolving-harness](https://github.com/liuchen6667/deepseek-auto-evolving-harness)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `high` · **Runtimes:** `Claude Code`, `Any Agent`, `Autoresearch` · **Discovery Channels:** `oss-forensics`
 
 ```text
+[Our summary of the repo's self_evolution.md. The repo compares one full run with the last one. It does not ask for statistically significant gains.]
+
 Run a benchmark-driven self-evolution loop on your agent harness itself:
 1. Freeze the underlying model and benchmark suite.
 2. Inspect failure traces from Generation N to diagnose harness bottlenecks (bloated execution paths, tool-call format mismatches, weak system prompt guidance, missing post-action reflection).
 3. Apply one targeted harness mutation, re-run the full benchmark, keep only statistically significant score jumps, and carry learned playbooks forward into Generation N+1.
 ```
 
-- **Verifier / Stop Signal:** Fixed-model benchmark score across generations (preventing model-swap confounding).
-- **Observed Outcome / Receipts:** `greyhaven-ai/autocontext` (1,347★) builds recursive self-improving harness memory; `deepseek-auto-evolving-harness` demonstrated 6 automated generations lifting non-thinking DeepSeek-V3.2 from 0.6795 → 0.8024 (approaching Opus 4.6 thinking) purely via harness evolution.
-- **Primary Links:** [receipt 1](https://github.com/greyhaven-ai/autocontext) · [receipt 2](https://github.com/liuchen6667/deepseek-auto-evolving-harness)
+- **Verifier / Stop Signal:** One full run of the same 117-task benchmark after each change, compared with the latest earlier run.
+- **Observed Outcome / Receipts:** In the DeepSeek harness repo, Claude Code changed the harness over six rounds and non-thinking DeepSeek-V3.2 went from 0.6795 to 0.8024 on 117 tasks. Claude Code with Opus 4.6 thinking scored 0.8184 on the same tasks. One round went down (0.7789 to 0.7722). The harness was improved and scored on the same tasks, with no held-out test. The autocontext project publishes no benchmark gain.
+- **Primary Links:** [receipt 1](https://github.com/liuchen6667/deepseek-auto-evolving-harness) · [receipt 2](https://github.com/greyhaven-ai/autocontext)
 
 ---
 
@@ -538,9 +574,12 @@ Run a benchmark-driven self-evolution loop on your agent harness itself:
 *Push `/swarm` to the limit: 89 agents and 580+ messages orchestrating 7 parallel ablation rounds across multi-node GPUs while a dedicated oversight agent watches checkpoints.*
 
 - **Author / Source:** KC (@ScarletKc) · [https://x.com/ScarletKc/status/2130364869648191783](https://x.com/ScarletKc/status/2130364869648191783)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `delusional` · **Runtimes:** `Antigravity`, `Neon Swarm`, `Multi-Agent` · **Discovery Channels:** `x-grok`
 
 ```text
+[Our reconstruction from the post. The author did not publish a prompt.]
+
 Lead a full end-to-end model retraining `/swarm` across all available GPU nodes:
 1. Spawn specialist workers for environment setup, data cleaning, cross-model review, parallel ablation sweeps, sandbox unit tests, blind evaluation, sharded merging, imatrix calibration quantization, and release validation.
 2. Assign a dedicated OVERSIGHT AGENT to monitor key checkpoints overnight while the human sleeps: halting bad runs early and preparing a concise morning decision summary.
@@ -548,8 +587,8 @@ Lead a full end-to-end model retraining `/swarm` across all available GPU nodes:
 ```
 
 - **Verifier / Stop Signal:** Sandbox unit tests + blind evaluation harness + release validation + dedicated checkpoint oversight agent.
-- **Observed Outcome / Receipts:** Discovered via `filter:images` X dork (762 likes, 96k views): 46h 38m single conversation with Gemini 4 Neon as lead, 89 swarm members, 580+ messages, 7 parallel ablation rounds across 2 DGX Spark GB10s + Colab A100.
-- **Primary Links:** [receipt 1](https://x.com/ScarletKc/status/2130364869648191783)
+- **Observed Outcome / Receipts:** One conversation ran for 46 hours 38 minutes with Gemini 4 Neon as lead, 89 members, more than 580 messages and 7 rounds of parallel tests on two DGX Spark machines and a Colab A100. It retrained ScarletKc-3.0-Flash, a chat and roleplay model that is public on Hugging Face. In the author's own blind tests it beat the model it started from on honesty and tone (73 against 59 of 90) and was about level on long writing (60 against 59 of 66).
+- **Primary Links:** [receipt 1](https://x.com/ScarletKc/status/2130364869648191783) · [receipt 2](https://huggingface.co/ScarletKc/ScarletKc-3.0-Flash)
 
 ---
 
@@ -881,6 +920,7 @@ LOOP DISCIPLINE (`ar` + `osaudit`):
 
 - **Verifier / Stop Signal:** Bubblewrap (`bwrap`) OS sandbox + strict `surface.mutable` / `surface.frozen` file enforcement + `osaudit` verification + measured noise-margin gate + fresh per-round held-out confirmation (`holdout_command`).
 - **Observed Outcome / Receipts:** KTH's ASSERT lab published the `ar` tool, but no research result with it yet. The case for it comes from a separate project, `titenkov/autoresearch-retest`, which ran seven reported improvements again: three held, three were unclear and one was reversed.
+- **Worth knowing:** A December 2026 paper replayed accept rules over 480 real training runs (16 setups, 30 repeats each; no agent ran). Accepting a change on a single run kept 45.8% of changes that do nothing. Checking after every run accepted 11.4%, not the planned 5%. A fixed five-run test is honest but weak: it finds a gain of half a standard deviation only 18% of the time ([paper](https://arxiv.org/abs/2612.15967)).
 - **Primary Links:** [receipt 1](https://github.com/ASSERT-KTH/autoresearch) · [receipt 2](https://github.com/titenkov/autoresearch-retest)
 
 ---
@@ -1297,5 +1337,112 @@ Never change a bar to fit a result.
 - **Verifier / Stop Signal:** Scripts that replay each step exactly, then a maintainer before the official record changes.
 - **Observed Outcome / Receipts:** From October to late November 2026 many outside contributors raised one number, kappa, to 0.00363005817 in a public repository with 312 forks. The result depends on five assumptions nobody has proved, no person outside has checked the full proof, and it makes no real multiplication faster. Copy the way of working, not the maths.
 - **Primary Links:** [receipt 1](https://github.com/CrocSwap/integer-mult-bounds) · [receipt 2](https://github.com/CrocSwap/integer-mult-bounds/blob/main/autoresearch.md)
+
+---
+
+<a id="aftd-lean-judges-progress-not-the-agent"></a>
+## Lean Decides if the Campaign Moved, Not the Agent's Own Note
+
+*Make the agent name its bottleneck as a formal statement. A session counts as progress only if that statement is proved before the next session starts. After the first five sessions, two misses in a row end the campaign.*
+
+- **Author / Source:** Xinrun Wang, Chang Yang, Shiji Xing, Runsheng Yu and Bo Li (AFTD) · [https://arxiv.org/abs/2612.25922](https://arxiv.org/abs/2612.25922)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
+- **Ambition:** `frontier` · **Runtimes:** `Codex`, `Lean 4` · **Discovery Channels:** `papers`
+
+```text
+[Reconstructed from the paper and the public session rules]
+
+1. Keep a blueprint: the goal, the literature checked, the route as a list of lemmas, the one bottleneck, and what to do first next time.
+2. Write the bottleneck as a formal statement in the library. Pick the smallest step the route truly needs, and write down why the route needs it. An easy side step is not a bottleneck.
+3. A session moved only if that statement is proved before the next session begins. Lemmas around it do not count. "Lean decides whether it moved, not the note."
+4. After the first five sessions, two sessions in a row with no such progress earn one last session to write up. Then the campaign ends.
+5. The goal must be the general statement. Small cases are steps on the way, not goals.
+6. When giving up, record where it stopped and what the next session should try.
+```
+
+- **Verifier / Stop Signal:** A clean offline Lean build with only the three standard axioms, plus the two-miss stop rule.
+- **Observed Outcome / Receipts:** AFTD worked on open maths problems for 73 days (4 October to 15 December 2026). While the agent's own notes judged progress, they said 'moved' in 43 of 113 sessions, 41 of them in campaigns that never reached their goal. Those first fifteen campaigns took 123 sessions and 413 hours; one reached its goal later, after it was picked again under the new rules. Of 25 goals picked from 28 November to 15 December, with Lean as the judge, 14 were settled (11 proved, 3 refuted) in 85 sessions and 327 hours. The model, the type of goal and who chose the goals changed too, so this shows 'what the combination delivered, not the effect of each part'. The proofs can be rebuilt; no outside expert has judged the results blind.
+- **Worth knowing:** For code, the same rule would be: write the bottleneck as a failing test, freeze it, let a separate runner decide, and stop after two misses. We found nobody who has published a result for that version, so treat it as an untested idea.
+- **Primary Links:** [receipt 1](https://arxiv.org/html/2612.25922v1) · [receipt 2](https://github.com/rainwangphy/aftd) · [receipt 3](https://raw.githubusercontent.com/rainwangphy/aftd/master/scripts/codex_deep.md)
+
+---
+
+<a id="vespa-turnbull-narrow-the-search-space-ranking-loop"></a>
+## Same Task, Loose Loop and Strict Loop: How Much of the Gain Was Real?
+
+*Two agents tuned the same search ranking. The one with free Python gained more on the sample, but kept only 21% of the gain on the full data. The one limited to known features, with a stricter gate, gained less on the sample and kept 99%.*
+
+- **Author / Source:** Doug Turnbull (loose loop); Andreas Eriksen and Thomas H. Thoresen, Vespa (strict loop) · [https://blog.vespa.ai/re-autoresearching-msmarco-bm25-on-vespa/](https://blog.vespa.ai/re-autoresearching-msmarco-bm25-on-vespa/)
+- **Evidence:** `measured` (the method and data are public)
+- **Ambition:** `everyday` · **Runtimes:** `OpenAI API`, `Python` · **Discovery Channels:** `company-blog`
+
+```text
+[Reconstructed from the public agent/README.md of the strict loop]
+
+1. The agent may only write one ranking expression from existing features. It cannot touch the data or the baseline.
+2. Each round starts fresh, with the saved version and a short list of earlier tries, kept and rejected.
+3. Tune on one random slice only.
+4. Make exactly one commit attempt per round. It is scored on all ten slices.
+5. Keep the change only if the mean gain is at least 0.002 and more than two standard errors.
+6. Cap each round at 600 seconds and 18 turns. Run 8 rounds.
+7. At the end, score once on the full data.
+```
+
+- **Verifier / Stop Signal:** A paired gate over ten slices, one attempt per round, then one score on the full data.
+- **Observed Outcome / Receipts:** One run each, MRR@10 on MS MARCO. Free Python: +0.044 on the sample, +0.009 on the full data. Limited agent: +0.015 and +0.015, for about US$6 and 30 minutes. A person steering the same features did best in the end: +0.026 and +0.021. The features and the gate changed together, so neither can take the credit alone. The ten check slices overlap and come from the same 543 queries, so they test for noise, not for unseen data. Vespa sells the search engine.
+- **Primary Links:** [receipt 1](https://blog.vespa.ai/re-autoresearching-msmarco-bm25-on-vespa/) · [receipt 2](https://softwaredoug.com/blog/2026/05/17/autoresearching-a-better-msmarco-bm25) · [receipt 3](https://raw.githubusercontent.com/vespaai-playground/msmarco-bm25-autoresearch/main/agent/README.md)
+
+---
+
+<a id="danus-fact-graph-stateless-verifier-math-group"></a>
+## Danus: Only a Verifier With No Memory Can Add a Fact
+
+*Workers prove one small claim at a time. A fresh verifier is the only way into the shared graph of facts. If a fact turns out wrong, everything built on it goes too.*
+
+- **Author / Source:** Jihao Liu, Guoxiong Gao, Zeming Sun, Bin Wu, Shurui Liu, Bin Dong and others · [https://arxiv.org/abs/2607.06447](https://arxiv.org/abs/2607.06447)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
+- **Ambition:** `frontier` · **Runtimes:** `Codex`, `Claude Code` · **Discovery Channels:** `papers`
+
+```text
+[Reconstructed from the paper and the authors' slides]
+
+1. A lead agent plans, assigns and writes reports. It does no maths and has no tool to submit a fact.
+2. Run 3 to 9 workers. Each owns one claim at a time. Split them about evenly between two effort levels ("high" and "xhigh" in their runs), to get breadth.
+3. A worker submits a statement, a proof, and the ids of the facts it relies on.
+4. A fresh verifier with no memory judges each submission. Accepted claims join the graph. Rejected ones go back with repair hints.
+5. Plans, dead ends and advice live in a separate memory that is marked as not truth.
+6. If a fact turns out wrong, remove it and everything built on it.
+7. Progress reports may not give a percentage or say "almost done".
+8. Ask the most expensive model for strategy at most once an hour.
+9. Stop only when the target statement, or its refutation, is an accepted fact. Compare it word by word with the request, because an easier version can look like success. Then send the finished paper through the verifier too.
+```
+
+- **Verifier / Stop Signal:** A verifier with no memory for every claim, a removal rule, a stop tied to the exact target statement, and people who check the final paper.
+- **Observed Outcome / Receipts:** Six research problems in geometry, singularity theory and combinatorics, all with people in the loop. Largest run: seven workers, about five days, 3,157 accepted facts, of which 664 support the final theorem. It first said it was finished after proving an easier version; people noticed and sent it back. Fastest run: five workers, about ninety minutes, 100 facts, no maths help. On one problem, an older single loop with the same worker and verifier models failed three times out of three, but Danus also had a lead agent and advice from GPT-5.5-pro, and compute was not matched. The verifier is a language model and the paper gives no error rate. The experts who checked the papers are among the authors.
+- **Primary Links:** [receipt 1](https://arxiv.org/html/2607.06447) · [receipt 2](https://github.com/frenzymath/Danus) · [receipt 3](https://srliu.com/math_papers/cursor_talk_danus.pdf)
+
+---
+
+<a id="anthropic-fermat-lean-shared-graph"></a>
+## Fermat's Last Theorem in Lean: One Shared Graph, and "Proved" Is Only a Claim Until a Full Rebuild
+
+*Early tries failed because the agents lost track of the project. A shared graph of statements fixed that. Other agents check that a statement is true before anyone tries to prove it.*
+
+- **Author / Source:** Tianyi Peng and team (Anthropic) · [https://www.anthropic.com/research/formalizing-fermats-last-theorem](https://www.anthropic.com/research/formalizing-fermats-last-theorem)
+- **Evidence:** `measured` (the method and data are public)
+- **Ambition:** `frontier` · **Runtimes:** `Claude`, `Lean 4` · **Discovery Channels:** `anthropic`
+
+```text
+[Reconstructed from Anthropic's research post and timeline]
+
+1. Keep one shared graph of statements. Agents choose their next task from it.
+2. Keep each statement and its proof in separate files.
+3. Before work starts on a statement, another agent checks that it is true. Compute a case, do not only argue: on day 11 a false lemma passed a reviewer who argued, and was stopped by one who computed.
+4. "Proved" on the board is a claim. It becomes a result only after a full rebuild elsewhere, with only the three standard axioms and an exact match to the statement fixed at the start.
+```
+
+- **Verifier / Stop Signal:** The Lean kernel, a second kernel (nanoda, with four small patches by Anthropic), and a tool that compares the final statement with a reference.
+- **Observed Outcome / Receipts:** In 11 days (7 to 17 August 2026), Claude agents produced a complete machine-checked proof of Fermat's Last Theorem: 29,511 theorems, about 13 million lines of Lean and about six billion output tokens. It builds on Mathlib and two earlier Lean projects made by people. By Claude's own review it is not readable as mathematics, and about a fifth of its proof lines are copies. The proof is public and can be checked by anyone with a very large machine. The story of the run comes from Anthropic, which sells the model.
+- **Primary Links:** [receipt 1](https://www.anthropic.com/research/formalizing-fermats-last-theorem) · [receipt 2](https://github.com/anthropics/fermats-last-theorem) · [receipt 3](https://assets.claude.com/9e431dff043da6538d99d6c2d231b670aa3da263.pdf)
 
 ---

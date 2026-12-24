@@ -419,7 +419,8 @@ Apply the Bitter Lesson directly to your agent harness (for frontier models only
 
 *Treat every harness guard and prompt rule as a per-model expiring artifact: produce a file:line audit report and a measurement-backed diff stripping obsolete scaffolding.*
 
-- **Author / Source:** Anthropic (Lance Martin · `anthropics/skills` `harness-audit` & `prompt-audit`) · [https://platform.claude.com/docs/en/build-with-claude/unhobbling-agent-harnesses](https://platform.claude.com/docs/en/build-with-claude/unhobbling-agent-harnesses)
+- **Author / Source:** Anthropic (Lance Martin · `anthropics/skills` `harness-audit` & `prompt-audit`) · [https://claude.dev/blog/unhobbling-agent-harnesses/](https://claude.dev/blog/unhobbling-agent-harnesses/)
+- **Evidence:** `vendor` (the only evidence comes from someone selling the product)
 - **Ambition:** `production` · **Runtimes:** `Claude Code`, `Claude API`, `Any Agent` · **Discovery Channels:** `anthropic`, `x-dorks`, `github-dork`
 
 ```text
@@ -433,8 +434,8 @@ Prime directive: a harness setting is a per-model artifact. A component that is 
 ```
 
 - **Verifier / Stop Signal:** Before/after eval suite measuring accuracy, token spend, and latency on each hypothesized removal (no blind deletions).
-- **Observed Outcome / Receipts:** Published Dec 8, 2026 alongside live skills in `anthropics/skills`: Anthropic reported per-tool-call reviewers adding +89% cost with 0% accuracy gain on their support benchmark; Claude Code stripped 80%+ of its system prompt with zero coding-eval regression; Fermat's Last Theorem run swapped a custom platform for git + SQL letting Fable coordinate 1,000 agents faster on 1/3 the output tokens.
-- **Primary Links:** [receipt 1](https://platform.claude.com/docs/en/build-with-claude/unhobbling-agent-harnesses) · [receipt 2](https://github.com/anthropics/skills/blob/main/skills/claude-api/shared/harness-audit.md) · [receipt 3](https://github.com/anthropics/skills/blob/main/skills/claude-api/shared/prompt-audit.md) · [receipt 4](https://x.com/kirisando/status/2130379105887752352)
+- **Observed Outcome / Receipts:** Anthropic's post of 8 December 2026 says that a reviewer checking every tool call raised cost per ticket by about 89% and did not improve accuracy on its own toy support-desk benchmark (44 tickets), and that Claude Code removed over 80% of its system prompt with no measurable loss on coding evaluations. In a second Fermat run, Git and a SQL database replaced a custom platform. The 1,000-agent team finished faster and used one third of the output tokens, but it started from parts of the earlier proof and used a different model, so the saving cannot be credited to the simpler harness alone. The two audit commands cut cost by about 23% on problems that Anthropic had planted itself.
+- **Primary Links:** [receipt 1](https://claude.dev/blog/unhobbling-agent-harnesses/) · [receipt 2](https://github.com/anthropics/skills/blob/main/skills/claude-api/shared/harness-audit.md) · [receipt 3](https://github.com/anthropics/skills/blob/main/skills/claude-api/shared/prompt-audit.md) · [receipt 4](https://x.com/kirisando/status/2130379105887752352)
 
 ---
 

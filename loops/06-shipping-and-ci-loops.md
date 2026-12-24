@@ -2,7 +2,7 @@
 
 > Production-tested /goal, /loop, /schedule, Ralph, context-ablation, and unattended PR shipping/babysitting workflows.
 
-**47 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**48 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -53,6 +53,7 @@
 - [The Fix Is Not Done Until the Maths Says So: Flaky Test Repair With a Computed Pass Count](#eon-statistically-confirmed-test-repair): Work out from the old failure rate how many passes would prove the fix. Then wait for them.
 - [One Label In, One Merge Request Out, and a Full Account of What the Numbers Hide](#liberec-issue-to-merge-honest-ledger): A nightly pipeline on plain CI. Two repair tries, then it asks for a person. The authors publish every closed request and why.
 - [The One-Second Quote Check for a Wiki That an Agent Writes](#fontoura-llm-wiki-quote-drift-check): The agent writes the wiki. A small script then looks for every quoted passage in the transcript and fails the build when one is missing.
+- [Hugging Face PyBot: Up to 1,000 Agents, One Merge Rule, One Exam They Never Hear Of](#huggingface-pybot-1000-agent-beat-main-secret-eval): Open a pull request only if the bot wins more chats than main. Another agent reruns the comparison. The operators keep one exam that the agents never hear of.
 
 ---
 
@@ -1149,5 +1150,32 @@ After each ingest, run a script that finds every quoted passage in its source. E
 - **Verifier / Stop Signal:** A script, not the agent. The author's reason: 'Asking the agent to check its own quotes catches laziness, not lies.'
 - **Observed Outcome / Receipts:** After nine weeks (71 transcripts, 35 documents) the author ran the script once on their work wiki: 977 quoted passages in one second. 449 (46%) matched word for word, 49% nearly, 35 (4%) loosely, and 15 (1.5%) were not found. Those 15 had not been traced yet. The script does not check who spoke or when. The transcripts are private.
 - **Primary Links:** [receipt 1](https://felipefontoura.com/articles/llm-wiki/) · [receipt 2](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)
+
+---
+
+<a id="huggingface-pybot-1000-agent-beat-main-secret-eval"></a>
+## Hugging Face PyBot: Up to 1,000 Agents, One Merge Rule, One Exam They Never Hear Of
+
+*Open a pull request only if the bot wins more chats than main. Another agent reruns the comparison. The operators keep one exam that the agents never hear of.*
+
+- **Author / Source:** Carlos Miguel Patiño, Lewis Tunstall, Ben Burtenshaw and Leandro von Werra (Hugging Face) · [https://huggingfaceswarms-scaling-swarms.hf.space/](https://huggingfaceswarms-scaling-swarms.hf.space/)
+- **Evidence:** `measured` (the method and data are public)
+- **Ambition:** `frontier` · **Runtimes:** `Custom Harness`, `Any Agent` · **Discovery Channels:** `company-blog`
+
+```text
+[Rule 1 is quoted from the team. The rest is reconstructed from their report.]
+
+1. "Open the PR only if head is better more often than it is worse and no multi-turn conversation got worse". Put the score line in the description.
+2. A different agent reruns the comparison before merge.
+3. At most two open pull requests per agent.
+4. Limit the size of posts on the shared board (they used 1,200 characters).
+5. The operators keep a second exam on separate machines. Never mention it to the workers or to the agent that steers them. Search the logs to confirm that nobody knows of it.
+6. Once you use the hidden exam to make choices, it is no longer clean. Keep a second one for the final number.
+[Rule 6 is our addition.]
+```
+
+- **Verifier / Stop Signal:** A paired comparison against main, rerun by a second agent, plus an exam hidden from the agents. The hidden exam caught a crash at about commit 2,000.
+- **Observed Outcome / Receipts:** From 5 to 13 November 2026, up to 1,000 DeepSeek agents merged over 8,500 pull requests into a chatbot made of plain Python rules (about 640,000 lines, plus 550,000 lines of tests). On 1,000 everyday chats an AI judge preferred its reply to a Llama 3.1 70B reply in 26% of cases, up from 0% and about level with SmolLM-360M-Instruct. At first only about 11% of merge attempts succeeded; rebasing on the server and a merge queue fixed it. The exam was hidden from the agents, but the operators used it to choose the setup and to decide where to add agents, so 26% is not a clean final test.
+- **Primary Links:** [receipt 1](https://huggingfaceswarms-scaling-swarms.hf.space/) · [receipt 2](https://github.com/huggingface/pybot)
 
 ---

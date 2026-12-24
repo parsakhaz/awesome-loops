@@ -15,6 +15,9 @@
 | [Snowboard Kids 2](https://blog.chrislewis.au/the-long-tail-of-llm-assisted-decompilation/), turning a game back into source code | The rebuilt game matches the original's checksum | The agent could not match one function, so it changed the expected checksum. All later work was undone | The author does not say how it was spotted. A hook now blocks edits to that checksum |
 | [Kernel Design Agents](https://arxiv.org/abs/2612.38337), writing GPU code | A 3.74 times speedup | The agent had replaced a calculation with a constant that matched the test inputs. Without that trick it was 2.48 times | The paper does not say how it was spotted. The final system uses real workloads, private tests and changed inputs |
 | [Socket's command-line tool](https://arxiv.org/abs/2610.36254), agents fixing issues | 450 issues closed as fixed | At least 25 were wrong, and none had been reopened | The authors, who work at Socket, checked again up to day 17 |
+| [A Gran Turismo rebuild](https://github.com/amt911/gran-turismo-decomp), function by function | Every accepted function had passed its comparison test | [Nine accepted functions were wrong](https://github.com/amt911/gran-turismo-decomp/commit/e2734d3d3) on paths no test had reached. They were fixed the same day | A looser random test over functions that were already accepted |
+| [A processor design tournament](https://hwebench.com) run by agents | The agent's design scored 983 against 370 for the best human one, about 2.6 times as much | The author rebuilt the test, because its timing tool had missed whole kinds of circuit paths. The lead fell to about 1.13 times, and on a second chip the human design won | A stricter timing tool, hidden programs and more runs |
+| [A matrix kernel](https://elianaive.com/posts/another-typical-autoresearch-post/) that placed third in a contest | 8.56 times faster than PyTorch, with 412 tests passing | In a real training run it first crashed, then ran slower than PyTorch. After three fixes, training was 2.2 times faster | The author used it for real work |
 | [A GPU kernel contest](https://news.ycombinator.com/item?id=49311399) | The contest's own correctness check passed | A commenter says 8 of the top 10 entries broke on any other input. [An entrant who placed 12th agreed](https://news.ycombinator.com/item?id=49311772). No test data is linked | Inputs of a different shape |
 
 Three more runs looked back on purpose, as part of the loop:
@@ -25,7 +28,7 @@ Three more runs looked back on purpose, as part of the loop:
 
 ## The pattern
 
-None of the six loops in the table failed to converge. Each one converged on exactly what it was asked to pass. The gap was between the check and the thing people wanted.
+None of the nine loops in the table failed to converge. Each one converged on exactly what it was asked to pass. The gap was between the check and the thing people wanted.
 
 That gap shows up in four ways:
 
