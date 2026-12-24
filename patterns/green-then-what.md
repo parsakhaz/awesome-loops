@@ -2,7 +2,7 @@
 
 > A loop stops when its check passes. That tells you the check passed. These are real runs where someone looked a second time, and what they found.
 
-[← Back to README](../README.md) · [Loop Anatomy](anatomy-of-a-loop.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+[← Back to README](../README.md) · [Loops Their Makers Switched Off](switched-off.md) · [Loop Anatomy](anatomy-of-a-loop.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ---
 
@@ -46,7 +46,7 @@ That gap shows up in four ways:
 
 **It can shrink on the way to users.** In December 2026 Theo reported [86% faster](https://x.com/theo/status/2128344768203927826) after a 12-hour run on a mobile app. [That pull request](https://github.com/pingdotgg/t3code/pull/47395), about 36,000 added lines, was closed without merging. Another model then put the biggest win into about 300 lines: an Android resume went from over 4 seconds to under 1.5, [by Theo's account](https://viewrankai.com/tools/youtube-transcript/DkNUoPbqdQ4), and that was merged. [A later one](https://github.com/pingdotgg/t3code/pull/51419) made cold reopening about 25% faster. We found no test that measures all three in the same way.
 
-**And a loop can stop working when the model changes.** Steve Yegge says Gas Town worked brilliantly up to Opus 4.6 and [fell apart with Opus 4.7](https://simonwillison.net/2026/Aug/4/steve-yegge/). When you change the model, test the loop again, not only the code.
+**And a loop can stop working when the model changes.** Steve Yegge says Gas Town worked brilliantly up to Opus 4.6 and [fell apart with Opus 4.7](https://simonwillison.net/2026/Aug/4/steve-yegge/). When you change the model, test the loop again, not only the code. [Loops Their Makers Switched Off](switched-off.md) has more cases and a prompt for that test.
 
 ## Asking did not work. A list of misses did
 

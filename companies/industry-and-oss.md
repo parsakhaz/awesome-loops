@@ -29,7 +29,7 @@
 - **Headline Receipt:** Hundreds of concurrent agents wrote **over 1 million lines of code in about a week** (Cursor's figure; outsiders disputed how well it built and how much was from scratch) building **FastRender**, a demo web browser. A [code analysis firm](https://www.softwareimprovementgroup.com/blog/quality-of-fastrender/) scored its maintainability 1.3 out of 5. Separately, Cursor says its **Cloud Agents** wrote [more than 40%](https://cursor.com/blog/cloud-agent-lessons) of its own pull requests in June 2026 and [more than half](https://cursor.com/blog/cloud-agent-environment) by the end of July.
 - **Core Loop Architecture:**
   - Flat self-coordination (shared lockfiles) failed due to lock contention, deadlocks, and risk-aversion.
-  - What they kept: **a root planner → sub-planners → isolated workers**. In February 2026 Cursor [removed the judge and the integrator](https://cursor.com/blog/self-driving-codebases), because the simpler system worked better. In July [a new swarm](https://cursor.com/blog/agent-swarm-model-economics) brought review back in another form: several reviewers that each look at something different.
+  - What they kept: **a root planner → sub-planners → isolated workers**. In February 2026 Cursor [removed the judge and the integrator](https://cursor.com/blog/self-driving-codebases), because the simpler system worked better. Its [new swarm](https://cursor.com/blog/agent-swarm-model-economics) of July 2026 has several reviewers that each look at something different.
 
 ### Ramp: *Inspect*
 - **Source:** Ramp Builders Blog (`builders.ramp.com`)

@@ -128,7 +128,7 @@ LEAD
 - **None passed as first written.** 24 were worth keeping after changes. 16 were merged into older entries, kept in the ledger only, or rejected.
 - The researchers copied numbers well. The errors were in titles, in what a number was divided by, and in plans described as if they had been used.
 - Typical catch: "real traffic broke it" was a replay of recorded traffic from another company.
-- **We gave it our own pages too.** Nearly all the numbers matched their sources. But one sentence said the opposite of what its numbers show, and one heading claimed too much. Both were already public. Check your own summary as hard as other people's.
+- **We gave it our own pages too.** Nearly all the numbers matched their sources. But one sentence said the opposite of what its numbers show, and one heading claimed too much. Both were already public. On a third page it stopped us in time: one quote was in the wrong place, and one said the opposite of what its author meant. Check your own summary as hard as other people's.
 
 **What this does not show.** We did not run the same search without a checker, so we cannot say how much better the result is.
 
