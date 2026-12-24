@@ -6,7 +6,7 @@
 
 ---
 
-Directories like this one collect loops and rarely say when to drop them. So on December 24, 2026 we looked for later news from makers we list. About half of the makers below sell the tool they talk about, so read their reasons with that in mind.
+Directories like this one collect loops and rarely say when to drop them. So on December 24, 2026 we looked for later news, mostly from makers we list. About half of the makers below sell the tool they talk about, so read their reasons with that in mind.
 
 ## Loops stopped or rebuilt
 
@@ -18,6 +18,7 @@ Directories like this one collect loops and rarely say when to drop them. So on 
 | [Cursor's old swarm](https://cursor.com/blog/agent-swarm-model-economics) | Rebuilt by July 2026 | Over 70,000 merge conflicts in one of four tests, paused before hour two | A new swarm with several kinds of reviewer and a neutral agent for conflicts: under 1,000 in four hours, same test |
 | [Vercel's Ralph loop package](https://vercel.com/labs) | Listed as a past experiment, no date | "Long-running agent loops now handled by modern harnesses" | The loops built into the tools |
 | [Mozilla's early AI audit trials](https://hacks.mozilla.org/2026/05/behind-the-scenes-hardening-firefox/) | Before 2026 | Too many false alarms to scale | Better models in a loop that must run a test case for each bug. It found 271 bugs fixed in Firefox 150 |
+| [LaunchDarkly's autonomous rewrite](https://launchdarkly.com/blog/building-a-software-factory-on-our-scariest-code/) of its oldest frontend | Told August 2026 | After the planned six weeks, "We weren't anywhere close to done". The author blames "the autonomy trap", a view and not a test | The planned phases one at a time, with a person in the loop. Staff use the new version, customers did not yet. The author calls it a success. LaunchDarkly sells the controls it credits |
 
 ## One step taken out, and the loop kept running
 
@@ -43,9 +44,9 @@ Directories like this one collect loops and rarely say when to drop them. So on 
 
 ## What they have in common
 
-1. **Often the model caught up.** About half of the rows say so. Gas Town went the other way: a newer model broke it.
+1. **Sometimes the model or the tool caught up.** Five of the 17 rows say so. Gas Town went the other way: a newer model broke it.
 2. **AI review was cut most often.** Anthropic and Superpowers kept one review at the end. Factory and Cursor still run several kinds.
-3. **It does not all go one way.** HumanLayer put people back. Cursor cut its planner and put it back. Google [went from one agent to three kinds](https://cloud.google.com/blog/topics/developers-practitioners/6x-faster-migration-from-tensorflow-to-jax) for a hard migration, because "generic, single-agent setups struggled".
+3. **It does not all go one way.** HumanLayer and LaunchDarkly put people back. Cursor cut its planner and put it back. Google [went from one agent to three kinds](https://cloud.google.com/blog/topics/developers-practitioners/6x-faster-migration-from-tensorflow-to-jax) for a hard migration, because "generic, single-agent setups struggled".
 4. **New ideas and old products need different loops.** Justin McCarthy, whose company builds factories, told a conference in November 2026 to ["please stop building software factories"](https://ai.engineer/code/2026/talks/justin-mccarthy) for new ideas, "tongue in cheek" but "also serious". For a product that already has users, the same speaker still wants one.
 
 ## The removal test
