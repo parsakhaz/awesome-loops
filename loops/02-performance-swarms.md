@@ -942,7 +942,7 @@ Run only on a throwaway cluster with anonymised data of the same shape as produc
 - **Ambition:** `moonshot` · **Runtimes:** `Claude Code`, `Any Agent` · **Discovery Channels:** `x-dorks`, `company-blog`
 
 ```text
-[The first block is the author's agent instructions, word for word. The steps are our summary of the author's "cleaned-up" set-up. Step 8 is ours]
+[The first block is the author's agent instructions, word for word. The steps are our summary of the author's "cleaned-up" set-up. Step 8 is ours, except its last sentence]
 
 You are making decrypt faster. The number is decrypt_ms, lower is better.
 Edit only the prover code. Never touch bench/, tests/ or anything listed as frozen.
@@ -963,11 +963,11 @@ Set-up:
 5. Run the agents in a sandbox where only their own copy is writable.
 6. Start fresh agents from the best version at about 40% and 70% of the night.
 7. In the morning a person who knows the field reads the kept changes. Their answer is the spec for the next night.
-8. A person does or checks steps 1 to 5 before the night, and sets an end time and a spending limit that shut the agents down from outside. The agents get only the first block, and it has no stop.
+8. A person does or checks steps 1 to 5 before the night, and sets an end time and a spending limit that shut the agents down from outside. The agents get only the first block, and it has no stop. The author's start script keeps them going until a file named STOP appears.
 ```
 
-- **Verifier / Stop Signal:** Proofs identical byte for byte, the old verifier accepts them, checking at most 10% slower, core files frozen, and an expert who reads the kept changes.
-- **Observed Outcome / Receipts:** The first night was many times faster and passed every check. The project's CTO said some changes broke the proofs' safety, so all of it was thrown away. Those rules became checks. The next run took 6 hours: 151 attempts, 31 kept, 102 seconds down to 6.3. The author says 12 to 15 shipped. We found no timing from Octra and no outside audit.
+- **Verifier / Stop Signal:** Proofs identical byte for byte when the randomness is the same, the old verifier accepts them, checking at most 10% slower, core files frozen, and an expert who reads the kept changes.
+- **Observed Outcome / Receipts:** The first night was many times faster and passed every check. The project's CTO said some changes broke the proofs' safety. Later work was built on one of those changes, so all of it was thrown away. The author's own check found that this one change still stayed in the safe range, with about 1.5x of margin, but nothing in the code kept it there. The CTO's rules became checks. The next run took 6 hours: 151 attempts, 31 kept, 102 seconds down to 6.3. The author says the CTO merged most of the changes, and decrypt now takes 12 to 15 seconds in the shipped version. We found no timing from Octra and no outside audit.
 - **Worth knowing:** Identical output is not always enough. Tests use honest inputs, and an attacker picks others. [big2-identical-output-speed-audit](02-performance-swarms.md#big2-identical-output-speed-audit) relies on identical output, which works when nobody is trying to cheat.
 - **Primary Links:** [receipt 1](https://chiefofautism.com/blog/autoresearch-loops) · [receipt 2](https://github.com/octra-labs/webcli/commit/a9a6ce6)
 

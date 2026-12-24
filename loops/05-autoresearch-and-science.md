@@ -60,7 +60,7 @@
 - [Lean Decides if the Campaign Moved, Not the Agent's Own Note](#aftd-lean-judges-progress-not-the-agent): Make the agent name its bottleneck as a formal statement. A session counts as progress only if that statement is proved before the next session starts. After the first five sessions, two misses in a row end the campaign.
 - [Same Task, Loose Loop and Strict Loop: How Much of the Gain Was Real?](#vespa-turnbull-narrow-the-search-space-ranking-loop): Two agents tuned the same search ranking. The one with free Python gained more on the sample, but kept only 21% of the gain on the full data. The one limited to known features, with a stricter gate, gained less on the sample and kept 99%.
 - [Danus: Only a Verifier With No Memory Can Add a Fact](#danus-fact-graph-stateless-verifier-math-group): Workers prove one small claim at a time. A fresh verifier is the only way into the shared graph of facts. If a fact turns out wrong, everything built on it goes too.
-- [Fermat's Last Theorem in Lean: One Shared Graph, and "Proved" Is Only a Claim Until a Full Rebuild](#anthropic-fermat-lean-shared-graph): Early tries failed because the agents lost track of the project. A shared graph of statements fixed that. Other agents check that a statement is true before anyone tries to prove it.
+- [Fermat's Last Theorem in Lean: One Shared Graph, and "Proved" Is Only a Claim Until a Full Rebuild](#anthropic-fermat-lean-shared-graph): Early tries failed because the agents lost track of the project. A shared graph of statements fixed that. Other agents usually check that a statement is true before anyone tries to prove it.
 - [Cheapest Test First: 25 Overnight Experiments on an Agent Workflow's Cost](#superpowers-25-cheap-experiments-log-first): Answer from old runs when you can, then from single calls, then from full runs. Write the guess first, and read every score by hand.
 - [The Agent Kept a Lessons File. When Amazon Checked It, a Fifth Was Wrong](#amazon-attune-check-the-agents-own-lessons): Let every run write down what it learned, but keep the lessons apart until someone checks them against the run's own records. Of 155 lessons, 31 were wrong, and one of them led a later search away from the best answer.
 - [A Long Run Gets Stuck on Its First Idea. Give the Same Files to Four Empty Chats](#microsoft-fork-and-flush-four-empty-chats): At one third and two thirds of the budget, copy the folder four times and start an empty chat in each. Give each a short turn, then go on with the best one. Microsoft Research calls it Fork-and-Flush.
@@ -1325,23 +1325,23 @@ Stop when you reach the targets, or when the budget you set before the start run
 
 - **Author / Source:** Paul Gauthier · [https://paulg.info/2026/12/16/magic-square/](https://paulg.info/2026/12/16/magic-square/)
 - **Evidence:** `measured` (the method and data are public)
-- **Ambition:** `frontier` · **Runtimes:** `Autoresearch`, `Multi-Model` · **Discovery Channels:** `forums`
+- **Ambition:** `frontier` · **Runtimes:** `Autoresearch` · **Discovery Channels:** `forums`
 
 ```text
-[Reconstructed from the post; the author published no agent instructions. The last line is ours]
+[Reconstructed from the post; the author published no agent instructions. The parts marked Ours are ours]
 
 Goal: raise the win rate on this quantum computer. Each job costs money.
-1. In each job, run several variants next to each other so they share the same machine conditions.
-2. Compare only inside a job. Keep the winner and carry it forward.
-3. Vary: which qubits, number of helper qubits, how the raw signal is decoded, gate timing.
+1. In each job, run several variants next to each other. [Ours: this way they share the same machine conditions.]
+2. Compare the variants that ran side by side in one job. Keep the winner and carry it forward.
+3. Vary: which qubits, number of helper qubits, the readout pulse, how the raw signal is decoded, gate timing.
 4. Short games are noisy. Never quote the best short game.
 5. Choose the layout from earlier short games, then play it again for 450,000 rounds and report that.
-Stop when jobs stop producing clear wins or the budget is spent.
+[Ours] Stop when jobs stop producing clear wins or the budget is spent.
 [Ours] Ask for the budget before the first paid job, and keep enough of it for the long game in step 5.
 ```
 
 - **Verifier / Stop Signal:** The rule of the game itself, with 88.9% as the limit for any classical player, and a long confirmation run.
-- **Observed Outcome / Receipts:** Two AI agents ran 19 jobs in 16 hours on IBM's Phoenix. The plain 4-qubit game rose from 98.70% to 99.19%; the best earlier score the author found was 98.30%. With four helper qubits the best was 99.47%, up from 99.19% in the first job. The same layout won only 96.63% the next morning. The whole project cost about $300 in processor time (December 2026). Raw readings and a script for the headline scores are public.
+- **Observed Outcome / Receipts:** Two AI agents ran 19 jobs in 16 hours on IBM's Phoenix. The plain 4-qubit game rose from 98.70% to 99.19%; the best earlier score the author found was 98.30%. With four helper qubits the best was 99.47%. A version with six helper qubits had already reached 99.19% in the first job, before those 19. The same 99.47% layout won only 96.63% the next morning. The whole project cost about $300 in processor time (December 2026). Raw readings and a script for the headline scores are public.
 - **Primary Links:** [receipt 1](https://paulg.info/2026/12/16/magic-square/) · [receipt 2](https://github.com/paul-gauthier/magic-square)
 
 ---
@@ -1490,7 +1490,7 @@ Never change a bar to fit a result.
 <a id="anthropic-fermat-lean-shared-graph"></a>
 ## Fermat's Last Theorem in Lean: One Shared Graph, and "Proved" Is Only a Claim Until a Full Rebuild
 
-*Early tries failed because the agents lost track of the project. A shared graph of statements fixed that. Other agents check that a statement is true before anyone tries to prove it.*
+*Early tries failed because the agents lost track of the project. A shared graph of statements fixed that. Other agents usually check that a statement is true before anyone tries to prove it.*
 
 - **Author / Source:** Tianyi Peng and team (Anthropic) · [https://www.anthropic.com/research/formalizing-fermats-last-theorem](https://www.anthropic.com/research/formalizing-fermats-last-theorem)
 - **Evidence:** `measured` (the method and data are public)
@@ -1507,7 +1507,7 @@ Never change a bar to fit a result.
 ```
 
 - **Verifier / Stop Signal:** The Lean kernel, a second kernel (nanoda, with four small patches by Anthropic), and a tool that compares the final statement with a reference.
-- **Observed Outcome / Receipts:** In 11 days (7 to 17 August 2026), Claude agents produced a complete machine-checked proof of Fermat's Last Theorem: 29,511 theorems, about 13 million lines of Lean and about six billion output tokens. It builds on Mathlib and two earlier Lean projects made by people. By Claude's own review it is not readable as mathematics, and about a fifth of its proof lines are copies. The proof is public and can be checked by anyone with a very large machine. The story of the run comes from Anthropic, which sells the model.
+- **Observed Outcome / Receipts:** In 11 days (7 to 17 August 2026), Claude agents produced a complete machine-checked proof of Fermat's Last Theorem: 29,511 theorems, about 13 million lines of Lean and about six billion output tokens. People sometimes commented on priorities, but wrote no mathematics and no Lean beyond the one-line goal. It builds on Mathlib and two earlier Lean projects made by people. By Claude's own review it is not readable as mathematics, about a fifth of its proof lines are copies, and the famous theorems inside it are proved only in restricted versions. The proof is public and can be checked by anyone with a very large machine. The model was an internal research model, which Anthropic calls roughly comparable to Claude Fable 5.1. The shared graph is Prove2Me, a platform made by Tianyi Peng's own group at Columbia University. The story of the run comes from Anthropic, which sells Claude.
 - **Primary Links:** [receipt 1](https://www.anthropic.com/research/formalizing-fermats-last-theorem) · [receipt 2](https://github.com/anthropics/fermats-last-theorem) · [receipt 3](https://assets.claude.com/9e431dff043da6538d99d6c2d231b670aa3da263.pdf)
 
 ---

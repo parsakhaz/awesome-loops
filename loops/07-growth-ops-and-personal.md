@@ -38,7 +38,7 @@
 - [What Each Check Misses: Ten AI-Coded Films and More Than 100 Logged Mistakes](#m4lkxx-what-each-check-misses-ten-films): Sheets of stills looked clean for three rounds while a mug sat inside the character's body. The maker noticed only by watching the film. Now a script tests every frame, and a person still judges taste.
 - [Two AI Reviewers, a Fresh Grade, and a Pile That Nobody Fixes](#mollick-review-team-and-a-pile-nobody-fixes): Two reviewers with different jobs list what is wrong, the writer answers every point, and new graders judge the result. Grade a second pile twice with nothing fixed, to see how much of the gain is only the grader.
 - [The Judge's Complaint Is the Next Instruction: Slide Edits in Three Rounds at Most](#ace-slides-complaint-is-the-next-instruction): One model edits the deck. A model from another company reads what changed, gives 0 to 5 and says in one sentence what is wrong. That sentence is the next instruction.
-- [Leave Every Doubt Open: A Month of Books, and the Mistakes the Agent Did Not Flag](#mateev-imoto-books-leave-every-doubt-open): The agent finds the receipt for each payment. If it is not sure, it leaves the item open and says why. In one real month its own doubt list held 7 of the 11 wrong categories that were found, so a person must sample the other rows too.
+- [Leave Every Doubt Open: A Month of Books, and the Mistakes the Agent Did Not Flag](#mateev-imoto-books-leave-every-doubt-open): The agent finds the receipt for each payment. If it is not sure, it leaves the item open and says why. In another author's real month, the agent's own doubt list held 7 of the 11 wrong categories that were found, so a person must sample the other rows too.
 
 ---
 
@@ -887,7 +887,7 @@ Full score needs zero violations, both equivalence checks passed, and a win over
 <a id="mateev-imoto-books-leave-every-doubt-open"></a>
 ## Leave Every Doubt Open: A Month of Books, and the Mistakes the Agent Did Not Flag
 
-*The agent finds the receipt for each payment. If it is not sure, it leaves the item open and says why. In one real month its own doubt list held 7 of the 11 wrong categories that were found, so a person must sample the other rows too.*
+*The agent finds the receipt for each payment. If it is not sure, it leaves the item open and says why. In another author's real month, the agent's own doubt list held 7 of the 11 wrong categories that were found, so a person must sample the other rows too.*
 
 - **Author / Source:** Benjamin Mateev (the four stages and the test month); Ken Imoto (one real month, counted) · [https://buttondown.com/benmateev/archive/a-month-of-invoices-in-one-command/](https://buttondown.com/benmateev/archive/a-month-of-invoices-in-one-command/)
 - **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
