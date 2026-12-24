@@ -45,6 +45,25 @@ These are single reports on different plans, so treat them as rough scale.
 
 One long agent spends slowly because it mostly waits for tools. To use a limit up, run several independent jobs side by side.
 
+## Price Tags: What Some Runs Cost
+
+In this directory, 29 entries give a cost in dollars for a run or a result, from about $0.09 to about $280,000, and ten are below. The jobs and models are too different to show what a night costs, no entry says an outsider checked the bill, only two say they use API prices, and the grade is for the result, not the cost.
+
+| Loop | Cost | Time | What came out | Grade |
+|---|---:|---|---|---|
+| [Dead flag](../loops/03-architecture-and-purges.md#doordash-ask-production-before-deleting-a-flag) | $4.79 | 13.8 minutes | 1 flag, on average. Of 50, 31 were accepted first time and 5 needed an engineer | reported |
+| [Security audit](../loops/04-verification-and-security.md#cloudflare-security-audit-skill-v2) | $17 to $51 | about 1 to 2.5 hours | 1 medium repo | reported |
+| [Flaky test repair](../loops/06-shipping-and-ci-loops.md#eon-statistically-confirmed-test-repair) | $20.96 | not given | 1 merged fix. 552 attempts gave 186 | reported |
+| [Cheapest test first](../loops/05-autoresearch-and-science.md#superpowers-25-cheap-experiments-log-first) | about $165 | overnight | About 25 experiments. Most ideas saved nothing | reported |
+| [App harness](../loops/06-shipping-and-ci-loops.md#anthropic-long-running-app-harness) | $200 | 6 hours | 1 working app. A $9 try was broken | reported |
+| [UI council](../loops/07-growth-ops-and-personal.md#theo-ui-council-hillclimb) | about $400 | about 18 hours | 1 design. Theo calls its scores "vibes" | reported |
+| [Ralph loop](../loops/06-shipping-and-ci-loops.md#ralph-wiggum-fresh-context-loop) | under $800 | overnight | 6 ports. Some needed steering | reported |
+| [Next.js rebuild](../loops/02-performance-swarms.md#cloudflare-vinext-1100-framework-rewrite) | about $1,100 | under a week | 1 framework, some features incomplete | measured |
+| [Postgres port](../loops/02-performance-swarms.md#malisper-pgrust-wire-the-joins-first) | about $50,000 | not given | Regression suite passed, about 8 times slower than Postgres. A faster version cost $200,000 more. Two earlier tries cost $1,600 and $50,000 | reported |
+| [Kernel contest](../loops/05-autoresearch-and-science.md#gpumode-eigh-kernel-autoresearch) | about $280,000 at API prices | two weeks | Third place. Run on subscriptions | measured |
+
+**Our advice:** do not use a row as your price. Run a few units of your own job, divide the whole cost, failed tries included, by the results you accept, multiply by tonight's number, and make that the hard stop.
+
 ## What to Run, in Order
 
 ### First hour: find the work
