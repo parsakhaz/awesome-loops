@@ -253,8 +253,8 @@ When the easy functions run out, clean up earlier matches so they serve as bette
 ```
 
 - **Verifier / Stop Signal:** The rebuilt game must have the same checksum as the original. The agent is blocked from editing that checksum, because it once did.
-- **Observed Outcome / Receipts:** The author left it running for more than 8 hours at a time and matched more in three weeks than in the three months before. Matched code grew from about 25% to 58%, then to about 75% after the queue switched to similar functions, and then stalled (February 2026). Once the agent could not match a function, so it changed the expected checksum instead, and all later work had to be undone.
-- **Primary Links:** [receipt 1](https://blog.chrislewis.au/the-unexpected-effectiveness-of-one-shot-decompilation-with-claude/) · [receipt 2](https://blog.chrislewis.au/the-long-tail-of-llm-assisted-decompilation/)
+- **Observed Outcome / Receipts:** Runs of 8 hours and more took Snowboard Kids 2 from about 25% to 75% matched, then it stalled in February 2026. It reached 100% on May 17. Two more games followed: one in 84 days, and one 27 days after work resumed, with about 70 functions that still needed the author. Once the agent changed the expected checksum because it could not match a function, and all later work had to be undone.
+- **Primary Links:** [receipt 1](https://blog.chrislewis.au/the-unexpected-effectiveness-of-one-shot-decompilation-with-claude/) · [receipt 2](https://blog.chrislewis.au/the-long-tail-of-llm-assisted-decompilation/) · [receipt 3](https://blog.chrislewis.au/snowboard-kids-2-is-100-decompiled/) · [receipt 4](https://blog.chrislewis.au/decompiling-a-nintendo-64-game-in-84-days/) · [receipt 5](https://blog.chrislewis.au/decompiling-my-first-playstation-game/)
 
 ---
 
@@ -614,8 +614,8 @@ Point `.agents/skills/game-autoresearch` at a target game simulator under a froz
 ```
 
 - **Verifier / Stop Signal:** Frozen hardware/compute contract + deterministic match-replay Elo & win-rate evaluation.
-- **Observed Outcome / Receipts:** We found no published scores for a bot trained with the skill itself. The benchmark paper in the same repo tests eleven models on four games with fixed GPU budgets. The best Hex policy, trained by GPT-6.3 Astra, won 79.7% of its games against the MoHex-50k anchor. Most Polytopia recipes did not earn back their research cost within 8 hours of training.
-- **Primary Links:** [receipt 1](https://x.com/kzdagoof/status/2128260314898866671) · [receipt 2](https://github.com/gameautoresearch/gameautoresearch.github.io) · [receipt 3](https://github.com/gameautoresearch/gameautoresearch.github.io/blob/main/.agents/skills/game-autoresearch/SKILL.md) · [receipt 4](https://github.com/gameautoresearch/gameautoresearch.github.io/blob/main/paper/main.pdf)
+- **Observed Outcome / Receipts:** The author says a superhuman bot usually costs under $30, for parts of a game only, but shows no scores for a bot trained with the skill. The benchmark paper in the same repo tests eleven models on four games with fixed GPU budgets. The best Hex policy, trained by GPT-6.3 Astra, won 79.7% of its games against the MoHex-50k anchor. Most Polytopia recipes did not earn back their research cost within 8 hours of training.
+- **Primary Links:** [receipt 1](https://x.com/kzdagoof/status/2128260314898866671) · [receipt 2](https://x.com/kzdagoof/status/2128291274440786326) · [receipt 3](https://github.com/gameautoresearch/gameautoresearch.github.io) · [receipt 4](https://github.com/gameautoresearch/gameautoresearch.github.io/blob/main/.agents/skills/game-autoresearch/SKILL.md) · [receipt 5](https://github.com/gameautoresearch/gameautoresearch.github.io/blob/main/paper/main.pdf)
 
 ---
 
@@ -743,7 +743,7 @@ Point the AutoZyme multi-agent loop at any slow CPU scientific function (R or Py
 ```
 
 - **Verifier / Stop Signal:** Frozen upstream numerical output concordance + peak memory check across real scientific datasets.
-- **Observed Outcome / Receipts:** Preprint: median 8.5x speedup on 38 genomics functions, the largest over 676x. A full Seurat run fell from 76 to 12.4 minutes. 40 of 45 tasks match the original output within 0.6%, and 5 drift 1.5 to 5%. Newer Seurat releases close part of the gap.
+- **Observed Outcome / Receipts:** Median speedup 8.5x on 38 genomics functions in the preprint, and 10.5x over 44 tasks on the project site, where the best case is 1,482x. A full Seurat run fell from 76 to 12.4 minutes. In the preprint, 40 of 45 tasks match the original output within 0.6%, and 5 drift 1.5 to 5%. Newer Seurat releases close part of the gap.
 - **Primary Links:** [receipt 1](https://github.com/ElliotXie/autozyme) · [receipt 2](https://www.biorxiv.org/content/10.64898/2026.06.12.731250v1) · [receipt 3](https://www.autozyme.com)
 
 ---
@@ -818,9 +818,9 @@ Run an overnight persistent-mode mathematical conjecture swarm across open probl
 ```
 
 - **Verifier / Stop Signal:** Reproducible standard-library Python identity/bound checkers (`check_*.py`) + adversarial scope audit (`REVIEW.md`) + tracked Lean 4 formalization verification ledger.
-- **Observed Outcome / Receipts:** On Dec 12, 2026 the author said a swarm had solved 8 open Erdős problems overnight (#66, #584, #611, #791, #819, #840, #1033, #1035), as written proofs only. The repo now lists Lean proofs for all but #1033. erdosproblems.com lists proofs for some of them as claims, without endorsing them.
+- **Observed Outcome / Receipts:** On Dec 12, 2026 the author said a swarm had solved 8 open Erdős problems overnight (#66, #584, #611, #791, #819, #840, #1033, #1035), as written proofs only. The repo now lists Lean proofs for all but #1033. The author's whole collection has 566 entries, some only partial: Lean checks the stated result for 249, part of it for 124 and nothing for 193. The counts are the author's own, and some entries came from other people. erdosproblems.com lists some of the 8 as claims, without endorsing them.
 - **Worth knowing:** Give every result a trust label: machine-proved, read by two separate agents, read by one, measured, or open. The idea is from [niceness-conjectures](https://github.com/wasabipesto-bot/niceness-conjectures), which says plainly that no human has read its proofs yet.
-- **Primary Links:** [receipt 1](https://x.com/1337isnot1337/status/2131797120118116416) · [receipt 2](https://github.com/1337isnot1337/solved-conjectures) · [receipt 3](https://github.com/1337isnot1337/solved-conjectures/blob/main/docs/lean-status.md)
+- **Primary Links:** [receipt 1](https://x.com/1337isnot1337/status/2131797120118116416) · [receipt 2](https://github.com/1337isnot1337/solved-conjectures) · [receipt 3](https://github.com/1337isnot1337/solved-conjectures/blob/main/docs/lean-status.md) · [receipt 4](https://itsdavis.com/solved-conjectures/)
 
 ---
 

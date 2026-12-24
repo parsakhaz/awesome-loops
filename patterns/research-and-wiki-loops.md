@@ -92,13 +92,14 @@ Restore what it can prove, with the link.
 
 **What this does not show.** All four auditors were the same model with the same instructions, so they can share a blind spot. High agreement means the instructions are clear. It does not prove the answers are right.
 
-**The blind spot was real, and we published it before we found it.** Auditors often wrote "no source" when they had only failed to find one. A fresh defender took 66 of the claims we had cut, starting with the likeliest mistakes:
+**The blind spot was real, and we published it before we found it.** Auditors often wrote "no source" when they had only failed to find one. Two fresh defenders tested 154 of the claims we had cut:
 
-- **40 had a source after all:** 22 in full and 18 in part. They are back, with links.
-- **24 cuts were right.** Two could not be checked.
-- **Where the proof was:** a later post or interview, a README, a settings file, a pull request, or the captions of a video. The auditors had mostly read only the linked page.
+- **77 had a source after all:** 38 in full and 39 in part. Those that change an entry are back, with links.
+- **73 cuts were right.** Four could not be checked.
+- **Where the proof was:** the author's own replies under the linked post, a picture in that post, a later post or talk, a README, a settings file, a pull request, or the captions of a video. The auditors had mostly read only the linked page.
+- **The worst kind:** "no result is published". In eight entries the author had shown one, once in a picture inside the very post we linked.
 
-This is not the error rate of all our cuts, because the defender began with the doubtful ones. But an audit without a defender swaps one kind of error for another: false claims go out, and true ones go with them.
+This is not the error rate of all our cuts. The first defender began with the doubtful ones and found 40 of 66 wrong. The second found 37 of 88. But an audit without a defender swaps one kind of error for another: false claims go out, and true ones go with them.
 
 ## Loop 2: The research swarm with a hostile checker
 

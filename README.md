@@ -32,13 +32,23 @@ Every loop lives in [`catalog.json`](catalog.json), renders into categorized Mar
 
 ## Start Here: 5 Loops Worth Trying First
 
-New to the directory? These five are easy to understand and useful on most codebases. The first four are methods with no published result yet. The fifth has a reported run behind it.
+New to the directory? These five are easy to understand and useful on most codebases. The first and the fifth have a run their author reports. The other three are methods with no published result yet.
 
 1. [**Implicit State Machines & Concurrency Audit**](loops/03-architecture-and-purges.md#expanded-state-machine-audit-fix): Map hidden boolean soup into explicit transition tables before touching code, then kill entire bug classes at once.
 2. [**Anomaly `tear` Deterministic Simulation Bug-Hunt**](loops/04-verification-and-security.md#anomalyco-tear-deterministic-simulation): Drive real production modules through thousands of action orders, then replay any failure exactly from a token.
 3. [**PR-Comment Lintmaxxing**](loops/04-verification-and-security.md#blacklight-lintmaxxing-pr-comments-to-lints): Mine your PR review history and compile the mistakes reviewers keep catching into permanent AST and CI lint rules.
 4. [**Weekly Codebase Gardener & Loud Rules**](loops/03-architecture-and-purges.md#paarangat-weekly-codebase-gardener): Patrol only newly merged PRs for dead code and repeated AI mistakes, fix approved weeds, and turn every fix into a rule, preferably one that fails loudly.
 5. [**The Crossfall Loop / 1000× Game Gauntlet**](loops/01-delusional-mega-prompts.md#crossfall-faithful-game-recreation-loop): Combine gameplay footage study, physical/DSP audio oracles, and a blind visual judge to turn rough prototypes into polished games.
+
+**Want proof first?** These five are graded `measured`, and their numbers include what went wrong.
+
+| Loop | What it did | What to watch |
+|---|---|---|
+| [**Thanos Snap Test Purge**](loops/03-architecture-and-purges.md#theo-thanos-snap-test-purge) | Run twice on T3 Code and merged twice. Summed test time fell 59%, then local time fell 46% | Reviews put back 87 tests that were the only guard for something |
+| [**Plant Bugs First**](loops/04-verification-and-security.md#ox-sqlite-qa-plant-bugs-first-hunter) | 5.9 million matching results found no bug. Then 129 planted bugs showed where the tests were blind | 16 planted bugs still got through |
+| [**Turn Old Mistakes Into a Test, Then Delete Text**](loops/03-architecture-and-purges.md#t3code-mistakes-become-a-test-then-cut-text) | On 85 cases from real mistakes, right answers went from 66 to 84, with 63% less tool text | Users found a bug the test missed |
+| [**Karpathy's Autoresearch**](loops/05-autoresearch-and-science.md#karpathy-autoresearch-loop) | About 700 tries in 2 days, about 20 kept, training 11% faster | It needs one exact score that you trust |
+| [**One Label In, One Merge Request Out**](loops/06-shipping-and-ci-loops.md#liberec-issue-to-merge-honest-ledger) | 91 agent requests, 81 merged, 55 with no human commit | At least 6 merged ones had defects. The monitoring switched itself off after 21 days and nobody noticed |
 
 ---
 

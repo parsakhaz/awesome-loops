@@ -436,7 +436,7 @@ Run an autonomous quant strategy research loop against locked historical perpetu
 - Every iteration: propose a concrete market-microstructure hypothesis → run walk-forward backtest → evaluate composite Sharpe / drawdown / log-wealth score → keep only improvements that survive out-of-sample checks, git-revert regressions, log every hypothesis in `results.tsv`.
 ```
 
-- **Verifier / Stop Signal:** A fixed backtest on one 9-month period with fees and slippage. A change stays only if the score rises.
+- **Verifier / Stop Signal:** A fixed backtest on one 9-month period with fees and slippage. A change stays only if the score rises. A held-out period was tested once, after the loop.
 - **Observed Outcome / Receipts:** 103 logged backtests took the score from 2.7 to 20.6. Do not trust it: because of an open bug, the backtester does not book the profit or loss when a trade flips, and a user's own version lost money on 7 years of 4-hour prices (Sharpe -1.44).
 - **Primary Links:** [receipt 1](https://github.com/Nunchi-trade/auto-researchtrading) · [receipt 2](https://github.com/Nunchi-trade/auto-researchtrading/blob/main/results.tsv) · [receipt 3](https://github.com/Nunchi-trade/auto-researchtrading/issues/7) · [receipt 4](https://github.com/Nunchi-trade/auto-researchtrading/issues/2) · [receipt 5](https://github.com/Nunchi-trade/auto-researchtrading/blob/main/POST_ADVERSARIAL.md)
 

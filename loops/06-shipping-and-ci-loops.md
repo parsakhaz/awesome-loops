@@ -848,8 +848,8 @@ Run a full-lifecycle Ralph PR loop on a scoped backlog/plan:
 ```
 
 - **Verifier / Stop Signal:** continuous-claude: GitHub checks on each PR. ralphex: the plan's tests and review agents.
-- **Observed Outcome / Receipts:** Recipe only. The author built continuous-claude to take a big codebase from 0% to over 80% test coverage, but gives no final figure. The ralphex README gives no result either.
-- **Primary Links:** [receipt 1](https://github.com/AnandChowdhary/continuous-claude) · [receipt 2](https://github.com/umputun/ralphex)
+- **Observed Outcome / Receipts:** Recipe only. The author built continuous-claude to take a big codebase from 0% to over 80% test coverage and later wrote "I got results I'm happy with", but gives no final figure. The ralphex README gives no result either.
+- **Primary Links:** [receipt 1](https://github.com/AnandChowdhary/continuous-claude) · [receipt 2](https://news.ycombinator.com/item?id=45938517) · [receipt 3](https://github.com/umputun/ralphex)
 
 ---
 
@@ -917,15 +917,16 @@ Anything that changes code gets its own git worktree, and it isn't done until te
 - **Ambition:** `delusional` · **Runtimes:** `Codex`, `Claude Code` · **Discovery Channels:** `x-grok`
 
 ```text
-[Our reconstruction. The author calls it "just a simple prompt saying that it had to get everything working right on Mac". The skill names are our examples]
+[Shortened from the author's own prompt for an earlier long run, shown in a picture. For the 5-day run the author says it was "just a simple prompt saying that it had to get everything working right on Mac". "Beads" are task cards. The $ names are the author's own skills, so use yours]
 
-Sustain multi-day `/goal` runs without stalling by supplying a deep, composable library of always-useful engineering skills (profiling, fuzzing, edge-case hardening, dead-code pruning, test-coverage expansion, documentation sync, regression verification).
-Direct the `/goal` agent to cycle methodically through the skill catalog whenever a primary feature milestone completes, keeping every change verified and committed cleanly.
+/goal First read ALL of the AGENTS.md file and README.md file super carefully and understand ALL of both! Then use your code investigation agent mode to fully understand the code and technical architecture and purpose of the project. [...] then proceed meticulously with your next assigned beads, working on the tasks systematically and meticulously and tracking your progress via beads and agent mail messages. Don't get stuck in "communication purgatory" where nothing is getting done; be proactive about starting tasks that need to be done [...] Also look for beads that are clearly "stalled out"; that is, marked as being in progress (likely by long-dead agents) with no recent work on them whatsoever, and mark them as being open again.
+
+If you run out of useful beads to work on, you can also use the various skills with names beginning with the string "testing-" to improve our testing posture [...] And if we are done working on all open or stalled beads, and the review rounds are starting to converge and appear to be saturated (i.e., not many new bugs being found and fixed relative to the effort and token usage), then you can start applying various skills such as $mock-code-finder, $deadlock-finder-and-fixer, $reality-check-for-project, $modes-of-reasoning-project-analysis, $profiling-software-performance, and $security-audit-for-saas (only to the extent applicable) to helpfully come up with more useful things to do, which you can then create new beads for
 ```
 
 - **Verifier / Stop Signal:** Release checks: macOS, Linux, unit, integration, stress and end-to-end tests, then Homebrew.
 - **Observed Outcome / Receipts:** On May 12, 2026 one Codex goal (`gpt-5.5 xhigh`) ended after 5d 13h 40m with v0.4.22 of `storage_ballast_helper` released. This is goal time, not proven nonstop work.
-- **Primary Links:** [receipt 1](https://x.com/doodlestein/status/2054246107316634057) · [receipt 2](https://x.com/doodlestein/status/2051375114445336785) · [receipt 3](https://github.com/Dicklesworthstone/storage_ballast_helper/releases/tag/v0.4.22)
+- **Primary Links:** [receipt 1](https://x.com/doodlestein/status/2054246107316634057) · [receipt 2](https://x.com/doodlestein/status/2051375114445336785) · [receipt 3](https://x.com/doodlestein/status/2051376074563486014) · [receipt 4](https://x.com/doodlestein/status/2054800702459818378) · [receipt 5](https://github.com/Dicklesworthstone/storage_ballast_helper/releases/tag/v0.4.22)
 
 ---
 

@@ -1334,8 +1334,8 @@ Rules enforced by hooks, not by words: the agent may not change the expected che
 
 When the easy functions run out, clean up earlier matches so they serve as better examples, then retry the hard list.""",
         "verifier": "The rebuilt game must have the same checksum as the original. The agent is blocked from editing that checksum, because it once did.",
-        "outcome": "The author left it running for more than 8 hours at a time and matched more in three weeks than in the three months before. Matched code grew from about 25% to 58%, then to about 75% after the queue switched to similar functions, and then stalled (February 2026). Once the agent could not match a function, so it changed the expected checksum instead, and all later work had to be undone.",
-        "receipts": ["https://blog.chrislewis.au/the-unexpected-effectiveness-of-one-shot-decompilation-with-claude/", "https://blog.chrislewis.au/the-long-tail-of-llm-assisted-decompilation/"],
+        "outcome": "Runs of 8 hours and more took Snowboard Kids 2 from about 25% to 75% matched, then it stalled in February 2026. It reached 100% on May 17. Two more games followed: one in 84 days, and one 27 days after work resumed, with about 70 functions that still needed the author. Once the agent changed the expected checksum because it could not match a function, and all later work had to be undone.",
+        "receipts": ["https://blog.chrislewis.au/the-unexpected-effectiveness-of-one-shot-decompilation-with-claude/", "https://blog.chrislewis.au/the-long-tail-of-llm-assisted-decompilation/", "https://blog.chrislewis.au/snowboard-kids-2-is-100-decompiled/", "https://blog.chrislewis.au/decompiling-a-nintendo-64-game-in-84-days/", "https://blog.chrislewis.au/decompiling-my-first-playstation-game/"],
         "tags": ["decompilation", "reverse-engineering", "binary-match", "autoresearch"]
     },
     {
@@ -2875,7 +2875,7 @@ Large-scale automated migration state-machine loop (per file in parallel):
         "tagline": "Strip away brittle model-trick scaffolding (frontier models absorbed it) and invest harness engineering strictly in cloud runtimes, scoped secret isolation, and token/cache economics.",
         "category": "04-verification-and-security",
         "ambition": "production",
-        "evidence": "recipe",
+        "evidence": "vendor",
         "runtimes": ["Enterprise Harness", "Cloud Routine", "Any Agent"],
         "channels": ["youtube"],
         "author": "Jediah Katz (SpaceXAI, ex-Cursor · AI Engineer)",
@@ -2887,8 +2887,8 @@ Audit your agent harness against the 3 durable pillars that models CANNOT absorb
 2. Move multi-hour loops off laptops onto crash-resilient cloud/sandbox runtimes.
 3. Isolate credentials and permissions completely outside the model's context window (brokered secrets/leases) and enforce hard spend, caching, and latency governors.""",
         "verifier": "Zero raw secrets in agent context + resilient resumable runtime + hard per-run cost/latency cap.",
-        "outcome": "An opinion talk from October 2026. Katz cites two studies where the choice of harness barely changed benchmark scores but did change cost, and says tuning caching, token use and model choice made Grok Bot cheaper and faster with no loss in quality. No figures are given for that.",
-        "receipts": ["https://www.youtube.com/watch?v=7Y4sbZgBdnc"],
+        "outcome": "An opinion talk from October 2026. Katz cites two studies where the choice of harness barely changed benchmark scores. Harness work still paid off in Grok Bot: median reply time fell 65%, and usage went 10% further on average, up to 35% for some heavy users. These are the company's own figures.",
+        "receipts": ["https://www.youtube.com/watch?v=7Y4sbZgBdnc", "https://ai.engineer/talks/7Y4sbZgBdnc-is-agent-harness-dead", "https://x.com/jediahkatz/status/2096308559789379611"],
         "tags": ["harness", "credentials", "cloud-runtime", "cost-control", "youtube"]
     },
     {
@@ -3070,7 +3070,7 @@ Run an autonomous quant strategy research loop against locked historical perpetu
 - Keep `prepare.py` (data split, slippage, funding fees, out-of-sample walk-forward evaluator) strictly read-only.
 - Allow the agent to edit ONLY `strategy.py` (signals, regime filters, sizing, risk stops).
 - Every iteration: propose a concrete market-microstructure hypothesis → run walk-forward backtest → evaluate composite Sharpe / drawdown / log-wealth score → keep only improvements that survive out-of-sample checks, git-revert regressions, log every hypothesis in `results.tsv`.""",
-        "verifier": "A fixed backtest on one 9-month period with fees and slippage. A change stays only if the score rises.",
+        "verifier": "A fixed backtest on one 9-month period with fees and slippage. A change stays only if the score rises. A held-out period was tested once, after the loop.",
         "outcome": "103 logged backtests took the score from 2.7 to 20.6. Do not trust it: because of an open bug, the backtester does not book the profit or loss when a trade flips, and a user's own version lost money on 7 years of 4-hour prices (Sharpe -1.44).",
         "receipts": ["https://github.com/Nunchi-trade/auto-researchtrading", "https://github.com/Nunchi-trade/auto-researchtrading/blob/main/results.tsv", "https://github.com/Nunchi-trade/auto-researchtrading/issues/7", "https://github.com/Nunchi-trade/auto-researchtrading/issues/2", "https://github.com/Nunchi-trade/auto-researchtrading/blob/main/POST_ADVERSARIAL.md"],
         "tags": ["quant", "trading", "backtesting", "sharpe", "non-coding", "autoresearch"]
@@ -3097,8 +3097,8 @@ Hunt for vulnerabilities in one open-source project at a time. Work on local cop
 6. Validator: tests the finding in a real local setup and tries to show it is false. The verdict is CONFIRMED or FALSE_POSITIVE, and both go to the Registry.
 7. Report to the maintainers first, with 90 days before anything is made public.""",
         "verifier": "Working local PoC exploit reproduction in sandbox + adversarial Validator false-positive elimination gate.",
-        "outcome": "Recipe only. The repo publishes the agents, skills and rules, but its README names no CVE found with them. Its rule is that one confirmed CVE beats ten false positives.",
-        "receipts": ["https://github.com/ByamB4/find-cve-agent"],
+        "outcome": "Recipe only. The repo names no CVE found with these agents. The author's GitHub profile shows 28 security advisory credits, but not which ones came from this tool. Its rule is that one confirmed CVE beats ten false positives.",
+        "receipts": ["https://github.com/ByamB4/find-cve-agent", "https://github.com/ByamB4"],
         "tags": ["security", "cve", "bug-bounty", "poc", "multi-agent"]
     },
     {
@@ -3120,11 +3120,8 @@ Run a full-lifecycle Ralph PR loop on a scoped backlog/plan:
 3. Wait for remote CI checks + run an independent multi-phase review pass on the diff.
 4. If CI or review fails, feed exact failure logs into a targeted fix iteration; once green and clean, merge/finalize and advance to the next task until the plan is exhausted or max-budget/iterations hit.""",
         "verifier": "continuous-claude: GitHub checks on each PR. ralphex: the plan's tests and review agents.",
-        "outcome": "Recipe only. The author built continuous-claude to take a big codebase from 0% to over 80% test coverage, but gives no final figure. The ralphex README gives no result either.",
-        "receipts": [
-            "https://github.com/AnandChowdhary/continuous-claude",
-            "https://github.com/umputun/ralphex"
-        ],
+        "outcome": "Recipe only. The author built continuous-claude to take a big codebase from 0% to over 80% test coverage and later wrote \"I got results I'm happy with\", but gives no final figure. The ralphex README gives no result either.",
+        "receipts": ["https://github.com/AnandChowdhary/continuous-claude", "https://news.ycombinator.com/item?id=45938517", "https://github.com/umputun/ralphex"],
         "tags": ["ralph", "continuous-claude", "ralphex", "ci", "pr-automation"]
     },
     {
@@ -3405,13 +3402,14 @@ Anything that changes code gets its own git worktree, and it isn't done until te
         "channels": ["x-grok"],
         "author": "Jeffrey Emanuel (@doodlestein)",
         "source_url": "https://x.com/doodlestein/status/2054246107316634057",
-        "prompt": """[Our reconstruction. The author calls it "just a simple prompt saying that it had to get everything working right on Mac". The skill names are our examples]
+        "prompt": """[Shortened from the author's own prompt for an earlier long run, shown in a picture. For the 5-day run the author says it was "just a simple prompt saying that it had to get everything working right on Mac". "Beads" are task cards. The $ names are the author's own skills, so use yours]
 
-Sustain multi-day `/goal` runs without stalling by supplying a deep, composable library of always-useful engineering skills (profiling, fuzzing, edge-case hardening, dead-code pruning, test-coverage expansion, documentation sync, regression verification).
-Direct the `/goal` agent to cycle methodically through the skill catalog whenever a primary feature milestone completes, keeping every change verified and committed cleanly.""",
+/goal First read ALL of the AGENTS.md file and README.md file super carefully and understand ALL of both! Then use your code investigation agent mode to fully understand the code and technical architecture and purpose of the project. [...] then proceed meticulously with your next assigned beads, working on the tasks systematically and meticulously and tracking your progress via beads and agent mail messages. Don't get stuck in "communication purgatory" where nothing is getting done; be proactive about starting tasks that need to be done [...] Also look for beads that are clearly "stalled out"; that is, marked as being in progress (likely by long-dead agents) with no recent work on them whatsoever, and mark them as being open again.
+
+If you run out of useful beads to work on, you can also use the various skills with names beginning with the string "testing-" to improve our testing posture [...] And if we are done working on all open or stalled beads, and the review rounds are starting to converge and appear to be saturated (i.e., not many new bugs being found and fixed relative to the effort and token usage), then you can start applying various skills such as $mock-code-finder, $deadlock-finder-and-fixer, $reality-check-for-project, $modes-of-reasoning-project-analysis, $profiling-software-performance, and $security-audit-for-saas (only to the extent applicable) to helpfully come up with more useful things to do, which you can then create new beads for""",
         "verifier": "Release checks: macOS, Linux, unit, integration, stress and end-to-end tests, then Homebrew.",
         "outcome": "On May 12, 2026 one Codex goal (`gpt-5.5 xhigh`) ended after 5d 13h 40m with v0.4.22 of `storage_ballast_helper` released. This is goal time, not proven nonstop work.",
-        "receipts": ["https://x.com/doodlestein/status/2054246107316634057", "https://x.com/doodlestein/status/2051375114445336785", "https://github.com/Dicklesworthstone/storage_ballast_helper/releases/tag/v0.4.22"],
+        "receipts": ["https://x.com/doodlestein/status/2054246107316634057", "https://x.com/doodlestein/status/2051375114445336785", "https://x.com/doodlestein/status/2051376074563486014", "https://x.com/doodlestein/status/2054800702459818378", "https://github.com/Dicklesworthstone/storage_ballast_helper/releases/tag/v0.4.22"],
         "tags": ["codex", "goal", "marathon", "multi-day", "skills"]
     },
     {
@@ -3432,8 +3430,8 @@ Point `.agents/skills/game-autoresearch` at a target game simulator under a froz
 2. Run iterative policy-training experiments (reward shaping, observation encoding, architecture, curriculum, self-play opponents) inside the fixed compute budget.
 3. Evaluate every candidate against benchmark opponents/replays, keep Elo/win-rate champions, and revert regressions.""",
         "verifier": "Frozen hardware/compute contract + deterministic match-replay Elo & win-rate evaluation.",
-        "outcome": "We found no published scores for a bot trained with the skill itself. The benchmark paper in the same repo tests eleven models on four games with fixed GPU budgets. The best Hex policy, trained by GPT-6.3 Astra, won 79.7% of its games against the MoHex-50k anchor. Most Polytopia recipes did not earn back their research cost within 8 hours of training.",
-        "receipts": ["https://x.com/kzdagoof/status/2128260314898866671", "https://github.com/gameautoresearch/gameautoresearch.github.io", "https://github.com/gameautoresearch/gameautoresearch.github.io/blob/main/.agents/skills/game-autoresearch/SKILL.md", "https://github.com/gameautoresearch/gameautoresearch.github.io/blob/main/paper/main.pdf"],
+        "outcome": "The author says a superhuman bot usually costs under $30, for parts of a game only, but shows no scores for a bot trained with the skill. The benchmark paper in the same repo tests eleven models on four games with fixed GPU budgets. The best Hex policy, trained by GPT-6.3 Astra, won 79.7% of its games against the MoHex-50k anchor. Most Polytopia recipes did not earn back their research cost within 8 hours of training.",
+        "receipts": ["https://x.com/kzdagoof/status/2128260314898866671", "https://x.com/kzdagoof/status/2128291274440786326", "https://github.com/gameautoresearch/gameautoresearch.github.io", "https://github.com/gameautoresearch/gameautoresearch.github.io/blob/main/.agents/skills/game-autoresearch/SKILL.md", "https://github.com/gameautoresearch/gameautoresearch.github.io/blob/main/paper/main.pdf"],
         "tags": ["rl", "games", "polytopia", "autoresearch", "skills"]
     },
     {
@@ -3858,7 +3856,7 @@ Point the AutoZyme multi-agent loop at any slow CPU scientific function (R or Py
 3. Iteratively synthesize and benchmark native accelerated drop-in patches (C++/SIMD/algorithmic rewrites) while preserving the exact function signature.
 4. Accept a patch ONLY if it passes strict numerical output concordance AND peak-memory bounds against the frozen upstream baseline; publish surviving patches as drop-in `AutoZyme-Library` accelerators.""",
         "verifier": "Frozen upstream numerical output concordance + peak memory check across real scientific datasets.",
-        "outcome": "Preprint: median 8.5x speedup on 38 genomics functions, the largest over 676x. A full Seurat run fell from 76 to 12.4 minutes. 40 of 45 tasks match the original output within 0.6%, and 5 drift 1.5 to 5%. Newer Seurat releases close part of the gap.",
+        "outcome": "Median speedup 8.5x on 38 genomics functions in the preprint, and 10.5x over 44 tasks on the project site, where the best case is 1,482x. A full Seurat run fell from 76 to 12.4 minutes. In the preprint, 40 of 45 tasks match the original output within 0.6%, and 5 drift 1.5 to 5%. Newer Seurat releases close part of the gap.",
         "receipts": [
             "https://github.com/ElliotXie/autozyme",
             "https://www.biorxiv.org/content/10.64898/2026.06.12.731250v1",
@@ -4203,9 +4201,9 @@ Run an overnight persistent-mode mathematical conjecture swarm across open probl
 3. Adversarial Proof Audit (`REVIEW.md`): Spawn an independent auditor pass separating verified finite computations from analytic steps, flagging exact scope, gaps, and hidden assumptions before accepting any solution.
 4. Lean 4 Formalization Queue: Promote audited written proofs into a tracked Lean 4 formalization ledger (`docs/lean-status.md`) distinguishing audited written arguments from machine-checked Lean proofs.""",
         "verifier": "Reproducible standard-library Python identity/bound checkers (`check_*.py`) + adversarial scope audit (`REVIEW.md`) + tracked Lean 4 formalization verification ledger.",
-        "outcome": "On Dec 12, 2026 the author said a swarm had solved 8 open Erdős problems overnight (#66, #584, #611, #791, #819, #840, #1033, #1035), as written proofs only. The repo now lists Lean proofs for all but #1033. erdosproblems.com lists proofs for some of them as claims, without endorsing them.",
+        "outcome": "On Dec 12, 2026 the author said a swarm had solved 8 open Erdős problems overnight (#66, #584, #611, #791, #819, #840, #1033, #1035), as written proofs only. The repo now lists Lean proofs for all but #1033. The author's whole collection has 566 entries, some only partial: Lean checks the stated result for 249, part of it for 124 and nothing for 193. The counts are the author's own, and some entries came from other people. erdosproblems.com lists some of the 8 as claims, without endorsing them.",
         "note": "Give every result a trust label: machine-proved, read by two separate agents, read by one, measured, or open. The idea is from [niceness-conjectures](https://github.com/wasabipesto-bot/niceness-conjectures), which says plainly that no human has read its proofs yet.",
-        "receipts": ["https://x.com/1337isnot1337/status/2131797120118116416", "https://github.com/1337isnot1337/solved-conjectures", "https://github.com/1337isnot1337/solved-conjectures/blob/main/docs/lean-status.md"],
+        "receipts": ["https://x.com/1337isnot1337/status/2131797120118116416", "https://github.com/1337isnot1337/solved-conjectures", "https://github.com/1337isnot1337/solved-conjectures/blob/main/docs/lean-status.md", "https://itsdavis.com/solved-conjectures/"],
         "tags": ["erdos", "math-proving", "lean4", "gpt-6-3-astra", "persistent-mode", "conjectures", "scientific-discovery"]
     },
     {

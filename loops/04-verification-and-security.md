@@ -500,7 +500,7 @@ Before claiming tests pass, lint is clean, a bug is fixed, or a PR is ready:
 *Strip away brittle model-trick scaffolding (frontier models absorbed it) and invest harness engineering strictly in cloud runtimes, scoped secret isolation, and token/cache economics.*
 
 - **Author / Source:** Jediah Katz (SpaceXAI, ex-Cursor · AI Engineer) · [https://www.youtube.com/watch?v=7Y4sbZgBdnc](https://www.youtube.com/watch?v=7Y4sbZgBdnc)
-- **Evidence:** `recipe` (a real public prompt or method with no published result)
+- **Evidence:** `vendor` (the only evidence comes from someone selling the product)
 - **Ambition:** `production` · **Runtimes:** `Enterprise Harness`, `Cloud Routine`, `Any Agent` · **Discovery Channels:** `youtube`
 
 ```text
@@ -513,8 +513,8 @@ Audit your agent harness against the 3 durable pillars that models CANNOT absorb
 ```
 
 - **Verifier / Stop Signal:** Zero raw secrets in agent context + resilient resumable runtime + hard per-run cost/latency cap.
-- **Observed Outcome / Receipts:** An opinion talk from October 2026. Katz cites two studies where the choice of harness barely changed benchmark scores but did change cost, and says tuning caching, token use and model choice made Grok Bot cheaper and faster with no loss in quality. No figures are given for that.
-- **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=7Y4sbZgBdnc)
+- **Observed Outcome / Receipts:** An opinion talk from October 2026. Katz cites two studies where the choice of harness barely changed benchmark scores. Harness work still paid off in Grok Bot: median reply time fell 65%, and usage went 10% further on average, up to 35% for some heavy users. These are the company's own figures.
+- **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=7Y4sbZgBdnc) · [receipt 2](https://ai.engineer/talks/7Y4sbZgBdnc-is-agent-harness-dead) · [receipt 3](https://x.com/jediahkatz/status/2096308559789379611)
 
 ---
 
@@ -541,8 +541,8 @@ Hunt for vulnerabilities in one open-source project at a time. Work on local cop
 ```
 
 - **Verifier / Stop Signal:** Working local PoC exploit reproduction in sandbox + adversarial Validator false-positive elimination gate.
-- **Observed Outcome / Receipts:** Recipe only. The repo publishes the agents, skills and rules, but its README names no CVE found with them. Its rule is that one confirmed CVE beats ten false positives.
-- **Primary Links:** [receipt 1](https://github.com/ByamB4/find-cve-agent)
+- **Observed Outcome / Receipts:** Recipe only. The repo names no CVE found with these agents. The author's GitHub profile shows 28 security advisory credits, but not which ones came from this tool. Its rule is that one confirmed CVE beats ten false positives.
+- **Primary Links:** [receipt 1](https://github.com/ByamB4/find-cve-agent) · [receipt 2](https://github.com/ByamB4)
 
 ---
 
