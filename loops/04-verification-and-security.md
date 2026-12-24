@@ -2,7 +2,7 @@
 
 > Adversarial review loops, formal TLA+ golden-path locks, 24/7 security scanners, autonomous red-teaming, and stabilitymaxxing.
 
-**48 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**49 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -54,6 +54,7 @@
 - [Could the AI Reviewer Let Some Changes Skip a Person? 81 Old Reviews Said No](#amazon-network-ai-reviewer-failed-the-old-reviews): Before an AI reviewer may replace a person, write down the pass mark and test it on old reviews whose result you know. Amazon's network team did this, and kept both human reviewers.
 - [Take Back Only the Fix, and the Test Must Fail: A Bug Hunt Through All of SDL](#vittorio-romeo-sdl-take-back-the-fix-test-must-fail): Every bug gets one small commit and one test. The test has to fail without the fix, a second agent tries to refute it, and whatever could not be proven goes on its own list.
 - [Do Not Show the Judge the Plan: A Video Loop That Passed Its Own Failures](#riken-video-judge-sees-frames-only): A judge that also read the agent's log passed 22 of 31 clips that were wrong. Show it only the frames and the one thing to check, and the same loop starts to repair them.
+- [The Score Rewarded the Wrong Thing: Keep the Question Fixed While the Agent Works on the Answer](#jordan-golden-library-score-rewarded-drift): Lean checks a proof, not what the statement means. So the statement is locked once its proof has started, other agents test its meaning, and proofs are counted apart from meaning.
 
 ---
 
@@ -1341,5 +1342,40 @@ Stop when every candidate is fixed, refuted or on the NOT PROVEN list.
 - **Observed Outcome / Receipts:** 31 clips known to be wrong, up to four rounds each. When the judge (Qwen3-VL-8B) also read the agent's log, it passed 22 at first look and only 8 runs ended on a right clip. With frames only, 2 passed and 27 ended right. A bigger judge (32B) went from 21 to 28. The test was built for this: each first clip was made from a different prompt than its log said. Making the clips again with no judge did as well (28 of 30 right), because every start was bad.
 - **Worth knowing:** The judge earns its place when some clips are good. On 143 clips (76 good, 67 bad), the small judge with frames only sent back 47 bad and 6 good ones. With plan and status in view: 15 bad, 1 good. Telling it to ignore the log helped only in part. Not every model has the problem. The full log hardly moved GPT-5.4-mini and GPT-5.5, but one lone line, "all events present: true", raised GPT-5.4-mini's wrong passes from 13% to 39%. Claude Opus 5 passed hardly more bad clips, but a log that named another action made it accept fewer good ones (75%, before 88%). For the 32B judge the gain came from 3 of 12 prompts. One video model, and the three people work in the authors' lab. The paper promises the clips and the code, so nobody outside can check them yet. Version 2, December 22, 2026.
 - **Primary Links:** [receipt 1](https://arxiv.org/abs/2609.28564) · [receipt 2](https://arxiv.org/html/2609.28564v2)
+
+---
+
+<a id="jordan-golden-library-score-rewarded-drift"></a>
+## The Score Rewarded the Wrong Thing: Keep the Question Fixed While the Agent Works on the Answer
+
+*Lean checks a proof, not what the statement means. So the statement is locked once its proof has started, other agents test its meaning, and proofs are counted apart from meaning.*
+
+- **Author / Source:** David Jordan, Shayne Longpre and team (guest post for Anthropic) · [https://www.anthropic.com/research/tools-for-a-golden-library](https://www.anthropic.com/research/tools-for-a-golden-library)
+- **Evidence:** `vendor` (the only evidence comes from someone selling the product)
+- **Ambition:** `frontier` · **Runtimes:** `Claude`, `Lean 4` · **Discovery Channels:** `anthropic`
+
+```text
+[Our summary of the post. The words in quotes are David Jordan's. The project's own agent files are on GitHub, and we have not read them. Ours: the last sentence of steps 1, 7, 8 and 9]
+
+FOUR JOBS, NEVER THE SAME AGENT
+1. A person picks the results to cover and sets the standard. Write down by name what the agents must not try, and set a limit for time and money.
+2. The cataloguer reads the sources and writes the tests. "It never sees an authored definition in Lean." It keeps some tests back from the author.
+3. The author writes each definition and statement from the source, and then the proof. Once work on a proof begins, its statement and definitions are locked.
+4. The referee compares each statement with the source, runs the tests, also the ones kept back, and plants deliberate errors to test the tests. It "sees everything, but gives the author only one-word verdicts." The auditor then searches finished files for failed tests and for planted errors that nobody caught. Each confirmed finding goes back as a repair order.
+
+THE SCORE
+5. Score how well each statement matches its source: tests passed, planted errors caught, independent readings that agree. The score can never be higher than the lowest score among the things it builds on. Send agents where the score is low.
+6. Count proofs separately. A proof counts only when the machine accepts it and its statement, with everything under it, has been found true to the source.
+
+QUESTIONS AND STOP
+7. If the author thinks a locked text is wrong, it raises a flag. A compiled proof of the fault settles it. If not, three judges compare the old text and a new one with the source, and two of three decide. They are not told which text is the old one. Log every change.
+8. "Whenever you have a question, write it up for me as a decision card, mark your recommended option, and then choose for yourself." Jordan said this only after three weeks of reading every card and nearly always agreeing. Until then, wait for the person's answer.
+9. When the referee keeps finding new wrong versions that pass, add tests for two rounds, then list the rest as known holes. Stop when every result on the list is proved and matched, or listed as open.
+```
+
+- **Verifier / Stop Signal:** The Lean kernel for proofs. For meaning: tests the author never sees, planted errors, and a referee and an auditor that are not the author. A proof does not count until its statement passes too.
+- **Observed Outcome / Receipts:** 385 landmark theorems in quantum topology, about 77 million lines of Lean, final build in two weeks (December 23, 2026). An earlier score let definitions drift about 25% of the time, and rewarded it. After the fix, work that Claude had put at three weeks was done in the first hours of one night. Biggest limit: the checks are the project's own. Its audit confirmed no serious error, to be taken "with a grain of salt", says Jordan. No cost is given.
+- **Worth knowing:** Three models: Opus 5.5, Opus 5.6 and Fable 5.2. Anthropic sells them and paid Jordan as a consultant. One wrong law passed every test, because all the test cases were too simple. Told not to try open conjectures, Claude took one for a theorem and worked on it for a week. The project's README says that no mathematician has refereed the proofs ([quoted in this report](https://maccus.fr/en/claude-cobordism-hypothesis/)). No spending cap was set.
+- **Primary Links:** [receipt 1](https://www.anthropic.com/research/tools-for-a-golden-library) · [receipt 2](https://maccus.fr/en/claude-cobordism-hypothesis/)
 
 ---

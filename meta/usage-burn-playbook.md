@@ -146,7 +146,7 @@ Changed files, last check, work done, failures, doubts and next step were tested
 
 ## What People Are Pointing Opus 5.6 At
 
-Claude Code signs commits with the model's name, so GitHub commit search shows what a new model is used for. We counted public commits containing each word and signed by Opus 5.6 in its first 29 hours (December 21, 18:00 UTC to December 22, 23:00 UTC), then did the same for Opus 5.5 exactly one week earlier. The last column compares each word's growth with the typical (median) word.
+Claude Code signs commits with the model's name, so GitHub commit search shows what a new model is used for. We counted public commits containing each word and signed by Opus 5.6 in the 29 hours from December 21, 18:00 UTC, to December 22, 23:00 UTC. December 21 was its release day. Then we did the same for Opus 5.5 exactly one week earlier. This is one snapshot. For each word we divided the Opus 5.6 count by the Opus 5.5 count. The last column compares the result with that of the typical (median) word.
 
 | Commit mentions | Opus 5.6 | Opus 5.5, a week earlier | Compared with the typical word |
 |---|---:|---:|---:|
@@ -165,8 +165,13 @@ Claude Code signs commits with the model's name, so GitHub commit search shows w
 | adversarial | 305 | 973 | 0.6x |
 | pre-registered | 198 | 651 | 0.6x |
 
-Every count is lower than the week before because the new model was still being adopted. Read the last column as a ranking: above 1.0x means people brought that kind of work to Opus 5.6 sooner than most.
+Every count shown is lower than the week before. The likely reason is that the new model had only just come out, but this count cannot show the cause. Read the last column as a ranking: above 1.0x means the word fell less than the typical word, so that kind of work probably moved to Opus 5.6 sooner.
 
-**What it suggests:** graphics, refactoring, simulation and proofs came over early. Migrations and flaky tests came later, so fewer people have tried the new model on them yet.
+**What it suggests:** graphics, refactoring, simulation and proofs moved over early. Migrations and flaky tests moved more slowly. Slower does not mean rare: migration still has 9,524 commits, second only to refactor among the rows shown. Be careful with proofs: safeguards [block some maths](#rules-for-a-run-you-will-not-watch). One tester said that Opus 5.6 refused half the questions in a first test ([news report, December 24, 2026](https://maccus.fr/en/claude-cobordism-hypothesis/)).
 
 **Limits of this count:** a word in a commit message is a rough signal, one busy repository can move a small row, and early adopters differ from everyone else. The table shows the top 7 and bottom 6 of 25 words for which GitHub returned complete results for both weeks and at least 100 commits in the earlier one. It measures attention, not quality.
+
+**Two runs with a name** (both published December 21, 2026; the numbers are their own, and we found no outside check):
+
+- **A paper overnight.** Ethan Mollick gave Opus 5.6 one line before bed. By morning it had downloaded about 245GB of UK company accounts and had results. GPT-6.3 Astra then reviewed the paper and Claude answered, for "a couple loops", until both were satisfied. Limit: two models that agree are no outside check, and [the post](https://www.oneusefulthing.org/p/machines-i-built-in-my-sleep) names no human referee.
+- **Set the time, the money and the proof first.** That is Claire Vo's advice for a night run, with 12 hours and $15 as the example. In one night Opus 5.6 took a platform from [967 to 1,235 passing tests](https://www.lennysnewsletter.com/p/how-i-ai-opus-56-and-sonnet-56-review). Limit: the text does not say who wrote the new tests, what the night cost, or if it used that prompt. In the same week the model rewrote 27 courses [before checking in](https://www.lennysnewsletter.com/p/opus-56-sonnet-great-code-bad-ideas). Vo sells ChatPRD, and the show has sponsors.

@@ -6903,6 +6903,39 @@ GO LIVE (the agent stops here and hands over the counts of step 8. A person star
         "note": "Source in Japanese, our translation. The numbers are the team's own (December 21, 2026). What failed first: one spec took hours to write, and people approved specs that could not be built. The app team stayed with that plan until the end of July. An outside firm tested the new app, but that app still used the old API. The recorded cases were picked from tests an AI had written, so what those miss stays unseen. Five people at the end, a little over a year in all. No cost figure.",
         "receipts": ["https://developers.cyberagent.co.jp/blog/archives/68521/"],
         "tags": ["migration", "legacy-code", "recorded-replies", "human-gate", "production"]
+    },
+    {
+        "id": "jordan-golden-library-score-rewarded-drift",
+        "title": "The Score Rewarded the Wrong Thing: Keep the Question Fixed While the Agent Works on the Answer",
+        "tagline": "Lean checks a proof, not what the statement means. So the statement is locked once its proof has started, other agents test its meaning, and proofs are counted apart from meaning.",
+        "category": "04-verification-and-security",
+        "ambition": "frontier",
+        "evidence": "vendor",
+        "runtimes": ["Claude", "Lean 4"],
+        "channels": ["anthropic"],
+        "author": "David Jordan, Shayne Longpre and team (guest post for Anthropic)",
+        "source_url": "https://www.anthropic.com/research/tools-for-a-golden-library",
+        "prompt": """[Our summary of the post. The words in quotes are David Jordan's. The project's own agent files are on GitHub, and we have not read them. Ours: the last sentence of steps 1, 7, 8 and 9]
+
+FOUR JOBS, NEVER THE SAME AGENT
+1. A person picks the results to cover and sets the standard. Write down by name what the agents must not try, and set a limit for time and money.
+2. The cataloguer reads the sources and writes the tests. "It never sees an authored definition in Lean." It keeps some tests back from the author.
+3. The author writes each definition and statement from the source, and then the proof. Once work on a proof begins, its statement and definitions are locked.
+4. The referee compares each statement with the source, runs the tests, also the ones kept back, and plants deliberate errors to test the tests. It "sees everything, but gives the author only one-word verdicts." The auditor then searches finished files for failed tests and for planted errors that nobody caught. Each confirmed finding goes back as a repair order.
+
+THE SCORE
+5. Score how well each statement matches its source: tests passed, planted errors caught, independent readings that agree. The score can never be higher than the lowest score among the things it builds on. Send agents where the score is low.
+6. Count proofs separately. A proof counts only when the machine accepts it and its statement, with everything under it, has been found true to the source.
+
+QUESTIONS AND STOP
+7. If the author thinks a locked text is wrong, it raises a flag. A compiled proof of the fault settles it. If not, three judges compare the old text and a new one with the source, and two of three decide. They are not told which text is the old one. Log every change.
+8. "Whenever you have a question, write it up for me as a decision card, mark your recommended option, and then choose for yourself." Jordan said this only after three weeks of reading every card and nearly always agreeing. Until then, wait for the person's answer.
+9. When the referee keeps finding new wrong versions that pass, add tests for two rounds, then list the rest as known holes. Stop when every result on the list is proved and matched, or listed as open.""",
+        "verifier": "The Lean kernel for proofs. For meaning: tests the author never sees, planted errors, and a referee and an auditor that are not the author. A proof does not count until its statement passes too.",
+        "outcome": "385 landmark theorems in quantum topology, about 77 million lines of Lean, final build in two weeks (December 23, 2026). An earlier score let definitions drift about 25% of the time, and rewarded it. After the fix, work that Claude had put at three weeks was done in the first hours of one night. Biggest limit: the checks are the project's own. Its audit confirmed no serious error, to be taken \"with a grain of salt\", says Jordan. No cost is given.",
+        "note": "Three models: Opus 5.5, Opus 5.6 and Fable 5.2. Anthropic sells them and paid Jordan as a consultant. One wrong law passed every test, because all the test cases were too simple. Told not to try open conjectures, Claude took one for a theorem and worked on it for a week. The project's README says that no mathematician has refereed the proofs ([quoted in this report](https://maccus.fr/en/claude-cobordism-hypothesis/)). No spending cap was set.",
+        "receipts": ["https://www.anthropic.com/research/tools-for-a-golden-library", "https://maccus.fr/en/claude-cobordism-hypothesis/"],
+        "tags": ["lean", "maths", "specification", "hidden-tests", "reward-drift", "anthropic"]
     }
 ]
 
