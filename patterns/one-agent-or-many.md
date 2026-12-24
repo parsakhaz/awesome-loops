@@ -112,6 +112,23 @@ and whether one agent would have been enough.
 
 The line about a fresh start has some evidence. A team with [regular resets](../loops/05-autoresearch-and-science.md#masterzhou-autoresearch-scaling-laws-and-forgetting) won on four tasks, and fresh chats won on 12 of 13 tasks [at Microsoft](../loops/05-autoresearch-and-science.md#microsoft-fork-and-flush-four-empty-chats). On 29 Kaggle tasks, [one long session won more medals](https://arxiv.org/abs/2609.40303) than chains of fresh ones.
 
+**What to put in a helper's brief.** We found no good test that takes parts out of a lead's brief. This one is ours and untested as a whole. Delete the marks.
+
+```text
+Request, word for word: <REQUEST>           [ours]
+Your part: <RESULT>. Not yours: <REST>      [makers advise it]
+Right when: <WHAT MUST BE TRUE>             [mixed tests]
+Start at: <FILES, LINKS, EXACT NAMES>       [mixed tests]
+My guesses, check first: <GUESSES>          [ours]
+Report: changes, why, what you ran, limits  [one small test]
+```
+
+- **Never pass a guess as fact.** In one test, GPT-5 sometimes labelled new books for its helpers, once as a song. Only 4 to 6% of those labels were right ([Bochum, Nov 2026](https://arxiv.org/html/2611.16526)).
+- **The closest tests are on bug reports, not briefs.** Without file names or requirements, two open models fixed fewer bugs ([Waterloo, Jul 2026](https://arxiv.org/html/2607.07593)). On [65 other bugs](https://arxiv.org/html/2607.09553), only one single cut clearly hurt: taking out the suggested fix.
+- **Ask for the limits.** In [64 small runs](https://arxiv.org/html/2606.17099), 80% of reports named known limits when the brief asked, and 0% when it did not. All runs passed, so this says nothing about quality.
+
+Line two is [Anthropic's advice](https://www.anthropic.com/engineering/multi-agent-research-system) (it sells Claude).
+
 ## What we do not know
 
 - We found no test of cost per merged change with one agent and with many on the same money.
