@@ -859,15 +859,17 @@ Full score needs zero violations, both equivalence checks passed, and a win on a
 - **Ambition:** `everyday` · **Runtimes:** `Claude Sonnet 4.6`, `GPT-5.5`, `Any Agent` · **Discovery Channels:** `papers`
 
 ```text
-[Our summary of the paper. The words in quotes are from the authors' judge prompt. Ours: steps 1 and 7, the NOT JUDGED rule in step 4, and the last sentence of step 6]
+[Our summary of the paper. The words in quotes are from the authors' judge prompt. Ours: steps 1 and 7, two rules in step 4 (a judge from another company, and NOT JUDGED), and the last sentence of step 6]
 
 1. Keep the original deck. Save a copy after every round.
 2. The editor model changes the deck as the person asked, in one batch of edits.
-3. Make a list of what is different from the original: removed, added, modified. If something changed that people can see, add pictures of the new slides.
-4. Give a judge model from another company the person's request, the list and the pictures. If you cannot reach such a model, do not score your own edit. Hand the deck over as NOT JUDGED. Do not give the judge a "perfect" answer to compare with. Tell it: "Accept different valid approaches." "Choose the lower score when uncertain." It gives a score and one sentence with the evidence:
+3. Make a list of what is different from the original: removed, added, modified. If an image or a drawing was added or changed, add pictures of the new slides.
+4. Give a judge model from another company the person's request, the list, the text and fonts of the original slides, and the pictures. Without the original it cannot tell a slide that was skipped from one that was already right. If you cannot reach such a model, do not score your own edit. Hand the deck over as NOT JUDGED. Do not give the judge a perfect answer to compare with. Tell it: "Accept different valid approaches." "Choose the lower score when uncertain." It gives a score and one sentence with the evidence:
    "5: Every requested change exists and is exactly correct; nothing missing / misapplied; no extra edits."
    "4: All requested changes exist and are mostly correct; only a tiny inaccuracy."
    "3: Most requested changes exist but at least one is incomplete / incorrect / missing detail."
+   "2: Only some requested changes exist; notable misses."
+   "1: Requested changes largely not performed or substantially incorrect."
    "0: Contradicts or ignores the instruction entirely."
 5. At 4 or 5, stop. Below 4, give the judge's sentence to the editor, word for word, as the next instruction. The editor goes on from the changed deck.
 6. Stop after three rounds in any case. Hand in the last version. If an earlier version had a higher score, hand in that one. Give its score and the judge's sentence with it.
@@ -876,7 +878,7 @@ Full score needs zero violations, both equivalence checks passed, and a win on a
 
 - **Verifier / Stop Signal:** A judge model from another company scores what changed against the request, from 0 to 5. In the test, people who did not know the judge's scores also compared the decks.
 - **Observed Outcome / Receipts:** 53 editing tasks. Claude Sonnet 4.6 edited, GPT-5.5 judged. 35 passed in round one. Of the other 18, the judge scored 13 higher at the end, 2 the same and 3 lower. People who did not know the scores compared 17 of these decks before and after: 48% of the votes went to the corrected deck, 11% to the first one, 41% were a tie. Two other judges saw only about two thirds of the gain. We found no count of bad decks among the 35 that passed at once.
-- **Worth knowing:** Going back to an earlier version did little: the mean score went from 4.45 to 4.49. The same judge gave 35 unchanged decks 0.14 more on a second look, so this step is not proven. No person checked it. The judge agreed with most people in 78% of 50 cases without a tie, and people often disagreed with each other. On 9 new tasks the mean score was only 3.78. Miridih sells the design tool MiriCanvas; the test ran on Figma Slides. The [94 tasks](https://huggingface.co/datasets/BloomBerry/figma-slide-benchmark) are public. We did not open the code. Published August 25, 2026.
+- **Worth knowing:** Going back to an earlier version did little: the mean score went from 4.45 to 4.49. The same judge gave 35 unchanged decks 0.14 more on a second look, so this step is not proven. No person checked it. The judge agreed with most people in 78% of 50 cases without a tie, and people often disagreed with each other. The 26 people were lab members and colleagues from the industry, not experts. We found no test of whether a judge from another company is better. The paper also let GPT-5.5 judge its own edits, and those scored higher (4.74). On 9 new tasks the mean score was only 3.78. Miridih sells a design tool of its own (we saw that only in search results); the test ran on Figma Slides. The [94 tasks](https://huggingface.co/datasets/BloomBerry/figma-slide-benchmark) are public. We did not open the code. Published August 25, 2026.
 - **Primary Links:** [receipt 1](https://arxiv.org/abs/2608.24103) · [receipt 2](https://arxiv.org/html/2608.24103) · [receipt 3](https://huggingface.co/datasets/BloomBerry/figma-slide-benchmark)
 
 ---
