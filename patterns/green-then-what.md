@@ -127,7 +127,7 @@ It can still damage the project. Keep a copy it cannot reach. (Ours)
 
 **Built from studies, not tested as a whole.**
 
-1. **First, or before you wake:** a fresh agent compares each report with its log and quotes what disagrees, and lists choices you did not ask for. (Reports: measured. A plain request found about 60% of false or unsupported claims, so silence proves nothing: [Peking University and Microsoft, Nov 19, 2026](https://arxiv.org/html/2611.25760v1). Choices: ours)
+1. **First, or before you wake:** a fresh agent reads the task and the log first and writes what was really done. Then it compares each report with that and quotes what disagrees. It also lists choices you did not ask for. (Log first: our guess, after [a test on phone agents](https://arxiv.org/html/2610.29609v1). Reports: measured. A plain request found about 60% of false or unsupported claims, so silence proves nothing: [Peking University and Microsoft, Nov 19, 2026](https://arxiv.org/html/2611.25760v1). Choices: ours)
 2. **0 to 5:** hold anything that cannot be undone. See what failed. (Ours)
 3. **5 to 10:** read the choices. Pick the two that cost most if wrong. Only then read the quotes. (Ours)
 4. **10 to 28:** for each, write how it could be wrong and what you would see. Then test the real thing. (Measured as a link only)

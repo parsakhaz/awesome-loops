@@ -62,6 +62,21 @@ Anthropic, Ekamyth and Codens sell agent or review tools. Zylos makes a free one
 - **It never says no.** In the ten-round office test, reviewers called 971 changes necessary. A checker found about one in five of those comments wrong. The agent turned down none, although its prompt said "Where a point is wrong, leave the work as it is." Most of the mistakes left at the end had come in with a revision: 77% on everyday tasks, 68% on hard ones. And the reviewers never ran dry. In round ten they still asked for about two changes per hard task ([onet-tasks, Dec 2026](https://github.com/emollick/onet-tasks/tree/main/fixing-mistakes/more-rounds)).
 - **A wrong complaint breaks good work.** Falsely blamed, 14 models broke finished work in 36% of tasks on average, Sonnet 5 in 12.5%. AI wrote the tasks, people approved them. A rule to undo nothing without new proof took two models from 41.9% to 13.2% ([CAVE, Dec 2026](https://arxiv.org/abs/2609.32616)). Told to check a user's claims first, Sonnet 5.5 acted on 1.2% of false ones instead of 54%, but on 88% of true ones instead of 96.8% ([TPR-Bench, Dec 2026](https://arxiv.org/abs/2612.01056)).
 
+## What to tell the reviewer
+
+**Give facts, not a verdict:** the task, the rules, all changed files, full test output, and what was skipped or unfinished. Leave out "it works", your reasons and praise.
+
+[A phone-agent test, Oct 2026](https://arxiv.org/html/2610.29609v1): a judge that also read the agent's report caught 23% of 180 false success claims, 49% without it. The paper's stronger comparison: 42% against 49%. A second model gained 8 points in the first comparison and none in the stronger one. False alarms rose (our sum). With [video clips](../loops/04-verification-and-security.md#riken-video-judge-sees-frames-only), the log misled a small judge far more.
+
+**Biggest limit:** for code, we found tests only of planted lies, not honest notes. Reasons can help: [in a study with LG, which makes AI](https://arxiv.org/html/2601.14691v2), web-agent judges refused more good work without them.
+
+Ours, not tested:
+
+```text
+Judge from the task, rules, files, tests and list of skipped checks. Name what is missing. Write your verdict.
+Then read the maker's notes. Add missed faults. Drop a finding only if the work disproves it.
+```
+
 ## The prompt
 
 **Nobody has tested this prompt. We wrote it.** "About 500 lines" is what ZenBusiness aims for. "Three" is a common habit with little data behind it. When to run round 3, and "two tries with no gain", are our guesses.
