@@ -159,7 +159,7 @@
       "tagline": "Four one-line goals that ask for far more than a normal prompt.",
       "category": "01-delusional-mega-prompts",
       "ambition": "delusional",
-      "evidence": "recipe",
+      "evidence": "reported",
       "runtimes": [
         "Any Agent",
         "Neon Swarm",
@@ -175,9 +175,11 @@
       "source_url": "https://x.com/poteto/status/2126754224843473374",
       "prompt": "[The four lines are verbatim. The first line is ours.]\n\nPick one and kick it off as a /goal or swarm:\n• make this 100x faster\n• delete half the codebase without breaking anything\n• turn every bug we've ever fixed into a property test\n• find all implicit invariants, formally prove them or find counterexamples",
       "verifier": "Benchmarks, existing test suite, property-test generator, or formal counterexample repros.",
-      "outcome": "The post gives no result of its own. Theo made a video about it and showed two of their own runs: over half of T3 Code's unit tests removed, and a phone app 86 percent faster. Others were mixed: one got an 8x faster CI, some got nothing.",
+      "outcome": "The post gives no result of its own. A blogger tested all four lines against plain requests on Opus 5.5 (December 2026, mostly one run each). \"100x faster\" made one script about 110 times faster, against 7 times. The property tests caught 9 of 9 planted bugs, against 6. The invariants line found 22 counterexamples. \"Delete half\" cut nothing in three tries. Theo showed two of their own runs: over half of T3 Code's unit tests removed, and a phone app 86 percent faster. Other users got mixed results.",
+      "note": "A goal the agent cannot measure goes nowhere. The blogger rescued \"delete half\" with one more sentence: the score is the line count, the output must not change by a single byte, and do not stop at analysis. Then 1,920 lines became 960 in 22 minutes, with the same output on hidden tests. But half of that cut was blank lines and longer lines, so count statements too ([test](https://note.com/takibisan/n/n745c44bf1456)).",
       "receipts": [
         "https://x.com/poteto/status/2126754224843473374",
+        "https://note.com/takibisan/n/n745c44bf1456",
         "https://www.youtube.com/watch?v=DkNUoPbqdQ4",
         "https://x.com/rohit3a/status/2126754528586531321",
         "https://x.com/qflen00/status/2126772887411704180",
@@ -306,7 +308,7 @@
       "source_url": "https://x.com/hooeem/status/2127099443304436191",
       "prompt": "[Six lines copied from a list of more than 60. The order and the first line are ours.]\n\nChoose a target constraint and run as a /goal loop:\n1. \"Turn every race condition into a compile-time error.\"\n2. \"Prove absence of use-after-free for the entire program.\"\n3. \"Survive a million fuzz inputs with zero panics or mismatches.\"\n4. \"Turn every possible bug into an unrepresentable state.\"\n5. \"Make this pass a formal model checker on the first try.\"\n6. \"Cut memory use in half while raising throughput.\" ",
       "verifier": "Compiler/typecheck pass, 1M-input fuzzer with 0 panics, model checker pass, or memory+throughput benchmark.",
-      "outcome": "A list of more than 60 one-line goals. We show six. The author published no run. A blogger tested four close relatives of lines in the list (December 2026, mostly one run each). \"Turn every bug into a property test\" caught 9 of 9 planted bugs, against 6 of 9 for a plain request. \"Delete half the code\" deleted nothing in three tries.",
+      "outcome": "A list of more than 60 one-line goals. We show six. The author published no run. A blogger tested four close relatives of lines in the list, the ones in our entry `delusional-prompts-manifesto`: three beat a plain request, and \"delete half the code\" did nothing until the goal came with a way to measure it.",
       "receipts": [
         "https://x.com/hooeem/status/2127099443304436191",
         "https://note.com/takibisan/n/n745c44bf1456"

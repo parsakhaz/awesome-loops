@@ -194,7 +194,7 @@ PHASE 4: FINISH LINE
 *Four one-line goals that ask for far more than a normal prompt.*
 
 - **Author / Source:** @poteto (Lauren) · [https://x.com/poteto/status/2126754224843473374](https://x.com/poteto/status/2126754224843473374)
-- **Evidence:** `recipe` (a real public prompt or method with no published result)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `delusional` · **Runtimes:** `Any Agent`, `Neon Swarm`, `Claude Code`, `Codex` · **Discovery Channels:** `readwise`, `theo-t3`, `x-grok`
 
 ```text
@@ -208,8 +208,9 @@ Pick one and kick it off as a /goal or swarm:
 ```
 
 - **Verifier / Stop Signal:** Benchmarks, existing test suite, property-test generator, or formal counterexample repros.
-- **Observed Outcome / Receipts:** The post gives no result of its own. Theo made a video about it and showed two of their own runs: over half of T3 Code's unit tests removed, and a phone app 86 percent faster. Others were mixed: one got an 8x faster CI, some got nothing.
-- **Primary Links:** [receipt 1](https://x.com/poteto/status/2126754224843473374) · [receipt 2](https://www.youtube.com/watch?v=DkNUoPbqdQ4) · [receipt 3](https://x.com/rohit3a/status/2126754528586531321) · [receipt 4](https://x.com/qflen00/status/2126772887411704180) · [receipt 5](https://x.com/motatoeshq/status/2126894616515576225)
+- **Observed Outcome / Receipts:** The post gives no result of its own. A blogger tested all four lines against plain requests on Opus 5.5 (December 2026, mostly one run each). "100x faster" made one script about 110 times faster, against 7 times. The property tests caught 9 of 9 planted bugs, against 6. The invariants line found 22 counterexamples. "Delete half" cut nothing in three tries. Theo showed two of their own runs: over half of T3 Code's unit tests removed, and a phone app 86 percent faster. Other users got mixed results.
+- **Worth knowing:** A goal the agent cannot measure goes nowhere. The blogger rescued "delete half" with one more sentence: the score is the line count, the output must not change by a single byte, and do not stop at analysis. Then 1,920 lines became 960 in 22 minutes, with the same output on hidden tests. But half of that cut was blank lines and longer lines, so count statements too ([test](https://note.com/takibisan/n/n745c44bf1456)).
+- **Primary Links:** [receipt 1](https://x.com/poteto/status/2126754224843473374) · [receipt 2](https://note.com/takibisan/n/n745c44bf1456) · [receipt 3](https://www.youtube.com/watch?v=DkNUoPbqdQ4) · [receipt 4](https://x.com/rohit3a/status/2126754528586531321) · [receipt 5](https://x.com/qflen00/status/2126772887411704180) · [receipt 6](https://x.com/motatoeshq/status/2126894616515576225)
 
 ---
 
@@ -325,7 +326,7 @@ Choose a target constraint and run as a /goal loop:
 ```
 
 - **Verifier / Stop Signal:** Compiler/typecheck pass, 1M-input fuzzer with 0 panics, model checker pass, or memory+throughput benchmark.
-- **Observed Outcome / Receipts:** A list of more than 60 one-line goals. We show six. The author published no run. A blogger tested four close relatives of lines in the list (December 2026, mostly one run each). "Turn every bug into a property test" caught 9 of 9 planted bugs, against 6 of 9 for a plain request. "Delete half the code" deleted nothing in three tries.
+- **Observed Outcome / Receipts:** A list of more than 60 one-line goals. We show six. The author published no run. A blogger tested four close relatives of lines in the list, the ones in our entry `delusional-prompts-manifesto`: three beat a plain request, and "delete half the code" did nothing until the goal came with a way to measure it.
 - **Primary Links:** [receipt 1](https://x.com/hooeem/status/2127099443304436191) · [receipt 2](https://note.com/takibisan/n/n745c44bf1456)
 
 ---
