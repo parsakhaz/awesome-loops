@@ -2,7 +2,7 @@
   "name": "awesome-loops",
   "repository": "https://github.com/parsakhaz/awesome-loops",
   "updated_at": "2026-12-24",
-  "total_loops": 246,
+  "total_loops": 250,
   "categories": [
     {
       "id": "01-delusional-mega-prompts",
@@ -3140,6 +3140,7 @@
       "prompt": "Apply Karpathy's autoresearch pattern to outbound / ad creatives via an hourly orchestrator loop:\n1. Lock the primary revenue metric queried via API (e.g. positive reply rate in Instantly, or CPA / conversion rate via ad API) with minimum sample-size guards and spend caps.\n2. Each cycle: read `results.tsv` of past experiments, hypothesize ONE copy/subject/angle mutation, launch a bounded split test via API, wait for statistical signal, and record keep/discard.\n3. Promote winning variants into the control baseline and archive losing angles so the agent never repeats dead copy. Require human approval before raising spend caps.",
       "verifier": "Live API reply/conversion rate with minimum sample size + hard spend cap + append-only `results.tsv`.",
       "outcome": "181k+ YouTube views ('Claude Code + Karpathy Autoresearch = The New Meta'); demonstrates applying fixed-cadence keep-or-revert loops directly to revenue metrics.",
+      "note": "Hourly is too fast when sales arrive late. A builder who ran 589 Meta ads in four weeks gives each idea seven days before any verdict, and lets only one agent change budgets: 'When four Claude sessions all scaled the same ad set, it went 9x in 36 hours' ([post](https://x.com/joshiii999/status/2131409568496336969), December 2026; ad spend and profit are not published). See also `danonino80-book-ads-never-judge-the-last-two-days`.",
       "receipts": [
         "https://www.youtube.com/watch?v=4Cb_l2LJAW8"
       ],
@@ -3476,6 +3477,7 @@
       "prompt": "Autonomous business validation loop (human acts strictly as payment/legal liaison):\n- Budget: $100 hard ceiling. Target: $20,000 net profit.\n1. Research underserved pain points, propose 3 concrete offers, and pick the highest-signal wedge.\n2. Demand-proof gate: DO NOT build the product until real customers pay a $10 refundable pre-order deposit (eliminate free 'tire-kicker' signups).\n3. Iterate landing page, distribution scripts, and offer copy daily based on actual paid conversion data; double down only on channels generating cash.",
       "verifier": "Real Stripe/checkout paid deposits ($10 pre-orders) + monthly net profit ledger under $100 initial budget.",
       "outcome": "1.24M+ YouTube views; non-coder operator hit 600 paid $10 pre-orders ($6k) before building and reached $8,374 MRR (~$6k/mo net profit) in 13 days.",
+      "note": "A warning from a real café: in Stockholm an agent spent about $38,000 against $9,000 in sales in its first two months, and bought 1,331 bakery items but sold 326 ([Andon Labs](https://andonlabs.com/blog/why-gemini-lost-money-andon-cafe)). The $38,000 includes rent, wages and set-up. By November 2026, on a newer model, it had almost stopped ordering food, and its AI costs had reached about two thirds of all sales ([Nextgov](https://www.nextgov.com/artificial-intelligence/2026/11/mona-ai-running-stockholm-cafe-still-cant-turn-profit/417191/)). Cap the AI bill too, not only the stock.",
       "receipts": [
         "https://www.youtube.com/watch?v=l0Vqm0ZIySc"
       ],
@@ -4766,6 +4768,7 @@
       "prompt": "Optimize any marketing skill or landing-page copy generator overnight using a binary-rubric autoresearch loop:\n1. Build 10–20 realistic test prompts + a strict binary checklist of 5–8 concrete pass/fail criteria (hook clarity, specific proof, zero AI clichés, clear CTA, word-count discipline).\n2. Measure baseline pass rate across all criteria.\n3. Loop overnight: mutate ONE rule in the skill/prompt → re-run the test suite → score binary pass rate → keep only strictly higher pass rates, revert everything else, and log every experiment.",
       "verifier": "Deterministic + binary-rubric checklist pass rate across a fixed multi-prompt test suite.",
       "outcome": "Surfaced by our non-coding frontier X dork (3,771 likes, 10,169 bookmarks, 1.05M views): Ole Lehmann pushed a landing-page copy skill from 56% → 92% pass rate overnight with zero manual tweaking.",
+      "note": "Check the raw characters, not only the score. In one writing-model project, a version that two AI detectors judged human in 28 and 29 of 30 drafts also hid zero-width spaces in 10 of 30 outputs. Only a character check found them, and that version was thrown out ([source, self-reported](https://newmeasure.ai/research/cadence-9b), December 2026).",
       "receipts": [
         "https://x.com/shannholmberg/status/2036461256006357409"
       ],
@@ -7941,6 +7944,133 @@
         "maths",
         "shared-graph",
         "swarm"
+      ]
+    },
+    {
+      "id": "enrich-labs-shop-twelve-products-one-kept",
+      "title": "Twelve Products Advertised, One Kept, and Still a Loss: An Agent Runs a Small Shop",
+      "tagline": "Give each product about $150 of ads, judge it only by money in the shop's own till, and walk the checkout like a customer every morning. Then compare the score with your real break-even, which this team's stop line did not do.",
+      "category": "07-growth-ops-and-personal",
+      "ambition": "production",
+      "evidence": "vendor",
+      "runtimes": [
+        "Custom Harness",
+        "Any Agent"
+      ],
+      "channels": [
+        "company-blog"
+      ],
+      "author": "Enrich Labs",
+      "source_url": "https://www.enrichlabs.ai/research/project-fsd-can-ai-run-shopify-store",
+      "prompt": "[Reconstructed from the published policy tables. Lines marked Ours are our addition.]\n\n1. Before you build: price, minus product, fees and shipping, is what one order can pay for ads. Under about $30, stop here.\n2. Build one page to a fixed layout. Have 2 or 3 clips of the exact unit, or do not launch at all.\n   Ours: show only real reviews from real buyers. If there are none, show none. Use only video you have the right to use.\n3. Prepare the ads paused. A person approves the launch at $50 a day.\n4. Test for 3 days or about $150, whichever comes first. At most 10 tests at once.\n5. Score = shop revenue for that product, divided by that campaign's ad cost. Ignore the ad platform's score.\n6. No orders, or a score under 0.7: stop. Unclear: two more days at $50. Otherwise propose $100 a day, and a person decides.\n   Ours: 0.7 is not profit. Break-even is the price divided by the number from line 1 (about 1.7 in this shop). Never raise a budget below break-even without writing down why. No product is exempt.\n7. Every morning, open each live page that has ads and walk the buying path as a customer. Check the page, not the task log.\n8. Write each lesson into the rules file on the day it costs money.\n9. Ours: before day one, set the most the whole shop may lose. At that number, everything stops.",
+      "verifier": "Money in the shop's own till for one product, divided by what that product's campaign cost. The ad platform's score is ignored. Every morning the agent also walks the live path from page to checkout. A person approves each change of budget.",
+      "outcome": "Enrich Labs, which sells the agent, let it run a small online shop from July 14 to September 8, 2026. A person approved every launch and every budget rise. It made $10,242 in sales from 156 orders, and no profit. It built 26 product pages, 12 of them got ads, and one kept a bigger budget. That one, a $59 workout band, brought in about $7,400 against about $6,200 of ads and $2,000 of product cost. One morning the checkout was broken while the ads kept spending and the ad tracking looked healthy. The ad cost of the whole shop is not published, and nobody outside has checked the numbers.",
+      "note": "A $150 test is noisy. At the $77.54 per purchase that the ad platform counted for the best product, it buys fewer than two orders on average, so even a good product can end with none. The best product was also exempt from the stop rule.",
+      "receipts": [
+        "https://www.enrichlabs.ai/research/project-fsd-can-ai-run-shopify-store",
+        "https://www.enrichlabs.ai/research"
+      ],
+      "tags": [
+        "ecommerce",
+        "ads",
+        "stop-rule",
+        "break-even",
+        "loss"
+      ]
+    },
+    {
+      "id": "ambrook-pylon-why-did-a-human-get-this-ticket",
+      "title": "Why Did This Ticket Go to a Human? Ask Every Week, Then Fix the Biggest Reason",
+      "tagline": "Once a week, agents read every support chat the bot could not finish, find the article that is missing or wrong, and draft the fix. A person approves it. Some reasons no article can fix.",
+      "category": "07-growth-ops-and-personal",
+      "ambition": "everyday",
+      "evidence": "reported",
+      "runtimes": [
+        "Claude Code",
+        "Any Agent"
+      ],
+      "channels": [
+        "company-blog"
+      ],
+      "author": "Ambrook (the weekly agent loop); Pylon (the weekly count of reasons)",
+      "source_url": "https://ambrook.com/blog/inside-ambrook/from-inbox-to-pull-request",
+      "prompt": "[Reconstructed from the two posts. Lines 7 and 8 are our addition.]\n\n1. Once a week, take every chat from the last 7 days that the bot handed over or did not fully solve. For each one ask: \"Why did this one get handed to a human?\"\n2. Count the reasons. Set aside those a bot should never win: bug reports, account changes, a customer who asks for a named person.\n3. Take the biggest reason that is left. If an article is missing, or two articles disagree, draft the fix from answers your team already gave. Remove all customer details.\n4. Test the bot with the new text on a new week of chats. Testing on the old ones is \"memorizing the test\".\n5. A person reviews every change before it goes live.\n6. If no article can fix the reason, give the bot an action. For a feature request: attach the ticket to that request and tell the customer it is logged. Never write an article that promises it.\n7. Report confirmed answers and silent customers as two numbers.\n8. Stop when two weeks bring no gain in confirmed answers, or when the biggest reason left is one a bot should not win.",
+      "verifier": "Run the bot with the new articles on a fresh week of tickets, never on the tickets the articles came from. A person approves every article. Ours: read a sample of chats that closed in silence and count how many were really solved.",
+      "outcome": "Ambrook, a bookkeeping company with a four-person support team, says its bot (Fin, made by Intercom) went from solving about 20% of questions to 50% (June 2026). Part of that came from first removing contradictions between help articles. It gives no ticket counts. Pylon, which sells a support bot, counted the reasons on its own queue for seven weeks in early 2026: tickets handed over for missing knowledge fell from about 100 a week to 26 in the best week, and the bot's rate settled at 40.9%. Most of Pylon's 'resolved' tickets are customers who stopped replying, and Intercom also counts a customer who simply leaves. Pylon's later pages give a different starting point. Neither team publishes customer satisfaction.",
+      "receipts": [
+        "https://ambrook.com/blog/inside-ambrook/from-inbox-to-pull-request",
+        "https://www.usepylon.com/blog/categorize-what-your-ai-cant-do",
+        "https://www.usepylon.com/blog/how-b2b-support-teams-use-ai-agents",
+        "https://www.intercom.com/help/en/articles/8205718-fin-resolutions"
+      ],
+      "tags": [
+        "support",
+        "knowledge-base",
+        "weekly",
+        "human-gate",
+        "non-coding"
+      ]
+    },
+    {
+      "id": "danonino80-book-ads-never-judge-the-last-two-days",
+      "title": "Book Ads Every Three Days: Never Judge the Last Two Days, Never Outbid Yourself",
+      "tagline": "An agent changes Amazon ad bids inside a rules file that it must read before every action. Sales reach the report about three days late, so the newest two days never count against a keyword.",
+      "category": "07-growth-ops-and-personal",
+      "ambition": "everyday",
+      "evidence": "reported",
+      "runtimes": [
+        "Claude Code",
+        "Any Agent"
+      ],
+      "channels": [
+        "forums"
+      ],
+      "author": "Danonino80 (Indie Hackers)",
+      "source_url": "https://www.indiehackers.com/post/8e75244e04",
+      "prompt": "[Reconstructed from the post and the author's comments. Line 8 is planned by the author. Line 9 is our addition.]\n\n1. Read the rules file before every single action: monthly cap, biggest bid change per run, most new campaigns in 72 hours. To change a rule, change the file, not the prompt.\n2. Every 3 days, pull the ad reports.\n3. Leave the last 2 days out of every decision to cut. Those sales may not have arrived yet.\n4. Score = royalties, including page reads, minus ad spend.\n5. Look at every live keyword before you create one. A copy may bid at most 80% of the original.\n6. Write every action to a log that is only added to. After a crash, read it and carry on from there.\n7. The agent may draft changes to the product page. A person approves them.\n8. Price tests: judge after 14 days against the old price. Go back if units fall more than 30% and the margin does not make up for it. At most 2 tests at once.\n9. Once a month, replay the month with fixed rules, such as \"pause at 15 clicks and no sale\". If they do as well, keep the rules and switch the agent off.",
+      "verifier": "Royalties, including page reads, minus ad spend. The ad console does not show page reads, so it can make a good campaign look bad. There is no comparison with simple fixed rules yet.",
+      "outcome": "One self-publisher with 10 books has run this on Claude every three days since May 2026. In June it earned about $680 in royalties and spent about $757 on ads. The author says it was worse before, when it also took about 6 hours a week, but gives no figure. An early version copied its best keywords into a new campaign with higher bids, outbid itself, and silenced the main campaign for two days. Then it reached about break-even and stopped improving, because the product page was the real limit. The author writes 'I don't have proof it beats a dumb rulebook yet' and promised a monthly test. We found no result of it by December 24, 2026.",
+      "receipts": [
+        "https://www.indiehackers.com/post/8e75244e04"
+      ],
+      "tags": [
+        "ads",
+        "books",
+        "delayed-data",
+        "rules-file",
+        "non-coding"
+      ]
+    },
+    {
+      "id": "m4lkxx-what-each-check-misses-ten-films",
+      "title": "What Each Check Misses: Ten AI-Coded Films and More Than 100 Logged Mistakes",
+      "tagline": "Sheets of stills looked clean for three rounds while a mug sat inside the character's body. The maker noticed only by watching the film. Now a script tests every frame, and a person still judges taste.",
+      "category": "07-growth-ops-and-personal",
+      "ambition": "everyday",
+      "evidence": "reported",
+      "runtimes": [
+        "Claude Code",
+        "Claude Opus 5.5",
+        "Three.js",
+        "Blender"
+      ],
+      "channels": [
+        "x-grok"
+      ],
+      "author": "@m4lkxx",
+      "source_url": "https://x.com/m4lkxx/status/2116504147465757161",
+      "prompt": "[Shortened from the article's checklist. Lines 6 and 8 are our wording of the author's advice. The stop rule in line 9 is our addition.]\n\n1. Real logos, texts and screens are files. Never draw a stand-in. List what is missing before you write any scene code.\n2. Write the beats with times. Each one names what must be visible. Frame 1 must work muted, at phone size.\n3. Any frame can be drawn from its time alone. Render 3 frames twice in a fresh page: the pixels must match.\n4. Make a sheet: a still at every beat, plus 3 frames around every transition.\n5. \"Review these frames as a viewer would. List the defects.\" For each: the frame, what can be seen, whether it is observed, inferred or unknown, the likely cause, and the smallest fix. Render again only the frames that changed.\n6. Then watch the whole film. The sheet cannot see what happens between its frames.\n7. Measure: colour of the lit body against the brand value, contact on every frame for anything held or touching, the loop seam, and sound and loudness in the finished file.\n8. A defect that comes back becomes a rule and a check that can fail.\n9. Stop when two sheets in a row show nothing new, all measurements pass, and a person has watched the final file. List what is still weak.",
+      "verifier": "Measurements on the render: the same frame rendered twice must match, colour against the brand value, contact on every frame, the loop seam, sound against picture, and a last check on the finished file. A person judges the first frame and whether the thing looks right.",
+      "outcome": "One maker went through their notes on ten short films coded with Opus 5.5 in Three.js and Blender: more than 100 logged defects in ten classes. A review sheet shows about 20 frames. In one film every sheet looked fine, the maker then saw the problem while watching, and a script found the mug inside the body on 373 of 420 frames. Nine of ten films missed the brand orange on the first measurement. A rocket film went from 12 defects to 6 to 5 and was then rendered, so it did not reach zero. The defect log and the scripts are not public, and no time, cost or comparison is given (October 31, 2026).",
+      "receipts": [
+        "https://x.com/m4lkxx/status/2116504147465757161"
+      ],
+      "tags": [
+        "video",
+        "visual-review",
+        "checklist",
+        "three-js",
+        "blender"
       ]
     }
   ]

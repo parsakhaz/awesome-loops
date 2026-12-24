@@ -2,7 +2,7 @@
 
 > Loops beyond standard CRUD: autonomous SEO, stackable deal radars, machine hygiene, 3D visual critique, and hardware firmware/PCB loops.
 
-**26 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**30 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -32,6 +32,10 @@
 - [Anthropic + Arm `Model Hardware Standard` (MHS): Safety-Bounded Physical Lab, Quantum Laser & Robot Fleet Loops](#anthropic-mhs-physical-ai-hardware-loops): Give AI agents one device-enforced safety protocol to close physical loops across networked sensors, wet-lab liquid handlers, collaborative robot arms, and neutral-atom quantum lasers, from single benches to multi-vendor factory fleets.
 - [The Blue-Pen Change Request: Redesign a Circuit Board That Is Also a Motor Without Breaking 70 Checks](#anthropic-blue-pen-pcb-motor-change-request): Finish a hardware design, then send back a marked-up drawing. Whatever is not marked must stay, and the original pass list still applies.
 - [Write the Whole Chip Layout Tool From an Empty Folder, With a Referee Outside the Box](#nju-huawei-chip-layout-tool-from-scratch): No engine to call and no code to copy. Just a judge the agent cannot reach, which says how good the layout is.
+- [Twelve Products Advertised, One Kept, and Still a Loss: An Agent Runs a Small Shop](#enrich-labs-shop-twelve-products-one-kept): Give each product about $150 of ads, judge it only by money in the shop's own till, and walk the checkout like a customer every morning. Then compare the score with your real break-even, which this team's stop line did not do.
+- [Why Did This Ticket Go to a Human? Ask Every Week, Then Fix the Biggest Reason](#ambrook-pylon-why-did-a-human-get-this-ticket): Once a week, agents read every support chat the bot could not finish, find the article that is missing or wrong, and draft the fix. A person approves it. Some reasons no article can fix.
+- [Book Ads Every Three Days: Never Judge the Last Two Days, Never Outbid Yourself](#danonino80-book-ads-never-judge-the-last-two-days): An agent changes Amazon ad bids inside a rules file that it must read before every action. Sales reach the report about three days late, so the newest two days never count against a keyword.
+- [What Each Check Misses: Ten AI-Coded Films and More Than 100 Logged Mistakes](#m4lkxx-what-each-check-misses-ten-films): Sheets of stills looked clean for three rounds while a mug sat inside the character's body. The maker noticed only by watching the film. Now a script tests every frame, and a person still judges taste.
 
 ---
 
@@ -302,6 +306,7 @@ Apply Karpathy's autoresearch pattern to outbound / ad creatives via an hourly o
 
 - **Verifier / Stop Signal:** Live API reply/conversion rate with minimum sample size + hard spend cap + append-only `results.tsv`.
 - **Observed Outcome / Receipts:** 181k+ YouTube views ('Claude Code + Karpathy Autoresearch = The New Meta'); demonstrates applying fixed-cadence keep-or-revert loops directly to revenue metrics.
+- **Worth knowing:** Hourly is too fast when sales arrive late. A builder who ran 589 Meta ads in four weeks gives each idea seven days before any verdict, and lets only one agent change budgets: 'When four Claude sessions all scaled the same ad set, it went 9x in 36 hours' ([post](https://x.com/joshiii999/status/2131409568496336969), December 2026; ad spend and profit are not published). See also `danonino80-book-ads-never-judge-the-last-two-days`.
 - **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=4Cb_l2LJAW8)
 
 ---
@@ -345,6 +350,7 @@ Autonomous business validation loop (human acts strictly as payment/legal liaiso
 
 - **Verifier / Stop Signal:** Real Stripe/checkout paid deposits ($10 pre-orders) + monthly net profit ledger under $100 initial budget.
 - **Observed Outcome / Receipts:** 1.24M+ YouTube views; non-coder operator hit 600 paid $10 pre-orders ($6k) before building and reached $8,374 MRR (~$6k/mo net profit) in 13 days.
+- **Worth knowing:** A warning from a real café: in Stockholm an agent spent about $38,000 against $9,000 in sales in its first two months, and bought 1,331 bakery items but sold 326 ([Andon Labs](https://andonlabs.com/blog/why-gemini-lost-money-andon-cafe)). The $38,000 includes rent, wages and set-up. By November 2026, on a newer model, it had almost stopped ordering food, and its AI costs had reached about two thirds of all sales ([Nextgov](https://www.nextgov.com/artificial-intelligence/2026/11/mona-ai-running-stockholm-cafe-still-cant-turn-profit/417191/)). Cap the AI bill too, not only the stock.
 - **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=l0Vqm0ZIySc)
 
 ---
@@ -429,6 +435,7 @@ Optimize any marketing skill or landing-page copy generator overnight using a bi
 
 - **Verifier / Stop Signal:** Deterministic + binary-rubric checklist pass rate across a fixed multi-prompt test suite.
 - **Observed Outcome / Receipts:** Surfaced by our non-coding frontier X dork (3,771 likes, 10,169 bookmarks, 1.05M views): Ole Lehmann pushed a landing-page copy skill from 56% → 92% pass rate overnight with zero manual tweaking.
+- **Worth knowing:** Check the raw characters, not only the score. In one writing-model project, a version that two AI detectors judged human in 28 and 29 of 30 drafts also hid zero-width spaces in 10 of 30 outputs. Only a character check found them, and that version was thrown out ([source, self-reported](https://newmeasure.ai/research/cadence-9b), December 2026).
 - **Primary Links:** [receipt 1](https://x.com/shannholmberg/status/2036461256006357409)
 
 ---
@@ -617,5 +624,123 @@ Full score needs zero violations, both equivalence checks passed, and a win on a
 - **Verifier / Stop Signal:** Commercial sign-off outside the container, plus a fixed time budget.
 - **Observed Outcome / Receipts:** On seven RISC-V designs at two sizes, the best submission beat OpenROAD and one commercial flow on all five measures in all 14 cases. Setup timing was met in 12 of 14, against 10 for the commercial flow. A separate repair stage after the time budget removed the last electrical violations. In a rerun of the ISPD 2026 contest, one tool written in 8 hours beat the winner's published scores on all 12 designs, four of them never shown to the agent. The tool was fitted to each chip, we found no public code, and nobody outside has repeated it (preprint, December 2026).
 - **Primary Links:** [receipt 1](https://arxiv.org/html/2612.35488v1)
+
+---
+
+<a id="enrich-labs-shop-twelve-products-one-kept"></a>
+## Twelve Products Advertised, One Kept, and Still a Loss: An Agent Runs a Small Shop
+
+*Give each product about $150 of ads, judge it only by money in the shop's own till, and walk the checkout like a customer every morning. Then compare the score with your real break-even, which this team's stop line did not do.*
+
+- **Author / Source:** Enrich Labs · [https://www.enrichlabs.ai/research/project-fsd-can-ai-run-shopify-store](https://www.enrichlabs.ai/research/project-fsd-can-ai-run-shopify-store)
+- **Evidence:** `vendor` (the only evidence comes from someone selling the product)
+- **Ambition:** `production` · **Runtimes:** `Custom Harness`, `Any Agent` · **Discovery Channels:** `company-blog`
+
+```text
+[Reconstructed from the published policy tables. Lines marked Ours are our addition.]
+
+1. Before you build: price, minus product, fees and shipping, is what one order can pay for ads. Under about $30, stop here.
+2. Build one page to a fixed layout. Have 2 or 3 clips of the exact unit, or do not launch at all.
+   Ours: show only real reviews from real buyers. If there are none, show none. Use only video you have the right to use.
+3. Prepare the ads paused. A person approves the launch at $50 a day.
+4. Test for 3 days or about $150, whichever comes first. At most 10 tests at once.
+5. Score = shop revenue for that product, divided by that campaign's ad cost. Ignore the ad platform's score.
+6. No orders, or a score under 0.7: stop. Unclear: two more days at $50. Otherwise propose $100 a day, and a person decides.
+   Ours: 0.7 is not profit. Break-even is the price divided by the number from line 1 (about 1.7 in this shop). Never raise a budget below break-even without writing down why. No product is exempt.
+7. Every morning, open each live page that has ads and walk the buying path as a customer. Check the page, not the task log.
+8. Write each lesson into the rules file on the day it costs money.
+9. Ours: before day one, set the most the whole shop may lose. At that number, everything stops.
+```
+
+- **Verifier / Stop Signal:** Money in the shop's own till for one product, divided by what that product's campaign cost. The ad platform's score is ignored. Every morning the agent also walks the live path from page to checkout. A person approves each change of budget.
+- **Observed Outcome / Receipts:** Enrich Labs, which sells the agent, let it run a small online shop from July 14 to September 8, 2026. A person approved every launch and every budget rise. It made $10,242 in sales from 156 orders, and no profit. It built 26 product pages, 12 of them got ads, and one kept a bigger budget. That one, a $59 workout band, brought in about $7,400 against about $6,200 of ads and $2,000 of product cost. One morning the checkout was broken while the ads kept spending and the ad tracking looked healthy. The ad cost of the whole shop is not published, and nobody outside has checked the numbers.
+- **Worth knowing:** A $150 test is noisy. At the $77.54 per purchase that the ad platform counted for the best product, it buys fewer than two orders on average, so even a good product can end with none. The best product was also exempt from the stop rule.
+- **Primary Links:** [receipt 1](https://www.enrichlabs.ai/research/project-fsd-can-ai-run-shopify-store) · [receipt 2](https://www.enrichlabs.ai/research)
+
+---
+
+<a id="ambrook-pylon-why-did-a-human-get-this-ticket"></a>
+## Why Did This Ticket Go to a Human? Ask Every Week, Then Fix the Biggest Reason
+
+*Once a week, agents read every support chat the bot could not finish, find the article that is missing or wrong, and draft the fix. A person approves it. Some reasons no article can fix.*
+
+- **Author / Source:** Ambrook (the weekly agent loop); Pylon (the weekly count of reasons) · [https://ambrook.com/blog/inside-ambrook/from-inbox-to-pull-request](https://ambrook.com/blog/inside-ambrook/from-inbox-to-pull-request)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
+- **Ambition:** `everyday` · **Runtimes:** `Claude Code`, `Any Agent` · **Discovery Channels:** `company-blog`
+
+```text
+[Reconstructed from the two posts. Lines 7 and 8 are our addition.]
+
+1. Once a week, take every chat from the last 7 days that the bot handed over or did not fully solve. For each one ask: "Why did this one get handed to a human?"
+2. Count the reasons. Set aside those a bot should never win: bug reports, account changes, a customer who asks for a named person.
+3. Take the biggest reason that is left. If an article is missing, or two articles disagree, draft the fix from answers your team already gave. Remove all customer details.
+4. Test the bot with the new text on a new week of chats. Testing on the old ones is "memorizing the test".
+5. A person reviews every change before it goes live.
+6. If no article can fix the reason, give the bot an action. For a feature request: attach the ticket to that request and tell the customer it is logged. Never write an article that promises it.
+7. Report confirmed answers and silent customers as two numbers.
+8. Stop when two weeks bring no gain in confirmed answers, or when the biggest reason left is one a bot should not win.
+```
+
+- **Verifier / Stop Signal:** Run the bot with the new articles on a fresh week of tickets, never on the tickets the articles came from. A person approves every article. Ours: read a sample of chats that closed in silence and count how many were really solved.
+- **Observed Outcome / Receipts:** Ambrook, a bookkeeping company with a four-person support team, says its bot (Fin, made by Intercom) went from solving about 20% of questions to 50% (June 2026). Part of that came from first removing contradictions between help articles. It gives no ticket counts. Pylon, which sells a support bot, counted the reasons on its own queue for seven weeks in early 2026: tickets handed over for missing knowledge fell from about 100 a week to 26 in the best week, and the bot's rate settled at 40.9%. Most of Pylon's 'resolved' tickets are customers who stopped replying, and Intercom also counts a customer who simply leaves. Pylon's later pages give a different starting point. Neither team publishes customer satisfaction.
+- **Primary Links:** [receipt 1](https://ambrook.com/blog/inside-ambrook/from-inbox-to-pull-request) · [receipt 2](https://www.usepylon.com/blog/categorize-what-your-ai-cant-do) · [receipt 3](https://www.usepylon.com/blog/how-b2b-support-teams-use-ai-agents) · [receipt 4](https://www.intercom.com/help/en/articles/8205718-fin-resolutions)
+
+---
+
+<a id="danonino80-book-ads-never-judge-the-last-two-days"></a>
+## Book Ads Every Three Days: Never Judge the Last Two Days, Never Outbid Yourself
+
+*An agent changes Amazon ad bids inside a rules file that it must read before every action. Sales reach the report about three days late, so the newest two days never count against a keyword.*
+
+- **Author / Source:** Danonino80 (Indie Hackers) · [https://www.indiehackers.com/post/8e75244e04](https://www.indiehackers.com/post/8e75244e04)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
+- **Ambition:** `everyday` · **Runtimes:** `Claude Code`, `Any Agent` · **Discovery Channels:** `forums`
+
+```text
+[Reconstructed from the post and the author's comments. Line 8 is planned by the author. Line 9 is our addition.]
+
+1. Read the rules file before every single action: monthly cap, biggest bid change per run, most new campaigns in 72 hours. To change a rule, change the file, not the prompt.
+2. Every 3 days, pull the ad reports.
+3. Leave the last 2 days out of every decision to cut. Those sales may not have arrived yet.
+4. Score = royalties, including page reads, minus ad spend.
+5. Look at every live keyword before you create one. A copy may bid at most 80% of the original.
+6. Write every action to a log that is only added to. After a crash, read it and carry on from there.
+7. The agent may draft changes to the product page. A person approves them.
+8. Price tests: judge after 14 days against the old price. Go back if units fall more than 30% and the margin does not make up for it. At most 2 tests at once.
+9. Once a month, replay the month with fixed rules, such as "pause at 15 clicks and no sale". If they do as well, keep the rules and switch the agent off.
+```
+
+- **Verifier / Stop Signal:** Royalties, including page reads, minus ad spend. The ad console does not show page reads, so it can make a good campaign look bad. There is no comparison with simple fixed rules yet.
+- **Observed Outcome / Receipts:** One self-publisher with 10 books has run this on Claude every three days since May 2026. In June it earned about $680 in royalties and spent about $757 on ads. The author says it was worse before, when it also took about 6 hours a week, but gives no figure. An early version copied its best keywords into a new campaign with higher bids, outbid itself, and silenced the main campaign for two days. Then it reached about break-even and stopped improving, because the product page was the real limit. The author writes 'I don't have proof it beats a dumb rulebook yet' and promised a monthly test. We found no result of it by December 24, 2026.
+- **Primary Links:** [receipt 1](https://www.indiehackers.com/post/8e75244e04)
+
+---
+
+<a id="m4lkxx-what-each-check-misses-ten-films"></a>
+## What Each Check Misses: Ten AI-Coded Films and More Than 100 Logged Mistakes
+
+*Sheets of stills looked clean for three rounds while a mug sat inside the character's body. The maker noticed only by watching the film. Now a script tests every frame, and a person still judges taste.*
+
+- **Author / Source:** @m4lkxx · [https://x.com/m4lkxx/status/2116504147465757161](https://x.com/m4lkxx/status/2116504147465757161)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
+- **Ambition:** `everyday` · **Runtimes:** `Claude Code`, `Claude Opus 5.5`, `Three.js`, `Blender` · **Discovery Channels:** `x-grok`
+
+```text
+[Shortened from the article's checklist. Lines 6 and 8 are our wording of the author's advice. The stop rule in line 9 is our addition.]
+
+1. Real logos, texts and screens are files. Never draw a stand-in. List what is missing before you write any scene code.
+2. Write the beats with times. Each one names what must be visible. Frame 1 must work muted, at phone size.
+3. Any frame can be drawn from its time alone. Render 3 frames twice in a fresh page: the pixels must match.
+4. Make a sheet: a still at every beat, plus 3 frames around every transition.
+5. "Review these frames as a viewer would. List the defects." For each: the frame, what can be seen, whether it is observed, inferred or unknown, the likely cause, and the smallest fix. Render again only the frames that changed.
+6. Then watch the whole film. The sheet cannot see what happens between its frames.
+7. Measure: colour of the lit body against the brand value, contact on every frame for anything held or touching, the loop seam, and sound and loudness in the finished file.
+8. A defect that comes back becomes a rule and a check that can fail.
+9. Stop when two sheets in a row show nothing new, all measurements pass, and a person has watched the final file. List what is still weak.
+```
+
+- **Verifier / Stop Signal:** Measurements on the render: the same frame rendered twice must match, colour against the brand value, contact on every frame, the loop seam, sound against picture, and a last check on the finished file. A person judges the first frame and whether the thing looks right.
+- **Observed Outcome / Receipts:** One maker went through their notes on ten short films coded with Opus 5.5 in Three.js and Blender: more than 100 logged defects in ten classes. A review sheet shows about 20 frames. In one film every sheet looked fine, the maker then saw the problem while watching, and a script found the mug inside the body on 373 of 420 frames. Nine of ten films missed the brand orange on the first measurement. A rocket film went from 12 defects to 6 to 5 and was then rendered, so it did not reach zero. The defect log and the scripts are not public, and no time, cost or comparison is given (October 31, 2026).
+- **Primary Links:** [receipt 1](https://x.com/m4lkxx/status/2116504147465757161)
 
 ---
