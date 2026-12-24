@@ -34,9 +34,30 @@ About 35 loops in this directory sell a swarm or a number of agents. We know of 
 - **Many is not always faster.** With helpers, the average run took longer in 14 of 15 pairs. On jobs that both ways solved, helpers were faster in 28% **[same time limit, more tokens]** (Nanjing study).
 - **A very large real job:** 1,393 helpers cut non-test Python by 34.4% in about 19 active hours, for about $25,000 with the follow-up work. Nobody tried it with one agent **[?]** ([Nous Research, Sep 2026](https://nousresearch.com/refactoring-hermes-with-1393-agents); they make the tool).
 
-Anthropic, Capy, Google, Microsoft, Cohere, Factory, Nous and Hugging Face sell or make agent tools. Vals AI sells testing.
+Anthropic, Capy, Cognition, Google, Microsoft, Cohere, Factory, Nous and Hugging Face sell or make agent tools. Vals AI and Artificial Analysis sell testing.
 
 **Before you add agents, try a better first instruction:** explore, build, then check. In the Cohere test it gave 5.6 of a team's 9.7 points. With Opus 4.7 it made the score worse, so test it on your own model.
+
+## Can a cheap model write while a strong one leads?
+
+**In the larger tests below, a cheaper helper cut the bill by 31 to 39%. That does not make the pair the best buy.** In two coding tests that tried other settings, one model alone did as well or better for the money. In one seller's own test and one very large search, the pair won.
+
+| Who does what | Test | Strong model alone | The pair |
+|---|---|---|---|
+| Strong one plans and reviews, cheap one does the rest | 322 coding and code-question tasks, three tries, same effort for the strong model | 58 points, $12.61 | 58 points, $8.75 **[less]** ([Artificial Analysis, read Dec 24, 2026](https://artificialanalysis.ai/agents/coding-agents/comparisons/claude-code-vs-devin-fusion-cli)) |
+| Same, two other pairs | 303 tasks, older version. In the pairs, the strong model ran at a lower effort | 62 points, $12.40. And 62, $7.47 | 62 points, $7.90. And 59, $4.54 **[less]** (second-hand, from [The Batch, Sep 2026](https://www.deeplearning.ai/the-batch/one-agent-works-another-directs). Devin's maker ["partnered"](https://cognition.com/blog/local-fusion) with the tester) |
+| Strong leads, very cheap helpers | 134 coding tasks | 72.1%, $4.78. At low effort 63.0%, $1.84 | 67.9%, $3.27 **[less]** ([Anthropic, Oct 2026](https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence)) |
+| Strong leads, helpers at half the price | 130 planted defects in 22 million tokens, ten runs | 0.827, $200. At high effort 0.850, $236 | Lead at high effort: 0.831, $139 **[less]** (same page, Oct and Nov 2026) |
+| Weaker writes, stronger reviews but cannot run the code | 116 contest problems, 2 older models. The writer was not cheap: $0.19 a task | 91.4%, $0.23 | 89.7%, two problems fewer, $0.44 **[more]** ([UC Davis and others, Jul 2026](https://arxiv.org/abs/2607.21656)) |
+| Strong plans, one at half the price writes | One feature, one run each | $10.73, 19 min | $14.00, 40 min, same tests passed **[more]** ([Copes, Dec 2026](https://flaviocopes.com/one-model-for-everything/)) |
+
+- **Look at other single models.** In the first test, Fable 5.2 alone [also got 58, for $7.51](https://artificialanalysis.ai/agents/coding-agents/comparisons/claude-code-vs-devin-fusion-cli). A newer one, Opus 5.6, got 58 for $1.64. No pair led by either is listed.
+- **The two sides used different tools:** Claude Code alone, Devin for the pair. Devin's maker wrote [one of the three exams](https://artificialanalysis.ai/methodology/coding-agents-benchmarking). No error ranges are given, so 3 points may be chance.
+- **Very cheap helpers were no better than less effort.** Anthropic, which sells both, calls them ["an alternative to lowering effort, not better"](https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence).
+- **The best case is from Devin's maker:** [60.7 against 60.8, for 54% less](https://cognition.com/blog/making-fable-cheaper-than-opus). On newer models it reports [11 to 46% less](https://cognition.com/blog/local-fusion).
+- **Who reviews matters.** A stronger reviewer lifted the weaker writer from 71.6% to 89.7%. A weaker one [fixed 3 answers and broke 13](https://arxiv.org/abs/2607.21656).
+
+**What to do:** run the strong model alone at two effort levels, and the cheap one alone. Keep the pair only if neither reaches the same score for less.
 
 ## How it goes wrong
 

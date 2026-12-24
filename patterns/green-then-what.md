@@ -24,7 +24,7 @@
 | [A search for trading strategies](https://github.com/Nunchi-trade/auto-researchtrading), 103 logged backtests | The score rose from 2.7 to 20.6 | The backtester has [an open bug](https://github.com/Nunchi-trade/auto-researchtrading/issues/7): when a trade flips from long to short, its profit or loss is not booked. [A user's own version](https://github.com/Nunchi-trade/auto-researchtrading/issues/2) lost money on 7 years of 4-hour prices | Outside users, who read the code and tried other data |
 | [A proof system made faster](https://chiefofautism.com/blog/autoresearch-loops) overnight for Octra, a blockchain project | Many times faster, and every proof identical byte for byte | The project's CTO said some changes broke the proofs' safety. The whole night was thrown away | An expert read the changes. Tests use honest inputs, and an attacker picks others |
 | [T3 Code's tool descriptions](https://github.com/pingdotgg/t3code/pull/24850), cut by 63% | 84 of 85 cases passed, up from 66 | A new line stopped agents from [starting two helpers on one model](https://github.com/pingdotgg/t3code/issues/24967) | A user reported it. No case covered it, and now one does |
-| [A web service](https://arxiv.org/abs/2607.25152) (the authors do not name it), improved by its own loop for about six weeks, 61 cycles | All 57 cycles that were judged were accepted. The loop judged them itself, from its own notes | Visits, sign-ups, payments and search listing were zero or flat the whole time | Records kept outside the loop. When those became the judge, the next cycles went from writing analysis to shipping |
+| [A web service](https://arxiv.org/abs/2607.25152) (the authors do not name it), run by its own loop for about six weeks, 61 cycles | All 57 cycles that were judged were accepted. The loop judged itself, from its own notes, and what it asked for was new analysis | Visits, sign-ups, payments and search listing were zero or flat the whole time | Records kept outside the loop. When the goal became those numbers and a separate checker enforced it, the next cycles went from analysis to shipping. The paper does not say whether the numbers then rose |
 
 Three more runs looked back on purpose, as part of the loop:
 
@@ -61,16 +61,18 @@ The same [Google Cloud study](https://cloud.google.com/blog/topics/developers-pr
 
 The code was self-contained Python. The 14% is from 6 tasks, and Google has yet to repeat it on all 18. It means better tests, not better code.
 
-## A better judge did not help, because the answer was somewhere else
+## In one small test, a stronger AI judge was not enough
 
-The authors of the six-week case above then [tested it in a small lab](https://arxiv.org/abs/2607.25152). An agent changed a web page to win more sign-ups from simulated users. Only the judge was different.
+The authors of the six-week case above say one case cannot prove the cause. So they [built a small lab test](https://arxiv.org/abs/2607.25152). An agent changed a sign-up site six times in a row to win more sign-ups. The users were simulated by a formula that looks at four features of the site. Only the judge, and what it told the agent, was different. Each judge got three runs. In all 54 cycles the agent said its change would help. 56% did not.
 
-- **The agent as its own judge:** it said every one of its changes would help. In all 54 cycles of the test, 56% did not. It kept them all, and the page ended worse than its own best version.
-- **A stronger AI as judge:** it read every file, every change and its own past verdicts, and was told to doubt. It still let through 4 of 10 harmful changes and blocked 3 of 8 good ones. The paper gives these as 40% and 37.5%. The counts are our arithmetic.
-- **The real sign-up count as judge:** no harmful change got through. That is true by design, because only a higher count passes.
-- **When the goal could be read from the work itself**, such as "a form with three steps", the same AI judge made no mistakes.
+- **The agent as its own judge:** all 18 changes were kept, and 10 of them did harm (our arithmetic, from 56%). On average, sign-ups rose from 33 to 95, then slid back to 77.
+- **A stronger AI as judge:** it read every file, every change and its own past verdicts, and was told to say no unless there was evidence. It did better, and ended at 87. But it still let through 4 of 10 bad changes and blocked 3 of 8 good ones. The paper gives these as 40% and 37.5%. The counts are our arithmetic.
+- **The simulated sign-up count as judge:** no harmful change got through. That is true by design, because only a higher count passes. It ended at 113. The authors do not claim that this order would hold in more runs.
+- **When the goal could be read from the work itself**, such as "exactly 3" steps and a form, the same AI judge made no mistakes. In an earlier version, where its input was cut short, 17% of what it accepted did not help. The agent as its own judge failed here too, at 50%.
 
-So ask where the answer is. If it is in the files, a careful reader can judge. If it is out in the world, such as sales, sign-ups or real speed, let that number decide. This is a draft paper with one task, one agent model and three repeats, and its plan was not frozen before the runs. Real numbers are also slower and noisier than simulated ones.
+So ask where the answer is. If it is in the files, a careful reader can judge. If it is out in the world, such as sales, sign-ups or real speed, let that number decide. But one number can mislead too. Removing the email check raised the count. The AI judge refused that change, and the paper calls its reason sound.
+
+This is a draft paper with one main task, one agent model and three repeats. The size of the gap depends on the formula. The plan was not frozen before the runs, and the main measure was changed: the first version counted only changes with no effect, not harmful ones, and by that count all three judges score the same. Real numbers are also slower and noisier, so a good change can look bad. We found no repeat and no critic of this test.
 
 ## The opposite problem: a check that is never green
 
@@ -90,7 +92,8 @@ What the team changed:
 ```text
 Before the loop starts:
 1. Set aside a second check the agent is never told about: other inputs, recorded real traffic, or cases from projects you did not use.
-   If the goal lives outside the files, such as sales or real speed, use that number, not an opinion.
+   If the goal lives outside the files, such as sales or real speed, that number is the second check, even if the agent knows it.
+   Do not use an AI's opinion instead. Give the number time to move, and check item 3 too: one number can rise for a bad reason.
 2. Put the expected answers, the tests and the scoring script where the agent cannot write. Use permissions or a hook, not a sentence in the prompt.
 3. Write down what must not get worse, such as waiting time, memory or cost, and measure it on every run.
 

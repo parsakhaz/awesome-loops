@@ -76,3 +76,4 @@ date	channel	source_id	status	loops_added	notes
 2026-12-24	papers	arXiv 2612.04441: Tencent SkillTide	keep	1	Agent claims success in 87% of failed tasks. No control group
 2026-12-24	papers	arXiv 2611.00384 LinkedIn, 2611.23142 Amazon docs, 2609.29172 (company not named)	merged	0	Notes on vespa-turnbull, ambrook-pylon and airbnb-3500
 2026-12-24	papers	arXiv 2611.40842 Sola, 2612.30146 Google Regional Sandbox, 2611.09291 Meta AutoRefine, 2612.21382 eBay AIRun	ledger only	0	Replayed on their own batch, no counts for the agent part, or a very small test
+2026-12-24	papers	arXiv 2607.21656, Artificial Analysis, Anthropic cost page, The Batch, Flavio Copes: a cheap writer with a strong lead	keep	0	Used on patterns/one-agent-or-many.md. No clear yes: the bill fell 31 to 39% in larger tests, but one model alone often did as well for the money
