@@ -11,7 +11,7 @@
 - [Adversarial Staff+ Engineer & Security Researcher Deep-Dive](#kitze-adversarial-staff-security-audit): Zero-filler adversarial audit tracing races, TOCTOU, authz bypasses, crypto misuse, and performance cliffs with file:line proof.
 - [24/7 Local DeepSec Scanner → Multi-Model Council Fix Loop](#deepsec-247-plus-council-loop): Run Vercel Labs' deepsec around the clock on a local model, then pass what it finds to Theo's multi-model council skill to fix.
 - [10-Agent Intercom Exploit Swarm ('Wasps in a Bag')](#wasps-in-a-bag-exploit-swarm): Drop 10 parallel agents into an isolated VM with a shared intercom and one order: find exploits.
-- [RedAmon: Autonomous Recon → Exploit → Remediation PR Loop](#redamon-autonomous-red-team-pr): An open-source loop for systems you own: map the attack surface, test it behind human approval gates, rank what is real, and open pull requests with fixes.
+- [RedAmon: Autonomous Recon → Exploit → Remediation PR Loop](#redamon-autonomous-red-team-pr): An open-source loop for systems you own: map the attack surface, test it, rank what is real, and open pull requests with fixes. A person approves each risky step, unless you switch that off.
 - [Theo's sol-loop: Budgeted Cross-Model Adversarial Review Loop](#theo-sol-loop-adversarial-review): Have GPT Sol review your diff in a loop of up to 3 rounds (5 for risky code), with numbered findings, until it approves or the rounds run out.
 - [Anthropic Mozilla Firefox & Project Glasswing Vuln-Hunting Loop](#anthropic-firefox-glasswing-security): Autonomous high-severity zero-day discovery, verification, and patch-triage loops across critical open-source software.
 - [Shopify's Agentic Security & Test-Oracle Harness](#shopify-security-test-oracle): Discover vulnerabilities in a massive Rails monolith, prove each one by writing an automated test case, and open a tuned fix PR.
@@ -195,7 +195,7 @@ Rules:
 <a id="redamon-autonomous-red-team-pr"></a>
 ## RedAmon: Autonomous Recon → Exploit → Remediation PR Loop
 
-*An open-source loop for systems you own: map the attack surface, test it behind human approval gates, rank what is real, and open pull requests with fixes.*
+*An open-source loop for systems you own: map the attack surface, test it, rank what is real, and open pull requests with fixes. A person approves each risky step, unless you switch that off.*
 
 - **Author / Source:** samugit83 (RedAmon) · [https://github.com/samugit83/redamon](https://github.com/samugit83/redamon)
 - **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
@@ -209,8 +209,8 @@ Run an authorized closed-loop red-team cycle against the staging target:
 ```
 
 - **Verifier / Stop Signal:** Reproducible exploit fails after patch + full CI suite passes + human approval gate before merge.
-- **Observed Outcome / Receipts:** The project reports solving 101 of 104 challenges in the XBOW web-security benchmark and says it publishes the raw session for each solve. We have not checked those sessions. That result covers finding holes, not the quality of its fix pull requests.
-- **Primary Links:** [receipt 1](https://github.com/samugit83/redamon) · [receipt 2](https://github.com/samugit83/redamon/wiki/XBOW-Validation-Benchmark)
+- **Observed Outcome / Receipts:** The project reports solving 101 of 104 challenges in the XBOW web-security benchmark and says it publishes the raw session for each solve. We have not checked those sessions. Ostorlab, which sells its own AI pentest product, tried nine open-source tools on one practice banking app (2026). RedAmon went furthest and made itself an admin account. Neither result covers the quality of its fix pull requests.
+- **Primary Links:** [receipt 1](https://github.com/samugit83/redamon) · [receipt 2](https://github.com/samugit83/redamon/wiki/XBOW-Validation-Benchmark) · [receipt 3](https://blog.ostorlab.co/9-open-source-ai-pentest-tools-2026.html) · [receipt 4](https://www.redamon.org/)
 
 ---
 
@@ -258,7 +258,7 @@ Autonomous defensive security audit loop (authorized repos only):
 ```
 
 - **Verifier / Stop Signal:** Deterministic crash/exploit reproducer + sanitizer verification + maintainer triage.
-- **Observed Outcome / Receipts:** Claude Opus 4.6 found 22 Firefox vulnerabilities in two weeks. With Mythos Preview, Mozilla then fixed 271 in Firefox 150 (April 2026), 180 of them high severity. In Anthropic's open source scan, outside firms had checked 6,265 findings by December 5, 2026 and confirmed 94.1%. Of 5,279 reported to maintainers, 1,424 were patched. Anthropic also says partners found over 10,000 high or critical flaws in their own software.
+- **Observed Outcome / Receipts:** Claude Opus 4.6 found 22 Firefox vulnerabilities in two weeks, 14 of them high severity. That is more than were reported in any single month of 2025. With Mythos Preview, Mozilla then fixed 271 in Firefox 150 (April 2026), 180 of them high severity. In Anthropic's open source scan, outside firms had checked 6,265 findings by December 5, 2026 and confirmed 94.1%. Of 5,279 reported to maintainers, 1,424 were patched. Anthropic also says partners found over 10,000 high or critical flaws in their own software.
 - **Primary Links:** [receipt 1](https://www.anthropic.com/news/mozilla-firefox-security) · [receipt 2](https://hacks.mozilla.org/2026/05/behind-the-scenes-hardening-firefox/) · [receipt 3](https://red.anthropic.com/2026/cvd/) · [receipt 4](https://www.firefox.com/en-US/blog/hardening-firefox-anthropic-red-team/) · [receipt 5](https://www.anthropic.com/news/glasswing-initial-update)
 
 ---
@@ -438,7 +438,7 @@ Wrap every autonomous coding agent in two deterministic runtime middlewares:
 ```
 
 - **Verifier / Stop Signal:** Terminal-Bench 2.0 / internal eval accuracy lift on fixed base model weights.
-- **Observed Outcome / Receipts:** With gpt-5.2-codex fixed, LangChain's deepagents-cli went from 52.8% (just outside the Top 30) to 66.5% (Top 5) on Terminal-Bench 2.0 in February 2026. Several changes were made together: prompt guidance, context about the environment, time warnings, reasoning budget and these two hooks. The post does not say how much each one added.
+- **Observed Outcome / Receipts:** With gpt-5.2-codex fixed, LangChain's deepagents-cli went from 52.8% (just outside the Top 30) to 66.5% (Top 5) on Terminal-Bench 2.0 in February 2026. Several changes were made together: prompt guidance, context about the environment, time warnings, reasoning budget and these two hooks. The post gives separate numbers only for the reasoning budget: 53.9% on the highest setting, where runs timed out, and 63.6% on high. It does not say what each hook added.
 - **Worth knowing:** In a ByteDance replay of 200 frozen tasks, closing a task when the tool reported success gave 17 false completions, and closing it only on a checked outcome gave 4. Naming the failed condition gave 4, and saying only 'check the diagnosis' gave 12. One run per setup, graded by the team that sells the product ([paper](https://arxiv.org/abs/2612.10222)).
 - **Primary Links:** [receipt 1](https://langchain.com/blog/improving-deep-agents-with-harness-engineering)
 
@@ -450,7 +450,7 @@ Wrap every autonomous coding agent in two deterministic runtime middlewares:
 *No claim that work is done until the agent has run the full check in the same message and read its output.*
 
 - **Author / Source:** Jesse Vincent (obra/superpowers) · [https://github.com/obra/superpowers/blob/main/skills/verification-before-completion/SKILL.md](https://github.com/obra/superpowers/blob/main/skills/verification-before-completion/SKILL.md)
-- **Evidence:** `recipe` (a real public prompt or method with no published result)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `everyday` · **Runtimes:** `Any Agent`, `Claude Code`, `Codex` · **Discovery Channels:** `oss-forensics`
 
 ```text
@@ -465,8 +465,8 @@ Before claiming tests pass, lint is clean, a bug is fixed, or a PR is ready:
 ```
 
 - **Verifier / Stop Signal:** Fresh command execution output & exit code 0 present in the same turn as every completion claim.
-- **Observed Outcome / Receipts:** Recipe only. The rule is a public skill in obra/superpowers. The skill file reports no measured effect on false completion claims.
-- **Primary Links:** [receipt 1](https://github.com/obra/superpowers/blob/main/skills/verification-before-completion/SKILL.md)
+- **Observed Outcome / Receipts:** The rule is a public skill in obra/superpowers. The skill file reports no measured effect. In March 2026 the skill registry Tessl tested a copy of it in Claude Code with Sonnet 4.6: 92% on average over three test tasks, or 1.22 times the score without it. Tessl does not say how often false claims of success stopped.
+- **Primary Links:** [receipt 1](https://github.com/obra/superpowers/blob/main/skills/verification-before-completion/SKILL.md) · [receipt 2](https://tessl.io/registry/skills/github/rpamis/comet/verification-before-completion/evals)
 
 ---
 
@@ -490,8 +490,8 @@ Before claiming tests pass, lint is clean, a bug is fixed, or a PR is ready:
 ```
 
 - **Verifier / Stop Signal:** Observed failing test output (red) prior to implementation + passing test suite (green) + concise linear walkthrough.
-- **Observed Outcome / Receipts:** Two chapters of Simon Willison's guide. The walkthrough prompt was used on a SwiftUI app made only by prompting, and the agent explained all six Swift files in detail. For red/green TDD the guide gives reasons and an example prompt, but no measured effect.
-- **Primary Links:** [receipt 1](https://simonwillison.net/guides/agentic-engineering-patterns/red-green-tdd/) · [receipt 2](https://simonwillison.net/guides/agentic-engineering-patterns/linear-walkthroughs/) · [receipt 3](https://simonwillison.net/guides/agentic-engineering-patterns/interactive-explanations/)
+- **Observed Outcome / Receipts:** Two chapters of Simon Willison's guide. The walkthrough prompt was used on a SwiftUI app made only by prompting, and the agent explained all six Swift files in detail. For red/green TDD the guide gives reasons and an example prompt, but no measured effect. A March 2026 paper by others gave a small open model longer tests-first instructions on 100 real bugs. It fixed the same share, 31%, but broke more working tests: 9.94% against 6.08%. Willison's prompt is far shorter, so this may not carry over.
+- **Primary Links:** [receipt 1](https://simonwillison.net/guides/agentic-engineering-patterns/red-green-tdd/) · [receipt 2](https://simonwillison.net/guides/agentic-engineering-patterns/linear-walkthroughs/) · [receipt 3](https://simonwillison.net/guides/agentic-engineering-patterns/interactive-explanations/) · [receipt 4](https://arxiv.org/abs/2603.17973)
 
 ---
 
@@ -578,7 +578,7 @@ Hunt for vulnerabilities in one open-source project at a time. Work on local cop
 *Stop hoping models remember markdown guidelines at hour 4: typecheck your agent rules into a ~4MB Rust gate that intercepts and blocks bad tool calls BEFORE they run.*
 
 - **Author / Source:** itsthecsguy (itsthecsguy/ratchet) · [https://github.com/itsthecsguy/ratchet](https://github.com/itsthecsguy/ratchet)
-- **Evidence:** `recipe` (a real public prompt or method with no published result)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `production` · **Runtimes:** `Claude Code`, `Codex`, `Any Agent` · **Discovery Channels:** `x-grok`, `oss-forensics`
 
 ```text
@@ -591,8 +591,8 @@ Upgrade soft markdown instructions into deterministic pre-execution loop guardra
 ```
 
 - **Verifier / Stop Signal:** Deterministic pre-tool-call Rust policy engine intercepting violations before execution.
-- **Observed Outcome / Receipts:** No result from a real agent run is published. The project's own speed test shows a median of 1.79 ms for an allowed command and a mean of 2.36 ms for a blocked one in Claude Code. By default it lets a call through when it hits an internal error or cannot read the command, so set on_opaque or fail_closed for the rules that matter most.
-- **Primary Links:** [receipt 1](https://github.com/itsthecsguy/ratchet) · [receipt 2](https://x.com/dahaozi130/status/2129006822153699473)
+- **Observed Outcome / Receipts:** One user tried it in four repos with Antigravity (November 30, 2026): a check took 3.1 ms at the median. They listed a few small problems, and did not say how many bad commands it stopped. The project's own speed test shows a median of 1.79 ms for an allowed command and a mean of 2.36 ms for a blocked one in Claude Code. By default it lets a call through when it hits an internal error or cannot read the command, so set on_opaque or fail_closed for the rules that matter most.
+- **Primary Links:** [receipt 1](https://github.com/itsthecsguy/ratchet) · [receipt 2](https://github.com/itsthecsguy/ratchet/issues/3) · [receipt 3](https://x.com/dahaozi130/status/2129006822153699473)
 
 ---
 
@@ -832,6 +832,7 @@ Run an autonomous, Kubernetes-native offensive security loop against an authoriz
 
 - **Verifier / Stop Signal:** A fresh cloud machine running a second model family gets only the frozen reproduction kit, no notes from the finder, and tests the exploit beside a control. Hard limits on spend, memory and models stop a run.
 - **Observed Outcome / Receipts:** Two captains ran 104,397 agent sessions on 8,121 cloud machines in 3 weeks (117.9B tokens, 96.95% from cache). Capy reports 1,498 vulnerabilities triaged across 325 open-source projects and 990 with a working proof. Of the maintainer verdicts that came back, 94.6% confirmed a real bug. Capy does not say how many came back or list the findings, and it sells this product.
+- **Worth knowing:** In Capy's own small test (40 runs, five repos), four workers that only split the folders made the stronger model worse: it hit 3 of 5 repos in place of 5, for $94 against $32 alone. With shared state and separate checks it hit all 5 and proved more bugs (44 against 19), for $120. A cheaper lead model hit 1 repo alone, and all 5 with that setup and cheap helpers, for $14 ([post](https://capy.ai/blog/introducing-capy-swarms)).
 - **Primary Links:** [receipt 1](https://capy.ai/blog/introducing-capy-swarms) · [receipt 2](https://x.com/capydotai/status/2133972355907309693)
 
 ---
@@ -915,7 +916,7 @@ conductor (evidence-driven planning & gap analysis)
 ```
 
 - **Verifier / Stop Signal:** Live target deployment in an isolated lab VM + host-observed SHA-256 receipts + independent `review_falsifier` and clean-room `review_attack_validator` blind exploit replay.
-- **Observed Outcome / Receipts:** The team reports 180 public advisories for closed-source enterprise and network products, 15 confirmed CVEs (4 from vendors, 11 from MITRE) and more than 120 pending. Its site map lists 188 blog pages, but they need JavaScript and we could not read them. 349 agent sessions are public on Hugging Face. The README gives no count of false alarms, and the team also offers its traces as commercial training data.
+- **Observed Outcome / Receipts:** The team reports 180 public advisories for closed-source enterprise and network products, 15 confirmed CVEs (4 from vendors, 11 from MITRE) and more than 120 pending. Its site map lists 188 blog pages, but they need JavaScript and we could not read them. 423 agent sessions from four runs are public on Hugging Face. The team labels 224 as planning, 12 as a working exploit, 23 as possible bugs found by reading only, 15 as an idea proved wrong and 89 as blocked. It gives no rate of false alarms, and it also offers its traces as commercial training data.
 - **Primary Links:** [receipt 1](https://github.com/Exploit-Garbage/Plumb) · [receipt 2](https://0day-rubbish.com/blog) · [receipt 3](https://huggingface.co/datasets/PlumbDataset/plumb-reasoning-traces)
 
 ---
@@ -1211,8 +1212,8 @@ Stop when no row is open. Then run a second, independent check of the closed row
 ```
 
 - **Verifier / Stop Signal:** The Lean kernel, then every review angle, then the merge queue.
-- **Observed Outcome / Receipts:** A Lean maths library that AI agents have written and reviewed since June 2026, under roadmaps that people approve. The project lists Burnside's theorem, Caratheodory's extension theorem and Schur-Weyl duality. In a test on 16 merged pull requests, the new correctness checklist and a plain review each caught defects the other missed. No rate of missed errors is published, and only AI judges have scored the reviews. The project's own guide says 'nothing technical stops a member from rubber-stamping'.
-- **Primary Links:** [receipt 1](https://github.com/TauCetiProject/TauCeti) · [receipt 2](https://github.com/TauCetiProject/TauCetiReview) · [receipt 3](https://lean-lang.org/use-cases/tau-ceti)
+- **Observed Outcome / Receipts:** A Lean maths library that AI agents have written and reviewed since June 2026, under roadmaps that people approve. The project lists Burnside's theorem, Caratheodory's extension theorem and Schur-Weyl duality. In a test on 16 merged pull requests, the new correctness checklist and a plain review each caught defects the other missed, and only AI judges scored them. On December 10, 2026, Anthropic's tools spot-checked six AI-written libraries, Tau Ceti among them, and put serious errors at 0.2% to 1.6% of the statements in each. It does not give Tau Ceti's own figure, and it funds the project. The project's own guide says 'nothing technical stops a member from rubber-stamping'.
+- **Primary Links:** [receipt 1](https://github.com/TauCetiProject/TauCeti) · [receipt 2](https://github.com/TauCetiProject/TauCetiReview) · [receipt 3](https://lean-lang.org/use-cases/tau-ceti) · [receipt 4](https://www.anthropic.com/research/tools-for-a-golden-library)
 
 ---
 

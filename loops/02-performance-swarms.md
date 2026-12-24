@@ -428,8 +428,8 @@ Turn any codebase into a tree-search optimization loop:
 ```
 
 - **Verifier / Stop Signal:** A benchmark score plus gates. A gate is any command that must pass, such as the test suite or a minimum score on held-out cases. A change that fails a gate is dropped even if its score is higher.
-- **Observed Outcome / Receipts:** By the maker's own report: in one run of 50 experiments, evo rewrote a Claude Code skill, and right answers on 20 hard questions rose from 5 to 11. No test on new questions is given. By default the loop stops after five rounds with no gain.
-- **Primary Links:** [receipt 1](https://github.com/evo-hq/evo) · [receipt 2](https://routerplus.com/blog/using-autoresearch-to-improve-harness-skills)
+- **Observed Outcome / Receipts:** By the maker's own report (May 2026): in one run of 50 experiments, evo rewrote the skill files of Claude Code, and right answers on 20 public SealQA questions rose from 5 to 11. No test on new questions is given, so the gain may not carry over. By default the loop stops after five rounds with no gain.
+- **Primary Links:** [receipt 1](https://github.com/evo-hq/evo) · [receipt 2](https://x.com/alokbishoyi97/status/2059610305408462898) · [receipt 3](https://routerplus.com/blog/using-autoresearch-to-improve-harness-skills)
 
 ---
 

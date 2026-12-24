@@ -15,7 +15,7 @@
 - [Bounded API Migration /goal (No Orchestration Required)](#single-codex-goal-api-migration): Move every call site from legacy to v2 with a crystal-clear finish line, often beats complex multi-agent harnesses.
 - [Cloud /schedule Routines: Morning Triage & Docs-Drift Sync](#cloud-schedule-triage-and-docs-sync): Cloud tasks on a schedule that label new issues and check /docs for drift, even with your laptop closed.
 - [Anthropic's 'Dreaming' Offline Memory Consolidation Loop](#anthropic-dreaming-memory-loop): Batch offline reflection loop scanning recent agent transcripts to fix recurring mistakes, prune stale notes, and upgrade future sessions.
-- [Anthropic's GAN-Style Planner → Generator → Evaluator App Loop](#anthropic-long-running-app-harness): Break past single-prompt ceilings on multi-hour app & frontend builds by separating generation from a strict, taste-calibrated evaluator.
+- [Anthropic's GAN-Style Planner → Generator → Evaluator App Loop](#anthropic-long-running-app-harness): For app builds that take hours. A model loses the thread as its context fills, and it is too kind to its own work. So a planner, a builder and a separate strict judge share the job.
 - [How the Claude Code Team Reviews Code: Parallel Bug Hunters, a Vote and a Security Check That Blocks](#anthropic-pr-review-voting-loop): Several agents hunt for bugs at once, a separate group votes on each finding, open findings block the merge, and an agent often fixes them overnight.
 - [Stripe Minions: Fixed Steps, Agent Loops and a Reviewer Called Gru](#stripe-minions-blueprint-loop): Mix fixed code steps (sandbox, lint, push) with agent steps, let a second agent argue with the first before CI, and allow at most two CI runs.
 - [Cursor FastRender: A Planner and Worker Swarm Builds a Demo Browser](#cursor-fastrender-hierarchical-swarm): To run hundreds of coding agents at once, swap the shared lock file for planners, sub-planners and workers with one task each.
@@ -241,7 +241,7 @@ When all specs pass, output <promise>COMPLETE</promise>.
 # Routine 1. Weekday morning triage:
 /schedule every weekday at 9am, label new issues from the last 24h by area and priority, and post a one-line summary on each
 
-# Routine 2. Docs drift check. A push cannot start a routine. A schedule, a pull request or a release can:
+# Routine 2. Docs drift check. A schedule, a pull request, an issue or a release can start it. A push is not on that list, but a CI job can call the routine's API trigger:
 /schedule every weekday at 6pm, check whether the code merged today drifted from the docs in /docs, and open a PR fixing anything out of date
 ```
 
@@ -261,7 +261,7 @@ When all specs pass, output <promise>COMPLETE</promise>.
 - **Ambition:** `production` · **Runtimes:** `Enterprise Harness`, `Claude Code` · **Discovery Channels:** `anthropic`
 
 ```text
-[Our summary. Looking for tool failures, retries and user corrections is our addition, not in the post]
+[Our summary. Recurring mistakes, duplicates and stale notes are in Anthropic's posts. Looking for retries and user corrections is our addition]
 
 Schedule an offline 'dreaming' pass between active sessions:
 1. Scan recent session logs and agent transcripts for recurring tool failures, wasted command retries, and user corrections.
@@ -270,15 +270,15 @@ Schedule an offline 'dreaming' pass between active sessions:
 ```
 
 - **Verifier / Stop Signal:** Score on a fixed set of questions, compared across memory setups.
-- **Observed Outcome / Receipts:** Score on 25 questions rose from 13% (2 dreamed sessions) to 48% (128) in Anthropic's own test.
-- **Primary Links:** [receipt 1](https://www.anthropic.com/research/components-of-agent-memory)
+- **Observed Outcome / Receipts:** Score on 25 questions rose from 13% (2 dreamed sessions) to 48% (128) in Anthropic's own test. Search alone scored 53%, and both together 61%. Anthropic also says that completion rates went up about 6 times in tests by Harvey, a customer that makes legal software.
+- **Primary Links:** [receipt 1](https://www.anthropic.com/research/components-of-agent-memory) · [receipt 2](https://claude.com/blog/new-in-claude-managed-agents) · [receipt 3](https://platform.claude.com/docs/en/managed-agents/dreams)
 
 ---
 
 <a id="anthropic-long-running-app-harness"></a>
 ## Anthropic's GAN-Style Planner → Generator → Evaluator App Loop
 
-*Break past single-prompt ceilings on multi-hour app & frontend builds by separating generation from a strict, taste-calibrated evaluator.*
+*For app builds that take hours. A model loses the thread as its context fills, and it is too kind to its own work. So a planner, a builder and a separate strict judge share the job.*
 
 - **Author / Source:** Prithvi Rajasekaran (Anthropic) · [https://www.anthropic.com/research/harness-design-long-running-apps](https://www.anthropic.com/research/harness-design-long-running-apps)
 - **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
@@ -293,7 +293,7 @@ Multi-agent long-running app harness:
 3. Independent Evaluator (no write tools): Launch the live app in a real browser, test every interactive flow, grade both functional correctness and visual craft against a concrete rubric, and reject with specific defects until all criteria pass.
 ```
 
-- **Verifier / Stop Signal:** A separate agent uses the live app in a browser and scores it against set limits.
+- **Verifier / Stop Signal:** A separate agent uses the live app in a browser and scores it. Each score has a hard limit, and one score below its limit fails the sprint.
 - **Observed Outcome / Receipts:** One run each: a single agent took 20 minutes and $9, and play was broken. The harness took 6 hours and $200, and it worked. With a newer model the author dropped the sprints: 4 hours and $124, on a different app.
 - **Primary Links:** [receipt 1](https://www.anthropic.com/research/harness-design-long-running-apps) · [receipt 2](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents)
 
@@ -399,7 +399,7 @@ Harness engineering operating loop:
 ```
 
 - **Verifier / Stop Signal:** Custom structural linters + CI + automated UI/telemetry verification in isolated worktrees.
-- **Observed Outcome / Receipts:** In five months, three and later seven OpenAI engineers used Codex to build an internal beta of about 1M lines in some 1,500 PRs, with no code written by hand.
+- **Observed Outcome / Receipts:** In five months, three and later seven OpenAI engineers used Codex to build an internal beta of about 1M lines in some 1,500 PRs, with no code written by hand. Hundreds of people inside OpenAI have used it, and it has alpha testers outside. OpenAI estimates it took about a tenth of the time of writing by hand.
 - **Primary Links:** [receipt 1](https://openai.com/index/harness-engineering/) · [receipt 2](https://latent.space/p/harness-eng)
 
 ---
@@ -456,7 +456,7 @@ Fleet migration loop:
 *Keep every labeled open PR green, rebased against main, and moving through review on a 15-minute cadence.*
 
 - **Author / Source:** Boris Cherny · loops.elorm.xyz · t3dotgg/tstack · [https://github.com/t3dotgg/tstack/blob/main/skills/babysit-pr/SKILL.md](https://github.com/t3dotgg/tstack/blob/main/skills/babysit-pr/SKILL.md)
-- **Evidence:** `recipe` (a real public prompt or method with no published result)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `everyday` · **Runtimes:** `Claude Code`, `Codex`, `T3 Code` · **Discovery Channels:** `existing-directory`, `theo-t3`
 
 ```text
@@ -464,7 +464,8 @@ Fleet migration loop:
 ```
 
 - **Verifier / Stop Signal:** Green CI checks + zero unresolved review threads + up-to-date rebase on main.
-- **Observed Outcome / Receipts:** Published as a working skill. No count of pull requests saved or broken is published.
+- **Observed Outcome / Receipts:** In an August 2026 video Theo Browne shows their babysit skill on one pull request. It dealt with 12 review comments, then 4 more, then 1, and the review bots approved it. That is one run, by Theo's own account. No count of pull requests saved or broken is published.
+- **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=q1D90-uGvBg) · [receipt 2](https://github.com/t3dotgg/tstack/blob/main/skills/babysit-pr/SKILL.md)
 
 ---
 
@@ -505,8 +506,8 @@ Phase 3: IMPLEMENT: In a fresh context reading `plan.md`, execute one slice at a
 ```
 
 - **Verifier / Stop Signal:** Human-reviewed `plan.md` + deterministic tests/lints after every implementation slice + context stayed <40%.
-- **Observed Outcome / Receipts:** On BAML, a 300k-line Rust codebase, one bug fix and a cancellation feature were merged. The third PR (WASM) was closed without merging.
-- **Worth knowing:** In March 2026 the author gave a talk called [Everything We Got Wrong About Research-Plan-Implement](https://www.youtube.com/watch?v=YwZR6tc7qYg) and moved to more and smaller steps, with a person answering for each one.
+- **Observed Outcome / Receipts:** On BAML, a 300k-line Rust codebase, one bug fix and a cancellation feature were merged. The third PR (WASM) was closed without merging. The author also says their team of three got two to three times more done after eight hard weeks of changing how it worked.
+- **Worth knowing:** In March 2026 the author took part of this back in [Everything We Got Wrong About Research-Plan-Implement](https://www.youtube.com/watch?v=YwZR6tc7qYg). Do not spend the review on the long plan. Review a short design of about 200 lines, then read the code. After about six months without reading code, the team had to replace large parts of a system. Experts got great results, but their teams often did not.
 - **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=rmvDxxNubIg) · [receipt 2](https://github.com/humanlayer/advanced-context-engineering-for-coding-agents/blob/main/ace-fca.md) · [receipt 3](https://github.com/BoundaryML/baml/pull/2259) · [receipt 4](https://github.com/BoundaryML/baml/pull/2357) · [receipt 5](https://github.com/BoundaryML/baml/pull/2330) · [receipt 6](https://newsletter.pragmaticengineer.com/p/context-engineering-with-dex-horthy)
 
 ---
@@ -700,8 +701,9 @@ Scale multi-agent fleets (20–30 concurrent agents) using Gas Town roles + Bead
 ```
 
 - **Verifier / Stop Signal:** Git-backed Beads ledger state + Witness liveness recovery + Refinery CI merge gate.
-- **Observed Outcome / Receipts:** In August 2026 Yegge said Gas Town had only ever been used to build itself and fell apart with Opus 4.7. Its README now recommends Gas City.
-- **Primary Links:** [receipt 1](https://github.com/gastownhall/gastown) · [receipt 2](https://github.com/gastownhall/beads) · [receipt 3](https://simonwillison.net/2026/Aug/4/steve-yegge/)
+- **Observed Outcome / Receipts:** In August 2026 Yegge wrote "I only ever wound up using it to build itself" and said it fell apart with Opus 4.7. Others used it for more: in April Yegge described a company whose non-technical staff were rebuilding a $30,000-a-year tool on it. Gas Town is now retired, and Gas City replaces it.
+- **Worth knowing:** Yegge's own next harness, Wheelhouse, also runs on Beads. Yegge reports more than 40 agents around the clock and about 175 real commits a day in summer 2026. Then the merge queue became the bottleneck ([post](https://yegge.ai/essays/the-shape-of-things-to-come/)).
+- **Primary Links:** [receipt 1](https://github.com/gastownhall/gastown) · [receipt 2](https://github.com/gastownhall/beads) · [receipt 3](https://yegge.ai/essays/the-shape-of-things-to-come/) · [receipt 4](https://yegge.ai/essays/welcome-to-gas-city/) · [receipt 5](https://yegge.ai/gastown) · [receipt 6](https://simonwillison.net/2026/Aug/4/steve-yegge/)
 
 ---
 
@@ -823,8 +825,8 @@ Define a portable, model-agnostic Goose recipe:
 ```
 
 - **Verifier / Stop Signal:** Shell checks in the recipe run after each try, up to a set number of retries.
-- **Observed Outcome / Receipts:** Anil Muppalla reports a public demo (August 2026) where a goose recipe repaired one build broken by a library upgrade.
-- **Primary Links:** [receipt 1](https://goose-docs.ai/docs/guides/recipes/session-recipes) · [receipt 2](https://github.com/aaif-goose/goose) · [receipt 3](https://anilmuppalla.substack.com/p/loop-engineering-with-goose-from) · [receipt 4](https://github.com/anilmuppalla/goose-dependency-update-loop-demo)
+- **Observed Outcome / Receipts:** On the goose blog (August 2025), one recipe run cut the tool descriptions of a GitHub tool server by 72.5%, and 35 of 36 test requests still gave the exact expected call. Block's security team uses recipes to go from an idea for a detection rule to a pull request, with no numbers given. An outside user, Anil Muppalla, shows one that repaired a build broken by a library upgrade (August 2026).
+- **Primary Links:** [receipt 1](https://goose-docs.ai/docs/guides/recipes/session-recipes) · [receipt 2](https://github.com/aaif-goose/goose) · [receipt 3](https://goose-docs.ai/blog/2025/08/12/mcp-testing/) · [receipt 4](https://goose-docs.ai/blog/2025/07/28/streamlining-detection-development-with-goose-recipes/) · [receipt 5](https://anilmuppalla.substack.com/p/loop-engineering-with-goose-from) · [receipt 6](https://github.com/anilmuppalla/goose-dependency-update-loop-demo)
 
 ---
 
@@ -1110,8 +1112,8 @@ Force every parallel swarm thread to vet its proposed diff with Neon (or a separ
 
 *Append `tokens remaining: X` to every tool result, so the model can pace its exploring, checking and handoff before it runs out of room.*
 
-- **Author / Source:** Harris (`@harris_p10`) · [https://x.com/harris_p10/status/2135154470426468435](https://x.com/harris_p10/status/2135154470426468435)
-- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
+- **Author / Source:** Anthropic (Claude 5.6 system card), shared by Harris (`@harris_p10`) · [https://x.com/harris_p10/status/2135154470426468435](https://x.com/harris_p10/status/2135154470426468435)
+- **Evidence:** `vendor` (the only evidence comes from someone selling the product)
 - **Ambition:** `everyday` · **Runtimes:** `Claude Opus 5.6`, `Claude Code`, `Custom Agent Harnesses` · **Discovery Channels:** `x-dorks`
 
 ```text
@@ -1130,9 +1132,9 @@ CONVERGENCE RULE FOR LONG-HORIZON LOOPS:
 - Exposing live remaining context budget on every tool turn lets frontier models (especially Opus 5.6) dynamically shift from broad exploration to focused implementation, full test verification, and clean disk checkpointing before budget runs out.
 ```
 
-- **Verifier / Stop Signal:** The author's before and after scores on ProgramBench. No run count, task list or code was published.
-- **Observed Outcome / Receipts:** In the author's table, Claude Opus 5.6 went from 78.6% to 95.4% on ProgramBench with the counter. Opus 5.5 did not gain (91.2% without, 91.1% with). One reader reports the opposite effect with 24 agents while auto-compaction was on. Test it on your own harness before you rely on it.
-- **Primary Links:** [receipt 1](https://x.com/harris_p10/status/2135154470426468435)
+- **Verifier / Stop Signal:** Hidden-test pass rate on 166 ProgramBench tasks, with and without the counter, run by Anthropic. It does not say how many runs it made.
+- **Observed Outcome / Receipts:** In Anthropic's own test (166 ProgramBench tasks, December 2026), Claude Opus 5.6 went from 78.6% to 95.4% when it saw the tokens left after each step. Without that, it ran out of room before handing in on 52% of tasks. Sonnet 5.6 went from 80.5% to 92.6% and Fable 5.2 from 85.6% to 91.6%. Opus 5.5 did not gain (91.2% to 91.1%). One reader reports the opposite effect with 24 agents while auto-compaction was on.
+- **Primary Links:** [receipt 1](https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf#page=231) · [receipt 2](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card) · [receipt 3](https://x.com/harris_p10/status/2135154470426468435)
 
 ---
 

@@ -6,9 +6,9 @@
 
 ---
 
-About 35 loops in this directory sell a swarm or a number of agents. One of them, [SmolSwarm](../loops/05-autoresearch-and-science.md#huggingface-smolswarm-self-distilled-team-loop), was tested against a single agent. So on December 24, 2026 we looked for tests that ran both.
+About 35 loops in this directory sell a swarm or a number of agents. We know of two that were tested against a single agent, each by its maker: [SmolSwarm](../loops/05-autoresearch-and-science.md#huggingface-smolswarm-self-distilled-team-loop) and [Capy Swarms](../loops/04-verification-and-security.md#capy-swarms-persistent-captain-vuln-hunt). So on December 24, 2026 we looked for tests that ran both.
 
-**The question to ask of every such claim is who paid more.** Each number below carries a mark: **[same]** both sides had the same budget (we say which kind), **[more]** the team spent more, **[?]** not stated.
+**The question to ask of every such claim is who paid more.** Each number below carries a mark: **[same]** both sides had the same budget (we say which kind), **[more]** the team spent more, **[less]** the team spent less, **[?]** not stated.
 
 | Kind of work | One or many | How many | Evidence |
 |---|---|---|---|
@@ -21,6 +21,7 @@ About 35 loops in this directory sell a swarm or a number of agents. One of them
 | Search many documents | One, on a new model | 3 if many | One 85.3%, team 87.0%, inside the noise, for 1.3 times the cost **[same cap on calls]**. Weaker models gained 5 to 16 points ([Cambridge and Google, Dec 2026](https://arxiv.org/abs/2612.28759)) |
 | Contest maths | Many, on a small model | 4 | 76% against 65%, a 9B model trained for teamwork **[same tokens]** ([Hugging Face, Dec 2026](https://huggingface.co/blog/smolswarm)) |
 | Many tries at one exact score | Tests disagree | Not known | One agent beat a five-branch team on all four problems **[same money]** (same Cambridge study). [METR](https://metr.org/blog/2026-11-20-q4-2026-capability-update/) found that long single runs "plateau too early" and separate tries did better |
+| Hunt for security holes in five repos | One strong model, or a cheap lead with cheap helpers | Not one clear number | Strong model: 5 of 5 repos hit alone for $32. Four workers that only split the folders: 3 of 5 for $94. Shared state and separate checks: 5 of 5 for $120, with 44 proven bugs against 19 **[more]**. A cheaper lead with cheap helpers: 5 of 5 for $14 **[less]** ([Capy, Dec 2026](https://capy.ai/blog/introducing-capy-swarms); one run per repo, and they sell it) |
 | Check finished work | Two fresh reviewers, then a person | 2 | A second reviewer raised known bugs found from about 47% to 72% **[more]** ([one team, Jul 2026](https://doi.org/10.5281/zenodo.21328807)) |
 
 ## What it costs
@@ -33,7 +34,7 @@ About 35 loops in this directory sell a swarm or a number of agents. One of them
 - **Many is not always faster.** With helpers, the average run took longer in 14 of 15 pairs. On jobs that both ways solved, helpers were faster in 28% **[same time limit, more tokens]** (Nanjing study).
 - **A very large real job:** 1,393 helpers cut non-test Python by 34.4% in about 19 active hours, for about $25,000 with the follow-up work. Nobody tried it with one agent **[?]** ([Nous Research, Sep 2026](https://nousresearch.com/refactoring-hermes-with-1393-agents); they make the tool).
 
-Anthropic, Google, Microsoft, Cohere, Factory, Nous and Hugging Face sell or make agent tools. Vals AI sells testing.
+Anthropic, Capy, Google, Microsoft, Cohere, Factory, Nous and Hugging Face sell or make agent tools. Vals AI sells testing.
 
 **Before you add agents, try a better first instruction:** explore, build, then check. In the Cohere test it gave 5.6 of a team's 9.7 points. With Opus 4.7 it made the score worse, so test it on your own model.
 

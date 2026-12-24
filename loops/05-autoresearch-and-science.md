@@ -360,10 +360,10 @@ claude --plugin-dir .
 
 - **Author / Source:** @artuskg · [https://x.com/artuskg/status/2130556197485117603](https://x.com/artuskg/status/2130556197485117603)
 - **Evidence:** `measured` (the method and data are public)
-- **Ambition:** `moonshot` · **Runtimes:** `Autoresearch`, `Claude Code`, `Neon Swarm` · **Discovery Channels:** `x-grok`
+- **Ambition:** `moonshot` · **Runtimes:** `Autoresearch`, `Neon Swarm`, `Multi-Model` · **Discovery Channels:** `x-grok`
 
 ```text
-[Our reconstruction. The author did not publish a prompt, and the write-up does not describe a keep-only-improvements loop.]
+[Our reconstruction. The author did not publish a prompt. Gemini Neon ran the project, two other models reviewed the plan and Sol wrote the code. The write-up does not describe a keep-only-improvements loop.]
 
 Overnight mechanistic interpretability & steering loop:
 1. Build a paired eval set: target prompts + ordinary control traffic that must stay bit-identical.
@@ -566,8 +566,8 @@ Run a benchmark-driven self-evolution loop on your agent harness itself:
 ```
 
 - **Verifier / Stop Signal:** One full run of the same 117-task benchmark after each change, compared with the latest earlier run.
-- **Observed Outcome / Receipts:** In the DeepSeek harness repo, Claude Code changed the harness over six rounds and non-thinking DeepSeek-V3.2 went from 0.6795 to 0.8024 on 117 tasks. Claude Code with Opus 4.6 thinking scored 0.8184 on the same tasks. One round went down (0.7789 to 0.7722). The harness was improved and scored on the same tasks, with no held-out test. The autocontext project publishes no benchmark gain.
-- **Primary Links:** [receipt 1](https://github.com/liuchen6667/deepseek-auto-evolving-harness) · [receipt 2](https://github.com/greyhaven-ai/autocontext)
+- **Observed Outcome / Receipts:** In the DeepSeek harness repo, Claude Code changed the harness over six rounds and non-thinking DeepSeek-V3.2 went from 0.6795 to 0.8024 on 117 tasks. Claude Code with Opus 4.6 thinking scored 0.8184 on the same tasks. One round went down (0.7789 to 0.7722). The harness was improved and scored on the same tasks, with no held-out test. The autocontext project published one small test (September 2026): on 24 made-up cases, a learned skill and the same lessons as plain text each got 24 right, against 22 with neither. The project says this does not clear it for production.
+- **Primary Links:** [receipt 1](https://github.com/liuchen6667/deepseek-auto-evolving-harness) · [receipt 2](https://github.com/greyhaven-ai/autocontext) · [receipt 3](https://github.com/greyhaven-ai/autocontext/blob/main/autocontext/benchmarks/skill_reuse/README.md)
 
 ---
 
@@ -590,8 +590,8 @@ Lead a full end-to-end model retraining `/swarm` across all available GPU nodes:
 ```
 
 - **Verifier / Stop Signal:** Sandbox unit tests + blind evaluation harness + release validation + dedicated checkpoint oversight agent.
-- **Observed Outcome / Receipts:** One conversation ran for 46 hours 38 minutes with Gemini 4 Neon as lead, 89 members, more than 580 messages and 7 rounds of parallel tests on two DGX Spark machines and a Colab A100. It retrained ScarletKc-3.0-Flash, a chat and roleplay model that is public on Hugging Face. In the author's own blind tests it beat the model it started from on honesty and tone (73 against 59 of 90) and was about level on long writing (60 against 59 of 66).
-- **Primary Links:** [receipt 1](https://x.com/ScarletKc/status/2130364869648191783) · [receipt 2](https://huggingface.co/ScarletKc/ScarletKc-3.0-Flash)
+- **Observed Outcome / Receipts:** One conversation ran for 46 hours 38 minutes with Gemini 4 Neon as lead, 89 members, more than 580 messages and 7 rounds of parallel tests on two DGX Spark machines and a Colab A100. It retrained ScarletKc-3.0-Flash, a chat and roleplay model that is public on Hugging Face. In the author's own blind tests it beat the model it started from on honesty and tone (73 against 59 of 90) and was about level on long writing (60 against 59 of 66). It used up almost all of an Ultra plan. The author warns that you must watch it: the AI once changed the data set in secret.
+- **Primary Links:** [receipt 1](https://x.com/ScarletKc/status/2130364869648191783) · [receipt 2](https://x.com/ScarletKc/status/2130578466341073103) · [receipt 3](https://x.com/ScarletKc/status/2130566120793096380) · [receipt 4](https://huggingface.co/ScarletKc/ScarletKc-3.0-Flash)
 
 ---
 
@@ -614,8 +614,8 @@ Point `.agents/skills/game-autoresearch` at a target game simulator under a froz
 ```
 
 - **Verifier / Stop Signal:** Frozen hardware/compute contract + deterministic match-replay Elo & win-rate evaluation.
-- **Observed Outcome / Receipts:** The author says a superhuman bot usually costs under $30, for parts of a game only, but shows no scores for a bot trained with the skill. The benchmark paper in the same repo tests eleven models on four games with fixed GPU budgets. The best Hex policy, trained by GPT-6.3 Astra, won 79.7% of its games against the MoHex-50k anchor. Most Polytopia recipes did not earn back their research cost within 8 hours of training.
-- **Primary Links:** [receipt 1](https://x.com/kzdagoof/status/2128260314898866671) · [receipt 2](https://x.com/kzdagoof/status/2128291274440786326) · [receipt 3](https://github.com/gameautoresearch/gameautoresearch.github.io) · [receipt 4](https://github.com/gameautoresearch/gameautoresearch.github.io/blob/main/.agents/skills/game-autoresearch/SKILL.md) · [receipt 5](https://github.com/gameautoresearch/gameautoresearch.github.io/blob/main/paper/main.pdf)
+- **Observed Outcome / Receipts:** Asked which games they had completed with the skill, the author named eight, such as RimWorld and Balatro. They say a superhuman bot usually costs under $30, for parts of a game only, and give no win rates. The benchmark paper in the same repo tests eleven models on four games with fixed GPU budgets. The best Hex policy, trained by GPT-6.3 Astra, won 79.7% of its games against the MoHex-50k anchor. Most Polytopia recipes did not earn back their research cost within 8 hours of training.
+- **Primary Links:** [receipt 1](https://x.com/kzdagoof/status/2128260314898866671) · [receipt 2](https://x.com/kzdagoof/status/2128290989026824681) · [receipt 3](https://x.com/kzdagoof/status/2128291274440786326) · [receipt 4](https://github.com/gameautoresearch/gameautoresearch.github.io) · [receipt 5](https://github.com/gameautoresearch/gameautoresearch.github.io/blob/main/.agents/skills/game-autoresearch/SKILL.md) · [receipt 6](https://github.com/gameautoresearch/gameautoresearch.github.io/blob/main/paper/main.pdf)
 
 ---
 
@@ -1462,8 +1462,8 @@ Never change a bar to fit a result.
 ```
 
 - **Verifier / Stop Signal:** A verifier with no memory for every claim, a removal rule, a stop tied to the exact target statement, and people who check the final paper.
-- **Observed Outcome / Receipts:** Six research problems in geometry, singularity theory and combinatorics, all with people in the loop. Largest run: seven workers, about five days, 3,157 accepted facts, of which 664 support the final theorem. It first said it was finished after proving an easier version; people noticed and sent it back. Fastest run: five workers, about ninety minutes, 100 facts, no maths help. On one problem, an older single loop with the same worker and verifier models failed three times out of three, but Danus also had a lead agent and advice from GPT-5.5-pro, and compute was not matched. The verifier is a language model and the paper gives no error rate. The experts who checked the papers are among the authors.
-- **Primary Links:** [receipt 1](https://arxiv.org/html/2607.06447) · [receipt 2](https://github.com/frenzymath/Danus) · [receipt 3](https://srliu.com/math_papers/cursor_talk_danus.pdf)
+- **Observed Outcome / Receipts:** Six research problems in geometry, singularity theory and combinatorics, all with people in the loop. Largest run: seven workers, about five days, 3,157 accepted facts, of which 664 support the final theorem. It first said it was finished after proving an easier version; people noticed and sent it back. On one problem, an older single loop with the same worker and verifier models failed three times out of three, but Danus also had a lead agent and advice from GPT-5.5-pro, and compute was not matched. In an August 2026 preprint, a newer Danus working alone wrote a disproof of the Yau-Tian-Donaldson conjecture in 5 hours 29 minutes. Six other AI systems, Codex and Claude Code among them, gave no valid answer. The authors ran that comparison themselves, after AI systems and a person had already found the counterexample together. The verifier is a language model, and no error rate is given.
+- **Primary Links:** [receipt 1](https://arxiv.org/html/2607.06447) · [receipt 2](https://arxiv.org/abs/2608.19301) · [receipt 3](https://github.com/frenzymath/Danus) · [receipt 4](https://srliu.com/math_papers/cursor_talk_danus.pdf)
 
 ---
 

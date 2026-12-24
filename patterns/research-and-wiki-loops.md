@@ -101,6 +101,15 @@ Restore what it can prove, with the link.
 
 This is not the error rate of all our cuts. The first defender began with the doubtful ones and found 40 of 66 wrong. The second found 37 of 88. But an audit without a defender swaps one kind of error for another: false claims go out, and true ones go with them.
 
+**Then we tested our own new sentences.** The audit had also written things. A third defender read 42 more lines in 24 entries, some of them cuts, some our own new wording and some missing links. 28 needed a change. One credited a person with numbers that are Anthropic's own, from page 231 of a system card.
+
+**"Nobody published a result" is a claim too.** In 72 entries we had said so in one way or another. Two readers looked again, at the authors' replies and at people who had tried the loop:
+
+- In 8, the author had published a result after all.
+- In 16, somebody else had tried it and said what happened. Some of those results go against the loop.
+- In 4, our sentence was wrong in another way.
+- 41 stand. 3 could not be checked yet.
+
 ## Loop 2: The research swarm with a hostile checker
 
 Use it to find new things. The finder and the judge must never be the same agent.

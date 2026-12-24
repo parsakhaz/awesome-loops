@@ -20,7 +20,7 @@
 - [De-Sloppify Pass (Post-Agent Diff Polish)](#de-sloppify-pass): Strip debug statements, dead branches, and awkward names from an agent-written diff in <=4 bounded turns.
 - [Proof-First Legacy Code & Obsolete Test Purge](#emanuele-deep-test-legacy-purge): Fan out subagents to prove code and tests are genuinely obsolete before deleting, while fixing real bugs instead of hiding them.
 - [Deepening-Opportunities Architecture Loop (/improve-codebase-architecture)](#matt-pocock-deepen-architecture-report): Scan a codebase for shallow wrappers and leaky seams, get a visual HTML report of possible refactors, then answer hard questions about the one you pick.
-- [The 6-Month Blank-Slate Prompt & Harness Wipe Loop](#boris-6month-blank-slate-prompt-wipe): Every six months, delete your old CLAUDE.md, skills and hooks, see what the new model does without them, and add a rule back only when it is really needed.
+- [The 6-Month Blank-Slate Prompt & Harness Wipe Loop](#boris-6month-blank-slate-prompt-wipe): When a new model comes out, or every six months, delete your old CLAUDE.md, skills and hooks and see what the model does. Add a rule back only when you see it stumble on the same thing again and again.
 - [Amp Trestle: Extract → Resolve → Survey Graph-Driven Migration Loop](#ampcode-trestle-extract-resolve-survey): Amp's open source migration tool turns a codebase into a graph you can query. A ranked list of unexplained parts picks the next step.
 - [Weekly Codebase Gardener: PR-Scoped Weed Patrol That Converts Fixes Into Loud Rules](#paarangat-weekly-codebase-gardener): Run once a week on new PRs: list dead code and repeated AI mistakes, fix the weeds you approve, and turn every fix into a rule, preferably one that fails loudly.
 - [Microsoft `Freehand`: One Bash Tool and a 200-Word Prompt as the Whole Agent Harness](#microsoft-freehand-bitter-lesson-harness): Strip the harness down to about 200 words, one `bash` tool, a context the model edits itself, and a meter for cost, time and context. With frontier models it beat each model's own harness on score and cost in all 11 settings tested.
@@ -344,7 +344,7 @@ Output a visual HTML report ranking the top deepening refactors by leverage, the
 <a id="boris-6month-blank-slate-prompt-wipe"></a>
 ## The 6-Month Blank-Slate Prompt & Harness Wipe Loop
 
-*Every six months, delete your old CLAUDE.md, skills and hooks, see what the new model does without them, and add a rule back only when it is really needed.*
+*When a new model comes out, or every six months, delete your old CLAUDE.md, skills and hooks and see what the model does. Add a rule back only when you see it stumble on the same thing again and again.*
 
 - **Author / Source:** Boris Cherny, Thariq Shihipar and Lydia Hallie (Anthropic) · [https://www.youtube.com/watch?v=qyPCVqFUyDo](https://www.youtube.com/watch?v=qyPCVqFUyDo)
 - **Evidence:** `vendor` (the only evidence comes from someone selling the product)

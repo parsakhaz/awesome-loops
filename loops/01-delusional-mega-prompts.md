@@ -14,7 +14,7 @@
 - [MVP → $100M Production Finish-Line Orchestrator](#mvp-100m-finish-line-orchestrator): Hand a prototype to an orchestrator whose /goal is to boil the ocean and beat real-world competitors.
 - [Recover My Program's Minimal Semantic Model](#minimal-semantic-model-recovery): Extract formal state, transitions, dependencies, hidden nondeterminism, and split refactors into 'provably equivalent' vs 'trust me'.
 - [Delusional Prompt Maxxing Toolkit (Ranked One-Liners)](#delusional-prompt-maxxing-list): High-density single-sentence vectors targeting race conditions, fuzzing, memory, and unrepresentable bug states.
-- [The Codebase Ownership Unlock (Anthropic Fable 5.2 Finding)](#anthropic-ownership-unlock): One sentence in CLAUDE.md or the system prompt that tells the model it owns the code, so it merges duplicates instead of adding to them.
+- [The Codebase Ownership Unlock (Anthropic Fable 5.2 Finding)](#anthropic-ownership-unlock): One sentence in CLAUDE.md or the system prompt that tells the model it owns the code, so it merges duplicates and sometimes fixes related problems.
 - [Alex Albert's New-Model Full-Project Audit](#new-model-full-project-audit): Run this simple whole-repo sweep every time a smarter frontier model drops.
 - [Delete → Simplify → Optimize → Automate Hierarchy Audit](#prefer-deleting-over-simplifying): Force the model to challenge weak assumptions and prioritize deletion above all else.
 - [Scrap & Implement the Elegant Solution (+ Grill & Diff-Proof)](#boris-scrap-and-implement-elegant): Three follow-up prompts from the Claude Code team for the moment after a first working draft.
@@ -209,7 +209,7 @@ Pick one and kick it off as a /goal or swarm:
 
 - **Verifier / Stop Signal:** Benchmarks, existing test suite, property-test generator, or formal counterexample repros.
 - **Observed Outcome / Receipts:** The post gives no result of its own. A blogger tested all four lines against plain requests on Opus 5.5 (December 2026, mostly one run each). "100x faster" made one script about 110 times faster, against 7 times. The property tests caught 9 of 9 planted bugs, against 6. The invariants line found 22 counterexamples. "Delete half" cut nothing in three tries. Theo showed two of their own runs: over half of T3 Code's unit tests removed, and a phone app 86 percent faster. Other users got mixed results.
-- **Worth knowing:** A goal the agent cannot measure goes nowhere. The blogger rescued "delete half" with one more sentence: the score is the line count, the output must not change by a single byte, and do not stop at analysis. Then 1,920 lines became 960 in 22 minutes, with the same output on hidden tests. But half of that cut was blank lines and longer lines, so count statements too ([test](https://note.com/takibisan/n/n745c44bf1456)).
+- **Worth knowing:** A goal the agent cannot measure goes nowhere. The blogger rescued "delete half" with one more sentence: the score is the line count, the output must not change by a single byte, and do not stop at analysis. Then 1,920 lines became 960 in 22 minutes, with the same output on hidden tests. But some of that was only blank lines and longer lines: counted in statements, the cut was 39%. So count statements too ([test](https://note.com/takibisan/n/n745c44bf1456)).
 - **Primary Links:** [receipt 1](https://x.com/poteto/status/2126754224843473374) · [receipt 2](https://note.com/takibisan/n/n745c44bf1456) · [receipt 3](https://www.youtube.com/watch?v=DkNUoPbqdQ4) · [receipt 4](https://x.com/rohit3a/status/2126754528586531321) · [receipt 5](https://x.com/qflen00/status/2126772887411704180) · [receipt 6](https://x.com/motatoeshq/status/2126894616515576225)
 
 ---
@@ -334,7 +334,7 @@ Choose a target constraint and run as a /goal loop:
 <a id="anthropic-ownership-unlock"></a>
 ## The Codebase Ownership Unlock (Anthropic Fable 5.2 Finding)
 
-*One sentence in CLAUDE.md or the system prompt that tells the model it owns the code, so it merges duplicates instead of adding to them.*
+*One sentence in CLAUDE.md or the system prompt that tells the model it owns the code, so it merges duplicates and sometimes fixes related problems.*
 
 - **Author / Source:** Anthropic · [https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2)
 - **Evidence:** `vendor` (the only evidence comes from someone selling the product)
@@ -347,7 +347,7 @@ This codebase is yours: what it's for and how it's built are your call, and you'
 ```
 
 - **Verifier / Stop Signal:** Count how often duplicate code gets merged with and without the sentence, and read the diff for changes you did not ask for.
-- **Observed Outcome / Receipts:** In Anthropic's tests on small coding tasks, Claude Fable 5.2 merged duplicate code in about half of the runs with this sentence and in under a tenth without it, for about 1.5 times the output tokens. Anthropic has since replaced the sentence. The new one reached about 75 percent of runs, used 70 to 80 percent more output tokens and made changes nobody had asked for.
+- **Observed Outcome / Receipts:** In Anthropic's tests on small coding tasks, Claude Fable 5.2 merged duplicate code in about half of the runs with this sentence and in under a tenth without it, for about 1.5 times the output tokens. It sometimes made related fixes too, but Anthropic gives no number for those. Anthropic has since replaced the sentence. The new one reached about 75 percent of runs, used 70 to 80 percent more output tokens and made changes nobody had asked for.
 - **Primary Links:** [receipt 1](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2) · [receipt 2](https://web.archive.org/web/20261111001041/https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2) · [receipt 3](https://x.com/bebuu_ai/status/2120080226801820156)
 
 ---

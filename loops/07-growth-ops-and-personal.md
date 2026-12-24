@@ -461,8 +461,8 @@ Close the Sim2Real robotics optimization loop on `pollen-robotics/microduck_rl`:
 ```
 
 - **Verifier / Stop Signal:** Tests in simulation, a rehearsal in CPU MuJoCo, then a trial on the real robot.
-- **Observed Outcome / Receipts:** On one real robot (Dec 15, 2026), grasp policy v3 held 8 of 26 grasps and v2 held 20 of 34, though v3 held long objects more often in simulation.
-- **Primary Links:** [receipt 1](https://github.com/pollen-robotics/microduck_rl) · [receipt 2](https://github.com/pollen-robotics/microduck_rl/blob/main/CLAUDE.md) · [receipt 3](https://huggingface.co/pollen-robotics/microduck-object-grasp-v3) · [receipt 4](https://x.com/pollenrobotics/status/2093035817241661639)
+- **Observed Outcome / Receipts:** Walking carries over: NVIDIA and Pollen show the real robot walking and getting up after being knocked over (October 2026, trained in a second simulator, no success rate given). Grasping is harder. On one real robot (Dec 15, 2026), grasp policy v3 held 8 of 26 grasps and v2 held 20 of 34, though v3 held long objects more often in simulation.
+- **Primary Links:** [receipt 1](https://github.com/pollen-robotics/microduck_rl) · [receipt 2](https://github.com/pollen-robotics/microduck_rl/blob/main/CLAUDE.md) · [receipt 3](https://huggingface.co/blog/nvidia/microduck-isaac-lab-sim-to-real) · [receipt 4](https://huggingface.co/pollen-robotics/microduck-object-grasp-v3) · [receipt 5](https://x.com/pollenrobotics/status/2093035817241661639)
 
 ---
 
