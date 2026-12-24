@@ -2,7 +2,7 @@
 
 > A loop stops when its check passes. That tells you the check passed. These are real runs where someone looked a second time, and what they found.
 
-[← Back to README](../README.md) · [Loops Their Makers Switched Off](switched-off.md) · [Loop Anatomy](anatomy-of-a-loop.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+[← Back to README](../README.md) · [Loops Their Makers Switched Off](switched-off.md) · [Can an Agent Run a Business?](agent-run-businesses.md) · [Loop Anatomy](anatomy-of-a-loop.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ---
 
