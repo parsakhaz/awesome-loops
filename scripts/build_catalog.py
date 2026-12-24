@@ -1198,7 +1198,7 @@ Hi, read program.md and let's kick off an autonomous experiment loop on branch a
 4. Loop indefinitely (~12 experiments/hr, ~100 overnight). Never modify `prepare.py` or the evaluator. (The author sets no limit. Set your own: a number of runs, hours or dollars.)""",
         "verifier": "Immutable `evaluate_bpb` in `prepare.py` under a strict 5-minute wall-clock budget + append-only `results.tsv`.",
         "outcome": "In about 2 days the agent tried about 700 changes on a small nanochat model (depth 12). About 20 improved validation loss, and together they carried over to a deeper model (depth 24), cutting the time to reach GPT-2 level from 2.02 to 1.80 hours, about 11%. The nanochat leaderboard lists the result as an average of 5 runs. A second round reached 1.65 hours.",
-        "note": "First run the unchanged baseline at least ten times and write down how much the score moves. Of 18 deployed research loops surveyed in December 2026, 16 kept a change after one run. At the end, rerun the winner and report only those runs ([paper](https://arxiv.org/abs/2612.36359)). In an outside rerun of a shorter public session (126 tries, not the run above), 75% of the logged gain came back ([audit, partly behind a sign-in](https://alphasignal.ai/deep_dive/when-should-your-autoresearch-agent-trust-a-training-run)).",
+        "note": "First run the unchanged baseline at least ten times and write down how much the score moves. Of 18 deployed research loops surveyed in December 2026, 16 kept a change after one run. At the end, rerun the winner and report only those runs ([paper](https://arxiv.org/abs/2612.36359)). In an outside rerun of a shorter public session (126 tries, not the run above), 75% of the logged gain came back ([audit, partly behind a sign-in](https://alphasignal.ai/deep_dive/when-should-your-autoresearch-agent-trust-a-training-run)). Look at where a gain comes from. In a 35-hour run on an old Kaggle contest, 63% of it came from longer training alone, and an audit found that the agent had chosen thresholds again on the test data ([post in Japanese](https://qiita.com/hisashi-ito/items/f050d11715a389a87a0b), November 2026).",
         "receipts": ["https://github.com/karpathy/autoresearch", "https://x.com/karpathy/status/2031135152349524125", "https://github.com/karpathy/nanochat/blob/master/dev/LEADERBOARD.md"],
         "tags": ["autoresearch", "karpathy", "ml", "keep-or-revert", "overnight"]
     },
@@ -6413,6 +6413,7 @@ Set-up:
 5. Run the short text on other models, and read user reports after release. Turn each new bug into a case.""",
         "verifier": "85 replayed cases, 2 or 3 runs each, against the old text on the same model.",
         "outcome": "On 85 cases from real mistakes, Sonnet went from 66 to 84 while tool descriptions shrank by 63%. Text no case covered was cut harder. Users found a bug the test missed: a new line stopped agents starting two helpers on one model. It was fixed in days. All the team's numbers.",
+        "note": "Rules grow. One builder's rules went from about 1,200 to about 4,000 words, and a size check at commit now stops that ([post in Spanish](https://www.webreactiva.com/blog/loop-infinito-agentes-ia-experiencia), December 2026). Its effect was not measured.",
         "receipts": ["https://github.com/pingdotgg/t3code/pull/24850", "https://github.com/pingdotgg/t3code/pull/24635", "https://github.com/pingdotgg/t3code/pull/25423", "https://github.com/pingdotgg/t3code/issues/24967"],
         "tags": ["evals", "tool-descriptions", "context", "ablation", "t3code"]
     },
@@ -6773,6 +6774,40 @@ Stop when every candidate is fixed, refuted or on the NOT PROVEN list.""",
         "note": "This is not tax or bookkeeping advice. Rules differ by country, so a trained person must check the result. Imoto's 11 mistakes: 5 about what a purchase was for, 4 about local tax rules the agent had not been given, 2 payments that covered two things. Neither post shows its data or says that an accountant checked the result. Mateev's full skill is not in the post. Imoto had Claude Code build a script that can run again, and sells a book on Claude Code.",
         "receipts": ["https://buttondown.com/benmateev/archive/a-month-of-invoices-in-one-command/", "https://dev.to/kenimo49/i-let-claude-code-run-a-month-of-my-business-books-it-reconciled-200-transactions-and-513d"],
         "tags": ["bookkeeping", "receipts", "human-gate", "sampling", "non-coding"]
+    },
+    {
+        "id": "kawasaki-isucon-practice-on-old-contests",
+        "title": "Practise on Old Contests, Then Nobody Types: a Solo Win at ISUCON2026",
+        "tagline": "Rebuild old contests and let the agent play them again and again. Those runs showed that an almost plain agent beat the carefully built one. With a few additions it then won the real 8-hour contest.",
+        "category": "02-performance-swarms",
+        "ambition": "moonshot",
+        "evidence": "reported",
+        "runtimes": ["Claude Code", "Any Agent"],
+        "channels": ["forums"],
+        "author": "Yoshinori Kawasaki (team Typing Bears)",
+        "source_url": "https://zenn.dev/luvtechno/articles/isucon2026-competition-day",
+        "prompt": """[Our summary of two posts in Japanese by Yoshinori Kawasaki. The words in quotes are Kawasaki's, the translation is ours. Ours: the first sentence of step 1 and all of step 10]
+
+BEFORE THE CONTEST (a person decides what changes between runs)
+1. Check that the rules allow AI agents. Rebuild an old contest with its servers, its own load test and its web portal. Show the agent only what the teams saw on the day. It must not be able to log in to the load-test machine.
+2. Copy the final check too. Restart all servers in a random order. Before the load test resets the data, look whether everything written before the restart is still there.
+3. Write down what this run must show. Start the agent in an empty setup, without your own skills, memory and tools. Let it work alone, up to the full 8 hours.
+4. Check that the records of the run are sound. Compare with the last run and the best run. Only confirmed faults become issues, with a hand-over for the next run.
+5. Also run the agent with almost no instructions. If that wins, start again from there. Add an instruction only where the plain agent failed in a run.
+
+THE CONTEST (nobody types)
+6. The first message is one line: "Read CONDITIONS.md, check the conditions for this run, then solve ISUCON." That file holds the hours, the rules and the address of the portal.
+7. The agent reads the manual, measures, makes a change and runs the load test. If the score falls, it takes the change back.
+8. No new best score for 30 minutes: a hook asks for a reviewer in a fresh context. The reviewer compares the log of decisions with a list of moves that helped in earlier runs. The agent tests each idea and drops what does not help.
+9. In the last 40 minutes: remove the measuring tools, stop scheduled jobs, restart all servers and check the data. If only the last load test counts, work out from past scores and the time left what the remaining tries are worth. Stop when the last score is at least that high.
+
+AFTERWARDS
+10. Before any of this goes into a real service, list every change that helps the score but not the users, and take it out.""",
+        "verifier": "The organisers' load test gives every score, and the agent cannot log in to that machine. After the contest the organisers restart the servers and test again. A team whose score does not hold is disqualified.",
+        "outcome": "First of 579 ranked teams at ISUCON2026 (October 31, 2026): 625,857 points, second place 475,546. One person entered, and by their own account typed nothing during the contest. The first load test gave 4,173. Before that: 159 practice runs in about 3 months. On one old contest, the plain agent had 697,671 points after 1 hour, the built-up one 688,906 after 8. Biggest limit: one contest, and luck. The same final version scored from 474,987 to 629,638 in 12 load tests.",
+        "note": "Sources in Japanese, our translation. Do not copy two moves. The agent answered users in Asia more slowly on purpose, because other regions scored 1.5 times as much. It also stopped checking whole pictures, so broken ones can pass. Most ideas from the reviewer lowered the score, and [another entrant](https://zenn.dev/marie673/articles/isucon2026-full-harness) took that step out because it changed no decision. The 55 lines of instructions are not in the posts. Plain against built-up: few runs, older model. NaCl_5alt, also alone with the same tool and model, prepared for 5 days and sent five messages: 208,983 points, place 38.",
+        "receipts": ["https://zenn.dev/luvtechno/articles/isucon2026-competition-day", "https://zenn.dev/luvtechno/articles/isucon2026-preparation", "https://isucon.net/archives/60126600.html", "https://isucon.net/archives/59966826.html", "https://isucon.net/archives/isucon2026-problem-review.html", "https://zenn.dev/5alt_nacl/articles/isucon2026-solo-ai-agent"],
+        "tags": ["web-performance", "contest", "practice-runs", "harness", "unattended"]
     }
 ]
 

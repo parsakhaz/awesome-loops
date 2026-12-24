@@ -583,6 +583,7 @@ THE TEST
 
 - **Verifier / Stop Signal:** 85 replayed cases, 2 or 3 runs each, against the old text on the same model.
 - **Observed Outcome / Receipts:** On 85 cases from real mistakes, Sonnet went from 66 to 84 while tool descriptions shrank by 63%. Text no case covered was cut harder. Users found a bug the test missed: a new line stopped agents starting two helpers on one model. It was fixed in days. All the team's numbers.
+- **Worth knowing:** Rules grow. One builder's rules went from about 1,200 to about 4,000 words, and a size check at commit now stops that ([post in Spanish](https://www.webreactiva.com/blog/loop-infinito-agentes-ia-experiencia), December 2026). Its effect was not measured.
 - **Primary Links:** [receipt 1](https://github.com/pingdotgg/t3code/pull/24850) · [receipt 2](https://github.com/pingdotgg/t3code/pull/24635) · [receipt 3](https://github.com/pingdotgg/t3code/pull/25423) · [receipt 4](https://github.com/pingdotgg/t3code/issues/24967)
 
 ---

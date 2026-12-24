@@ -2,7 +2,7 @@
 
 > Multi-hour autonomous optimization runs targeting wire bytes, binary size, cold start, SQL queries, async hot paths, and GPU/Metal kernels.
 
-**35 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**36 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -41,6 +41,7 @@
 - [Know How Far You Are From the Floor: An LP Solver Rebuilt Overnight and Tested on Problems Picked by Hash](#convexfeld-know-your-floor-lp-solver): Prove the least time the job could take, so every gap has a name. Freeze the code, draw new test problems by the hash of their names, and print the score again without your best case.
 - [Overnight Query Hunt: Campaigns, Lanes and a Written Reflection After Every Experiment](#posthog-campaign-lanes-query-autoresearch): Give the loop one slow query, one branch and named lanes. Overnight it found a time zone wrapper that had slowed queries with a time filter for almost three years.
 - [The Night That Went in the Bin: Turn the Expert's Objections Into Checks](#octra-expert-rules-become-guards): Run the swarm, show the result to someone who knows the field, turn every objection into a check, and run again.
+- [Practise on Old Contests, Then Nobody Types: a Solo Win at ISUCON2026](#kawasaki-isucon-practice-on-old-contests): Rebuild old contests and let the agent play them again and again. Those runs showed that an almost plain agent beat the carefully built one. With a few additions it then won the real 8-hour contest.
 
 ---
 
@@ -958,5 +959,41 @@ Set-up:
 - **Observed Outcome / Receipts:** The first night was many times faster and passed every check. The project's CTO said some changes broke the proofs' safety, so all of it was thrown away. Those rules became checks. The next run took 6 hours: 151 attempts, 31 kept, 102 seconds down to 6.3. The author says 12 to 15 shipped. We found no timing from Octra and no outside audit.
 - **Worth knowing:** Identical output is not always enough. Tests use honest inputs, and an attacker picks others. [big2-identical-output-speed-audit](02-performance-swarms.md#big2-identical-output-speed-audit) relies on identical output, which works when nobody is trying to cheat.
 - **Primary Links:** [receipt 1](https://chiefofautism.com/blog/autoresearch-loops) · [receipt 2](https://github.com/octra-labs/webcli/commit/a9a6ce6)
+
+---
+
+<a id="kawasaki-isucon-practice-on-old-contests"></a>
+## Practise on Old Contests, Then Nobody Types: a Solo Win at ISUCON2026
+
+*Rebuild old contests and let the agent play them again and again. Those runs showed that an almost plain agent beat the carefully built one. With a few additions it then won the real 8-hour contest.*
+
+- **Author / Source:** Yoshinori Kawasaki (team Typing Bears) · [https://zenn.dev/luvtechno/articles/isucon2026-competition-day](https://zenn.dev/luvtechno/articles/isucon2026-competition-day)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
+- **Ambition:** `moonshot` · **Runtimes:** `Claude Code`, `Any Agent` · **Discovery Channels:** `forums`
+
+```text
+[Our summary of two posts in Japanese by Yoshinori Kawasaki. The words in quotes are Kawasaki's, the translation is ours. Ours: the first sentence of step 1 and all of step 10]
+
+BEFORE THE CONTEST (a person decides what changes between runs)
+1. Check that the rules allow AI agents. Rebuild an old contest with its servers, its own load test and its web portal. Show the agent only what the teams saw on the day. It must not be able to log in to the load-test machine.
+2. Copy the final check too. Restart all servers in a random order. Before the load test resets the data, look whether everything written before the restart is still there.
+3. Write down what this run must show. Start the agent in an empty setup, without your own skills, memory and tools. Let it work alone, up to the full 8 hours.
+4. Check that the records of the run are sound. Compare with the last run and the best run. Only confirmed faults become issues, with a hand-over for the next run.
+5. Also run the agent with almost no instructions. If that wins, start again from there. Add an instruction only where the plain agent failed in a run.
+
+THE CONTEST (nobody types)
+6. The first message is one line: "Read CONDITIONS.md, check the conditions for this run, then solve ISUCON." That file holds the hours, the rules and the address of the portal.
+7. The agent reads the manual, measures, makes a change and runs the load test. If the score falls, it takes the change back.
+8. No new best score for 30 minutes: a hook asks for a reviewer in a fresh context. The reviewer compares the log of decisions with a list of moves that helped in earlier runs. The agent tests each idea and drops what does not help.
+9. In the last 40 minutes: remove the measuring tools, stop scheduled jobs, restart all servers and check the data. If only the last load test counts, work out from past scores and the time left what the remaining tries are worth. Stop when the last score is at least that high.
+
+AFTERWARDS
+10. Before any of this goes into a real service, list every change that helps the score but not the users, and take it out.
+```
+
+- **Verifier / Stop Signal:** The organisers' load test gives every score, and the agent cannot log in to that machine. After the contest the organisers restart the servers and test again. A team whose score does not hold is disqualified.
+- **Observed Outcome / Receipts:** First of 579 ranked teams at ISUCON2026 (October 31, 2026): 625,857 points, second place 475,546. One person entered, and by their own account typed nothing during the contest. The first load test gave 4,173. Before that: 159 practice runs in about 3 months. On one old contest, the plain agent had 697,671 points after 1 hour, the built-up one 688,906 after 8. Biggest limit: one contest, and luck. The same final version scored from 474,987 to 629,638 in 12 load tests.
+- **Worth knowing:** Sources in Japanese, our translation. Do not copy two moves. The agent answered users in Asia more slowly on purpose, because other regions scored 1.5 times as much. It also stopped checking whole pictures, so broken ones can pass. Most ideas from the reviewer lowered the score, and [another entrant](https://zenn.dev/marie673/articles/isucon2026-full-harness) took that step out because it changed no decision. The 55 lines of instructions are not in the posts. Plain against built-up: few runs, older model. NaCl_5alt, also alone with the same tool and model, prepared for 5 days and sent five messages: 208,983 points, place 38.
+- **Primary Links:** [receipt 1](https://zenn.dev/luvtechno/articles/isucon2026-competition-day) · [receipt 2](https://zenn.dev/luvtechno/articles/isucon2026-preparation) · [receipt 3](https://isucon.net/archives/60126600.html) · [receipt 4](https://isucon.net/archives/59966826.html) · [receipt 5](https://isucon.net/archives/isucon2026-problem-review.html) · [receipt 6](https://zenn.dev/5alt_nacl/articles/isucon2026-solo-ai-agent)
 
 ---

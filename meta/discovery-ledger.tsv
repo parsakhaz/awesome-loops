@@ -95,3 +95,5 @@ date	channel	source_id	status	loops_added	notes
 2026-12-24	papers	Compositional image generation, fix or roll again (arXiv 2601.15286)	rejected	0	A model study from January 2026, not a loop somebody used. People preferred the picture fixed step by step 58.7% to 41.3%
 2026-12-24	papers	Welocalize, AI edits a machine translation (EAMT 2026)	merged	0	A note on amazon-attune-check-the-agents-own-lessons. One edit per segment, no rounds and no stop, so not a loop
 2026-12-24	blog	OpenAI and Thrive, self-improving tax agents	merged	0	A note on figma-every-missed-bug-becomes-an-eval. Same loop, numbers from the two companies that gain, and Codex may change the grader
+2026-12-24	blog	Loops outside English (Japanese, Spanish, Chinese, Korean, German, French)	merged	1	ISUCON2026 is in. A podcast editor and a 35-hour Kaggle run became notes. Korean, German and French searches gave nothing usable
+2026-12-24	forums	Tank bot contest win (v2ex.com, Chinese)	rejected	0	First of 89 by the author's word, no hours, rounds, cost or code, and we did not open the contest page
