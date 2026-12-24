@@ -1325,14 +1325,14 @@ Stop when every candidate is fixed, refuted or on the NOT PROVEN list.
 - **Ambition:** `frontier` · **Runtimes:** `Any Agent` · **Discovery Channels:** `papers`
 
 ```text
-[Our summary of the paper. The words in quotes are the authors' own, and "..." marks a cut. The end of step 6 and all of step 8 are ours]
+[Our summary of the paper. The words in quotes are the authors' own, and "..." marks a cut. Everything in step 6 after its first sentence, and all of step 8, are ours]
 
 1. Write each requirement as one sentence. Beside it, write what can settle it: the frames, the sound or the log. If it is about anything that must be seen, write "frames".
 2. Make the clip.
 3. Start a fresh judge call. Give it 16 frames, evenly spread over the clip, and one requirement. Leave out the plan, the prompt, the log, "status: success" and what any earlier checker said. If a caption was laid over the picture, blur it first.
 4. Tell the judge: "You are a strict video verifier for a video-generation agent. ... Decide whether the stated requirement is satisfied." Then: "Requirement: In the video, <WHAT MUST BE SEEN>." It answers yes or no.
 5. If no, make the clip again with a new seed and go back to step 3.
-6. Stop at the first yes, or after four rounds. After four rounds without a yes, hand the clip over as NOT PASSED.
+6. Stop at the first yes, or after four rounds. If several requirements say "frames", stop only when each one has a yes on the same clip. After four rounds without that, hand the clip over as NOT PASSED. Name every requirement that nobody checked, such as sound.
 7. Questions about the work itself ("was the plan written before the clip?") go to another call. That one reads only the log.
 8. Before you trust the judge, take 20 clips that people have already judged, half of them bad. Run the judge with the log and without it. Count two things: bad clips it passed, and good clips it sent back.
 ```

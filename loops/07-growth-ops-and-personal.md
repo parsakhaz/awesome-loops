@@ -852,18 +852,18 @@ Full score needs zero violations, both equivalence checks passed, and a win on a
 - **Ambition:** `everyday` · **Runtimes:** `Claude Sonnet 4.6`, `GPT-5.5`, `Any Agent` · **Discovery Channels:** `papers`
 
 ```text
-[Our summary of the paper. The words in quotes are from the authors' judge prompt. Steps 1 and 7 are ours]
+[Our summary of the paper. The words in quotes are from the authors' judge prompt. Ours: steps 1 and 7, the NOT JUDGED rule in step 4, and the last sentence of step 6]
 
 1. Keep the original deck. Save a copy after every round.
 2. The editor model changes the deck as the person asked, in one batch of edits.
 3. Make a list of what is different from the original: removed, added, modified. If something changed that people can see, add pictures of the new slides.
-4. Give a judge model from another company the person's request, the list and the pictures. Do not give it a "perfect" answer to compare with. Tell it: "Accept different valid approaches." "Choose the lower score when uncertain." It gives a score and one sentence with the evidence:
+4. Give a judge model from another company the person's request, the list and the pictures. If you cannot reach such a model, do not score your own edit. Hand the deck over as NOT JUDGED. Do not give the judge a "perfect" answer to compare with. Tell it: "Accept different valid approaches." "Choose the lower score when uncertain." It gives a score and one sentence with the evidence:
    "5: Every requested change exists and is exactly correct; nothing missing / misapplied; no extra edits."
    "4: All requested changes exist and are mostly correct; only a tiny inaccuracy."
    "3: Most requested changes exist but at least one is incomplete / incorrect / missing detail."
    "0: Contradicts or ignores the instruction entirely."
 5. At 4 or 5, stop. Below 4, give the judge's sentence to the editor, word for word, as the next instruction. The editor goes on from the changed deck.
-6. Stop after three rounds in any case. Hand in the last version. If an earlier version had a higher score, hand in that one.
+6. Stop after three rounds in any case. Hand in the last version. If an earlier version had a higher score, hand in that one. Give its score and the judge's sentence with it.
 7. A person looks at the finished deck, also when it passed in round one.
 ```
 
@@ -884,9 +884,9 @@ Full score needs zero violations, both equivalence checks passed, and a win on a
 - **Ambition:** `everyday` · **Runtimes:** `Claude Code`, `Any Agent` · **Discovery Channels:** `forums`
 
 ```text
-[Our summary of two posts. The words in quotes are Benjamin Mateev's. Steps 1 to 5 follow Mateev, steps 6 and 7 follow Ken Imoto. Ours: testing before the first real month and fixing until all is right, the trained person in step 7, and step 8]
+[Our summary of two posts. The words in quotes are Benjamin Mateev's. Steps 1 to 5 follow Mateev, steps 6 and 7 follow Ken Imoto. Ours: testing before the first real month with a fresh agent that cannot see the answers, and fixing until all is right, the trained person in step 7, and step 8]
 
-1. Build a practice month and write down the right answers. Put traps in it: a payment in foreign currency, a refund that must be skipped, a private card on the same account, two invoices with the same amount, two receipts that do not exist. Run the agent on it. Fix the instructions until every answer is right.
+1. Build a practice month and write down the right answers. Put traps in it: a payment in foreign currency, a refund that must be skipped, a private card on the same account, two invoices with the same amount, two receipts that do not exist. Run a fresh agent on it that cannot see the answers. Fix the instructions until every answer is right.
 2. Read in. Put every payment of the month in one list. Set refunds, card fees and private spending apart.
 3. Resolve. For each payment, look for the receipt in the inbox folder, the month's folder, the month before and the email. The rule: "If you are not certain a receipt matches a transaction, leave the item open and tell me why. Never attach a receipt you cannot defend."
 4. Assemble. Put the card statement first, then the receipts in the same order.

@@ -1646,7 +1646,7 @@ Lessons:
 ```text
 [Our summary of the paper. Steps 2 to 5 and 9 follow the contest run. Steps 6 to 8 follow the author's advice, which was written afterwards and has not been tested. Steps 1 and 10 are ours]
 
-1. Use this for many small tasks that a script can score exactly. In a contest, first check that the rules allow AI agents and other people's public solutions.
+1. Use this for many small tasks that a script can score exactly. Write down the deadline and the budget. If you have neither, ask before you start. In a contest, first check that the rules allow AI agents and other people's public solutions.
 2. Start from the best full set of solutions you may use. Write down its score and where it came from.
 3. Give every task a turn before the deadline, also those you had set aside.
 4. One worker gets one task and the old notes on it. Before it tests, it writes down the one idea that will decide the matter. It has about 20 minutes or 20 tool calls. A script ends it after 25 minutes.
@@ -1675,11 +1675,11 @@ Lessons:
 - **Ambition:** `production` · **Runtimes:** `Any Agent` · **Discovery Channels:** `company-blog`
 
 ```text
-[Our summary of a post in Japanese. ZOZO published no prompt. The words in quotes are ZOZO's, the translation is ours. Ours: step 9]
+[Our summary of a post in Japanese. ZOZO published no prompt. The words in quotes are ZOZO's, the translation is ours. Ours: the last two sentences of step 2, and step 9]
 
 SET UP (people)
 1. People build the data table and decide which inputs are in it. The agent can reshape these inputs. It cannot add new ones.
-2. Give the agent read-only tools: the list of the best ideas, the details of one idea, totals for the inputs. Give it no shell. Fix the list of libraries it may use.
+2. Give the agent read-only tools: the list of the best ideas, the details of one idea, totals for the inputs. Give it no shell. Fix the list of libraries it may use. Have the pipeline of steps 5 to 7 ready before the first idea. An agent that has a shell or can open the answers must not write the ideas.
 
 EACH IDEA (the agent writes, a pipeline runs)
 3. A person starts the agent and sets how many ideas it writes this time. The agent first reads the past results, the failed ones too.

@@ -972,7 +972,7 @@ Set-up:
 - **Ambition:** `moonshot` · **Runtimes:** `Claude Code`, `Any Agent` · **Discovery Channels:** `forums`
 
 ```text
-[Our summary of two posts in Japanese by Yoshinori Kawasaki. The words in quotes are Kawasaki's, the translation is ours. Ours: the first sentence of step 1 and all of step 10]
+[Our summary of two posts in Japanese by Yoshinori Kawasaki. The words in quotes are Kawasaki's, the translation is ours. Ours: the first sentence of step 1, the list of what to get ready beside THE CONTEST, and all of step 10]
 
 BEFORE THE CONTEST (a person decides what changes between runs)
 1. Check that the rules allow AI agents. Rebuild an old contest with its servers, its own load test and its web portal. Show the agent only what the teams saw on the day. It must not be able to log in to the load-test machine.
@@ -981,7 +981,7 @@ BEFORE THE CONTEST (a person decides what changes between runs)
 4. Check that the records of the run are sound. Compare with the last run and the best run. Only confirmed faults become issues, with a hand-over for the next run.
 5. Also run the agent with almost no instructions. If that wins, start again from there. Add an instruction only where the plain agent failed in a run.
 
-THE CONTEST (nobody types)
+THE CONTEST (a person gets three things ready first: CONDITIONS.md, the hook of step 8 and its list of moves. Then nobody types)
 6. The first message is one line: "Read CONDITIONS.md, check the conditions for this run, then solve ISUCON." That file holds the hours, the rules and the address of the portal.
 7. The agent reads the manual, measures, makes a change and runs the load test. If the score falls, it takes the change back.
 8. No new best score for 30 minutes: a hook asks for a reviewer in a fresh context. The reviewer compares the log of decisions with a list of moves that helped in earlier runs. The agent tests each idea and drops what does not help.

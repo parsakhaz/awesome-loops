@@ -1392,21 +1392,21 @@ also do one for dead code removal
 - **Ambition:** `production` · **Runtimes:** `Any Agent` · **Discovery Channels:** `company-blog`
 
 ```text
-[Our summary of a talk between two engineers, published in Japanese. They published no prompt. This is the server part. Ours: step 8]
+[Our summary of a talk between two engineers, published in Japanese. They published no prompt. This is the server part. Ours: the last two sentences of step 2, the second sentence of step 3, the words in brackets after GO LIVE, and step 8]
 
 RECORD THE OLD SERVER
 1. Run the old server in a container, with test data in its database. Replace outside services, such as social login and email, with stand-ins, so that every run is the same.
-2. Send requests and save the replies. For requests that write, also save what is in the database afterwards.
+2. Send requests and save the replies. For requests that write, also save what is in the database afterwards. Cover every API, with wrong input too. List what the old code can do that no request has tried.
 
 EACH API
-3. An agent reads the old code and writes a design. A person reviews it.
+3. An agent reads the old code and writes a design. If the new API has another shape, the design also shows how each new reply maps to the old one. A person reviews it.
 4. Write the tests first and see them fail. Then write the new code.
 5. Check in this order: lint and unit tests, a review by another AI, the match with the recorded replies. If a check fails, go back a step and take the finding along. If it still fails after several tries, the API goes to a person.
 6. Keep one shared list of what will not be moved, such as features nobody uses. Only people decide what goes on it. If the agent leaves out anything that is not on the list, the check fails.
 
-GO LIVE
+GO LIVE (the agent stops here and hands over the counts of step 8. A person starts each move)
 7. Move one part at a time and keep a way back. This team moved the batch jobs, the search, the API and then the database. It raised the share of app traffic on the new API bit by bit.
-8. Count the mismatches the match finds and the APIs that go to a person. If the new API has another shape, write down how each new reply maps to the old one before you compare.
+8. Count the mismatches the match finds and the APIs that go to a person.
 ```
 
 - **Verifier / Stop Signal:** The recorded replies and database contents of the old server, after lint, unit tests and a review by another AI. Leaving something out fails unless people put it on the list. People review every design.

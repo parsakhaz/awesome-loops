@@ -6703,14 +6703,14 @@ Stop when every candidate is fixed, refuted or on the NOT PROVEN list.""",
         "channels": ["papers"],
         "author": "Jian Xu, Delu Zeng and Qibin Zhao (RIKEN and South China University of Technology)",
         "source_url": "https://arxiv.org/abs/2609.28564",
-        "prompt": """[Our summary of the paper. The words in quotes are the authors' own, and "..." marks a cut. The end of step 6 and all of step 8 are ours]
+        "prompt": """[Our summary of the paper. The words in quotes are the authors' own, and "..." marks a cut. Everything in step 6 after its first sentence, and all of step 8, are ours]
 
 1. Write each requirement as one sentence. Beside it, write what can settle it: the frames, the sound or the log. If it is about anything that must be seen, write "frames".
 2. Make the clip.
 3. Start a fresh judge call. Give it 16 frames, evenly spread over the clip, and one requirement. Leave out the plan, the prompt, the log, "status: success" and what any earlier checker said. If a caption was laid over the picture, blur it first.
 4. Tell the judge: "You are a strict video verifier for a video-generation agent. ... Decide whether the stated requirement is satisfied." Then: "Requirement: In the video, <WHAT MUST BE SEEN>." It answers yes or no.
 5. If no, make the clip again with a new seed and go back to step 3.
-6. Stop at the first yes, or after four rounds. After four rounds without a yes, hand the clip over as NOT PASSED.
+6. Stop at the first yes, or after four rounds. If several requirements say "frames", stop only when each one has a yes on the same clip. After four rounds without that, hand the clip over as NOT PASSED. Name every requirement that nobody checked, such as sound.
 7. Questions about the work itself ("was the plan written before the clip?") go to another call. That one reads only the log.
 8. Before you trust the judge, take 20 clips that people have already judged, half of them bad. Run the judge with the log and without it. Count two things: bad clips it passed, and good clips it sent back.""",
         "verifier": "A judge model that sees only frames and one requirement. In the test, three people labelled every clip without seeing the judge's answers.",
@@ -6730,18 +6730,18 @@ Stop when every candidate is fixed, refuted or on the NOT PROVEN list.""",
         "channels": ["papers"],
         "author": "JooYoung Jang, Taegyeong Lee, Jihyeon Park and Nojun Kwak (Miridih and Seoul National University)",
         "source_url": "https://arxiv.org/abs/2608.24103",
-        "prompt": """[Our summary of the paper. The words in quotes are from the authors' judge prompt. Steps 1 and 7 are ours]
+        "prompt": """[Our summary of the paper. The words in quotes are from the authors' judge prompt. Ours: steps 1 and 7, the NOT JUDGED rule in step 4, and the last sentence of step 6]
 
 1. Keep the original deck. Save a copy after every round.
 2. The editor model changes the deck as the person asked, in one batch of edits.
 3. Make a list of what is different from the original: removed, added, modified. If something changed that people can see, add pictures of the new slides.
-4. Give a judge model from another company the person's request, the list and the pictures. Do not give it a "perfect" answer to compare with. Tell it: "Accept different valid approaches." "Choose the lower score when uncertain." It gives a score and one sentence with the evidence:
+4. Give a judge model from another company the person's request, the list and the pictures. If you cannot reach such a model, do not score your own edit. Hand the deck over as NOT JUDGED. Do not give the judge a "perfect" answer to compare with. Tell it: "Accept different valid approaches." "Choose the lower score when uncertain." It gives a score and one sentence with the evidence:
    "5: Every requested change exists and is exactly correct; nothing missing / misapplied; no extra edits."
    "4: All requested changes exist and are mostly correct; only a tiny inaccuracy."
    "3: Most requested changes exist but at least one is incomplete / incorrect / missing detail."
    "0: Contradicts or ignores the instruction entirely."
 5. At 4 or 5, stop. Below 4, give the judge's sentence to the editor, word for word, as the next instruction. The editor goes on from the changed deck.
-6. Stop after three rounds in any case. Hand in the last version. If an earlier version had a higher score, hand in that one.
+6. Stop after three rounds in any case. Hand in the last version. If an earlier version had a higher score, hand in that one. Give its score and the judge's sentence with it.
 7. A person looks at the finished deck, also when it passed in round one.""",
         "verifier": "A judge model from another company scores what changed against the request, from 0 to 5. In the test, people who did not know the judge's scores also compared the decks.",
         "outcome": "53 editing tasks. Claude Sonnet 4.6 edited, GPT-5.5 judged. 35 passed in round one. Of the other 18, the judge scored 13 higher at the end, 2 the same and 3 lower. People who did not know the scores compared 17 of these decks before and after: 48% of the votes went to the corrected deck, 11% to the first one, 41% were a tie. Two other judges saw only about two thirds of the gain. We found no count of bad decks among the 35 that passed at once.",
@@ -6760,9 +6760,9 @@ Stop when every candidate is fixed, refuted or on the NOT PROVEN list.""",
         "channels": ["forums"],
         "author": "Benjamin Mateev (the four stages and the test month); Ken Imoto (one real month, counted)",
         "source_url": "https://buttondown.com/benmateev/archive/a-month-of-invoices-in-one-command/",
-        "prompt": """[Our summary of two posts. The words in quotes are Benjamin Mateev's. Steps 1 to 5 follow Mateev, steps 6 and 7 follow Ken Imoto. Ours: testing before the first real month and fixing until all is right, the trained person in step 7, and step 8]
+        "prompt": """[Our summary of two posts. The words in quotes are Benjamin Mateev's. Steps 1 to 5 follow Mateev, steps 6 and 7 follow Ken Imoto. Ours: testing before the first real month with a fresh agent that cannot see the answers, and fixing until all is right, the trained person in step 7, and step 8]
 
-1. Build a practice month and write down the right answers. Put traps in it: a payment in foreign currency, a refund that must be skipped, a private card on the same account, two invoices with the same amount, two receipts that do not exist. Run the agent on it. Fix the instructions until every answer is right.
+1. Build a practice month and write down the right answers. Put traps in it: a payment in foreign currency, a refund that must be skipped, a private card on the same account, two invoices with the same amount, two receipts that do not exist. Run a fresh agent on it that cannot see the answers. Fix the instructions until every answer is right.
 2. Read in. Put every payment of the month in one list. Set refunds, card fees and private spending apart.
 3. Resolve. For each payment, look for the receipt in the inbox folder, the month's folder, the month before and the email. The rule: "If you are not certain a receipt matches a transaction, leave the item open and tell me why. Never attach a receipt you cannot defend."
 4. Assemble. Put the card statement first, then the receipts in the same order.
@@ -6787,7 +6787,7 @@ Stop when every candidate is fixed, refuted or on the NOT PROVEN list.""",
         "channels": ["forums"],
         "author": "Yoshinori Kawasaki (team Typing Bears)",
         "source_url": "https://zenn.dev/luvtechno/articles/isucon2026-competition-day",
-        "prompt": """[Our summary of two posts in Japanese by Yoshinori Kawasaki. The words in quotes are Kawasaki's, the translation is ours. Ours: the first sentence of step 1 and all of step 10]
+        "prompt": """[Our summary of two posts in Japanese by Yoshinori Kawasaki. The words in quotes are Kawasaki's, the translation is ours. Ours: the first sentence of step 1, the list of what to get ready beside THE CONTEST, and all of step 10]
 
 BEFORE THE CONTEST (a person decides what changes between runs)
 1. Check that the rules allow AI agents. Rebuild an old contest with its servers, its own load test and its web portal. Show the agent only what the teams saw on the day. It must not be able to log in to the load-test machine.
@@ -6796,7 +6796,7 @@ BEFORE THE CONTEST (a person decides what changes between runs)
 4. Check that the records of the run are sound. Compare with the last run and the best run. Only confirmed faults become issues, with a hand-over for the next run.
 5. Also run the agent with almost no instructions. If that wins, start again from there. Add an instruction only where the plain agent failed in a run.
 
-THE CONTEST (nobody types)
+THE CONTEST (a person gets three things ready first: CONDITIONS.md, the hook of step 8 and its list of moves. Then nobody types)
 6. The first message is one line: "Read CONDITIONS.md, check the conditions for this run, then solve ISUCON." That file holds the hours, the rules and the address of the portal.
 7. The agent reads the manual, measures, makes a change and runs the load test. If the score falls, it takes the change back.
 8. No new best score for 30 minutes: a hook asks for a reviewer in a fresh context. The reviewer compares the log of decisions with a list of moves that helped in earlier runs. The agent tests each idea and drops what does not help.
@@ -6823,7 +6823,7 @@ AFTERWARDS
         "source_url": "https://arxiv.org/abs/2609.13299",
         "prompt": """[Our summary of the paper. Steps 2 to 5 and 9 follow the contest run. Steps 6 to 8 follow the author's advice, which was written afterwards and has not been tested. Steps 1 and 10 are ours]
 
-1. Use this for many small tasks that a script can score exactly. In a contest, first check that the rules allow AI agents and other people's public solutions.
+1. Use this for many small tasks that a script can score exactly. Write down the deadline and the budget. If you have neither, ask before you start. In a contest, first check that the rules allow AI agents and other people's public solutions.
 2. Start from the best full set of solutions you may use. Write down its score and where it came from.
 3. Give every task a turn before the deadline, also those you had set aside.
 4. One worker gets one task and the old notes on it. Before it tests, it writes down the one idea that will decide the matter. It has about 20 minutes or 20 tool calls. A script ends it after 25 minutes.
@@ -6850,11 +6850,11 @@ AFTERWARDS
         "channels": ["company-blog"],
         "author": "吉本 (data science team, ZOZO)",
         "source_url": "https://techblog.zozo.com/entry/ai-agent-model-exploration",
-        "prompt": """[Our summary of a post in Japanese. ZOZO published no prompt. The words in quotes are ZOZO's, the translation is ours. Ours: step 9]
+        "prompt": """[Our summary of a post in Japanese. ZOZO published no prompt. The words in quotes are ZOZO's, the translation is ours. Ours: the last two sentences of step 2, and step 9]
 
 SET UP (people)
 1. People build the data table and decide which inputs are in it. The agent can reshape these inputs. It cannot add new ones.
-2. Give the agent read-only tools: the list of the best ideas, the details of one idea, totals for the inputs. Give it no shell. Fix the list of libraries it may use.
+2. Give the agent read-only tools: the list of the best ideas, the details of one idea, totals for the inputs. Give it no shell. Fix the list of libraries it may use. Have the pipeline of steps 5 to 7 ready before the first idea. An agent that has a shell or can open the answers must not write the ideas.
 
 EACH IDEA (the agent writes, a pipeline runs)
 3. A person starts the agent and sets how many ideas it writes this time. The agent first reads the past results, the failed ones too.
@@ -6883,21 +6883,21 @@ STOP AND SHIP
         "channels": ["company-blog"],
         "author": "Yutaka Uchiyama and tsuchiya (CyberAgent Developers Blog)",
         "source_url": "https://developers.cyberagent.co.jp/blog/archives/68521/",
-        "prompt": """[Our summary of a talk between two engineers, published in Japanese. They published no prompt. This is the server part. Ours: step 8]
+        "prompt": """[Our summary of a talk between two engineers, published in Japanese. They published no prompt. This is the server part. Ours: the last two sentences of step 2, the second sentence of step 3, the words in brackets after GO LIVE, and step 8]
 
 RECORD THE OLD SERVER
 1. Run the old server in a container, with test data in its database. Replace outside services, such as social login and email, with stand-ins, so that every run is the same.
-2. Send requests and save the replies. For requests that write, also save what is in the database afterwards.
+2. Send requests and save the replies. For requests that write, also save what is in the database afterwards. Cover every API, with wrong input too. List what the old code can do that no request has tried.
 
 EACH API
-3. An agent reads the old code and writes a design. A person reviews it.
+3. An agent reads the old code and writes a design. If the new API has another shape, the design also shows how each new reply maps to the old one. A person reviews it.
 4. Write the tests first and see them fail. Then write the new code.
 5. Check in this order: lint and unit tests, a review by another AI, the match with the recorded replies. If a check fails, go back a step and take the finding along. If it still fails after several tries, the API goes to a person.
 6. Keep one shared list of what will not be moved, such as features nobody uses. Only people decide what goes on it. If the agent leaves out anything that is not on the list, the check fails.
 
-GO LIVE
+GO LIVE (the agent stops here and hands over the counts of step 8. A person starts each move)
 7. Move one part at a time and keep a way back. This team moved the batch jobs, the search, the API and then the database. It raised the share of app traffic on the new API bit by bit.
-8. Count the mismatches the match finds and the APIs that go to a person. If the new API has another shape, write down how each new reply maps to the old one before you compare.""",
+8. Count the mismatches the match finds and the APIs that go to a person.""",
         "verifier": "The recorded replies and database contents of the old server, after lint, unit tests and a review by another AI. Leaving something out fails unless people put it on the list. People review every design.",
         "outcome": "The old server had about 210 APIs. Some were dropped or merged, and about 160 were rebuilt in Go, 80 of them in September 2026. The new app shipped in October, still on the old API. Traffic then moved step by step, and the database in December, the team says without big problems. Biggest limit: no count of mismatches found or of APIs handed to people. The new API has another shape, and the post does not say how the match deals with that.",
         "note": "Source in Japanese, our translation. The numbers are the team's own (December 21, 2026). What failed first: one spec took hours to write, and people approved specs that could not be built. The app team stayed with that plan until the end of July. An outside firm tested the new app, but that app still used the old API. The recorded cases were picked from tests an AI had written, so what those miss stays unseen. Five people at the end, a little over a year in all. No cost figure.",
