@@ -109,3 +109,21 @@ After it ships:
 ```
 
 **Status of this prompt:** we wrote it from the runs above. Nobody has published a result for this exact text.
+
+## The morning after: 30 minutes
+
+**Built from studies, not tested as a whole.**
+
+1. **First, or before you wake:** a fresh agent compares each report with its log and quotes what disagrees, and lists choices you did not ask for. (Reports: measured. A plain request found about 60% of false or unsupported claims, so silence proves nothing: [Peking University and Microsoft, Nov 19, 2026](https://arxiv.org/html/2611.25760v1). Choices: ours)
+2. **0 to 5:** hold anything that cannot be undone. See what failed. (Ours)
+3. **5 to 10:** read the choices. Pick the two that cost most if wrong. Only then read the quotes. (Ours)
+4. **10 to 28:** for each, write how it could be wrong and what you would see. Then test the real thing. (Measured as a link only)
+5. **28 to 30:** mark the rest "not checked". Do not merge it. (Ours)
+
+**Why choices:** 94 OpenAI researchers were quizzed on their own agents' work. On those they rated most important, 51% of their answers were right. Guessing gives 33% ([Dec 18, 2026](https://openai.com/index/human-oversight-of-ai-research/); OpenAI sells the agent).
+
+**Why your own test:** 36 people got code with hidden bugs. They fixed 26 of 40 when they checked a risk of that task, 2 of 31 otherwise (our sum). Skill and task mattered too: a link, not a cause ([Singapore and MIT, Oct 20, 2026](https://arxiv.org/html/2610.27801v1)).
+
+**Agents should leave:** each choice and how to undo it, what they skipped, and raw output beside every claim. (Ours)
+
+**Not tested:** three searches found no test of one person checking a night's work by many agents.
