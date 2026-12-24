@@ -99,9 +99,30 @@ One long agent spends slowly because it mostly waits for tools. To use a limit u
 2. Commit each step. Keep a file: done, half done, next, failed tries. ([Makers, Mar 23, 2026](https://www.anthropic.com/research/long-running-claude))
 3. Put this in the first prompt, because the run continues without you: "After a limit, read the file and the diff first. Resume cut helpers by id. Never replace a helper before stopping the old one." (Resuming: makers. Rest: ours)
 
+**What to put in the file** (step 2). Closest test: a fresh copy of the same open model took over at 181 stops in 75 coding tasks. Notes cut the tokens it read by about 60%, writing them not counted. The gain in solved tasks was [not beyond chance](https://arxiv.org/html/2606.02875).
+
+```
+Claims, not facts. Read git status and the diff first. Undo nothing uncommitted.
+Task, word for word:
+Do not touch:
+Changed files:
+Last check, exact command and result:
+Done, and the check that passed:
+Half done:
+Failed tries, and why:
+Not sure about:
+Helpers, id and running or stopped:
+Next step:
+Full log is at:
+```
+
+Changed files, last check, work done, failures, doubts and next step were tested as one set, never alone. Reasons for failed tries: [Anthropic's advice](https://www.anthropic.com/research/long-running-claude) (it sells Claude). The rest is ours.
+
+**Biggest limit:** those notes were written after the stop, from the log. A cut agent cannot write. Update the file after each step. If it is old, rebuild it from the log.
+
 **After the reset:** look for work done twice. One user counted 449 helpers cut off, 438 redone ([about Sep 26, 2026](https://news.ycombinator.com/item?id=49831324); they sell a $29 fix).
 
-**Not tested:** four searches found no test of this setup, or of resuming helpers after a real limit. Closest: three open models solved 1 to 11 points more stopped coding tasks with notes than with code alone ([Aug 30, 2026](https://arxiv.org/html/2606.02875)).
+**Not tested:** four searches found no test of this setup, or of resuming helpers after a real limit. Closest: three open models took over coding runs that one of them had started. With notes they solved 1 to 11 points more than with code alone, but only one of the three gained beyond chance ([Aug 30, 2026](https://arxiv.org/html/2606.02875)). The full log gave 6 to 15 points. For two models that was only just beyond chance.
 
 ## What People Are Pointing Opus 5.6 At
 
