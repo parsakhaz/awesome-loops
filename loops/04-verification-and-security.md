@@ -1052,6 +1052,7 @@ Show no comments to developers until most findings are right.
 
 - **Verifier / Stop Signal:** Replay on known missed bugs for what it catches, and author ratings for what it gets wrong. The two come from different places on purpose.
 - **Observed Outcome / Receipts:** In week one only 4 of 27 findings were valid, so comments stayed hidden until at least 70% were right over two weeks. The test set is 66 real bugs that had passed human review and static analysis. Two reviewers together catch 75.8% of them. For one reviewer, the written policy raised the bounty-weighted score from 44.4% to 64.2%. A model does the grading, and the policy was tuned on the same 66 bugs, so expect less on new ones.
+- **Worth knowing:** The same loop in office work: OpenAI and Thrive Holdings compare an agent's draft tax return with the one that was filed. First they set aside changes that were not the agent's mistake, such as a preference or a value from last year. Only repeated mistakes become tests. Codex may also change the grader there. We would not allow that ([post](https://openai.com/index/building-self-improving-tax-agents-with-codex/), May 2026; both companies gain from the story).
 - **Primary Links:** [receipt 1](https://www.figma.com/blog/how-figma-stays-ahead-of-vulnerabilities-with-agents/)
 
 ---

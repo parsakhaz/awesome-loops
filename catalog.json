@@ -2,7 +2,7 @@
   "name": "awesome-loops",
   "repository": "https://github.com/parsakhaz/awesome-loops",
   "updated_at": "2026-12-24",
-  "total_loops": 265,
+  "total_loops": 266,
   "categories": [
     {
       "id": "01-delusional-mega-prompts",
@@ -7481,6 +7481,7 @@
       "prompt": "[Reconstructed from the post]\n\nWhen a real bug got past review:\n1. Find the commit that introduced it. Add that commit to the test set.\n2. Run the current reviewer on that commit.\n3. If it misses, read its own transcript. Did it open the file? See the bug and not flag it? Flag it and then drop it?\n4. Change the policy so it catches this kind of bug. Prefer an example with a reason over a broad rule.\n5. Rerun the whole test set. A person approves the policy change.\n\nWhen an author marks a finding as wrong, run the same loop for the false alarm.\nShow no comments to developers until most findings are right.",
       "verifier": "Replay on known missed bugs for what it catches, and author ratings for what it gets wrong. The two come from different places on purpose.",
       "outcome": "In week one only 4 of 27 findings were valid, so comments stayed hidden until at least 70% were right over two weeks. The test set is 66 real bugs that had passed human review and static analysis. Two reviewers together catch 75.8% of them. For one reviewer, the written policy raised the bounty-weighted score from 44.4% to 64.2%. A model does the grading, and the policy was tuned on the same 66 bugs, so expect less on new ones.",
+      "note": "The same loop in office work: OpenAI and Thrive Holdings compare an agent's draft tax return with the one that was filed. First they set aside changes that were not the agent's mistake, such as a preference or a value from last year. Only repeated mistakes become tests. Codex may also change the grader there. We would not allow that ([post](https://openai.com/index/building-self-improving-tax-agents-with-codex/), May 2026; both companies gain from the story).",
       "receipts": [
         "https://www.figma.com/blog/how-figma-stays-ahead-of-vulnerabilities-with-agents/"
       ],
@@ -8525,7 +8526,7 @@
       "prompt": "[Our summary of the paper. Steps 2 to 6 shorten the authors' own search rules. Step 12 is our addition]\n\nSearch:\n1. Start from a set-up that works and measure it. Set a budget. A gain under 3% is a tie, not a win.\n2. Before each run, write down which slow part it should shrink, how, and the gain you expect.\n3. Change one thing per run, so you know what caused the result.\n4. Before you use a setting, read its code in the version you really run.\n5. Drop an idea only after you have measured two of its values.\n6. When the big choices stop changing, test the small winners again. A gain in one layout often does not carry over to the next.\n7. Log every run in a file that only grows. Failed runs also count against the budget.\n8. A script, not the agent, decides which result counts. It refuses settings known to change the goal of the training, and any run whose loss at the first step is more than 5% away from the start. If nothing wins, keep the start.\n\nLessons:\n9. Write the lessons of this run to a file of its own. Beside each lesson, put the runs that support it and the job it was measured on. Do not touch the shared file.\n10. Check each lesson against the run records and the current source code. Mark it: right, right only for this job, no support, or wrong. Only reviewed lessons go into the shared file.\n11. Ask the model the same questions without the file. Delete the lessons it already knows.\n12. Check the shared file again when the model or the framework changes.",
       "verifier": "A script the agent does not control: a 3% noise band, a list of refused settings, and a first-step loss within 5% of the start. For the lessons: the run records and the current source code.",
       "outcome": "Of 155 lessons, 71 were right, 34 had to be reworded, 31 were wrong, 11 had no support and 8 held in one place only. Of the 106 in the cleaned file, the model already knew 19 fully and 59 in part. The search itself made nine production training jobs 1.7 times as fast per GPU on average, on the models the tool was built on. The paper does not show yet that checked lessons lead to better runs.",
-      "note": "The script has holes. It missed all 9 code faults that hardly change the first step's loss, such as a skipped gradient reduction. It caught all 29 wrong settings, but 19 of those went on the list only after the agent had tried them, and in one search the fastest run was such a broken one. The authors say a result should still pass a full training run before real use.",
+      "note": "The script has holes. It missed all 9 code faults that hardly change the first step's loss, such as a skipped gradient reduction. It caught all 29 wrong settings, but 19 of those went on the list only after the agent had tried them, and in one search the fastest run was such a broken one. The authors say a result should still pass a full training run before real use. Old text can mislead too. In a test by the translation company Welocalize, old translations that matched only in part were 19% of the segments but 33% of the severe errors ([paper](https://aclanthology.org/2026.eamt-2.24/), June 2026). The cause is not proven.",
       "receipts": [
         "https://arxiv.org/abs/2610.17528"
       ],
@@ -8831,6 +8832,38 @@
         "ai-judge",
         "human-preference",
         "round-limit"
+      ]
+    },
+    {
+      "id": "mateev-imoto-books-leave-every-doubt-open",
+      "title": "Leave Every Doubt Open: A Month of Books, and the Mistakes the Agent Did Not Flag",
+      "tagline": "The agent finds the receipt for each payment. If it is not sure, it leaves the item open and says why. In one real month its own doubt list held 7 of the 11 known mistakes, so a person must sample the other rows too.",
+      "category": "07-growth-ops-and-personal",
+      "ambition": "everyday",
+      "evidence": "reported",
+      "runtimes": [
+        "Claude Code",
+        "Any Agent"
+      ],
+      "channels": [
+        "forums"
+      ],
+      "author": "Benjamin Mateev (the four stages and the test month); Ken Imoto (one real month, counted)",
+      "source_url": "https://buttondown.com/benmateev/archive/a-month-of-invoices-in-one-command/",
+      "prompt": "[Our summary of two posts. The words in quotes are Benjamin Mateev's. Steps 1 to 5 follow Mateev, steps 6 and 7 follow Ken Imoto. Ours: testing before the first real month and fixing until all is right, the trained person in step 7, and step 8]\n\n1. Build a practice month and write down the right answers. Put traps in it: a payment in foreign currency, a refund that must be skipped, a private card on the same account, two invoices with the same amount, two receipts that do not exist. Run the agent on it. Fix the instructions until every answer is right.\n2. Read in. Put every payment of the month in one list. Set refunds, card fees and private spending apart.\n3. Resolve. For each payment, look for the receipt in the inbox folder, the month's folder, the month before and the email. The rule: \"If you are not certain a receipt matches a transaction, leave the item open and tell me why. Never attach a receipt you cannot defend.\"\n4. Assemble. Put the card statement first, then the receipts in the same order.\n5. Report. Everything still open goes in one file, each item with a reason. It rolls into next month.\n6. If the agent also proposes a category for each row, it gives a reason in one line and flags every row it is not sure about.\n7. A person reads every open or flagged row and a sample of the rows the agent was sure about. A trained person, such as your accountant, checks everything that touches tax.\n8. The month is done when every payment has a receipt or a written reason, and step 7 is finished. If the sample shows a mistake, check more rows and add that case to the practice month.",
+      "verifier": "A practice month with known answers tests the instructions. In a real month, a person reads every open or flagged row and samples the others. The agent's own doubt is not enough.",
+      "outcome": "Imoto, one real month (post of June 2026): 200 bank rows, 11 in a wrong category, no sums wrong. The agent had flagged 18 rows, and 7 of the 11 were among them. Imoto found the other 4 in a sample. The post does not give its size, so there may be more. Mateev, one made-up month (July 2026): 100% of the checks passed with the written skill, 90% without it. Mateev wrote both the skill and the checks, and does not say how many checks there were.",
+      "note": "This is not tax or bookkeeping advice. Rules differ by country, so a trained person must check the result. Imoto's 11 mistakes: 5 about what a purchase was for, 4 about local tax rules the agent had not been given, 2 payments that covered two things. Neither post shows its data or says that an accountant checked the result. Mateev's full skill is not in the post. Imoto had Claude Code build a script that can run again, and sells a book on Claude Code.",
+      "receipts": [
+        "https://buttondown.com/benmateev/archive/a-month-of-invoices-in-one-command/",
+        "https://dev.to/kenimo49/i-let-claude-code-run-a-month-of-my-business-books-it-reconciled-200-transactions-and-513d"
+      ],
+      "tags": [
+        "bookkeeping",
+        "receipts",
+        "human-gate",
+        "sampling",
+        "non-coding"
       ]
     }
   ]

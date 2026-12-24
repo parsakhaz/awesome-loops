@@ -2,7 +2,7 @@
 
 > Loops beyond standard CRUD: autonomous SEO, stackable deal radars, machine hygiene, 3D visual critique, and hardware firmware/PCB loops.
 
-**32 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**33 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -38,6 +38,7 @@
 - [What Each Check Misses: Ten AI-Coded Films and More Than 100 Logged Mistakes](#m4lkxx-what-each-check-misses-ten-films): Sheets of stills looked clean for three rounds while a mug sat inside the character's body. The maker noticed only by watching the film. Now a script tests every frame, and a person still judges taste.
 - [Two AI Reviewers, a Fresh Grade, and a Pile That Nobody Fixes](#mollick-review-team-and-a-pile-nobody-fixes): Two reviewers with different jobs list what is wrong, the writer answers every point, and new graders judge the result. Grade a second pile twice with nothing fixed, to see how much of the gain is only the grader.
 - [The Judge's Complaint Is the Next Instruction: Slide Edits in Three Rounds at Most](#ace-slides-complaint-is-the-next-instruction): One model edits the deck. A model from another company reads what changed, gives 0 to 5 and says in one sentence what is wrong. That sentence is the next instruction.
+- [Leave Every Doubt Open: A Month of Books, and the Mistakes the Agent Did Not Flag](#mateev-imoto-books-leave-every-doubt-open): The agent finds the receipt for each payment. If it is not sure, it leaves the item open and says why. In one real month its own doubt list held 7 of the 11 known mistakes, so a person must sample the other rows too.
 
 ---
 
@@ -870,5 +871,34 @@ Full score needs zero violations, both equivalence checks passed, and a win on a
 - **Observed Outcome / Receipts:** 53 editing tasks. Claude Sonnet 4.6 edited, GPT-5.5 judged. 35 passed in round one. Of the other 18, the judge scored 13 higher at the end, 2 the same and 3 lower. People who did not know the scores compared 17 of these decks before and after: 48% of the votes went to the corrected deck, 11% to the first one, 41% were a tie. Two other judges saw only about two thirds of the gain. We found no count of bad decks among the 35 that passed at once.
 - **Worth knowing:** Going back to an earlier version did little: the mean score went from 4.45 to 4.49. The same judge gave 35 unchanged decks 0.14 more on a second look, so this step is not proven. No person checked it. The judge agreed with most people in 78% of 50 cases without a tie, and people often disagreed with each other. On 9 new tasks the mean score was only 3.78. Miridih sells the design tool MiriCanvas; the test ran on Figma Slides. The [94 tasks](https://huggingface.co/datasets/BloomBerry/figma-slide-benchmark) are public. We did not open the code. Published August 25, 2026.
 - **Primary Links:** [receipt 1](https://arxiv.org/abs/2608.24103) · [receipt 2](https://arxiv.org/html/2608.24103) · [receipt 3](https://huggingface.co/datasets/BloomBerry/figma-slide-benchmark)
+
+---
+
+<a id="mateev-imoto-books-leave-every-doubt-open"></a>
+## Leave Every Doubt Open: A Month of Books, and the Mistakes the Agent Did Not Flag
+
+*The agent finds the receipt for each payment. If it is not sure, it leaves the item open and says why. In one real month its own doubt list held 7 of the 11 known mistakes, so a person must sample the other rows too.*
+
+- **Author / Source:** Benjamin Mateev (the four stages and the test month); Ken Imoto (one real month, counted) · [https://buttondown.com/benmateev/archive/a-month-of-invoices-in-one-command/](https://buttondown.com/benmateev/archive/a-month-of-invoices-in-one-command/)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
+- **Ambition:** `everyday` · **Runtimes:** `Claude Code`, `Any Agent` · **Discovery Channels:** `forums`
+
+```text
+[Our summary of two posts. The words in quotes are Benjamin Mateev's. Steps 1 to 5 follow Mateev, steps 6 and 7 follow Ken Imoto. Ours: testing before the first real month and fixing until all is right, the trained person in step 7, and step 8]
+
+1. Build a practice month and write down the right answers. Put traps in it: a payment in foreign currency, a refund that must be skipped, a private card on the same account, two invoices with the same amount, two receipts that do not exist. Run the agent on it. Fix the instructions until every answer is right.
+2. Read in. Put every payment of the month in one list. Set refunds, card fees and private spending apart.
+3. Resolve. For each payment, look for the receipt in the inbox folder, the month's folder, the month before and the email. The rule: "If you are not certain a receipt matches a transaction, leave the item open and tell me why. Never attach a receipt you cannot defend."
+4. Assemble. Put the card statement first, then the receipts in the same order.
+5. Report. Everything still open goes in one file, each item with a reason. It rolls into next month.
+6. If the agent also proposes a category for each row, it gives a reason in one line and flags every row it is not sure about.
+7. A person reads every open or flagged row and a sample of the rows the agent was sure about. A trained person, such as your accountant, checks everything that touches tax.
+8. The month is done when every payment has a receipt or a written reason, and step 7 is finished. If the sample shows a mistake, check more rows and add that case to the practice month.
+```
+
+- **Verifier / Stop Signal:** A practice month with known answers tests the instructions. In a real month, a person reads every open or flagged row and samples the others. The agent's own doubt is not enough.
+- **Observed Outcome / Receipts:** Imoto, one real month (post of June 2026): 200 bank rows, 11 in a wrong category, no sums wrong. The agent had flagged 18 rows, and 7 of the 11 were among them. Imoto found the other 4 in a sample. The post does not give its size, so there may be more. Mateev, one made-up month (July 2026): 100% of the checks passed with the written skill, 90% without it. Mateev wrote both the skill and the checks, and does not say how many checks there were.
+- **Worth knowing:** This is not tax or bookkeeping advice. Rules differ by country, so a trained person must check the result. Imoto's 11 mistakes: 5 about what a purchase was for, 4 about local tax rules the agent had not been given, 2 payments that covered two things. Neither post shows its data or says that an accountant checked the result. Mateev's full skill is not in the post. Imoto had Claude Code build a script that can run again, and sells a book on Claude Code.
+- **Primary Links:** [receipt 1](https://buttondown.com/benmateev/archive/a-month-of-invoices-in-one-command/) · [receipt 2](https://dev.to/kenimo49/i-let-claude-code-run-a-month-of-my-business-books-it-reconciled-200-transactions-and-513d)
 
 ---
