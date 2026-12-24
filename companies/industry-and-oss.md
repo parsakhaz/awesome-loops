@@ -40,7 +40,7 @@
 
 ### Spotify: *Honk & Fleet Management*
 - **Source:** Spotify Engineering (`engineering.atspotify.com`)
-- **Headline Receipt:** Merged **thousands of production migration PRs** across Spotify's microservice fleet while cutting token spend and doubling code correctness.
+- **Headline Receipt:** Spotify counts **more than 1,500 merged agent pull requests** by November 2025, and says migrations took 60 to 90% less time than by hand. It now merges 1,000 in about 10 days. In one later migration it gave up on one of three frameworks, because the code varied too much.
 - **Core Loop Architecture:**
   - Rather than asking agents to guess repo structure from scratch, Spotify dropped **Honk** directly onto its existing **Backstage + Fleet Management** rails and pre-injected dependency-graph & ownership context before the loop starts.
 

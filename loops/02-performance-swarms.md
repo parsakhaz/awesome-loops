@@ -7,8 +7,8 @@
 ## Quick Index
 
 - [NBR: A Swarm That Cuts the Bytes Your App Sends](#nbr-neon-byte-reduction): Unleash a swarm across transport, WebSocket framing, HTTP compression, payload diffs, and prefetching to slash wire bytes.
-- [12-Hour Mobile Performance Run (86% Faster, by Theo's Account)](#theo-12h-mobile-perf-loop): Give the model a hard speed goal and a benchmark, and let it keep going after other models have stopped.
-- [TypeScript Compiler Port to Rust, Then a Smaller and Faster Core](#theo-ts-rust-binary-speed-swarm): Port a compiler (tsc to Rust), then shrink it and speed it up while the full compatibility suite stays the judge.
+- [12-Hour Mobile Speed Run: Go After Anything Over 20 ms (86% Faster, by Theo's Account)](#theo-12h-mobile-perf-loop): Let the agent build its own benchmark first, then go after everything that takes over 20 milliseconds.
+- [TypeScript Compiler Port to Rust, Then a 10-Hour Run to Shrink It](#theo-ts-rust-binary-speed-swarm): Port a compiler (tsc to Rust), then make it 6 times smaller, with the full compatibility suite as the judge.
 - [The 5-Part 100x Performance & Re-Architecture /goal](#devin-100x-performance-goal): Combine 100x speed, 50% code deletion, edge-case hunting, and unlimited-time re-evaluation in one loop.
 - [Fast-Anything: Change Only the Slow Hot Paths](#fast-anything-rust-hotpaths): Do not rewrite the whole app. Profile it, change or port only the slow parts, check the output is the same, and measure.
 - [Eliminate Unnecessary Sequential Async Calls on Hot Paths](#sequential-async-hotpath-scan): Low-risk, high-signal diff sweep that parallelizes accidental waterfall awaits across hot code paths.
@@ -19,7 +19,7 @@
 - [Multi-Machine Cold-Load & Cache Architecture Speedup (-90%)](#theo-usage-tab-90pct-speedup): Turn a 6-second multi-DB dashboard load into sub-second via disk caches, selective decoding, and WAL stat short-circuits.
 - [Frontend Bundle Size Budget Loop](#bundle-size-budget-loop): Iteratively tree-shake, lazy-load, and replace heavy dependencies until the production bundle sits under a hard KB ceiling.
 - [Anthropic: Live-Traffic Python → Rust Migration Loop](#anthropic-messages-api-rust-migration): How to loop on migrating a mission-critical production API when verifying edge-case parity is harder than writing the Rust code.
-- [Proof-of-Possibility Cross-Model Handoff Loop (Neon → Opus/Fable)](#proof-of-possibility-cross-model): Let one model run for hours to prove that a hard speed goal can be met. Then give its branch to a second model to rebuild cleanly.
+- [Proof-of-Possibility Cross-Model Handoff Loop (Neon to Fable)](#proof-of-possibility-cross-model): Let one model run for hours to prove that a hard speed goal can be met. Then give its branch to a second model to rebuild cleanly.
 - [Cloudflare vinext: Next.js Rebuilt on Vite in One Week for About $1,100 in Tokens](#cloudflare-vinext-1100-framework-rewrite): Use a framework's public API and its own tests as the specification, and rebuild it on a new base over about 800 coding sessions.
 - [AutoKernel: Sleep-to-Optimized Triton & CUDA GPU Kernel Autoresearch](#rightnow-autokernel-triton): Hand it any PyTorch model, go to sleep, and wake up to profiled Triton or CUDA C++ kernels that were checked against PyTorch.
 - [Evo: Turn Any Codebase Into a Parallel Tree-Search Autoresearch Loop](#evo-codebase-tree-search): Two commands that discover what to measure in your repo, instrument the benchmark automatically, and run parallel subagent tree search.
@@ -66,9 +66,9 @@ First establish an automated RX+TX transfer-budget baseline scoreboard, then aud
 ---
 
 <a id="theo-12h-mobile-perf-loop"></a>
-## 12-Hour Mobile Performance Run (86% Faster, by Theo's Account)
+## 12-Hour Mobile Speed Run: Go After Anything Over 20 ms (86% Faster, by Theo's Account)
 
-*Give the model a hard speed goal and a benchmark, and let it keep going after other models have stopped.*
+*Let the agent build its own benchmark first, then go after everything that takes over 20 milliseconds.*
 
 - **Author / Source:** @theo (Theo Browne) · [https://x.com/theo/status/2128344768203927826](https://x.com/theo/status/2128344768203927826)
 - **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
@@ -84,30 +84,30 @@ Step 2: Profile end-to-end and hunt down every single operation taking more than
 Step 3: If the resulting diff is huge, split it cleanly into independently verifiable, mergeable PRs with before/after benchmark tables.
 ```
 
-- **Verifier / Stop Signal:** Release builds compared on iPhone, iPad and Android, 9 launches per side, with 95 percent intervals. In a reply Theo says Fable wrote the bench.
-- **Observed Outcome / Receipts:** Theo asked three models to make T3 Code's mobile apps open threads 50 percent faster. Theo reports that Opus stopped at 8 percent and Fable at 30 percent, while Gemini 4 Neon ran for 12 hours and reached 86 percent. The chart in the post shows 56 to 83 percent for a cold reopen on three devices and 45 percent for showing a thread on an iPad. That pull request, #47395, was later cut down and closed without merging. A smaller one by Neon, #51419, was merged and made cold reopening about 25 percent faster.
-- **Primary Links:** [receipt 1](https://x.com/theo/status/2128344768203927826) · [receipt 2](https://x.com/theo/status/2128349280465482053) · [receipt 3](https://github.com/pingdotgg/t3code/pull/47395) · [receipt 4](https://github.com/pingdotgg/t3code/pull/51419) · [receipt 5](https://www.youtube.com/watch?v=fpjDwg-1ATA)
+- **Verifier / Stop Signal:** Release builds compared on iPhone, iPad and Android, 9 launches per side, with 95 percent intervals. Neon built its own way to measure first.
+- **Observed Outcome / Receipts:** Theo asked three models to make T3 Code's mobile apps reopen threads 50 percent faster. Opus stopped at 8 percent and Fable at 30. Gemini 4 Neon ran for 12 hours and reached 86 percent, with about 36,000 added lines that Theo would not merge. Fable then put the biggest win into about 300 lines, which cut an Android resume from over 4 seconds to under 1.5, and that was merged. A later one by Neon, #51419, made cold reopening about 25 percent faster.
+- **Primary Links:** [receipt 1](https://x.com/theo/status/2128344768203927826) · [receipt 2](https://github.com/pingdotgg/t3code/pull/47395) · [receipt 3](https://github.com/pingdotgg/t3code/pull/51419) · [receipt 4](https://www.youtube.com/watch?v=fpjDwg-1ATA) · [receipt 5](https://youtubesummary.com/summary/fpjDwg-1ATA) · [receipt 6](https://viewrankai.com/tools/youtube-transcript/DkNUoPbqdQ4)
 
 ---
 
 <a id="theo-ts-rust-binary-speed-swarm"></a>
-## TypeScript Compiler Port to Rust, Then a Smaller and Faster Core
+## TypeScript Compiler Port to Rust, Then a 10-Hour Run to Shrink It
 
-*Port a compiler (tsc to Rust), then shrink it and speed it up while the full compatibility suite stays the judge.*
+*Port a compiler (tsc to Rust), then make it 6 times smaller, with the full compatibility suite as the judge.*
 
 - **Author / Source:** @theo (pingdotgg/ts-rust) · [https://github.com/pingdotgg/ts-rust](https://github.com/pingdotgg/ts-rust)
 - **Evidence:** `measured` (the method and data are public)
 - **Ambition:** `moonshot` · **Runtimes:** `Neon Swarm`, `Claude Code`, `Codex` · **Discovery Channels:** `theo-t3`, `oss-forensics`, `x-grok`
 
 ```text
-[Our reconstruction. We did not find the exact prompt.]
+[Our version. Theo reads out a real goal in the Dec 5 video at 12:30: iterate until it is half the size of the Go version and faster than bun check and tsrs.]
 
 /goal Minimize release binary size and maximize cold & warm type-checking speed on real-world TypeScript monorepos while maintaining 100% diagnostic compatibility against tsc 7. Run continuous benchmark sweeps against the full compatibility suite and keep only verified wins.
 ```
 
 - **Verifier / Stop Signal:** Full tsc 7 compatibility test suite + release binary byte count + median wall-clock timing on T3 Code with Effect diagnostics.
-- **Observed Outcome / Receipts:** Opus 5.5 had a working first version in 10 hours and used about $24,000 of tokens at API prices over 2 weeks. Earlier attempts with other models had used over $400,000 and stopped near 84 percent compatibility. A new core merged on 2026-12-21 cut the Linux binary from 47.44 MB to 12.19 MB, and its fast mode is 6.7 times as fast as tsc 7 on 11 projects (geometric mean, 6 cores).
-- **Primary Links:** [receipt 1](https://github.com/pingdotgg/ts-rust) · [receipt 2](https://github.com/pingdotgg/ts-rust/pull/215) · [receipt 3](https://www.youtube.com/watch?v=ND_kRgU_WlY)
+- **Observed Outcome / Receipts:** Opus 5.5 ported the compiler in about 2 weeks for about $24,000 of tokens at API prices. In November 2026 Theo reported that Gemini 4 Neon cut the binary from 47.44 to 7.97 MB in 10 hours, with up to 20 times faster warm starts. We do not see that build in the repo. A new core merged on 2026-12-21 is 12.19 MB, and its fast mode is 6.7 times as fast as tsc 7 on 11 projects (geometric mean, 6 cores).
+- **Primary Links:** [receipt 1](https://github.com/pingdotgg/ts-rust) · [receipt 2](https://github.com/pingdotgg/ts-rust/pull/215) · [receipt 3](https://www.youtube.com/watch?v=HQlk9RGx2dk) · [receipt 4](https://youtubesummary.com/summary/HQlk9RGx2dk) · [receipt 5](https://viewrankai.com/tools/youtube-transcript/DkNUoPbqdQ4)
 
 ---
 
@@ -283,7 +283,7 @@ Run an allocation-driven autoresearch loop on the template engine:
 Profile real traces on large datasets (hundreds of SQLite DBs + thousands of transcript files), add persistent atomic disk caches, selective protobuf/WAL stat short-circuits, and verify exact numeric parity with the uncached path.
 ```
 
-- **Verifier / Stop Signal:** Benchmarks on real history before and after, 250 unit tests with new cache tests, 18 web and mobile usage tests, and 11 review rounds by a second model.
+- **Verifier / Stop Signal:** Benchmarks on real history before and after, 250 unit tests (some check the new summed results against exact totals), 18 web and mobile usage tests, and 11 review rounds by a second model.
 - **Observed Outcome / Receipts:** t3code PR #49160 cut cold loads from >6s (4.4s first paint) and >300ms window switches down by ~90%.
 - **Primary Links:** [receipt 1](https://github.com/pingdotgg/t3code/pull/49160) · [receipt 2](https://github.com/pingdotgg/t3code/issues/50658)
 
@@ -328,22 +328,22 @@ Move a live service when checking is harder than writing:
 ```
 
 - **Verifier / Stop Signal:** Shadow traffic: the model runs once, both versions handle the same request and reply, and every step must match exactly. Only the place and size of a difference are logged, not the text. Engineers review each fix.
-- **Observed Outcome / Receipts:** The Rust API uses about 70 percent less CPU per request and cuts median time to first token by about 20 percent. Claude wrote the first version of the core in about a week. In April it passed about 98 percent of its tests but matched only about a quarter of production inputs, so most of the work was checking. Public traffic moved to Rust in September 2026.
+- **Observed Outcome / Receipts:** The Rust API uses about 70 percent less CPU per request and cuts median time to first token by about 20 percent. Claude wrote the first version of the core in about a week. In April it passed about 98 percent of its tests but matched only about a quarter of production inputs, so most of the work was checking. In a November 2026 interview the team said it iterated until all responses were identical. Public traffic moved to Rust in September 2026.
 - **Primary Links:** [receipt 1](https://www.anthropic.com/research/migrating-api-to-rust)
 
 ---
 
 <a id="proof-of-possibility-cross-model"></a>
-## Proof-of-Possibility Cross-Model Handoff Loop (Neon → Opus/Fable)
+## Proof-of-Possibility Cross-Model Handoff Loop (Neon to Fable)
 
 *Let one model run for hours to prove that a hard speed goal can be met. Then give its branch to a second model to rebuild cleanly.*
 
 - **Author / Source:** @theo (Theo Browne) · [https://www.youtube.com/watch?v=fpjDwg-1ATA](https://www.youtube.com/watch?v=fpjDwg-1ATA)
-- **Evidence:** `recipe` (a real public prompt or method with no published result)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `delusional` · **Runtimes:** `Multi-Model / Council`, `Neon Swarm`, `Claude Code` · **Discovery Channels:** `theo-t3`
 
 ```text
-[Our version of the idea. No published prompt was found.]
+[Our version. Theo's own hand-off line was: Can we get the biggest wins into simpler, smaller PRs somehow?]
 
 Phase 1 (Explorer. Gemini 4 Neon Swarm):
 "/goal Push this metric past 50% improvement. Build a benchmark harness first and don't stop until you prove it's possible."
@@ -353,8 +353,8 @@ Phase 2 (Craftsman: Claude Opus / Fable):
 ```
 
 - **Verifier / Stop Signal:** Preserved benchmark speedup from Phase 1 + clean, minimal, review-approved architecture in Phase 2.
-- **Observed Outcome / Receipts:** Recipe. The run behind it is real: Theo reports that Gemini 4 Neon reached 86 percent on a mobile speed goal in 12 hours, where other models had stopped at 8 and 30. That pull request (#47395) was cut down and closed without merging, and a smaller one (#51419) was merged at about 25 percent. We found no written source for the second phase, the clean rebuild by another model.
-- **Primary Links:** [receipt 1](https://x.com/theo/status/2128344768203927826) · [receipt 2](https://github.com/pingdotgg/t3code/pull/47395) · [receipt 3](https://github.com/pingdotgg/t3code/pull/51419) · [receipt 4](https://www.youtube.com/watch?v=fpjDwg-1ATA)
+- **Observed Outcome / Receipts:** Theo ran both steps. Gemini 4 Neon reached 86 percent on a mobile speed goal in 12 hours, where other models had stopped at 8 and 30, with 36,000 added lines that Theo would not merge. Theo then gave that work to Claude Fable. In about an hour it had the biggest win in about 300 lines: Android resumed in under 1.5 seconds instead of over 4. That one was merged.
+- **Primary Links:** [receipt 1](https://viewrankai.com/tools/youtube-transcript/DkNUoPbqdQ4) · [receipt 2](https://www.youtube.com/watch?v=DkNUoPbqdQ4) · [receipt 3](https://x.com/theo/status/2128344768203927826) · [receipt 4](https://github.com/pingdotgg/t3code/pull/47395) · [receipt 5](https://www.youtube.com/watch?v=fpjDwg-1ATA)
 
 ---
 

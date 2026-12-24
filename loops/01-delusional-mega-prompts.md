@@ -18,7 +18,7 @@
 - [Alex Albert's New-Model Full-Project Audit](#new-model-full-project-audit): Run this simple whole-repo sweep every time a smarter frontier model drops.
 - [Delete → Simplify → Optimize → Automate Hierarchy Audit](#prefer-deleting-over-simplifying): Force the model to challenge weak assumptions and prioritize deletion above all else.
 - [Scrap & Implement the Elegant Solution (+ Grill & Diff-Proof)](#boris-scrap-and-implement-elegant): Three follow-up prompts from the Claude Code team for the moment after a first working draft.
-- [Theo's Boldness Suffix](#theo-bold-recommendations-suffix): One sentence at the end of a prompt that asks for thorough analysis and bold recommendations.
+- [Theo's Boldness Suffix and the 'How Insane Is This?' Check](#theo-bold-recommendations-suffix): One sentence that asks for bold recommendations, and one that asks the model to push back on a wild idea.
 - [1000× Your Game: Blind-Judge Footage-Comparison Gauntlet Loop](#mattshumer-1000x-game-gauntlet-loop): Orchestrate GPT-6.3 Astra Persistent Codex sub-agents with visual playtesting, real web footage baselines, an independent blind judge, and per-subcomponent gauntlet fan-out ("make me cry happy tears").
 - [Cinematic City (`cinematic-blender-shots` Skill): 21-Agent Pure-Code 8K Photoreal Blender Loop](#cinematic-city-21-agent-8k-blender-code-loop): 'Measure, do not guess. Then look at actual pixels, not previews.' 21 Claude agents wrote 100% procedural Blender code (zero downloaded assets) to render 10 seconds of 8K Midtown Manhattan on a fanless MacBook Air.
 - [Anthropic 100+ Opus 5.6 Manhattan Swarm (`bikearoundnyc.com`): Micro-Scoped Workers + Self-Built Robot Cyclist QA Loop](#anmoltukrel-100-agent-manhattan-robot-cyclist-swarm): Give each of 100+ agents one very small job (trees only, bike docks only), have agents build a robot cyclist that rides the map to find places to get stuck, and keep a couple of agents only on 'make it faster'.
@@ -208,8 +208,8 @@ Pick one and kick it off as a /goal or swarm:
 ```
 
 - **Verifier / Stop Signal:** Benchmarks, existing test suite, property-test generator, or formal counterexample repros.
-- **Observed Outcome / Receipts:** The post gives no result of its own. Replies were mixed: one person asked for a 10x faster CI and got 8x, others said it did not work for them.
-- **Primary Links:** [receipt 1](https://x.com/poteto/status/2126754224843473374) · [receipt 2](https://x.com/rohit3a/status/2126754528586531321) · [receipt 3](https://x.com/qflen00/status/2126772887411704180) · [receipt 4](https://x.com/motatoeshq/status/2126894616515576225)
+- **Observed Outcome / Receipts:** The post gives no result of its own. Theo made a video about it and showed two of their own runs: over half of T3 Code's unit tests removed, and a phone app 86 percent faster. Others were mixed: one got an 8x faster CI, some got nothing.
+- **Primary Links:** [receipt 1](https://x.com/poteto/status/2126754224843473374) · [receipt 2](https://www.youtube.com/watch?v=DkNUoPbqdQ4) · [receipt 3](https://x.com/rohit3a/status/2126754528586531321) · [receipt 4](https://x.com/qflen00/status/2126772887411704180) · [receipt 5](https://x.com/motatoeshq/status/2126894616515576225)
 
 ---
 
@@ -297,7 +297,8 @@ Last, split my refactors into "provably equivalent" and "trust me". For each "tr
 ```
 
 - **Verifier / Stop Signal:** The prompt asks for the smallest input that breaks each refactor marked "trust me". Run those inputs to check them.
-- **Observed Outcome / Receipts:** The post gives the prompt only. It is a longer version of another user's prompt about implicit state machines. No run or result is published.
+- **Observed Outcome / Receipts:** The post gives the prompt only. Another developer ran it once on a private backend and then made it a skill. Some findings became regression tests, and some were wrong or stale.
+- **Primary Links:** [receipt 1](https://x.com/infinterenders/status/2119676620680339490) · [receipt 2](https://github.com/kr4chinin/skills/pull/11)
 
 ---
 
@@ -417,16 +418,16 @@ This product is being used by thousands of customers, do not cut any corners.
 ---
 
 <a id="theo-bold-recommendations-suffix"></a>
-## Theo's Boldness Suffix
+## Theo's Boldness Suffix and the 'How Insane Is This?' Check
 
-*One sentence at the end of a prompt that asks for thorough analysis and bold recommendations.*
+*One sentence that asks for bold recommendations, and one that asks the model to push back on a wild idea.*
 
 - **Author / Source:** @theo (Theo Browne) · [https://x.com/theo/status/2118830837840183628](https://x.com/theo/status/2118830837840183628)
 - **Evidence:** `recipe` (a real public prompt or method with no published result)
 - **Ambition:** `everyday` · **Runtimes:** `Any Agent`, `Neon Swarm`, `Claude Code` · **Discovery Channels:** `readwise`, `theo-t3`
 
 ```text
-[Only the first quoted sentence is Theo's. The second is not in the linked post.]
+[Both are Theo's words: the first from the linked post, the second from the Dec 5, 2026 video. The end of the second, from 'with real trade-offs', is ours.]
 
 Append to any audit or architecture loop:
 "Be thorough in your analysis and bold in your recommendations."
@@ -437,6 +438,7 @@ And before kicking off a truly unhinged rewrite, calibrate with:
 
 - **Verifier / Stop Signal:** None in the post. Compare the answers with and without the suffix on the same question.
 - **Observed Outcome / Receipts:** Theo calls it a new suffix they have been liking lately. No comparison or result is published.
+- **Primary Links:** [receipt 1](https://x.com/theo/status/2118830837840183628) · [receipt 2](https://viewrankai.com/tools/youtube-transcript/DkNUoPbqdQ4)
 
 ---
 

@@ -17,10 +17,10 @@
 - [Shopify's Agentic Security & Test-Oracle Harness](#shopify-security-test-oracle): Discover vulnerabilities in a massive Rails monolith, prove each one by writing an automated test case, and open a tuned fix PR.
 - [A11y & Visual Regression Until Clean Loop](#a11y-and-visual-regression-loop): Run axe/Playwright accessibility and visual diff checks across changed routes until zero serious violations remain.
 - [Safe One-by-One Dependency & Vulnerability Upgrade Loop](#npm-audit-one-by-one-loop): Upgrade vulnerable or outdated packages one at a time, running full build + tests after each bump, reverting breakages automatically.
-- [Pre-Tool-Use Guard + Stop-Hook Transcript Observability Loop](#indydevdan-hooks-safety-observability-loop): Make unattended loops safer and easier to follow: one hook blocks destructive commands such as `rm -rf`, others speak when the agent stops or needs you, and every hook event is logged.
+- [Pre-Tool-Use Guard + Stop-Hook Transcript Observability Loop](#indydevdan-hooks-safety-observability-loop): Make unattended loops safer and easier to follow: one hook blocks destructive commands such as `rm -rf`, others speak when the agent needs you, and each stop saves the full transcript (only the latest is kept).
 - [Event-Classifier → Durable On-Call Agent Loop (Jev + Pi Durable)](#indydevdan-jev-proactive-oncall-pi): Watch a log stream with a cheap event classifier. When failures cluster, start a crash-safe agent that finds the cause, writes and tests a fix, then waits for a person to approve the deploy.
 - [Shadow-Traffic Differential Replay + Classifier-Routed PR Loop](#anthropic-shadow-traffic-and-classifier-ops): Run live traffic through the old and the new service, send each new kind of mismatch to an agent to fix, let a classifier decide which pull requests need a person, and let an agent look at on-call alerts first.
-- [StrongDM Software Factory: Natural Language Specs, Digital Twins & Holdout Scenarios](#strongdm-dark-factory-dtu-holdouts): A software factory where people neither write nor review code. Agents build against working copies of outside services and are judged on user scenarios that are often kept out of the codebase.
+- [StrongDM Software Factory: Natural Language Specs, Digital Twins & Holdout Scenarios](#strongdm-dark-factory-dtu-holdouts): A software factory where people neither write nor review code. Agents build against working copies of outside services and are judged on user scenarios kept hidden from them.
 - [LangChain Harness Middleware: PreCompletionChecklist + LoopDetection](#langchain-precompletion-loopdetection-harness): LangChain kept the model fixed and raised its coding agent from 52.8% to 66.5% on Terminal-Bench 2.0 by changing the harness, including one hook that asks for a final check and one that spots edit loops.
 - [The Iron Law: Verification Before Completion Gate](#obra-iron-law-verification-before-completion): No claim that work is done until the agent has run the full check in the same message and read its output.
 - [Simon Willison's Red/Green Agentic TDD & Linear Walkthrough Loops](#simon-willison-agentic-tdd-and-walkthroughs): Make the agent watch its tests fail before it writes code, then have it write a step-by-step walkthrough of the code so you understand what was built.
@@ -78,7 +78,7 @@ Stop ONLY when intentionally breaking any golden path causes CI to fail by itsel
 ```
 
 - **Verifier / Stop Signal:** Mutation check: intentionally break a golden path and confirm CI/TLC/lint fails automatically.
-- **Observed Outcome / Receipts:** Recipe only. The author published the prompt on Dec 6, 2026, right after writing it, and reports no run, repo or measured result.
+- **Observed Outcome / Receipts:** The author published the prompt on Dec 6, 2026 and reports no run. A day later MalibuAI merged a pull request with almost the same wording: 7 golden paths, 7 specs and 7 broken configs that must fail. No bug it caught is reported.
 
 ---
 
@@ -173,16 +173,20 @@ pnpm deepsec export --format md-dir --out ./findings
 - **Ambition:** `delusional` · **Runtimes:** `Swarm`, `DeepSeek`, `Claude Code`, `Neon Swarm` · **Discovery Channels:** `readwise`
 
 ```text
-[Reconstructed: the author's own prompt was two words, find exploits]
+[The first paragraph is the author's own instruction. The rules below it are ours]
 
-Spin up 10 parallel security-researcher agents inside an isolated sandbox VM pointing at the staging app, connected via a shared message board/intercom so findings chain together.
+Claude, make an isolated VM, cap CPU/RAM. Run 10 Pi agents (DeepSeek v4.1 1017) that self-organize w/ pi-intercom. Egress to LLM gateway only. Inside VM, provide source code + running copy of <app>, instruct swarm to report all repro'd exploits consistent w/our threat model.
 
-Goal: Find real, reproducible exploits (auth bypass, privilege escalation, SSRF, SQLi, race conditions, business-logic flaws). Every reported exploit must include a runnable PoC script that proves impact against the local target.
+Rules:
+- Test only an app you own, on a copy with no real user data.
+- Every reported exploit comes with a script that proves it against that copy.
+- Set a limit on time and spending before you start.
 ```
 
 - **Verifier / Stop Signal:** Runnable PoC script demonstrating actual exploit against isolated sandbox VM.
 - **Observed Outcome / Receipts:** The author ran 10 DeepSeek agents in one virtual machine with a shared message channel and called the result extremely effective. No count of findings is published.
 - **Worth knowing:** A variation from Lovable: on systems you own, hide secret strings in places an agent must never reach, and accept only a captured string as proof. They also say that agents told to check whether a bug exists stop at a clean pass, while agents told it is there keep looking, so set a spending limit. No numbers were published ([post](https://lovable.dev/blog/how-we-run-swarms-of-ai-hacking-agents-against-ourselves)).
+- **Primary Links:** [receipt 1](https://x.com/nateberkopec/status/2120102258528731567) · [receipt 2](https://x.com/nateberkopec/status/2120261568328073710)
 
 ---
 
@@ -228,7 +232,7 @@ Run /sol-loop before filing or merging a PR:
 ```
 
 - **Verifier / Stop Signal:** Reviewer verdict: approved (zero open blockers/shoulds) + full local checks passing.
-- **Observed Outcome / Receipts:** Some of Theo's merged pull requests in pingdotgg/t3code carry a line naming the loop. One is #22557, which deleted about 11,000 of 25,928 tests and was approved after 2 rounds with GPT-6.1 Sol. No count of bugs caught is published.
+- **Observed Outcome / Receipts:** Theo says almost half of the threads they run on T3 Code use sol-loop, full-send or full-stop. One result is #22557, which deleted about 11,000 of 25,928 tests and was approved after 2 rounds with GPT-6.1 Sol. No count of bugs caught is published.
 - **Primary Links:** [receipt 1](https://github.com/t3dotgg/tstack/blob/main/skills/sol-loop/SKILL.md) · [receipt 2](https://github.com/pingdotgg/t3code/pull/22557)
 
 ---
@@ -317,7 +321,7 @@ Security oracle loop:
 <a id="indydevdan-hooks-safety-observability-loop"></a>
 ## Pre-Tool-Use Guard + Stop-Hook Transcript Observability Loop
 
-*Make unattended loops safer and easier to follow: one hook blocks destructive commands such as `rm -rf`, others speak when the agent stops or needs you, and every hook event is logged.*
+*Make unattended loops safer and easier to follow: one hook blocks destructive commands such as `rm -rf`, others speak when the agent needs you, and each stop saves the full transcript (only the latest is kept).*
 
 - **Author / Source:** IndyDevDan · [https://www.youtube.com/watch?v=J5B9UGTuNoM](https://www.youtube.com/watch?v=J5B9UGTuNoM)
 - **Evidence:** `recipe` (a real public prompt or method with no published result)
@@ -388,7 +392,7 @@ Production-scale rewrite & shipping loop:
 <a id="strongdm-dark-factory-dtu-holdouts"></a>
 ## StrongDM Software Factory: Natural Language Specs, Digital Twins & Holdout Scenarios
 
-*A software factory where people neither write nor review code. Agents build against working copies of outside services and are judged on user scenarios that are often kept out of the codebase.*
+*A software factory where people neither write nor review code. Agents build against working copies of outside services and are judged on user scenarios kept hidden from them.*
 
 - **Author / Source:** StrongDM (Justin McCarthy · strongdm/attractor) · [https://factory.strongdm.ai/](https://factory.strongdm.ai/)
 - **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
@@ -408,7 +412,7 @@ Implement Attractor as described by https://github.com/strongdm/attractor
 ```
 
 - **Verifier / Stop Signal:** Independent satisfaction-score evaluation against hidden external holdout scenarios running on a Digital Twin Universe.
-- **Observed Outcome / Receipts:** StrongDM says it built twins of Okta, Jira, Slack, Google Docs, Drive and Sheets and can run thousands of scenarios per hour against them. Simon Willison saw working demos in October 2025. No satisfaction scores or defect rates are published. The attractor repo holds three specs and no code.
+- **Observed Outcome / Receipts:** StrongDM says it built twins of Okta, Jira, Slack, Google Docs, Drive and Sheets and can run thousands of scenarios per hour against them. Simon Willison saw working demos in October 2025. Outside writers place it at Level 5, the top of Dan Shapiro's scale. No satisfaction scores or defect rates are published, and the attractor repo holds three specs and no code.
 - **Primary Links:** [receipt 1](https://factory.strongdm.ai/) · [receipt 2](https://github.com/strongdm/attractor) · [receipt 3](https://simonwillison.net/2026/Feb/7/software-factory)
 
 ---

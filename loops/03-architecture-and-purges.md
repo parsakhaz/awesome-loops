@@ -97,7 +97,7 @@ Find all implicit state machines in this codebase, make them explicit discrimina
 - **Ambition:** `delusional` · **Runtimes:** `Neon Swarm`, `Claude Code`, `Multi-Model` · **Discovery Channels:** `theo-t3`, `oss-forensics`
 
 ```text
-[Rebuilt by us from the text of the two pull requests. The original prompt is not in them.]
+[Rebuilt by us from the two pull requests. Theo reads the first run's real prompt out in the linked video at 3:48.]
 
 Audit every test file in the repo against a strict signal rubric:
 - DELETE: tests verifying things TypeScript types already guarantee, trivial wrappers, mock-call mirrors, copy/styling assertions, real-timer flakes, and duplicate table rows.
@@ -111,8 +111,8 @@ Execution:
 ```
 
 - **Verifier / Stop Signal:** Typecheck, lint, knip, no new test failures against main, a second review of risky cuts, and before and after timings on one machine.
-- **Observed Outcome / Receipts:** Run twice on pingdotgg/t3code, both merged. In October 2026, PR 22557 cut 11,081 of 25,928 tests, and summed test time fell 59%. By December the suite had grown to 38,122 tests. PR 49319 then cut about 20,900 of them, and local wall time fell 46%. Reviews put back 87 tests that were the only guard for something: 78 from two review passes and 9 from a check of past CI failures.
-- **Primary Links:** [receipt 1](https://github.com/pingdotgg/t3code/pull/22557) · [receipt 2](https://github.com/pingdotgg/t3code/pull/49319) · [receipt 3](https://www.youtube.com/watch?v=DkNUoPbqdQ4)
+- **Observed Outcome / Receipts:** Run twice on pingdotgg/t3code, both merged. In October 2026, PR 22557 was up in under two hours. It cut 11,081 of 25,928 tests, and summed test time fell 59%. By December the suite had 38,122 tests. PR 49319 then cut about 20,900, and local wall time fell 46%. Reviews put back 87 tests that were the only guard for something: 78 from two review passes and 9 from a check of past CI failures.
+- **Primary Links:** [receipt 1](https://github.com/pingdotgg/t3code/pull/22557) · [receipt 2](https://github.com/pingdotgg/t3code/pull/49319) · [receipt 3](https://www.youtube.com/watch?v=DkNUoPbqdQ4) · [receipt 4](https://viewrankai.com/tools/youtube-transcript/DkNUoPbqdQ4)
 
 ---
 

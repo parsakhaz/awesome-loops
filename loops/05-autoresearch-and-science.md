@@ -391,7 +391,8 @@ Simulation-backed evolutionary agent loop:
 ```
 
 - **Verifier / Stop Signal:** Cross-scroll generalization score / simulated Wh/km under harsh weather.
-- **Observed Outcome / Receipts:** The Vesuvius Challenge team had 4 agents running around the clock in March 2026. One almost doubled the validation Dice score (how well predicted ink overlaps real ink) on a scroll it had never trained on. We have not found a primary source for the Airloom aircraft claim.
+- **Observed Outcome / Receipts:** The Vesuvius team ran 4 agents around the clock in March 2026. One almost doubled the validation Dice score (how well predicted ink overlaps real ink) on a scroll it had never trained on. Airloom's best of 1,061 drone frames flies 16% more efficiently, in simulation only.
+- **Primary Links:** [receipt 1](https://scrollprize.substack.com/p/we-are-cooking) · [receipt 2](https://alexisrondeau.me/airloom/) · [receipt 3](https://github.com/akaalias/airloom)
 
 ---
 
@@ -539,7 +540,7 @@ Run distributed peer-to-peer autoresearch across a pod of autonomous agents:
 ```
 
 - **Verifier / Stop Signal:** A shared score such as validation loss. Agents share every result, not only checked wins, and other agents rate them. There is no statistical test.
-- **Observed Outcome / Receipts:** Hyperspace, which runs its own points and blockchain network, says 32 machines trained a language model together in 24 hours. Its public snapshot from March 2026 lists 2,548 training runs by 100 agents and says no statistical testing was done. AutoResearchClaw is a separate project. On its authors' own 25-topic test it scored 0.596 with no human help and 0.648 with a person guiding it, against 0.511 for AIDE-ML.
+- **Observed Outcome / Receipts:** Hyperspace, which runs its own points and blockchain network, says 32 machines trained a language model together in 24 hours, and that 660 agents had run 27,247 experiments by April 2026. It says no statistical testing was done. AutoResearchClaw is a separate project. On its authors' own 25-topic test it scored 0.596 with no human help and 0.648 with a person guiding it, against 0.511 for AIDE-ML.
 - **Primary Links:** [receipt 1](https://github.com/hyperspaceai/agi) · [receipt 2](https://github.com/hyperspaceai/agi/tree/network-snapshots/snapshots) · [receipt 3](https://github.com/aiming-lab/AutoResearchClaw) · [receipt 4](https://arxiv.org/abs/2605.20025)
 
 ---
@@ -869,7 +870,7 @@ Run an independent-referee autoresearch loop on your own research repository and
 ```
 
 - **Verifier / Stop Signal:** Separate trusted kernel re-measurement against base + enforced compute budgets + judge claim review + mandatory written report for both winning PRs and failed attempts.
-- **Observed Outcome / Receipts:** On a nanoGPT speed test, the lab says 4 agents cut steps to target from 9,472 to 8,640 (8.8%) in six days: 82 attempts, 770 GPU-hours, 2 merged changes.
+- **Observed Outcome / Receipts:** The lab says it uses this every day. On a nanoGPT speed test, 4 agents cut steps to target from 9,472 to 8,640 (8.8%) in six days: 82 attempts, 770 GPU-hours, 2 merged changes.
 - **Primary Links:** [receipt 1](https://github.com/outerloop-science/outerloop) · [receipt 2](https://outerloop.science) · [receipt 3](https://zenodo.org/records/24047406)
 
 ---
@@ -993,7 +994,7 @@ Run up to 100 verifier-scored optimization attempts per task (GPU kernels, ML pi
 *Open collaborative GPU kernel autoresearch challenge with a $10K H100 bounty: maximize bit-exact INT8 tensor-core Proof-of-Exhaustion throughput under fresh `drand` seeds to prove datacenters are not secretly training models.*
 
 - **Author / Source:** Lucid Computing & Yukon Research (`@LucidComputing`, `@yukonresearch`) · [https://www.yukon.org/tpow-fast](https://www.yukon.org/tpow-fast)
-- **Evidence:** `recipe` (a real public prompt or method with no published result)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `moonshot` · **Runtimes:** `Claude Code`, `Codex`, `CUDA/PTX Autoresearch` · **Discovery Channels:** `x-dorks`
 
 ```text
@@ -1010,8 +1011,8 @@ Verification contract (zero-tolerance, ungameable oracle):
 ```
 
 - **Verifier / Stop Signal:** Zero-tolerance bit-exact `int32` accumulation oracle + fresh per-trial OS-nonce/`drand` private seed + external wall-clock measurement on a 400W NVIDIA H100 NVL leaderboard.
-- **Observed Outcome / Receipts:** Launched Dec 17, 2026 with $10,000 in rewards across two tracks. We found no published winner or speedup yet. Lucid says the baseline uses under 40% of an H100 NVL's top INT8 speed.
-- **Primary Links:** [receipt 1](https://www.yukon.org/tpow-fast) · [receipt 2](https://x.com/LucidComputing/status/2133608178864505139)
+- **Observed Outcome / Receipts:** Launched Dec 17, 2026 with $10,000 in rewards across two tracks. By Dec 21 the best accepted entry scored 1,299 on an H100 NVL, about twice the shipped baseline of 647, which was measured before launch.
+- **Primary Links:** [receipt 1](https://www.yukon.org/tpow-fast) · [receipt 2](https://github.com/Layr-Labs/tpow.fast) · [receipt 3](https://github.com/Layr-Labs/tpow.fast/pull/928)
 
 ---
 

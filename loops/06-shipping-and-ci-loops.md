@@ -33,19 +33,19 @@
 - [Pi-to-Pi: Flat Peer-to-Peer Cross-Machine Agent Orchestration](#indydevdan-pi-to-pi-p2p-mesh): Skip the boss agent: let equal terminal agents on a dev laptop and a production box or Mac Mini message each other (`coms_net_list`, `coms_net_send`) to share answers.
 - [Peter Steinberger's 'Ship Code I Don't Read' Multi-Terminal Loop](#steinberger-multi-terminal-blast-radius): Run 5–10 parallel local agent terminals over clean modular boundaries with fast CLI self-verification, spending human energy on architecture & product feel rather than reading diffs line-by-line.
 - [Steve Yegge's Gas Town & Beads: 20–30 Agent Git-Backed Fleet](#steve-yegge-gas-town-beads-fleet): Keep every task in a shared ledger (`Beads`) and give agents fixed roles: Mayor, Polecats, Witness watchdog and Refinery merge queue. The README claims 20-30 agents.
-- [Mitchell Hashimoto's 'Engineer the Harness' & End-of-Day Agents](#mitchell-hashimoto-engineer-the-harness): Each time an agent makes a mistake, change its tools or AGENTS.md so it does not happen again, and start research or triage agents in the last 30 minutes of the day.
+- [Mitchell Hashimoto's 'Engineer the Harness' & Always-Running Agents](#mitchell-hashimoto-engineer-the-harness): Each time an agent makes a mistake, change its tools or AGENTS.md so it does not happen again, and start research or triage agents in the last 30 minutes of the day.
 - [Subagent-Driven Development: 'Rulings, Not Stalls' + Per-Task Review](#obra-superpowers-subagent-driven-dev): Dispatch one fresh-context implementer subagent per plan task, run spec-compliance + code-quality review after EACH task, and log explicit rulings instead of stalling on human check-ins.
 - [Airbnb's 3,500-File Per-File State-Machine Migration Loop (6 Weeks vs 1.5 Years)](#airbnb-3500-file-state-machine-migration): Model massive migrations as a parallelizable per-file state machine (Refactor → Jest → Lint/TS → Done) with error-feedback retry loops and 40k–100k token rich context.
 - [Vercel Labs `ralph-loop-agent`: Programmable Outer/Inner Autonomy SDK](#vercel-ralph-loop-agent-sdk): Embed Ralph loops directly in TypeScript/AI SDK apps with custom `verifyCompletion` evaluators, feedback injection, Vercel Sandboxes, Playwright, and Postgres.
 - [Block Goose: Model-Agnostic MCP Autonomous Recipe Loops](#block-goose-mcp-recipe-loop): Package repeatable autonomous workflows as portable, model-agnostic YAML/Markdown recipes wired to local & enterprise MCP servers.
-- [Continuous Claude & Ralphex: Full-Lifecycle Autonomous PR-to-Merge Ralph Loop](#continuous-claude-ralphex-pr-loop): Go beyond bare while-true bash loops: open PRs, wait for CI checks, run multi-phase review agents, fix failures, and merge autonomously.
+- [Continuous Claude and Ralphex: Two Ralph Loops, One Merges Its Own PRs](#continuous-claude-ralphex-pr-loop): Go beyond bare while-true loops: one tool opens PRs, waits for CI and merges. The other works a plan with rounds of agent review.
 - [2anki Overnight Issue-to-Deploy Loop (Live Checked-In `.claude/commands/overnight-prs.md`)](#2anki-overnight-issue-to-deploy): Real production OSS command: audit every open GitHub issue against the live codebase, close stale ones, and ship valid ones through review → gate → merge → deploy until exhausted.
 - [Self-Driving Levels (L1–L5) Bedtime Issue & TODO `/goal` Loop](#voxyz-self-driving-l1-l5-issue-goal): Grade every open issue and TODO by how far the agent can take it without you (L1 research → L5 ready-to-merge), then execute each in its own worktree.
-- [5-Day Codex `/goal` Skill-Backlog Marathon (`5d 13h 40m`)](#doodlestein-5-day-codex-goal-marathon): The secret to multi-day autonomous runs isn't a clever prompt, it's equipping the agent with a deep laundry list of always-useful repo skills.
-- [Anthropic Cloud Routines + Stepping Out of the Loop (2,500 → 30,000+ Changes/Day)](#anthropic-claude-code-routines-and-pruned-claudemd): Move from interactive local babysitting to unattended Cloud Routines (schedule, GitHub webhook, API), prune stale CLAUDE.md bloat, and enforce `exit 2` verification hooks.
-- [Adaptive 6-Phase `/swarm` Prompt: Complexity Gate, Isolated Investigators & Zero-Trust Verification](#jumperz-adaptive-6-phase-neon-swarm): Screenshot-only `/swarm` contract for Antigravity + Gemini 4 Neon: smallest effective swarm, facts-not-conclusions parallel investigators, adversarial synthesis, fresh zero-trust verifiers, and untracked `SWARM_STATE.md`.
+- [5-Day Codex `/goal` Run to One Release (`5d 13h 40m`)](#doodlestein-5-day-codex-goal-marathon): The author's advice for long runs: give the agent enough useful work to do alone, such as a long list of skills that always help.
+- [Anthropic: Prune CLAUDE.md, Set Hard Limits, and Let Cloud Sessions Run](#anthropic-claude-code-routines-and-pruned-claudemd): Move from interactive local babysitting to unattended Cloud Routines (schedule, GitHub webhook, API), prune stale CLAUDE.md bloat, and enforce `exit 2` verification hooks.
+- [Adaptive 6-Phase `/swarm` Prompt: Complexity Gate, Isolated Investigators & Zero-Trust Verification](#jumperz-adaptive-6-phase-neon-swarm): A `/swarm` prompt for Antigravity and Gemini 4 Neon: the smallest swarm that works, investigators who share facts and not conclusions, a critical reviewer, fresh verifiers, and an untracked `SWARM_STATE.md`.
 - [Shopify's 90-Day Closed-Loop Software Factory (Ruby → Rust Storefront Renderer)](#shopify-90day-rust-storefront-factory): Took a fleet of AI agents from 20 passing specs to 80 billion requests/day in 90 days via Prism-imported JSON parity specs, out-of-band shadow-traffic diff discovery, and a cross-machine Usenet claim board.
-- [Theo `t3dotgg/tstack` `/catch-up` & `/swarm` Neon-Vetting Lifecycle Loop](#theo-tstack-catchup-and-swarm-vetting-loop): Manage dozens of parallel agent threads without drowning: audit stale work against live `origin` and teammate PRs (`DROP` + handle-scoped cleanup + auto-settle vs `CONTINUE` + `git range-diff` + 15s ELI5), and vet swarm PRs with a 3-question Neon rubric.
+- [Theo's `/catch-up` Skill for Stale Threads, Plus 3 Swarm PR Questions](#theo-tstack-catchup-and-swarm-vetting-loop): Manage dozens of parallel agent threads without drowning: audit stale work against live `origin` and teammate PRs (`DROP` + handle-scoped cleanup + auto-settle vs `CONTINUE` + `git range-diff` + 15s ELI5), and vet swarm PRs with a 3-question Neon rubric.
 - [PostHog Self-Driving: Scouts With Memory, a Ranked Inbox, and Sandboxed PRs](#posthog-self-driving-product-scouts-pr-loop): Send small scheduled scouts through errors, session replays and support tickets, make them prove a user was really blocked, then rank the evidence in one inbox and open sandboxed PRs for a person to merge.
 - [Tool-Result Token-Budget Countdown (`tokens remaining: X`): Long-Horizon Pacing Harness Injection (+16.8pp on ProgramBench)](#opus-5-6-token-budget-countdown-harness-loop): Append `tokens remaining: X` to every tool result, so the model can pace its exploring, checking and handoff before it runs out of room.
 - [Night Shift With a Taste File: 19 Reviewed Changes, One Moonshot, and a Thumbs-Up Page by Morning](#bogoch-night-shift-taste-memory): Wake up to one branch and one page of before and after screenshots. Your thumbs up or down is saved to a taste file, so the next night starts from what you liked.
@@ -171,8 +171,8 @@ Trigger with "full stop" (merge-ready PR, human merges) or "full send" (end-to-e
 ```
 
 - **Verifier / Stop Signal:** Proof for every change, green required checks, and every bot finding answered.
-- **Observed Outcome / Receipts:** Theo says 27 of 32 full-send pull requests merged without a second look and caused no problems, counted from Theo's own logs.
-- **Primary Links:** [receipt 1](https://github.com/t3dotgg/tstack/blob/main/skills/full-send/SKILL.md) · [receipt 2](https://github.com/t3dotgg/tstack/blob/main/skills/full-stop/SKILL.md) · [receipt 3](https://www.youtube.com/watch?v=5Bmp9cz1JN8) · [receipt 4](https://www.webreactiva.com/blog/tstack-skills-theo)
+- **Observed Outcome / Receipts:** 27 of 32 full-sends merged unseen with no problems. Theo bets that nearly all merged threads used full-send, full-stop or sol-loop.
+- **Primary Links:** [receipt 1](https://github.com/t3dotgg/tstack/blob/main/skills/full-send/SKILL.md) · [receipt 2](https://github.com/t3dotgg/tstack/blob/main/skills/full-stop/SKILL.md) · [receipt 3](https://www.youtube.com/watch?v=5Bmp9cz1JN8) · [receipt 4](https://viewrankai.com/tools/youtube-transcript/5Bmp9cz1JN8)
 
 ---
 
@@ -246,7 +246,7 @@ When all specs pass, output <promise>COMPLETE</promise>.
 ```
 
 - **Verifier / Stop Signal:** Labeled issues / clean docs PR opened automatically on drift.
-- **Observed Outcome / Receipts:** Recipe only. Anthropic names issue triage and docs checks as early uses, but gives no results.
+- **Observed Outcome / Receipts:** Recipe only. In a talk, Anthropic showed the docs check as one it uses for the Claude Code docs. It gives no results for either half.
 - **Primary Links:** [receipt 1](https://claude.com/blog/introducing-routines-in-claude-code) · [receipt 2](https://code.claude.com/docs/en/routines)
 
 ---
@@ -444,7 +444,7 @@ Fleet migration loop:
 ```
 
 - **Verifier / Stop Signal:** Per-repo build & test suites + central fleet-migration dashboard.
-- **Observed Outcome / Receipts:** Spotify reports more than 1,500 merged agent pull requests by November 2025 and 60 to 90% less time than coding the migrations by hand. In a later migration of about 1,800 data pipelines it rolled out 240 automated pull requests. It gave up on one of three frameworks because the code varied too much, and most target repositories had no tests, so owners checked by hand (April 22, 2026).
+- **Observed Outcome / Receipts:** Spotify merged more than 1,500 agent pull requests by November 2025 and says migrations took 60 to 90% less time than by hand. It now merges 1,000 in about 10 days, by its own count. In one later migration it opened 240 pull requests but gave up on one of three frameworks because the code varied too much, and most target repositories had no tests, so owners checked by hand (April 22, 2026).
 
 ---
 
@@ -623,7 +623,7 @@ Two loops:
 ```
 
 - **Verifier / Stop Signal:** Judge agents score a sample of runs, and a person reviews each proposed change.
-- **Observed Outcome / Receipts:** Warp lists fixes the loop made to its factory, but publishes no before and after numbers.
+- **Observed Outcome / Receipts:** In one week Warp's factory opened 310 pull requests in 1,857 runs, at $17.63 and 16.6 human interactions each. Warp does not show that its self-made fixes cut failures.
 - **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=nKjPBAw_N_0) · [receipt 2](https://www.warp.dev/blog/engineering-self-improving-software-factories) · [receipt 3](https://www.warp.dev/blog/build-self-improving-software-factory) · [receipt 4](https://claude.com/blog/how-warp-builds-self-improving-agents-on-claude)
 
 ---
@@ -638,7 +638,7 @@ Two loops:
 - **Ambition:** `production` · **Runtimes:** `Pi`, `Multi-Model / Council` · **Discovery Channels:** `youtube`
 
 ```text
-[Our wording. In the author's repo the tools are coms_list, coms_send, coms_get and coms_await]
+[Our wording. The video says list_agents and send_command, the repo says coms_list and coms_send]
 
 Connect specialized peer agents across machines over a lightweight socket/RPC bus exposing `list_agents` and `send_command`:
 - Agent A (prod/staging observer on Mac Mini): has read-only access to live logs/metrics, zero write access to code.
@@ -646,8 +646,8 @@ Connect specialized peer agents across machines over a lightweight socket/RPC bu
 ```
 
 - **Verifier / Stop Signal:** None built in. The repo limits message hops to 5 and logs who sent each message, but not its text.
-- **Observed Outcome / Receipts:** Recipe with working code in the author's public repo. No result from a real task is published.
-- **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=PIdETjcXNIk) · [receipt 2](https://github.com/disler/pi-vs-claude-code)
+- **Observed Outcome / Receipts:** Recipe with working code. In the author's demo, on test data, the production agent sent only redacted rows and the dev agent reproduced the bug.
+- **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=PIdETjcXNIk) · [receipt 2](https://github.com/disler/pi-vs-claude-code) · [receipt 3](https://sparsenotes.com/posts/2026/05/2026-05-23-pi-to-pi-agent-orchestration/)
 
 ---
 
@@ -702,7 +702,7 @@ Scale multi-agent fleets (20–30 concurrent agents) using Gas Town roles + Bead
 ---
 
 <a id="mitchell-hashimoto-engineer-the-harness"></a>
-## Mitchell Hashimoto's 'Engineer the Harness' & End-of-Day Agents
+## Mitchell Hashimoto's 'Engineer the Harness' & Always-Running Agents
 
 *Each time an agent makes a mistake, change its tools or AGENTS.md so it does not happen again, and start research or triage agents in the last 30 minutes of the day.*
 
@@ -718,9 +718,9 @@ Two compounding habits for long-horizon agent engineering:
 2. End-of-day background loop: In the last 30 minutes of your day, spin up 1–3 well-scoped background agents (issue reproduction, deep research, or low-risk refactors) so verified drafts/findings are waiting in the morning.
 ```
 
-- **Verifier / Stop Signal:** The same mistake does not come back, and a person reads the agents' reports next morning.
+- **Verifier / Stop Signal:** The same mistake does not come back. In the later setup a person accepts each small task, and a second agent reviews it before the branch is sent.
 - **Observed Outcome / Receipts:** The author says each line in Ghostty's AGENTS.md answers a bad agent habit, and that the file almost completely fixed them. No counts are given.
-- **Primary Links:** [receipt 1](https://mitchellh.com/writing/my-ai-adoption-journey)
+- **Primary Links:** [receipt 1](https://mitchellh.com/writing/my-ai-adoption-journey) · [receipt 2](https://www.developing.dev/p/e079-mitchell-hashimoto)
 
 ---
 
@@ -824,14 +824,17 @@ Define a portable, model-agnostic Goose recipe:
 ---
 
 <a id="continuous-claude-ralphex-pr-loop"></a>
-## Continuous Claude & Ralphex: Full-Lifecycle Autonomous PR-to-Merge Ralph Loop
+## Continuous Claude and Ralphex: Two Ralph Loops, One Merges Its Own PRs
 
-*Go beyond bare while-true bash loops: open PRs, wait for CI checks, run multi-phase review agents, fix failures, and merge autonomously.*
+*Go beyond bare while-true loops: one tool opens PRs, waits for CI and merges. The other works a plan with rounds of agent review.*
 
-- **Author / Source:** Anand Chowdhary (continuous-claude, 1.4k★) & umputun (ralphex, 1.5k★) · [https://github.com/AnandChowdhary/continuous-claude](https://github.com/AnandChowdhary/continuous-claude)
+- **Author / Source:** Anand Chowdhary (continuous-claude) & umputun (ralphex) · [https://github.com/AnandChowdhary/continuous-claude](https://github.com/AnandChowdhary/continuous-claude)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
 - **Ambition:** `production` · **Runtimes:** `Claude Code`, `Codex`, `Ralph` · **Discovery Channels:** `oss-forensics`
 
 ```text
+[Our summary of two tools joined together. continuous-claude opens and merges PRs. ralphex runs a plan with several review rounds and does neither]
+
 Run a full-lifecycle Ralph PR loop on a scoped backlog/plan:
 1. Create a fresh branch & clean CLI session for the next task (preventing context rot).
 2. Implement the task, run local tests, and push a real GitHub PR.
@@ -839,8 +842,8 @@ Run a full-lifecycle Ralph PR loop on a scoped backlog/plan:
 4. If CI or review fails, feed exact failure logs into a targeted fix iteration; once green and clean, merge/finalize and advance to the next task until the plan is exhausted or max-budget/iterations hit.
 ```
 
-- **Verifier / Stop Signal:** Remote GitHub CI checks + independent multi-phase diff review + clean per-task session boundary.
-- **Observed Outcome / Receipts:** Two of the highest-starred Ralph PR orchestrators on GitHub: `umputun/ralphex` (1,525★) and `AnandChowdhary/continuous-claude` (1,385★), heavily cited across Hacker News Show HN threads.
+- **Verifier / Stop Signal:** continuous-claude: GitHub checks on each PR. ralphex: the plan's tests and review agents.
+- **Observed Outcome / Receipts:** Recipe only. The author built continuous-claude to take a big codebase from 0% to over 80% test coverage, but gives no final figure. The ralphex README gives no result either.
 - **Primary Links:** [receipt 1](https://github.com/AnandChowdhary/continuous-claude) · [receipt 2](https://github.com/umputun/ralphex)
 
 ---
@@ -850,20 +853,24 @@ Run a full-lifecycle Ralph PR loop on a scoped backlog/plan:
 
 *Real production OSS command: audit every open GitHub issue against the live codebase, close stale ones, and ship valid ones through review → gate → merge → deploy until exhausted.*
 
-- **Author / Source:** 2anki (2anki/2anki.net) · [https://github.com/2anki/2anki.net/blob/main/.claude/commands/overnight-prs.md](https://github.com/2anki/2anki.net/blob/main/.claude/commands/overnight-prs.md)
+- **Author / Source:** Alexander, 2anki/server · [https://github.com/2anki/server/blob/main/.claude/commands/overnight-prs.md](https://github.com/2anki/server/blob/main/.claude/commands/overnight-prs.md)
+- **Evidence:** `measured` (the method and data are public)
 - **Ambition:** `high` · **Runtimes:** `Claude Code` · **Discovery Channels:** `oss-forensics`
 
 ```text
-You are working autonomously overnight on this repo. Your job:
-1. Verify each open GitHub issue against the ACTUAL current codebase; CLOSE issues that no longer apply with evidence.
-2. Turn every still-relevant issue (bugs, improvements, and copy/UX changes) into a merged, deployed PR (one PR per issue) through `/ship`: review agent → test/lint gate → rail verification → merge → verify deploy.
-3. Open a DRAFT PR only when a decision genuinely requires human-only info (new spend, missing secret/value with no safe default, unverified rail-path assumption, or unfixable CI failure).
-4. Keep going until you exhaust the issue queue or hit usage limit, never stop early out of caution.
+[Shortened by us from the linked command]
+
+You are working on this repo alone overnight. Your job:
+1. Check each open GitHub issue against the real codebase. Close the ones that no longer apply, with evidence.
+2. Turn every issue that still matters into one merged, deployed PR through `/ship`: review agent, tests and lint, checks on risky paths, merge, check the deploy.
+3. If an issue needs a product, design or wording decision, do not skip it. Ask three agents at once (product, design, engineering), take the decision, and write it under `## Decisions made overnight` in the PR so a person can review or undo it.
+4. Open a DRAFT PR only when it rests on something only the owner knows: a price, a contract, new spending, or a risky assumption with no safe default.
+5. Keep going until the queue is empty or you hit the usage limit. A night that only closes stale issues and ships no PRs has not earned its run.
 ```
 
 - **Verifier / Stop Signal:** Codebase issue verification + `/ship` pipeline (review agent → gate → rail check → merge → deploy verification).
-- **Observed Outcome / Receipts:** Live production `.claude/commands/overnight-prs.md` checked straight into `2anki/2anki.net`, discovered via GitHub global code-search dorking (`path:.claude/commands overnight`).
-- **Primary Links:** [receipt 1](https://github.com/2anki/2anki.net/blob/main/.claude/commands/overnight-prs.md)
+- **Observed Outcome / Receipts:** On Oct 19, 2026, 37 pull requests with a `Decisions made overnight` section were opened and merged within 5 hours. The first version of the command got almost nothing done.
+- **Primary Links:** [receipt 1](https://github.com/2anki/server/blob/main/.claude/commands/overnight-prs.md) · [receipt 2](https://github.com/2anki/server/pull/4861) · [receipt 3](https://github.com/2anki/server/pull/4876) · [receipt 4](https://github.com/2anki/server/pull/3017)
 
 ---
 
@@ -873,9 +880,12 @@ You are working autonomously overnight on this repo. Your job:
 *Grade every open issue and TODO by how far the agent can take it without you (L1 research → L5 ready-to-merge), then execute each in its own worktree.*
 
 - **Author / Source:** Vox (@Voxyz_ai) · [https://x.com/Voxyz_ai/status/2118689868016713934](https://x.com/Voxyz_ai/status/2118689868016713934)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
 - **Ambition:** `high` · **Runtimes:** `Claude Code`, `Codex`, `Any Agent` · **Discovery Channels:** `x-grok`
 
 ```text
+[Shortened. The level list is the author's. We reworded the last paragraph and left out the permissions step and the one-page Overnight Review board]
+
 /goal Go through every open issue and TODO in this repo. Grade each one like self-driving levels, by how far you can take it without me, then take it that far:
 → L1: get the full story, find the relevant code
 → L2: write a plan, down to which files change
@@ -887,39 +897,45 @@ Anything that changes code gets its own git worktree, and it isn't done until te
 ```
 
 - **Verifier / Stop Signal:** Per-issue git worktree isolation + passing test suite + explicit L1–L5 risk boundary.
-- **Observed Outcome / Receipts:** Cleanest autonomy-calibration bedtime `/goal` prompt surfaced by our X outcome-floor dork (207 likes, 312 bookmarks): lets agents make maximum safe progress on every ticket without silently crossing irreversible lines.
+- **Observed Outcome / Receipts:** Recipe only. The author posted the prompt on Nov 6, 2026 and reports no run, repo or result.
 - **Primary Links:** [receipt 1](https://x.com/Voxyz_ai/status/2118689868016713934)
 
 ---
 
 <a id="doodlestein-5-day-codex-goal-marathon"></a>
-## 5-Day Codex `/goal` Skill-Backlog Marathon (`5d 13h 40m`)
+## 5-Day Codex `/goal` Run to One Release (`5d 13h 40m`)
 
-*The secret to multi-day autonomous runs isn't a clever prompt, it's equipping the agent with a deep laundry list of always-useful repo skills.*
+*The author's advice for long runs: give the agent enough useful work to do alone, such as a long list of skills that always help.*
 
 - **Author / Source:** Jeffrey Emanuel (@doodlestein) · [https://x.com/doodlestein/status/2054246107316634057](https://x.com/doodlestein/status/2054246107316634057)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `delusional` · **Runtimes:** `Codex`, `Claude Code` · **Discovery Channels:** `x-grok`
 
 ```text
+[Our reconstruction. The author published no prompt, and the skill names are our examples]
+
 Sustain multi-day `/goal` runs without stalling by supplying a deep, composable library of always-useful engineering skills (profiling, fuzzing, edge-case hardening, dead-code pruning, test-coverage expansion, documentation sync, regression verification).
 Direct the `/goal` agent to cycle methodically through the skill catalog whenever a primary feature milestone completes, keeping every change verified and committed cleanly.
 ```
 
-- **Verifier / Stop Signal:** Continuous per-skill verification checks + sustained unattended progress across multi-day horizon.
-- **Observed Outcome / Receipts:** Verified via `filter:images` X dork (415 likes): documented a single Codex `gpt-5.5 xhigh` `/goal` marathon reaching `Goal achieved (5d 13h 40m)` on `storage_ballast_helper`, following an earlier 40h+ run.
-- **Primary Links:** [receipt 1](https://x.com/doodlestein/status/2054246107316634057) · [receipt 2](https://x.com/doodlestein/status/2051375114445336785)
+- **Verifier / Stop Signal:** Release checks: macOS, Linux, unit, integration, stress and end-to-end tests, then Homebrew.
+- **Observed Outcome / Receipts:** On May 12, 2026 one Codex goal (`gpt-5.5 xhigh`) ended after 5d 13h 40m with v0.4.22 of `storage_ballast_helper` released. This is goal time, not proven nonstop work.
+- **Primary Links:** [receipt 1](https://x.com/doodlestein/status/2054246107316634057) · [receipt 2](https://x.com/doodlestein/status/2051375114445336785) · [receipt 3](https://github.com/Dicklesworthstone/storage_ballast_helper/releases/tag/v0.4.22)
 
 ---
 
 <a id="anthropic-claude-code-routines-and-pruned-claudemd"></a>
-## Anthropic Cloud Routines + Stepping Out of the Loop (2,500 → 30,000+ Changes/Day)
+## Anthropic: Prune CLAUDE.md, Set Hard Limits, and Let Cloud Sessions Run
 
 *Move from interactive local babysitting to unattended Cloud Routines (schedule, GitHub webhook, API), prune stale CLAUDE.md bloat, and enforce `exit 2` verification hooks.*
 
-- **Author / Source:** Anthropic (Lydia Hallie, AI Engineer 1M+ views & Claude Code Routines) · [https://www.youtube.com/watch?v=vlfCjWuv4es](https://www.youtube.com/watch?v=vlfCjWuv4es)
+- **Author / Source:** Anthropic (Lydia Hallie) · [https://www.youtube.com/watch?v=vlfCjWuv4es](https://www.youtube.com/watch?v=vlfCjWuv4es)
+- **Evidence:** `vendor` (the only evidence comes from someone selling the product)
 - **Ambition:** `production` · **Runtimes:** `Claude Code`, `Cloud Routines` · **Discovery Channels:** `anthropic`, `youtube`
 
 ```text
+[Our summary of the talk. Step 4 comes from a separate Anthropic workshop on Routines. Anthropic did not publish this prompt]
+
 Redistribute human-in-the-loop supervision into Model + Harness + Environment so sessions run unattended in Cloud Routines (`claude.ai/code/routines` / `/schedule`):
 1. Prune `CLAUDE.md` ruthlessly: delete every rule written for yesterday's weaker models or anything discoverable by reading the repo; keep ONLY hidden tribal knowledge & non-obvious deployment constraints.
 2. Replace probabilistic trust with hard boundaries: OS sandboxing + deterministic deny rules for irreversible commands + Auto Mode classifier for routine ops.
@@ -928,7 +944,7 @@ Redistribute human-in-the-loop supervision into Model + Harness + Environment so
 ```
 
 - **Verifier / Stop Signal:** OS sandbox + deterministic deny rules + `exit 2` verification hooks forcing self-remediation before PR delivery.
-- **Observed Outcome / Receipts:** Surfaced via YouTube comment & Up-Next mining (`vlfCjWuv4es` 1M+ views, `eSP7PLTXNy8`): Lydia Hallie detailed how Anthropic scaled internal merged code changes from ~2,500/day to 30,000+/day by stepping out of human-in-the-loop.
+- **Observed Outcome / Receipts:** Anthropic says code changes merged into its monorepo rose from about 2,500 a day in May 2026 to more than 30,000 a day in September. The talk gives this as background, not as the effect of these steps.
 - **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=vlfCjWuv4es) · [receipt 2](https://www.youtube.com/watch?v=eSP7PLTXNy8) · [receipt 3](https://ai.engineer/talks/vlfCjWuv4es-rethinking-claude-code-best-practices)
 
 ---
@@ -936,12 +952,15 @@ Redistribute human-in-the-loop supervision into Model + Harness + Environment so
 <a id="jumperz-adaptive-6-phase-neon-swarm"></a>
 ## Adaptive 6-Phase `/swarm` Prompt: Complexity Gate, Isolated Investigators & Zero-Trust Verification
 
-*Screenshot-only `/swarm` contract for Antigravity + Gemini 4 Neon: smallest effective swarm, facts-not-conclusions parallel investigators, adversarial synthesis, fresh zero-trust verifiers, and untracked `SWARM_STATE.md`.*
+*A `/swarm` prompt for Antigravity and Gemini 4 Neon: the smallest swarm that works, investigators who share facts and not conclusions, a critical reviewer, fresh verifiers, and an untracked `SWARM_STATE.md`.*
 
-- **Author / Source:** @jumperz (JUMPERZ, vision-extracted from X screenshot) · [https://x.com/jumperz/status/2130252443195711657](https://x.com/jumperz/status/2130252443195711657)
+- **Author / Source:** @jumperz (JUMPERZ) · [https://x.com/jumperz/status/2130252443195711657](https://x.com/jumperz/status/2130252443195711657)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
 - **Ambition:** `high` · **Runtimes:** `Neon Swarm`, `Antigravity`, `Claude Code`, `Codex` · **Discovery Channels:** `x-dorks`
 
 ```text
+[From the author's screenshot, word for word, but without its last section, called Activation]
+
 /swarm
 Operate as an adaptive engineering team. Optimize for verified completion per token, not agent count.
 
@@ -981,7 +1000,7 @@ Core principles: Evidence over confidence · Simplicity over unnecessary complex
 ```
 
 - **Verifier / Stop Signal:** Fresh zero-trust verifiers running actual diffs/tests/builds + 2-failure revert rule + 3-failed-approach hard stop + untracked `SWARM_STATE.md` compaction survival.
-- **Observed Outcome / Receipts:** Extracted verbatim via vision OCR from a Dec 8, 2026 screenshot-only X post (`filter:images` dork) tailored for Antigravity `/swarm` + Gemini 4 Neon, preventing groupthink when parallel agents make identical mistakes.
+- **Observed Outcome / Receipts:** Recipe only. Posted on Dec 8, 2026 with the prompt as an image. The author says they refined it with Neon but shows no test of it against a plain `/swarm` run.
 - **Worth knowing:** In one small test built to stress splitting, a single agent found 86% of planted problems on average and a four-worker swarm 22 to 39%. In the run that was traced, all nine lost items were lost in the split or by a worker, and none in the merge ([source](https://github.com/KinjalGoswami68/swarm-autopsy)).
 - **Primary Links:** [receipt 1](https://x.com/jumperz/status/2130252443195711657)
 
@@ -993,9 +1012,12 @@ Core principles: Evidence over confidence · Simplicity over unnecessary complex
 *Took a fleet of AI agents from 20 passing specs to 80 billion requests/day in 90 days via Prism-imported JSON parity specs, out-of-band shadow-traffic diff discovery, and a cross-machine Usenet claim board.*
 
 - **Author / Source:** Logan Martel / Shopify Engineering · [https://shopify.engineering/rust](https://shopify.engineering/rust)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `delusional` · **Runtimes:** `Any Agent`, `Cloud Fleet`, `CI Loop` · **Discovery Channels:** `company-blog`
 
 ```text
+[Our summary of the post. Shopify did not publish this as a prompt]
+
 Build the closed-loop software factory FIRST before rewriting a live multi-tenant production system into a new language/runtime:
 1. Shared Language-Agnostic Spec Format: AST-parse existing integration tests (e.g., via Prism), record each test's exact request/state fixtures against the unchanged legacy implementation, fold in white-box assertions, and reduce to a minimal JSON spec suite that can judge BOTH old and new runtimes behind thin adapters in milliseconds locally.
 2. Strict `known_failure` xfail Ledger: Mark every unimplemented spec as `known_failure`. Configure the runner so any marked spec that starts passing FAILS the build until the mark is removed in the same PR.
@@ -1011,14 +1033,17 @@ Build the closed-loop software factory FIRST before rewriting a live multi-tenan
 ---
 
 <a id="theo-tstack-catchup-and-swarm-vetting-loop"></a>
-## Theo `t3dotgg/tstack` `/catch-up` & `/swarm` Neon-Vetting Lifecycle Loop
+## Theo's `/catch-up` Skill for Stale Threads, Plus 3 Swarm PR Questions
 
 *Manage dozens of parallel agent threads without drowning: audit stale work against live `origin` and teammate PRs (`DROP` + handle-scoped cleanup + auto-settle vs `CONTINUE` + `git range-diff` + 15s ELI5), and vet swarm PRs with a 3-question Neon rubric.*
 
 - **Author / Source:** Theo Browne (`t3dotgg/tstack`) · [https://github.com/t3dotgg/tstack/blob/main/skills/catch-up/SKILL.md](https://github.com/t3dotgg/tstack/blob/main/skills/catch-up/SKILL.md)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
 - **Ambition:** `everyday` · **Runtimes:** `T3 Code`, `Claude Code`, `Codex`, `Neon Swarm` · **Discovery Channels:** `theo-t3`, `youtube`, `github-dork`
 
 ```text
+[Part A is our summary of the tstack skill. Part B is from our notes on Theo's video, and we could not check its exact words]
+
 # /catch-up Thread Lifecycle Loop + 3-Question Swarm Vetting Rubric (from t3dotgg/tstack)
 
 PART A: /catch-up (run on any stale or background agent thread)
@@ -1035,7 +1060,7 @@ Force every parallel swarm thread to vet its proposed diff with Neon (or a separ
 ```
 
 - **Verifier / Stop Signal:** Live `origin` + GitHub PR state verification, `git range-diff` conceptual-conflict audit, handle-scoped process cleanup, and a mandatory 3-question cross-model Neon vetting rubric before human merge review.
-- **Observed Outcome / Receipts:** Published in `t3dotgg/tstack` and showcased across Theo's Dec 17 (`/catch-up`, 199.5k views) and Dec 19 (`/swarm`, 141.7k views) practitioner breakdowns while shipping T3 Code 0.1.17 (2,500+ changes in 6 days across 240 contributors).
+- **Observed Outcome / Receipts:** Recipe only. `/catch-up` joined tstack on Dec 3, 2026 and no result of using it is published. T3 Code 0.1.17 came out on Dec 19 with 2,562 changes from 240 contributors, but nothing ties that to these steps.
 - **Primary Links:** [receipt 1](https://github.com/t3dotgg/tstack/blob/main/skills/catch-up/SKILL.md) · [receipt 2](https://www.youtube.com/watch?v=oOSVfJ3PUIs) · [receipt 3](https://www.youtube.com/watch?v=XR8DKGE-fMM)
 
 ---
@@ -1111,6 +1136,7 @@ CONVERGENCE RULE FOR LONG-HORIZON LOOPS:
 *Wake up to one branch and one page of before and after screenshots. Your thumbs up or down is saved to a taste file, so the next night starts from what you liked.*
 
 - **Author / Source:** `bogoch/finance-app` · [https://github.com/bogoch/finance-app/tree/main/.night-shift](https://github.com/bogoch/finance-app/tree/main/.night-shift)
+- **Evidence:** `measured` (the method and data are public)
 - **Ambition:** `production` · **Runtimes:** `Claude Code`, `Claude Opus 5.6`, `Claude Sonnet` · **Discovery Channels:** `github-dork`
 
 ```text

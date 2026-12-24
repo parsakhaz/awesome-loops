@@ -24,6 +24,15 @@ Every row was read in its source by one agent and checked again by a second read
 
 **A wiki does not replace search.** Anthropic [built a wiki](https://www.anthropic.com/research/components-of-agent-memory) from about 350,000 company files over 128 sessions and asked 25 questions. Search alone scored 53%. The wiki alone never passed 48%. Both together reached 61% and saved about 20,000 tokens per question. It is one test, on one archive, by the company that sells the model.
 
+**A second test found no gain in quality, but cheaper questions.** Two researchers at Amazon [built wikis from 150 to 600 documents](https://arxiv.org/abs/2612.35420) and asked the same questions of the wiki and of the raw files (December 21, 2026, made-up company documents).
+
+- **Answers:** no steady winner. Two of eight comparisons differed, and they pointed in opposite directions. On 62 questions that need several documents, there was no clear difference.
+- **Cost per question:** about 66,000 tokens with the wiki against 139,000 with the raw files.
+- **Cost to build:** it grows faster than the archive. The wiki from 150 documents took 4.6 hours. The one from 600 took 17.1 hours.
+- **A silent failure:** the smaller model lost 53% of the facts at 600 documents. Most were never written down, because the wiki had outgrown what the model could read in one step.
+
+Our reading: build a wiki when it will be asked many questions, or when people will read it themselves. For a few questions, search the files.
+
 **A gap:** we found no public test that adds a separate checker and shows how far unsupported claims fall. If you see a number for that, ask for the source.
 
 ## Rules that follow
@@ -66,6 +75,9 @@ Change nothing yourself.
 
 For the first two batches, give the same batch to a second auditor who does not know about the first.
 Count how often they agree before you trust one auditor alone. Then use the facts from both.
+
+Then give every claim you cut to a defender: a fresh agent whose only job is to find the source the auditors missed.
+Restore what it can prove, with the link.
 ```
 
 **Our run, December 24, 2026.** We gave 37 entries of this directory, in two batches, to two auditors per batch. None of the four could see another's work.
@@ -77,6 +89,14 @@ Count how often they agree before you trust one auditor alone. Then use the fact
 - Three of the four audits have a cost on record: about 8,000 to 12,000 tokens and 1 to 1.5 minutes per entry.
 
 **What this does not show.** All four auditors were the same model with the same instructions, so they can share a blind spot. High agreement means the instructions are clear. It does not prove the answers are right.
+
+**The blind spot was real, and we published it before we found it.** Auditors often wrote "no source" when they had only failed to find one. A fresh defender took 66 of the claims we had cut, starting with the likeliest mistakes:
+
+- **40 had a source after all:** 22 in full and 18 in part. They are back, with links.
+- **24 cuts were right.** Two could not be checked.
+- **Where the proof was:** a later post or interview, a README, a settings file, a pull request, or the captions of a video. The auditors had mostly read only the linked page.
+
+This is not the error rate of all our cuts, because the defender began with the doubtful ones. But an audit without a defender swaps one kind of error for another: false claims go out, and true ones go with them.
 
 ## Loop 2: The research swarm with a hostile checker
 
