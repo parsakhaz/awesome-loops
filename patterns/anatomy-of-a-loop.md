@@ -48,8 +48,9 @@ while :; do cat PROMPT.md | claude -p --dangerously-skip-permissions; done
 
 ### 5. The Maker–Checker / Council Loop (Heterogeneous Verification)
 - **Never let the author be the sole judge.**
-- **Anthropic's GAN-style harness**: Planner → Generator → read-only Evaluator.
+- **Anthropic's GAN-style harness**: Planner → Generator → separate Evaluator.
 - **Theo's `sol-loop` & `council`**: Claude implements, GPT Sol adversarially reviews (budgeted 3–5 rounds), or a 3-provider council (Claude + GPT + Gemini) votes until consensus.
+- **Cap the rounds.** On the Claude Code team, [one pull request went through more than fifty rounds](https://claude.dev/blog/solving-code-review-at-anthropic/) of review and fixes in a night. After three rounds the reviewer now asks for a new approach.
 - Empirical proof (Sentry 4-reviewer study over 146 PRs): **93.4% of bugs were caught by only one of four different reviewers**, heterogeneity beats running the same model 4 times.
 
 ### 6. The Proof-of-Possibility Cross-Model Handoff

@@ -40,6 +40,21 @@ That gap shows up in four ways:
 
 **A result can also be real and not last.** In October 2026 agents cut the T3 Code test suite [from 25,928 tests to 14,847](https://github.com/pingdotgg/t3code/pull/22557). About six weeks later it had 38,122, and [a second purge](https://github.com/pingdotgg/t3code/pull/49319) cut it to 17,231. The purge worked both times. What kept adding the tests was still running. If your loop cleans something up, ask what fills it again.
 
+**It can shrink on the way to users.** In December 2026 Theo reported [86% faster](https://x.com/theo/status/2128344768203927826) after a 12-hour run on a mobile app. [That pull request](https://github.com/pingdotgg/t3code/pull/47395) was closed without merging. [A smaller one](https://github.com/pingdotgg/t3code/pull/51419) was merged, with cold reopening about 25% faster. We found no test that measures both in the same way.
+
+**And a loop can stop working when the model changes.** Steve Yegge says Gas Town worked brilliantly up to Opus 4.6 and [fell apart with Opus 4.7](https://simonwillison.net/2026/Aug/4/steve-yegge/). When you change the model, test the loop again, not only the code.
+
+## The opposite problem: a check that is never green
+
+A reviewer can also keep a loop busy forever. On the Claude Code team, [one pull request went through more than fifty rounds](https://claude.dev/blog/solving-code-review-at-anthropic/) of review and fixes overnight, until its author stopped it. About 59% of what the reviewer kept flagging was code that had been there since its first pass. It was not finding new bugs. It was finding a few more old ones each time.
+
+What the team changed:
+
+- After three rounds, the reviewer asks the author to step back and rethink the approach.
+- After the first few passes, it reads only what is new.
+- It names the class of bug, so every case is fixed at once.
+- It never repeats a finding it has already posted.
+
 ## Add a second look to any loop
 
 ```text

@@ -22,6 +22,8 @@ Every row was read in its source by one agent and checked again by a second read
 | One person's first search for contradictions in their wiki | 20,647 flagged, 99.7% false. Most were the same thing at different dates | [Fex Beck, April 2026](https://dev.to/fex_beck_27bfd4dccd05f062/i-accidentally-built-karpathys-llm-wiki-with-5420-memories-6-ai-agents-and-a-self-healing-263o) |
 | A 490-page wiki after three months | One price table sat on 4 pages, and about 30 pages were out of date in spite of a 90-day warning. The author sells consulting | [webvise, July 2026](https://www.webvise.io/en/blog/llm-wiki-3-month-report) |
 
+**A wiki does not replace search.** Anthropic [built a wiki](https://www.anthropic.com/research/components-of-agent-memory) from about 350,000 company files over 128 sessions and asked 25 questions. Search alone scored 53%. The wiki alone never passed 48%. Both together reached 61% and saved about 20,000 tokens per question. It is one test, on one archive, by the company that sells the model.
+
 **A gap:** we found no public test that adds a separate checker and shows how far unsupported claims fall. If you see a number for that, ask for the source.
 
 ## Rules that follow
@@ -31,7 +33,7 @@ Every row was read in its source by one agent and checked again by a second read
 3. **Compare numbers, dates and names exactly.** "Close" is wrong.
 4. **Read fewer sources, in full.** Cap the searches, and never cut a source short before the checker sees it.
 5. **Check the joining sentences hardest.** "So", "because" and "this shows" are where most errors sit.
-6. **Allow three answers:** supported, not supported, could not check. Never fill the third with a guess.
+6. **Allow three answers:** supported, not supported, could not check. Never fill the third with a guess. "I did not find it" belongs in the third.
 7. **Ask the checker narrow questions.** "Is this number in the source?" works. "Is this good?" does not.
 8. **Patch, do not rewrite.** Compare the page before and after.
 9. **One owner page for each fact that changes, with a date.** Other pages link to it.
@@ -56,6 +58,8 @@ For each entry in <BATCH>:
 5. For FIX, write the replacement, no longer than the original. For REMOVE, say what is lost.
 6. Grade the evidence: measured, reported, vendor or recipe.
 7. If a page will not open, write CANNOT OPEN. Never guess what it says.
+8. Before you cut a claim because no source has it, search twice in different words and look for later posts
+   by the same author. Then write "not found after <N> searches", never "there is no source".
 
 Write one row per field to change: entry, grade, verdict, field, replacement, reason, links opened.
 Change nothing yourself.

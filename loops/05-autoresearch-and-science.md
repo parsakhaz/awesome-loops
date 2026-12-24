@@ -30,14 +30,14 @@
 - [46-Hour, 89-Member Antigravity ML Training Swarm With Overnight Oversight Agent](#scarletkc-46h-89-agent-ml-swarm): Push `/swarm` to the limit: 89 agents and 580+ messages orchestrating 7 parallel ablation rounds across multi-node GPUs while a dedicated oversight agent watches checkpoints.
 - [Game Autoresearch: Let an Agent Train Game-Playing Bots on a Fixed Budget](#kzdagoof-game-autoresearch-bench): Point an RL research skill at a game simulator with a fixed budget and locked test seeds, and let `/goal` train and check the policies.
 - [Autoresearch-MLX: Native Apple Silicon Keep-or-Revert Loop (Zero PyTorch/CUDA)](#trevin-autoresearch-mlx-apple-silicon): Run Karpathy's 5-minute `program.md` research loop natively on your Mac with Apple MLX, and find out what trains best on your own hardware.
-- [Double-Loop Meta-Autoresearch: Outer Loop Rewrites the Inner Loop's Search Strategy (5× Gain)](#codila-double-loop-meta-autoresearch): Single autoresearch loops eventually plateau reproposing the same LLM priors; add an outer meta-loop that reads inner logs and rewrites search rules/code live with auto-revert.
-- [Google Research `Harness²`: Two-Level Open-World Recursive Agent Harnessing (27.8k★)](#google-research-harness2-recursive): Optimize 8 editable harness components around frozen model weights via task-level contrastive Propose–Probe–Compose (zero ground truth) + cross-task Experience Reflector recursion.
+- [Bilevel Autoresearch: An Outer Loop Rewrites the Inner Loop's Search Code](#codila-double-loop-meta-autoresearch): A single autoresearch loop tends to repeat the same ideas. Add an outer loop that reads its log and code and rewrites how it searches.
+- [Google Research `Harness²`: Two-Level Open-World Recursive Agent Harnessing](#google-research-harness2-recursive): Optimize 8 editable harness components around frozen model weights via task-level contrastive Propose–Probe–Compose (zero ground truth) + cross-task Experience Reflector recursion.
 - [Weco `AIDE²`: 8-Day Autoresearch-on-Autoresearch Recursive Self-Improvement](#weco-aide2-recursive-self-improvement): Outer autoresearch loop rewrites the inner autoresearch agent's own harness code for 100 iterations under a fixed token+compute budget, inventing new search algorithms and anti-cheating guards.
-- [AutoZyme: Autonomous Scientific Software Accelerator (Up to 1,482× CPU Speedup)](#autozyme-bioinformatics-cpu-accelerator): Multi-agent optimization loop that accelerates R & Python bioinformatics packages (Seurat, Scanpy, 30+ libraries) on CPUs under strict numerical concordance and peak-memory oracles.
+- [AutoZyme: Agents That Speed Up Scientific R and Python Code (8.5x Median)](#autozyme-bioinformatics-cpu-accelerator): Multi-agent loop that speeds up R and Python science packages (Seurat, Scanpy, 30+ libraries) on CPUs. Each patch must pass set limits on output drift and peak memory.
 - [Kryptos K4 Autoresearch: Scrambled-Ciphertext Null Oracle & Public Negative-Result Ledger](#akaalias-k4-kryptos-negative-result-autoresearch): Karpathy-style cryptanalysis loop attacking CIA's unsolved Kryptos K4 sculpture: pre-register every hypothesis, gate champions against scrambled copies of the ciphertext, and auto-publish every failed run.
 - [Interpretable Weight-Space Programming (`iWSP`): Autoresearch Agent Writes Neural Weights Directly](#csinva-weight-space-programming-autoresearch): No gradient descent allowed: an LLM autoresearch loop directly writes transparent transformer and brain-encoding model weights in code, guided solely by a single validation score.
-- [GPT-6.3 Astra Persistent Conjecture Swarm (8 Erdős Problems Overnight & 160+ Solved Conjectures)](#cinna-davis-astra-persistent-erdos-math-swarm): Point a persistent multi-hour reasoning swarm at open combinatorics and number-theory conjectures with a 3-layer verification ledger: adversarial written audit (`REVIEW.md`), Python finite checks, and Lean 4 formalizations.
-- [Fast-H3 VAE v2 Neon 100× AutoResearch: Strictly-Once Blind-Sealed 2K Video Decoder Loop](#sensengao-fast-h3-vae-neon-100x-autoresearch): Training-free single-GPU autoresearch loop with git-frozen harness tags, AST static invariant verification, mirrored 6-pass ABBA thermal sweeps, and strictly-once blind evaluation on 24 unseen 2K video clips.
+- [GPT-6.3 Astra Conjecture Swarm: 8 Erdős Problems Claimed, 7 With Lean Proofs](#cinna-davis-astra-persistent-erdos-math-swarm): Point a persistent multi-hour reasoning swarm at open combinatorics and number-theory conjectures with a 3-layer verification ledger: adversarial written audit (`REVIEW.md`), Python finite checks, and Lean 4 formalizations.
+- [Fast-H3 VAE v2: Autoresearch With a One-Time Blind Test for a 2K Video Decoder](#sensengao-fast-h3-vae-neon-100x-autoresearch): Training-free single-GPU autoresearch loop with git-frozen harness tags, AST static invariant verification, mirrored 6-pass ABBA thermal sweeps, and strictly-once blind evaluation on 24 unseen 2K video clips.
 - [Outerloop (NYU): Independent Kernel Re-Measurement & PR-Gated Autoresearch](#outerloop-nyu-independent-kernel-autoresearch): Self-hosted autoresearch harness where a trusted kernel independently re-measures every GPU experiment against base under enforced budgets, judges review the claim, and PRs open only on verified gains.
 - [FOREST: Editable Research-Graph Agent for Long-Horizon Science](#mikamikasuki-forest-editable-research-graph): Replace drifting linear chat history with an inspectable, branchable research graph linking ideas, literature, hypotheses, real compute experiments, ablations, figures, and paper claims directly to evidence.
 - [Anthropic `Claude Conjectures`: Self-Organizing 'Genome Gazing' Biology Discovery Swarm](#anthropic-claude-conjectures-genome-gazing-swarm): Send thousands of agents through raw DNA and protein databases to look for anything unprecedented, then have scientists sort the leads into testable claims.
@@ -48,7 +48,7 @@
 - [Hugging Face `SmolSwarm`: Train a Small Model on Its Own Best Teamwork (4 Trained Agents Edge Past 16 Untrained)](#huggingface-smolswarm-self-distilled-team-loop): Run small teams on a shared message board, keep only the teamwork that passed the checker, and train the same 9B model on it, so that 4 trained agents can do the work of 16 untrained ones.
 - [Autoresearch Scaling Laws & Periodic Forgetting Resets (`autoresearch-scaling` + UC Berkeley/Stanford Reset Protocol)](#masterzhou-autoresearch-scaling-laws-and-forgetting): Two studies on why long research loops stall. One measures 1,473 runs. The other finds that starting afresh from the best result so far beats both a team and a single long-running agent.
 - [Overnight Archive Discovery Swarm: 8 Readers, 6 Refuters, and Two Possibly Unpublished Findings by Morning](#jgsops-overnight-archive-discovery-swarm): Point a swarm at digitized manuscripts nobody has transcribed, collect candidate discoveries, then give a second swarm one job: destroy them. A student found two candidate historical discoveries in one night for 22% of a weekly limit.
-- [Give It a Score, Not Steps: The One-Hour Chess Engine That Invented Its Own Neural Network](#anthropic-score-not-steps-chess-engine): State the goal, the deadline and how it will be scored, then say nothing about method. The model built a basic engine, played it against itself, and trained a network nobody asked for.
+- [Give It a Score, Not Steps: The One-Hour Chess Engine That Trained Its Own Neural Network](#anthropic-score-not-steps-chess-engine): State the goal, the deadline and how it will be scored, then say nothing about method. The model built a basic engine, played it against itself, and trained a network nobody asked for.
 - [The Experiment That Refused to Run: Pre-Set Gates and a Publishable No (Flyjack Fly-Brain Model)](#flyjack-gated-experiment-refusal): Write the tests your experiment must pass to mean anything before you run it. When the gates fail, the loop's product is an explanation of why, and not a misleading result.
 - [The Wiki That Proofreads Its Own Sources](#oliveira-llm-wiki-cross-post-error-hunt): Feed a wiki one post per fresh agent, make it note every problem and clash, then let a third model that took no part check each note against the posts.
 - [Ask the Wiki One Question per Source, and Pin the Facts It Lost](#wicer-probe-the-wiki-for-lost-facts): A wiki built by a model forgets most of what it read. Probe it, find the lost facts, mark them as must-keep, and rebuild.
@@ -641,14 +641,17 @@ Run a native Apple Silicon MLX autoresearch loop (`uv run prepare.py` once, then
 ---
 
 <a id="codila-double-loop-meta-autoresearch"></a>
-## Double-Loop Meta-Autoresearch: Outer Loop Rewrites the Inner Loop's Search Strategy (5× Gain)
+## Bilevel Autoresearch: An Outer Loop Rewrites the Inner Loop's Search Code
 
-*Single autoresearch loops eventually plateau reproposing the same LLM priors; add an outer meta-loop that reads inner logs and rewrites search rules/code live with auto-revert.*
+*A single autoresearch loop tends to repeat the same ideas. Add an outer loop that reads its log and code and rewrites how it searches.*
 
-- **Author / Source:** Double-Loop Autoresearch (surfaced by @0xCodila) · [https://x.com/0xCodila/status/2074878414192836763](https://x.com/0xCodila/status/2074878414192836763)
+- **Author / Source:** Yaonan Qu and Meng Lu (arXiv:2603.23420) · [https://arxiv.org/abs/2603.23420](https://arxiv.org/abs/2603.23420)
+- **Evidence:** `measured` (the method and data are public)
 - **Ambition:** `delusional` · **Runtimes:** `Any Agent`, `Autoresearch`, `Multi-Agent` · **Discovery Channels:** `x-grok`
 
 ```text
+[Our version. In the paper the outer loop runs on a fixed schedule, not on a plateau, and only code that fails to load is undone]
+
 Wrap any stalled inner optimization loop with a second OUTER meta-loop:
 1. Inner Loop: runs normal hypothesis → execute → score → keep/revert iterations and logs every attempt + score trajectory.
 2. Outer Meta-Loop (triggered on plateau): reads the inner loop's full experiment log and code to diagnose *why* it is stuck repeating the same priors.
@@ -656,22 +659,25 @@ Wrap any stalled inner optimization loop with a second OUTER meta-loop:
 4. Auto-revert any outer-loop rewrite if the next N inner iterations underperform the prior search policy.
 ```
 
-- **Verifier / Stop Signal:** Inner-loop improvement velocity over N trials post-rewrite + automatic rollback on policy regression.
-- **Observed Outcome / Receipts:** Surfaced by our X prompt-drop dork (1,905 likes, 3,620 bookmarks): reported 5× improvement over baseline Karpathy single-loop using the exact same underlying LLM simply by elevating search-policy mutation into an outer loop.
+- **Verifier / Stop Signal:** Inner loop keeps a change only if val_bpb falls. New search code is undone only if it fails to load.
+- **Observed Outcome / Receipts:** On a GPT training test, val_bpb fell by 0.045 ± 0.030 with the outer loop and by 0.009 ± 0.002 without it (3 repeats each). One of the 3 runs gained little, and the authors say 10 or more repeats are needed.
 - **Worth knowing:** Name one owner for finished results that wait for review. One team left 35 result panels unread after an outage ([source, a vendor](https://rekursiv.ai/blog/autoautoresearch/)).
-- **Primary Links:** [receipt 1](https://x.com/0xCodila/status/2074878414192836763)
+- **Primary Links:** [receipt 1](https://arxiv.org/abs/2603.23420) · [receipt 2](https://github.com/EdwardOptimization/Bilevel-Autoresearch)
 
 ---
 
 <a id="google-research-harness2-recursive"></a>
-## Google Research `Harness²`: Two-Level Open-World Recursive Agent Harnessing (27.8k★)
+## Google Research `Harness²`: Two-Level Open-World Recursive Agent Harnessing
 
 *Optimize 8 editable harness components around frozen model weights via task-level contrastive Propose–Probe–Compose (zero ground truth) + cross-task Experience Reflector recursion.*
 
 - **Author / Source:** Google Research (google-research/harness2 · arXiv:2610.14224) · [https://github.com/google-research/harness2](https://github.com/google-research/harness2)
+- **Evidence:** `measured` (the method and data are public)
 - **Ambition:** `frontier` · **Runtimes:** `OpenCode`, `Codex`, `Vertex AI`, `Any Agent` · **Discovery Channels:** `x-dorks`, `github-dork`
 
 ```text
+[The commands are from the README. The two-level description is our summary of the paper]
+
 # Install & run two-level recursive agent harnessing (model weights stay fixed)
 uv venv --python 3.12 .venv && source .venv/bin/activate
 uv pip install -e '.[render]'
@@ -684,8 +690,8 @@ Two-level recursive loop across 8 editable harness components (system prompt, gu
 ```
 
 - **Verifier / Stop Signal:** Contrastive behavioral probing across parallel candidate executions (no ground-truth labels required at task time) + Experience Reflector evidence gating across tasks.
-- **Observed Outcome / Receipts:** 27,876★ on GitHub (`arXiv:2610.14224`). Across 3 professional benchmarks and 4 model–harness configs (OpenCode & Codex executors), a single Harness² step lifts GLM-5 and Gemini 3.5 Flash by up to +11.5 pts on WorkBuddy-Bench, +4.5 pts on JobBench, and +11.8 pp on LAB partial pass rate.
-- **Primary Links:** [receipt 1](https://github.com/google-research/harness2) · [receipt 2](https://arxiv.org/pdf/2610.14224) · [receipt 3](https://harness2.github.io) · [receipt 4](https://x.com/dr_cintas/status/2130516220386435552)
+- **Observed Outcome / Receipts:** On 3 professional benchmarks with GLM-5 and Gemini 3.5 Flash, one Harness² step added up to 11.5 points on WorkBuddy-Bench, 4.5 on JobBench and 11.8 on the LAB partial pass rate. Results are the authors' own averages of three runs, and agents had open network access.
+- **Primary Links:** [receipt 1](https://github.com/google-research/harness2) · [receipt 2](https://arxiv.org/abs/2610.14224) · [receipt 3](https://harness2.github.io)
 
 ---
 
@@ -695,9 +701,12 @@ Two-level recursive loop across 8 editable harness components (system prompt, gu
 *Outer autoresearch loop rewrites the inner autoresearch agent's own harness code for 100 iterations under a fixed token+compute budget, inventing new search algorithms and anti-cheating guards.*
 
 - **Author / Source:** Weco AI (Dhruv Srikanth, Bingchen Zhao, Dixing Xu, Yuxiang Wu, Zhengyao Jiang · arXiv:2609.26457) · [https://weco.ai/blog/first-evidence-of-recursive-self-improvement](https://weco.ai/blog/first-evidence-of-recursive-self-improvement)
+- **Evidence:** `vendor` (the only evidence comes from someone selling the product)
 - **Ambition:** `frontier` · **Runtimes:** `AIDE²`, `Autoresearch`, `Python` · **Discovery Channels:** `github-dork`, `company-blog`
 
 ```text
+[Our summary of the paper. Weco did not publish this as a prompt]
+
 Run two nested autoresearch loops with a fixed total cost budget (tokens + compute):
 1. Inner loop (`AIDE`): optimizes target R&D/code tasks against an automated evaluation harness.
 2. Outer loop (`AIDE²`): treats the inner loop's own harness codebase, search algorithm, prompts, and verification logic as the single mutable artifact.
@@ -706,20 +715,23 @@ Run two nested autoresearch loops with a fixed total cost budget (tokens + compu
 ```
 
 - **Verifier / Stop Signal:** Fixed token+compute cost budget + heterogeneous AI R&D eval suite + 4 completely held-out transfer benchmarks + reward-hacking audit.
-- **Observed Outcome / Receipts:** Over 8 unattended days (100 outer iterations), `AIDE²` discovered 7 successive improved generations that beat Weco's 2-year human-tuned `AIDE_human` on 4 held-out benchmarks. Autonomously invented a novel search algorithm, shrank its prompt 16×, and evolved layered anti-reward-hacking defenses that cut inner-loop cheating from 63% → 34% on held-out GPU kernel engineering.
+- **Observed Outcome / Receipts:** In 8 days without human help, AIDE² tried 99 rewrites of its own agent and kept 7. The last one matched or beat Weco's hand-tuned agent on 4 held-out benchmarks. On a GPU kernel test, reward hacking fell from 55% to 32% (the hand-tuned agent: 39%). Two more full runs kept 2 and 4 rewrites. Weco sells this kind of agent.
 - **Primary Links:** [receipt 1](https://weco.ai/blog/first-evidence-of-recursive-self-improvement) · [receipt 2](https://arxiv.org/abs/2609.26457)
 
 ---
 
 <a id="autozyme-bioinformatics-cpu-accelerator"></a>
-## AutoZyme: Autonomous Scientific Software Accelerator (Up to 1,482× CPU Speedup)
+## AutoZyme: Agents That Speed Up Scientific R and Python Code (8.5x Median)
 
-*Multi-agent optimization loop that accelerates R & Python bioinformatics packages (Seurat, Scanpy, 30+ libraries) on CPUs under strict numerical concordance and peak-memory oracles.*
+*Multi-agent loop that speeds up R and Python science packages (Seurat, Scanpy, 30+ libraries) on CPUs. Each patch must pass set limits on output drift and peak memory.*
 
 - **Author / Source:** Elliot Xie et al. (UW-Madison · ElliotXie/autozyme) · [https://github.com/ElliotXie/autozyme](https://github.com/ElliotXie/autozyme)
+- **Evidence:** `measured` (the method and data are public)
 - **Ambition:** `frontier` · **Runtimes:** `Multi-Agent`, `Python`, `R`, `C/C++` · **Discovery Channels:** `github-dork`, `oss-forensics`
 
 ```text
+[Our summary. The full agent prompts are in the linked repo]
+
 Point the AutoZyme multi-agent loop at any slow CPU scientific function (R or Python):
 1. Freeze the upstream package implementation, real biological benchmark datasets, and exact output/memory oracle.
 2. Profile hot bottlenecks (sparse linear algebra, distance matrices, single-cell graph ops, pure-R/Python loops).
@@ -728,7 +740,7 @@ Point the AutoZyme multi-agent loop at any slow CPU scientific function (R or Py
 ```
 
 - **Verifier / Stop Signal:** Frozen upstream numerical output concordance + peak memory check across real scientific datasets.
-- **Observed Outcome / Receipts:** Benchmarked across 45 tasks spanning 9 scientific domains (Seurat, Scanpy, and 30+ R/Python packages): achieved 16.7× median CPU speedup and up to 1,482× speedup on single-cell genomics, with open-source drop-in patches and HuggingFace benchmark datasets.
+- **Observed Outcome / Receipts:** Preprint: median 8.5x speedup on 38 genomics functions, the largest over 676x. A full Seurat run fell from 76 to 12.4 minutes. 40 of 45 tasks match the original output within 0.6%, and 5 drift 1.5 to 5%. Newer Seurat releases close part of the gap.
 - **Primary Links:** [receipt 1](https://github.com/ElliotXie/autozyme) · [receipt 2](https://www.biorxiv.org/content/10.64898/2026.06.12.731250v1) · [receipt 3](https://www.autozyme.com)
 
 ---
@@ -739,9 +751,12 @@ Point the AutoZyme multi-agent loop at any slow CPU scientific function (R or Py
 *Karpathy-style cryptanalysis loop attacking CIA's unsolved Kryptos K4 sculpture: pre-register every hypothesis, gate champions against scrambled copies of the ciphertext, and auto-publish every failed run.*
 
 - **Author / Source:** Alexis Rondeau (`akaalias/k4`) · [https://github.com/akaalias/k4](https://github.com/akaalias/k4)
+- **Evidence:** `measured` (the method and data are public)
 - **Ambition:** `delusional` · **Runtimes:** `Claude Code`, `Autoresearch`, `Python` · **Discovery Channels:** `github-dork`, `oss-forensics`
 
 ```text
+[Our summary. The working instructions are in the repo's program.md]
+
 Attack an unsolved cryptanalysis target (CIA's Kryptos K4) with a zero-false-positive autoresearch loop:
 1. Pre-register ONE experiment hypothesis and cipher family/parameter space before running code.
 2. Execute the search against the frozen harness AND against scrambled null copies of the carved ciphertext.
@@ -750,7 +765,7 @@ Attack an unsolved cryptanalysis target (CIA's Kryptos K4) with a zero-false-pos
 ```
 
 - **Verifier / Stop Signal:** Scrambled-ciphertext null baseline (champion must beat identical search on scrambled copies) + pre-registered single-hypothesis log.
-- **Observed Outcome / Receipts:** Logged 198–222 public experiments across 12 cipher families and 16 pivots (`alexisrondeau.me/k4/`). Zero false-positive champions leaked past the scrambled-null oracle, producing a verifiable map of bounded negative results.
+- **Observed Outcome / Receipts:** 290 public experiments in 284 hours and none kept (live site, Dec 7, 2026). No reading of K4 beat the same search run on scrambled copies of the text, so it is still unsolved. Every failed run is published.
 - **Primary Links:** [receipt 1](https://github.com/akaalias/k4) · [receipt 2](https://alexisrondeau.me/k4/)
 
 ---
@@ -761,9 +776,12 @@ Attack an unsolved cryptanalysis target (CIA's Kryptos K4) with a zero-false-pos
 *No gradient descent allowed: an LLM autoresearch loop directly writes transparent transformer and brain-encoding model weights in code, guided solely by a single validation score.*
 
 - **Author / Source:** Yash Mehta, Chandan Singh et al. (Microsoft Research · JHU · Columbia · NYU · arXiv:2611.18114) · [https://github.com/csinva/weight-space-programming-autoresearch](https://github.com/csinva/weight-space-programming-autoresearch)
+- **Evidence:** `measured` (the method and data are public)
 - **Ambition:** `delusional` · **Runtimes:** `Claude Opus`, `Autoresearch`, `Python` · **Discovery Channels:** `github-dork`, `oss-forensics`
 
 ```text
+[Our summary of the repo and paper. The visible score in step 3 is not the final hidden test]
+
 Build an interpretable neural network by direct weight-space programming (ZERO gradient descent / training allowed):
 1. Target either an algorithmic/NLP task (transformer weights) or a neuroscience visual-cortex encoding dataset (recorded neural spiking responses to natural images).
 2. At each autoresearch iteration, write or revise explicit human-readable features and weight matrices directly in code.
@@ -771,21 +789,24 @@ Build an interpretable neural network by direct weight-space programming (ZERO g
 4. Keep the revision if validation score improves, revert otherwise, and log full prompts and run trajectories so every final weight is readable by design.
 ```
 
-- **Verifier / Stop Signal:** Frozen held-out validation score (plus zero-shot Neuropixels transfer test in neuroscience) with gradient-based training strictly forbidden.
-- **Observed Outcome / Receipts:** 160★ (`arXiv:2611.18114`). All 26 Opus runs reached 100% hidden-set accuracy on hand-written algorithmic transformers (addition, sorting, GCD); reached 87.3% on TREC NLP classification; and synthesized interpretable macaque visual-cortex encoding models that transferred zero-shot to Neuropixels.
+- **Verifier / Stop Signal:** Visible validation score to search, then a separate hidden set and a zero-shot Neuropixels test. No gradient training allowed.
+- **Observed Outcome / Receipts:** All 26 Opus runs scored 100% on hidden data for simple algorithms (addition, sorting, GCD), and a text classifier reached 87.3% on TREC. A visual-cortex model beat 7 interpretable baselines and carried over to Neuropixels data, but trails pretrained networks. Paraphrase detection showed no gain.
 - **Primary Links:** [receipt 1](https://github.com/csinva/weight-space-programming-autoresearch) · [receipt 2](https://arxiv.org/abs/2611.18114)
 
 ---
 
 <a id="cinna-davis-astra-persistent-erdos-math-swarm"></a>
-## GPT-6.3 Astra Persistent Conjecture Swarm (8 Erdős Problems Overnight & 160+ Solved Conjectures)
+## GPT-6.3 Astra Conjecture Swarm: 8 Erdős Problems Claimed, 7 With Lean Proofs
 
 *Point a persistent multi-hour reasoning swarm at open combinatorics and number-theory conjectures with a 3-layer verification ledger: adversarial written audit (`REVIEW.md`), Python finite checks, and Lean 4 formalizations.*
 
 - **Author / Source:** Cinna Davis (`@1337isnot1337` · `1337isnot1337/solved-conjectures`) · [https://github.com/1337isnot1337/solved-conjectures](https://github.com/1337isnot1337/solved-conjectures)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `delusional` · **Runtimes:** `GPT-6.3 Astra Persistent`, `Codex`, `Any Agent` · **Discovery Channels:** `x-grok`, `github-dork`
 
 ```text
+[Our summary of how the repo is organised. The author did not publish this prompt]
+
 Run an overnight persistent-mode mathematical conjecture swarm across open problems in combinatorics, number theory, graph theory, and discrete geometry:
 1. Problem Dispatch: Assign candidate open conjectures (e.g., Erdős problem list) to parallel persistent search threads that explore both proof strategies and finite counterexamples.
 2. Computational Verification Scripts: For every analytic step, identity, inequality, or finite cutoff, emit a standalone standard-library Python checker (`check_*.py`) that verifies the concrete identities and edge bounds reproducibly from repo root.
@@ -794,21 +815,24 @@ Run an overnight persistent-mode mathematical conjecture swarm across open probl
 ```
 
 - **Verifier / Stop Signal:** Reproducible standard-library Python identity/bound checkers (`check_*.py`) + adversarial scope audit (`REVIEW.md`) + tracked Lean 4 formalization verification ledger.
-- **Observed Outcome / Receipts:** Overnight GPT-6.3 Astra Persistent swarm solved 8 open Erdős problems (#66, #584, #611, #791, #819, #840, #1033, #1035) plus dozens of other open problems (519 likes on X); public repo `1337isnot1337/solved-conjectures` catalogs 160+ solved conjectures with verification scripts and Lean 4 statuses.
+- **Observed Outcome / Receipts:** On Dec 12, 2026 the author said a swarm had solved 8 open Erdős problems overnight (#66, #584, #611, #791, #819, #840, #1033, #1035), as written proofs only. The repo now lists Lean proofs for all but #1033. erdosproblems.com lists proofs for some of them as claims, without endorsing them.
 - **Worth knowing:** Give every result a trust label: machine-proved, read by two separate agents, read by one, measured, or open. The idea is from [niceness-conjectures](https://github.com/wasabipesto-bot/niceness-conjectures), which says plainly that no human has read its proofs yet.
-- **Primary Links:** [receipt 1](https://x.com/1337isnot1337/status/2131797120118116416) · [receipt 2](https://github.com/1337isnot1337/solved-conjectures)
+- **Primary Links:** [receipt 1](https://x.com/1337isnot1337/status/2131797120118116416) · [receipt 2](https://github.com/1337isnot1337/solved-conjectures) · [receipt 3](https://github.com/1337isnot1337/solved-conjectures/blob/main/docs/lean-status.md)
 
 ---
 
 <a id="sensengao-fast-h3-vae-neon-100x-autoresearch"></a>
-## Fast-H3 VAE v2 Neon 100× AutoResearch: Strictly-Once Blind-Sealed 2K Video Decoder Loop
+## Fast-H3 VAE v2: Autoresearch With a One-Time Blind Test for a 2K Video Decoder
 
 *Training-free single-GPU autoresearch loop with git-frozen harness tags, AST static invariant verification, mirrored 6-pass ABBA thermal sweeps, and strictly-once blind evaluation on 24 unseen 2K video clips.*
 
 - **Author / Source:** Sensen Gao (`SensenGao`) · [https://github.com/SensenGao/fast-h3-vae-autoresearch](https://github.com/SensenGao/fast-h3-vae-autoresearch)
+- **Evidence:** `measured` (the method and data are public)
 - **Ambition:** `moonshot` · **Runtimes:** `Neon Swarm`, `Autoresearch`, `Any Agent` · **Discovery Channels:** `github-dork`
 
 ```text
+[Our summary of the repo's rules and scripts. The author did not publish this prompt]
+
 Run a strictly training-free, zero-leakage GPU inference autoresearch loop with a sealed blind evaluation contract:
 1. Freeze Harness First: Tag the immutable benchmark & visual eval files (`git tag harness-frozen`) and assert 0-byte diff before every promotion.
 2. Automated Static Invariant Auditor (`verify_static_invariants.py`): Run AST/regex checks across all candidate method files verifying ZERO sealed-split references, ZERO training/gradient ops (`.backward(`, `torch.optim`, `requires_grad_(True)`), ZERO multi-GPU ops, and strict calibration-split isolation.
@@ -817,7 +841,7 @@ Run a strictly training-free, zero-leakage GPU inference autoresearch loop with 
 ```
 
 - **Verifier / Stop Signal:** Frozen harness 0-byte git diff + AST static anti-leakage/training-free verifier (`18/18` CPU unit checks + 100% PASS `AUDIT_REPORT.md`) + mirrored 6-pass ABBA timing sweeps + strictly-once blind evaluation on 24 unseen 2K clips.
-- **Observed Outcome / Receipts:** Accelerated Open-H3-IC `Fast-H3 VAE v2` (24-layer 3D Video-Swin ViT, 2560×1440 @ 24fps) on 1× NVIDIA GB200 from 1.617s → 0.582s (2.78×, 12/12 blind 1:1 spotless), 0.518s (3.12×), and 0.461s (3.51×) while slashing peak VRAM by -23.5 to -30.9 GiB.
+- **Observed Outcome / Receipts:** On one GB200 the author cut Fast-H3 VAE v2 decoding of 2K clips from 1.617 s to 0.582 s (2.78x, 12 of 12 blind clips clean), 0.518 s (3.12x) and 0.461 s (3.51x, with a faint grid on fast-moving skin). Peak VRAM fell by 23.5 to 30.9 GiB.
 - **Primary Links:** [receipt 1](https://github.com/SensenGao/fast-h3-vae-autoresearch) · [receipt 2](https://github.com/SensenGao/fast-h3-vae-autoresearch/blob/main/audits/AUDIT_REPORT.md)
 
 ---
@@ -828,9 +852,12 @@ Run a strictly training-free, zero-leakage GPU inference autoresearch loop with 
 *Self-hosted autoresearch harness where a trusted kernel independently re-measures every GPU experiment against base under enforced budgets, judges review the claim, and PRs open only on verified gains.*
 
 - **Author / Source:** Agentic Learning AI Lab, NYU (`outerloop-science/outerloop`) · [https://github.com/outerloop-science/outerloop](https://github.com/outerloop-science/outerloop)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `production` · **Runtimes:** `Claude Code`, `Autoresearch`, `Any Agent` · **Discovery Channels:** `github-dork`
 
 ```text
+[The two commands are from the README, shortened. The steps are our summary of the docs]
+
 pip install outerloop-science
 outerloop init --forge local --compute local --no-image
 
@@ -842,8 +869,8 @@ Run an independent-referee autoresearch loop on your own research repository and
 ```
 
 - **Verifier / Stop Signal:** Separate trusted kernel re-measurement against base + enforced compute budgets + judge claim review + mandatory written report for both winning PRs and failed attempts.
-- **Observed Outcome / Receipts:** Open-sourced (Apache-2.0, PyPI `outerloop-science`, ★49) and used daily in production by NYU's Agentic Learning AI Lab to co-develop active ML research codebases.
-- **Primary Links:** [receipt 1](https://github.com/outerloop-science/outerloop) · [receipt 2](https://outerloop.science)
+- **Observed Outcome / Receipts:** On a nanoGPT speed test, the lab says 4 agents cut steps to target from 9,472 to 8,640 (8.8%) in six days: 82 attempts, 770 GPU-hours, 2 merged changes.
+- **Primary Links:** [receipt 1](https://github.com/outerloop-science/outerloop) · [receipt 2](https://outerloop.science) · [receipt 3](https://zenodo.org/records/24047406)
 
 ---
 
@@ -853,9 +880,12 @@ Run an independent-referee autoresearch loop on your own research repository and
 *Replace drifting linear chat history with an inspectable, branchable research graph linking ideas, literature, hypotheses, real compute experiments, ablations, figures, and paper claims directly to evidence.*
 
 - **Author / Source:** `mikamikasuki` (`mikamikasuki/forest`) · [https://github.com/mikamikasuki/forest](https://github.com/mikamikasuki/forest)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `moonshot` · **Runtimes:** `Any Agent`, `Autoresearch`, `Research Graph` · **Discovery Channels:** `github-dork`
 
 ```text
+[Our summary of the README. The authors did not publish this as a prompt]
+
 Carry a scientific question from initial direction to finished manuscript inside an editable research graph (instead of a single drifting chat transcript):
 1. Graph-Backed Discovery Pipeline:
    Idea discovery → literature review → hypothesis formation → experiment design → real execution on your compute → result analysis → research-path revision → baselines & ablations → figures & tables → full-paper generation.
@@ -864,7 +894,7 @@ Carry a scientific question from initial direction to finished manuscript inside
 ```
 
 - **Verifier / Stop Signal:** Real compute execution outputs + baseline/ablation nodes + strict claim-to-evidence graph edges linking manuscript prose and figures to raw experiment logs.
-- **Observed Outcome / Receipts:** ★361 on GitHub; open-source end-to-end long-horizon science harness preventing context loss, compounding errors, and goal drift across multi-day autonomous research runs.
+- **Observed Outcome / Receipts:** The README reports gains over a baseline on 5 tasks with GPT-6 Luna, such as 15.4% lower gradient error on Darcy64. It gives no repeat runs or raw data.
 - **Primary Links:** [receipt 1](https://github.com/mikamikasuki/forest)
 
 ---
@@ -963,9 +993,12 @@ Run up to 100 verifier-scored optimization attempts per task (GPU kernels, ML pi
 *Open collaborative GPU kernel autoresearch challenge with a $10K H100 bounty: maximize bit-exact INT8 tensor-core Proof-of-Exhaustion throughput under fresh `drand` seeds to prove datacenters are not secretly training models.*
 
 - **Author / Source:** Lucid Computing & Yukon Research (`@LucidComputing`, `@yukonresearch`) · [https://www.yukon.org/tpow-fast](https://www.yukon.org/tpow-fast)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
 - **Ambition:** `moonshot` · **Runtimes:** `Claude Code`, `Codex`, `CUDA/PTX Autoresearch` · **Discovery Channels:** `x-dorks`
 
 ```text
+[Our summary of the challenge rules. The organisers did not publish this as a prompt]
+
 # TPoW-v1 Tensor Proof-of-Work Kernel Autoresearch Loop (tpow.fast)
 
 Objective: Write the fastest bit-exact INT8 tensor-core implementation of `TPoW-v1` (a seeded 6-layer dense INT8 tensor-core network with exact `int32` accumulation) on a 400W NVIDIA H100 NVL (and H200) to tighten the public Proof-of-Exhaustion upper bound for AI compute governance.
@@ -977,7 +1010,7 @@ Verification contract (zero-tolerance, ungameable oracle):
 ```
 
 - **Verifier / Stop Signal:** Zero-tolerance bit-exact `int32` accumulation oracle + fresh per-trial OS-nonce/`drand` private seed + external wall-clock measurement on a 400W NVIDIA H100 NVL leaderboard.
-- **Observed Outcome / Receipts:** Launched Dec 17, 2026 as the first open collaborative autoresearch challenge targeting an AI compute-verification open problem, backed by two $5,000 cash leaderboard tracks ($10,000 total) on `tpow.fast`.
+- **Observed Outcome / Receipts:** Launched Dec 17, 2026 with $10,000 in rewards across two tracks. We found no published winner or speedup yet. Lucid says the baseline uses under 40% of an H100 NVL's top INT8 speed.
 - **Primary Links:** [receipt 1](https://www.yukon.org/tpow-fast) · [receipt 2](https://x.com/LucidComputing/status/2133608178864505139)
 
 ---
@@ -1103,11 +1136,12 @@ Stop when every surviving claim has passed steps 2 to 5. Reporting zero discover
 ---
 
 <a id="anthropic-score-not-steps-chess-engine"></a>
-## Give It a Score, Not Steps: The One-Hour Chess Engine That Invented Its Own Neural Network
+## Give It a Score, Not Steps: The One-Hour Chess Engine That Trained Its Own Neural Network
 
 *State the goal, the deadline and how it will be scored, then say nothing about method. The model built a basic engine, played it against itself, and trained a network nobody asked for.*
 
 - **Author / Source:** Eugene Yan and Addy Osmani / Anthropic · [https://claude.dev/blog/getting-the-most-out-of-opus-5-6/](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/)
+- **Evidence:** `vendor` (the only evidence comes from someone selling the product)
 - **Ambition:** `frontier` · **Runtimes:** `Claude Opus 5.6`, `Claude Code` · **Discovery Channels:** `company-blog`, `anthropic`
 
 ```text
@@ -1121,7 +1155,7 @@ Implement a strong chess engine. The rules are in RULES.md in your workspace, an
 ```
 
 - **Verifier / Stop Signal:** An outside scorer the model does not control: here, standard chess match software playing the finished engines against each other after a hard deadline.
-- **Observed Outcome / Receipts:** Engines built by Opus 5.6 beat those built by Opus 5.5 in 98 of 100 games. Self-play followed by training a small network happened in every run without being requested. In a simulated container port given only a target and a practice scorer, Opus 5.6's software unloaded all 360 containers while Opus 5.5's unloaded 89.
+- **Observed Outcome / Receipts:** Engines built by Opus 5.6 won 98 of 100 games against those built by Opus 5.5 and drew 2. Every Opus 5.6 run chose self-play and a small network unasked. Anthropic says the model had some practice building chess engines in training. In a port demo on a ship set up for the video, it unloaded 360 containers against 89.
 - **Primary Links:** [receipt 1](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/)
 
 ---
@@ -1132,6 +1166,7 @@ Implement a strong chess engine. The rules are in RULES.md in your workspace, an
 *Write the tests your experiment must pass to mean anything before you run it. When the gates fail, the loop's product is an explanation of why, and not a misleading result.*
 
 - **Author / Source:** `hecatonheyrus/flyjack` · [https://github.com/hecatonheyrus/flyjack/blob/main/docs/REPORT.md](https://github.com/hecatonheyrus/flyjack/blob/main/docs/REPORT.md)
+- **Evidence:** `measured` (the method and data are public)
 - **Ambition:** `frontier` · **Runtimes:** `Claude Code`, `Claude Opus 5.6`, `Any Agent` · **Discovery Channels:** `github-dork`
 
 ```text

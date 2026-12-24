@@ -10,26 +10,26 @@
 
 ### OpenAI: *Harness Engineering: Leveraging Codex in an Agent-First World*
 - **Source:** Ryan Lopopolo, OpenAI (`openai.com/index/harness-engineering/`)
-- **Headline Receipt:** Shipped a **~1,000,000-line production internal product with zero manually written lines of code**.
+- **Headline Receipt:** Built an **internal beta of about 1,000,000 lines in five months, with no code written by hand**. This is OpenAI's own count, and it sells Codex.
 - **Core Loop Architecture:**
   - `AGENTS.md` stays a crisp ~100-line map pointing into structured `docs/`, never a bloated monolith.
   - **Encode every recurring failure into the harness, not chat:** when an agent violates an architectural rule, add a custom linter or structural test whose error message tells the next agent exactly how to fix it.
   - **Background "garbage collection" loops:** recurring agents continuously scan for drift against golden principles and open small, easy-to-verify cleanup PRs.
 
 ### Stripe: *Minions, Blueprints & Gru*
-- **Source:** Stripe Engineering Blog (`stripe.dev`, Parts 1 & 2)
-- **Headline Receipt:** **1,300+ completely AI-authored, human-reviewed pull requests merged every week**.
+- **Sources:** Stripe's posts, [part 1](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents) and [part 2](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2) (February 2026), and two talks from November 2026 ([9,000 pull requests a week](https://www.youtube.com/watch?v=Yuo2V3f0ltY), [why the agents argue first](https://www.youtube.com/watch?v=Ev47nMM5Jf4))
+- **Headline Receipt:** **over 1,300 pull requests a week with no human-written code, all reviewed by people** (February 2026). By November the agents opened about 9,000 a week. No defect rate is published.
 - **Core Loop Architecture:**
   - Triggered from Slack (even via emoji reaction) or bug queues inside isolated, pre-warmed AWS EC2 **devboxes** connected to Stripe's internal MCP server (**Toolshed**).
-  - **Blueprints:** hybrid state machines alternating rigid **deterministic code nodes** (git setup, context hydration, lint, typecheck, CI) with bounded **agentic reasoning loops** (writing code, fixing failures).
-  - **Adversarial review (`Gru`):** an independent adversarial agent cross-examines each Minion's diff before it reaches CI or human reviewers.
+  - **Blueprints:** hybrid state machines alternating rigid **deterministic code nodes** (git setup, context hydration, lint, typecheck, CI) with bounded **agentic reasoning loops** (writing code, fixing failures). At most two CI runs, then a person takes over.
+  - **Adversarial review (`Gru`):** a second agent argues with the Minion about bugs, affected services and a smaller diff before anything reaches CI. Stripe says pull requests then merge 15 to 20 minutes faster on average. It is described in the talks, not in the posts ([notes on them](https://github.com/Chipagosfinest/software-factory/blob/main/docs/practitioners/stripe-minions.md)).
 
 ### Cursor: *Scaling Long-Running Autonomous Coding (FastRender) & Cloud Agents*
 - **Source:** Cursor Research (`cursor.com/blog/scaling-agents`, `cursor.com/blog/cloud-agent-lessons`)
-- **Headline Receipt:** Hundreds of concurrent agents wrote **over 1 million lines of code in about a week** (Cursor's figure; outsiders disputed how well it built and how much was from scratch) building the **FastRender** web browser from scratch; Cursor's **Cloud Agents** now author **40%+ of Cursor's own merged PRs** across 50M+ actions/day.
+- **Headline Receipt:** Hundreds of concurrent agents wrote **over 1 million lines of code in about a week** (Cursor's figure; outsiders disputed how well it built and how much was from scratch) building **FastRender**, a demo web browser. A [code analysis firm](https://www.softwareimprovementgroup.com/blog/quality-of-fastrender/) scored its maintainability 1.3 out of 5. Separately, Cursor says its **Cloud Agents** wrote [more than 40%](https://cursor.com/blog/cloud-agent-lessons) of its own pull requests in June 2026 and [more than half](https://cursor.com/blog/cloud-agent-environment) by the end of July.
 - **Core Loop Architecture:**
   - Flat self-coordination (shared lockfiles) failed due to lock contention, deadlocks, and risk-aversion.
-  - Winning topology: **Planners → Sub-planners → Isolated Workers → Judge Agents** evaluating cycle progress and deciding whether to continue or stop.
+  - What they kept: **a root planner → sub-planners → isolated workers**. In a [later post](https://cursor.com/blog/self-driving-codebases) Cursor says it removed both the judge and the integrator, because the simpler system worked better.
 
 ### Ramp: *Inspect*
 - **Source:** Ramp Builders Blog (`builders.ramp.com`)
@@ -61,10 +61,10 @@
 - **StrongDM ([*Software Factory*](https://factory.strongdm.ai/) & `attractor`):** The idea that others call a "dark factory": *"Code must not be written by humans. Code must not be reviewed by humans."* Uses a **Digital Twin Universe** (local clones of Okta, Jira, Slack, Google Workspace) plus **Scenarios**, often stored *outside* the codebase, as the test of whether users would be satisfied. No defect rates are published ([`strongdm/attractor`](https://github.com/strongdm/attractor), pure NLSpecs).
 - **LangChain (*Improving Deep Agents with Harness Engineering*):** Boosted the exact same base model (`gpt-5.2-codex`) on **Terminal-Bench 2.0** from **52.8% (outside Top 30) → 66.5% (Top 5)** by changing only the harness: prompt guidance, context about the environment, time warnings, reasoning budget, `PreCompletionChecklistMiddleware` (a last check before exit) and `LoopDetectionMiddleware` (breaking doom loops). The [post](https://langchain.com/blog/improving-deep-agents-with-harness-engineering) does not say how much each one added.
 - **Airbnb (*Accelerating Large-Scale Test Migration with LLMs*):** Migrated **~3,500 React test files** from Enzyme to React Testing Library in **6 weeks** (vs 1.5 years estimated) using a per-file state-machine pipeline (`Refactor → Jest → Lint/TS → Done`) with error-feedback retry loops and 40k–100k token rich context.
-- **Mitchell Hashimoto (*Ghostty*):** *"My AI Adoption Journey"* Step 5 ("Engineer the Harness"), every agent mistake gets a permanent environmental fix so it can never recur, paired with end-of-day background agent loops.
+- **Mitchell Hashimoto (*Ghostty*):** *"My AI Adoption Journey"* Step 5 ("Engineer the Harness"), every agent mistake gets a fix in the tools or in `AGENTS.md`, paired with research and triage agents started in the last 30 minutes of the day.
 - **Augment Code (Cosmos):** cut large-PR review from **6–7 hours → 45 minutes**, time-to-first-RCA **30m → 6m**, handling **81.3%** of incidents (`augmentcode.com/blog`).
 - **Factory (Factory 2.0):** "AI Software Factories" pulling issues from backlogs into sandboxed implementation → independent review → human approval pipelines.
-- **Block (`block/goose`):** Open-source, model-agnostic MCP CLI agent packaging repeatable autonomous loops as portable recipes.
+- **goose (begun at Block, now at the [Agentic AI Foundation](https://github.com/aaif-goose/goose)):** Open-source, model-agnostic MCP CLI agent packaging repeatable autonomous loops as portable recipes.
 
 ---
 
@@ -85,6 +85,6 @@ Working backwards from public repositories shows how real teams operationalize l
 | [`openclaw/openclaw`](https://github.com/openclaw/openclaw) |, | `AGENTS.md`, `custodian-skills/`, `.ci-policy.md` | Peter Steinberger's repo demonstrating custodian automation skills & explicit CI policy contracts. |
 | [`cloudflare/vinext`](https://github.com/cloudflare/vinext) | 9.4k+ | Next.js API rebuilt on Vite (~800 sessions, ~$1,100) | A public API and its tests can serve as the specification. They do not cover security: three days after launch [an outside company published 24 findings](https://www.hacktron.ai/blog/hacking-cloudflare-vinext). |
 | [`strongdm/attractor`](https://github.com/strongdm/attractor) | 1.3k+ | Three natural-language specs, no source code | A coding agent can be shared as a specification that another agent builds from. |
-| [`gastownhall/gastown`](https://github.com/gastownhall/gastown) & [`beads`](https://github.com/gastownhall/beads) | 19k / 29.5k | Mayor/Polecats/Witness/Refinery + Git-backed Beads ledger | Persistent Git-backed work memory & watchdog roles scale fleets from 4–10 to 20–30 concurrent agents. |
-| [`obra/superpowers`](https://github.com/obra/superpowers) |, | `subagent-driven-development`, `verification-before-completion` | "Rulings, not stalls" + two-stage per-task review + Iron Law of fresh verification evidence. |
+| [`gastownhall/gastown`](https://github.com/gastownhall/gastown) & [`beads`](https://github.com/gastownhall/beads) | 19k / 29.5k | Mayor/Polecats/Witness/Refinery + Git-backed Beads ledger | The README claims 20 to 30 agents at once. In August 2026 the author said Gas Town had only ever been used to build itself and [fell apart with Opus 4.7](https://simonwillison.net/2026/Aug/4/steve-yegge/). |
+| [`obra/superpowers`](https://github.com/obra/superpowers) |, | `subagent-driven-development`, `verification-before-completion` | "Rulings, not stalls", one review per task with two verdicts, and no claim of done without fresh evidence. |
 | [`vercel-labs/ralph-loop-agent`](https://github.com/vercel-labs/ralph-loop-agent) |, | Programmable AI SDK outer/inner Ralph loop + Sandbox | Brings `verifyCompletion` feedback injection directly into TypeScript applications. |

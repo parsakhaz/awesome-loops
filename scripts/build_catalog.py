@@ -1456,11 +1456,14 @@ claude --plugin-dir .
         "tagline": "Convert prose rules into linters/tests, then run blinded 3-arm replicates to delete every doc/skill that doesn't beat the baseline.",
         "category": "06-shipping-and-ci-loops",
         "ambition": "delusional",
+        "evidence": "reported",
         "runtimes": ["Claude Code", "Codex", "Multi-Model"],
         "channels": ["readwise", "x-grok"],
         "author": "@poteto (Lauren) · @fizzychicken · @yeemio",
         "source_url": "https://x.com/poteto/status/2128595523787431957",
-        "prompt": """Audit all unstructured agent-facing text in this repo (AGENTS.md, skills, cursor rules, architecture/spec markdown docs) and replace as much of it as possible with executable code, types, lints, and tests. Then prove empirically what text actually earns its context window.
+        "prompt": """[Lightly shortened from @poteto's post at the source link]
+
+Audit all unstructured agent-facing text in this repo (AGENTS.md, skills, cursor rules, architecture/spec markdown docs) and replace as much of it as possible with executable code, types, lints, and tests. Then prove empirically what text actually earns its context window.
 
 1. Inventory: list every doc, rule, and skill file, its byte size, and classify each claim into:
    - Restates code or types (delete)
@@ -1478,7 +1481,7 @@ claude --plugin-dir .
    - Grade blinded diffs + built artifacts using a separate judge model + automated probe tests.
 4. Report the scorecard and delete everything that fails the pre-registered prune rule. Turn recurring failure modes into tests or lints, not new prose.""",
         "verifier": "Blinded 3-arm eval scorecard + transcript open-audit + green lint/test suite.",
-        "outcome": "@yeemio ran it across 24 sessions (34 min, 493 files, 18 blind trials): minimal rules cut per-run tokens by 40.2% (159.6k vs 266.9k) at the exact same 10/10 score. @fizzychicken spawned 79 subagents ($17 in 10 min) and cut agent markdown by 50%.",
+        "outcome": "@yeemio's 18 blind trials found that minimal rules used 40.2% fewer tokens per run (159.6k vs 266.9k) at the same 10/10 score. The test itself used 39.7M tokens. @fizzychicken ran only the cleanup part and cut agent markdown by 50% ($17).",
         "receipts": [
             "https://x.com/yeemio/status/2129579718785851872",
             "https://x.com/fizzychicken/status/2128779375457812875"
@@ -1508,13 +1511,17 @@ claude --plugin-dir .
         "tagline": "Full autonomous ship loop: implement → local tests → push → `gh pr create` → keep fixing CI failures until green.",
         "category": "06-shipping-and-ci-loops",
         "ambition": "everyday",
+        "evidence": "recipe",
         "runtimes": ["Claude Code", "Codex", "Cursor"],
         "channels": ["existing-directory"],
         "author": "loops.elorm.xyz",
-        "source_url": "https://loops.elorm.xyz/loops",
-        "prompt": """/goal a PR is open for this change and every CI check passes, implement it, test locally, push, open the PR with `gh pr create`, then keep fixing failures (re-check with `gh pr checks`) until green; stop after 10 turns""",
+        "source_url": "https://loops.elorm.xyz/loops/ship-pr-until-green",
+        "prompt": """[Our `/goal` version of the loop at the source link, which allows 10 iterations]
+
+/goal a PR is open for this change and every CI check passes, implement it, test locally, push, open the PR with `gh pr create`, then keep fixing failures (re-check with `gh pr checks`) until green; stop after 10 turns""",
         "verifier": "`gh pr checks` reports all required checks passing.",
-        "outcome": "The #1 most-copied loop in the loops.elorm.xyz catalog.",
+        "outcome": "Recipe only. No run or result is published.",
+        "receipts": ["https://loops.elorm.xyz/loops/ship-pr-until-green"],
         "tags": ["pr", "ci", "shipping", "goal"]
     },
     {
@@ -1523,35 +1530,37 @@ claude --plugin-dir .
         "tagline": "Explicit autonomy contracts: `full-stop` drives a feature all the way to merge-ready PR; `full-send` merges it when gates pass.",
         "category": "06-shipping-and-ci-loops",
         "ambition": "production",
+        "evidence": "reported",
         "runtimes": ["Claude Code", "Codex", "T3 Code"],
         "channels": ["theo-t3", "oss-forensics"],
         "author": "@theo (t3dotgg/tstack)",
         "source_url": "https://github.com/t3dotgg/tstack/blob/main/skills/full-send/SKILL.md",
-        "prompt": """Trigger with "full stop" (merge-ready PR, human merges) or "full send" (end-to-end through merge):
+        "prompt": """[Our summary of the two linked skill files. The sol-loop step comes from the repo README]
+
+Trigger with "full stop" (merge-ready PR, human merges) or "full send" (end-to-end through merge):
 - Own the task end-to-end while the user is away; no mid-flight status chatter.
 - Run proof & verification directly (including browser/UI verification) without asking permission for each step.
 - Run adversarial review (sol-loop / review bots), fix real findings, rebase with `--force-with-lease`, watch CI with `babysit-pr`.
 - Under `full-stop`: stop with green, clean, merge-ready PR. Under `full-send`: merge once every gate passes.""",
-        "verifier": "All CI checks green + adversarial review approved + live UI/runtime proof verified.",
-        "outcome": "Powers the majority of Theo's merged PRs in pingdotgg/t3code; explicitly separates unattended execution authority from merge authority.",
-        "receipts": [
-            "https://github.com/t3dotgg/tstack/blob/main/skills/full-send/SKILL.md",
-            "https://github.com/t3dotgg/tstack/blob/main/skills/full-stop/SKILL.md",
-            "https://www.youtube.com/watch?v=5Bmp9cz1JN8"
-        ],
+        "verifier": "Proof for every change, green required checks, and every bot finding answered.",
+        "outcome": "Theo says 27 of 32 full-send pull requests merged without a second look and caused no problems, counted from Theo's own logs.",
+        "receipts": ["https://github.com/t3dotgg/tstack/blob/main/skills/full-send/SKILL.md", "https://github.com/t3dotgg/tstack/blob/main/skills/full-stop/SKILL.md", "https://www.youtube.com/watch?v=5Bmp9cz1JN8", "https://www.webreactiva.com/blog/tstack-skills-theo"],
         "tags": ["full-send", "full-stop", "shipping", "autonomy", "tstack", "theo"]
     },
     {
         "id": "ralph-wiggum-fresh-context-loop",
         "title": "Ralph Wiggum Loop: Fresh Context Every Turn, Filesystem as Memory",
-        "tagline": "The foundational bash/Stop-hook loop: fresh agent every iteration, state in IMPLEMENTATION_PLAN.md + git, strict backpressure.",
+        "tagline": "The original bash loop: a fresh agent every turn, state kept in a plan file and git, and tests that push back on bad work.",
         "category": "06-shipping-and-ci-loops",
         "ambition": "delusional",
+        "evidence": "reported",
         "runtimes": ["Ralph", "Claude Code", "Codex"],
         "channels": ["existing-directory", "oss-forensics"],
         "author": "Geoffrey Huntley · RepoMirror · Anthropic ralph-loop plugin",
         "source_url": "https://ghuntley.com/ralph/",
-        "prompt": """# Classic bash loop (or `/ralph-loop` plugin with --completion-promise & --max-iterations):
+        "prompt": """[Our own blend, not Huntley's or RepoMirror's text. The plugin works in one session, so its context is not fresh]
+
+# Classic bash loop (or `/ralph-loop` plugin with --completion-promise & --max-iterations):
 while :; do cat PROMPT.md | claude -p --dangerously-skip-permissions; done
 
 # Minimal high-signal PROMPT.md (RepoMirror / Huntley):
@@ -1561,13 +1570,9 @@ while :; do cat PROMPT.md | claude -p --dangerously-skip-permissions; done
 3. Update @IMPLEMENTATION_PLAN.md with progress and commit (`git add -A && git commit -m "..."`).
 When all specs pass, output <promise>COMPLETE</promise>.""",
         "verifier": "Deterministic test/typecheck/lint backpressure + dual exit signal (`<promise>COMPLETE</promise>` + max iterations).",
-        "outcome": "Huntley built CURSED (a full programming language with LLVM compiler) over 3 months; RepoMirror ported 6 repos overnight (~1,100 commits) for ~$800; inspired Anthropic's official `ralph-loop` plugin.",
+        "outcome": "Huntley says a Claude loop built the CURSED language in 3 months, with parts unfinished. RepoMirror made 6 ports overnight (about 1,100 commits, under $800) and had to steer some to a working state.",
         "note": "One test by NVIDIA and others ran five GPU tasks for 24 hours each: fresh sessions reached 3.53 times the baseline, one long session 3.38, and the built-in /goal 3.10. One model, one run each, so the first gap is small ([paper](https://arxiv.org/abs/2612.38337)).",
-        "receipts": [
-            "https://ghuntley.com/ralph/",
-            "https://github.com/repomirrorhq/repomirror",
-            "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/ralph-loop"
-        ],
+        "receipts": ["https://ghuntley.com/ralph/", "https://ghuntley.com/cursed/", "https://github.com/repomirrorhq/repomirror/blob/main/repomirror.md", "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/ralph-loop"],
         "tags": ["ralph", "fresh-context", "backpressure", "overnight", "porting"]
     },
     {
@@ -1591,24 +1596,24 @@ When all specs pass, output <promise>COMPLETE</promise>.""",
     {
         "id": "cloud-schedule-triage-and-docs-sync",
         "title": "Cloud /schedule Routines: Morning Triage & Docs-Drift Sync",
-        "tagline": "Always-on cloud cron & push-triggered loops that keep issues triaged and /docs synced even with your laptop closed.",
+        "tagline": "Cloud tasks on a schedule that label new issues and check /docs for drift, even with your laptop closed.",
         "category": "06-shipping-and-ci-loops",
         "ambition": "everyday",
+        "evidence": "recipe",
         "runtimes": ["Claude Code", "Cloud Routine"],
         "channels": ["existing-directory", "x-grok", "anthropic"],
-        "author": "@chenchengpro · @starmexxx",
-        "source_url": "https://x.com/starmexxx/status/2044653921629606204",
-        "prompt": """# Routine 1. Weekday morning triage:
+        "author": "Anthropic (Claude Code)",
+        "source_url": "https://claude.com/blog/introducing-routines-in-claude-code",
+        "prompt": """[Our own prompts, based on the two uses Anthropic names in the launch post]
+
+# Routine 1. Weekday morning triage:
 /schedule every weekday at 9am, label new issues from the last 24h by area and priority, and post a one-line summary on each
 
-# Routine 2: Docs drift guard on push to main:
-/schedule on every push to main, check whether the changed code drifted from the docs in /docs, and open a PR fixing anything out of date""",
+# Routine 2. Docs drift check. A push cannot start a routine. A schedule, a pull request or a release can:
+/schedule every weekday at 6pm, check whether the code merged today drifted from the docs in /docs, and open a PR fixing anything out of date""",
         "verifier": "Labeled issues / clean docs PR opened automatically on drift.",
-        "outcome": "Used internally at Anthropic and across OSS teams for zero-touch backlog and documentation hygiene.",
-        "receipts": [
-            "https://x.com/chenchengpro/status/2044212236881932637",
-            "https://x.com/starmexxx/status/2044653921629606204"
-        ],
+        "outcome": "Recipe only. Anthropic names issue triage and docs checks as early uses, but gives no results.",
+        "receipts": ["https://claude.com/blog/introducing-routines-in-claude-code", "https://code.claude.com/docs/en/routines"],
         "tags": ["schedule", "routines", "cloud", "triage", "docs-sync"]
     },
     {
@@ -1617,16 +1622,19 @@ When all specs pass, output <promise>COMPLETE</promise>.""",
         "tagline": "Batch offline reflection loop scanning recent agent transcripts to fix recurring mistakes, prune stale notes, and upgrade future sessions.",
         "category": "06-shipping-and-ci-loops",
         "ambition": "production",
+        "evidence": "vendor",
         "runtimes": ["Enterprise Harness", "Claude Code"],
         "channels": ["anthropic"],
-        "author": "Anthropic Research",
+        "author": "Lance Martin (Anthropic)",
         "source_url": "https://www.anthropic.com/research/components-of-agent-memory",
-        "prompt": """Schedule an offline 'dreaming' pass between active sessions:
+        "prompt": """[Our summary. Looking for tool failures, retries and user corrections is our addition, not in the post]
+
+Schedule an offline 'dreaming' pass between active sessions:
 1. Scan recent session logs and agent transcripts for recurring tool failures, wasted command retries, and user corrections.
 2. Deduplicate and prune stale or contradicted entries in project memory files.
 3. Distill verified operational learnings into concise memory notes preemptively loaded into future runs, without hoarding raw transcripts.""",
-        "verifier": "Reduced repeat tool errors & faster convergence on follow-up eval benchmarks.",
-        "outcome": "Published by Anthropic (Nov 2026) as a key architectural pillar for cross-session agent learning.",
+        "verifier": "Score on a fixed set of questions, compared across memory setups.",
+        "outcome": "Score on 25 questions rose from 13% (2 dreamed sessions) to 48% (128) in Anthropic's own test.",
         "receipts": ["https://www.anthropic.com/research/components-of-agent-memory"],
         "tags": ["anthropic", "memory", "dreaming", "self-improvement", "offline-loop"]
     },
@@ -1636,16 +1644,19 @@ When all specs pass, output <promise>COMPLETE</promise>.""",
         "tagline": "Break past single-prompt ceilings on multi-hour app & frontend builds by separating generation from a strict, taste-calibrated evaluator.",
         "category": "06-shipping-and-ci-loops",
         "ambition": "delusional",
+        "evidence": "reported",
         "runtimes": ["Claude Code", "Multi-Model", "Enterprise Harness"],
         "channels": ["anthropic"],
         "author": "Prithvi Rajasekaran (Anthropic)",
         "source_url": "https://www.anthropic.com/research/harness-design-long-running-apps",
-        "prompt": """Multi-agent long-running app harness:
+        "prompt": """[Our summary of two Anthropic posts. The initializer and the feature list come from the older one, by Justin Young]
+
+Multi-agent long-running app harness:
 1. Initializer / Planner: Expand the brief into an explicit `features.json` / spec contract and clean dev environment.
 2. Generator: Implement one vertical slice per session, leaving durable git commits + progress handoff notes.
 3. Independent Evaluator (no write tools): Launch the live app in a real browser, test every interactive flow, grade both functional correctness and visual craft against a concrete rubric, and reject with specific defects until all criteria pass.""",
-        "verifier": "Independent read-only evaluator grading live browser interaction + rubric thresholds.",
-        "outcome": "Anthropic's flagship multi-hour application development harness (Mar 2026) overcoming context amnesia and self-grading bias.",
+        "verifier": "A separate agent uses the live app in a browser and scores it against set limits.",
+        "outcome": "One run each: a single agent took 20 minutes and $9, and play was broken. The harness took 6 hours and $200, and it worked.",
         "receipts": [
             "https://www.anthropic.com/research/harness-design-long-running-apps",
             "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents"
@@ -1654,61 +1665,76 @@ When all specs pass, output <promise>COMPLETE</promise>.""",
     },
     {
         "id": "anthropic-pr-review-voting-loop",
-        "title": "Anthropic's Parallel Bug-Hunter + Voting + Blocking Security PR Loop",
-        "tagline": "Multiple agents hunt bugs in parallel, a separate panel votes out noise, blocking security checks gate merges, and overnight agents fix findings.",
+        "title": "How the Claude Code Team Reviews Code: Parallel Bug Hunters, a Vote and a Security Check That Blocks",
+        "tagline": "Several agents hunt for bugs at once, a separate group votes on each finding, open findings block the merge, and an agent often fixes them overnight.",
         "category": "06-shipping-and-ci-loops",
         "ambition": "production",
+        "evidence": "vendor",
         "runtimes": ["Enterprise Harness", "Claude Code"],
         "channels": ["anthropic", "theo-t3"],
         "author": "Anthropic Claude Code Team",
-        "source_url": "https://claude.com/blog",
-        "prompt": """On every PR:
-1. Fan out multiple parallel bug-hunter agents across the diff and surrounding call graph.
-2. Have an independent voting group challenge each candidate finding: drop style/nit noise and post only high-agreement issues tagged `important`, `nit`, or `pre-existing`.
-3. Run a blocking security review gate: the PR cannot merge while any bug or security finding remains unresolved.
-4. Overnight (or via PR babysitter), let an agent fix confirmed findings and push another round automatically before a human ever reviews.""",
-        "verifier": "Zero unresolved blocking findings + CI green + <1% false-positive rate.",
-        "outcome": "Raised substantive PR reviews at Anthropic from 16% → 54% (<1% incorrect findings; 84% hit rate on PRs >1,000 lines, averaging 7.5 real issues).",
+        "source_url": "https://claude.dev/blog/solving-code-review-at-anthropic/",
+        "prompt": """[Our summary of the linked post. Anthropic published no prompt.]
+
+On every pull request:
+1. Several agents look for bugs at the same time. They read the change against the whole repo and against what it says it does.
+2. A separate group votes on each finding. Post it only if enough of them agree it is real. Drop findings that are only about style. Tag the rest Important, Nit or Pre-existing.
+3. Run a separate security review. Nothing merges while a finding is open: fix it, or close the thread with a short reason. On GitHub, require every review thread to be resolved.
+4. Let an agent fix the findings, overnight if you like, then review again.
+5. Make it end. After three rounds, stop and rethink the approach. After the first few passes, review only what is new. Never repeat a finding. Name the class of bug, so every case is fixed at once.
+6. Turn each incident into a test for the reviewer, and run those tests daily.""",
+        "verifier": "A finding is posted only if enough of a separate group of agents agree it is real. The merge waits until every finding is fixed or answered.",
+        "outcome": "From June to September 2026, merged pull requests to Claude Code more than doubled, and the share that had to be reverted fell by more than 40%. One pull request went through over fifty review rounds overnight, so after three rounds the reviewer now asks for a new approach. Anthropic sells a version of this reviewer.",
+        "receipts": ["https://claude.dev/blog/solving-code-review-at-anthropic/", "https://claude.com/blog/code-review", "https://code.claude.com/docs/en/code-review", "https://www.infoq.com/news/2026/11/claude-code-review/"],
         "tags": ["anthropic", "code-review", "multi-agent", "voting", "security-gate"]
     },
     {
         "id": "stripe-minions-blueprint-loop",
-        "title": "Stripe Minions: Hybrid Blueprint State Machines + Gru Reviewer",
-        "tagline": "Alternate deterministic code gates (lint, typecheck, sandbox setup) with bounded agent loops + adversarial review (1,300+ PRs/week).",
+        "title": "Stripe Minions: Fixed Steps, Agent Loops and a Reviewer Called Gru",
+        "tagline": "Mix fixed code steps (sandbox, lint, push) with agent steps, let a second agent argue with the first before CI, and allow at most two CI runs.",
         "category": "06-shipping-and-ci-loops",
         "ambition": "production",
+        "evidence": "reported",
         "runtimes": ["Enterprise Harness"],
         "channels": ["company-blog"],
         "author": "Stripe Engineering",
-        "source_url": "https://stripe.dev",
-        "prompt": """Blueprint pattern (trigger from Slack / issue):
-1. [Deterministic] Spin up isolated pre-warmed devbox + hydrate context via internal Toolshed MCP.
-2. [Agent Loop] Implement scoped change and unit tests.
-3. [Deterministic] Run fast local lint, typecheck, and targeted test suite.
-4. [Agent Loop] Fix failures (strict retry cap).
-5. [Adversarial Agent: 'Gru'] Cross-examine diff for subtle bugs before CI or human review.
-6. [Deterministic] Push PR and assign human reviewer for merge gate.""",
-        "verifier": "Deterministic blueprint gates + adversarial Gru review + CI + human merge approval.",
-        "outcome": "Stripe routinely merges 1,300+ completely AI-authored, human-reviewed PRs every week using this hybrid blueprint architecture.",
+        "source_url": "https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2",
+        "prompt": """[Our summary of two Stripe posts and of notes on two Stripe talks. Stripe published no prompt.]
+
+Started from Slack or an issue:
+1. [Fixed] Start a ready-made sandbox and load context through the internal tool server (Toolshed).
+2. [Agent] Make the change and write the tests.
+3. [Fixed] Run the fast local lint step.
+4. [Second agent, 'Gru'] Argue with the first agent about bugs, other services that could break, and a smaller change. The first agent may accept or push back until they agree.
+5. [Fixed] Push and run CI.
+6. [Agent] Fix what failed and push once more. Stop after two CI runs.
+7. [Fixed] Ask a person to review it before merge.""",
+        "verifier": "Local lint + the Gru review + at most two CI runs + review by a person before merge.",
+        "outcome": "In February 2026 Stripe merged over 1,300 pull requests a week that people reviewed but that held no human-written code. By November its agents opened about 9,000 a week. Stripe says pull requests merge 15 to 20 minutes faster on average since Gru argues with each agent first. No defect rate is published.",
+        "receipts": ["https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2", "https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents", "https://www.youtube.com/watch?v=Yuo2V3f0ltY", "https://www.youtube.com/watch?v=Ev47nMM5Jf4", "https://github.com/Chipagosfinest/software-factory/blob/main/docs/practitioners/stripe-minions.md"],
         "tags": ["stripe", "minions", "blueprints", "deterministic-gates", "enterprise"]
     },
     {
         "id": "cursor-fastrender-hierarchical-swarm",
-        "title": "Cursor FastRender: Hierarchical Planner/Worker/Judge Swarm (3M LOC)",
-        "tagline": "What works when scaling to hundreds of concurrent coding agents: ditch flat lockfiles for Planner → Sub-planner → Worker → Judge.",
+        "title": "Cursor FastRender: A Planner and Worker Swarm Builds a Demo Browser",
+        "tagline": "To run hundreds of coding agents at once, swap the shared lock file for planners, sub-planners and workers with one task each.",
         "category": "06-shipping-and-ci-loops",
         "ambition": "moonshot",
+        "evidence": "measured",
         "runtimes": ["Swarm", "Enterprise Harness"],
         "channels": ["company-blog"],
         "author": "Cursor Research (Wilson Lin et al.)",
         "source_url": "https://cursor.com/blog/scaling-agents",
-        "prompt": """Hierarchical swarm architecture for week-long greenfield builds (e.g. browser engine from scratch):
+        "prompt": """[Our summary of Cursor's January 2026 post. In its February post Cursor says it removed the judge]
+
+Hierarchical swarm architecture for week-long greenfield builds (e.g. browser engine from scratch):
 - Planners continuously inspect repo state and spawn scoped tasks (avoiding flat-file lock contention).
 - Sub-planners break deep subsystems into isolated work items.
 - Workers execute in isolated sandboxes with zero awareness of the global swarm, pushing verified changes.
 - Judge agents evaluate progress at cycle boundaries and decide whether to continue, redirect, or stop.""",
-        "verifier": "Continuous integration + visual/rendering tests + Judge agent cycle evaluation.",
-        "outcome": "Hundreds of concurrent agents wrote 1M–3M lines of code in ~1 week building the FastRender web browser from scratch; Cursor's Cloud Agents also author 40%+ of Cursor's own PRs.",
+        "verifier": "Rust compiler + screenshots compared with a reference. Commits could break.",
+        "outcome": "Agents wrote over 3 million lines of a rough demo browser in about a week. Reviewers found commits that did not compile, and SIG scored its maintainability 1.3 out of 5.",
+        "receipts": ["https://cursor.com/blog/scaling-agents", "https://cursor.com/blog/self-driving-codebases", "https://github.com/wilsonzlin/fastrender", "https://simonwillison.net/2026/Jan/23/fastrender/", "https://www.softwareimprovementgroup.com/blog/quality-of-fastrender/"],
         "tags": ["cursor", "swarm", "hierarchy", "fastrender", "multi-agent"]
     },
 
@@ -1899,37 +1925,45 @@ Move a live service when checking is harder than writing:
     {
         "id": "openai-harness-engineering-codex",
         "title": "OpenAI: Zero-Manual-Code Harness Engineering Loop (1M LOC)",
-        "tagline": "Never tweak prompts for recurring failures, encode every failure as a mechanical linter, structural test, or golden principle in the repo.",
+        "tagline": "When an agent keeps failing, change its surroundings: add the missing tool, doc, lint rule or test to the repo, not another retry.",
         "category": "06-shipping-and-ci-loops",
         "ambition": "moonshot",
+        "evidence": "vendor",
         "runtimes": ["Codex", "Enterprise Harness"],
         "channels": ["company-blog"],
         "author": "Ryan Lopopolo (OpenAI)",
         "source_url": "https://openai.com/index/harness-engineering/",
-        "prompt": """Harness engineering operating loop:
+        "prompt": """[Our summary of the linked post. OpenAI did not publish this as a prompt]
+
+Harness engineering operating loop:
 1. Keep `AGENTS.md` as a concise map (~100 lines) pointing into structured `docs/`, never an encyclopedia.
 2. Whenever an agent makes an architectural or style mistake, DO NOT just fix it in chat: encode the invariant as a custom linter, structural test, or CI check with an actionable remediation message.
 3. Run recurring background 'garbage collection' loops that scan for drift against golden principles and open tiny, auto-verifiable cleanup PRs.""",
         "verifier": "Custom structural linters + CI + automated UI/telemetry verification in isolated worktrees.",
-        "outcome": "OpenAI's internal team shipped a ~1M LOC production product with zero manually written lines of code by treating the harness itself as the primary engineering artifact.",
+        "outcome": "In five months, three and later seven OpenAI engineers used Codex to build an internal beta of about 1M lines in some 1,500 PRs, with no code written by hand.",
+        "receipts": ["https://openai.com/index/harness-engineering/", "https://latent.space/p/harness-eng"],
         "tags": ["openai", "codex", "harness-engineering", "linters", "garbage-collection"]
     },
     {
         "id": "ramp-inspect-closed-loop-vm",
         "title": "Ramp Inspect: Cloud Sandbox + Telemetry + Visual Proof Loop",
-        "tagline": "Background coding agent inside Modal/Cloudflare VMs that checks Datadog/Sentry, LaunchDarkly flags, and live UI screenshots before opening a PR.",
+        "tagline": "Background coding agent in a Modal cloud VM that checks Datadog/Sentry, LaunchDarkly flags, and live UI screenshots before opening a PR.",
         "category": "06-shipping-and-ci-loops",
         "ambition": "production",
+        "evidence": "reported",
         "runtimes": ["Enterprise Harness"],
         "channels": ["company-blog"],
         "author": "Ramp Engineering",
-        "source_url": "https://builders.ramp.com",
-        "prompt": """Closed-loop background agent contract:
+        "source_url": "https://builders.ramp.com/post/why-we-built-our-background-agent",
+        "prompt": """[Our summary of the linked posts. Ramp did not publish this as a prompt]
+
+Closed-loop background agent contract:
 1. Trigger from Slack, Linear, or GitHub inside an isolated pre-warmed cloud VM.
 2. Pull live production context (Datadog/Sentry traces, feature flags).
 3. Implement fix + tests; for UI changes, boot a live preview and visually inspect screenshots to verify the fix before opening a PR.""",
         "verifier": "Tests + telemetry correlation + live visual preview screenshots attached to PR.",
         "outcome": "By late 2026, Ramp's Inspect accounts for ~75% of all merged pull requests at Ramp.",
+        "receipts": ["https://builders.ramp.com/post/why-we-built-our-background-agent", "https://newsletter.pragmaticengineer.com/p/why-ramp-built-inspect", "https://ramp.com/blog/introducing-inspect"],
         "tags": ["ramp", "inspect", "cloud-vm", "visual-verification", "enterprise"]
     },
     {
@@ -2149,20 +2183,20 @@ Overnight mechanistic interpretability & steering loop:
         "tagline": "Stay below the 40% context 'dumb zone' on complex brownfield repos by compacting Research and Plan into reviewable Markdown artifacts before fresh-context implementation.",
         "category": "06-shipping-and-ci-loops",
         "ambition": "production",
+        "evidence": "measured",
         "runtimes": ["Claude Code", "Codex", "Any Agent"],
         "channels": ["youtube", "oss-forensics"],
         "author": "Dex Horthy (HumanLayer · AI Engineer)",
         "source_url": "https://www.youtube.com/watch?v=rmvDxxNubIg",
-        "prompt": """Three-phase brownfield loop keeping every agent strictly under 40% context utilization:
+        "prompt": """[Our summary. The author's essay aims for 40 to 60% context use, and the 40% mark depends on model and task]
+
+Three-phase brownfield loop keeping every agent strictly under 40% context utilization:
 Phase 1: RESEARCH: Spawn parallel read-only scouts to map exact files, call graphs, and constraints for the task. Intentionally compact findings into `research.md` (with file:line pointers, zero speculation) and end the session.
 Phase 2: PLAN: In a fresh context reading ONLY `research.md`, write a step-by-step `plan.md` with exact files to touch and verification commands. Human reviews/edits `plan.md` (highest-leverage checkpoint).
 Phase 3: IMPLEMENT: In a fresh context reading `plan.md`, execute one slice at a time, compacting progress back to disk whenever context approaches ~40%.""",
         "verifier": "Human-reviewed `plan.md` + deterministic tests/lints after every implementation slice + context stayed <40%.",
-        "outcome": "706k+ YouTube views at AI Engineer ('No Vibes Allowed'); widely adopted across brownfield enterprise codebases to eliminate AI rework churn.",
-        "receipts": [
-            "https://www.youtube.com/watch?v=rmvDxxNubIg",
-            "https://github.com/humanlayer/advanced-context-engineering-for-coding-agents"
-        ],
+        "outcome": "On BAML, a 300k-line Rust codebase, one bug fix and a cancellation feature were merged. The third PR (WASM) was closed without merging.",
+        "receipts": ["https://www.youtube.com/watch?v=rmvDxxNubIg", "https://github.com/humanlayer/advanced-context-engineering-for-coding-agents/blob/main/ace-fca.md", "https://github.com/BoundaryML/baml/pull/2259", "https://github.com/BoundaryML/baml/pull/2357", "https://github.com/BoundaryML/baml/pull/2330", "https://newsletter.pragmaticengineer.com/p/context-engineering-with-dex-horthy"],
         "tags": ["rpi", "context-compaction", "brownfield", "humanlayer", "youtube"]
     },
     {
@@ -2171,21 +2205,21 @@ Phase 3: IMPLEMENT: In a fresh context reading `plan.md`, execute one slice at a
         "tagline": "Turn a spec into a dependency DAG of tickets and continuously dispatch fresh-context background subagents along the unblocked frontier using sparse context pointers.",
         "category": "06-shipping-and-ci-loops",
         "ambition": "delusional",
+        "evidence": "reported",
         "runtimes": ["Claude Code", "Codex", "Multi-Model"],
         "channels": ["youtube", "oss-forensics"],
         "author": "Matt Pocock (mattpocock/skills)",
         "source_url": "https://www.youtube.com/watch?v=jVBlkOF8sHk",
-        "prompt": """/goal Implement the entire spec on one integration branch until every ticket in the dependency graph is closed:
+        "prompt": """[Our summary of the linked skill, with a /goal line we added]
+
+/goal Implement the entire spec on one integration branch until every ticket in the dependency graph is closed:
 1. Treat tickets as a DAG with explicit blocking relationships: continuously identify the ready frontier (unblocked tickets).
 2. Delegate ALL hands-on coding and debugging to background implementer subagents, each starting with a fresh context window.
 3. Keep inter-agent messages sparse: pass ONLY context pointers (spec path, ticket ID, research notes, prior commit SHAs), never duplicate prose.
 4. Verify and merge each completed frontier ticket onto the integration branch, recompute the unblocked frontier, and repeat until the DAG is empty.""",
-        "verifier": "Every ticket in the spec DAG closed + full integration branch tests/typecheck/build passing.",
-        "outcome": "469k+ views ('Watch me ship a 21,000-line feature with mattpocock/skills') + 955k views on the complete mattpocock/skills walkthrough.",
-        "receipts": [
-            "https://www.youtube.com/watch?v=jVBlkOF8sHk",
-            "https://github.com/mattpocock/skills/blob/main/skills/engineering/implement-spec/SKILL.md"
-        ],
+        "verifier": "Each ticket is built test-first, and one code review covers the whole branch at the end.",
+        "outcome": "The author used it to add drawing to a thumbnail tool: nine tickets, one 21,000-line PR, then 12 human review comments and a merge.",
+        "receipts": ["https://www.youtube.com/watch?v=jVBlkOF8sHk", "https://www.aihero.dev/watch-me-ship-a-21-000-line-feature-with-mattpocock-skills~ez95n", "https://github.com/mattpocock/skills/blob/main/skills/engineering/implement-spec/SKILL.md"],
         "tags": ["dag", "task-graph", "subagents", "matt-pocock", "skills", "youtube"]
     },
     {
@@ -2216,22 +2250,22 @@ Phase 3: IMPLEMENT: In a fresh context reading `plan.md`, execute one slice at a
         "tagline": "Read raw agent session logs after every tough run and upgrade the repo's navigation pointers, linters, and checks so future loops fly.",
         "category": "06-shipping-and-ci-loops",
         "ambition": "production",
+        "evidence": "reported",
         "runtimes": ["Claude Code", "Codex", "Any Agent"],
         "channels": ["youtube", "oss-forensics"],
         "author": "Matt Pocock (mattpocock/skills)",
         "source_url": "https://www.youtube.com/watch?v=BsJGo1wFTvQ",
-        "prompt": """Conduct a retrospective on my recent coding agent session logs to improve the agent's ENVIRONMENT (not just one-off chat tips):
+        "prompt": """[Our version of the linked skill. Step 3 is ours: the skill stops after showing its suggestions]
+
+Conduct a retrospective on my recent coding agent session logs to improve the agent's ENVIRONMENT (not just one-off chat tips):
 1. Read the primary session transcript(s) and pinpoint where the agent wasted turns searching, misread hidden dependencies, or made repeatable errors.
 2. Propose concrete environment upgrades in two buckets:
    - Navigation pointers: minimal pointers in AGENTS.md / docs where file discovery stalled.
    - Automated checks: new lint rules, type checks, filesystem linters, or fast unit tests that mechanically catch the exact mistakes observed.
 3. Implement the approved checks and verify they catch the historical failure mode.""",
-        "verifier": "New automated lint/test check demonstrably catches the logged failure + concise navigation pointer diff.",
-        "outcome": "384k+ YouTube views; turns every painful agent run into permanent compounding repository leverage.",
-        "receipts": [
-            "https://www.youtube.com/watch?v=BsJGo1wFTvQ",
-            "https://github.com/mattpocock/skills/blob/main/skills/engineering/retro/SKILL.md"
-        ],
+        "verifier": "None in the skill. It ranks its suggestions by severity and shows them to the person.",
+        "outcome": "One run read 30-odd sessions and 12 review comments and led to lint checks and doc fixes.",
+        "receipts": ["https://www.youtube.com/watch?v=BsJGo1wFTvQ", "https://github.com/mattpocock/skills/blob/main/skills/engineering/retro/SKILL.md", "https://www.aihero.dev/watch-me-ship-a-21-000-line-feature-with-mattpocock-skills~ez95n"],
         "tags": ["retro", "harness-improvement", "session-logs", "matt-pocock", "youtube"]
     },
     {
@@ -2267,16 +2301,19 @@ Output a visual HTML report ranking the top deepening refactors by leverage, the
         "tagline": "Measure a library's docs site against a strict target state (learning-graph order, every code snippet compiled against source, every export covered) until zero gaps remain.",
         "category": "06-shipping-and-ci-loops",
         "ambition": "production",
+        "evidence": "recipe",
         "runtimes": ["Claude Code", "Codex", "Any Agent"],
         "channels": ["youtube", "oss-forensics"],
         "author": "Matt Pocock (mattpocock/skills)",
         "source_url": "https://github.com/mattpocock/skills/blob/main/skills/in-progress/perfect-docs/SKILL.md",
-        "prompt": """/goal Audit and upgrade our documentation site until it meets the Perfect Docs target state:
+        "prompt": """[Our summary of the linked skill, with a /goal line we added]
+
+/goal Audit and upgrade our documentation site until it meets the Perfect Docs target state:
 1. Structure: Quick Starts per mode, Learn (concepts in strict learning-graph order), Guides, and Reference, with exactly ONE canonical home per fact.
 2. Mechanical verification: every code example typechecks/runs against real library source, every public export is documented, zero broken cross-links, and redirects exist for every moved URL.
 3. Add automated CI checks guaranteeing each invariant stays enforced on future PRs.""",
         "verifier": "Automated snippet typecheck/test runner + public-export coverage check + link/redirect checker exiting 0.",
-        "outcome": "Converts docs maintenance from subjective writing into a deterministic, machine-verified loop.",
+        "outcome": "Recipe only. The skill is marked in progress, and we found no published run or result.",
         "receipts": ["https://github.com/mattpocock/skills/blob/main/skills/in-progress/perfect-docs/SKILL.md"],
         "tags": ["docs", "verification", "exports", "matt-pocock"]
     },
@@ -2345,15 +2382,18 @@ Configure deterministic lifecycle hooks around every unattended agent loop:
         "tagline": "Connect a cloud `/schedule` routine to BOTH your source repo and your separate docs repo so weekly merged changes automatically become docs PRs.",
         "category": "06-shipping-and-ci-loops",
         "ambition": "everyday",
+        "evidence": "vendor",
         "runtimes": ["Claude Code", "Cloud Routine"],
         "channels": ["youtube", "anthropic"],
         "author": "Anthropic (Claude Official Walkthrough)",
         "source_url": "https://www.youtube.com/watch?v=eSP7PLTXNy8",
-        "prompt": """/schedule once a week (connected to both `source-repo` and `docs-repo`):
+        "prompt": """[Our longer version. The talk's prompt is short: once a week, review all new changes merged to main against our documentation repo, and open a PR if any changed]
+
+/schedule once a week (connected to both `source-repo` and `docs-repo`):
 Review all commits merged to `main` in `source-repo` over the last 7 days, compare every user-facing CLI flag, API, and behavior change against `docs-repo`, and open a clean PR in `docs-repo` updating drifted pages with exact references to the originating commits.""",
-        "verifier": "Cross-repo diff cites exact merged commit SHAs + docs site build & link check passes.",
-        "outcome": "421k+ YouTube views on Claude's official channel; exact internal workflow used by Anthropic's documentation team to keep Claude Code docs synced with rapid code velocity.",
-        "receipts": ["https://www.youtube.com/watch?v=eSP7PLTXNy8"],
+        "verifier": "The changed docs page is rendered so that a person can look at it.",
+        "outcome": "In the talk, Anthropic says the engineer who maintains the Claude Code docs set this up, and a demo run opened a docs PR. It gives no count of useful or merged docs PRs.",
+        "receipts": ["https://www.youtube.com/watch?v=eSP7PLTXNy8", "https://sozai.app/transcript/build-proactive-agent-workflow-claude-code/index.md"],
         "tags": ["routines", "cross-repo", "docs", "anthropic", "schedule", "youtube"]
     },
 
@@ -2430,19 +2470,22 @@ Expose the policy layer's own source code and runtime logs to the agent so it ca
     {
         "id": "warp-self-improving-software-factory",
         "title": "Warp's Self-Improving Cloud Software Factory (Inner + Outer Loop)",
-        "tagline": "Pair an inner cloud SDLC loop (triage → spec → code → review) with an outer-loop optimizer that grades past runs and continuously patches the factory's own skills.",
+        "tagline": "Pair an inner cloud loop (triage, spec, code, review) with an outer loop that grades past runs and proposes fixes to its own skills for a person to approve.",
         "category": "06-shipping-and-ci-loops",
         "ambition": "moonshot",
+        "evidence": "vendor",
         "runtimes": ["Enterprise Harness", "Cloud Routine"],
         "channels": ["youtube", "company-blog"],
         "author": "Zach Lloyd (Warp · AI Engineer)",
         "source_url": "https://www.youtube.com/watch?v=nKjPBAw_N_0",
-        "prompt": """Two-loop Cloud Software Factory architecture:
-- Inner Loop (per ticket/PR in cloud sandbox): triage → spec → implement → automated verification → review.
-- Outer Loop (scheduled weekly over factory telemetry): grade past inner-loop runs using LLM judges + deterministic merge/revert metrics, identify recurring failure clusters, and open PRs patching the factory's own skills, prompts, and sandbox tooling.""",
-        "verifier": "Inner-loop merge success rate & revert rate tracked before/after outer-loop skill patches.",
-        "outcome": "223k+ YouTube views at AI Engineer ('How to Build a Software Factory That Improves Itself').",
-        "receipts": ["https://www.youtube.com/watch?v=nKjPBAw_N_0"],
+        "prompt": """[Our summary of Warp's posts]
+
+Two loops:
+- Inner loop, one per ticket or pull request, in a cloud sandbox: triage, spec, code, check, review.
+- Outer loop, every few hours or once a day: judge agents score a sample of past runs, group the failures that repeat, and open a pull request that fixes the factory's own skills, prompts or tools. A person reviews each one.""",
+        "verifier": "Judge agents score a sample of runs, and a person reviews each proposed change.",
+        "outcome": "Warp lists fixes the loop made to its factory, but publishes no before and after numbers.",
+        "receipts": ["https://www.youtube.com/watch?v=nKjPBAw_N_0", "https://www.warp.dev/blog/engineering-self-improving-software-factories", "https://www.warp.dev/blog/build-self-improving-software-factory", "https://claude.com/blog/how-warp-builds-self-improving-agents-on-claude"],
         "tags": ["software-factory", "warp", "outer-loop", "self-improving", "youtube"]
     },
     {
@@ -2470,19 +2513,22 @@ Proactive 'Near-the-Loop' On-Call Architecture:
     {
         "id": "indydevdan-pi-to-pi-p2p-mesh",
         "title": "Pi-to-Pi: Flat Peer-to-Peer Cross-Machine Agent Orchestration",
-        "tagline": "Skip corporate hierarchies, let equal terminal agents on dev and prod/Mac Mini machines message each other directly (`list_agents` / `send_command`) to reproduce and verify fixes.",
+        "tagline": "Skip the boss agent: let equal terminal agents on a dev laptop and a production box or Mac Mini message each other (`coms_net_list`, `coms_net_send`) to share answers.",
         "category": "06-shipping-and-ci-loops",
         "ambition": "production",
+        "evidence": "recipe",
         "runtimes": ["Pi", "Multi-Model / Council"],
         "channels": ["youtube"],
         "author": "IndyDevDan",
         "source_url": "https://www.youtube.com/watch?v=PIdETjcXNIk",
-        "prompt": """Connect specialized peer agents across machines over a lightweight socket/RPC bus exposing `list_agents` and `send_command`:
+        "prompt": """[Our wording. In the author's repo the tools are coms_list, coms_send, coms_get and coms_await]
+
+Connect specialized peer agents across machines over a lightweight socket/RPC bus exposing `list_agents` and `send_command`:
 - Agent A (prod/staging observer on Mac Mini): has read-only access to live logs/metrics, zero write access to code.
 - Agent B (dev builder on workstation): writes code & tests, queries Agent A to verify schema/log traces and confirm staging parity without ever touching prod credentials.""",
-        "verifier": "Cross-environment reproduction & verification confirmed via structured peer messages with clean privilege separation.",
-        "outcome": "72k+ YouTube views; replaces brittle top-down hierarchy with clean privilege-separated peer collaboration.",
-        "receipts": ["https://www.youtube.com/watch?v=PIdETjcXNIk"],
+        "verifier": "None built in. The repo limits message hops to 5 and logs who sent each message, but not its text.",
+        "outcome": "Recipe with working code in the author's public repo. No result from a real task is published.",
+        "receipts": ["https://www.youtube.com/watch?v=PIdETjcXNIk", "https://github.com/disler/pi-vs-claude-code"],
         "tags": ["p2p", "multi-machine", "pi", "orchestration", "indydevdan", "youtube"]
     },
     {
@@ -2528,49 +2574,25 @@ Production-scale rewrite & shipping loop:
         "tags": ["shadow-traffic", "anthropic", "rust", "classifiers", "on-call", "youtube"]
     },
     {
-        "id": "loop-to-graph-and-swarm-coordination",
-        "title": "Loop Engineering → Graph Engineering & Dedicated Swarm Coordination",
-        "tagline": "Graduate from single linear loops to directed control-flow graphs with dedicated inter-agent coordination channels (instead of noisy GitHub PR comments).",
-        "category": "06-shipping-and-ci-loops",
-        "ambition": "moonshot",
-        "runtimes": ["Swarm", "Enterprise Harness", "Multi-Model"],
-        "channels": ["youtube"],
-        "author": "Lou Bichard (Ona · AI Engineer) · OpenAI DevDay 2026 · SuonRym",
-        "source_url": "https://www.youtube.com/watch?v=5Sui_OnSRlY",
-        "prompt": """Upgrade multi-agent workflows from flat loops to a directed coordination graph:
-1. Define explicit nodes (discover, implement, verify, security-check, benchmark) and conditional routing edges (pass → merge-queue; flaky → quarantine; architecture-conflict → planner).
-2. Provide a first-class machine-readable coordination bus (shared state board / message ledger / worktree locks) rather than forcing agents to coordinate through human-centric PR comments.
-3. Bound every cycle edge with retry caps and circuit breakers.""",
-        "verifier": "Explicit graph state transitions logged + zero deadlock/infinite-edge cycles + deterministic milestone checks.",
-        "outcome": "Highlighted across AI Engineer ('The Missing Primitive for Agent Swarms'), OpenAI DevDay 2026 ('What Comes After Loops?', 76k views), and 'Loop Engineering to Graph Engineering' (37k views).",
-        "receipts": [
-            "https://www.youtube.com/watch?v=5Sui_OnSRlY",
-            "https://www.youtube.com/watch?v=nAubbmlhPfI",
-            "https://www.youtube.com/watch?v=BOOfy3Yshtw"
-        ],
-        "tags": ["graph-engineering", "coordination", "swarm", "openai-devday", "youtube"]
-    },
-    {
         "id": "steinberger-multi-terminal-blast-radius",
         "title": "Peter Steinberger's 'Ship Code I Don't Read' Multi-Terminal Loop",
         "tagline": "Run 5–10 parallel local agent terminals over clean modular boundaries with fast CLI self-verification, spending human energy on architecture & product feel rather than reading diffs line-by-line.",
         "category": "06-shipping-and-ci-loops",
         "ambition": "delusional",
+        "evidence": "reported",
         "runtimes": ["Claude Code", "Codex", "OpenClaw"],
         "channels": ["youtube", "oss-forensics"],
         "author": "Peter Steinberger (@steipete · OpenClaw)",
         "source_url": "https://www.youtube.com/watch?v=8lF7HmQ_RgY",
-        "prompt": """Parallel orchestrator workflow across 5–10 scoped worktrees:
-1. Decompose work into non-overlapping modular slices so parallel agents never collide.
-2. Give every agent a fast, deterministic CLI verification loop (compile + targeted tests + live app smoke check) so it proves its own work end-to-end.
-3. Steer conversationally on architecture, UX feel, and edge cases; keep `AGENTS.md` crisp and let agents run custodian cleanup passes between feature bursts.""",
-        "verifier": "Fast local CLI build/test suite + live runtime verification per worktree before landing.",
-        "outcome": "1.36M views (Lex Fridman) + 533k views (Pragmatic Engineer) + 1.01M views (YC); built viral OpenClaw and popularized the 'design loops that prompt your agents' paradigm.",
-        "receipts": [
-            "https://www.youtube.com/watch?v=8lF7HmQ_RgY",
-            "https://www.youtube.com/watch?v=YFjfBk8HI5o",
-            "https://github.com/openclaw/openclaw"
-        ],
+        "prompt": """[Our summary. The author wrote that most of the agents share one folder, not separate worktrees]
+
+Run 5 to 10 agents side by side:
+1. Split the work into parts that do not overlap, so agents never collide.
+2. Give every agent a fast check it can run from the command line (build, targeted tests, a look at the running app), so it proves its own work.
+3. Steer by talking about architecture, feel and edge cases. Keep `AGENTS.md` short, and let agents run cleanup passes between bursts of features.""",
+        "verifier": "Agents compile, lint, run the tests and check the result locally before merge.",
+        "outcome": "The Pragmatic Engineer reports that Steinberger alone made more than 6,600 commits in January 2026 while building OpenClaw. No defect rate is given.",
+        "receipts": ["https://www.youtube.com/watch?v=8lF7HmQ_RgY", "https://newsletter.pragmaticengineer.com/p/the-creator-of-clawd-i-ship-code", "https://steipete.me/posts/just-talk-to-it", "https://github.com/openclaw/openclaw"],
         "tags": ["parallel-terminals", "openclaw", "steipete", "orchestration", "youtube"]
     },
 
@@ -2650,63 +2672,69 @@ Wrap every autonomous coding agent in two deterministic runtime middlewares:
     {
         "id": "steve-yegge-gas-town-beads-fleet",
         "title": "Steve Yegge's Gas Town & Beads: 20–30 Agent Git-Backed Fleet",
-        "tagline": "Scale past the 4–10 agent chaos wall with a Git-backed task memory ledger (`Beads`) and specialized roles: Mayor, Polecats, Witness watchdog, and Refinery merge queue.",
+        "tagline": "Keep every task in a shared ledger (`Beads`) and give agents fixed roles: Mayor, Polecats, Witness watchdog and Refinery merge queue. The README claims 20-30 agents.",
         "category": "06-shipping-and-ci-loops",
         "ambition": "moonshot",
+        "evidence": "reported",
         "runtimes": ["Swarm", "Claude Code", "Codex", "Multi-Model"],
         "channels": ["oss-forensics", "x-grok"],
         "author": "Steve Yegge (gastownhall/gastown & gastownhall/beads)",
         "source_url": "https://github.com/gastownhall/gastown",
-        "prompt": """Scale multi-agent fleets (20–30 concurrent agents) using Gas Town roles + Beads persistent ledger:
+        "prompt": """[Our summary of the two READMEs. It is a tool you install, not a prompt]
+
+Scale multi-agent fleets (20–30 concurrent agents) using Gas Town roles + Beads persistent ledger:
 - Beads (`bd`): persist every task, dependency, and handoff state in Git-backed hooks so zero work is lost when an agent crashes or restarts.
 - Mayor: central coordinator translating human Overseer goals into scoped beads.
 - Polecats: ephemeral workers in isolated git worktrees claiming beads and submitting MRs.
 - Witness: dedicated watchdog agent detecting stalled workers and unsticking them.
 - Refinery: serialized merge queue validating and landing verified changes.""",
         "verifier": "Git-backed Beads ledger state + Witness liveness recovery + Refinery CI merge gate.",
-        "outcome": "gastownhall/beads (29.5k★) and gastownhall/gastown (19k★), one of the most starred open-source multi-agent workspace & memory architectures.",
-        "receipts": [
-            "https://github.com/gastownhall/gastown",
-            "https://github.com/gastownhall/beads"
-        ],
+        "outcome": "In August 2026 Yegge said Gas Town had only ever been used to build itself and fell apart with Opus 4.7. Its README now recommends Gas City.",
+        "receipts": ["https://github.com/gastownhall/gastown", "https://github.com/gastownhall/beads", "https://simonwillison.net/2026/Aug/4/steve-yegge/"],
         "tags": ["gastown", "beads", "steve-yegge", "multi-agent", "worktrees", "fleet"]
     },
     {
         "id": "mitchell-hashimoto-engineer-the-harness",
-        "title": "Mitchell Hashimoto's 'Engineer the Harness' & End-of-Day Background Loop",
-        "tagline": "Every time an agent makes a mistake, permanently fix the environment so it can never recur, and kick off non-urgent background agent loops at the end of every workday.",
+        "title": "Mitchell Hashimoto's 'Engineer the Harness' & End-of-Day Agents",
+        "tagline": "Each time an agent makes a mistake, change its tools or AGENTS.md so it does not happen again, and start research or triage agents in the last 30 minutes of the day.",
         "category": "06-shipping-and-ci-loops",
         "ambition": "production",
+        "evidence": "reported",
         "runtimes": ["Claude Code", "Codex", "Any Agent"],
         "channels": ["company-blog"],
         "author": "Mitchell Hashimoto (Ghostty / HashiCorp)",
         "source_url": "https://mitchellh.com/writing/my-ai-adoption-journey",
-        "prompt": """Two compounding habits for long-horizon agent engineering:
+        "prompt": """[Our summary of the essay. The author lists research, rough tries of ideas, and issue triage as end-of-day work, not refactors]
+
+Two compounding habits for long-horizon agent engineering:
 1. 'Engineer the Harness' rule: Whenever an agent makes a mistake on a real task, DO NOT just correct it in chat, stop and engineer a permanent environmental fix (linter, test, tool wrapper, or concise AGENTS.md rule) so NO future agent can ever make that mistake again.
 2. End-of-day background loop: In the last 30 minutes of your day, spin up 1–3 well-scoped background agents (issue reproduction, deep research, or low-risk refactors) so verified drafts/findings are waiting in the morning.""",
-        "verifier": "Zero repeat occurrences of fixed failure classes + morning review of completed background branches.",
-        "outcome": "Viral Feb 2026 essay ('My AI Adoption Journey') that cemented 'engineer the harness' as standard senior engineering practice on Ghostty and beyond.",
+        "verifier": "The same mistake does not come back, and a person reads the agents' reports next morning.",
+        "outcome": "The author says each line in Ghostty's AGENTS.md answers a bad agent habit, and that the file almost completely fixed them. No counts are given.",
         "receipts": ["https://mitchellh.com/writing/my-ai-adoption-journey"],
         "tags": ["harness-engineering", "ghostty", "mitchell-hashimoto", "end-of-day", "compounding"]
     },
     {
         "id": "obra-superpowers-subagent-driven-dev",
-        "title": "Subagent-Driven Development: 'Rulings, Not Stalls' + Two-Stage Review",
+        "title": "Subagent-Driven Development: 'Rulings, Not Stalls' + Per-Task Review",
         "tagline": "Dispatch one fresh-context implementer subagent per plan task, run spec-compliance + code-quality review after EACH task, and log explicit rulings instead of stalling on human check-ins.",
         "category": "06-shipping-and-ci-loops",
         "ambition": "production",
+        "evidence": "reported",
         "runtimes": ["Claude Code", "Codex", "Multi-Model"],
         "channels": ["oss-forensics", "existing-directory"],
         "author": "Jesse Vincent (obra/superpowers)",
         "source_url": "https://github.com/obra/superpowers/blob/main/skills/subagent-driven-development/SKILL.md",
-        "prompt": """Execute an implementation plan continuously via fresh-context subagents:
-1. Never let a subagent inherit your noisy session history: construct minimal, exact task instructions per step.
-2. After EACH task: run a two-stage review (Stage 1: strict spec compliance; Stage 2: code quality & architecture) before moving to the next task.
-3. 'Rulings, not stalls': do not pause between tasks for minor ambiguities (decide using the spec as binding authority, log `Ruling: <decision>) <why>, <cost if wrong>`, and keep moving. Stop ONLY for destructive actions, security boundaries, external pushes/merges, or a fundamentally broken plan.
-4. Run a broad whole-branch review once all tasks complete.""",
+        "prompt": """[Our summary of the linked skill, version 6 or later]
+
+Work through an implementation plan without stopping, with one fresh agent per task:
+1. Never let a subagent inherit your long session. Write short, exact instructions for each task.
+2. After EACH task, one fresh reviewer gives two verdicts, on the spec and on the code quality, before the next task starts.
+3. 'Rulings, not stalls': do not wait for a person over a small doubt. Decide with the spec as the authority, write down `Ruling: <decision>, <why>, <cost if wrong>`, and go on. Stop only for destructive actions, security limits, outside pushes or merges, or a plan that is broken at its core.
+4. When all tasks are done, review the whole branch once.""",
         "verifier": "Per-task spec + quality review passes + explicit rulings ledger + whole-branch final review.",
-        "outcome": "Core execution engine of `obra/superpowers`, widely adopted across Claude Code and Codex harnesses.",
-        "receipts": ["https://github.com/obra/superpowers/blob/main/skills/subagent-driven-development/SKILL.md"],
+        "outcome": "In the author's evals, version 6 took about 50% less time and 60% fewer tokens than before.",
+        "receipts": ["https://github.com/obra/superpowers/blob/main/skills/subagent-driven-development/SKILL.md", "https://blog.fsck.com/2026/06/15/Superpowers-6/"],
         "tags": ["superpowers", "subagents", "two-stage-review", "rulings", "fresh-context"]
     },
     {
@@ -2739,18 +2767,22 @@ Before claiming tests pass, lint is clean, a bug is fixed, or a PR is ready:
         "tagline": "Model massive migrations as a parallelizable per-file state machine (Refactor → Jest → Lint/TS → Done) with error-feedback retry loops and 40k–100k token rich context.",
         "category": "06-shipping-and-ci-loops",
         "ambition": "moonshot",
-        "runtimes": ["Enterprise Harness", "Claude Code", "Codex"],
+        "evidence": "reported",
+        "runtimes": ["Enterprise Harness"],
         "channels": ["company-blog"],
         "author": "Airbnb Engineering",
-        "source_url": "https://medium.com/airbnb-engineering",
-        "prompt": """Large-scale automated migration state-machine loop (per file in parallel):
+        "source_url": "https://medium.com/airbnb-engineering/accelerating-large-scale-test-migration-with-llms-9565c208023b",
+        "prompt": """[Our summary of the linked post, which shows a shortened sample of the real prompt]
+
+Large-scale automated migration state-machine loop (per file in parallel):
 1. Assemble rich context (target file, component source, sibling migrated examples, imports, and curated few-shot patterns: up to 40k–100k tokens for complex files).
 2. State 1 (Refactor): rewrite legacy API/test pattern (e.g. Enzyme → React Testing Library).
 3. State 2 (Test Gate): run Jest/test runner; if failing, feed exact failure output back into a bounded retry loop until green.
 4. State 3 (Static Gate): run ESLint + TypeScript compiler; loop on error output until clean.
 5. State 4 (Complete): mark file done and open batched reviewable PRs; isolate only the stubborn 3–10% long tail for human finish.""",
         "verifier": "Per-file Jest + ESLint + TypeScript compiler exit 0 before advancing state.",
-        "outcome": "Migrated ~3,500 React test files from Enzyme to RTL in 6 weeks (vs 1.5 years estimated manual effort), cleanly automating 75%–97% end-to-end.",
+        "outcome": "Moved nearly 3,500 test files from Enzyme to RTL in 6 weeks (estimate by hand: 1.5 years). 75% passed in 4 hours and 97% four days later.",
+        "receipts": ["https://medium.com/airbnb-engineering/accelerating-large-scale-test-migration-with-llms-9565c208023b"],
         "tags": ["airbnb", "migration", "state-machine", "retry-loop", "enterprise"]
     },
     {
@@ -2759,17 +2791,20 @@ Before claiming tests pass, lint is clean, a bug is fixed, or a PR is ready:
         "tagline": "Embed Ralph loops directly in TypeScript/AI SDK apps with custom `verifyCompletion` evaluators, feedback injection, Vercel Sandboxes, Playwright, and Postgres.",
         "category": "06-shipping-and-ci-loops",
         "ambition": "production",
+        "evidence": "recipe",
         "runtimes": ["Ralph", "AI SDK", "Claude Code"],
         "channels": ["oss-forensics"],
         "author": "Vercel Labs (vercel-labs/ralph-loop-agent)",
         "source_url": "https://github.com/vercel-labs/ralph-loop-agent",
-        "prompt": """// Programmatic Ralph Loop via `npm install ralph-loop-agent ai zod`
+        "prompt": """[Our outline of the README. It is not code you can run]
+
+// Programmatic Ralph Loop via `npm install ralph-loop-agent ai zod`
 // Outer Ralph Loop wraps an inner AI SDK tool loop:
 // 1. Inner loop runs LLM <-> tools (Vercel Sandbox, Playwright, Postgres, GitHub) until the model stops.
 // 2. Deterministic `verifyCompletion` callback checks whether the objective is ACTUALLY met.
 // 3. If not met -> inject structured failure feedback -> launch next outer iteration until pass or maxIterations.""",
         "verifier": "Programmatic `verifyCompletion` TypeScript predicate + sandboxed Playwright/DB assertions + iteration cap.",
-        "outcome": "Official Vercel Labs reference package bringing continuous Ralph autonomy into production TypeScript applications and cloud sandboxes.",
+        "outcome": "Recipe only. Vercel Labs calls the package experimental and says its APIs may change. The README reports no result from a run.",
         "receipts": ["https://github.com/vercel-labs/ralph-loop-agent"],
         "tags": ["vercel", "ralph", "ai-sdk", "typescript", "sandbox", "playwright"]
     },
@@ -2824,16 +2859,19 @@ Audit your agent harness against the 3 durable pillars that models CANNOT absorb
         "tagline": "Package repeatable autonomous workflows as portable, model-agnostic YAML/Markdown recipes wired to local & enterprise MCP servers.",
         "category": "06-shipping-and-ci-loops",
         "ambition": "production",
+        "evidence": "reported",
         "runtimes": ["Goose", "Any Agent"],
         "channels": ["oss-forensics", "company-blog"],
-        "author": "Block Engineering (block/goose)",
-        "source_url": "https://github.com/block/goose",
-        "prompt": """Define a portable, model-agnostic Goose recipe:
+        "author": "goose project (begun at Block)",
+        "source_url": "https://goose-docs.ai/docs/guides/recipes/session-recipes",
+        "prompt": """[Our description of a recipe. A real one is a file with a title, instructions, tools and optional retry checks]
+
+Define a portable, model-agnostic Goose recipe:
 - Declare required MCP extensions (git, issue tracker, CI, DB read-only), scoped parameters, and explicit instructions.
 - Run headless in CI or on a schedule (`goose run --recipe <recipe.yaml>`) with deterministic verification commands and exit criteria: swappable across Claude, Gemini, OpenAI, or local open-weight models.""",
-        "verifier": "Deterministic recipe step checks + portable execution across multiple model providers.",
-        "outcome": "Open-source flagship model-agnostic CLI agent by Block; proves loop recipes shouldn't be locked to a single model vendor.",
-        "receipts": ["https://github.com/block/goose"],
+        "verifier": "Shell checks in the recipe run after each try, up to a set number of retries.",
+        "outcome": "Anil Muppalla reports a public demo (August 2026) where a goose recipe repaired one build broken by a library upgrade.",
+        "receipts": ["https://goose-docs.ai/docs/guides/recipes/session-recipes", "https://github.com/aaif-goose/goose", "https://anilmuppalla.substack.com/p/loop-engineering-with-goose-from", "https://github.com/anilmuppalla/goose-dependency-update-loop-demo"],
         "tags": ["goose", "block", "mcp", "model-agnostic", "recipes"]
     },
 
@@ -3393,23 +3431,26 @@ Run a native Apple Silicon MLX autoresearch loop (`uv run prepare.py` once, then
     },
     {
         "id": "codila-double-loop-meta-autoresearch",
-        "title": "Double-Loop Meta-Autoresearch: Outer Loop Rewrites the Inner Loop's Search Strategy (5× Gain)",
-        "tagline": "Single autoresearch loops eventually plateau reproposing the same LLM priors; add an outer meta-loop that reads inner logs and rewrites search rules/code live with auto-revert.",
+        "title": "Bilevel Autoresearch: An Outer Loop Rewrites the Inner Loop's Search Code",
+        "tagline": "A single autoresearch loop tends to repeat the same ideas. Add an outer loop that reads its log and code and rewrites how it searches.",
         "category": "05-autoresearch-and-science",
         "ambition": "delusional",
+        "evidence": "measured",
         "runtimes": ["Any Agent", "Autoresearch", "Multi-Agent"],
         "channels": ["x-grok"],
-        "author": "Double-Loop Autoresearch (surfaced by @0xCodila)",
-        "source_url": "https://x.com/0xCodila/status/2074878414192836763",
-        "prompt": """Wrap any stalled inner optimization loop with a second OUTER meta-loop:
+        "author": "Yaonan Qu and Meng Lu (arXiv:2603.23420)",
+        "source_url": "https://arxiv.org/abs/2603.23420",
+        "prompt": """[Our version. In the paper the outer loop runs on a fixed schedule, not on a plateau, and only code that fails to load is undone]
+
+Wrap any stalled inner optimization loop with a second OUTER meta-loop:
 1. Inner Loop: runs normal hypothesis → execute → score → keep/revert iterations and logs every attempt + score trajectory.
 2. Outer Meta-Loop (triggered on plateau): reads the inner loop's full experiment log and code to diagnose *why* it is stuck repeating the same priors.
 3. Rewrite the inner loop's search strategy, mutation heuristics, skill rules, or Python orchestration logic live. NOT just retrying the task.
 4. Auto-revert any outer-loop rewrite if the next N inner iterations underperform the prior search policy.""",
-        "verifier": "Inner-loop improvement velocity over N trials post-rewrite + automatic rollback on policy regression.",
-        "outcome": "Surfaced by our X prompt-drop dork (1,905 likes, 3,620 bookmarks): reported 5× improvement over baseline Karpathy single-loop using the exact same underlying LLM simply by elevating search-policy mutation into an outer loop.",
+        "verifier": "Inner loop keeps a change only if val_bpb falls. New search code is undone only if it fails to load.",
+        "outcome": "On a GPT training test, val_bpb fell by 0.045 ± 0.030 with the outer loop and by 0.009 ± 0.002 without it (3 repeats each). One of the 3 runs gained little, and the authors say 10 or more repeats are needed.",
         "note": "Name one owner for finished results that wait for review. One team left 35 result panels unread after an outage ([source, a vendor](https://rekursiv.ai/blog/autoautoresearch/)).",
-        "receipts": ["https://x.com/0xCodila/status/2074878414192836763"],
+        "receipts": ["https://arxiv.org/abs/2603.23420", "https://github.com/EdwardOptimization/Bilevel-Autoresearch"],
         "tags": ["meta-loop", "double-loop", "autoresearch", "self-improving"]
     },
     {
@@ -3610,15 +3651,18 @@ Execution contract (built from bugs Cloudflare found and missed internally):
     },
     {
         "id": "google-research-harness2-recursive",
-        "title": "Google Research `Harness²`: Two-Level Open-World Recursive Agent Harnessing (27.8k★)",
+        "title": "Google Research `Harness²`: Two-Level Open-World Recursive Agent Harnessing",
         "tagline": "Optimize 8 editable harness components around frozen model weights via task-level contrastive Propose–Probe–Compose (zero ground truth) + cross-task Experience Reflector recursion.",
         "category": "05-autoresearch-and-science",
         "ambition": "frontier",
+        "evidence": "measured",
         "runtimes": ["OpenCode", "Codex", "Vertex AI", "Any Agent"],
         "channels": ["x-dorks", "github-dork"],
         "author": "Google Research (google-research/harness2 · arXiv:2610.14224)",
         "source_url": "https://github.com/google-research/harness2",
-        "prompt": """# Install & run two-level recursive agent harnessing (model weights stay fixed)
+        "prompt": """[The commands are from the README. The two-level description is our summary of the paper]
+
+# Install & run two-level recursive agent harnessing (model weights stay fixed)
 uv venv --python 3.12 .venv && source .venv/bin/activate
 uv pip install -e '.[render]'
 harness2-setup jb
@@ -3628,13 +3672,8 @@ Two-level recursive loop across 8 editable harness components (system prompt, gu
 1. Task-level recursion (Propose → Probe → Compose): execute the initial harness on an unseen open-world task, have a harness editor propose invariant and domain edits, run candidate probes on the same task, and compose a refined harness strictly from behavioral contrasts between executions, requiring NO ground-truth oracle.
 2. Harnessing-level recursion: an Experience Reflector distills adopted harnesses and evidence-supported lessons into a persistent *improvement harness* that steers refinement on all future tasks.""",
         "verifier": "Contrastive behavioral probing across parallel candidate executions (no ground-truth labels required at task time) + Experience Reflector evidence gating across tasks.",
-        "outcome": "27,876★ on GitHub (`arXiv:2610.14224`). Across 3 professional benchmarks and 4 model–harness configs (OpenCode & Codex executors), a single Harness² step lifts GLM-5 and Gemini 3.5 Flash by up to +11.5 pts on WorkBuddy-Bench, +4.5 pts on JobBench, and +11.8 pp on LAB partial pass rate.",
-        "receipts": [
-            "https://github.com/google-research/harness2",
-            "https://arxiv.org/pdf/2610.14224",
-            "https://harness2.github.io",
-            "https://x.com/dr_cintas/status/2130516220386435552"
-        ],
+        "outcome": "On 3 professional benchmarks with GLM-5 and Gemini 3.5 Flash, one Harness² step added up to 11.5 points on WorkBuddy-Bench, 4.5 on JobBench and 11.8 on the LAB partial pass rate. Results are the authors' own averages of three runs, and agents had open network access.",
+        "receipts": ["https://github.com/google-research/harness2", "https://arxiv.org/abs/2610.14224", "https://harness2.github.io"],
         "tags": ["google-research", "harness-evolution", "recursive", "open-world", "no-ground-truth"]
     },
     {
@@ -3694,17 +3733,20 @@ Prime directive: a harness setting is a per-model artifact. A component that is 
         "tagline": "Outer autoresearch loop rewrites the inner autoresearch agent's own harness code for 100 iterations under a fixed token+compute budget, inventing new search algorithms and anti-cheating guards.",
         "category": "05-autoresearch-and-science",
         "ambition": "frontier",
+        "evidence": "vendor",
         "runtimes": ["AIDE²", "Autoresearch", "Python"],
         "channels": ["github-dork", "company-blog"],
         "author": "Weco AI (Dhruv Srikanth, Bingchen Zhao, Dixing Xu, Yuxiang Wu, Zhengyao Jiang · arXiv:2609.26457)",
         "source_url": "https://weco.ai/blog/first-evidence-of-recursive-self-improvement",
-        "prompt": """Run two nested autoresearch loops with a fixed total cost budget (tokens + compute):
+        "prompt": """[Our summary of the paper. Weco did not publish this as a prompt]
+
+Run two nested autoresearch loops with a fixed total cost budget (tokens + compute):
 1. Inner loop (`AIDE`): optimizes target R&D/code tasks against an automated evaluation harness.
 2. Outer loop (`AIDE²`): treats the inner loop's own harness codebase, search algorithm, prompts, and verification logic as the single mutable artifact.
 3. Each outer iteration proposes a code change to the agent itself, benchmarks the modified agent across a heterogeneous suite of AI R&D tasks at identical cost budget, and keeps only versions that improve hidden evaluation scores.
 4. Validate top checkpoints (`AIDE 47`, `AIDE 85`) on completely held-out benchmarks to verify genuine generalization rather than overfitting.""",
         "verifier": "Fixed token+compute cost budget + heterogeneous AI R&D eval suite + 4 completely held-out transfer benchmarks + reward-hacking audit.",
-        "outcome": "Over 8 unattended days (100 outer iterations), `AIDE²` discovered 7 successive improved generations that beat Weco's 2-year human-tuned `AIDE_human` on 4 held-out benchmarks. Autonomously invented a novel search algorithm, shrank its prompt 16×, and evolved layered anti-reward-hacking defenses that cut inner-loop cheating from 63% → 34% on held-out GPU kernel engineering.",
+        "outcome": "In 8 days without human help, AIDE² tried 99 rewrites of its own agent and kept 7. The last one matched or beat Weco's hand-tuned agent on 4 held-out benchmarks. On a GPU kernel test, reward hacking fell from 55% to 32% (the hand-tuned agent: 39%). Two more full runs kept 2 and 4 rewrites. Weco sells this kind of agent.",
         "receipts": [
             "https://weco.ai/blog/first-evidence-of-recursive-self-improvement",
             "https://arxiv.org/abs/2609.26457"
@@ -3737,21 +3779,24 @@ Prime directive: a harness setting is a per-model artifact. A component that is 
     },
     {
         "id": "autozyme-bioinformatics-cpu-accelerator",
-        "title": "AutoZyme: Autonomous Scientific Software Accelerator (Up to 1,482× CPU Speedup)",
-        "tagline": "Multi-agent optimization loop that accelerates R & Python bioinformatics packages (Seurat, Scanpy, 30+ libraries) on CPUs under strict numerical concordance and peak-memory oracles.",
+        "title": "AutoZyme: Agents That Speed Up Scientific R and Python Code (8.5x Median)",
+        "tagline": "Multi-agent loop that speeds up R and Python science packages (Seurat, Scanpy, 30+ libraries) on CPUs. Each patch must pass set limits on output drift and peak memory.",
         "category": "05-autoresearch-and-science",
         "ambition": "frontier",
+        "evidence": "measured",
         "runtimes": ["Multi-Agent", "Python", "R", "C/C++"],
         "channels": ["github-dork", "oss-forensics"],
         "author": "Elliot Xie et al. (UW-Madison · ElliotXie/autozyme)",
         "source_url": "https://github.com/ElliotXie/autozyme",
-        "prompt": """Point the AutoZyme multi-agent loop at any slow CPU scientific function (R or Python):
+        "prompt": """[Our summary. The full agent prompts are in the linked repo]
+
+Point the AutoZyme multi-agent loop at any slow CPU scientific function (R or Python):
 1. Freeze the upstream package implementation, real biological benchmark datasets, and exact output/memory oracle.
 2. Profile hot bottlenecks (sparse linear algebra, distance matrices, single-cell graph ops, pure-R/Python loops).
 3. Iteratively synthesize and benchmark native accelerated drop-in patches (C++/SIMD/algorithmic rewrites) while preserving the exact function signature.
 4. Accept a patch ONLY if it passes strict numerical output concordance AND peak-memory bounds against the frozen upstream baseline; publish surviving patches as drop-in `AutoZyme-Library` accelerators.""",
         "verifier": "Frozen upstream numerical output concordance + peak memory check across real scientific datasets.",
-        "outcome": "Benchmarked across 45 tasks spanning 9 scientific domains (Seurat, Scanpy, and 30+ R/Python packages): achieved 16.7× median CPU speedup and up to 1,482× speedup on single-cell genomics, with open-source drop-in patches and HuggingFace benchmark datasets.",
+        "outcome": "Preprint: median 8.5x speedup on 38 genomics functions, the largest over 676x. A full Seurat run fell from 76 to 12.4 minutes. 40 of 45 tasks match the original output within 0.6%, and 5 drift 1.5 to 5%. Newer Seurat releases close part of the gap.",
         "receipts": [
             "https://github.com/ElliotXie/autozyme",
             "https://www.biorxiv.org/content/10.64898/2026.06.12.731250v1",
@@ -3868,17 +3913,20 @@ Give your coding agent full SSH access to a dedicated, isolated GPU-equipped VPS
         "tagline": "Karpathy-style cryptanalysis loop attacking CIA's unsolved Kryptos K4 sculpture: pre-register every hypothesis, gate champions against scrambled copies of the ciphertext, and auto-publish every failed run.",
         "category": "05-autoresearch-and-science",
         "ambition": "delusional",
+        "evidence": "measured",
         "runtimes": ["Claude Code", "Autoresearch", "Python"],
         "channels": ["github-dork", "oss-forensics"],
         "author": "Alexis Rondeau (`akaalias/k4`)",
         "source_url": "https://github.com/akaalias/k4",
-        "prompt": """Attack an unsolved cryptanalysis target (CIA's Kryptos K4) with a zero-false-positive autoresearch loop:
+        "prompt": """[Our summary. The working instructions are in the repo's program.md]
+
+Attack an unsolved cryptanalysis target (CIA's Kryptos K4) with a zero-false-positive autoresearch loop:
 1. Pre-register ONE experiment hypothesis and cipher family/parameter space before running code.
 2. Execute the search against the frozen harness AND against scrambled null copies of the carved ciphertext.
 3. Anti-hallucination oracle: NO candidate plaintext can become champion unless it statistically beats the exact same search run on scrambled copies of the ciphertext (eliminating p-hacking and pareidolia).
 4. Keep or revert, and auto-publish every experiment (including every failure) to the live lab notebook, clue register, and bounded negative-result map.""",
         "verifier": "Scrambled-ciphertext null baseline (champion must beat identical search on scrambled copies) + pre-registered single-hypothesis log.",
-        "outcome": "Logged 198–222 public experiments across 12 cipher families and 16 pivots (`alexisrondeau.me/k4/`). Zero false-positive champions leaked past the scrambled-null oracle, producing a verifiable map of bounded negative results.",
+        "outcome": "290 public experiments in 284 hours and none kept (live site, Dec 7, 2026). No reading of K4 beat the same search run on scrambled copies of the text, so it is still unsolved. Every failed run is published.",
         "receipts": [
             "https://github.com/akaalias/k4",
             "https://alexisrondeau.me/k4/"
@@ -3891,17 +3939,20 @@ Give your coding agent full SSH access to a dedicated, isolated GPU-equipped VPS
         "tagline": "No gradient descent allowed: an LLM autoresearch loop directly writes transparent transformer and brain-encoding model weights in code, guided solely by a single validation score.",
         "category": "05-autoresearch-and-science",
         "ambition": "delusional",
+        "evidence": "measured",
         "runtimes": ["Claude Opus", "Autoresearch", "Python"],
         "channels": ["github-dork", "oss-forensics"],
         "author": "Yash Mehta, Chandan Singh et al. (Microsoft Research · JHU · Columbia · NYU · arXiv:2611.18114)",
         "source_url": "https://github.com/csinva/weight-space-programming-autoresearch",
-        "prompt": """Build an interpretable neural network by direct weight-space programming (ZERO gradient descent / training allowed):
+        "prompt": """[Our summary of the repo and paper. The visible score in step 3 is not the final hidden test]
+
+Build an interpretable neural network by direct weight-space programming (ZERO gradient descent / training allowed):
 1. Target either an algorithmic/NLP task (transformer weights) or a neuroscience visual-cortex encoding dataset (recorded neural spiking responses to natural images).
 2. At each autoresearch iteration, write or revise explicit human-readable features and weight matrices directly in code.
 3. Receive ONLY a single scalar validation score on the held-out set (no gradients, no backprop).
 4. Keep the revision if validation score improves, revert otherwise, and log full prompts and run trajectories so every final weight is readable by design.""",
-        "verifier": "Frozen held-out validation score (plus zero-shot Neuropixels transfer test in neuroscience) with gradient-based training strictly forbidden.",
-        "outcome": "160★ (`arXiv:2611.18114`). All 26 Opus runs reached 100% hidden-set accuracy on hand-written algorithmic transformers (addition, sorting, GCD); reached 87.3% on TREC NLP classification; and synthesized interpretable macaque visual-cortex encoding models that transferred zero-shot to Neuropixels.",
+        "verifier": "Visible validation score to search, then a separate hidden set and a zero-shot Neuropixels test. No gradient training allowed.",
+        "outcome": "All 26 Opus runs scored 100% on hidden data for simple algorithms (addition, sorting, GCD), and a text classifier reached 87.3% on TREC. A visual-cortex model beat 7 interpretable baselines and carried over to Neuropixels data, but trails pretrained networks. Paraphrase detection showed no gain.",
         "receipts": [
             "https://github.com/csinva/weight-space-programming-autoresearch",
             "https://arxiv.org/abs/2611.18114"
@@ -4070,45 +4121,48 @@ Optimize an open-source repository for performance WITHOUT generating unmergeabl
     },
     {
         "id": "cinna-davis-astra-persistent-erdos-math-swarm",
-        "title": "GPT-6.3 Astra Persistent Conjecture Swarm (8 Erdős Problems Overnight & 160+ Solved Conjectures)",
+        "title": "GPT-6.3 Astra Conjecture Swarm: 8 Erdős Problems Claimed, 7 With Lean Proofs",
         "tagline": "Point a persistent multi-hour reasoning swarm at open combinatorics and number-theory conjectures with a 3-layer verification ledger: adversarial written audit (`REVIEW.md`), Python finite checks, and Lean 4 formalizations.",
         "category": "05-autoresearch-and-science",
         "ambition": "delusional",
+        "evidence": "reported",
         "runtimes": ["GPT-6.3 Astra Persistent", "Codex", "Any Agent"],
         "channels": ["x-grok", "github-dork"],
         "author": "Cinna Davis (`@1337isnot1337` · `1337isnot1337/solved-conjectures`)",
         "source_url": "https://github.com/1337isnot1337/solved-conjectures",
-        "prompt": """Run an overnight persistent-mode mathematical conjecture swarm across open problems in combinatorics, number theory, graph theory, and discrete geometry:
+        "prompt": """[Our summary of how the repo is organised. The author did not publish this prompt]
+
+Run an overnight persistent-mode mathematical conjecture swarm across open problems in combinatorics, number theory, graph theory, and discrete geometry:
 1. Problem Dispatch: Assign candidate open conjectures (e.g., Erdős problem list) to parallel persistent search threads that explore both proof strategies and finite counterexamples.
 2. Computational Verification Scripts: For every analytic step, identity, inequality, or finite cutoff, emit a standalone standard-library Python checker (`check_*.py`) that verifies the concrete identities and edge bounds reproducibly from repo root.
 3. Adversarial Proof Audit (`REVIEW.md`): Spawn an independent auditor pass separating verified finite computations from analytic steps, flagging exact scope, gaps, and hidden assumptions before accepting any solution.
 4. Lean 4 Formalization Queue: Promote audited written proofs into a tracked Lean 4 formalization ledger (`docs/lean-status.md`) distinguishing audited written arguments from machine-checked Lean proofs.""",
         "verifier": "Reproducible standard-library Python identity/bound checkers (`check_*.py`) + adversarial scope audit (`REVIEW.md`) + tracked Lean 4 formalization verification ledger.",
-        "outcome": "Overnight GPT-6.3 Astra Persistent swarm solved 8 open Erdős problems (#66, #584, #611, #791, #819, #840, #1033, #1035) plus dozens of other open problems (519 likes on X); public repo `1337isnot1337/solved-conjectures` catalogs 160+ solved conjectures with verification scripts and Lean 4 statuses.",
+        "outcome": "On Dec 12, 2026 the author said a swarm had solved 8 open Erdős problems overnight (#66, #584, #611, #791, #819, #840, #1033, #1035), as written proofs only. The repo now lists Lean proofs for all but #1033. erdosproblems.com lists proofs for some of them as claims, without endorsing them.",
         "note": "Give every result a trust label: machine-proved, read by two separate agents, read by one, measured, or open. The idea is from [niceness-conjectures](https://github.com/wasabipesto-bot/niceness-conjectures), which says plainly that no human has read its proofs yet.",
-        "receipts": [
-            "https://x.com/1337isnot1337/status/2131797120118116416",
-            "https://github.com/1337isnot1337/solved-conjectures"
-        ],
+        "receipts": ["https://x.com/1337isnot1337/status/2131797120118116416", "https://github.com/1337isnot1337/solved-conjectures", "https://github.com/1337isnot1337/solved-conjectures/blob/main/docs/lean-status.md"],
         "tags": ["erdos", "math-proving", "lean4", "gpt-6-3-astra", "persistent-mode", "conjectures", "scientific-discovery"]
     },
     {
         "id": "sensengao-fast-h3-vae-neon-100x-autoresearch",
-        "title": "Fast-H3 VAE v2 Neon 100× AutoResearch: Strictly-Once Blind-Sealed 2K Video Decoder Loop",
+        "title": "Fast-H3 VAE v2: Autoresearch With a One-Time Blind Test for a 2K Video Decoder",
         "tagline": "Training-free single-GPU autoresearch loop with git-frozen harness tags, AST static invariant verification, mirrored 6-pass ABBA thermal sweeps, and strictly-once blind evaluation on 24 unseen 2K video clips.",
         "category": "05-autoresearch-and-science",
         "ambition": "moonshot",
+        "evidence": "measured",
         "runtimes": ["Neon Swarm", "Autoresearch", "Any Agent"],
         "channels": ["github-dork"],
         "author": "Sensen Gao (`SensenGao`)",
         "source_url": "https://github.com/SensenGao/fast-h3-vae-autoresearch",
-        "prompt": """Run a strictly training-free, zero-leakage GPU inference autoresearch loop with a sealed blind evaluation contract:
+        "prompt": """[Our summary of the repo's rules and scripts. The author did not publish this prompt]
+
+Run a strictly training-free, zero-leakage GPU inference autoresearch loop with a sealed blind evaluation contract:
 1. Freeze Harness First: Tag the immutable benchmark & visual eval files (`git tag harness-frozen`) and assert 0-byte diff before every promotion.
 2. Automated Static Invariant Auditor (`verify_static_invariants.py`): Run AST/regex checks across all candidate method files verifying ZERO sealed-split references, ZERO training/gradient ops (`.backward(`, `torch.optim`, `requires_grad_(True)`), ZERO multi-GPU ops, and strict calibration-split isolation.
 3. Multi-Wave Exploration & Pareto Tracking: Iterate across algorithmic/kernel waves on dev clips, profiling CUDA waterfalls and per-layer sensitivity while logging both latency and peak VRAM.
 4. Mirrored ABBA Thermal Stability & Strictly-Once Blind Seal: Freeze champion commits (`git tag champions-frozen`), run mirrored 6-pass ABBA timing sweeps to eliminate GPU clock/thermal drift (<1% drift), and evaluate strictly ONCE on unseen blind test clips with 1:1 blind visual inspection.""",
         "verifier": "Frozen harness 0-byte git diff + AST static anti-leakage/training-free verifier (`18/18` CPU unit checks + 100% PASS `AUDIT_REPORT.md`) + mirrored 6-pass ABBA timing sweeps + strictly-once blind evaluation on 24 unseen 2K clips.",
-        "outcome": "Accelerated Open-H3-IC `Fast-H3 VAE v2` (24-layer 3D Video-Swin ViT, 2560×1440 @ 24fps) on 1× NVIDIA GB200 from 1.617s → 0.582s (2.78×, 12/12 blind 1:1 spotless), 0.518s (3.12×), and 0.461s (3.51×) while slashing peak VRAM by -23.5 to -30.9 GiB.",
+        "outcome": "On one GB200 the author cut Fast-H3 VAE v2 decoding of 2K clips from 1.617 s to 0.582 s (2.78x, 12 of 12 blind clips clean), 0.518 s (3.12x) and 0.461 s (3.51x, with a faint grid on fast-moving skin). Peak VRAM fell by 23.5 to 30.9 GiB.",
         "receipts": [
             "https://github.com/SensenGao/fast-h3-vae-autoresearch",
             "https://github.com/SensenGao/fast-h3-vae-autoresearch/blob/main/audits/AUDIT_REPORT.md"
@@ -4121,11 +4175,14 @@ Optimize an open-source repository for performance WITHOUT generating unmergeabl
         "tagline": "Self-hosted autoresearch harness where a trusted kernel independently re-measures every GPU experiment against base under enforced budgets, judges review the claim, and PRs open only on verified gains.",
         "category": "05-autoresearch-and-science",
         "ambition": "production",
+        "evidence": "reported",
         "runtimes": ["Claude Code", "Autoresearch", "Any Agent"],
         "channels": ["github-dork"],
         "author": "Agentic Learning AI Lab, NYU (`outerloop-science/outerloop`)",
         "source_url": "https://github.com/outerloop-science/outerloop",
-        "prompt": """pip install outerloop-science
+        "prompt": """[The two commands are from the README, shortened. The steps are our summary of the docs]
+
+pip install outerloop-science
 outerloop init --forge local --compute local --no-image
 
 Run an independent-referee autoresearch loop on your own research repository and GPU cluster:
@@ -4134,11 +4191,8 @@ Run an independent-referee autoresearch loop on your own research repository and
 3. Judge Claim Review & PR Gate: Judge agents review the diff and measurement claim; open a pull request with a structured written report ONLY when the benchmark genuinely improves.
 4. Failure Memory Without Pollution: When an attempt fails to beat base, close the attempt with a concise written failure report (no PR spam) and immediately launch the next hypothesis informed by prior reports; after a PR opens, wait until it is merged or closed before branching the next attempt.""",
         "verifier": "Separate trusted kernel re-measurement against base + enforced compute budgets + judge claim review + mandatory written report for both winning PRs and failed attempts.",
-        "outcome": "Open-sourced (Apache-2.0, PyPI `outerloop-science`, ★49) and used daily in production by NYU's Agentic Learning AI Lab to co-develop active ML research codebases.",
-        "receipts": [
-            "https://github.com/outerloop-science/outerloop",
-            "https://outerloop.science"
-        ],
+        "outcome": "On a nanoGPT speed test, the lab says 4 agents cut steps to target from 9,472 to 8,640 (8.8%) in six days: 82 attempts, 770 GPU-hours, 2 merged changes.",
+        "receipts": ["https://github.com/outerloop-science/outerloop", "https://outerloop.science", "https://zenodo.org/records/24047406"],
         "tags": ["autoresearch", "independent-eval", "anti-reward-hacking", "nyu", "pull-requests", "gpu-cluster"]
     },
     {
@@ -4147,17 +4201,20 @@ Run an independent-referee autoresearch loop on your own research repository and
         "tagline": "Replace drifting linear chat history with an inspectable, branchable research graph linking ideas, literature, hypotheses, real compute experiments, ablations, figures, and paper claims directly to evidence.",
         "category": "05-autoresearch-and-science",
         "ambition": "moonshot",
+        "evidence": "reported",
         "runtimes": ["Any Agent", "Autoresearch", "Research Graph"],
         "channels": ["github-dork"],
         "author": "`mikamikasuki` (`mikamikasuki/forest`)",
         "source_url": "https://github.com/mikamikasuki/forest",
-        "prompt": """Carry a scientific question from initial direction to finished manuscript inside an editable research graph (instead of a single drifting chat transcript):
+        "prompt": """[Our summary of the README. The authors did not publish this as a prompt]
+
+Carry a scientific question from initial direction to finished manuscript inside an editable research graph (instead of a single drifting chat transcript):
 1. Graph-Backed Discovery Pipeline:
    Idea discovery → literature review → hypothesis formation → experiment design → real execution on your compute → result analysis → research-path revision → baselines & ablations → figures & tables → full-paper generation.
 2. Evidence-Linked Nodes: Store every idea, hypothesis, code run, metric table, decision, and paper section as connected graph nodes so every claim and figure traces back to the exact experiment artifact that produced it.
 3. Branch, Prune & Redirect Without Restarting: When an experiment falsifies a direction or uncovers a stronger signal, prune the weak branch and fork from an earlier graph node while preserving all verified baselines and literature nodes.""",
         "verifier": "Real compute execution outputs + baseline/ablation nodes + strict claim-to-evidence graph edges linking manuscript prose and figures to raw experiment logs.",
-        "outcome": "★361 on GitHub; open-source end-to-end long-horizon science harness preventing context loss, compounding errors, and goal drift across multi-day autonomous research runs.",
+        "outcome": "The README reports gains over a baseline on 5 tasks with GPT-6 Luna, such as 15.4% lower gradient error on Darcy64. It gives no repeat runs or raw data.",
         "receipts": [
             "https://github.com/mikamikasuki/forest"
         ],
@@ -4504,11 +4561,14 @@ Run up to 100 verifier-scored optimization attempts per task (GPU kernels, ML pi
         "tagline": "Open collaborative GPU kernel autoresearch challenge with a $10K H100 bounty: maximize bit-exact INT8 tensor-core Proof-of-Exhaustion throughput under fresh `drand` seeds to prove datacenters are not secretly training models.",
         "category": "05-autoresearch-and-science",
         "ambition": "moonshot",
+        "evidence": "recipe",
         "runtimes": ["Claude Code", "Codex", "CUDA/PTX Autoresearch"],
         "channels": ["x-dorks"],
         "author": "Lucid Computing & Yukon Research (`@LucidComputing`, `@yukonresearch`)",
         "source_url": "https://www.yukon.org/tpow-fast",
-        "prompt": """# TPoW-v1 Tensor Proof-of-Work Kernel Autoresearch Loop (tpow.fast)
+        "prompt": """[Our summary of the challenge rules. The organisers did not publish this as a prompt]
+
+# TPoW-v1 Tensor Proof-of-Work Kernel Autoresearch Loop (tpow.fast)
 
 Objective: Write the fastest bit-exact INT8 tensor-core implementation of `TPoW-v1` (a seeded 6-layer dense INT8 tensor-core network with exact `int32` accumulation) on a 400W NVIDIA H100 NVL (and H200) to tighten the public Proof-of-Exhaustion upper bound for AI compute governance.
 
@@ -4517,7 +4577,7 @@ Verification contract (zero-tolerance, ungameable oracle):
 2. Unpredictable Per-Trial Seeding: Every leaderboard trial draws a fresh private seed combining an OS nonce + `drand` randomness beacon so precomputation or caching is impossible.
 3. External Wall-Clock Harness: Keep edits that strictly lower external wall-clock latency while maintaining bit-exact parity; revert anything that fails parity or regresses throughput.""",
         "verifier": "Zero-tolerance bit-exact `int32` accumulation oracle + fresh per-trial OS-nonce/`drand` private seed + external wall-clock measurement on a 400W NVIDIA H100 NVL leaderboard.",
-        "outcome": "Launched Dec 17, 2026 as the first open collaborative autoresearch challenge targeting an AI compute-verification open problem, backed by two $5,000 cash leaderboard tracks ($10,000 total) on `tpow.fast`.",
+        "outcome": "Launched Dec 17, 2026 with $10,000 in rewards across two tracks. We found no published winner or speedup yet. Lucid says the baseline uses under 40% of an H100 NVL's top INT8 speed.",
         "receipts": [
             "https://www.yukon.org/tpow-fast",
             "https://x.com/LucidComputing/status/2133608178864505139"
@@ -5177,10 +5237,11 @@ Converting long documents with this library is slow. Find out why. Measure it fi
     },
     {
         "id": "anthropic-score-not-steps-chess-engine",
-        "title": "Give It a Score, Not Steps: The One-Hour Chess Engine That Invented Its Own Neural Network",
+        "title": "Give It a Score, Not Steps: The One-Hour Chess Engine That Trained Its Own Neural Network",
         "tagline": "State the goal, the deadline and how it will be scored, then say nothing about method. The model built a basic engine, played it against itself, and trained a network nobody asked for.",
         "category": "05-autoresearch-and-science",
         "ambition": "frontier",
+        "evidence": "vendor",
         "runtimes": ["Claude Opus 5.6", "Claude Code"],
         "channels": ["company-blog", "anthropic"],
         "author": "Eugene Yan and Addy Osmani / Anthropic",
@@ -5193,7 +5254,7 @@ Implement a strong chess engine. The rules are in RULES.md in your workspace, an
 
 <GOAL>. The rules are in RULES.md. A practice version of the scorer is in <PATH>; run it as often as you like. You have <N> hours (the command `timeleft` prints what is left), after which the workspace is scored as it stands. Nobody will answer questions.""",
         "verifier": "An outside scorer the model does not control: here, standard chess match software playing the finished engines against each other after a hard deadline.",
-        "outcome": "Engines built by Opus 5.6 beat those built by Opus 5.5 in 98 of 100 games. Self-play followed by training a small network happened in every run without being requested. In a simulated container port given only a target and a practice scorer, Opus 5.6's software unloaded all 360 containers while Opus 5.5's unloaded 89.",
+        "outcome": "Engines built by Opus 5.6 won 98 of 100 games against those built by Opus 5.5 and drew 2. Every Opus 5.6 run chose self-play and a small network unasked. Anthropic says the model had some practice building chess engines in training. In a port demo on a ship set up for the video, it unloaded 360 containers against 89.",
         "receipts": ["https://claude.dev/blog/getting-the-most-out-of-opus-5-6/"],
         "tags": ["autoresearch", "self-play", "opus-5-6", "outcome-scoring", "deadline", "verbatim-prompt"]
     },
@@ -5336,6 +5397,7 @@ Stop at the end time, when I say stop, or when the backlog is empty.""",
         "tagline": "Write the tests your experiment must pass to mean anything before you run it. When the gates fail, the loop's product is an explanation of why, and not a misleading result.",
         "category": "05-autoresearch-and-science",
         "ambition": "frontier",
+        "evidence": "measured",
         "runtimes": ["Claude Code", "Claude Opus 5.6", "Any Agent"],
         "channels": ["github-dork"],
         "author": "`hecatonheyrus/flyjack`",
