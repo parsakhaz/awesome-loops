@@ -7,7 +7,7 @@
 ## Quick Index
 
 - [Loop Hunter: OSINT & Search-Expert Strategy for Finding Great Loops](#meta-loop-hunter): Model-agnostic search-expert playbook combining X advanced dorks, screenshot-prompt vision reading, quote-tweet/reply graphs, YouTube Up-Next & comment mining, GitHub-wide code/gist dorks, and HN/Reddit/Substack Google dorks.
-- [The Crossfall Loop: Faithful Game Recreation & Sensory Oracle Engine](#crossfall-faithful-game-recreation-loop): Drop in just a game title (zero starting codebase needed), spends ≥1 hour studying YouTube gameplay footage before coding, then builds and hill-climbs a faithful spiritual recreation using physical, DSP audio, 200k-pose camera, 2,000-match AI, and WebRTC oracles.
+- [The Crossfall Loop: Faithful Game Recreation & Sensory Oracle Engine](#crossfall-faithful-game-recreation-loop): Study real gameplay footage first, then build and improve a faithful recreation against measurements: movement, audio, camera, AI matches and network play.
 - [Two-Prototype Game Fusion & Visual Hill-Climb Master Loop](#prototype-fusion-visual-hillclimb-master-loop): Fuse two rough older-model prototypes into one indie-hit-quality game from scratch, combining the Master Prompt (extract the 10% gold), $100M Finish-Line / Scrap-and-Rebuild, and a 5+ round Playwright visual review-compare-iterate loop.
 - [Your Prompts Should Feel a Little Delusional](#delusional-prompts-manifesto): Four one-line 'delusional' catalysts that unlock non-linear leaps in speed, simplicity, and correctness.
 - [The Master Prompt (Fix Any Vibecoded Project)](#master-prompt-fix-vibecoded): Read every raw prompt & transcript ever written for a project, infer the real 10% intent, and ruthlessly rebuild simplicity.
@@ -21,8 +21,8 @@
 - [Theo's Boldness Suffix & Psychosis-Check Calibration](#theo-bold-recommendations-suffix): Push models past timid incrementalism, while asking them to push back if an idea is truly unhinged.
 - [1000× Your Game: Blind-Judge Footage-Comparison Gauntlet Loop](#mattshumer-1000x-game-gauntlet-loop): Orchestrate GPT-6.3 Astra Persistent Codex sub-agents with visual playtesting, real web footage baselines, an independent blind judge, and per-subcomponent gauntlet fan-out ("make me cry happy tears").
 - [Cinematic City (`cinematic-blender-shots` Skill): 21-Agent Pure-Code 8K Photoreal Blender Loop](#cinematic-city-21-agent-8k-blender-code-loop): 'Measure, do not guess. Then look at actual pixels, not previews.' 21 Claude agents wrote 100% procedural Blender code (zero downloaded assets) to render 10 seconds of 8K Midtown Manhattan on a fanless MacBook Air.
-- [Anthropic 100+ Opus 5.6 Manhattan Swarm (`bikearoundnyc.com`): Micro-Scoped Workers + Self-Built Robot Cyclist QA Loop](#anmoltukrel-100-agent-manhattan-robot-cyclist-swarm): Scale a 3D world-building swarm past 100 agents by giving each worker one hyper-narrow job (trees only, 670 bike docks only), having agents build an autonomous 'robot cyclist' tester that rides the map to find stuck spots, and dedicating a separate 2-agent squad strictly to 'make it faster'.
-- [Alex Albert's Reference-Study & Picky-Expert Fresh-Subagent Visual Critique Prompt (Opus 5.6 3D/Game Loop)](#alexalbert-opus-3d-reference-critic-loop): Verbatim multi-hour quality prompt from Anthropic's Head of Claude Relations: study real references first, disable early quitting ('as many hours as you need'), check consecutive frames for flicker, scrap weak parts, and force a fresh picky-expert subagent critique pass after 'done'.
+- [Anthropic 100+ Opus 5.6 Manhattan Swarm (`bikearoundnyc.com`): Micro-Scoped Workers + Self-Built Robot Cyclist QA Loop](#anmoltukrel-100-agent-manhattan-robot-cyclist-swarm): Give each of 100+ agents one very small job (trees only, bike docks only), have agents build a robot cyclist that rides the map to find places to get stuck, and keep a couple of agents only on 'make it faster'.
+- [Alex Albert's Reference-Study & Picky-Expert Fresh-Subagent Visual Critique Prompt (Opus 5.6 3D/Game Loop)](#alexalbert-opus-3d-reference-critic-loop): A verbatim quality prompt from Anthropic's Head of Claude Relations: study real references first, check back-to-back frames for flicker, throw out weak parts, and have a fresh subagent critique the result after 'done'.
 - [100 Rounds, and the Original Can Win: Champion-vs-Challenger Visual Polish](#voxyz-100-round-original-can-win): Give the model permission to lose. Up to 100 committed rounds, the best version stays until something beats it, and the loop stops when it starts going in circles.
 
 ---
@@ -70,9 +70,10 @@ Full OSINT playbook & examples: meta/loop-hunter.md
 <a id="crossfall-faithful-game-recreation-loop"></a>
 ## The Crossfall Loop: Faithful Game Recreation & Sensory Oracle Engine
 
-*Drop in just a game title (zero starting codebase needed), spends ≥1 hour studying YouTube gameplay footage before coding, then builds and hill-climbs a faithful spiritual recreation using physical, DSP audio, 200k-pose camera, 2,000-match AI, and WebRTC oracles.*
+*Study real gameplay footage first, then build and improve a faithful recreation against measurements: movement, audio, camera, AI matches and network play.*
 
 - **Author / Source:** parsakhaz (reverse-engineered from 6.5h Crossfall Codex run) · [https://github.com/parsakhaz/awesome-loops/blob/main/meta/faithful-game-recreation-loop.md](https://github.com/parsakhaz/awesome-loops/blob/main/meta/faithful-game-recreation-loop.md)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `delusional` · **Runtimes:** `Codex`, `Claude Code`, `Neon Swarm`, `Any Agent` · **Discovery Channels:** `meta`, `oss-forensics`
 
 ```text
@@ -123,7 +124,7 @@ Full playbook & 6.5h forensic receipt table: meta/faithful-game-recreation-loop.
 ```
 
 - **Verifier / Stop Signal:** Physical feel oracles (foot slide m/s, 4,437-frame bit-exact movement parity, 217k-pose camera/reticle sweeps), headless DSP audio checks (< -0.8 dBTP, <0.5 dB L/R bias, directional pan delta), p95/p99 + heap + synthetic-load adaptive recovery benchmarks, 2,000-match AI & 208-spawn walk-clearance simulations, scripted real-input playthroughs, cross-engine + WebGL-loss + 230-viewport matrix, and two-browser WebRTC→relay failover duels.
-- **Observed Outcome / Receipts:** Reverse-engineered from a 6.5h unattended Codex run on Crossfall (1,856 exec calls, 226 iterations, 49 surgical commits): cut strafe foot-slide 3.08→0.55 m/s, stair camera jerk -73%/-85%, elimination floor clips 2,234→0, spectator snaps 436→0, LOD silhouette overlap 65%→97.8%, retained JS heap 35.9→8.1 MiB, thunder audio hitch 13.6→0.4 ms, Adaptive HDR uptime under load 2%→100%, bot nav stalls 70s→2s across 2,000 rounds, blocked spawns 38→0, plus 30–480 Hz frame-invariant uncapped FPS (485 FPS measured), 5 bot tiers, and a 10-stage Gun Game mode verified across WebRTC→relay failover.
+- **Observed Outcome / Receipts:** From one 6.5-hour unattended Codex run that improved an existing game (1,856 commands, 226 iterations, 49 commits). Foot slide fell from 3.08 to 0.55 m/s, floor clips after an elimination from 2,234 to 0, retained memory from 35.9 to 8.1 MiB, and blocked spawns from 38 to 0. The start-from-a-title mode and the hour of footage study were added after that run and have no published run yet. Self-reported by this repo's maintainer; the run logs are not public.
 - **Primary Links:** [receipt 1](https://github.com/parsakhaz/awesome-loops/blob/main/meta/faithful-game-recreation-loop.md) · [receipt 2](https://crossfall-spillway.parsakhaz.chatgpt.site/)
 
 ---
@@ -419,6 +420,7 @@ And before kicking off a truly unhinged rewrite, calibrate with:
 *Orchestrate GPT-6.3 Astra Persistent Codex sub-agents with visual playtesting, real web footage baselines, an independent blind judge, and per-subcomponent gauntlet fan-out ("make me cry happy tears").*
 
 - **Author / Source:** Matt Shumer (`@mattshumer_`, with `@PalmerLuckey` Carmack variant) · [https://x.com/mattshumer_/status/2132208873868292126](https://x.com/mattshumer_/status/2132208873868292126)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
 - **Ambition:** `delusional` · **Runtimes:** `Neon Swarm`, `Claude Code`, `Codex`, `GPT-6.3 Astra Persistent` · **Discovery Channels:** `x-grok`
 
 ```text
@@ -428,7 +430,7 @@ your job is to orchestrate codex (gpt-6.3 astra) agents to 1000x this game, in a
 ```
 
 - **Verifier / Stop Signal:** Visual-understanding encoder playtesting + side-by-side comparison against real web gameplay footage + independent blind judge repeating per game subcomponent until ours beats the reference.
-- **Observed Outcome / Receipts:** 1,427 likes & 2,733 bookmarks within hours on X (Dec 13, 2026); Palmer Luckey replied (1,224 likes) confirming he runs a near-identical loop seeded with the entire public body of work by John Carmack.
+- **Observed Outcome / Receipts:** A public prompt from December 2026. Palmer Luckey replied that 'my prompts are pretty similar to this', with John Carmack's public work added as reading. Neither post shows a finished game or a before and after.
 - **Primary Links:** [receipt 1](https://x.com/mattshumer_/status/2132208873868292126) · [receipt 2](https://x.com/PalmerLuckey/status/2132238789695402457)
 
 ---
@@ -460,12 +462,15 @@ your job is to orchestrate codex (gpt-6.3 astra) agents to 1000x this game, in a
 <a id="anmoltukrel-100-agent-manhattan-robot-cyclist-swarm"></a>
 ## Anthropic 100+ Opus 5.6 Manhattan Swarm (`bikearoundnyc.com`): Micro-Scoped Workers + Self-Built Robot Cyclist QA Loop
 
-*Scale a 3D world-building swarm past 100 agents by giving each worker one hyper-narrow job (trees only, 670 bike docks only), having agents build an autonomous 'robot cyclist' tester that rides the map to find stuck spots, and dedicating a separate 2-agent squad strictly to 'make it faster'.*
+*Give each of 100+ agents one very small job (trees only, bike docks only), have agents build a robot cyclist that rides the map to find places to get stuck, and keep a couple of agents only on 'make it faster'.*
 
 - **Author / Source:** Anmol Tukrel (`@anmoltukrel`, Anthropic) · [https://x.com/anmoltukrel/status/2135147978532737435](https://x.com/anmoltukrel/status/2135147978532737435)
+- **Evidence:** `vendor` (the only evidence comes from someone selling the product)
 - **Ambition:** `delusional` · **Runtimes:** `Claude Code`, `Claude Opus 5.6`, `Agent Swarm` · **Discovery Channels:** `x-dorks`
 
 ```text
+[Reconstructed from the thread; the only prompt quoted there is 'make it faster']
+
 # 100-Agent 3D World Swarm & Self-Built Autonomous Tester Pattern (from @anmoltukrel)
 
 1. Micro-Scope Every Worker Job:
@@ -480,7 +485,7 @@ your job is to orchestrate codex (gpt-6.3 astra) agents to 1000x this game, in a
 ```
 
 - **Verifier / Stop Signal:** Per-subsystem inventories (all 670 bike docks checked) + autonomous robot-cyclist traversal harness logging stuck coordinates + wall-clock time-to-ride benchmark.
-- **Observed Outcome / Receipts:** 17,087 likes, 14,477 bookmarks, and 2.1M views on X (Dec 21, 2026); 100+ Claude Opus 5.6 agents recreated an interactive, rideable 3D Manhattan in code (`bikearoundnyc.com`), auto-patched collision deadlocks discovered by their self-built robot cyclist, and cut time-to-ride from 48 seconds to under 20 seconds via a dedicated 'make it faster' sub-team.
+- **Observed Outcome / Receipts:** More than 100 Claude Opus 5.6 agents built a rideable 3D Manhattan (`bikearoundnyc.com`). Their robot cyclist found the places where riders got stuck, and a small speed team cut the wait before you can ride from 48 seconds to under 20. Posted by an Anthropic employee on the model's launch day, with no cost or run time.
 - **Primary Links:** [receipt 1](https://x.com/anmoltukrel/status/2135147978532737435) · [receipt 2](https://bikearoundnyc.com)
 
 ---
@@ -488,9 +493,10 @@ your job is to orchestrate codex (gpt-6.3 astra) agents to 1000x this game, in a
 <a id="alexalbert-opus-3d-reference-critic-loop"></a>
 ## Alex Albert's Reference-Study & Picky-Expert Fresh-Subagent Visual Critique Prompt (Opus 5.6 3D/Game Loop)
 
-*Verbatim multi-hour quality prompt from Anthropic's Head of Claude Relations: study real references first, disable early quitting ('as many hours as you need'), check consecutive frames for flicker, scrap weak parts, and force a fresh picky-expert subagent critique pass after 'done'.*
+*A verbatim quality prompt from Anthropic's Head of Claude Relations: study real references first, check back-to-back frames for flicker, throw out weak parts, and have a fresh subagent critique the result after 'done'.*
 
 - **Author / Source:** Alex Albert (`@alexalbert__`, Anthropic) · [https://x.com/alexalbert__/status/2135109365401309225](https://x.com/alexalbert__/status/2135109365401309225)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
 - **Ambition:** `delusional` · **Runtimes:** `Claude Code`, `Claude Opus 5.6`, `Codex`, `Any Agent` · **Discovery Channels:** `x-dorks`
 
 ```text
@@ -506,7 +512,7 @@ Use quick previews while you work and leave enough time for a really sharp final
 ```
 
 - **Verifier / Stop Signal:** Visual side-by-side comparison against real references + consecutive-frame flicker/motion audit + mandatory post-completion fresh picky-expert subagent critique + final disclosure of remaining weaknesses or unchecked areas.
-- **Observed Outcome / Receipts:** 1,764 likes, 3,535 bookmarks, and 202k views on X (Dec 21, 2026); published verbatim by Anthropic's Head of Claude Relations as the core snippet driving pro-grade multi-hour 3D games and video renders in Claude Opus 5.6 without premature stopping.
+- **Observed Outcome / Receipts:** Published word for word by an Anthropic employee on launch day (December 21, 2026). The author warns that these outputs take a lot of time and tokens. No comparison with and without the prompt was published.
 - **Primary Links:** [receipt 1](https://x.com/alexalbert__/status/2135109365401309225) · [receipt 2](https://x.com/alexalbert__/status/2135109377476681749)
 
 ---

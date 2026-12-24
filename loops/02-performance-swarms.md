@@ -6,7 +6,7 @@
 
 ## Quick Index
 
-- [NBR: Minimize Over-the-Wire Bytes Swarm (-50% to -77%)](#nbr-neon-byte-reduction): Unleash a swarm across transport, WebSocket framing, HTTP compression, payload diffs, and prefetching to slash wire bytes.
+- [NBR: A Swarm That Cuts the Bytes Your App Sends](#nbr-neon-byte-reduction): Unleash a swarm across transport, WebSocket framing, HTTP compression, payload diffs, and prefetching to slash wire bytes.
 - [12-Hour 'Anything Over 20ms Dies' Performance Swarm (-86% Latency)](#theo-12h-mobile-perf-loop): Force the agent to build a measurement harness first, then relentlessly hunt every operation above a hard millisecond budget.
 - [Compiler Port + 10-Hour Binary Size & Warm-Start Swarm](#theo-ts-rust-binary-speed-swarm): Port a compiler (tsc → Rust) and then unleash a swarm to shrink the binary 6× and accelerate warm starts 20×.
 - [The 5-Part 100x Performance & Re-Architecture /goal](#devin-100x-performance-goal): Combine 100x speed, 50% code deletion, edge-case hunting, and unlimited-time re-evaluation in one loop.
@@ -32,20 +32,21 @@
 - [Full-SSH GPU VPS Loop: 'Make This 50% Faster' → 4.37× Production Transcription Throughput in <3h](#arvidkahl-ssh-gpu-vps-50pct-faster): Hand Claude Code direct SSH access to a dedicated GPU-equipped VPS running your real audio transcription & diarization codebase and let it experiment end-to-end against live throughput.
 - [Ramp `harness-opt`: Browser Automation as an Offline Code Optimization Loop](#ramp-harness-opt-browser-code-optimization): Collapse 13 click/wait browser tools into one `RunCode` Playwright tool, then let offline optimization agents rewrite site playbooks under an alternating-trial RRSI statistical noise floor.
 - [Weco "Performance without Slop": Maintainer-Mergeability Oracle for Autoresearch PRs](#weco-performance-without-slop-merge-oracle): Gate autonomous performance PRs behind a calibrated dual-LLM-judge + logistic-regression merge predictor trained on 522 real OSS PR outcomes so speedups never degrade into unmergeable slop.
-- [RustLab `VFX Lab` (formerly SFX Lab): 16 Parallel Astra Persistent Agents + Headless GPU Renderer (713 3D VFX in 1h)](#rustlab-sfxlab-16-agent-offline-gpu-vfx-swarm): Pre-compile one headless Rust + wgpu offline renderer so 16 parallel agents can author, multi-angle capture, visually inspect, and iterate on 5 KB procedural WGSL 3D effects with zero build-lock contention.
-- [Sebastian McKenzie `sebmck/react`: Autonomous Single-Fiber React Rewrite with Differential Random-App Fuzzing & Serialized Timing Queue](#sebmck-react-one-update-path-fuzz-loop): Give Claude Opus 5.6 a living `BRANCH.md` control plane, a deterministic random-app & streaming-hydration differential fuzzer against upstream React, a machine-wide benchmark lock queue across parallel worktrees, and a self-calibration noise floor, then say 'make it faster'.
-- [TensorFold `Myelin Hive`: Idle-GPU Kernel Autoresearch & Ed25519-Signed Bit-Exact P2P Kernel Genomes](#tensorfold-myelin-hive-p2p-kernel-genomes): While your local GPU sits idle, synthesize faster Metal/CUDA kernels bounded by a thermal budget, reject any candidate with even 1 bit of output drift, package winners as Ed25519-signed Kernel Genomes, and sync/re-verify them across a peer-to-peer Hive.
+- [RustLab `VFX Lab` (formerly SFX Lab): 16 Parallel Agents and One Prebuilt Renderer (713 Effects in an Hour)](#rustlab-sfxlab-16-agent-offline-gpu-vfx-swarm): Build one offline renderer first, so 16 agents can write, render, look at and fix 3D effects at the same time without waiting for each other's builds.
+- [Sebastian McKenzie `sebmck/react`: A React Rewrite Checked by Random Apps Against React Today](#sebmck-react-one-update-path-fuzz-loop): Let Claude rewrite a core library, and check every change by running random apps on the old and the new version and comparing each step. One living `BRANCH.md` holds the status, the known gaps and the dead ends.
+- [TensorFold `Myelin Hive`: Kernel Search While Your Mac Is Idle, Shared as Signed Kernel Genomes](#tensorfold-myelin-hive-p2p-kernel-genomes): While your Mac's GPU sits idle, search for faster Metal kernels within a heat budget, reject any candidate whose output differs by one bit on the test inputs, then sign the winners so other machines can check them again.
 - [The Identical-Output Speed Audit: A Performance Hunt That Exposed a Bug in About 90% of the Training Games](#big2-identical-output-speed-audit): Sort every speedup into identical, equivalent, or changes-the-experiment. Demanding identical output turns a performance pass into a correctness oracle.
 - [Measure First, Fix the Biggest Cause, Keep Only Clear Wins: Python-Markdown 3.96s to 0.03s](#anthropic-python-markdown-measure-first-speedup): Five plain sentences that found the same hidden quadratic slowdown in five runs out of five, each in 4 to 11 minutes at medium effort.
 
 ---
 
 <a id="nbr-neon-byte-reduction"></a>
-## NBR: Minimize Over-the-Wire Bytes Swarm (-50% to -77%)
+## NBR: A Swarm That Cuts the Bytes Your App Sends
 
 *Unleash a swarm across transport, WebSocket framing, HTTP compression, payload diffs, and prefetching to slash wire bytes.*
 
 - **Author / Source:** @PatrickToulme (DeepMind) · @theo · [https://x.com/PatrickToulme/status/2127833137883312497](https://x.com/PatrickToulme/status/2127833137883312497)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `delusional` · **Runtimes:** `Neon Swarm`, `Claude Code`, `Codex` · **Discovery Channels:** `theo-t3`, `x-grok`
 
 ```text
@@ -56,7 +57,7 @@ First establish an automated RX+TX transfer-budget baseline scoreboard, then aud
 ```
 
 - **Verifier / Stop Signal:** Automated RX+TX wire transfer scoreboard across representative session buckets + regression checks in CI.
-- **Observed Outcome / Receipts:** In pingdotgg/t3code, Neon ran 3h 17m and opened 16 [NBR] PRs (#48440–#48543) achieving a 69.1% total wire-byte reduction (up to 77% on uncompressed desktop sessions), Theo merged ALL of them. @patnrv saw 60–75% reductions; @mwinkle added per-PR screenshots & benchmarks.
+- **Observed Outcome / Receipts:** In pingdotgg/t3code, Neon opened 16 pull requests marked [NBR]. 14 were merged and 2 were closed, including the scoreboard and a binary message format. Theo reports 69.1% fewer bytes in a video; the merged result may be smaller, because two parts were left out.
 - **Primary Links:** [receipt 1](https://github.com/pingdotgg/t3code/pull/48441) · [receipt 2](https://github.com/pingdotgg/t3code/pull/48480) · [receipt 3](https://github.com/pingdotgg/t3code/pull/48522) · [receipt 4](https://www.youtube.com/watch?v=fpjDwg-1ATA)
 
 ---
@@ -211,6 +212,7 @@ Phase 2: Run an autoresearch loop profiling prefill, decode, and native vision k
 *120 automated edit→test→benchmark→keep/revert cycles eliminating object allocations in a 15-year-old Ruby engine.*
 
 - **Author / Source:** @tobi (Tobi Lütke, Shopify) · [https://github.com/Shopify/liquid/pull/2056](https://github.com/Shopify/liquid/pull/2056)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `moonshot` · **Runtimes:** `Autoresearch`, `Claude Code` · **Discovery Channels:** `oss-forensics`, `company-blog`, `x-grok`
 
 ```text
@@ -222,7 +224,7 @@ Run an allocation-driven autoresearch loop on the template engine:
 ```
 
 - **Verifier / Stop Signal:** Full 974-test unit suite + YJIT ThemeRunner benchmark (parse µs, render µs, object allocations).
-- **Observed Outcome / Receipts:** Shopify/liquid PR #2056: 53% faster combined parse+render (7,469µs → 3,534µs), 61% fewer object allocations (62,620 → 24,530), 0 test regressions across ~120 automated experiments.
+- **Observed Outcome / Receipts:** The pull request reports 53% faster parse and render (7,469 to 3,534 microseconds) and 61% fewer object allocations (62,620 to 24,530) after about 120 automated experiments. It has been open since March 2026 and is not in Liquid.
 - **Primary Links:** [receipt 1](https://github.com/Shopify/liquid/pull/2056) · [receipt 2](https://x.com/tobi/status/2032212531846971413)
 
 ---
@@ -588,42 +590,48 @@ Optimize an open-source repository for performance WITHOUT generating unmergeabl
 ---
 
 <a id="rustlab-sfxlab-16-agent-offline-gpu-vfx-swarm"></a>
-## RustLab `VFX Lab` (formerly SFX Lab): 16 Parallel Astra Persistent Agents + Headless GPU Renderer (713 3D VFX in 1h)
+## RustLab `VFX Lab` (formerly SFX Lab): 16 Parallel Agents and One Prebuilt Renderer (713 Effects in an Hour)
 
-*Pre-compile one headless Rust + wgpu offline renderer so 16 parallel agents can author, multi-angle capture, visually inspect, and iterate on 5 KB procedural WGSL 3D effects with zero build-lock contention.*
+*Build one offline renderer first, so 16 agents can write, render, look at and fix 3D effects at the same time without waiting for each other's builds.*
 
 - **Author / Source:** `octopus7` / `blendgame` (`octopus7/rustlab`) · [https://github.com/octopus7/rustlab/blob/main/vfxlab/README.md](https://github.com/octopus7/rustlab/blob/main/vfxlab/README.md)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `high` · **Runtimes:** `Codex`, `GPT-6.3 Astra Persistent`, `Multi-Agent Swarm` · **Discovery Channels:** `readwise`, `github-dork`
 
 ```text
-# Parallel Procedural 3D VFX Swarm via Headless Offline GPU Renderer (from octopus7/rustlab)
+[The two quoted prompts are from the project's README; the setup lines are ours]
 
-SETUP (eliminate Cargo build lock & GUI window contention before launching agents):
-1. Pre-compile the headless renderer once: `cargo build --release --locked`
-2. Give every worker its own isolated directory (`captures/trial/effects/<id>/`) containing only its TOML + WGSL shader files. Leave shared files untouched; stop on ID collision.
+SETUP: build the renderer once with `cargo build --release --locked`. Give every worker its own folder.
 
-COORDINATOR PROMPT (scale from 2 to 16 parallel workers in Persistent mode):
-"Use 16 subagents in parallel (15 authoring unique procedural 3D WGSL effects, 1 on Spellstage integration). Report assignments before editing.
-Each worker owns only its new folder under `captures/trial/effects/<id>/`, writes pure procedural Rust/WGSL (zero mesh files, zero texture files), and verifies visually by running the pre-built offline renderer:
-  vfxlab --capture captures --times '1,2' --yaws '0,90' --jobs 4 --save-source <id>
-Inspect the rendered multi-angle, multi-timestep PNG contact sheets, refine shader motion/silhouette/readability, and repeat until each effect plays cleanly in real time.
+START WITH TWO:
+"Use two subagents in parallel. Assign one a blue spiral of sparks named `blue-spiral` and the other a rising ring of frost named `frost-ring`. Report the assignments before editing.
+
+Work from `vfxlab`. Use the built executable and the commands below with your own ID. Each worker owns only its new folder under `captures/trial/effects/`. Edit its TOML and WGSL. Leave shared files alone. If an ID exists, stop and report the collision.
+
+Render each effect offline at two times and two angles. Inspect all four PNGs for clipping, motion and depth. Fix issues and repeat. Stop after both pass or ten minutes, whichever comes first. Return the IDs, report paths and remaining issues. Do not commit."
+
+SCALE UP:
+"Use up to 16 subagents for 60 minutes of active work. Assign 15 distinct effect themes with unique ID prefixes. Reserve one worker for a separate Spellstage sequence. Keep the same folder boundaries and visual checks. Review each batch before starting the next. Stop creating effects after 55 minutes. Use the remaining time to verify the combined catalog and report unique additions, failures and elapsed time."
 ```
 
 - **Verifier / Stop Signal:** Pre-built headless Rust/wgpu batch renderer producing byte-identical multi-time/multi-angle PNG contact sheets (16 images in 0.58s) for independent per-worker visual inspection + zero shared-file collision.
-- **Observed Outcome / Receipts:** 16 GPT-6.3 Astra Persistent subagents produced 713 brand-new real-time procedural 3D VFX in 1 hour (averaging just 5 KB each, zero textures, zero meshes, 138 developer picks; saved via Readwise `loops` tag, Dec 14, 2026).
+- **Observed Outcome / Receipts:** 16 subagents added 713 real-time 3D effects in one hour, and the developer picked 138 of them. Rendering 16 images in one batch took 0.58 s instead of 2.53 s in four launches, with identical files.
 - **Primary Links:** [receipt 1](https://github.com/octopus7/rustlab) · [receipt 2](https://github.com/octopus7/rustlab/blob/main/vfxlab/README.md) · [receipt 3](https://www.reddit.com/r/aigamedev/s/Ttn7dTmPZ7)
 
 ---
 
 <a id="sebmck-react-one-update-path-fuzz-loop"></a>
-## Sebastian McKenzie `sebmck/react`: Autonomous Single-Fiber React Rewrite with Differential Random-App Fuzzing & Serialized Timing Queue
+## Sebastian McKenzie `sebmck/react`: A React Rewrite Checked by Random Apps Against React Today
 
-*Give Claude Opus 5.6 a living `BRANCH.md` control plane, a deterministic random-app & streaming-hydration differential fuzzer against upstream React, a machine-wide benchmark lock queue across parallel worktrees, and a self-calibration noise floor, then say 'make it faster'.*
+*Let Claude rewrite a core library, and check every change by running random apps on the old and the new version and comparing each step. One living `BRANCH.md` holds the status, the known gaps and the dead ends.*
 
 - **Author / Source:** Sebastian McKenzie (`@sebmck`) · [https://github.com/sebmck/react/blob/sebmck/one-update-path/BRANCH.md](https://github.com/sebmck/react/blob/sebmck/one-update-path/BRANCH.md)
+- **Evidence:** `measured` (the method and data are public)
 - **Ambition:** `delusional` · **Runtimes:** `Claude Code`, `Claude Opus 5.6`, `Parallel Worktrees` · **Discovery Channels:** `x-dorks`, `github-dork`, `oss-forensics`
 
 ```text
+[Condensed from BRANCH.md; the commands are quoted, the author published no prompt]
+
 # Autonomous Core-Runtime Rewrite Loop (sebmck/react one-update-path contract)
 
 GOAL: Make React as small and as fast as possible without changing how it behaves.
@@ -646,21 +654,24 @@ INVARIANT ("This has to stay React"): An app must not notice it runs on this bra
    - Every completed task updates `BRANCH.md` Status, Milestones, Known Gaps, and dead-end Ideas so the next agent never repeats failed paths.
 ```
 
-- **Verifier / Stop Signal:** Full upstream React test matrix + 200-seed differential random-app fuzzing (`compare-apps`) + 300-seed streaming hydration fuzzing (`compare-hydration`) + 2,000-seed property fuzzers + serialized timing queue with build-vs-self noise floor and superlinear regression exit code.
-- **Observed Outcome / Receipts:** 100% written by Claude Opus 5.6 directed by `@sebmck` (creator of Babel/Yarn/Biome): 394,000 LOC stripped, 125 open React issues fixed, 0.97s vs 5.9s page open while typing (unfinished renders resume instead of restarting), 2.2x less memory on 10,000-row updates (23% less on mount), and 60/60 random apps + 200/200 hydration pages matching upstream React step-for-step, with regressions tracked transparently in `BRANCH.md`.
-- **Primary Links:** [receipt 1](https://github.com/sebmck/react/blob/sebmck/one-update-path/BRANCH.md) · [receipt 2](https://x.com/sebmck/status/2135287980130718065)
+- **Verifier / Stop Signal:** React's own test suite, random apps and random pages compared step by step with React today, and all heavy runs sent through one queue so that timings are not disturbed.
+- **Observed Outcome / Receipts:** As of December 23, 2026: 145 open React issues fixed. Opening a page while someone types takes 0.97 s instead of 5.9 s, and 10,000 rows need about 40% less memory after an update. Of 122 timings in Chrome, 65 are faster and 9 slower; long lists in Firefox are up to 45% slower. The bundle did not shrink: about the same size with `createRoot`, 9% larger with `hydrateRoot`. Of the last 4,000 random apps and pages, two differed from React today without being meant to. Written by Claude Opus 5.6 and directed by the author, apart from a few outside commits. Not part of React: the upstream pull request is still open.
+- **Primary Links:** [receipt 1](https://github.com/sebmck/react/blob/sebmck/one-update-path/BRANCH.md) · [receipt 2](https://github.com/sebmck/react/blob/sebmck/one-update-path/BRANCH_PERFORMANCE.md) · [receipt 3](https://github.com/react/react/pull/38863)
 
 ---
 
 <a id="tensorfold-myelin-hive-p2p-kernel-genomes"></a>
-## TensorFold `Myelin Hive`: Idle-GPU Kernel Autoresearch & Ed25519-Signed Bit-Exact P2P Kernel Genomes
+## TensorFold `Myelin Hive`: Kernel Search While Your Mac Is Idle, Shared as Signed Kernel Genomes
 
-*While your local GPU sits idle, synthesize faster Metal/CUDA kernels bounded by a thermal budget, reject any candidate with even 1 bit of output drift, package winners as Ed25519-signed Kernel Genomes, and sync/re-verify them across a peer-to-peer Hive.*
+*While your Mac's GPU sits idle, search for faster Metal kernels within a heat budget, reject any candidate whose output differs by one bit on the test inputs, then sign the winners so other machines can check them again.*
 
 - **Author / Source:** Ash Hart (`ashhart/TensorFold`) · [https://github.com/ashhart/TensorFold/blob/v1.4.8/docs/myelin-web.md](https://github.com/ashhart/TensorFold/blob/v1.4.8/docs/myelin-web.md)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
 - **Ambition:** `moonshot` · **Runtimes:** `TensorFold Myelin`, `Local LLM Synthesizer`, `Metal / CUDA` · **Discovery Channels:** `x-dorks`, `github-dork`
 
 ```text
+[Reconstructed from the project's docs]
+
 # Idle-GPU Kernel Synthesizer & Signed P2P Kernel Genome Loop (TensorFold Myelin Hive)
 
 1. Idle & Thermal-Budgeted Execution:
@@ -668,7 +679,7 @@ INVARIANT ("This has to stay React"): An app must not notice it runs on this bra
    - Immediately pause kernel search whenever `/v1/load` detects any live or queued inference request.
 
 2. Synthesize -> Compile -> Byte-for-Byte Exactness Gate:
-   - Profile the hottest GPU op and pass its active Metal/CUDA source, target chip, dispatch geometry, recent timings, and prior compiler/exactness errors to the synthesizer model (never user prompts, outputs, or keys).
+   - Profile the hottest GPU op and pass its active Metal source, target chip, dispatch geometry, recent timings, and prior compiler/exactness errors to the synthesizer model (never user prompts, outputs, or keys).
    - Compile each candidate kernel, benchmark it against the active baseline, and compare output bytes against the replaced kernel on test inputs. Even a SINGLE BIT of difference immediately rejects the candidate.
 
 3. Signed Kernel Genome Publishing & Local Peer Re-Verification:
@@ -677,7 +688,7 @@ INVARIANT ("This has to stay React"): An app must not notice it runs on this bra
 ```
 
 - **Verifier / Stop Signal:** Zero-bit-difference byte-for-byte output comparison against the baseline kernel + pinned Ed25519 cryptographic signature verification + mandatory local re-compilation and re-verification before activation.
-- **Observed Outcome / Receipts:** 2,834 GitHub stars on `ashhart/TensorFold` (v1.4.8, Dec 21-22, 2026); ships an opt-in, loopback-gated, thermal-budgeted idle-GPU Metal/CUDA kernel search loop and Ed25519-signed P2P Kernel Genome Hive.
+- **Observed Outcome / Receipts:** Shipped as an opt-in feature on December 22, 2026. No speedup from a shared kernel has been published yet. The docs say the output check is not a proof for every input and is not a sandbox.
 - **Primary Links:** [receipt 1](https://github.com/ashhart/TensorFold/blob/v1.4.8/docs/myelin-web.md) · [receipt 2](https://github.com/ashhart/TensorFold) · [receipt 3](https://x.com/ashxhart/status/2135165024280670436)
 
 ---
@@ -688,6 +699,7 @@ INVARIANT ("This has to stay React"): An app must not notice it runs on this bra
 *Sort every speedup into identical, equivalent, or changes-the-experiment. Demanding identical output turns a performance pass into a correctness oracle.*
 
 - **Author / Source:** Max Jiang (`maxjiang216/big2-ai`) · [https://github.com/maxjiang216/big2-ai/blob/main/worklog/PERF-AUDIT-PROMPT.md](https://github.com/maxjiang216/big2-ai/blob/main/worklog/PERF-AUDIT-PROMPT.md)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `high` · **Runtimes:** `Claude Code`, `Any Agent` · **Discovery Channels:** `github-dork`
 
 ```text
@@ -713,7 +725,7 @@ Deliver one report and one patch. Do not commit or push.
 ```
 
 - **Verifier / Stop Signal:** Output-for-output comparison between old and new builds, alternating timed runs with spread, and a noise floor measured on the unchanged program.
-- **Observed Outcome / Receipts:** The earlier study this prompt builds on found that about 90% of games in each multi-slot self-play run started from a wrong position, because faster and slower versions did not play the same games. A one-line fix took illegal openings to 0 of 5,000. Its match-speed change produced identical results in 3,000 of 3,000 games, and the merged branch reports 1.7x faster self-play. Much of that work predates Opus 5.6.
+- **Observed Outcome / Receipts:** The earlier study this prompt builds on found that about 90% of games in each multi-slot self-play run started from a wrong position, because the last move was not cleared between games. It came to light because faster and slower versions did not play the same games. A one-line fix took illegal openings to 0 of 5,000. The study's match-speed change produced identical results in 3,000 of 3,000 games. The audit this prompt asks for has no published report yet, and much of the earlier work predates Opus 5.6.
 - **Primary Links:** [receipt 1](https://github.com/maxjiang216/big2-ai/blob/main/worklog/2026-12-20-generation-performance.md) · [receipt 2](https://github.com/maxjiang216/big2-ai/blob/main/worklog/PERF-AUDIT-PROMPT.md) · [receipt 3](https://github.com/maxjiang216/big2-ai/commit/601a1ac53)
 
 ---

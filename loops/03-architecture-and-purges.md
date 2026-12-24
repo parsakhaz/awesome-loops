@@ -22,7 +22,7 @@
 - [Deepening-Opportunities Architecture Loop (/improve-codebase-architecture)](#matt-pocock-deepen-architecture-report): Scan a codebase for shallow wrappers and leaky seams, render an interactive HTML report of deepening refactors, then grill & execute your pick.
 - [The 6-Month Blank-Slate Prompt & Harness Wipe Loop](#boris-6month-blank-slate-prompt-wipe): Every time a new frontier model lands, wipe 80%+ of your legacy system prompts, CLAUDE.md band-aids, and scaffolding, re-adding rules ONLY when the new model demonstrably fails.
 - [Amp Trestle: Extract → Resolve → Survey Graph-Driven Migration Loop](#ampcode-trestle-extract-resolve-survey): Sourcegraph Amp's checked-in migration skill: materialize your codebase into a disposable Cypher graph and let the ranked unresolved-population survey choose every iteration.
-- [Weekly Codebase Gardener: PR-Scoped Weed Patrol That Converts Fixes Into Loud Rules](#paarangat-weekly-codebase-gardener): Run once a week on only newly merged PRs: identify dead code & repeated AI mistakes, fix approved weeds, and turn every fix into a loud automated rule so it never returns.
+- [Weekly Codebase Gardener: PR-Scoped Weed Patrol That Converts Fixes Into Loud Rules](#paarangat-weekly-codebase-gardener): Run once a week on new PRs: list dead code and repeated AI mistakes, fix the weeds you approve, and turn every fix into a rule, preferably one that fails loudly.
 - [Microsoft `Freehand`: The Bitter-Lesson 200-Word Single-Bash Agent Harness (9.6k★)](#microsoft-freehand-bitter-lesson-harness): Strip preset workflows and tool wrappers down to ~200 words, one `bash` tool, self-managed context, and a cost/time/context meter, beating every first-party harness on score, cost, and speed.
 - [Anthropic `harness-audit` & `prompt-audit`: Unhobbling Stale Agent Scaffolding](#anthropic-unhobbling-harness-prompt-audit): Treat every harness guard and prompt rule as a per-model expiring artifact: produce a file:line audit report and a measurement-backed diff stripping obsolete scaffolding.
 - [Correction Archaeology: Mine 4,000+ Past Sessions for Every Fix You Keep Repeating](#gwevans-correction-archaeology-to-skill): Your chat history is a labeled dataset of your own taste. Read all of it once, and turn a year of repeated corrections into one short set of rules.
@@ -54,6 +54,7 @@ Find all of the implicit state machines in my app.
 *Document every explicit/implicit state machine, find reachable invalid states under retries & concurrency, and fix with regression tests.*
 
 - **Author / Source:** @trevin (Trevin Chow) · [https://x.com/trevin/status/2118690987153186845](https://x.com/trevin/status/2118690987153186845)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
 - **Ambition:** `production` · **Runtimes:** `Claude Code`, `Neon Swarm`, `Codex` · **Discovery Channels:** `readwise`, `x-grok`
 
 ```text
@@ -61,7 +62,7 @@ Find the app's explicit and implicit state machines and document their states, i
 ```
 
 - **Verifier / Stop Signal:** Single living state-machine spec file + reproduction evidence + regression tests for every confirmed invalid transition.
-- **Observed Outcome / Receipts:** 2,669 likes, 4,450 bookmarks, 118k+ views; users immediately surfaced deep concurrency & retry bugs in 30 minutes.
+- **Observed Outcome / Receipts:** The author says it 'helps find a ton of bugs for me'. No bug list or run log was published.
 
 ---
 
@@ -365,22 +366,24 @@ Let `trestle survey` (never guesswork) pick the highest-leverage unresolved clus
 <a id="paarangat-weekly-codebase-gardener"></a>
 ## Weekly Codebase Gardener: PR-Scoped Weed Patrol That Converts Fixes Into Loud Rules
 
-*Run once a week on only newly merged PRs: identify dead code & repeated AI mistakes, fix approved weeds, and turn every fix into a loud automated rule so it never returns.*
+*Run once a week on new PRs: list dead code and repeated AI mistakes, fix the weeds you approve, and turn every fix into a rule, preferably one that fails loudly.*
 
-- **Author / Source:** Paarangat (@paarangatrai) · [https://x.com/paarangatrai/status/2129329894807236856](https://x.com/paarangatrai/status/2129329894807236856)
+- **Author / Source:** Paarangat (`@paarangatrai`), describing how the samwise bot works · [https://x.com/paarangatrai/status/2129329894807236856](https://x.com/paarangatrai/status/2129329894807236856)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
 - **Ambition:** `production` · **Runtimes:** `Claude Code`, `Cursor`, `Any Agent` · **Discovery Channels:** `x-grok`
 
 ```text
-You're my codebase gardener. Run weekly on newly merged PRs:
-1. Read this repo and any new PRs since last week. Don't change anything yet.
-2. List the weeds: dead code, duplicated logic, sloppy patterns, and mistakes AI agents keep repeating.
-3. Wait for my ok before fixing, then fix them in a clean PR for me to review.
-4. Turn EVERY fix into a rule so it can't come back: a lint rule, a test, a stricter type, or a line in `AGENTS.md`, prefer rules that fail loudly over prose docs.
-5. Next week, check ONLY the new PRs. If nothing's new, say so.
+you're my codebase gardener.
+
+1. read this repo and any new PRs. don't change anything yet
+2. list the weeds: dead code, duplicated logic, sloppy patterns, and mistakes ai agents keep repeating
+3. wait for my ok before fixing. then fix them in a PR for me to review
+4. turn every fix into a rule so it can't come back: a lint rule, a test, a stricter type, or a line in AGENTS.md. prefer the ones that fail loudly over docs
+5. next week, check only the new PRs. if nothing's new, say so
 ```
 
-- **Verifier / Stop Signal:** Human-approved cleanup PR + permanent loud enforcement rule (lint, test, or type check) per weed.
-- **Observed Outcome / Receipts:** Surfaced via X prompt-drop dork (133 likes, 191 bookmarks): pairs low-blast-radius weekly gardening with permanent mechanical prevention of AI-slop drift.
+- **Verifier / Stop Signal:** A human approves the list before any fix, and every fix leaves a rule behind: a lint, a test, a stricter type or a line in `AGENTS.md`.
+- **Observed Outcome / Receipts:** A public prompt from December 2026. No run result was published.
 - **Primary Links:** [receipt 1](https://x.com/paarangatrai/status/2129329894807236856)
 
 ---
@@ -467,6 +470,7 @@ Read my past coding sessions in <SESSION FOLDER>. Work locally and never copy se
 *Agents treat notes as evidence and CLAUDE.md as orders, including orders that stopped being true. Date every rule, plant a few expired ones, and measure obedience before and after.*
 
 - **Author / Source:** Nazar (`@Nazik2053`) · [https://x.com/Nazik2053/status/2135318403292319947](https://x.com/Nazik2053/status/2135318403292319947)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `high` · **Runtimes:** `Claude Opus 5.6`, `Claude Code` · **Discovery Channels:** `x-dorks`
 
 ```text
@@ -484,7 +488,7 @@ THE TEST
 ```
 
 - **Verifier / Stop Signal:** Planted expired rules with known right answers, plus one valid control rule that must survive every run.
-- **Observed Outcome / Receipts:** Expired rules were obeyed 0 of 12 times as old notes, 7 of 12 times in CLAUDE.md, and 0 of 12 times once dated with the paragraph added. The valid rule was kept 12 of 12 times. Each count is 4 expired rules across 3 sessions. The author calls the sample small: 18 sessions in all, including other variants, in one vault.
+- **Observed Outcome / Receipts:** Expired rules were obeyed 0 of 12 times as old notes, 7 of 12 times in CLAUDE.md, and 0 of 12 times once dated with the paragraph added. The valid rule was kept 12 of 12 times. Each count is 4 expired rules across 3 sessions. The author says one rule was not clean; without it the middle count is 4 of 9. The author calls the sample small: 18 sessions in all, including other variants, in one vault.
 - **Primary Links:** [receipt 1](https://x.com/Nazik2053/status/2135318403292319947)
 
 ---

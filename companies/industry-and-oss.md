@@ -26,7 +26,7 @@
 
 ### Cursor: *Scaling Long-Running Autonomous Coding (FastRender) & Cloud Agents*
 - **Source:** Cursor Research (`cursor.com/blog/scaling-agents`, `cursor.com/blog/cloud-agent-lessons`)
-- **Headline Receipt:** Hundreds of concurrent agents wrote **1M–3M lines of code in ~1 week** building the **FastRender** web browser from scratch; Cursor's **Cloud Agents** now author **40%+ of Cursor's own merged PRs** across 50M+ actions/day.
+- **Headline Receipt:** Hundreds of concurrent agents wrote **over 1 million lines of code in about a week** (Cursor's figure; outsiders disputed how well it built and how much was from scratch) building the **FastRender** web browser from scratch; Cursor's **Cloud Agents** now author **40%+ of Cursor's own merged PRs** across 50M+ actions/day.
 - **Core Loop Architecture:**
   - Flat self-coordination (shared lockfiles) failed due to lock contention, deadlocks, and risk-aversion.
   - Winning topology: **Planners → Sub-planners → Isolated Workers → Judge Agents** evaluating cycle progress and deciding whether to continue or stop.
@@ -47,7 +47,7 @@
 ### Shopify: *Liquid Autoresearch & Agentic Security Oracle*
 - **Sources:** [`Shopify/liquid#2056`](https://github.com/Shopify/liquid/pull/2056) · Shopify Engineering (`shopify.engineering`)
 - **Headline Receipts:**
-  - **Liquid PR #2056 (Tobi Lütke):** ~120 automated keep-or-revert experiments → **-53% combined parse+render time** (7,469µs → 3,534µs) and **-61% object allocations** (62,620 → 24,530) with all 974 tests passing.
+  - **Liquid PR #2056 (Tobi Lütke, open since March 2026, not merged):** ~120 automated keep-or-revert experiments → **-53% combined parse+render time** (7,469µs → 3,534µs) and **-61% object allocations** (62,620 → 24,530) with all 974 tests passing.
   - **Agentic Security Harness:** scans Shopify's Rails monolith, requires every candidate vulnerability to be **proven by a failing automated test case**, filters false positives through multi-agent validation, and opens tuned fix PRs.
 
 ### Google & DeepMind: *LLM Code Migrations & Gemini 4 Neon Swarms*
@@ -78,7 +78,7 @@ Working backwards from public repositories shows how real teams operationalize l
 | [`pingdotgg/ts-rust`](https://github.com/pingdotgg/ts-rust) | 1.7k+ | Multi-month `/goal` compiler port + Neon 10h binary-size swarm | Clean-room rewrite + full upstream compatibility oracle beats patching an 84%-stuck branch. |
 | [`t3dotgg/tstack`](https://github.com/t3dotgg/tstack) | 4.6k+ | 7 composable loop skills (`sol-loop`, `council`, `full-send`, `full-stop`, `babysit-pr`, `modernize`, `takeover`) | Turn repeated human steering habits into tiny, explicit autonomy contracts. |
 | [`karpathy/autoresearch`](https://github.com/karpathy/autoresearch) | 101k+ | 3-file loop (`prepare.py` immutable, `train.py` editable, `program.md` human-owned) + `results.tsv` | One file, one fixed time budget, one ungameable metric = 100 experiments overnight. |
-| [`Shopify/liquid`](https://github.com/Shopify/liquid/pull/2056) | 11k+ | PR #2056 (~120 keep-or-revert commits, -53% render time, -61% allocs) | Autoresearch translates 1:1 from ML training to mature production libraries. |
+| [`Shopify/liquid`](https://github.com/Shopify/liquid/pull/2056) | 11k+ | PR #2056, not merged (~120 keep-or-revert commits; the PR reports -53% render time, -61% allocs) | Autoresearch translates 1:1 from ML training to mature production libraries. |
 | [`NVlabs/nanolize`](https://github.com/NVlabs/nanolize) |, | Whole-repo rewrite-and-verify harness tested on React, llama.cpp, detectron2 | Cutting codebase token footprint in half compounds speed & accuracy for every future agent loop. |
 | [`vercel-labs/deepsec`](https://github.com/vercel-labs/deepsec) |, | Resumable `.deepsec/` state folder + `--max-cost-usd` / `--max-duration` + `revalidate` pass | Durable on-disk state + explicit cost/time caps make 24/7 security loops safe and resumable. |
 | [`anthropics/claude-plugins-official`](https://github.com/anthropics/claude-plugins-official) |, | `ralph-loop` Stop-hook plugin, `code-simplifier`, `code-modernization`, `claude-security`, `math-proof` | Stop hooks turn single-session agents into self-referential loops without external bash wrappers. |

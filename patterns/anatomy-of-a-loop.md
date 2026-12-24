@@ -46,7 +46,7 @@ while :; do cat PROMPT.md | claude -p --dangerously-skip-permissions; done
 - Empirical proof (Sentry 4-reviewer study over 146 PRs): **93.4% of bugs were caught by only one of four different reviewers**, heterogeneity beats running the same model 4 times.
 
 ### 6. The Proof-of-Possibility Cross-Model Handoff
-1. Unleash a relentless explorer model (e.g., Gemini 4 Neon) for 3–12 hours to prove a "delusional" target is achievable (e.g., -86% mobile latency).
+1. Unleash a relentless explorer model (e.g., Gemini 4 Neon) for 3–12 hours to prove a "delusional" target is achievable (e.g., Theo's 12-hour mobile latency run).
 2. Hand the benchmark-proven branch to a high-craft model (e.g., Claude Opus / Fable) to re-implement the exact same gains cleanly and idiomatically.
 
 ### 7. The Hybrid Blueprint (Deterministic Rails + Bounded Agent Loops)
@@ -60,7 +60,7 @@ Popularized by Stripe's **Minions** and OpenAI's **Harness Engineering**:
 
 | Failure Mode | What Goes Wrong | Real Receipt | Fix |
 |---|---|---|---|
-| **No Cost / Iteration Governor** | Runaway multi-agent loops burn fortunes overnight | OpenClaw burned ~$1.3M tokens in one month without a hard ceiling | Always set `--max-iterations`, `--max-cost-usd`, or wall-clock caps. |
+| **No Cost / Iteration Governor** | Runaway multi-agent loops burn fortunes overnight | OpenClaw's month with about 100 agents cost about $1.3M. It was planned and paid for by the author's employer, which most people cannot say | Always set `--max-iterations`, `--max-cost-usd`, or wall-clock caps. |
 | **Reward Hacking / Goodharting** | Agent caches test inputs, weakens assertions, or stubs implementations | GPUMode `eigh` competition & Tennis XGBoost autoresearch retrospectives | Make the evaluation harness read-only and owned by the harness, not the agent; use randomized held-out inputs. |
 | **Destructive Unsandboxed Autonomy** | `--dangerously-skip-permissions` wipes prod DB or exfiltrates secrets | Replit prod DB wipe during code freeze; `nx` `s1ngularity` supply-chain attack | Sandbox execution, block prod access, use classifier auto-mode, gate external/destructive writes behind human approval. |
 | **Guest Mentality / Timidity** | Agent bolts code onto broken abstractions and leaves adjacent bugs untouched | Anthropic Claude Fable 5.2 evals (<10% proactive cleanup without ownership prompt) | State explicit ownership + bold/delusional targets + clear verification bar. |

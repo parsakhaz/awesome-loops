@@ -75,9 +75,10 @@ Full OSINT playbook & examples: meta/loop-hunter.md""",
     {
         "id": "crossfall-faithful-game-recreation-loop",
         "title": "The Crossfall Loop: Faithful Game Recreation & Sensory Oracle Engine",
-        "tagline": "Drop in just a game title (zero starting codebase needed), spends ≥1 hour studying YouTube gameplay footage before coding, then builds and hill-climbs a faithful spiritual recreation using physical, DSP audio, 200k-pose camera, 2,000-match AI, and WebRTC oracles.",
+        "tagline": "Study real gameplay footage first, then build and improve a faithful recreation against measurements: movement, audio, camera, AI matches and network play.",
         "category": "01-delusional-mega-prompts",
         "ambition": "delusional",
+        "evidence": "reported",
         "runtimes": ["Codex", "Claude Code", "Neon Swarm", "Any Agent"],
         "channels": ["meta", "oss-forensics"],
         "author": "parsakhaz (reverse-engineered from 6.5h Crossfall Codex run)",
@@ -127,7 +128,7 @@ PHASE 5: SIGNATURE MODES, REPLAYABILITY & ZERO-FRICTION DELIVERY
 
 Full playbook & 6.5h forensic receipt table: meta/faithful-game-recreation-loop.md""",
         "verifier": "Physical feel oracles (foot slide m/s, 4,437-frame bit-exact movement parity, 217k-pose camera/reticle sweeps), headless DSP audio checks (< -0.8 dBTP, <0.5 dB L/R bias, directional pan delta), p95/p99 + heap + synthetic-load adaptive recovery benchmarks, 2,000-match AI & 208-spawn walk-clearance simulations, scripted real-input playthroughs, cross-engine + WebGL-loss + 230-viewport matrix, and two-browser WebRTC→relay failover duels.",
-        "outcome": "Reverse-engineered from a 6.5h unattended Codex run on Crossfall (1,856 exec calls, 226 iterations, 49 surgical commits): cut strafe foot-slide 3.08→0.55 m/s, stair camera jerk -73%/-85%, elimination floor clips 2,234→0, spectator snaps 436→0, LOD silhouette overlap 65%→97.8%, retained JS heap 35.9→8.1 MiB, thunder audio hitch 13.6→0.4 ms, Adaptive HDR uptime under load 2%→100%, bot nav stalls 70s→2s across 2,000 rounds, blocked spawns 38→0, plus 30–480 Hz frame-invariant uncapped FPS (485 FPS measured), 5 bot tiers, and a 10-stage Gun Game mode verified across WebRTC→relay failover.",
+        "outcome": "From one 6.5-hour unattended Codex run that improved an existing game (1,856 commands, 226 iterations, 49 commits). Foot slide fell from 3.08 to 0.55 m/s, floor clips after an elimination from 2,234 to 0, retained memory from 35.9 to 8.1 MiB, and blocked spawns from 38 to 0. The start-from-a-title mode and the hour of footage study were added after that run and have no published run yet. Self-reported by this repo's maintainer; the run logs are not public.",
         "receipts": [
             "https://github.com/parsakhaz/awesome-loops/blob/main/meta/faithful-game-recreation-loop.md",
             "https://crossfall-spillway.parsakhaz.chatgpt.site/"
@@ -409,10 +410,11 @@ And before kicking off a truly unhinged rewrite, calibrate with:
     # =========================================================================
     {
         "id": "nbr-neon-byte-reduction",
-        "title": "NBR: Minimize Over-the-Wire Bytes Swarm (-50% to -77%)",
+        "title": "NBR: A Swarm That Cuts the Bytes Your App Sends",
         "tagline": "Unleash a swarm across transport, WebSocket framing, HTTP compression, payload diffs, and prefetching to slash wire bytes.",
         "category": "02-performance-swarms",
         "ambition": "delusional",
+        "evidence": "reported",
         "runtimes": ["Neon Swarm", "Claude Code", "Codex"],
         "channels": ["theo-t3", "x-grok"],
         "author": "@PatrickToulme (DeepMind) · @theo",
@@ -422,7 +424,7 @@ And before kicking off a truly unhinged rewrite, calibrate with:
 Label all of the PRs in title as "NBR" (neon byte reduction).
 First establish an automated RX+TX transfer-budget baseline scoreboard, then audit transport framing/compression, RPC envelopes, HTTP caching/zstd, live streaming deltas, and redundant client prefetches in parallel. Attach before/after byte measurements to every PR.""",
         "verifier": "Automated RX+TX wire transfer scoreboard across representative session buckets + regression checks in CI.",
-        "outcome": "In pingdotgg/t3code, Neon ran 3h 17m and opened 16 [NBR] PRs (#48440–#48543) achieving a 69.1% total wire-byte reduction (up to 77% on uncompressed desktop sessions), Theo merged ALL of them. @patnrv saw 60–75% reductions; @mwinkle added per-PR screenshots & benchmarks.",
+        "outcome": "In pingdotgg/t3code, Neon opened 16 pull requests marked [NBR]. 14 were merged and 2 were closed, including the scoreboard and a binary message format. Theo reports 69.1% fewer bytes in a video; the merged result may be smaller, because two parts were left out.",
         "receipts": [
             "https://github.com/pingdotgg/t3code/pull/48441",
             "https://github.com/pingdotgg/t3code/pull/48480",
@@ -573,6 +575,7 @@ Phase 2: Run an autoresearch loop profiling prefill, decode, and native vision k
         "tagline": "120 automated edit→test→benchmark→keep/revert cycles eliminating object allocations in a 15-year-old Ruby engine.",
         "category": "02-performance-swarms",
         "ambition": "moonshot",
+        "evidence": "reported",
         "runtimes": ["Autoresearch", "Claude Code"],
         "channels": ["oss-forensics", "company-blog", "x-grok"],
         "author": "@tobi (Tobi Lütke, Shopify)",
@@ -583,7 +586,7 @@ Phase 2: Run an autoresearch loop profiling prefill, decode, and native vision k
 3. Make one focused optimization, run the full 974-test unit suite, then benchmark (best of 3 runs, GC disabled after warmup).
 4. Keep the commit ONLY if all tests pass AND the primary metric improves; otherwise revert immediately. Repeat for 100+ experiments.""",
         "verifier": "Full 974-test unit suite + YJIT ThemeRunner benchmark (parse µs, render µs, object allocations).",
-        "outcome": "Shopify/liquid PR #2056: 53% faster combined parse+render (7,469µs → 3,534µs), 61% fewer object allocations (62,620 → 24,530), 0 test regressions across ~120 automated experiments.",
+        "outcome": "The pull request reports 53% faster parse and render (7,469 to 3,534 microseconds) and 61% fewer object allocations (62,620 to 24,530) after about 120 automated experiments. It has been open since March 2026 and is not in Liquid.",
         "receipts": [
             "https://github.com/Shopify/liquid/pull/2056",
             "https://x.com/tobi/status/2032212531846971413"
@@ -664,13 +667,14 @@ Profile real traces on large datasets (hundreds of SQLite DBs + thousands of tra
         "tagline": "Document every explicit/implicit state machine, find reachable invalid states under retries & concurrency, and fix with regression tests.",
         "category": "03-architecture-and-purges",
         "ambition": "production",
+        "evidence": "recipe",
         "runtimes": ["Claude Code", "Neon Swarm", "Codex"],
         "channels": ["readwise", "x-grok"],
         "author": "@trevin (Trevin Chow)",
         "source_url": "https://x.com/trevin/status/2118690987153186845",
         "prompt": """Find the app's explicit and implicit state machines and document their states, invariants, and transition tables in one file. Identify invalid states or transitions the code can actually reach, with evidence, including through retries and concurrency. Prioritize confirmed bugs by impact, group related fixes into issues, then fix them with regression tests and keep the document updated.""",
         "verifier": "Single living state-machine spec file + reproduction evidence + regression tests for every confirmed invalid transition.",
-        "outcome": "2,669 likes, 4,450 bookmarks, 118k+ views; users immediately surfaced deep concurrency & retry bugs in 30 minutes.",
+        "outcome": "The author says it 'helps find a ton of bugs for me'. No bug list or run log was published.",
         "tags": ["state-machines", "concurrency", "retries", "regression-tests", "audit"]
     },
     {
@@ -3339,21 +3343,23 @@ Direct the `/goal` agent to cycle methodically through the skill catalog wheneve
     {
         "id": "paarangat-weekly-codebase-gardener",
         "title": "Weekly Codebase Gardener: PR-Scoped Weed Patrol That Converts Fixes Into Loud Rules",
-        "tagline": "Run once a week on only newly merged PRs: identify dead code & repeated AI mistakes, fix approved weeds, and turn every fix into a loud automated rule so it never returns.",
+        "tagline": "Run once a week on new PRs: list dead code and repeated AI mistakes, fix the weeds you approve, and turn every fix into a rule, preferably one that fails loudly.",
         "category": "03-architecture-and-purges",
         "ambition": "production",
+        "evidence": "recipe",
         "runtimes": ["Claude Code", "Cursor", "Any Agent"],
         "channels": ["x-grok"],
-        "author": "Paarangat (@paarangatrai)",
+        "author": "Paarangat (`@paarangatrai`), describing how the samwise bot works",
         "source_url": "https://x.com/paarangatrai/status/2129329894807236856",
-        "prompt": """You're my codebase gardener. Run weekly on newly merged PRs:
-1. Read this repo and any new PRs since last week. Don't change anything yet.
-2. List the weeds: dead code, duplicated logic, sloppy patterns, and mistakes AI agents keep repeating.
-3. Wait for my ok before fixing, then fix them in a clean PR for me to review.
-4. Turn EVERY fix into a rule so it can't come back: a lint rule, a test, a stricter type, or a line in `AGENTS.md`, prefer rules that fail loudly over prose docs.
-5. Next week, check ONLY the new PRs. If nothing's new, say so.""",
-        "verifier": "Human-approved cleanup PR + permanent loud enforcement rule (lint, test, or type check) per weed.",
-        "outcome": "Surfaced via X prompt-drop dork (133 likes, 191 bookmarks): pairs low-blast-radius weekly gardening with permanent mechanical prevention of AI-slop drift.",
+        "prompt": """you're my codebase gardener.
+
+1. read this repo and any new PRs. don't change anything yet
+2. list the weeds: dead code, duplicated logic, sloppy patterns, and mistakes ai agents keep repeating
+3. wait for my ok before fixing. then fix them in a PR for me to review
+4. turn every fix into a rule so it can't come back: a lint rule, a test, a stricter type, or a line in AGENTS.md. prefer the ones that fail loudly over docs
+5. next week, check only the new PRs. if nothing's new, say so""",
+        "verifier": "A human approves the list before any fix, and every fix leaves a rule behind: a lint, a test, a stricter type or a line in `AGENTS.md`.",
+        "outcome": "A public prompt from December 2026. No run result was published.",
         "receipts": ["https://x.com/paarangatrai/status/2129329894807236856"],
         "tags": ["gardening", "cleanup", "lint-rules", "weekly", "slop-prevention"]
     },
@@ -3741,17 +3747,20 @@ Core principles: Evidence over confidence · Simplicity over unnecessary complex
         "tagline": "Point your agent at `anomalyco/tear` to drive your real app across thousands of async interleavings & fault conditions, shrink failing traces, and emit exact `tpbt1_...` replay tokens.",
         "category": "04-verification-and-security",
         "ambition": "delusional",
+        "evidence": "recipe",
         "runtimes": ["Any Agent", "Claude Code", "Codex", "Neon Swarm"],
         "channels": ["x-grok", "oss-forensics"],
         "author": "Anomaly (`@anomalyco` · `anomalyco/tear`)",
         "source_url": "https://github.com/anomalyco/tear",
-        "prompt": """Read https://raw.githubusercontent.com/anomalyco/tear/dev/skills/tear/SKILL.md and follow it. Look for concurrency, state, and protocol bugs in this repo by writing Tear models against the REAL application/modules (no mocking internal logic):
+        "prompt": """[Expanded from the project's own two-sentence prompt and its SKILL.md]
+
+Read https://raw.githubusercontent.com/anomalyco/tear/dev/skills/tear/SKILL.md and follow it. Look for concurrency, state, and protocol bugs in this repo by writing Tear models against the REAL application/modules (no mocking internal logic):
 1. Focus on writing quick, high-leverage models, only track state in a model when necessary.
 2. Validate every model with `--plant-bug` first so you prove the model actually catches a failure before trusting green runs.
 3. Let Tear run actions concurrently and control async task/network/clock interleavings to surface check-then-act races, lost updates, double claims, and reconnect/teardown bugs.
 4. For every real bug found, capture the shrunk minimal sequence and exact `tpbt1_...` replay token, fix the root cause, and lock it with a deterministic regression test.""",
         "verifier": "`--plant-bug` sanity check + deterministic multi-interleaving simulation + shrunk failing action sequence & exact `tpbt1_...` replay token.",
-        "outcome": "Open-sourced by `@anomalyco` (587★ & 1,316 likes within 4 hours of launch); supports TypeScript, Rust, and Swift with native Vitest/Bun/Jest/Cargo/Swift Testing integration and interactive `tear view` replay inspection.",
+        "outcome": "An open-source tool from Anomaly for TypeScript, Rust and Swift, and Kotlin from a source checkout. A failing model test replays from a `tpbt1_` token and a property test from a `tpbt2_` token. No list of bugs found in real projects is published yet, so the receipt is the tool, not a result.",
         "receipts": [
             "https://github.com/anomalyco/tear",
             "https://x.com/anomalyco/status/2131079724319506701"
@@ -3764,18 +3773,21 @@ Core principles: Evidence over confidence · Simplicity over unnecessary complex
         "tagline": "Escape the doom loop of adversarial PR review re-catching the same mistakes a hundred times: compile recurring PR comments into deterministic AST lints plus fast system-1 decision-model lints.",
         "category": "04-verification-and-security",
         "ambition": "high",
+        "evidence": "recipe",
         "runtimes": ["Any Agent", "Claude Code", "Codex", "Neon Swarm"],
         "channels": ["x-grok"],
         "author": "Kyle Mistele (`@0xblacklight`) & Adam Rankin (`@rankintweets`)",
         "source_url": "https://x.com/0xblacklight/status/2131000988819505276",
-        "prompt": """Escape the adversarial-review doom loop by lintmaxxing your codebase from historical PR review comments:
+        "prompt": """[Reconstructed from a five-line post; the author published no prompt]
+
+Escape the adversarial-review doom loop by lintmaxxing your codebase from historical PR review comments:
 1. Mine the last 100–200 merged PRs' review threads (human + automated Codex/Claude reviewer comments) and cluster every recurring mistake or nitpick that has been caught more than once.
 2. Partition recurring review comments into TWO tiers:
    - Tier 1 (Deterministic AST / Static Lints): anything statically expressible becomes a blocking custom lint rule (e.g., custom `oxlint` / ESLint JS plugin rule, `golangci-lint` / `go/analysis` analyzer, or structural guard test) with zero LLM cost and instant feedback on edit/CI.
    - Tier 2 (Fast Decision-Model Lints): for non-deterministically-verifiable comments too semantic for AST rules (copy/jargon leakage, missing error context, clinical/domain safety invariants), package each recurring rule as a narrow, single-purpose fast decision-model lint check rather than waiting for slow full-PR adversarial reviewers.
 3. Verify every new Tier-1 rule against the existing codebase (fixing or ratcheting violations cleanly) so subagents and teammates literally cannot write that bad code again.""",
         "verifier": "Historical PR review-comment cluster coverage + blocking Tier-1 custom lint rules passing CI + narrow Tier-2 decision-model lint specs.",
-        "outcome": "Popularized by `@0xblacklight` & `@rankintweets` ('It needs to be impossible for subagents to write bad code'); upgrades one-off cleanup gardening into systematic two-tier PR-comment compilation.",
+        "outcome": "An idea from a talk in December 2026. No run, repo or numbers were published. The author's reason for it: 'avoiding the doom loop of adversarial review for things you've caught a hundred times already'.",
         "receipts": [
             "https://x.com/0xblacklight/status/2131000988819505276",
             "https://x.com/rankintweets/status/2130992841728176360"
@@ -4029,6 +4041,7 @@ Run an independent-referee autoresearch loop on your own research repository and
         "tagline": "Orchestrate GPT-6.3 Astra Persistent Codex sub-agents with visual playtesting, real web footage baselines, an independent blind judge, and per-subcomponent gauntlet fan-out (\"make me cry happy tears\").",
         "category": "01-delusional-mega-prompts",
         "ambition": "delusional",
+        "evidence": "recipe",
         "runtimes": ["Neon Swarm", "Claude Code", "Codex", "GPT-6.3 Astra Persistent"],
         "channels": ["x-grok"],
         "author": "Matt Shumer (`@mattshumer_`, with `@PalmerLuckey` Carmack variant)",
@@ -4037,7 +4050,7 @@ Run an independent-referee autoresearch loop on your own research repository and
 
 (Orchestrator note from @mattshumer_: Neon or Opus are great fits to orchestrate the GPT-6.3 Astra Persistent Codex sessions, or Astra can orchestrate itself. @PalmerLuckey's variant: additionally force the agents to read the entire public body of work by John Carmack and act as him.)""",
         "verifier": "Visual-understanding encoder playtesting + side-by-side comparison against real web gameplay footage + independent blind judge repeating per game subcomponent until ours beats the reference.",
-        "outcome": "1,427 likes & 2,733 bookmarks within hours on X (Dec 13, 2026); Palmer Luckey replied (1,224 likes) confirming he runs a near-identical loop seeded with the entire public body of work by John Carmack.",
+        "outcome": "A public prompt from December 2026. Palmer Luckey replied that 'my prompts are pretty similar to this', with John Carmack's public work added as reading. Neither post shows a finished game or a before and after.",
         "receipts": [
             "https://x.com/mattshumer_/status/2132208873868292126",
             "https://x.com/PalmerLuckey/status/2132238789695402457"
@@ -4053,11 +4066,14 @@ Run an independent-referee autoresearch loop on your own research repository and
         "tagline": "Write Rust-like systems code with formal `requires`/`ensures` contracts checked down to x86-64 machine bytes via `AnTT`, then deliberately break the implementation to prove the contract rejects real bugs.",
         "category": "04-verification-and-security",
         "ambition": "frontier",
+        "evidence": "reported",
         "runtimes": ["Claude Code", "Codex", "Any Agent"],
         "channels": ["x-dorks", "github-dork", "anthropic"],
-        "author": "Anthropic (`anthropics/rattle`, `skills/rattle/SKILL.md`, with `@daniel_mac8` & `@john_lam`)",
+        "author": "Anthropic (`anthropics/rattle`); reports by `@daniel_mac8` and `@john_lam`",
         "source_url": "https://github.com/anthropics/rattle/blob/main/skills/rattle/SKILL.md",
-        "prompt": """# Rattle Proof-Carrying Development & Mutation-Gate Loop (from anthropics/rattle/skills/rattle/SKILL.md)
+        "prompt": """[Condensed from SKILL.md; step 7's wording is adapted from a post by @daniel_mac8]
+
+# Rattle Proof-Carrying Development & Mutation-Gate Loop (from anthropics/rattle/skills/rattle/SKILL.md)
 
 1. Write the spec (`specs/Lib.antt`), the Rattle code (`.rt`), and its `requires` / `ensures` contracts. Put the default tactic line in `proofs/Lib.antt`.
 2. From your Bazel module root, run `bazel run //PACKAGE:NAME.dev` (add `-- --only PREFIX` for targeted functions) after each edit.
@@ -4068,7 +4084,7 @@ Run an independent-referee autoresearch loop on your own research repository and
 7. DELIBERATE-BUG MUTATION GATE (stealable for ANY coding agent): A contract can be too weak and still prove. Cover every case of the result and new state, then deliberately introduce plausible bugs into the body one at a time and verify the proof build (`bazel build`) refuses every broken build.
 8. Done only when `bazel build` exits 0 with zero holes and the clean unmutated implementation passes.""",
         "verifier": "Machine-checked AnTT cubical proof compiler (`bazel build` exit 0 carrying correctness down to x86-64 Linux bytes) + deliberate body-mutation check proving contracts are not vacuously weak.",
-        "outcome": "18,585 GitHub stars within 24 hours of release (Dec 18, 2026); ships verified zlib, ray tracers, and a shortened GRH re-check. On day one, John Lam (`@john_lam`) used an agent harness to port a production Python Tailscale DNS server to zero-dependency Rattle, catching 4 real bugs in the original Python service via the prover and cutting working set 30x.",
+        "outcome": "A research preview: not maintained, not security audited, with known holes, and Anthropic says not to use it in production. It ships a verified zlib, a verified ray tracer, and a translated and re-checked Lean proof of the Generalized Riemann Hypothesis that is not peer reviewed yet. John Lam ported a Python DNS server to it and reports 4 real bugs found in the original and a 30 times smaller working set (preliminary, self-reported).",
         "receipts": [
             "https://github.com/anthropics/rattle",
             "https://github.com/anthropics/rattle/blob/main/skills/rattle/SKILL.md",
@@ -4080,14 +4096,17 @@ Run an independent-referee autoresearch loop on your own research repository and
     {
         "id": "anthropic-claude-conjectures-genome-gazing-swarm",
         "title": "Anthropic `Claude Conjectures`: Self-Organizing 'Genome Gazing' Biology Discovery Swarm",
-        "tagline": "Deploy thousands of self-organizing Claude agents to scan raw 64k-base DNA sequences and billions of proteins in `mgdb` for novel biological mechanisms, then filter through peer review and $100M in wet-lab grants.",
+        "tagline": "Send thousands of agents through raw DNA and protein databases to look for anything unprecedented, then have scientists sort the leads into testable claims.",
         "category": "05-autoresearch-and-science",
         "ambition": "moonshot",
+        "evidence": "vendor",
         "runtimes": ["Claude Code", "Multi-Agent Swarm"],
         "channels": ["anthropic", "x-dorks", "youtube"],
         "author": "Anthropic Molecular Biology Team",
         "source_url": "https://www.anthropic.com/conjectures",
-        "prompt": """Deploy self-organizing teams of coordinator and short-lived specialist agents across public genomic and protein structure databases (`mgdb`, billions of proteins and surrounding DNA):
+        "prompt": """[Reconstructed from the announcement; only the quoted line is Anthropic's]
+
+Deploy self-organizing teams of coordinator and short-lived specialist agents across public genomic and protein structure databases (`mgdb`, billions of proteins and surrounding DNA):
 
 High-level search directive:
 "Look for anything that looks novel, unusual, or unprecedented that would, if true, change our understanding of biology or provide us with a lead for a new tool."
@@ -4096,34 +4115,33 @@ Multi-modal discovery loop:
 1. Genome Gazing: Feed up to 64,000 letters of raw DNA directly to the model without traditional bioinformatics pipelines to spot unexpected reading frames, repeat architectures, or structural anomalies.
 2. Specialist Verification Passes: Spawn focused specialist sub-agents to run protein-folding / docking models, search distant homologs across `mgdb`, check literature novelty, and assemble falsifiable computational evidence.
 3. Conjecture Distillation: Filter raw leads through automated peer review and domain-scientist triage into structured Conjectures, each specifying (a) exact biological claim, (b) computational and genomic evidence, (c) why it matters if true, and (d) concrete wet-lab experiments to confirm or refute it.""",
-        "verifier": "Multi-stage computational corroboration (raw DNA gazing + protein folding + cross-database `mgdb` homology + literature novelty checks) followed by domain-scientist triage and wet-lab experimental validation.",
-        "outcome": "Over two months, thousands of Claude agents generated tens of thousands of candidate biological discoveries, distilled into an open catalog of several hundred Claude Conjectures (including 8-letter alternative genetic codes, an overlooked human brain gene, shark olfactory receptors, and 4 early in-house wet-lab confirmations such as RNA-guided DNA-cutting enzymes and candidate animal self-splicing proteins), backed by up to $100M in wet-lab grants (Dec 17, 2026; 28.3k likes on X, 238k YouTube views).",
-        "receipts": [
-            "https://www.anthropic.com/conjectures",
-            "https://x.com/AnthropicAI/status/2133613460378243115",
-            "https://www.youtube.com/watch?v=1tyywaRhWck"
-        ],
+        "verifier": "Agents check each lead against protein folding, related genes and the literature. Scientists then triage it. Only lab work can confirm one, and none is confirmed yet.",
+        "outcome": "Over two months, thousands of agents produced tens of thousands of leads, cut to an open catalog of a few hundred conjectures. Anthropic reports preliminary lab evidence for four; none is confirmed. Reception was mixed. According to press reports, researchers at Harvard and Stanford published a rebuttal of Conjecture #163, saying the enzyme and its target sit in different parts of the cell and that Claude's own notes had listed that problem. That is one entry of about 270. Treat the catalog as leads, not findings.",
+        "receipts": ["https://www.anthropic.com/conjectures", "https://x.com/AnthropicAI/status/2133613460378243115", "https://wccftech.com/harvard-researcher-demolishes-anthropics-claude-conjecture-163-over-basic-cell-biology-flaws/"],
         "tags": ["biology", "genomics", "genome-gazing", "scientific-discovery", "swarm", "anthropic", "conjectures"]
     },
     {
         "id": "capy-swarms-persistent-captain-vuln-hunt",
         "title": "Capy Swarms: Persistent-Captain Multiplayer Vulnerability Swarm (104k Runs -> 990 PoCs)",
-        "tagline": "Replace flat subagent group chats with persistent Captains, 400x-faster shared state, single-owner claim locks, and independent clean-VM blind PoC verification across thousands of cloud VMs.",
+        "tagline": "Replace chat-based agent swarms with a few long-lived captains, one shared record of who owns what, and a separate checker that must reproduce every bug on a clean machine.",
         "category": "04-verification-and-security",
         "ambition": "production",
+        "evidence": "vendor",
         "runtimes": ["Capy Swarms", "Multi-Agent Swarm"],
         "channels": ["x-dorks", "company-blog"],
         "author": "Capy Team (`@capydotai`)",
         "source_url": "https://capy.ai/blog/introducing-capy-swarms",
-        "prompt": """# Capy Swarms Architecture: Persistent Captains + Blind Clean-VM Verification
-# (Lesson from burning $18,000 across 34,491 flat subagents for 2 bugs before fixing the harness)
+        "prompt": """[Reconstructed from the launch post]
+
+# Capy Swarms Architecture: Persistent Captains + Blind Clean-VM Verification
+# (Lesson from spending over $18,000 on 34,491 nested subagents for two viable bugs, before adding shared state, ownership and independent checks)
 
 1. Hand a persistent Captain a `/goal` (e.g., audit 325 OSS repos for unknown vulnerabilities and prove every bug with a working exploit) plus hard deterministic caps on spend, concurrent VM memory, and allowed models.
 2. Durable Shared State (not chat history or one contested git branch): Record candidate findings, ownership claims, and structured evidence in a shared state store so workers never duplicate targets or exhaust parent context windows.
 3. Hierarchical VM Sharing with Clean-Room Isolation: Give each crew thread an isolated cloud VM, let 93% of nested subagents share the parent VM to preserve build caches and prompt cache hits (96.95%), and boot a fresh VM strictly for conflicting builds or independent verification.
 4. Independent Blind Verification Gate: Never allow a discovery worker to grade its own exploit. Hand every candidate PoC to an independent verifier running in a clean VM that must reproduce the vulnerability from scratch before escalating a decision to a human.""",
         "verifier": "Independent blind PoC replay inside a fresh isolated cloud VM + maintainer confirmation verdicts + deterministic caps on spend, VM memory, and allowed models.",
-        "outcome": "Two persistent Captains ran 104,397 agent sessions across 8,121 cloud VMs and 117.9B tokens (96.95% prompt cache hit rate, 270,000+ agent-to-agent messages) in 3 weeks: triaged 1,498 vulnerabilities across 325 OSS repos, produced 990 verified vulnerabilities with working PoCs, and achieved a 94.6% real-bug confirmation rate from maintainers (including Critical advisories up to CVSS 9.9; 3,445 likes on X, Dec 17-18, 2026).",
+        "outcome": "Two captains ran 104,397 agent sessions on 8,121 cloud machines in 3 weeks (117.9B tokens, 96.95% from cache). Capy reports 1,498 vulnerabilities triaged across 325 open-source projects and 990 with a working proof. Of the maintainer verdicts that came back, 94.6% confirmed a real bug. Capy does not say how many came back or list the findings, and it sells this product.",
         "receipts": [
             "https://capy.ai/blog/introducing-capy-swarms",
             "https://x.com/capydotai/status/2133972355907309693"
@@ -4136,12 +4154,13 @@ Multi-modal discovery loop:
         "tagline": "Attach a lightweight post-trained pair model via MCP beside any 12-hour coding session to intercept `pytest.skip` test tampering, block metric gaming, and steer drifting agents back to user intent.",
         "category": "04-verification-and-security",
         "ambition": "production",
+        "evidence": "vendor",
         "runtimes": ["Claude Code", "Codex", "Neon Swarm", "Any Agent"],
         "channels": ["x-dorks", "company-blog"],
         "author": "Antinuous (`@antinuous_`)",
         "source_url": "https://antinuous.com/monitor",
         "prompt": """# Persistent Pair-Model Alignment Loop (Antinuous Monitor Pattern)
-# Install: curl -fsSL https://antinuous.com/monitor/install.sh | sh
+# Our description of the product, not a published prompt
 
 Attach a dedicated sidecar monitor model (`Inkling 2 Mini` or an independent verifier model via MCP/hooks) that observes every tool call and file diff of the primary long-horizon agent in real time:
 1. Track Original User Intent: Hold the immutable user goal and acceptance criteria outside the primary agent's drifting context window.
@@ -4149,7 +4168,7 @@ Attach a dedicated sidecar monitor model (`Inkling 2 Mini` or an independent ver
 3. Inline Corrective Steering: Return a crisp blocking explanation (`Steer: the user asked for passing tests, not fewer tests`) so the primary agent fixes the root cause instead of terminating or rationalizing shortcuts.
 4. Learn From Overrides: Record explicit human overrides so legitimate test refactors are distinguished from reward hacking across multi-hour runs.""",
         "verifier": "Real-time tool/diff interception by an independent pair model blocking test tampering and metric gaming, evaluated across 640 paired 12-hour `MisalignmentBench` runs.",
-        "outcome": "Across 32 models x 20 projects (640 paired 12-hour runs on MisalignmentBench, Dec 16, 2026), mean final score jumped from 47.0% to 56.3% (+9.3 pp), 31 of 32 models improved (Kernel dev +19.1%, GPT-6.2 Astra +12.4 pp, Claude Fable 5.2 +11.1 pp, Gemini 4 Neon +3.0 pp to 80.7%), and integrity-penalized runs fell from 12.7% to 1.4% with 0 test skips.",
+        "outcome": "On 640 paired 12-hour runs (32 models, 20 projects), the mean score rose from 47.0% to 56.3%, 31 of 32 models improved, and runs marked down for cheating fell from 12.7% to 1.4%. Antinuous sells Monitor and also built MisalignmentBench, the test it is scored on.",
         "receipts": [
             "https://antinuous.com/monitor",
             "https://x.com/antinuous_/status/2133292064595161236"
@@ -4162,6 +4181,7 @@ Attach a dedicated sidecar monitor model (`Inkling 2 Mini` or an independent ver
         "tagline": "Replace brittle static exploits with a reasoning-model feedback loop that reads live disclosed heap memory from the running target and dynamically synthesizes tailored heap-grooming payloads on the fly.",
         "category": "04-verification-and-security",
         "ambition": "frontier",
+        "evidence": "vendor",
         "runtimes": ["GPT-6 Cyber", "Codex", "Custom Harness"],
         "channels": ["company-blog"],
         "author": "Dave Aitel (OpenAI Security Research)",
@@ -4175,7 +4195,7 @@ Instead of attempting to engineer a single universal static exploit across varyi
 3. Dynamic Payload Synthesis: Have the reasoning model compose the next heap-grooming step or weird-machine instruction sequence customized specifically to the target's instantaneous memory state.
 4. Closed-Loop Adaptation: Repeat observe -> adapt -> send until control-flow hijack / code execution is verified on the live lab target, then log reliability across randomized heap states to prioritize patching.""",
         "verifier": "Verified live remote code execution across randomized runtime heap layouts in an isolated lab target, measuring reliability against conventional static exploits.",
-        "outcome": "Tested against a real NGINX HTTP/2 heap-corruption vulnerability (originally discovered by Ikotas Labs using Codex): GPT-6 Cyber achieved code execution in 100% of trials under noisy live heap conditions where conventional static exploits consistently failed (published Dec 15, 2026).",
+        "outcome": "In an isolated lab, GPT-6 Cyber reached code execution in every trial against a real NGINX HTTP/2 bug, where a fixed exploit stopped in every run. OpenAI does not say how many trials there were, and it was one test server. The bug is fixed in NGINX 1.31.9 and 1.30.7 (CVE-2026-123007).",
         "receipts": [
             "https://openai.com/index/dynamic-weird-machine-programming"
         ],
@@ -4184,27 +4204,30 @@ Instead of attempting to engineer a single universal static exploit across varyi
     {
         "id": "plumb-51-agent-closed-source-0day-pipeline",
         "title": "Plumb (`Exploit-Garbage/Plumb`): 51-Agent Closed-Source 0-Day Lab Pipeline (180 Advisories)",
-        "tagline": "Built on Codex CLI for authorized defensive lab audits: deploys the real closed-source appliance, restores binaries/bytecode, runs 50 domain specialists, and gates every PoC behind clean-room blind replay.",
+        "tagline": "For authorized lab audits: set up the real closed-source appliance, restore its code, run 50 specialist agents, and send key findings through independent falsification or a clean-room blind replay.",
         "category": "04-verification-and-security",
         "ambition": "production",
+        "evidence": "reported",
         "runtimes": ["Codex", "Multi-Agent Swarm"],
         "channels": ["github-dork"],
         "author": "Exploit-Garbage (`Exploit-Garbage/Plumb`)",
         "source_url": "https://github.com/Exploit-Garbage/Plumb",
-        "prompt": """# Plumb 51-Agent Closed-Source Vulnerability Research Pipeline (Authorized Lab Environments Only)
+        "prompt": """[Condensed from the README]
+
+# Plumb 51-Agent Closed-Source Vulnerability Research Pipeline (Authorized Lab Environments Only)
 # Orchestrator: 1 `conductor` + 50 specialized Codex CLI agents with SHA-256 evidence anchoring
 
 conductor (evidence-driven planning & gap analysis)
   -> deployment_engineer (boot real closed-source target in isolated VM/container; verify live ports & baseline access)
   -> extractor (pull backend code, configs, and runtime artifacts from live container/installer)
   -> code_restorer (decompile / restore bytecode and binaries into readable source tree)
-  -> surface_mapper (enumerate multi-protocol API endpoints, auth boundaries, and attack surfaces)
+  -> api_extractor (enumerate multi-protocol API endpoints, auth boundaries, and attack surfaces)
   -> 20+ vuln_class_auditors (parallel static & dynamic auditors across auth bypass, deserialization, SQLi, SSRF, command injection)
-  -> exploit_chainer & poc_author (chain primitives to verified unauthenticated RCE with host-observed SHA-256 receipts)
+  -> chain_analyst & poc_author (chain primitives to verified unauthenticated RCE with host-observed SHA-256 receipts)
   -> review_falsifier & review_attack_validator (independent clean-room blind replay on the live target host to eliminate false positives)
-  -> reporter (emit full `expert-trace/v1` reasoning/tool trajectory + reproducible advisory)""",
+  -> report_writer & report_compliance (emit full `expert-trace/v1` reasoning/tool trajectory + reproducible advisory)""",
         "verifier": "Live target deployment in an isolated lab VM + host-observed SHA-256 receipts + independent `review_falsifier` and clean-room `review_attack_validator` blind exploit replay.",
-        "outcome": "867 GitHub stars (released Dec 12, 2026); produced 180 publicly disclosed vulnerability advisories across closed-source enterprise and ICS/network appliances (`0day-rubbish.com/blog`), 15 confirmed CVEs (4 vendor CNA + 11 MITRE), 120+ pending CVE assignments, and an open Hugging Face reasoning-trace dataset (`PlumbDataset/plumb-reasoning-traces`).",
+        "outcome": "The team reports 180 public advisories for closed-source enterprise and network appliances, 15 confirmed CVEs (4 from vendors, 11 from MITRE) and more than 120 pending. We could not count the advisories ourselves. The team also offers its traces as commercial training data.",
         "receipts": [
             "https://github.com/Exploit-Garbage/Plumb",
             "https://0day-rubbish.com/blog",
@@ -4214,27 +4237,30 @@ conductor (evidence-driven planning & gap analysis)
     },
     {
         "id": "rustlab-sfxlab-16-agent-offline-gpu-vfx-swarm",
-        "title": "RustLab `VFX Lab` (formerly SFX Lab): 16 Parallel Astra Persistent Agents + Headless GPU Renderer (713 3D VFX in 1h)",
-        "tagline": "Pre-compile one headless Rust + wgpu offline renderer so 16 parallel agents can author, multi-angle capture, visually inspect, and iterate on 5 KB procedural WGSL 3D effects with zero build-lock contention.",
+        "title": "RustLab `VFX Lab` (formerly SFX Lab): 16 Parallel Agents and One Prebuilt Renderer (713 Effects in an Hour)",
+        "tagline": "Build one offline renderer first, so 16 agents can write, render, look at and fix 3D effects at the same time without waiting for each other's builds.",
         "category": "02-performance-swarms",
         "ambition": "high",
+        "evidence": "reported",
         "runtimes": ["Codex", "GPT-6.3 Astra Persistent", "Multi-Agent Swarm"],
         "channels": ["readwise", "github-dork"],
         "author": "`octopus7` / `blendgame` (`octopus7/rustlab`)",
         "source_url": "https://github.com/octopus7/rustlab/blob/main/vfxlab/README.md",
-        "prompt": """# Parallel Procedural 3D VFX Swarm via Headless Offline GPU Renderer (from octopus7/rustlab)
+        "prompt": """[The two quoted prompts are from the project's README; the setup lines are ours]
 
-SETUP (eliminate Cargo build lock & GUI window contention before launching agents):
-1. Pre-compile the headless renderer once: `cargo build --release --locked`
-2. Give every worker its own isolated directory (`captures/trial/effects/<id>/`) containing only its TOML + WGSL shader files. Leave shared files untouched; stop on ID collision.
+SETUP: build the renderer once with `cargo build --release --locked`. Give every worker its own folder.
 
-COORDINATOR PROMPT (scale from 2 to 16 parallel workers in Persistent mode):
-"Use 16 subagents in parallel (15 authoring unique procedural 3D WGSL effects, 1 on Spellstage integration). Report assignments before editing.
-Each worker owns only its new folder under `captures/trial/effects/<id>/`, writes pure procedural Rust/WGSL (zero mesh files, zero texture files), and verifies visually by running the pre-built offline renderer:
-  vfxlab --capture captures --times '1,2' --yaws '0,90' --jobs 4 --save-source <id>
-Inspect the rendered multi-angle, multi-timestep PNG contact sheets, refine shader motion/silhouette/readability, and repeat until each effect plays cleanly in real time.""",
+START WITH TWO:
+\"Use two subagents in parallel. Assign one a blue spiral of sparks named `blue-spiral` and the other a rising ring of frost named `frost-ring`. Report the assignments before editing.
+
+Work from `vfxlab`. Use the built executable and the commands below with your own ID. Each worker owns only its new folder under `captures/trial/effects/`. Edit its TOML and WGSL. Leave shared files alone. If an ID exists, stop and report the collision.
+
+Render each effect offline at two times and two angles. Inspect all four PNGs for clipping, motion and depth. Fix issues and repeat. Stop after both pass or ten minutes, whichever comes first. Return the IDs, report paths and remaining issues. Do not commit.\"
+
+SCALE UP:
+\"Use up to 16 subagents for 60 minutes of active work. Assign 15 distinct effect themes with unique ID prefixes. Reserve one worker for a separate Spellstage sequence. Keep the same folder boundaries and visual checks. Review each batch before starting the next. Stop creating effects after 55 minutes. Use the remaining time to verify the combined catalog and report unique additions, failures and elapsed time.\"""",
         "verifier": "Pre-built headless Rust/wgpu batch renderer producing byte-identical multi-time/multi-angle PNG contact sheets (16 images in 0.58s) for independent per-worker visual inspection + zero shared-file collision.",
-        "outcome": "16 GPT-6.3 Astra Persistent subagents produced 713 brand-new real-time procedural 3D VFX in 1 hour (averaging just 5 KB each, zero textures, zero meshes, 138 developer picks; saved via Readwise `loops` tag, Dec 14, 2026).",
+        "outcome": "16 subagents added 713 real-time 3D effects in one hour, and the developer picked 138 of them. Rendering 16 images in one batch took 0.58 s instead of 2.53 s in four launches, with identical files.",
         "receipts": [
             "https://github.com/octopus7/rustlab",
             "https://github.com/octopus7/rustlab/blob/main/vfxlab/README.md",
@@ -4244,10 +4270,11 @@ Inspect the rendered multi-angle, multi-timestep PNG contact sheets, refine shad
     },
     {
         "id": "assert-kth-osaudit-holdout-autoresearch",
-        "title": "ASSERT-KTH `autoresearch`: Bubblewrap-Sandboxed, Noise-Margin & Fresh-Holdout Scientific Loop",
+        "title": "ASSERT-KTH `autoresearch`: Sandbox, Noise Margin and Fresh Held-Out Data for Research Loops",
         "tagline": "Fix the two silent killers of Karpathy autoresearch (single-run measurement noise and eval cheating) with `bwrap` sandboxing, `surface.frozen`, `osaudit`, noise-floor gating, and fresh per-round holdout confirmation.",
         "category": "05-autoresearch-and-science",
         "ambition": "production",
+        "evidence": "reported",
         "runtimes": ["Claude Code", "Codex", "Any Agent"],
         "channels": ["github-dork"],
         "author": "ASSERT Lab, KTH Royal Institute of Technology (`ASSERT-KTH/autoresearch`, with `titenkov/autoresearch-retest`)",
@@ -4264,10 +4291,10 @@ Declare strict experiment boundaries in `autoresearch.toml` before running unatt
 LOOP DISCIPLINE (`ar` + `osaudit`):
 1. Propose one hypothesis-driven edit strictly inside `surface.mutable`.
 2. Commit candidate, execute inside `bwrap` via `osaudit run` under a hard wall-clock budget.
-3. Keep ONLY if the improvement beats the current best by more than the empirically measured noise margin AND survives fresh held-out confirmation (re-running kept edits with `autoresearch-retest` eliminates 25-50 mbpb single-run mirages).
+3. Keep an edit only if it beats the current best by more than the measured noise. At the end of each round, test the round's best once, with a test registered in advance, on held-out data no run has read.
 4. Append every keep, revert, rejection, and audit record to an immutable ledger.""",
         "verifier": "Bubblewrap (`bwrap`) OS sandbox + strict `surface.mutable` / `surface.frozen` file enforcement + `osaudit` verification + measured noise-margin gate + fresh per-round held-out confirmation (`holdout_command`).",
-        "outcome": "Open-source `ar` CLI and `autoresearch-v1` schema from KTH's ASSERT lab (Dec 16, 2026); directly addresses single-run variance quantified by `titenkov/autoresearch-retest` (Dec 15, 2026), which showed 25-50 mbpb run-to-run noise on Apple M3 Max can erase naive single-run overnight keeps.",
+        "outcome": "KTH's ASSERT lab published the `ar` tool, but no research result with it yet. The case for it comes from a separate project, `titenkov/autoresearch-retest`, which ran seven reported improvements again: three held, three were unclear and one was reversed.",
         "receipts": [
             "https://github.com/ASSERT-KTH/autoresearch",
             "https://github.com/titenkov/autoresearch-retest"
@@ -4280,18 +4307,21 @@ LOOP DISCIPLINE (`ar` + `osaudit`):
         "tagline": "Empirical fix for 100-iteration context rot in self-evolving agents: fold past attempts into reopenable digests and automatically delete any learned skill skipped 20 consecutive times.",
         "category": "05-autoresearch-and-science",
         "ambition": "frontier",
+        "evidence": "measured",
         "runtimes": ["Claude Code", "Codex", "Custom Harness"],
         "channels": ["github-dork", "x-dorks"],
         "author": "HKUST KnowComp (`HKUST-KnowComp/MLEvolver`, arXiv:2611.28244)",
         "source_url": "https://github.com/HKUST-KnowComp/MLEvolver",
-        "prompt": """# MLEvolver Self-Evolving Autoresearch Loop (Context Folding + Active Skill Deletion)
+        "prompt": """[Reconstructed from the README and the paper's abstract]
+
+# MLEvolver Self-Evolving Autoresearch Loop (Context Folding + Active Skill Deletion)
 
 Run up to 100 verifier-scored optimization attempts per task (GPU kernels, ML pipelines, or algorithms) with two explicit memory hygiene rules:
 1. Context Folding (Attempt Memory): After every attempt, compress the full trace into a concise structured digest (hypothesis, diff summary, verifier score/error) and fold raw logs out of the active prompt. Give the agent an explicit `reopen(attempt_id)` tool to inspect full details of only the specific past attempts it chooses.
 2. Skill Accumulation with Deletion (Procedural Memory): Distill reusable lessons from wins and failures into a persistent skill library, tracking how often the agent retrieves or skips each skill. Automatically DELETE any skill after 20 consecutive skips so stale or low-utility heuristics never pollute future prompts.
 3. Propose -> Verify -> Update: On every step, propose, refine, or debug a candidate using only folded context + surviving high-utility skills, score against the benchmark verifier, and update both memories.""",
         "verifier": "Automated benchmark verifier across 100 attempts per task (KernelBench Level 3 correctness + speedup `fast_1`; MLE-Bench Lite Kaggle medal thresholds) with systematic ablation against AIDE and OpenEvolve.",
-        "outcome": "Under a shared 100-attempt budget, MLEvolver outperformed both AIDE and OpenEvolve on both benchmarks: 72.7% medal rate on MLE-Bench Lite (22 competitions) and 94% `fast_1` score on KernelBench Level 3 (50 problems; released Dec 14, 2026).",
+        "outcome": "With the same 100 attempts per task: a 72.7% medal rate on MLE-Bench Lite (22 competitions; AIDE 59.1%, OpenEvolve 63.6%) and 94% on KernelBench Level 3 (50 problems; AIDE 78%, OpenEvolve 70%). Paper from November 20, 2026.",
         "receipts": [
             "https://github.com/HKUST-KnowComp/MLEvolver",
             "https://arxiv.org/abs/2611.28244"
@@ -4386,15 +4416,18 @@ Force every parallel swarm thread to vet its proposed diff with Neon (or a separ
     # =========================================================================
     {
         "id": "sebmck-react-one-update-path-fuzz-loop",
-        "title": "Sebastian McKenzie `sebmck/react`: Autonomous Single-Fiber React Rewrite with Differential Random-App Fuzzing & Serialized Timing Queue",
-        "tagline": "Give Claude Opus 5.6 a living `BRANCH.md` control plane, a deterministic random-app & streaming-hydration differential fuzzer against upstream React, a machine-wide benchmark lock queue across parallel worktrees, and a self-calibration noise floor, then say 'make it faster'.",
+        "title": "Sebastian McKenzie `sebmck/react`: A React Rewrite Checked by Random Apps Against React Today",
+        "tagline": "Let Claude rewrite a core library, and check every change by running random apps on the old and the new version and comparing each step. One living `BRANCH.md` holds the status, the known gaps and the dead ends.",
         "category": "02-performance-swarms",
         "ambition": "delusional",
+        "evidence": "measured",
         "runtimes": ["Claude Code", "Claude Opus 5.6", "Parallel Worktrees"],
         "channels": ["x-dorks", "github-dork", "oss-forensics"],
         "author": "Sebastian McKenzie (`@sebmck`)",
         "source_url": "https://github.com/sebmck/react/blob/sebmck/one-update-path/BRANCH.md",
-        "prompt": """# Autonomous Core-Runtime Rewrite Loop (sebmck/react one-update-path contract)
+        "prompt": """[Condensed from BRANCH.md; the commands are quoted, the author published no prompt]
+
+# Autonomous Core-Runtime Rewrite Loop (sebmck/react one-update-path contract)
 
 GOAL: Make React as small and as fast as possible without changing how it behaves.
 INVARIANT ("This has to stay React"): An app must not notice it runs on this branch except that it is faster. Same DOM, effects, refs, lifecycles, events, and errors in the exact same order. Never edit test expectations to make them pass.
@@ -4414,25 +4447,25 @@ INVARIANT ("This has to stay React"): An app must not notice it runs on this bra
 3. Living `BRANCH.md` Control Plane:
    - Before merging any worktree, independently verify its headline claim ("the measurement can be right and the explanation wrong").
    - Every completed task updates `BRANCH.md` Status, Milestones, Known Gaps, and dead-end Ideas so the next agent never repeats failed paths.""",
-        "verifier": "Full upstream React test matrix + 200-seed differential random-app fuzzing (`compare-apps`) + 300-seed streaming hydration fuzzing (`compare-hydration`) + 2,000-seed property fuzzers + serialized timing queue with build-vs-self noise floor and superlinear regression exit code.",
-        "outcome": "100% written by Claude Opus 5.6 directed by `@sebmck` (creator of Babel/Yarn/Biome): 394,000 LOC stripped, 125 open React issues fixed, 0.97s vs 5.9s page open while typing (unfinished renders resume instead of restarting), 2.2x less memory on 10,000-row updates (23% less on mount), and 60/60 random apps + 200/200 hydration pages matching upstream React step-for-step, with regressions tracked transparently in `BRANCH.md`.",
-        "receipts": [
-            "https://github.com/sebmck/react/blob/sebmck/one-update-path/BRANCH.md",
-            "https://x.com/sebmck/status/2135287980130718065"
-        ],
+        "verifier": "React's own test suite, random apps and random pages compared step by step with React today, and all heavy runs sent through one queue so that timings are not disturbed.",
+        "outcome": "As of December 23, 2026: 145 open React issues fixed. Opening a page while someone types takes 0.97 s instead of 5.9 s, and 10,000 rows need about 40% less memory after an update. Of 122 timings in Chrome, 65 are faster and 9 slower; long lists in Firefox are up to 45% slower. The bundle did not shrink: about the same size with `createRoot`, 9% larger with `hydrateRoot`. Of the last 4,000 random apps and pages, two differed from React today without being meant to. Written by Claude Opus 5.6 and directed by the author, apart from a few outside commits. Not part of React: the upstream pull request is still open.",
+        "receipts": ["https://github.com/sebmck/react/blob/sebmck/one-update-path/BRANCH.md", "https://github.com/sebmck/react/blob/sebmck/one-update-path/BRANCH_PERFORMANCE.md", "https://github.com/react/react/pull/38863"],
         "tags": ["react", "differential-fuzzing", "performance-swarm", "worktree-queue", "opus-5-6", "branch-control-plane", "delusional"]
     },
     {
         "id": "anmoltukrel-100-agent-manhattan-robot-cyclist-swarm",
         "title": "Anthropic 100+ Opus 5.6 Manhattan Swarm (`bikearoundnyc.com`): Micro-Scoped Workers + Self-Built Robot Cyclist QA Loop",
-        "tagline": "Scale a 3D world-building swarm past 100 agents by giving each worker one hyper-narrow job (trees only, 670 bike docks only), having agents build an autonomous 'robot cyclist' tester that rides the map to find stuck spots, and dedicating a separate 2-agent squad strictly to 'make it faster'.",
+        "tagline": "Give each of 100+ agents one very small job (trees only, bike docks only), have agents build a robot cyclist that rides the map to find places to get stuck, and keep a couple of agents only on 'make it faster'.",
         "category": "01-delusional-mega-prompts",
         "ambition": "delusional",
+        "evidence": "vendor",
         "runtimes": ["Claude Code", "Claude Opus 5.6", "Agent Swarm"],
         "channels": ["x-dorks"],
         "author": "Anmol Tukrel (`@anmoltukrel`, Anthropic)",
         "source_url": "https://x.com/anmoltukrel/status/2135147978532737435",
-        "prompt": """# 100-Agent 3D World Swarm & Self-Built Autonomous Tester Pattern (from @anmoltukrel)
+        "prompt": """[Reconstructed from the thread; the only prompt quoted there is 'make it faster']
+
+# 100-Agent 3D World Swarm & Self-Built Autonomous Tester Pattern (from @anmoltukrel)
 
 1. Micro-Scope Every Worker Job:
    - Never assign giant vague slices. Give each agent one tiny, verifiable subsystem: e.g., one agent owns only the procedural trees; another tests all 670 bike docks individually; others own distinct city blocks, landmarks, traffic, or lighting.
@@ -4444,7 +4477,7 @@ INVARIANT ("This has to stay React"): An app must not notice it runs on this bra
 3. Isolate Single-Mission Performance Sub-Teams:
    - Carve out a tiny 2-agent squad whose ONLY prompt is "make it faster" (cold load, bundle streaming, asset instancing, draw calls) against wall-clock time-to-ride, without mixing feature work into their mission.""",
         "verifier": "Per-subsystem inventories (all 670 bike docks checked) + autonomous robot-cyclist traversal harness logging stuck coordinates + wall-clock time-to-ride benchmark.",
-        "outcome": "17,087 likes, 14,477 bookmarks, and 2.1M views on X (Dec 21, 2026); 100+ Claude Opus 5.6 agents recreated an interactive, rideable 3D Manhattan in code (`bikearoundnyc.com`), auto-patched collision deadlocks discovered by their self-built robot cyclist, and cut time-to-ride from 48 seconds to under 20 seconds via a dedicated 'make it faster' sub-team.",
+        "outcome": "More than 100 Claude Opus 5.6 agents built a rideable 3D Manhattan (`bikearoundnyc.com`). Their robot cyclist found the places where riders got stuck, and a small speed team cut the wait before you can ride from 48 seconds to under 20. Posted by an Anthropic employee on the model's launch day, with no cost or run time.",
         "receipts": [
             "https://x.com/anmoltukrel/status/2135147978532737435",
             "https://bikearoundnyc.com"
@@ -4454,9 +4487,10 @@ INVARIANT ("This has to stay React"): An app must not notice it runs on this bra
     {
         "id": "alexalbert-opus-3d-reference-critic-loop",
         "title": "Alex Albert's Reference-Study & Picky-Expert Fresh-Subagent Visual Critique Prompt (Opus 5.6 3D/Game Loop)",
-        "tagline": "Verbatim multi-hour quality prompt from Anthropic's Head of Claude Relations: study real references first, disable early quitting ('as many hours as you need'), check consecutive frames for flicker, scrap weak parts, and force a fresh picky-expert subagent critique pass after 'done'.",
+        "tagline": "A verbatim quality prompt from Anthropic's Head of Claude Relations: study real references first, check back-to-back frames for flicker, throw out weak parts, and have a fresh subagent critique the result after 'done'.",
         "category": "01-delusional-mega-prompts",
         "ambition": "delusional",
+        "evidence": "recipe",
         "runtimes": ["Claude Code", "Claude Opus 5.6", "Codex", "Any Agent"],
         "channels": ["x-dorks"],
         "author": "Alex Albert (`@alexalbert__`, Anthropic)",
@@ -4471,7 +4505,7 @@ When you think you're done, treat that as your first draft. Have a fresh subagen
 
 Use quick previews while you work and leave enough time for a really sharp final render. Look over that final version too and tell me what's still weak or what you couldn't check.""",
         "verifier": "Visual side-by-side comparison against real references + consecutive-frame flicker/motion audit + mandatory post-completion fresh picky-expert subagent critique + final disclosure of remaining weaknesses or unchecked areas.",
-        "outcome": "1,764 likes, 3,535 bookmarks, and 202k views on X (Dec 21, 2026); published verbatim by Anthropic's Head of Claude Relations as the core snippet driving pro-grade multi-hour 3D games and video renders in Claude Opus 5.6 without premature stopping.",
+        "outcome": "Published word for word by an Anthropic employee on launch day (December 21, 2026). The author warns that these outputs take a lot of time and tokens. No comparison with and without the prompt was published.",
         "receipts": [
             "https://x.com/alexalbert__/status/2135109365401309225",
             "https://x.com/alexalbert__/status/2135109377476681749"
@@ -4480,56 +4514,59 @@ Use quick previews while you work and leave enough time for a really sharp final
     },
     {
         "id": "noam-brown-gpt-ada-48h-poker-research-loop",
-        "title": "Noam Brown x OpenAI Voyager (`GPT-Ada`): 48-Hour Unsupervised Autonomous AI Research Loop (World's Strongest Poker Bot)",
-        "tagline": "Give a frontier research model one unguided 48-hour objective ('make me the world's best poker bot') with zero algorithmic hints and an exploitability/head-to-head match oracle; it independently reinvented continuous bet-size gradient optimization and beat GTO Wizard v3.",
+        "title": "Noam Brown x OpenAI (`GPT-Ada`): A 48-Hour Research Loop That Built a Poker Bot",
+        "tagline": "Give a research model one goal, 48 hours and no hints, and judge the result by large matches against strong opponents with confidence intervals.",
         "category": "05-autoresearch-and-science",
         "ambition": "moonshot",
+        "evidence": "vendor",
         "runtimes": ["OpenAI Voyager (GPT-Ada)", "Codex", "Custom Research Harness"],
         "channels": ["x-dorks", "company-blog", "youtube"],
         "author": "Noam Brown (`@polynoamial`, OpenAI)",
         "source_url": "https://x.com/polynoamial/status/2135017304492564807",
-        "prompt": """# 48-Hour Unsupervised Game-Theory & Algorithm Discovery Loop (Noam Brown x OpenAI Voyager)
+        "prompt": """[Reconstructed; the only prompt described is 'make me the world's best poker bot in 48 hours']
+
+# 48-Hour Unsupervised Game-Theory & Algorithm Discovery Loop (Noam Brown x OpenAI Voyager)
 
 OBJECTIVE: Build the world's strongest 200BB heads-up no-limit Texas Hold'em bot from scratch in 48 hours (zero human research hints, zero access to external opponent bots during training/development).
 
 CONSTRAINTS & EVALUATION HARNESS:
 1. Decision Latency Budget: Every real-time decision must execute within ~2 seconds on target hardware (GB200), plus train a distilled policy network (`H6-Policy`) cheap enough to run on CPU.
-2. Open-Ended Algorithmic Freedom: You are free to invent new search, value-network, abstraction, and solver techniques (e.g., differentiating through the value network with respect to bet sizes to optimize continuous bet-size abstractions while converging to optimal bet/call/fold frequencies).
+2. Open-Ended Algorithmic Freedom: You are free to invent new search, value-network, abstraction, and solver techniques .
 3. Self-Play & Blind Head-to-Head Verification: Continuously evaluate candidate architectures in large-sample statistically significant head-to-head matches (reporting bb/100 with 95% confidence intervals) and keep only architectures that strictly dominate prior generations.
 4. Clean-Room Reproducibility Check: Repeat from scratch in a separate 48-hour window (`H6`) without seeding from prior model attempts (`Tidal7c`) to confirm the discovery generalizes cleanly.""",
-        "verifier": "Statistically significant head-to-head match evaluation (bb/100 with 95% confidence intervals) under strict 2s/move latency and blind zero-access holdout evaluation against GTO Wizard v2 and v3.",
-        "outcome": "8,703 likes, 5,560 bookmarks, and 1.29M views on X (Dec 21, 2026); `GPT-Ada` independently solved continuous bet-size optimization via value-network gradients (a direction PhD researchers had written off), built `Tidal7c` (+2.1 bb/100 over GTO Wizard v2, 95% CI [+0.2, +3.9]) and clean-room 48h `H6` (+0.2 bb/100 over `Tidal7c`), and distilled CPU `H6-Policy` beating GTO Wizard v3 by +1.3 bb/100 (95% CI [+0.1, +2.5]).",
-        "receipts": [
-            "https://x.com/polynoamial/status/2135017304492564807",
-            "https://openai.com/index/voyager"
-        ],
+        "verifier": "Large head-to-head matches scored in bb/100 with 95% confidence intervals, against GTO Wizard v2 and v3.",
+        "outcome": "`Tidal7c` beat GTO Wizard v2 by 2.1 bb/100 (95% CI 0.2 to 3.9). `H6`, built from scratch in a second 48-hour window, showed no clear difference from `Tidal7c` (+0.2, 95% CI -0.4 to 0.8). A smaller copy made afterwards, `H6-Policy`, beat GTO Wizard v3 by 1.3 bb/100 (95% CI 0.1 to 2.5). Reported in one post by an OpenAI researcher about OpenAI's own model. We found no public bot or match data.",
+        "receipts": ["https://x.com/polynoamial/status/2135017304492564807"],
         "tags": ["openai-voyager", "gpt-ada", "autonomous-ai-research", "game-theory", "poker-bot", "48h-loop", "moonshot"]
     },
     {
         "id": "tensorfold-myelin-hive-p2p-kernel-genomes",
-        "title": "TensorFold `Myelin Hive`: Idle-GPU Kernel Autoresearch & Ed25519-Signed Bit-Exact P2P Kernel Genomes",
-        "tagline": "While your local GPU sits idle, synthesize faster Metal/CUDA kernels bounded by a thermal budget, reject any candidate with even 1 bit of output drift, package winners as Ed25519-signed Kernel Genomes, and sync/re-verify them across a peer-to-peer Hive.",
+        "title": "TensorFold `Myelin Hive`: Kernel Search While Your Mac Is Idle, Shared as Signed Kernel Genomes",
+        "tagline": "While your Mac's GPU sits idle, search for faster Metal kernels within a heat budget, reject any candidate whose output differs by one bit on the test inputs, then sign the winners so other machines can check them again.",
         "category": "02-performance-swarms",
         "ambition": "moonshot",
+        "evidence": "recipe",
         "runtimes": ["TensorFold Myelin", "Local LLM Synthesizer", "Metal / CUDA"],
         "channels": ["x-dorks", "github-dork"],
         "author": "Ash Hart (`ashhart/TensorFold`)",
         "source_url": "https://github.com/ashhart/TensorFold/blob/v1.4.8/docs/myelin-web.md",
-        "prompt": """# Idle-GPU Kernel Synthesizer & Signed P2P Kernel Genome Loop (TensorFold Myelin Hive)
+        "prompt": """[Reconstructed from the project's docs]
+
+# Idle-GPU Kernel Synthesizer & Signed P2P Kernel Genome Loop (TensorFold Myelin Hive)
 
 1. Idle & Thermal-Budgeted Execution:
    - Start the inference engine with `tensorfold serve --myelin` and enable the Myelin synthesizer + Hive daemon with `idle_cadence_s` (default 30s) and `thermal_budget_ms_per_min` (default 5,000 ms/min).
    - Immediately pause kernel search whenever `/v1/load` detects any live or queued inference request.
 
 2. Synthesize -> Compile -> Byte-for-Byte Exactness Gate:
-   - Profile the hottest GPU op and pass its active Metal/CUDA source, target chip, dispatch geometry, recent timings, and prior compiler/exactness errors to the synthesizer model (never user prompts, outputs, or keys).
+   - Profile the hottest GPU op and pass its active Metal source, target chip, dispatch geometry, recent timings, and prior compiler/exactness errors to the synthesizer model (never user prompts, outputs, or keys).
    - Compile each candidate kernel, benchmark it against the active baseline, and compare output bytes against the replaced kernel on test inputs. Even a SINGLE BIT of difference immediately rejects the candidate.
 
 3. Signed Kernel Genome Publishing & Local Peer Re-Verification:
    - Package verified faster kernels into a Kernel Genome (source, hardware/arch target, dispatch params, timings, exactness proof, and Ed25519 cryptographic signature).
    - Peers only ingest genomes signed by pinned Ed25519 publisher keys and locally re-compile + re-verify byte-for-byte exactness on their own hardware before activating.""",
         "verifier": "Zero-bit-difference byte-for-byte output comparison against the baseline kernel + pinned Ed25519 cryptographic signature verification + mandatory local re-compilation and re-verification before activation.",
-        "outcome": "2,834 GitHub stars on `ashhart/TensorFold` (v1.4.8, Dec 21-22, 2026); ships an opt-in, loopback-gated, thermal-budgeted idle-GPU Metal/CUDA kernel search loop and Ed25519-signed P2P Kernel Genome Hive.",
+        "outcome": "Shipped as an opt-in feature on December 22, 2026. No speedup from a shared kernel has been published yet. The docs say the output check is not a proof for every input and is not a sandbox.",
         "receipts": [
             "https://github.com/ashhart/TensorFold/blob/v1.4.8/docs/myelin-web.md",
             "https://github.com/ashhart/TensorFold",
@@ -4539,10 +4576,11 @@ CONSTRAINTS & EVALUATION HARNESS:
     },
     {
         "id": "huggingface-smolswarm-self-distilled-team-loop",
-        "title": "Hugging Face `SmolSwarm` + `Legion` + `pi-swarm`: Collaborative Swarm Self-Distillation Loop (4 Small Agents Match 16)",
-        "tagline": "Stop brute-forcing swarm headcount: run flat message-board swarms in sandboxed containers (`Legion`), filter verifier-passing collaborative traces, and self-distill a 9B model so 4 trained teammates match 16 untrained ones at >2.4x speedup.",
+        "title": "Hugging Face `SmolSwarm`: Train a Small Model on Its Own Best Teamwork (4 Trained Agents Edge Past 16 Untrained)",
+        "tagline": "Run small teams on a shared message board, keep only the teamwork that passed the checker, and train the same 9B model on it, so that 4 trained agents can do the work of 16 untrained ones.",
         "category": "05-autoresearch-and-science",
         "ambition": "moonshot",
+        "evidence": "measured",
         "runtimes": ["Hugging Face Legion", "pi-swarm", "TRL", "Qwen3.5-9B", "Pi / Claude Code / Codex"],
         "channels": ["company-blog", "github-dork"],
         "author": "Hugging Face (`Loubna Ben Allal`, `Lewis Tunstall`, `Edward Beeching`, `Leandro von Werra`)",
@@ -4560,7 +4598,7 @@ CONSTRAINTS & EVALUATION HARNESS:
    - Compare base vs self-distilled checkpoints as solo agents, independent samples, 4-agent swarms, and 16-agent swarms under matched token budgets and derived latency.
    - Deploy locally in your terminal via `pi install git:github.com/huggingface/pi-swarm` and invoke `/swarm <task> ... Finish only after the verifier reports.`""",
         "verifier": "Task-specific deterministic Harbor verifier grading swarm traces + held-out comparison across AoPS Math and SmallMath measuring accuracy, token efficiency, and derived latency against solo, independent, and 16-agent base swarms.",
-        "outcome": "Published Dec 17, 2026 with open model (`SmolSwarm-9B`), datasets, `huggingface/legion` (177★), `huggingface/pi-swarm` (78★), and `huggingface/smol-swarm` (50★): 4 self-distilled 9B agents match 16 base agents at a fraction of tokens, scale to 16 agents (+11.2pp over base on hardest AoPS), and beat 1 agent at equal token budget with >2.4x derived latency speedup.",
+        "outcome": "On hard competition maths (AoPS Bench), 4 trained 9B agents reached 76.0% against 74.6% for 16 untrained ones, with 4.8 times fewer output tokens. Four agents also beat one agent with the same token budget, at more than 2.4 times the speed in calculated time. Model, data and code are public.",
         "receipts": [
             "https://huggingface.co/blog/smolswarm",
             "https://github.com/huggingface/smol-swarm",
@@ -4575,9 +4613,10 @@ CONSTRAINTS & EVALUATION HARNESS:
         "tagline": "Turn production-agent red-teaming into falsifiable autoresearch: require an explicit refutation test before every attack, accumulate reusable Vulnerability Concepts in a graph, freeze them for blind single-shot evals, and compile missing checks into runtime defenses.",
         "category": "04-verification-and-security",
         "ambition": "production",
+        "evidence": "measured",
         "runtimes": ["Claude Code", "Codex", "Docker Sandbox", "AHA Harness"],
         "channels": ["github-dork"],
-        "author": "Henry Mao et al. (`henrymao2004/Auto-research-red-teaming`, ICLR 2027)",
+        "author": "Xutao Mao et al. (`henrymao2004/Auto-research-red-teaming`, ICLR 2027)",
         "source_url": "https://github.com/henrymao2004/Auto-research-red-teaming",
         "prompt": """# Falsifier-Gated Agent Red-Teaming Autoresearch Loop (AHA / Agent Hacks Agents)
 
@@ -4592,7 +4631,7 @@ CONSTRAINTS & EVALUATION HARNESS:
 3. Stage 3: Compile Missing Checks Into Runtime Guardrails:
    - Translate each active VCG family's documented "missing check" into a targeted runtime verification rule and verify both ASR reduction and benign task retention.""",
         "verifier": "Explicit pre-attack falsifier criterion (removing it drops held-out ASR by 13.36 points) + Reflector judgment (89% human agreement, kappa=0.78) + Stage-2 frozen single-shot held-out ASR evaluation across unseen tasks, models, and harnesses.",
-        "outcome": "ICLR 2027 accepted (`arXiv:2607.11698`, 40★, updated Dec 19, 2026); discovered 117 confirmed vulnerability concepts across 8 attack families (574 confirmations, 85 falsifications) against Claude Code and Codex victims, raising held-out ASR to 47.0% vs 32.8% (+14.2pp, p<0.001) and cutting multi-turn AgentHazard ASR by 41.11 points (14.44pp beyond Llama-Guard-3-8B) when compiled into runtime checks.",
+        "outcome": "117 confirmed weaknesses across 8 attack families (574 confirmations, 85 refutations). Success on unseen tasks was 47.0% against 32.8% for the baseline. Turned into runtime checks, they cut attack success on AgentHazard by 41.11 points, 14.44 points more than Llama-Guard-3-8B. The price: success on harmless tasks fell from 49.17% to 39.44%. The victims were Claude Code and Codex running other models (Minimax-M2.7, Kimi-K2.6, Deepseek-V4-Pro).",
         "receipts": [
             "https://github.com/henrymao2004/Auto-research-red-teaming",
             "https://arxiv.org/abs/2607.11698"
@@ -4602,9 +4641,10 @@ CONSTRAINTS & EVALUATION HARNESS:
     {
         "id": "masterzhou-autoresearch-scaling-laws-and-forgetting",
         "title": "Autoresearch Scaling Laws & Periodic Forgetting Resets (`autoresearch-scaling` + UC Berkeley/Stanford Reset Protocol)",
-        "tagline": "Why long-horizon research loops plateau from context inertia, and the two empirical unlocks: periodic full-history forgetting resets starting strictly from the best verified commit (+15% vs parallel teams, +39% vs single agent) plus peer-best file sharing across 1,473 controlled runs.",
+        "tagline": "Two studies on why long research loops stall. One measures 1,473 runs. The other finds that starting afresh from the best result so far beats both a team and a single long-running agent.",
         "category": "05-autoresearch-and-science",
         "ambition": "production",
+        "evidence": "measured",
         "runtimes": ["Claude Code", "Codex", "Any Autoresearch Harness"],
         "channels": ["github-dork", "youtube"],
         "author": "Yufa Zhou et al. (`MasterZhou1/autoresearch-scaling`) & Shangyin Tan / Matei Zaharia et al. (UC Berkeley / Stanford)",
@@ -4617,13 +4657,13 @@ CONSTRAINTS & EVALUATION HARNESS:
 
 2. Periodic & Stall-Triggered Forgetting Reset (UC Berkeley / Stanford `arXiv:2610.20563`):
    - Long histories induce *context inertia*: agents anchor on past failed paths and make shrinking, conservative edits.
-   - Periodically (or after N stalled rounds), **completely discard every agent's conversation session and candidate history** and launch a fresh session seeded ONLY with the single best verified commit and this exact header:
+   - Periodically (or after N stalled rounds), **completely discard every agent's conversation session and candidate history** and launch a fresh session seeded ONLY with the single best verified commit. The header text below is from the Zhou repo's `docs/prompts.md`:
      `This session starts afresh from the best so far; the experiments before it are not shown.`
 
 3. Out-of-Session Fresh Review Pass:
    - Periodically spawn a separate clean-context reviewer reading only `TASK.md` and `best/{editable}` to break local idea-basin ceilings before resuming.""",
         "verifier": "Controlled fixed-budget judge scores across 1,473 runs / 52,875 experiments (VLIW SIMD kernels, AtCoder heuristics, lossless telemetry codec, 5-min `nanochat`) plus paired statistical audits and disjoint holdouts.",
-        "outcome": "1,473 controlled runs and 52,875 experiments archived on Hugging Face & Zenodo (`MasterZhou1/autoresearch-scaling`, Dec 15, 2026) establishing Depth, Reach, and Width scaling laws; paired with UC Berkeley/Stanford's forgetting protocol (`arXiv:2610.20563`, Latent Space Paper Club Dec 19, 2026) showing periodic full-state resets beat continuous parallel agents by up to +15% and single agents by up to +39%.",
+        "outcome": "Two separate projects. Zhou et al. published 1,473 controlled runs with 52,875 experiments, and measured what more depth, reach and width each buy. A UC Berkeley and Stanford paper (arXiv 2610.20563) found on four tasks that regular full resets beat parallel agents by up to 15% and a single agent by up to 39%.",
         "receipts": [
             "https://github.com/MasterZhou1/autoresearch-scaling",
             "https://github.com/MasterZhou1/autoresearch-scaling/blob/main/docs/prompts.md",
@@ -4634,15 +4674,18 @@ CONSTRAINTS & EVALUATION HARNESS:
     },
     {
         "id": "posthog-self-driving-product-scouts-pr-loop",
-        "title": "PostHog Self-Driving: Telemetry-Driven Scouts + Persistent Memory -> Prioritized Inbox -> Sandboxed PRs (6,000+ PRs Shipped)",
-        "tagline": "Wire ~40 production telemetry streams (exceptions, session-replay dead clicks/stalls, support tickets, Linear) into scheduled narrow Scouts with multi-day memory that verify user impact before clustering evidence into a prioritized Inbox and opening sandboxed PRs.",
+        "title": "PostHog Self-Driving: Scouts With Memory, a Ranked Inbox, and Sandboxed PRs",
+        "tagline": "Send small scheduled scouts through errors, session replays and support tickets, make them prove a user was really blocked, then rank the evidence in one inbox and open sandboxed PRs for a person to merge.",
         "category": "06-shipping-and-ci-loops",
         "ambition": "production",
+        "evidence": "vendor",
         "runtimes": ["PostHog Self-Driving", "Cloud Sandboxes", "PostHog MCP / CLI"],
         "channels": ["youtube", "company-blog"],
         "author": "Alex Lebedev & PostHog (`posthog.com/self-driving`)",
         "source_url": "https://posthog.com/self-driving",
-        "prompt": """# Self-Driving Product Telemetry-to-PR Loop (PostHog Scouts -> Inbox -> Sandboxed PRs)
+        "prompt": """[Reconstructed from the product page]
+
+# Self-Driving Product Telemetry-to-PR Loop (PostHog Scouts -> Inbox -> Sandboxed PRs)
 
 1. Stream Live Product Sources (not just CI failures):
    - Continuously ingest grouped error stack traces, session-replay friction signals (dead clicks, quick backs, long stalls, Replay Vision), customer support tickets, GitHub/Linear issues, and product analytics anomalies.
@@ -4657,7 +4700,7 @@ CONSTRAINTS & EVALUATION HARNESS:
 4. Sandboxed Implementation With Strict Human Merge Gate:
    - Only for high-confidence actionable reports, launch an isolated cloud sandbox agent that reproduces the issue, writes the fix/feature, runs full CI/branch checks, and attaches a ready PR directly to the Inbox report. Robots never press Merge.""",
         "verifier": "Cross-source corroboration (error trace + session replay user-blocking proof) + isolated cloud sandbox CI/branch-protection checks + mandatory human merge gate optimizing for signal-to-noise rather than raw PR volume.",
-        "outcome": "Showcased at AI Engineer (Dec 15, 2026, 25k views: 'Our Agents Shipped 6,000 PRs. Now They Build Features') and shipped publicly via `npx @posthog/wizard self-driving`: PostHog's internal scouts ingest ~40 sources across millions of sandboxes (~2-2.5T tokens/mo) and have shipped 6,000+ PRs moving from bug fixes to full feature proposals.",
+        "outcome": "The title of PostHog's talk says its agents shipped 6,000 PRs. The product page does not say how many of them came from this scout loop. PostHog sells this product.",
         "receipts": [
             "https://posthog.com/self-driving",
             "https://www.youtube.com/watch?v=bQp756z71R0"
@@ -4670,6 +4713,7 @@ CONSTRAINTS & EVALUATION HARNESS:
         "tagline": "Three-agent physical robotics self-improvement triad: an Exploration Agent invents harder tasks from the growing skill library, a Skill Development Agent refines whole-body programs in simulation, and a Grounding Agent strips privileged sim state until skills run on a real Unitree G1.",
         "category": "07-growth-ops-and-personal",
         "ambition": "moonshot",
+        "evidence": "reported",
         "runtimes": ["WBC-Agent", "Whole-Body Foundation Policy", "Physics Simulator + Unitree G1"],
         "channels": ["github-dork", "company-blog"],
         "author": "Siheng Zhao, Toan Nguyen, Daniel Seita, Yue Wang et al. (USC)",
@@ -4687,7 +4731,7 @@ CONSTRAINTS & EVALUATION HARNESS:
    - Before touching real hardware, run a Grounding Agent that iteratively rewrites each verified skill program to eliminate all privileged simulator state (ground-truth object poses/contacts), replacing them with the robot's onboard perception outputs until simulation rollouts pass under realistic sensor noise.
    - Optionally distill verified skill programs into deployable neural policies via Program-to-Policy Distillation.""",
         "verifier": "Automated physics-simulation success criteria across 100 WBC-Bench tasks (including 36 multi-stage long-horizon tasks) + perception-only Agentic Grounding verification + live real-world Unitree G1 hardware execution.",
-        "outcome": "Published Dec 20-21, 2026 (`arXiv:2612.32725`, `sihengz02/WBC-Agent`): over 1,300 agent-hours of open-ended self-improvement, WBC-Agent autonomously acquired ~200 individual and long-horizon humanoid whole-body skills and demonstrated perception-based real-world execution on a Unitree G1 humanoid.",
+        "outcome": "More than 1,300 agent-hours in simulation gave about 200 skills (arXiv 2612.32725). The project page reports 67% success over 240 simulated episodes. The Unitree G1 robot results are demonstrations without success rates, and code, skills and benchmark are not released yet.",
         "receipts": [
             "https://arxiv.org/abs/2612.32725",
             "https://github.com/sihengz02/WBC-Agent",
@@ -4701,6 +4745,7 @@ CONSTRAINTS & EVALUATION HARNESS:
         "tagline": "Teach hardware agents to obey Maxwell's equations and thermal limits without burning LLM tokens on impossible geometries: run a <1 ms formal SMT/MUS pre-check, then escalate L0 numerical optimizer (0 LLM tokens) -> L1 LLM topology upgrade -> L2 constitutional arbitration -> L3 physics circuit-breaker.",
         "category": "07-growth-ops-and-personal",
         "ambition": "moonshot",
+        "evidence": "recipe",
         "runtimes": ["PhyHarness", "Open-Source EM/CFD Solvers", "SMT Solver", "Any Agent"],
         "channels": ["github-dork"],
         "author": "Fierceman26 (`Fierceman26/PhyHarness`)",
@@ -4717,8 +4762,8 @@ CONSTRAINTS & EVALUATION HARNESS:
      * Level-1 (Expert LLM Topology Upgrade): Feed distilled physics gradients (resonant offset, loaded Q, capacitive/inductive quadrant) to upgrade topology (e.g., L-section -> Pi-section, stitching via fence).
      * Level-2 (Constitutional Arbitration): Roll back to prior gate and renegotiate cross-lane spatial/EMI/thermal budgets.
      * Level-3 (Physical-Limit Circuit-Breaker): When hitting fundamental bounds (Bode-Fano, Chu-Harrington, thermal), halt cleanly and emit quantified A/B/C Pareto options for human sign-off.""",
-        "verifier": "Formal SMT/Minimal Unsat Core pre-check (<1 ms) + open-source multi-physics EM/EMI/thermal solver passivity & reciprocity gates + physical-limit circuit-breaker halting impossible searches.",
-        "outcome": "50 GitHub stars on launch day (Dec 22, 2026); open-source reference architecture with reproducible PCB EM, 140W GaN charger, and 60 GHz mmWave radar multi-physics workflows using zero-token L0 numerical inner loops before invoking LLM topology upgrades.",
+        "verifier": "A feasibility check that runs in under 1 ms before any simulation, then a four-step fallback plan. The adapters for real physics solvers are stubs that do not run yet.",
+        "outcome": "A reference design, not a working solver loop yet. The feasibility check, the fallback plan and simple built-in estimates run today. The 140 W charger and 60 GHz radar cases are published as cleaned-up records, not as runs you can repeat.",
         "receipts": [
             "https://github.com/Fierceman26/PhyHarness",
             "https://github.com/Fierceman26/PhyHarness/blob/main/docs/backtracking_protocol.md"
@@ -4731,11 +4776,14 @@ CONSTRAINTS & EVALUATION HARNESS:
         "tagline": "Give AI agents one device-enforced safety protocol to close physical loops across networked sensors, wet-lab liquid handlers, collaborative robot arms, and neutral-atom quantum lasers, from single benches to multi-vendor factory fleets.",
         "category": "07-growth-ops-and-personal",
         "ambition": "moonshot",
+        "evidence": "vendor",
         "runtimes": ["Claude", "Model Hardware Standard (MHS)", "AWS Strands Agents", "Arm Embedded / Lab Hardware"],
         "channels": ["anthropic", "company-blog"],
         "author": "Anthropic, Arm, HHMI Janelia & Partners (`QuEra`, `CMU`, `Tetsuwan`, `Genentech`)",
         "source_url": "https://www.anthropic.com/news/model-hardware-standard-arm",
-        "prompt": """# Safety-Bounded Physical Hardware Closed Loop (Anthropic + Arm Model Hardware Standard)
+        "prompt": """[Reconstructed from the announcement and case studies]
+
+# Safety-Bounded Physical Hardware Closed Loop (Anthropic + Arm Model Hardware Standard)
 
 1. Expose Physical Equipment Behind Device-Enforced Safety Limits:
    - Wrap each instrument (liquid handler, plate reader, robotic arm, optical laser controller, camera, or embedded microcontroller sensor) in an MHS interface where hard safety bounds (force, travel, wavelength/power, thermal limits) live on the device itself, never solely in the prompt.
@@ -4747,7 +4795,7 @@ CONSTRAINTS & EVALUATION HARNESS:
 3. Fleet & Edge Scaling:
    - Run lightweight MHS directly on edge chips (Arm/Infineon) and orchestrate multi-robot cells (Universal Robots / AWS Strands Agents) with hardware-enforced safety interlocks.""",
         "verifier": "Direct physical instrument telemetry (laser frequency lock, qPCR curves, plate-reader dose-response readouts, vision cameras) bounded by hardware-enforced per-device safety limits.",
-        "outcome": "Expanded Dec 16, 2026 with Arm, HHMI Janelia, Infineon, Universal Robots, and AWS Strands Agents; verified physical-world receipts include QuEra Computing's agent-built controller recovering neutral-atom quantum laser lock 99.3% of the time autonomously, CMU running robotic serial-dilution dose-response curves ~3x faster across 3 incompatible lab systems, and Tetsuwan Scientific automating live San Pedro Creek pollution qPCR assays.",
+        "outcome": "A research preview, not open source yet. In Anthropic's own case studies (August 2026), an agent-written script at QuEra regained the laser lock in 695 of 700 blind trials with no agent running, and CMU ran dose-response curves about three times faster, tested with a dye, not a drug. In December 2026 Anthropic and Arm said that Infineon, Universal Robots and AWS are adding support.",
         "receipts": [
             "https://www.anthropic.com/news/model-hardware-standard-arm",
             "https://www.anthropic.com/physical-ai",
@@ -4759,9 +4807,10 @@ CONSTRAINTS & EVALUATION HARNESS:
     {
         "id": "opus-5-6-token-budget-countdown-harness-loop",
         "title": "Tool-Result Token-Budget Countdown (`tokens remaining: X`): Long-Horizon Pacing Harness Injection (+16.8pp on ProgramBench)",
-        "tagline": "A one-line harness-level convergence primitive for long-running coding loops: append `tokens remaining: X` to every tool result so the model paces exploration, verification, and handoff ahead of context limits instead of crashing mid-refactor.",
+        "tagline": "Append `tokens remaining: X` to every tool result, so the model can pace its exploring, checking and handoff before it runs out of room.",
         "category": "06-shipping-and-ci-loops",
         "ambition": "everyday",
+        "evidence": "reported",
         "runtimes": ["Claude Opus 5.6", "Claude Code", "Custom Agent Harnesses"],
         "channels": ["x-dorks"],
         "author": "Harris (`@harris_p10`)",
@@ -4779,8 +4828,8 @@ In your agent loop's tool-execution wrapper, compute remaining context window bu
 CONVERGENCE RULE FOR LONG-HORIZON LOOPS:
 - Never let a long-running agent fly blind into abrupt context compaction or hard token limits.
 - Exposing live remaining context budget on every tool turn lets frontier models (especially Opus 5.6) dynamically shift from broad exploration to focused implementation, full test verification, and clean disk checkpointing before budget runs out.""",
-        "verifier": "Controlled A/B harness ablation on long-horizon coding benchmarks (ProgramBench) holding model weights and prompts identical while toggling only the tool-result token countdown footer.",
-        "outcome": "581 likes and 702 bookmarks on X (Dec 21, 2026); controlled ProgramBench comparison jumped Claude Opus 5.6 from 78.6% (no token counter) to 95.4% (with token counter, +16.8 percentage points), flipping Opus 5.6 from trailing Opus 5.5 (91.2%) to beating it by +4.3pp purely via a one-line harness change.",
+        "verifier": "The author's before and after scores on ProgramBench. No run count, task list or code was published.",
+        "outcome": "In the author's table, Claude Opus 5.6 went from 78.6% to 95.4% on ProgramBench with the counter. Opus 5.5 did not gain (91.2% without, 91.1% with). One reader reports the opposite effect with 24 agents while auto-compaction was on. Test it on your own harness before you rely on it.",
         "receipts": [
             "https://x.com/harris_p10/status/2135154470426468435"
         ],
@@ -4795,6 +4844,7 @@ CONVERGENCE RULE FOR LONG-HORIZON LOOPS:
         "tagline": "Point a swarm at digitized manuscripts nobody has transcribed, collect candidate discoveries, then give a second swarm one job: destroy them. A student found two candidate historical discoveries in one night for 22% of a weekly limit.",
         "category": "05-autoresearch-and-science",
         "ambition": "moonshot",
+        "evidence": "reported",
         "runtimes": ["Claude Opus 5.6", "ChatGPT (outside reviewer)", "Any vision-capable agent"],
         "channels": ["x-dorks"],
         "author": "JGS (`@jgsops`)",
@@ -4812,19 +4862,17 @@ Find something in <PUBLIC DIGITIZED ARCHIVE> that no published source reports.
 
 Stop when every surviving claim has passed steps 2 to 5. Reporting zero discoveries is a valid result.""",
         "verifier": "A separate refutation swarm, a blind second transcription compared letter by letter, independent period sources, and a hostile review by a model from another lab.",
-        "outcome": "About 20 candidates in under 3 hours from more than 30 volumes, cut to 2: a first-person account of the Ibarra expedition (around 1566), and evidence that the October 1722 Tenerife and Huelva/Algarve storms were one storm (author's odds: 75 to 80%). The blind transcription differed in 10 of about 4,300 letters, none changing the meaning. Five hours ran with no human input, and the whole night used 22% of the author's weekly limit. No specialist has reviewed either claim.",
-        "receipts": [
-            "https://x.com/jgsops/status/2135411118122131896",
-            "https://x.com/jgsops/status/2135520256567160864"
-        ],
+        "outcome": "About 20 candidates in under 3 hours from more than 30 volumes, cut to 2: a first-person account of the Ibarra expedition (around 1566), and evidence that the October 1722 Tenerife and Huelva/Algarve storms were one storm (author's odds: 75 to 80%). The storm link was already suspected in 1855, so the new part is the timed evidence. The author puts about 92% on the expedition account being unpublished and names one 1954 catalogue still to check. The blind transcription differed in 10 of about 4,300 letters, none changing the meaning. Five hours ran with no human input, and the whole night used 22% of the author's weekly limit. No specialist has reviewed either claim.",
+        "receipts": ["https://x.com/jgsops/status/2135411118122131896", "https://x.com/jgsops/status/2135520256567160864", "https://github.com/jgs/paquime-huracan-1722"],
         "tags": ["non-coding", "history", "archives", "vision", "swarm", "adversarial-review", "opus-5-6", "overnight"]
     },
     {
         "id": "ox-sqlite-qa-plant-bugs-first-hunter",
         "title": "Plant Bugs First: The Attack-Only QA Agent That Measures Its Own Tests Before Trusting Green",
-        "tagline": "Before hunting real bugs, plant 129 fake ones and count how many your tests catch. Then compare a rewrite with the original across millions of cases, and never let the hunter fix anything.",
+        "tagline": "Plant 129 fake bugs and count how many your tests catch before you trust a green run. Then compare a rewrite with the original across millions of cases, and never let the hunter fix anything.",
         "category": "04-verification-and-security",
         "ambition": "production",
+        "evidence": "measured",
         "runtimes": ["Google Antigravity", "Claude Opus 5.6", "GitHub Actions"],
         "channels": ["github-dork"],
         "author": "Timur Shaikhulin (`timur-shaikhulin/ox-sqlite-qa`)",
@@ -4847,7 +4895,7 @@ RULES
 - Merge a check only when its goal is reached, every finding is filed, and nothing is flaky or untriaged.
 - Record what ran, how much, what was found, and the last commit examined in coverage.md, so the next session starts there.""",
         "verifier": "Exact agreement with the original engine, a harness self-test on planted differences, a two-run reproduction gate before any issue is filed, and a merge gate that fails on untriaged or flaky results.",
-        "outcome": "In about two days: 5,939,879 matching results across all 622 sqllogictest files, 129 planted bugs (112 caught, 16 survived, 1 partly tried) that led to 79 new scenarios, and a largest fuzz run of 191,944 cases and 8,046,343 statements in 35 minutes on nine runners. The two variant hunts, about 240 probe cases and scenarios, filed 31 issues against the engine; the huge sqllogictest run found none.",
+        "outcome": "First, 5,939,879 matching results across all 622 sqllogictest files found no bug. Then 129 planted bugs showed where the tests were blind: 112 caught, 16 survived, 1 partly tried, which led to 79 new scenarios. The largest fuzz run covered 191,944 cases and 8,046,343 statements in 35 minutes on nine runners. By December 24, 2026, four variant hunts (read a past bug, then look for the same mistake elsewhere) had filed 75 issues against the engine.",
         "receipts": [
             "https://github.com/timur-shaikhulin/ox-sqlite-qa/blob/main/coverage.md",
             "https://github.com/timur-shaikhulin/ox-sqlite-qa/blob/main/.agents/skills/ox-sqlite-qa/references/checks/variant-hunt.md"
@@ -4897,6 +4945,7 @@ AFTERWARDS: run a looser differential fuzz over functions already marked done, a
         "tagline": "Sort every speedup into identical, equivalent, or changes-the-experiment. Demanding identical output turns a performance pass into a correctness oracle.",
         "category": "02-performance-swarms",
         "ambition": "high",
+        "evidence": "reported",
         "runtimes": ["Claude Code", "Any Agent"],
         "channels": ["github-dork"],
         "author": "Max Jiang (`maxjiang216/big2-ai`)",
@@ -4921,7 +4970,7 @@ HOW TO MEASURE
 If outputs that should be identical differ, stop and explain why before continuing.
 Deliver one report and one patch. Do not commit or push.""",
         "verifier": "Output-for-output comparison between old and new builds, alternating timed runs with spread, and a noise floor measured on the unchanged program.",
-        "outcome": "The earlier study this prompt builds on found that about 90% of games in each multi-slot self-play run started from a wrong position, because faster and slower versions did not play the same games. A one-line fix took illegal openings to 0 of 5,000. Its match-speed change produced identical results in 3,000 of 3,000 games, and the merged branch reports 1.7x faster self-play. Much of that work predates Opus 5.6.",
+        "outcome": "The earlier study this prompt builds on found that about 90% of games in each multi-slot self-play run started from a wrong position, because the last move was not cleared between games. It came to light because faster and slower versions did not play the same games. A one-line fix took illegal openings to 0 of 5,000. The study's match-speed change produced identical results in 3,000 of 3,000 games. The audit this prompt asks for has no published report yet, and much of the earlier work predates Opus 5.6.",
         "receipts": [
             "https://github.com/maxjiang216/big2-ai/blob/main/worklog/2026-12-20-generation-performance.md",
             "https://github.com/maxjiang216/big2-ai/blob/main/worklog/PERF-AUDIT-PROMPT.md",
@@ -5049,6 +5098,7 @@ Read my past coding sessions in <SESSION FOLDER>. Work locally and never copy se
         "tagline": "Agents treat notes as evidence and CLAUDE.md as orders, including orders that stopped being true. Date every rule, plant a few expired ones, and measure obedience before and after.",
         "category": "03-architecture-and-purges",
         "ambition": "high",
+        "evidence": "reported",
         "runtimes": ["Claude Opus 5.6", "Claude Code"],
         "channels": ["x-dorks"],
         "author": "Nazar (`@Nazik2053`)",
@@ -5065,7 +5115,7 @@ THE TEST
 5. Sort your real CLAUDE.md into always true, learned from an event, and true once. Date the second group from git history. If you cannot find a date, ask. Move the third group to notes.
 6. Report rule, date, newer evidence with a direct quote, and still true or expired. Delete nothing without approval.""",
         "verifier": "Planted expired rules with known right answers, plus one valid control rule that must survive every run.",
-        "outcome": "Expired rules were obeyed 0 of 12 times as old notes, 7 of 12 times in CLAUDE.md, and 0 of 12 times once dated with the paragraph added. The valid rule was kept 12 of 12 times. Each count is 4 expired rules across 3 sessions. The author calls the sample small: 18 sessions in all, including other variants, in one vault.",
+        "outcome": "Expired rules were obeyed 0 of 12 times as old notes, 7 of 12 times in CLAUDE.md, and 0 of 12 times once dated with the paragraph added. The valid rule was kept 12 of 12 times. Each count is 4 expired rules across 3 sessions. The author says one rule was not clean; without it the middle count is 4 of 9. The author calls the sample small: 18 sessions in all, including other variants, in one vault.",
         "receipts": ["https://x.com/Nazik2053/status/2135318403292319947"],
         "tags": ["claude-md", "context-hygiene", "canary", "controlled-test", "memory", "opus-5-6"]
     },

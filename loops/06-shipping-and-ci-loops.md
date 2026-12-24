@@ -47,8 +47,8 @@
 - [Adaptive 6-Phase `/swarm` Prompt: Complexity Gate, Isolated Investigators & Zero-Trust Verification](#jumperz-adaptive-6-phase-neon-swarm): Screenshot-only `/swarm` contract for Antigravity + Gemini 4 Neon: smallest effective swarm, facts-not-conclusions parallel investigators, adversarial synthesis, fresh zero-trust verifiers, and untracked `SWARM_STATE.md`.
 - [Shopify's 90-Day Closed-Loop Software Factory (Ruby → Rust Storefront Renderer)](#shopify-90day-rust-storefront-factory): Took a fleet of AI agents from 20 passing specs to 80 billion requests/day in 90 days via Prism-imported JSON parity specs, out-of-band shadow-traffic diff discovery, and a cross-machine Usenet claim board.
 - [Theo `t3dotgg/tstack` `/catch-up` & `/swarm` Neon-Vetting Lifecycle Loop](#theo-tstack-catchup-and-swarm-vetting-loop): Manage dozens of parallel agent threads without drowning: audit stale work against live `origin` and teammate PRs (`DROP` + handle-scoped cleanup + auto-settle vs `CONTINUE` + `git range-diff` + 15s ELI5), and vet swarm PRs with a 3-question Neon rubric.
-- [PostHog Self-Driving: Telemetry-Driven Scouts + Persistent Memory -> Prioritized Inbox -> Sandboxed PRs (6,000+ PRs Shipped)](#posthog-self-driving-product-scouts-pr-loop): Wire ~40 production telemetry streams (exceptions, session-replay dead clicks/stalls, support tickets, Linear) into scheduled narrow Scouts with multi-day memory that verify user impact before clustering evidence into a prioritized Inbox and opening sandboxed PRs.
-- [Tool-Result Token-Budget Countdown (`tokens remaining: X`): Long-Horizon Pacing Harness Injection (+16.8pp on ProgramBench)](#opus-5-6-token-budget-countdown-harness-loop): A one-line harness-level convergence primitive for long-running coding loops: append `tokens remaining: X` to every tool result so the model paces exploration, verification, and handoff ahead of context limits instead of crashing mid-refactor.
+- [PostHog Self-Driving: Scouts With Memory, a Ranked Inbox, and Sandboxed PRs](#posthog-self-driving-product-scouts-pr-loop): Send small scheduled scouts through errors, session replays and support tickets, make them prove a user was really blocked, then rank the evidence in one inbox and open sandboxed PRs for a person to merge.
+- [Tool-Result Token-Budget Countdown (`tokens remaining: X`): Long-Horizon Pacing Harness Injection (+16.8pp on ProgramBench)](#opus-5-6-token-budget-countdown-harness-loop): Append `tokens remaining: X` to every tool result, so the model can pace its exploring, checking and handoff before it runs out of room.
 - [Night Shift With a Taste File: 19 Reviewed Changes, One Moonshot, and a Thumbs-Up Page by Morning](#bogoch-night-shift-taste-memory): Wake up to one branch and one page of before and after screenshots. Your thumbs up or down is saved to a taste file, so the next night starts from what you liked.
 
 ---
@@ -968,14 +968,17 @@ Force every parallel swarm thread to vet its proposed diff with Neon (or a separ
 ---
 
 <a id="posthog-self-driving-product-scouts-pr-loop"></a>
-## PostHog Self-Driving: Telemetry-Driven Scouts + Persistent Memory -> Prioritized Inbox -> Sandboxed PRs (6,000+ PRs Shipped)
+## PostHog Self-Driving: Scouts With Memory, a Ranked Inbox, and Sandboxed PRs
 
-*Wire ~40 production telemetry streams (exceptions, session-replay dead clicks/stalls, support tickets, Linear) into scheduled narrow Scouts with multi-day memory that verify user impact before clustering evidence into a prioritized Inbox and opening sandboxed PRs.*
+*Send small scheduled scouts through errors, session replays and support tickets, make them prove a user was really blocked, then rank the evidence in one inbox and open sandboxed PRs for a person to merge.*
 
 - **Author / Source:** Alex Lebedev & PostHog (`posthog.com/self-driving`) · [https://posthog.com/self-driving](https://posthog.com/self-driving)
+- **Evidence:** `vendor` (the only evidence comes from someone selling the product)
 - **Ambition:** `production` · **Runtimes:** `PostHog Self-Driving`, `Cloud Sandboxes`, `PostHog MCP / CLI` · **Discovery Channels:** `youtube`, `company-blog`
 
 ```text
+[Reconstructed from the product page]
+
 # Self-Driving Product Telemetry-to-PR Loop (PostHog Scouts -> Inbox -> Sandboxed PRs)
 
 1. Stream Live Product Sources (not just CI failures):
@@ -993,7 +996,7 @@ Force every parallel swarm thread to vet its proposed diff with Neon (or a separ
 ```
 
 - **Verifier / Stop Signal:** Cross-source corroboration (error trace + session replay user-blocking proof) + isolated cloud sandbox CI/branch-protection checks + mandatory human merge gate optimizing for signal-to-noise rather than raw PR volume.
-- **Observed Outcome / Receipts:** Showcased at AI Engineer (Dec 15, 2026, 25k views: 'Our Agents Shipped 6,000 PRs. Now They Build Features') and shipped publicly via `npx @posthog/wizard self-driving`: PostHog's internal scouts ingest ~40 sources across millions of sandboxes (~2-2.5T tokens/mo) and have shipped 6,000+ PRs moving from bug fixes to full feature proposals.
+- **Observed Outcome / Receipts:** The title of PostHog's talk says its agents shipped 6,000 PRs. The product page does not say how many of them came from this scout loop. PostHog sells this product.
 - **Primary Links:** [receipt 1](https://posthog.com/self-driving) · [receipt 2](https://www.youtube.com/watch?v=bQp756z71R0)
 
 ---
@@ -1001,9 +1004,10 @@ Force every parallel swarm thread to vet its proposed diff with Neon (or a separ
 <a id="opus-5-6-token-budget-countdown-harness-loop"></a>
 ## Tool-Result Token-Budget Countdown (`tokens remaining: X`): Long-Horizon Pacing Harness Injection (+16.8pp on ProgramBench)
 
-*A one-line harness-level convergence primitive for long-running coding loops: append `tokens remaining: X` to every tool result so the model paces exploration, verification, and handoff ahead of context limits instead of crashing mid-refactor.*
+*Append `tokens remaining: X` to every tool result, so the model can pace its exploring, checking and handoff before it runs out of room.*
 
 - **Author / Source:** Harris (`@harris_p10`) · [https://x.com/harris_p10/status/2135154470426468435](https://x.com/harris_p10/status/2135154470426468435)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `everyday` · **Runtimes:** `Claude Opus 5.6`, `Claude Code`, `Custom Agent Harnesses` · **Discovery Channels:** `x-dorks`
 
 ```text
@@ -1022,8 +1026,8 @@ CONVERGENCE RULE FOR LONG-HORIZON LOOPS:
 - Exposing live remaining context budget on every tool turn lets frontier models (especially Opus 5.6) dynamically shift from broad exploration to focused implementation, full test verification, and clean disk checkpointing before budget runs out.
 ```
 
-- **Verifier / Stop Signal:** Controlled A/B harness ablation on long-horizon coding benchmarks (ProgramBench) holding model weights and prompts identical while toggling only the tool-result token countdown footer.
-- **Observed Outcome / Receipts:** 581 likes and 702 bookmarks on X (Dec 21, 2026); controlled ProgramBench comparison jumped Claude Opus 5.6 from 78.6% (no token counter) to 95.4% (with token counter, +16.8 percentage points), flipping Opus 5.6 from trailing Opus 5.5 (91.2%) to beating it by +4.3pp purely via a one-line harness change.
+- **Verifier / Stop Signal:** The author's before and after scores on ProgramBench. No run count, task list or code was published.
+- **Observed Outcome / Receipts:** In the author's table, Claude Opus 5.6 went from 78.6% to 95.4% on ProgramBench with the counter. Opus 5.5 did not gain (91.2% without, 91.1% with). One reader reports the opposite effect with 24 agents while auto-compaction was on. Test it on your own harness before you rely on it.
 - **Primary Links:** [receipt 1](https://x.com/harris_p10/status/2135154470426468435)
 
 ---

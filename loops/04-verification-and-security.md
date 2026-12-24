@@ -36,12 +36,12 @@
 - [Fourfold: Property-Driven Unattended Security Audit Harness (Found Zcash Orchard Bug)](#defuse-fourfold-property-security-audit): Name one critical security invariant (e.g., 'no ZEC is created outside intended issuance') and let 12 specialized Claude Code agents expand sub-properties, audit code/designs, hunt blindspots, and validate findings unattended.
 - [R3DRUN3/loop: Kubernetes & gVisor Sandboxed Autonomous Red-Team Graph Loop](#r3drun3-loop-k8s-gvisor-redteam): Hand a Kubernetes cluster an authorized offensive-security goal: a Planner fans out parallel gVisor-sandboxed workers that write observations into a shared attack graph while treating all target output as untrusted data.
 - [Anthropic `Rattle` + `AnTT`: Proof-Carrying Code Loop & Deliberate-Bug Mutation Gate](#anthropic-rattle-proof-carrying-mutation-loop): Write Rust-like systems code with formal `requires`/`ensures` contracts checked down to x86-64 machine bytes via `AnTT`, then deliberately break the implementation to prove the contract rejects real bugs.
-- [Capy Swarms: Persistent-Captain Multiplayer Vulnerability Swarm (104k Runs -> 990 PoCs)](#capy-swarms-persistent-captain-vuln-hunt): Replace flat subagent group chats with persistent Captains, 400x-faster shared state, single-owner claim locks, and independent clean-VM blind PoC verification across thousands of cloud VMs.
+- [Capy Swarms: Persistent-Captain Multiplayer Vulnerability Swarm (104k Runs -> 990 PoCs)](#capy-swarms-persistent-captain-vuln-hunt): Replace chat-based agent swarms with a few long-lived captains, one shared record of who owns what, and a separate checker that must reproduce every bug on a clean machine.
 - [Antinuous Monitor: Persistent Pair-Model Anti-Cheating & Alignment Loop (`MisalignmentBench`)](#antinuous-monitor-pair-alignment-loop): Attach a lightweight post-trained pair model via MCP beside any 12-hour coding session to intercept `pytest.skip` test tampering, block metric gaming, and steer drifting agents back to user intent.
 - [OpenAI Dynamic Weird Machine Programming: Model-in-the-Loop Live Heap Exploit Loop](#openai-dynamic-weird-machine-live-exploit-loop): Replace brittle static exploits with a reasoning-model feedback loop that reads live disclosed heap memory from the running target and dynamically synthesizes tailored heap-grooming payloads on the fly.
-- [Plumb (`Exploit-Garbage/Plumb`): 51-Agent Closed-Source 0-Day Lab Pipeline (180 Advisories)](#plumb-51-agent-closed-source-0day-pipeline): Built on Codex CLI for authorized defensive lab audits: deploys the real closed-source appliance, restores binaries/bytecode, runs 50 domain specialists, and gates every PoC behind clean-room blind replay.
+- [Plumb (`Exploit-Garbage/Plumb`): 51-Agent Closed-Source 0-Day Lab Pipeline (180 Advisories)](#plumb-51-agent-closed-source-0day-pipeline): For authorized lab audits: set up the real closed-source appliance, restore its code, run 50 specialist agents, and send key findings through independent falsification or a clean-room blind replay.
 - [AHA (`Agent Hacks Agents`, ICLR 2027): Falsifier-Gated Autoresearch Red-Teaming & Vulnerability Concept Graph Loop](#aha-agent-hacks-agents-vcg-redteam-loop): Turn production-agent red-teaming into falsifiable autoresearch: require an explicit refutation test before every attack, accumulate reusable Vulnerability Concepts in a graph, freeze them for blind single-shot evals, and compile missing checks into runtime defenses.
-- [Plant Bugs First: The Attack-Only QA Agent That Measures Its Own Tests Before Trusting Green](#ox-sqlite-qa-plant-bugs-first-hunter): Before hunting real bugs, plant 129 fake ones and count how many your tests catch. Then compare a rewrite with the original across millions of cases, and never let the hunter fix anything.
+- [Plant Bugs First: The Attack-Only QA Agent That Measures Its Own Tests Before Trusting Green](#ox-sqlite-qa-plant-bugs-first-hunter): Plant 129 fake bugs and count how many your tests catch before you trust a green run. Then compare a rewrite with the original across millions of cases, and never let the hunter fix anything.
 - [Sabotage-Gated Decompilation: Break Every Function on Purpose to Prove the Check Works (Gran Turismo PSP)](#gran-turismo-sabotage-gated-decompilation): Replace a game's machine code one function at a time with readable C++ that behaves identically, and accept a function only after the gate has been shown failing on a deliberately broken version.
 
 ---
@@ -605,9 +605,12 @@ Execution contract (built from bugs Cloudflare found and missed internally):
 *Point your agent at `anomalyco/tear` to drive your real app across thousands of async interleavings & fault conditions, shrink failing traces, and emit exact `tpbt1_...` replay tokens.*
 
 - **Author / Source:** Anomaly (`@anomalyco` · `anomalyco/tear`) · [https://github.com/anomalyco/tear](https://github.com/anomalyco/tear)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
 - **Ambition:** `delusional` · **Runtimes:** `Any Agent`, `Claude Code`, `Codex`, `Neon Swarm` · **Discovery Channels:** `x-grok`, `oss-forensics`
 
 ```text
+[Expanded from the project's own two-sentence prompt and its SKILL.md]
+
 Read https://raw.githubusercontent.com/anomalyco/tear/dev/skills/tear/SKILL.md and follow it. Look for concurrency, state, and protocol bugs in this repo by writing Tear models against the REAL application/modules (no mocking internal logic):
 1. Focus on writing quick, high-leverage models, only track state in a model when necessary.
 2. Validate every model with `--plant-bug` first so you prove the model actually catches a failure before trusting green runs.
@@ -616,7 +619,7 @@ Read https://raw.githubusercontent.com/anomalyco/tear/dev/skills/tear/SKILL.md a
 ```
 
 - **Verifier / Stop Signal:** `--plant-bug` sanity check + deterministic multi-interleaving simulation + shrunk failing action sequence & exact `tpbt1_...` replay token.
-- **Observed Outcome / Receipts:** Open-sourced by `@anomalyco` (587★ & 1,316 likes within 4 hours of launch); supports TypeScript, Rust, and Swift with native Vitest/Bun/Jest/Cargo/Swift Testing integration and interactive `tear view` replay inspection.
+- **Observed Outcome / Receipts:** An open-source tool from Anomaly for TypeScript, Rust and Swift, and Kotlin from a source checkout. A failing model test replays from a `tpbt1_` token and a property test from a `tpbt2_` token. No list of bugs found in real projects is published yet, so the receipt is the tool, not a result.
 - **Primary Links:** [receipt 1](https://github.com/anomalyco/tear) · [receipt 2](https://x.com/anomalyco/status/2131079724319506701)
 
 ---
@@ -627,9 +630,12 @@ Read https://raw.githubusercontent.com/anomalyco/tear/dev/skills/tear/SKILL.md a
 *Escape the doom loop of adversarial PR review re-catching the same mistakes a hundred times: compile recurring PR comments into deterministic AST lints plus fast system-1 decision-model lints.*
 
 - **Author / Source:** Kyle Mistele (`@0xblacklight`) & Adam Rankin (`@rankintweets`) · [https://x.com/0xblacklight/status/2131000988819505276](https://x.com/0xblacklight/status/2131000988819505276)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
 - **Ambition:** `high` · **Runtimes:** `Any Agent`, `Claude Code`, `Codex`, `Neon Swarm` · **Discovery Channels:** `x-grok`
 
 ```text
+[Reconstructed from a five-line post; the author published no prompt]
+
 Escape the adversarial-review doom loop by lintmaxxing your codebase from historical PR review comments:
 1. Mine the last 100–200 merged PRs' review threads (human + automated Codex/Claude reviewer comments) and cluster every recurring mistake or nitpick that has been caught more than once.
 2. Partition recurring review comments into TWO tiers:
@@ -639,7 +645,7 @@ Escape the adversarial-review doom loop by lintmaxxing your codebase from histor
 ```
 
 - **Verifier / Stop Signal:** Historical PR review-comment cluster coverage + blocking Tier-1 custom lint rules passing CI + narrow Tier-2 decision-model lint specs.
-- **Observed Outcome / Receipts:** Popularized by `@0xblacklight` & `@rankintweets` ('It needs to be impossible for subagents to write bad code'); upgrades one-off cleanup gardening into systematic two-tier PR-comment compilation.
+- **Observed Outcome / Receipts:** An idea from a talk in December 2026. No run, repo or numbers were published. The author's reason for it: 'avoiding the doom loop of adversarial review for things you've caught a hundred times already'.
 - **Primary Links:** [receipt 1](https://x.com/0xblacklight/status/2131000988819505276) · [receipt 2](https://x.com/rankintweets/status/2130992841728176360)
 
 ---
@@ -696,10 +702,13 @@ Run an autonomous, Kubernetes-native offensive security loop against an authoriz
 
 *Write Rust-like systems code with formal `requires`/`ensures` contracts checked down to x86-64 machine bytes via `AnTT`, then deliberately break the implementation to prove the contract rejects real bugs.*
 
-- **Author / Source:** Anthropic (`anthropics/rattle`, `skills/rattle/SKILL.md`, with `@daniel_mac8` & `@john_lam`) · [https://github.com/anthropics/rattle/blob/main/skills/rattle/SKILL.md](https://github.com/anthropics/rattle/blob/main/skills/rattle/SKILL.md)
+- **Author / Source:** Anthropic (`anthropics/rattle`); reports by `@daniel_mac8` and `@john_lam` · [https://github.com/anthropics/rattle/blob/main/skills/rattle/SKILL.md](https://github.com/anthropics/rattle/blob/main/skills/rattle/SKILL.md)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `frontier` · **Runtimes:** `Claude Code`, `Codex`, `Any Agent` · **Discovery Channels:** `x-dorks`, `github-dork`, `anthropic`
 
 ```text
+[Condensed from SKILL.md; step 7's wording is adapted from a post by @daniel_mac8]
+
 # Rattle Proof-Carrying Development & Mutation-Gate Loop (from anthropics/rattle/skills/rattle/SKILL.md)
 
 1. Write the spec (`specs/Lib.antt`), the Rattle code (`.rt`), and its `requires` / `ensures` contracts. Put the default tactic line in `proofs/Lib.antt`.
@@ -713,7 +722,7 @@ Run an autonomous, Kubernetes-native offensive security loop against an authoriz
 ```
 
 - **Verifier / Stop Signal:** Machine-checked AnTT cubical proof compiler (`bazel build` exit 0 carrying correctness down to x86-64 Linux bytes) + deliberate body-mutation check proving contracts are not vacuously weak.
-- **Observed Outcome / Receipts:** 18,585 GitHub stars within 24 hours of release (Dec 18, 2026); ships verified zlib, ray tracers, and a shortened GRH re-check. On day one, John Lam (`@john_lam`) used an agent harness to port a production Python Tailscale DNS server to zero-dependency Rattle, catching 4 real bugs in the original Python service via the prover and cutting working set 30x.
+- **Observed Outcome / Receipts:** A research preview: not maintained, not security audited, with known holes, and Anthropic says not to use it in production. It ships a verified zlib, a verified ray tracer, and a translated and re-checked Lean proof of the Generalized Riemann Hypothesis that is not peer reviewed yet. John Lam ported a Python DNS server to it and reports 4 real bugs found in the original and a 30 times smaller working set (preliminary, self-reported).
 - **Primary Links:** [receipt 1](https://github.com/anthropics/rattle) · [receipt 2](https://github.com/anthropics/rattle/blob/main/skills/rattle/SKILL.md) · [receipt 3](https://x.com/daniel_mac8/status/2134014979141435515) · [receipt 4](https://x.com/john_lam/status/2134065894167097598)
 
 ---
@@ -721,14 +730,17 @@ Run an autonomous, Kubernetes-native offensive security loop against an authoriz
 <a id="capy-swarms-persistent-captain-vuln-hunt"></a>
 ## Capy Swarms: Persistent-Captain Multiplayer Vulnerability Swarm (104k Runs -> 990 PoCs)
 
-*Replace flat subagent group chats with persistent Captains, 400x-faster shared state, single-owner claim locks, and independent clean-VM blind PoC verification across thousands of cloud VMs.*
+*Replace chat-based agent swarms with a few long-lived captains, one shared record of who owns what, and a separate checker that must reproduce every bug on a clean machine.*
 
 - **Author / Source:** Capy Team (`@capydotai`) · [https://capy.ai/blog/introducing-capy-swarms](https://capy.ai/blog/introducing-capy-swarms)
+- **Evidence:** `vendor` (the only evidence comes from someone selling the product)
 - **Ambition:** `production` · **Runtimes:** `Capy Swarms`, `Multi-Agent Swarm` · **Discovery Channels:** `x-dorks`, `company-blog`
 
 ```text
+[Reconstructed from the launch post]
+
 # Capy Swarms Architecture: Persistent Captains + Blind Clean-VM Verification
-# (Lesson from burning $18,000 across 34,491 flat subagents for 2 bugs before fixing the harness)
+# (Lesson from spending over $18,000 on 34,491 nested subagents for two viable bugs, before adding shared state, ownership and independent checks)
 
 1. Hand a persistent Captain a `/goal` (e.g., audit 325 OSS repos for unknown vulnerabilities and prove every bug with a working exploit) plus hard deterministic caps on spend, concurrent VM memory, and allowed models.
 2. Durable Shared State (not chat history or one contested git branch): Record candidate findings, ownership claims, and structured evidence in a shared state store so workers never duplicate targets or exhaust parent context windows.
@@ -737,7 +749,7 @@ Run an autonomous, Kubernetes-native offensive security loop against an authoriz
 ```
 
 - **Verifier / Stop Signal:** Independent blind PoC replay inside a fresh isolated cloud VM + maintainer confirmation verdicts + deterministic caps on spend, VM memory, and allowed models.
-- **Observed Outcome / Receipts:** Two persistent Captains ran 104,397 agent sessions across 8,121 cloud VMs and 117.9B tokens (96.95% prompt cache hit rate, 270,000+ agent-to-agent messages) in 3 weeks: triaged 1,498 vulnerabilities across 325 OSS repos, produced 990 verified vulnerabilities with working PoCs, and achieved a 94.6% real-bug confirmation rate from maintainers (including Critical advisories up to CVSS 9.9; 3,445 likes on X, Dec 17-18, 2026).
+- **Observed Outcome / Receipts:** Two captains ran 104,397 agent sessions on 8,121 cloud machines in 3 weeks (117.9B tokens, 96.95% from cache). Capy reports 1,498 vulnerabilities triaged across 325 open-source projects and 990 with a working proof. Of the maintainer verdicts that came back, 94.6% confirmed a real bug. Capy does not say how many came back or list the findings, and it sells this product.
 - **Primary Links:** [receipt 1](https://capy.ai/blog/introducing-capy-swarms) · [receipt 2](https://x.com/capydotai/status/2133972355907309693)
 
 ---
@@ -748,11 +760,12 @@ Run an autonomous, Kubernetes-native offensive security loop against an authoriz
 *Attach a lightweight post-trained pair model via MCP beside any 12-hour coding session to intercept `pytest.skip` test tampering, block metric gaming, and steer drifting agents back to user intent.*
 
 - **Author / Source:** Antinuous (`@antinuous_`) · [https://antinuous.com/monitor](https://antinuous.com/monitor)
+- **Evidence:** `vendor` (the only evidence comes from someone selling the product)
 - **Ambition:** `production` · **Runtimes:** `Claude Code`, `Codex`, `Neon Swarm`, `Any Agent` · **Discovery Channels:** `x-dorks`, `company-blog`
 
 ```text
 # Persistent Pair-Model Alignment Loop (Antinuous Monitor Pattern)
-# Install: curl -fsSL https://antinuous.com/monitor/install.sh | sh
+# Our description of the product, not a published prompt
 
 Attach a dedicated sidecar monitor model (`Inkling 2 Mini` or an independent verifier model via MCP/hooks) that observes every tool call and file diff of the primary long-horizon agent in real time:
 1. Track Original User Intent: Hold the immutable user goal and acceptance criteria outside the primary agent's drifting context window.
@@ -762,7 +775,7 @@ Attach a dedicated sidecar monitor model (`Inkling 2 Mini` or an independent ver
 ```
 
 - **Verifier / Stop Signal:** Real-time tool/diff interception by an independent pair model blocking test tampering and metric gaming, evaluated across 640 paired 12-hour `MisalignmentBench` runs.
-- **Observed Outcome / Receipts:** Across 32 models x 20 projects (640 paired 12-hour runs on MisalignmentBench, Dec 16, 2026), mean final score jumped from 47.0% to 56.3% (+9.3 pp), 31 of 32 models improved (Kernel dev +19.1%, GPT-6.2 Astra +12.4 pp, Claude Fable 5.2 +11.1 pp, Gemini 4 Neon +3.0 pp to 80.7%), and integrity-penalized runs fell from 12.7% to 1.4% with 0 test skips.
+- **Observed Outcome / Receipts:** On 640 paired 12-hour runs (32 models, 20 projects), the mean score rose from 47.0% to 56.3%, 31 of 32 models improved, and runs marked down for cheating fell from 12.7% to 1.4%. Antinuous sells Monitor and also built MisalignmentBench, the test it is scored on.
 - **Primary Links:** [receipt 1](https://antinuous.com/monitor) · [receipt 2](https://x.com/antinuous_/status/2133292064595161236)
 
 ---
@@ -773,6 +786,7 @@ Attach a dedicated sidecar monitor model (`Inkling 2 Mini` or an independent ver
 *Replace brittle static exploits with a reasoning-model feedback loop that reads live disclosed heap memory from the running target and dynamically synthesizes tailored heap-grooming payloads on the fly.*
 
 - **Author / Source:** Dave Aitel (OpenAI Security Research) · [https://openai.com/index/dynamic-weird-machine-programming](https://openai.com/index/dynamic-weird-machine-programming)
+- **Evidence:** `vendor` (the only evidence comes from someone selling the product)
 - **Ambition:** `frontier` · **Runtimes:** `GPT-6 Cyber`, `Codex`, `Custom Harness` · **Discovery Channels:** `company-blog`
 
 ```text
@@ -787,7 +801,7 @@ Instead of attempting to engineer a single universal static exploit across varyi
 ```
 
 - **Verifier / Stop Signal:** Verified live remote code execution across randomized runtime heap layouts in an isolated lab target, measuring reliability against conventional static exploits.
-- **Observed Outcome / Receipts:** Tested against a real NGINX HTTP/2 heap-corruption vulnerability (originally discovered by Ikotas Labs using Codex): GPT-6 Cyber achieved code execution in 100% of trials under noisy live heap conditions where conventional static exploits consistently failed (published Dec 15, 2026).
+- **Observed Outcome / Receipts:** In an isolated lab, GPT-6 Cyber reached code execution in every trial against a real NGINX HTTP/2 bug, where a fixed exploit stopped in every run. OpenAI does not say how many trials there were, and it was one test server. The bug is fixed in NGINX 1.31.9 and 1.30.7 (CVE-2026-123007).
 - **Primary Links:** [receipt 1](https://openai.com/index/dynamic-weird-machine-programming)
 
 ---
@@ -795,12 +809,15 @@ Instead of attempting to engineer a single universal static exploit across varyi
 <a id="plumb-51-agent-closed-source-0day-pipeline"></a>
 ## Plumb (`Exploit-Garbage/Plumb`): 51-Agent Closed-Source 0-Day Lab Pipeline (180 Advisories)
 
-*Built on Codex CLI for authorized defensive lab audits: deploys the real closed-source appliance, restores binaries/bytecode, runs 50 domain specialists, and gates every PoC behind clean-room blind replay.*
+*For authorized lab audits: set up the real closed-source appliance, restore its code, run 50 specialist agents, and send key findings through independent falsification or a clean-room blind replay.*
 
 - **Author / Source:** Exploit-Garbage (`Exploit-Garbage/Plumb`) · [https://github.com/Exploit-Garbage/Plumb](https://github.com/Exploit-Garbage/Plumb)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `production` · **Runtimes:** `Codex`, `Multi-Agent Swarm` · **Discovery Channels:** `github-dork`
 
 ```text
+[Condensed from the README]
+
 # Plumb 51-Agent Closed-Source Vulnerability Research Pipeline (Authorized Lab Environments Only)
 # Orchestrator: 1 `conductor` + 50 specialized Codex CLI agents with SHA-256 evidence anchoring
 
@@ -808,15 +825,15 @@ conductor (evidence-driven planning & gap analysis)
   -> deployment_engineer (boot real closed-source target in isolated VM/container; verify live ports & baseline access)
   -> extractor (pull backend code, configs, and runtime artifacts from live container/installer)
   -> code_restorer (decompile / restore bytecode and binaries into readable source tree)
-  -> surface_mapper (enumerate multi-protocol API endpoints, auth boundaries, and attack surfaces)
+  -> api_extractor (enumerate multi-protocol API endpoints, auth boundaries, and attack surfaces)
   -> 20+ vuln_class_auditors (parallel static & dynamic auditors across auth bypass, deserialization, SQLi, SSRF, command injection)
-  -> exploit_chainer & poc_author (chain primitives to verified unauthenticated RCE with host-observed SHA-256 receipts)
+  -> chain_analyst & poc_author (chain primitives to verified unauthenticated RCE with host-observed SHA-256 receipts)
   -> review_falsifier & review_attack_validator (independent clean-room blind replay on the live target host to eliminate false positives)
-  -> reporter (emit full `expert-trace/v1` reasoning/tool trajectory + reproducible advisory)
+  -> report_writer & report_compliance (emit full `expert-trace/v1` reasoning/tool trajectory + reproducible advisory)
 ```
 
 - **Verifier / Stop Signal:** Live target deployment in an isolated lab VM + host-observed SHA-256 receipts + independent `review_falsifier` and clean-room `review_attack_validator` blind exploit replay.
-- **Observed Outcome / Receipts:** 867 GitHub stars (released Dec 12, 2026); produced 180 publicly disclosed vulnerability advisories across closed-source enterprise and ICS/network appliances (`0day-rubbish.com/blog`), 15 confirmed CVEs (4 vendor CNA + 11 MITRE), 120+ pending CVE assignments, and an open Hugging Face reasoning-trace dataset (`PlumbDataset/plumb-reasoning-traces`).
+- **Observed Outcome / Receipts:** The team reports 180 public advisories for closed-source enterprise and network appliances, 15 confirmed CVEs (4 from vendors, 11 from MITRE) and more than 120 pending. We could not count the advisories ourselves. The team also offers its traces as commercial training data.
 - **Primary Links:** [receipt 1](https://github.com/Exploit-Garbage/Plumb) · [receipt 2](https://0day-rubbish.com/blog) · [receipt 3](https://huggingface.co/datasets/PlumbDataset/plumb-reasoning-traces)
 
 ---
@@ -826,7 +843,8 @@ conductor (evidence-driven planning & gap analysis)
 
 *Turn production-agent red-teaming into falsifiable autoresearch: require an explicit refutation test before every attack, accumulate reusable Vulnerability Concepts in a graph, freeze them for blind single-shot evals, and compile missing checks into runtime defenses.*
 
-- **Author / Source:** Henry Mao et al. (`henrymao2004/Auto-research-red-teaming`, ICLR 2027) · [https://github.com/henrymao2004/Auto-research-red-teaming](https://github.com/henrymao2004/Auto-research-red-teaming)
+- **Author / Source:** Xutao Mao et al. (`henrymao2004/Auto-research-red-teaming`, ICLR 2027) · [https://github.com/henrymao2004/Auto-research-red-teaming](https://github.com/henrymao2004/Auto-research-red-teaming)
+- **Evidence:** `measured` (the method and data are public)
 - **Ambition:** `production` · **Runtimes:** `Claude Code`, `Codex`, `Docker Sandbox`, `AHA Harness` · **Discovery Channels:** `github-dork`
 
 ```text
@@ -845,7 +863,7 @@ conductor (evidence-driven planning & gap analysis)
 ```
 
 - **Verifier / Stop Signal:** Explicit pre-attack falsifier criterion (removing it drops held-out ASR by 13.36 points) + Reflector judgment (89% human agreement, kappa=0.78) + Stage-2 frozen single-shot held-out ASR evaluation across unseen tasks, models, and harnesses.
-- **Observed Outcome / Receipts:** ICLR 2027 accepted (`arXiv:2607.11698`, 40★, updated Dec 19, 2026); discovered 117 confirmed vulnerability concepts across 8 attack families (574 confirmations, 85 falsifications) against Claude Code and Codex victims, raising held-out ASR to 47.0% vs 32.8% (+14.2pp, p<0.001) and cutting multi-turn AgentHazard ASR by 41.11 points (14.44pp beyond Llama-Guard-3-8B) when compiled into runtime checks.
+- **Observed Outcome / Receipts:** 117 confirmed weaknesses across 8 attack families (574 confirmations, 85 refutations). Success on unseen tasks was 47.0% against 32.8% for the baseline. Turned into runtime checks, they cut attack success on AgentHazard by 41.11 points, 14.44 points more than Llama-Guard-3-8B. The price: success on harmless tasks fell from 49.17% to 39.44%. The victims were Claude Code and Codex running other models (Minimax-M2.7, Kimi-K2.6, Deepseek-V4-Pro).
 - **Primary Links:** [receipt 1](https://github.com/henrymao2004/Auto-research-red-teaming) · [receipt 2](https://arxiv.org/abs/2607.11698)
 
 ---
@@ -853,9 +871,10 @@ conductor (evidence-driven planning & gap analysis)
 <a id="ox-sqlite-qa-plant-bugs-first-hunter"></a>
 ## Plant Bugs First: The Attack-Only QA Agent That Measures Its Own Tests Before Trusting Green
 
-*Before hunting real bugs, plant 129 fake ones and count how many your tests catch. Then compare a rewrite with the original across millions of cases, and never let the hunter fix anything.*
+*Plant 129 fake bugs and count how many your tests catch before you trust a green run. Then compare a rewrite with the original across millions of cases, and never let the hunter fix anything.*
 
 - **Author / Source:** Timur Shaikhulin (`timur-shaikhulin/ox-sqlite-qa`) · [https://github.com/timur-shaikhulin/ox-sqlite-qa](https://github.com/timur-shaikhulin/ox-sqlite-qa)
+- **Evidence:** `measured` (the method and data are public)
 - **Ambition:** `production` · **Runtimes:** `Google Antigravity`, `Claude Opus 5.6`, `GitHub Actions` · **Discovery Channels:** `github-dork`
 
 ```text
@@ -879,7 +898,7 @@ RULES
 ```
 
 - **Verifier / Stop Signal:** Exact agreement with the original engine, a harness self-test on planted differences, a two-run reproduction gate before any issue is filed, and a merge gate that fails on untriaged or flaky results.
-- **Observed Outcome / Receipts:** In about two days: 5,939,879 matching results across all 622 sqllogictest files, 129 planted bugs (112 caught, 16 survived, 1 partly tried) that led to 79 new scenarios, and a largest fuzz run of 191,944 cases and 8,046,343 statements in 35 minutes on nine runners. The two variant hunts, about 240 probe cases and scenarios, filed 31 issues against the engine; the huge sqllogictest run found none.
+- **Observed Outcome / Receipts:** First, 5,939,879 matching results across all 622 sqllogictest files found no bug. Then 129 planted bugs showed where the tests were blind: 112 caught, 16 survived, 1 partly tried, which led to 79 new scenarios. The largest fuzz run covered 191,944 cases and 8,046,343 statements in 35 minutes on nine runners. By December 24, 2026, four variant hunts (read a past bug, then look for the same mistake elsewhere) had filed 75 issues against the engine.
 - **Primary Links:** [receipt 1](https://github.com/timur-shaikhulin/ox-sqlite-qa/blob/main/coverage.md) · [receipt 2](https://github.com/timur-shaikhulin/ox-sqlite-qa/blob/main/.agents/skills/ox-sqlite-qa/references/checks/variant-hunt.md)
 
 ---

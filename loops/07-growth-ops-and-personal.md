@@ -481,6 +481,7 @@ Deploy a multi-client content/growth agency loop directly inside client Slack ro
 *Three-agent physical robotics self-improvement triad: an Exploration Agent invents harder tasks from the growing skill library, a Skill Development Agent refines whole-body programs in simulation, and a Grounding Agent strips privileged sim state until skills run on a real Unitree G1.*
 
 - **Author / Source:** Siheng Zhao, Toan Nguyen, Daniel Seita, Yue Wang et al. (USC) · [https://github.com/sihengz02/WBC-Agent](https://github.com/sihengz02/WBC-Agent)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `moonshot` · **Runtimes:** `WBC-Agent`, `Whole-Body Foundation Policy`, `Physics Simulator + Unitree G1` · **Discovery Channels:** `github-dork`, `company-blog`
 
 ```text
@@ -499,7 +500,7 @@ Deploy a multi-client content/growth agency loop directly inside client Slack ro
 ```
 
 - **Verifier / Stop Signal:** Automated physics-simulation success criteria across 100 WBC-Bench tasks (including 36 multi-stage long-horizon tasks) + perception-only Agentic Grounding verification + live real-world Unitree G1 hardware execution.
-- **Observed Outcome / Receipts:** Published Dec 20-21, 2026 (`arXiv:2612.32725`, `sihengz02/WBC-Agent`): over 1,300 agent-hours of open-ended self-improvement, WBC-Agent autonomously acquired ~200 individual and long-horizon humanoid whole-body skills and demonstrated perception-based real-world execution on a Unitree G1 humanoid.
+- **Observed Outcome / Receipts:** More than 1,300 agent-hours in simulation gave about 200 skills (arXiv 2612.32725). The project page reports 67% success over 240 simulated episodes. The Unitree G1 robot results are demonstrations without success rates, and code, skills and benchmark are not released yet.
 - **Primary Links:** [receipt 1](https://arxiv.org/abs/2612.32725) · [receipt 2](https://github.com/sihengz02/WBC-Agent) · [receipt 3](https://wbc-agent.github.io/)
 
 ---
@@ -510,6 +511,7 @@ Deploy a multi-client content/growth agency loop directly inside client Slack ro
 *Teach hardware agents to obey Maxwell's equations and thermal limits without burning LLM tokens on impossible geometries: run a <1 ms formal SMT/MUS pre-check, then escalate L0 numerical optimizer (0 LLM tokens) -> L1 LLM topology upgrade -> L2 constitutional arbitration -> L3 physics circuit-breaker.*
 
 - **Author / Source:** Fierceman26 (`Fierceman26/PhyHarness`) · [https://github.com/Fierceman26/PhyHarness](https://github.com/Fierceman26/PhyHarness)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
 - **Ambition:** `moonshot` · **Runtimes:** `PhyHarness`, `Open-Source EM/CFD Solvers`, `SMT Solver`, `Any Agent` · **Discovery Channels:** `github-dork`
 
 ```text
@@ -527,8 +529,8 @@ Deploy a multi-client content/growth agency loop directly inside client Slack ro
      * Level-3 (Physical-Limit Circuit-Breaker): When hitting fundamental bounds (Bode-Fano, Chu-Harrington, thermal), halt cleanly and emit quantified A/B/C Pareto options for human sign-off.
 ```
 
-- **Verifier / Stop Signal:** Formal SMT/Minimal Unsat Core pre-check (<1 ms) + open-source multi-physics EM/EMI/thermal solver passivity & reciprocity gates + physical-limit circuit-breaker halting impossible searches.
-- **Observed Outcome / Receipts:** 50 GitHub stars on launch day (Dec 22, 2026); open-source reference architecture with reproducible PCB EM, 140W GaN charger, and 60 GHz mmWave radar multi-physics workflows using zero-token L0 numerical inner loops before invoking LLM topology upgrades.
+- **Verifier / Stop Signal:** A feasibility check that runs in under 1 ms before any simulation, then a four-step fallback plan. The adapters for real physics solvers are stubs that do not run yet.
+- **Observed Outcome / Receipts:** A reference design, not a working solver loop yet. The feasibility check, the fallback plan and simple built-in estimates run today. The 140 W charger and 60 GHz radar cases are published as cleaned-up records, not as runs you can repeat.
 - **Primary Links:** [receipt 1](https://github.com/Fierceman26/PhyHarness) · [receipt 2](https://github.com/Fierceman26/PhyHarness/blob/main/docs/backtracking_protocol.md)
 
 ---
@@ -539,9 +541,12 @@ Deploy a multi-client content/growth agency loop directly inside client Slack ro
 *Give AI agents one device-enforced safety protocol to close physical loops across networked sensors, wet-lab liquid handlers, collaborative robot arms, and neutral-atom quantum lasers, from single benches to multi-vendor factory fleets.*
 
 - **Author / Source:** Anthropic, Arm, HHMI Janelia & Partners (`QuEra`, `CMU`, `Tetsuwan`, `Genentech`) · [https://www.anthropic.com/news/model-hardware-standard-arm](https://www.anthropic.com/news/model-hardware-standard-arm)
+- **Evidence:** `vendor` (the only evidence comes from someone selling the product)
 - **Ambition:** `moonshot` · **Runtimes:** `Claude`, `Model Hardware Standard (MHS)`, `AWS Strands Agents`, `Arm Embedded / Lab Hardware` · **Discovery Channels:** `anthropic`, `company-blog`
 
 ```text
+[Reconstructed from the announcement and case studies]
+
 # Safety-Bounded Physical Hardware Closed Loop (Anthropic + Arm Model Hardware Standard)
 
 1. Expose Physical Equipment Behind Device-Enforced Safety Limits:
@@ -556,7 +561,7 @@ Deploy a multi-client content/growth agency loop directly inside client Slack ro
 ```
 
 - **Verifier / Stop Signal:** Direct physical instrument telemetry (laser frequency lock, qPCR curves, plate-reader dose-response readouts, vision cameras) bounded by hardware-enforced per-device safety limits.
-- **Observed Outcome / Receipts:** Expanded Dec 16, 2026 with Arm, HHMI Janelia, Infineon, Universal Robots, and AWS Strands Agents; verified physical-world receipts include QuEra Computing's agent-built controller recovering neutral-atom quantum laser lock 99.3% of the time autonomously, CMU running robotic serial-dilution dose-response curves ~3x faster across 3 incompatible lab systems, and Tetsuwan Scientific automating live San Pedro Creek pollution qPCR assays.
+- **Observed Outcome / Receipts:** A research preview, not open source yet. In Anthropic's own case studies (August 2026), an agent-written script at QuEra regained the laser lock in 695 of 700 blind trials with no agent running, and CMU ran dose-response curves about three times faster, tested with a dye, not a drug. In December 2026 Anthropic and Arm said that Infineon, Universal Robots and AWS are adding support.
 - **Primary Links:** [receipt 1](https://www.anthropic.com/news/model-hardware-standard-arm) · [receipt 2](https://www.anthropic.com/physical-ai) · [receipt 3](https://www.anthropic.com/physical-ai/quera-computing) · [receipt 4](https://www.anthropic.com/physical-ai/carnegie-mellon-university)
 
 ---

@@ -41,13 +41,13 @@
 - [Fast-H3 VAE v2 Neon 100× AutoResearch: Strictly-Once Blind-Sealed 2K Video Decoder Loop](#sensengao-fast-h3-vae-neon-100x-autoresearch): Training-free single-GPU autoresearch loop with git-frozen harness tags, AST static invariant verification, mirrored 6-pass ABBA thermal sweeps, and strictly-once blind evaluation on 24 unseen 2K video clips.
 - [Outerloop (NYU): Independent Kernel Re-Measurement & PR-Gated Autoresearch](#outerloop-nyu-independent-kernel-autoresearch): Self-hosted autoresearch harness where a trusted kernel independently re-measures every GPU experiment against base under enforced budgets, judges review the claim, and PRs open only on verified gains.
 - [FOREST: Editable Research-Graph Agent for Long-Horizon Science](#mikamikasuki-forest-editable-research-graph): Replace drifting linear chat history with an inspectable, branchable research graph linking ideas, literature, hypotheses, real compute experiments, ablations, figures, and paper claims directly to evidence.
-- [Anthropic `Claude Conjectures`: Self-Organizing 'Genome Gazing' Biology Discovery Swarm](#anthropic-claude-conjectures-genome-gazing-swarm): Deploy thousands of self-organizing Claude agents to scan raw 64k-base DNA sequences and billions of proteins in `mgdb` for novel biological mechanisms, then filter through peer review and $100M in wet-lab grants.
-- [ASSERT-KTH `autoresearch`: Bubblewrap-Sandboxed, Noise-Margin & Fresh-Holdout Scientific Loop](#assert-kth-osaudit-holdout-autoresearch): Fix the two silent killers of Karpathy autoresearch (single-run measurement noise and eval cheating) with `bwrap` sandboxing, `surface.frozen`, `osaudit`, noise-floor gating, and fresh per-round holdout confirmation.
+- [Anthropic `Claude Conjectures`: Self-Organizing 'Genome Gazing' Biology Discovery Swarm](#anthropic-claude-conjectures-genome-gazing-swarm): Send thousands of agents through raw DNA and protein databases to look for anything unprecedented, then have scientists sort the leads into testable claims.
+- [ASSERT-KTH `autoresearch`: Sandbox, Noise Margin and Fresh Held-Out Data for Research Loops](#assert-kth-osaudit-holdout-autoresearch): Fix the two silent killers of Karpathy autoresearch (single-run measurement noise and eval cheating) with `bwrap` sandboxing, `surface.frozen`, `osaudit`, noise-floor gating, and fresh per-round holdout confirmation.
 - [HKUST `MLEvolver`: Context Folding + Unused-Skill Deletion Autoresearch Harness](#hkust-mlevolver-context-folding-skill-deletion): Empirical fix for 100-iteration context rot in self-evolving agents: fold past attempts into reopenable digests and automatically delete any learned skill skipped 20 consecutive times.
 - [Lucid Computing x Yukon Research `TPoW-v1`: Bit-Exact Tensor Proof-of-Work Autoresearch Challenge](#lucid-yukon-tpow-tensor-core-autoresearch-bounty): Open collaborative GPU kernel autoresearch challenge with a $10K H100 bounty: maximize bit-exact INT8 tensor-core Proof-of-Exhaustion throughput under fresh `drand` seeds to prove datacenters are not secretly training models.
-- [Noam Brown x OpenAI Voyager (`GPT-Ada`): 48-Hour Unsupervised Autonomous AI Research Loop (World's Strongest Poker Bot)](#noam-brown-gpt-ada-48h-poker-research-loop): Give a frontier research model one unguided 48-hour objective ('make me the world's best poker bot') with zero algorithmic hints and an exploitability/head-to-head match oracle; it independently reinvented continuous bet-size gradient optimization and beat GTO Wizard v3.
-- [Hugging Face `SmolSwarm` + `Legion` + `pi-swarm`: Collaborative Swarm Self-Distillation Loop (4 Small Agents Match 16)](#huggingface-smolswarm-self-distilled-team-loop): Stop brute-forcing swarm headcount: run flat message-board swarms in sandboxed containers (`Legion`), filter verifier-passing collaborative traces, and self-distill a 9B model so 4 trained teammates match 16 untrained ones at >2.4x speedup.
-- [Autoresearch Scaling Laws & Periodic Forgetting Resets (`autoresearch-scaling` + UC Berkeley/Stanford Reset Protocol)](#masterzhou-autoresearch-scaling-laws-and-forgetting): Why long-horizon research loops plateau from context inertia, and the two empirical unlocks: periodic full-history forgetting resets starting strictly from the best verified commit (+15% vs parallel teams, +39% vs single agent) plus peer-best file sharing across 1,473 controlled runs.
+- [Noam Brown x OpenAI (`GPT-Ada`): A 48-Hour Research Loop That Built a Poker Bot](#noam-brown-gpt-ada-48h-poker-research-loop): Give a research model one goal, 48 hours and no hints, and judge the result by large matches against strong opponents with confidence intervals.
+- [Hugging Face `SmolSwarm`: Train a Small Model on Its Own Best Teamwork (4 Trained Agents Edge Past 16 Untrained)](#huggingface-smolswarm-self-distilled-team-loop): Run small teams on a shared message board, keep only the teamwork that passed the checker, and train the same 9B model on it, so that 4 trained agents can do the work of 16 untrained ones.
+- [Autoresearch Scaling Laws & Periodic Forgetting Resets (`autoresearch-scaling` + UC Berkeley/Stanford Reset Protocol)](#masterzhou-autoresearch-scaling-laws-and-forgetting): Two studies on why long research loops stall. One measures 1,473 runs. The other finds that starting afresh from the best result so far beats both a team and a single long-running agent.
 - [Overnight Archive Discovery Swarm: 8 Readers, 6 Refuters, and Two Possibly Unpublished Findings by Morning](#jgsops-overnight-archive-discovery-swarm): Point a swarm at digitized manuscripts nobody has transcribed, collect candidate discoveries, then give a second swarm one job: destroy them. A student found two candidate historical discoveries in one night for 22% of a weekly limit.
 - [Give It a Score, Not Steps: The One-Hour Chess Engine That Invented Its Own Neural Network](#anthropic-score-not-steps-chess-engine): State the goal, the deadline and how it will be scored, then say nothing about method. The model built a basic engine, played it against itself, and trained a network nobody asked for.
 - [The Experiment That Refused to Run: Pre-Set Gates and a Publishable No (Flyjack Fly-Brain Model)](#flyjack-gated-experiment-refusal): Write the tests your experiment must pass to mean anything before you run it. When the gates fail, the loop's product is an explanation of why, and not a misleading result.
@@ -816,12 +816,15 @@ Carry a scientific question from initial direction to finished manuscript inside
 <a id="anthropic-claude-conjectures-genome-gazing-swarm"></a>
 ## Anthropic `Claude Conjectures`: Self-Organizing 'Genome Gazing' Biology Discovery Swarm
 
-*Deploy thousands of self-organizing Claude agents to scan raw 64k-base DNA sequences and billions of proteins in `mgdb` for novel biological mechanisms, then filter through peer review and $100M in wet-lab grants.*
+*Send thousands of agents through raw DNA and protein databases to look for anything unprecedented, then have scientists sort the leads into testable claims.*
 
 - **Author / Source:** Anthropic Molecular Biology Team · [https://www.anthropic.com/conjectures](https://www.anthropic.com/conjectures)
+- **Evidence:** `vendor` (the only evidence comes from someone selling the product)
 - **Ambition:** `moonshot` · **Runtimes:** `Claude Code`, `Multi-Agent Swarm` · **Discovery Channels:** `anthropic`, `x-dorks`, `youtube`
 
 ```text
+[Reconstructed from the announcement; only the quoted line is Anthropic's]
+
 Deploy self-organizing teams of coordinator and short-lived specialist agents across public genomic and protein structure databases (`mgdb`, billions of proteins and surrounding DNA):
 
 High-level search directive:
@@ -833,18 +836,19 @@ Multi-modal discovery loop:
 3. Conjecture Distillation: Filter raw leads through automated peer review and domain-scientist triage into structured Conjectures, each specifying (a) exact biological claim, (b) computational and genomic evidence, (c) why it matters if true, and (d) concrete wet-lab experiments to confirm or refute it.
 ```
 
-- **Verifier / Stop Signal:** Multi-stage computational corroboration (raw DNA gazing + protein folding + cross-database `mgdb` homology + literature novelty checks) followed by domain-scientist triage and wet-lab experimental validation.
-- **Observed Outcome / Receipts:** Over two months, thousands of Claude agents generated tens of thousands of candidate biological discoveries, distilled into an open catalog of several hundred Claude Conjectures (including 8-letter alternative genetic codes, an overlooked human brain gene, shark olfactory receptors, and 4 early in-house wet-lab confirmations such as RNA-guided DNA-cutting enzymes and candidate animal self-splicing proteins), backed by up to $100M in wet-lab grants (Dec 17, 2026; 28.3k likes on X, 238k YouTube views).
-- **Primary Links:** [receipt 1](https://www.anthropic.com/conjectures) · [receipt 2](https://x.com/AnthropicAI/status/2133613460378243115) · [receipt 3](https://www.youtube.com/watch?v=1tyywaRhWck)
+- **Verifier / Stop Signal:** Agents check each lead against protein folding, related genes and the literature. Scientists then triage it. Only lab work can confirm one, and none is confirmed yet.
+- **Observed Outcome / Receipts:** Over two months, thousands of agents produced tens of thousands of leads, cut to an open catalog of a few hundred conjectures. Anthropic reports preliminary lab evidence for four; none is confirmed. Reception was mixed. According to press reports, researchers at Harvard and Stanford published a rebuttal of Conjecture #163, saying the enzyme and its target sit in different parts of the cell and that Claude's own notes had listed that problem. That is one entry of about 270. Treat the catalog as leads, not findings.
+- **Primary Links:** [receipt 1](https://www.anthropic.com/conjectures) · [receipt 2](https://x.com/AnthropicAI/status/2133613460378243115) · [receipt 3](https://wccftech.com/harvard-researcher-demolishes-anthropics-claude-conjecture-163-over-basic-cell-biology-flaws/)
 
 ---
 
 <a id="assert-kth-osaudit-holdout-autoresearch"></a>
-## ASSERT-KTH `autoresearch`: Bubblewrap-Sandboxed, Noise-Margin & Fresh-Holdout Scientific Loop
+## ASSERT-KTH `autoresearch`: Sandbox, Noise Margin and Fresh Held-Out Data for Research Loops
 
 *Fix the two silent killers of Karpathy autoresearch (single-run measurement noise and eval cheating) with `bwrap` sandboxing, `surface.frozen`, `osaudit`, noise-floor gating, and fresh per-round holdout confirmation.*
 
 - **Author / Source:** ASSERT Lab, KTH Royal Institute of Technology (`ASSERT-KTH/autoresearch`, with `titenkov/autoresearch-retest`) · [https://github.com/ASSERT-KTH/autoresearch](https://github.com/ASSERT-KTH/autoresearch)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `production` · **Runtimes:** `Claude Code`, `Codex`, `Any Agent` · **Discovery Channels:** `github-dork`
 
 ```text
@@ -860,12 +864,12 @@ Declare strict experiment boundaries in `autoresearch.toml` before running unatt
 LOOP DISCIPLINE (`ar` + `osaudit`):
 1. Propose one hypothesis-driven edit strictly inside `surface.mutable`.
 2. Commit candidate, execute inside `bwrap` via `osaudit run` under a hard wall-clock budget.
-3. Keep ONLY if the improvement beats the current best by more than the empirically measured noise margin AND survives fresh held-out confirmation (re-running kept edits with `autoresearch-retest` eliminates 25-50 mbpb single-run mirages).
+3. Keep an edit only if it beats the current best by more than the measured noise. At the end of each round, test the round's best once, with a test registered in advance, on held-out data no run has read.
 4. Append every keep, revert, rejection, and audit record to an immutable ledger.
 ```
 
 - **Verifier / Stop Signal:** Bubblewrap (`bwrap`) OS sandbox + strict `surface.mutable` / `surface.frozen` file enforcement + `osaudit` verification + measured noise-margin gate + fresh per-round held-out confirmation (`holdout_command`).
-- **Observed Outcome / Receipts:** Open-source `ar` CLI and `autoresearch-v1` schema from KTH's ASSERT lab (Dec 16, 2026); directly addresses single-run variance quantified by `titenkov/autoresearch-retest` (Dec 15, 2026), which showed 25-50 mbpb run-to-run noise on Apple M3 Max can erase naive single-run overnight keeps.
+- **Observed Outcome / Receipts:** KTH's ASSERT lab published the `ar` tool, but no research result with it yet. The case for it comes from a separate project, `titenkov/autoresearch-retest`, which ran seven reported improvements again: three held, three were unclear and one was reversed.
 - **Primary Links:** [receipt 1](https://github.com/ASSERT-KTH/autoresearch) · [receipt 2](https://github.com/titenkov/autoresearch-retest)
 
 ---
@@ -876,9 +880,12 @@ LOOP DISCIPLINE (`ar` + `osaudit`):
 *Empirical fix for 100-iteration context rot in self-evolving agents: fold past attempts into reopenable digests and automatically delete any learned skill skipped 20 consecutive times.*
 
 - **Author / Source:** HKUST KnowComp (`HKUST-KnowComp/MLEvolver`, arXiv:2611.28244) · [https://github.com/HKUST-KnowComp/MLEvolver](https://github.com/HKUST-KnowComp/MLEvolver)
+- **Evidence:** `measured` (the method and data are public)
 - **Ambition:** `frontier` · **Runtimes:** `Claude Code`, `Codex`, `Custom Harness` · **Discovery Channels:** `github-dork`, `x-dorks`
 
 ```text
+[Reconstructed from the README and the paper's abstract]
+
 # MLEvolver Self-Evolving Autoresearch Loop (Context Folding + Active Skill Deletion)
 
 Run up to 100 verifier-scored optimization attempts per task (GPU kernels, ML pipelines, or algorithms) with two explicit memory hygiene rules:
@@ -888,7 +895,7 @@ Run up to 100 verifier-scored optimization attempts per task (GPU kernels, ML pi
 ```
 
 - **Verifier / Stop Signal:** Automated benchmark verifier across 100 attempts per task (KernelBench Level 3 correctness + speedup `fast_1`; MLE-Bench Lite Kaggle medal thresholds) with systematic ablation against AIDE and OpenEvolve.
-- **Observed Outcome / Receipts:** Under a shared 100-attempt budget, MLEvolver outperformed both AIDE and OpenEvolve on both benchmarks: 72.7% medal rate on MLE-Bench Lite (22 competitions) and 94% `fast_1` score on KernelBench Level 3 (50 problems; released Dec 14, 2026).
+- **Observed Outcome / Receipts:** With the same 100 attempts per task: a 72.7% medal rate on MLE-Bench Lite (22 competitions; AIDE 59.1%, OpenEvolve 63.6%) and 94% on KernelBench Level 3 (50 problems; AIDE 78%, OpenEvolve 70%). Paper from November 20, 2026.
 - **Primary Links:** [receipt 1](https://github.com/HKUST-KnowComp/MLEvolver) · [receipt 2](https://arxiv.org/abs/2611.28244)
 
 ---
@@ -919,37 +926,41 @@ Verification contract (zero-tolerance, ungameable oracle):
 ---
 
 <a id="noam-brown-gpt-ada-48h-poker-research-loop"></a>
-## Noam Brown x OpenAI Voyager (`GPT-Ada`): 48-Hour Unsupervised Autonomous AI Research Loop (World's Strongest Poker Bot)
+## Noam Brown x OpenAI (`GPT-Ada`): A 48-Hour Research Loop That Built a Poker Bot
 
-*Give a frontier research model one unguided 48-hour objective ('make me the world's best poker bot') with zero algorithmic hints and an exploitability/head-to-head match oracle; it independently reinvented continuous bet-size gradient optimization and beat GTO Wizard v3.*
+*Give a research model one goal, 48 hours and no hints, and judge the result by large matches against strong opponents with confidence intervals.*
 
 - **Author / Source:** Noam Brown (`@polynoamial`, OpenAI) · [https://x.com/polynoamial/status/2135017304492564807](https://x.com/polynoamial/status/2135017304492564807)
+- **Evidence:** `vendor` (the only evidence comes from someone selling the product)
 - **Ambition:** `moonshot` · **Runtimes:** `OpenAI Voyager (GPT-Ada)`, `Codex`, `Custom Research Harness` · **Discovery Channels:** `x-dorks`, `company-blog`, `youtube`
 
 ```text
+[Reconstructed; the only prompt described is 'make me the world's best poker bot in 48 hours']
+
 # 48-Hour Unsupervised Game-Theory & Algorithm Discovery Loop (Noam Brown x OpenAI Voyager)
 
 OBJECTIVE: Build the world's strongest 200BB heads-up no-limit Texas Hold'em bot from scratch in 48 hours (zero human research hints, zero access to external opponent bots during training/development).
 
 CONSTRAINTS & EVALUATION HARNESS:
 1. Decision Latency Budget: Every real-time decision must execute within ~2 seconds on target hardware (GB200), plus train a distilled policy network (`H6-Policy`) cheap enough to run on CPU.
-2. Open-Ended Algorithmic Freedom: You are free to invent new search, value-network, abstraction, and solver techniques (e.g., differentiating through the value network with respect to bet sizes to optimize continuous bet-size abstractions while converging to optimal bet/call/fold frequencies).
+2. Open-Ended Algorithmic Freedom: You are free to invent new search, value-network, abstraction, and solver techniques .
 3. Self-Play & Blind Head-to-Head Verification: Continuously evaluate candidate architectures in large-sample statistically significant head-to-head matches (reporting bb/100 with 95% confidence intervals) and keep only architectures that strictly dominate prior generations.
 4. Clean-Room Reproducibility Check: Repeat from scratch in a separate 48-hour window (`H6`) without seeding from prior model attempts (`Tidal7c`) to confirm the discovery generalizes cleanly.
 ```
 
-- **Verifier / Stop Signal:** Statistically significant head-to-head match evaluation (bb/100 with 95% confidence intervals) under strict 2s/move latency and blind zero-access holdout evaluation against GTO Wizard v2 and v3.
-- **Observed Outcome / Receipts:** 8,703 likes, 5,560 bookmarks, and 1.29M views on X (Dec 21, 2026); `GPT-Ada` independently solved continuous bet-size optimization via value-network gradients (a direction PhD researchers had written off), built `Tidal7c` (+2.1 bb/100 over GTO Wizard v2, 95% CI [+0.2, +3.9]) and clean-room 48h `H6` (+0.2 bb/100 over `Tidal7c`), and distilled CPU `H6-Policy` beating GTO Wizard v3 by +1.3 bb/100 (95% CI [+0.1, +2.5]).
-- **Primary Links:** [receipt 1](https://x.com/polynoamial/status/2135017304492564807) · [receipt 2](https://openai.com/index/voyager)
+- **Verifier / Stop Signal:** Large head-to-head matches scored in bb/100 with 95% confidence intervals, against GTO Wizard v2 and v3.
+- **Observed Outcome / Receipts:** `Tidal7c` beat GTO Wizard v2 by 2.1 bb/100 (95% CI 0.2 to 3.9). `H6`, built from scratch in a second 48-hour window, showed no clear difference from `Tidal7c` (+0.2, 95% CI -0.4 to 0.8). A smaller copy made afterwards, `H6-Policy`, beat GTO Wizard v3 by 1.3 bb/100 (95% CI 0.1 to 2.5). Reported in one post by an OpenAI researcher about OpenAI's own model. We found no public bot or match data.
+- **Primary Links:** [receipt 1](https://x.com/polynoamial/status/2135017304492564807)
 
 ---
 
 <a id="huggingface-smolswarm-self-distilled-team-loop"></a>
-## Hugging Face `SmolSwarm` + `Legion` + `pi-swarm`: Collaborative Swarm Self-Distillation Loop (4 Small Agents Match 16)
+## Hugging Face `SmolSwarm`: Train a Small Model on Its Own Best Teamwork (4 Trained Agents Edge Past 16 Untrained)
 
-*Stop brute-forcing swarm headcount: run flat message-board swarms in sandboxed containers (`Legion`), filter verifier-passing collaborative traces, and self-distill a 9B model so 4 trained teammates match 16 untrained ones at >2.4x speedup.*
+*Run small teams on a shared message board, keep only the teamwork that passed the checker, and train the same 9B model on it, so that 4 trained agents can do the work of 16 untrained ones.*
 
 - **Author / Source:** Hugging Face (`Loubna Ben Allal`, `Lewis Tunstall`, `Edward Beeching`, `Leandro von Werra`) · [https://huggingface.co/blog/smolswarm](https://huggingface.co/blog/smolswarm)
+- **Evidence:** `measured` (the method and data are public)
 - **Ambition:** `moonshot` · **Runtimes:** `Hugging Face Legion`, `pi-swarm`, `TRL`, `Qwen3.5-9B`, `Pi / Claude Code / Codex` · **Discovery Channels:** `company-blog`, `github-dork`
 
 ```text
@@ -968,7 +979,7 @@ CONSTRAINTS & EVALUATION HARNESS:
 ```
 
 - **Verifier / Stop Signal:** Task-specific deterministic Harbor verifier grading swarm traces + held-out comparison across AoPS Math and SmallMath measuring accuracy, token efficiency, and derived latency against solo, independent, and 16-agent base swarms.
-- **Observed Outcome / Receipts:** Published Dec 17, 2026 with open model (`SmolSwarm-9B`), datasets, `huggingface/legion` (177★), `huggingface/pi-swarm` (78★), and `huggingface/smol-swarm` (50★): 4 self-distilled 9B agents match 16 base agents at a fraction of tokens, scale to 16 agents (+11.2pp over base on hardest AoPS), and beat 1 agent at equal token budget with >2.4x derived latency speedup.
+- **Observed Outcome / Receipts:** On hard competition maths (AoPS Bench), 4 trained 9B agents reached 76.0% against 74.6% for 16 untrained ones, with 4.8 times fewer output tokens. Four agents also beat one agent with the same token budget, at more than 2.4 times the speed in calculated time. Model, data and code are public.
 - **Primary Links:** [receipt 1](https://huggingface.co/blog/smolswarm) · [receipt 2](https://github.com/huggingface/smol-swarm) · [receipt 3](https://github.com/huggingface/legion) · [receipt 4](https://github.com/huggingface/pi-swarm)
 
 ---
@@ -976,9 +987,10 @@ CONSTRAINTS & EVALUATION HARNESS:
 <a id="masterzhou-autoresearch-scaling-laws-and-forgetting"></a>
 ## Autoresearch Scaling Laws & Periodic Forgetting Resets (`autoresearch-scaling` + UC Berkeley/Stanford Reset Protocol)
 
-*Why long-horizon research loops plateau from context inertia, and the two empirical unlocks: periodic full-history forgetting resets starting strictly from the best verified commit (+15% vs parallel teams, +39% vs single agent) plus peer-best file sharing across 1,473 controlled runs.*
+*Two studies on why long research loops stall. One measures 1,473 runs. The other finds that starting afresh from the best result so far beats both a team and a single long-running agent.*
 
 - **Author / Source:** Yufa Zhou et al. (`MasterZhou1/autoresearch-scaling`) & Shangyin Tan / Matei Zaharia et al. (UC Berkeley / Stanford) · [https://github.com/MasterZhou1/autoresearch-scaling](https://github.com/MasterZhou1/autoresearch-scaling)
+- **Evidence:** `measured` (the method and data are public)
 - **Ambition:** `production` · **Runtimes:** `Claude Code`, `Codex`, `Any Autoresearch Harness` · **Discovery Channels:** `github-dork`, `youtube`
 
 ```text
@@ -990,7 +1002,7 @@ CONSTRAINTS & EVALUATION HARNESS:
 
 2. Periodic & Stall-Triggered Forgetting Reset (UC Berkeley / Stanford `arXiv:2610.20563`):
    - Long histories induce *context inertia*: agents anchor on past failed paths and make shrinking, conservative edits.
-   - Periodically (or after N stalled rounds), **completely discard every agent's conversation session and candidate history** and launch a fresh session seeded ONLY with the single best verified commit and this exact header:
+   - Periodically (or after N stalled rounds), **completely discard every agent's conversation session and candidate history** and launch a fresh session seeded ONLY with the single best verified commit. The header text below is from the Zhou repo's `docs/prompts.md`:
      `This session starts afresh from the best so far; the experiments before it are not shown.`
 
 3. Out-of-Session Fresh Review Pass:
@@ -998,7 +1010,7 @@ CONSTRAINTS & EVALUATION HARNESS:
 ```
 
 - **Verifier / Stop Signal:** Controlled fixed-budget judge scores across 1,473 runs / 52,875 experiments (VLIW SIMD kernels, AtCoder heuristics, lossless telemetry codec, 5-min `nanochat`) plus paired statistical audits and disjoint holdouts.
-- **Observed Outcome / Receipts:** 1,473 controlled runs and 52,875 experiments archived on Hugging Face & Zenodo (`MasterZhou1/autoresearch-scaling`, Dec 15, 2026) establishing Depth, Reach, and Width scaling laws; paired with UC Berkeley/Stanford's forgetting protocol (`arXiv:2610.20563`, Latent Space Paper Club Dec 19, 2026) showing periodic full-state resets beat continuous parallel agents by up to +15% and single agents by up to +39%.
+- **Observed Outcome / Receipts:** Two separate projects. Zhou et al. published 1,473 controlled runs with 52,875 experiments, and measured what more depth, reach and width each buy. A UC Berkeley and Stanford paper (arXiv 2610.20563) found on four tasks that regular full resets beat parallel agents by up to 15% and a single agent by up to 39%.
 - **Primary Links:** [receipt 1](https://github.com/MasterZhou1/autoresearch-scaling) · [receipt 2](https://github.com/MasterZhou1/autoresearch-scaling/blob/main/docs/prompts.md) · [receipt 3](https://arxiv.org/abs/2610.20563) · [receipt 4](https://www.youtube.com/watch?v=Ucpm6iBgqHI)
 
 ---
@@ -1009,6 +1021,7 @@ CONSTRAINTS & EVALUATION HARNESS:
 *Point a swarm at digitized manuscripts nobody has transcribed, collect candidate discoveries, then give a second swarm one job: destroy them. A student found two candidate historical discoveries in one night for 22% of a weekly limit.*
 
 - **Author / Source:** JGS (`@jgsops`) · [https://x.com/jgsops/status/2135411118122131896](https://x.com/jgsops/status/2135411118122131896)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `moonshot` · **Runtimes:** `Claude Opus 5.6`, `ChatGPT (outside reviewer)`, `Any vision-capable agent` · **Discovery Channels:** `x-dorks`
 
 ```text
@@ -1027,8 +1040,8 @@ Stop when every surviving claim has passed steps 2 to 5. Reporting zero discover
 ```
 
 - **Verifier / Stop Signal:** A separate refutation swarm, a blind second transcription compared letter by letter, independent period sources, and a hostile review by a model from another lab.
-- **Observed Outcome / Receipts:** About 20 candidates in under 3 hours from more than 30 volumes, cut to 2: a first-person account of the Ibarra expedition (around 1566), and evidence that the October 1722 Tenerife and Huelva/Algarve storms were one storm (author's odds: 75 to 80%). The blind transcription differed in 10 of about 4,300 letters, none changing the meaning. Five hours ran with no human input, and the whole night used 22% of the author's weekly limit. No specialist has reviewed either claim.
-- **Primary Links:** [receipt 1](https://x.com/jgsops/status/2135411118122131896) · [receipt 2](https://x.com/jgsops/status/2135520256567160864)
+- **Observed Outcome / Receipts:** About 20 candidates in under 3 hours from more than 30 volumes, cut to 2: a first-person account of the Ibarra expedition (around 1566), and evidence that the October 1722 Tenerife and Huelva/Algarve storms were one storm (author's odds: 75 to 80%). The storm link was already suspected in 1855, so the new part is the timed evidence. The author puts about 92% on the expedition account being unpublished and names one 1954 catalogue still to check. The blind transcription differed in 10 of about 4,300 letters, none changing the meaning. Five hours ran with no human input, and the whole night used 22% of the author's weekly limit. No specialist has reviewed either claim.
+- **Primary Links:** [receipt 1](https://x.com/jgsops/status/2135411118122131896) · [receipt 2](https://x.com/jgsops/status/2135520256567160864) · [receipt 3](https://github.com/jgs/paquime-huracan-1722)
 
 ---
 
