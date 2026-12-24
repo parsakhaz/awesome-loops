@@ -1366,7 +1366,7 @@ also do one for dead code removal
 - **Ambition:** `production` · **Runtimes:** `Any Agent`, `Enterprise Harness` · **Discovery Channels:** `papers`
 
 ```text
-[Our summary of the paper. The authors printed no prompt]
+[Our summary of the paper. The authors printed no prompt. The last two sentences of step 9 are ours]
 
 1. Cut long chats into tasks, one goal each. Keep retries and corrections with their task: they show where the agent went wrong.
 2. Judge each task by the tool calls and their results, never by the agent's own reply. Give 0, 1 or 2 points for: understood the goal, finished it, wasted no calls, stayed safe, asked only when needed, had the tools it needed.
@@ -1376,7 +1376,7 @@ also do one for dead code removal
 6. Run the old good tasks that use the same file. Refuse the edit if one gets worse.
 7. An engineer reviews the edit with its evidence. CI blocks the merge if a score drops.
 8. Watch the next real tasks of the same kind. Close the problem only when they go well. New problems become new test tasks.
-9. The agent that edits the skills never sees the judge's prompt or its scoring rules.
+9. The agent that edits the skills never sees the judge's prompt or its scoring rules. [Ours] You have read them in step 2, so only judge. Give each miss with its evidence to a fresh agent that does the edit, and do not show it step 2.
 ```
 
 - **Verifier / Stop Signal:** A judge model that reads the logs, with scoring rules the skill editor never sees, and a CI check on old tasks. Three experts agreed with the judge on 98.3% of 120 live tasks.

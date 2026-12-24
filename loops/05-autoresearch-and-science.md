@@ -1252,7 +1252,7 @@ Write a suspected contradiction on a line that starts with "> Maintainer note:".
 4. For each score of 1, go back to the source and extract the lost facts.
 5. Rebuild with those facts marked "must keep".
 6. Stop when no probe scores 1, or when a round improves less than 10%.
-[Ours] Keep a second set of questions that the builder never sees. Report that score, not the first one.
+[Ours] Keep a second set of questions that the builder never sees. Report that score, not the first one. You have read the sources, so let a fresh agent that sees only the wiki answer both sets, and let another fresh agent write the second set.
 ```
 
 - **Verifier / Stop Signal:** Probe questions answered from the wiki alone. Add a hidden set, because the paper scores on the same questions that drove the repairs.
@@ -1272,7 +1272,7 @@ Write a suspected contradiction on a line that starts with "> Maintainer note:".
 - **Ambition:** `production` · **Runtimes:** `Any Agent`, `Autoresearch` · **Discovery Channels:** `company-blog`
 
 ```text
-[Reconstructed from the post. Step 0 is our addition, from their finding.]
+[Reconstructed from the post. Step 0 is our addition, from their finding. The last line is ours too.]
 
 0. [Ours] Run the unchanged agent twice first, to learn how many cases flip on their own.
 For each rule, label real chats: does the rule apply, and was it followed?
@@ -1282,6 +1282,7 @@ Each round, start a fresh session and read the handoff: scores, what still fails
 2. Run the winner on the full suites. On a tie, prefer the shorter change.
 3. Reject it if it breaks more than it fixes, if it hard-codes an answer, or if a protected suite drops.
 You may edit prompts, skills, context and tools only.
+[Ours] Fix the number of rounds before you start. After the last one, score the holdout once, report that score, and leave the release to a person.
 ```
 
 - **Verifier / Stop Signal:** Two opposing suites, three independent ways to reject a change, a holdout opened once, and a fixed budget.
@@ -1324,7 +1325,7 @@ You may edit prompts, skills, context and tools only.
 - **Ambition:** `frontier` · **Runtimes:** `Autoresearch`, `Multi-Model` · **Discovery Channels:** `forums`
 
 ```text
-[Reconstructed from the post; the author published no agent instructions]
+[Reconstructed from the post; the author published no agent instructions. The last line is ours]
 
 Goal: raise the win rate on this quantum computer. Each job costs money.
 1. In each job, run several variants next to each other so they share the same machine conditions.
@@ -1333,6 +1334,7 @@ Goal: raise the win rate on this quantum computer. Each job costs money.
 4. Short games are noisy. Never quote the best short game.
 5. Choose the layout from earlier short games, then play it again for 450,000 rounds and report that.
 Stop when jobs stop producing clear wins or the budget is spent.
+[Ours] Ask for the budget before the first paid job, and keep enough of it for the long game in step 5.
 ```
 
 - **Verifier / Stop Signal:** The rule of the game itself, with 88.9% as the limit for any classical player, and a long confirmation run.
@@ -1407,11 +1409,11 @@ Never change a bar to fit a result.
 - **Ambition:** `frontier` · **Runtimes:** `Codex`, `Lean 4` · **Discovery Channels:** `papers`
 
 ```text
-[Reconstructed from the paper and the public session rules]
+[Reconstructed from the paper and the public session rules. The last sentence of step 3 is ours]
 
 1. Keep a blueprint: the goal, the literature checked, the route as a list of lemmas, the one bottleneck, and what to do first next time.
 2. Write the bottleneck as a formal statement in the library. Pick the smallest step the route truly needs, and write down why the route needs it. An easy side step is not a bottleneck.
-3. A session moved only if that statement is proved before the next session begins. Lemmas around it do not count. "Lean decides whether it moved, not the note."
+3. A session moved only if that statement is proved before the next session begins. Lemmas around it do not count. "Lean decides whether it moved, not the note." [Ours] Proved means a clean Lean build with only the three standard axioms, so no `sorry`.
 4. After the first five sessions, two sessions in a row with no such progress earn one last session to write up. Then the campaign ends.
 5. The goal must be the general statement. Small cases are steps on the way, not goals.
 6. When giving up, record where it stopped and what the next session should try.
@@ -1462,7 +1464,7 @@ Never change a bar to fit a result.
 - **Ambition:** `frontier` · **Runtimes:** `Codex`, `Claude Code` · **Discovery Channels:** `papers`
 
 ```text
-[Reconstructed from the paper and the authors' slides]
+[Reconstructed from the paper and the authors' slides. Step 10 is ours]
 
 1. A lead agent plans, assigns and writes reports. It does no maths and has no tool to submit a fact.
 2. Run 3 to 9 workers. Each owns one claim at a time. Split them about evenly between two effort levels ("high" and "xhigh" in their runs), to get breadth.
@@ -1473,6 +1475,7 @@ Never change a bar to fit a result.
 7. Progress reports may not give a percentage or say "almost done".
 8. Ask the most expensive model for strategy at most once an hour.
 9. Stop only when the target statement, or its refutation, is an accepted fact. Compare it word by word with the request, because an easier version can look like success. Then send the finished paper through the verifier too.
+10. [Ours] Ask for a time and money limit before you start. If it runs out first, stop anyway. Say that the target is not proved, and hand over the accepted facts and the open gaps.
 ```
 
 - **Verifier / Stop Signal:** A verifier with no memory for every claim, a removal rule, a stop tied to the exact target statement, and people who check the final paper.
@@ -1491,12 +1494,13 @@ Never change a bar to fit a result.
 - **Ambition:** `frontier` · **Runtimes:** `Claude`, `Lean 4` · **Discovery Channels:** `anthropic`
 
 ```text
-[Reconstructed from Anthropic's research post and timeline]
+[Reconstructed from Anthropic's research post and timeline. Step 5 is ours]
 
 1. Keep one shared graph of statements. Agents choose their next task from it.
 2. Keep each statement and its proof in separate files.
 3. Before work starts on a statement, another agent checks that it is true. Compute a case, do not only argue: on day 11 a false lemma passed a reviewer who argued, and was stopped by one who computed.
 4. "Proved" on the board is a claim. It becomes a result only after a full rebuild elsewhere, with only the three standard axioms and an exact match to the statement fixed at the start.
+5. [Ours] Ask for a time and money limit before you start. Stop when the goal passes step 4 or the limit is spent. Hand over what is proved and what is still open.
 ```
 
 - **Verifier / Stop Signal:** The Lean kernel, a second kernel (nanoda, with four small patches by Anthropic), and a tool that compares the final statement with a reference.
@@ -1515,7 +1519,7 @@ Never change a bar to fit a result.
 - **Ambition:** `production` · **Runtimes:** `Claude Code`, `Codex` · **Discovery Channels:** `oss-forensics`
 
 ```text
-[The first line is the author's own prompt. The rules are our summary of the repo's README]
+[The first line is the author's own prompt. The rules are our summary of the repo's README. Rule 6 is ours]
 
 /goal once this is done, run an autoresearch loop to improve cost-efficiency of the superpowers build loop. test with opus as the coordinator. make an hypothesis log. run experiments. run at least 25 experiments.
 
@@ -1525,6 +1529,7 @@ Rules:
 3. Treat a difference under about 20% between two single full runs as noise.
 4. Open every automatic score by hand. Three scoring bugs turned up in one campaign.
 5. If the baseline does not fail, stop. A problem you cannot reproduce needs no rule.
+6. [Ours] A cheaper run counts only if it still finds the bugs you planted. Ask for a spending limit before the first run and stop there, even below 25.
 ```
 
 - **Verifier / Stop Signal:** Planted-defect checks and repeated runs against a control with no guidance, plus a reading by hand of every automatic score.
@@ -1590,7 +1595,7 @@ Lessons:
 7. The copy with the best score is the new leader. Drop the others and go back to step 3.
 8. Do steps 4 to 7 once more at 66% of the budget.
 9. When the budget is spent, stop every chat. Take the best scored file of the whole run, not the last one.
-10. Know the split: three rounds of four short turns take about 72% of the budget. The leader works alone for the rest.
+10. Ask a person for the budget before the first chat starts. Step 11 spends it a second time. Know the split: three rounds of four short turns take about 72% of the budget. The leader works alone for the rest.
 11. Give one single long run the same budget and compare. If your scores are noisy, score the top copies several times before you pick one.
 ```
 

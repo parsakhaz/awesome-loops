@@ -872,7 +872,7 @@ Stop when the original project's full regression suite passes. Then test on case
 - **Ambition:** `delusional` · **Runtimes:** `Claude Opus 5.6`, `Multi-Agent Swarm` · **Discovery Channels:** `github-dork`
 
 ```text
-[Reconstructed from the project's PRD, plan and rules, in our words]
+[Reconstructed from the project's PRD, plan and rules, in our words. The last line is ours]
 
 Build the fastest correct <SOLVER> for this machine.
 
@@ -889,6 +889,7 @@ THE LEDGER
 
 THE HONEST TEST
 - Freeze the code. Draw new problems by the hash of their names. Report the result with and without the case that flatters you most.
+- [Ours] Ask for a time and money limit before you start. When it is spent, run this test once, hand over the score, the ledger and the gaps that are left, and stop.
 ```
 
 - **Verifier / Stop Signal:** A separate checker that shares no code with the solver, and a held-out sample drawn by hash after the freeze.

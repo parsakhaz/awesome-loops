@@ -675,13 +675,14 @@ FINAL ROUND: Here are your test results and the review feedback. One last pass.
 - **Ambition:** `delusional` · **Runtimes:** `Autonomous Harness` · **Discovery Channels:** `papers`
 
 ```text
-[Reconstructed from section 3.2 and appendix B; the paper has the full prompts]
+[Reconstructed from section 3.2 and appendix B; the paper has the full prompts. The last line is ours]
 
 You are in a container with no network, a compiler and the chip's input files. There is no layout tool.
 Write one. Each time, submit the layout and netlist to the referee outside the container.
 The referee runs commercial checks you cannot reach: rule violations, two equivalence checks, timing and power. It returns a report.
 Fix the tool, not the layout, and submit again until time is up.
 Full score needs zero violations, both equivalence checks passed, and a win on all five measures.
+[Ours] A person sets up the container, the referee and the time limit. If one of them is missing, ask for it before you start. Do not build your own referee.
 ```
 
 - **Verifier / Stop Signal:** Commercial sign-off outside the container, plus a fixed time budget.
