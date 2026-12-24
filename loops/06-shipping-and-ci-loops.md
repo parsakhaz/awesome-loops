@@ -299,6 +299,7 @@ Multi-agent long-running app harness:
 
 - **Verifier / Stop Signal:** A separate agent uses the live app in a browser and scores it. Each score has a hard limit, and one score below its limit fails the sprint.
 - **Observed Outcome / Receipts:** One run each: a single agent took 20 minutes and $9, and play was broken. The harness took 6 hours and $200, and it worked. With a newer model the author dropped the sprints: 4 hours and $124, on a different app.
+- **Worth knowing:** Scores mostly rose from round to round, but the author writes: "I regularly saw cases where I preferred a middle iteration over the last one." Our advice: keep every version, and let a person choose at the end.
 - **Primary Links:** [receipt 1](https://www.anthropic.com/research/harness-design-long-running-apps) · [receipt 2](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents) · [receipt 3](https://github.com/anthropics/cwc-long-running-agents)
 
 ---

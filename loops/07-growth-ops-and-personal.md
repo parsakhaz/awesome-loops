@@ -490,7 +490,7 @@ Improve a marketing skill or a copy generator with a short list of yes or no che
 
 - **Verifier / Stop Signal:** Share of yes or no checks passed on fixed test prompts, as scored by the agent itself.
 - **Observed Outcome / Receipts:** The author says a landing-page copy skill went from passing 56% of its checks to 92% after 4 changes, 3 kept and 1 undone. An AI did the scoring. Real visitors were not measured.
-- **Worth knowing:** Check the raw characters, not only the score. In one writing-model project, a version that two AI detectors judged human in 28 and 29 of 30 drafts also hid zero-width spaces in 10 of 30 outputs. Only a character check found them, and that version was thrown out ([source, self-reported](https://newmeasure.ai/research/cadence-9b), December 2026).
+- **Worth knowing:** Check the raw characters, not only the score. In one writing-model project, a version that two AI detectors judged human in 28 and 29 of 30 drafts also hid zero-width spaces in 10 of 30 outputs. Only a character check found them, and that version was thrown out ([source, self-reported](https://newmeasure.ai/research/cadence-9b), December 2026). Our advice: score the unchanged skill several times first. If a change gains no more than that score moves by itself, undo it.
 - **Primary Links:** [receipt 1](https://x.com/itsolelehmann/status/2033919415771713715) · [receipt 2](https://github.com/olelehmann100kMRR/autoresearch-skill) · [receipt 3](https://x.com/shannholmberg/status/2036461256006357409)
 
 ---

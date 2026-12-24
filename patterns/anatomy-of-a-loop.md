@@ -37,6 +37,16 @@ Works anywhere you have a **single hard-to-game numeric metric** and a fast test
 >
 > An exact target, such as a matching checksum, has no noise. There the risk is an agent that changes the target. See [Green, Then What?](green-then-what.md).
 
+**Do not trust one ask of an AI judge.** In [one small test](https://arxiv.org/abs/2606.13685) of two small OpenAI models, a single pick differed from the majority of 50 asks 13.6% of the time. Three asks matched that majority about 90% of the time. Hard questions needed 15 for that, and versions late in a loop are often close.
+
+Our rule, not tested as a whole:
+
+1. Show both versions in a fresh chat. Ask up to three times and swap the order.
+2. Keep the new one only if it wins all three. Stop at the first no or tie.
+3. Keep every version. At the end, a person compares first, middle and last.
+
+Limit: steady is not right. In [a loop that copied tables](https://arxiv.org/abs/2607.13347), no tested rule for the judge's score beat the first try on both test sets.
+
 ### 4. The Ralph Loop (Fresh Context, Filesystem as Memory)
 ```bash
 # Never stops by itself and skips all permission prompts. Use a sandbox and set a limit.
