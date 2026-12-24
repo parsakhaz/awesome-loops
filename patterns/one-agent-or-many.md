@@ -14,7 +14,7 @@ About 35 loops in this directory sell a swarm or a number of agents. We know of 
 |---|---|---|---|
 | Fix one bug, small change | One | 1 | 100 bug fixes, three tools. With helpers 59, 59 and 71 fixed. Alone 83, 77 and 71 **[more]** ([Nanjing and others, Oct 2026](https://arxiv.org/abs/2610.10263)) |
 | Build a Python library | One | 1 | Team: 2.9 points more for 3.8 times the cost, and no lead at equal cost **[more]** ([Illinois, Nov 2026](https://arxiv.org/abs/2611.33893)) |
-| Rebuild a program you can only probe | Many, to plan. One writes | Up to 5 strong or 16 cheap | 57.7% alone, 63.6% with strong planners ($249), 61.8% with 16 cheap ones ($155) **[more]** ([Cohere, Oct 2026](https://cohere.com/blog/lessons-from-scaling-teams-of-frontier-coding-agents)) |
+| Rebuild a program you can only probe | Many, to plan. One writes | Up to 5 strong or 16 cheap | 57.7% alone with the better instruction below (52.1% without it), 63.6% with strong planners ($249), 61.8% with 16 cheap ones ($155) **[more]** ([Cohere, Oct 2026](https://cohere.com/blog/lessons-from-scaling-teams-of-frontier-coding-agents)) |
 | Separate parts, own folders, tests at the join | Many can win | 4 | On a 2025 model: 53.1 to 59.1 with 4 helpers, for 4 times the cost and over twice the time. 8 did worse **[more]** ([CAID, Mar 2026](https://arxiv.org/abs/2603.21489); their own method) |
 | A very big build with a real test | Many | 16 | Average of five jobs: 16 agents for 6 hours scored higher for the money than one for 96 hours, except early on **[same agent hours]** ([Microsoft, Dec 2026](https://arxiv.org/abs/2612.26966); their own tool) |
 | Two features that must fit together | One | 1 | 2025 models, features built to collide: two agents passed 25%, about half of what one agent did **[?]** ([CooperBench, Jan 2026](https://arxiv.org/abs/2601.13295)) |
@@ -29,7 +29,7 @@ About 35 loops in this directory sell a swarm or a number of agents. We know of 
 
 - **Web apps:** teams cost 1.8 to 5.1 times as much. One of four models clearly gained: 77.6% to 84.9%, for $3.07 in place of $1.22 an app **[more]**. More effort alone gave 89%, for $4.82 and three times the time. That last gap may be noise ([Vals AI, Oct 2026](https://www.vals.ai/research/multi-agent-vibe-code-bench)).
 - **Terminal tasks and bug fixes:** turning helpers on in Codex cost 3 times as much at high effort, and 10 to 24 times as much at the highest. The success rate did not clearly change **[more]** ([Berkeley and Arena, Dec 2026](https://arxiv.org/abs/2612.05657)).
-- **Very big programs:** three roles working in turn raised the middle score of 24 tasks from 56.7 to 89.3, and the time from 8.5 to 96 hours **[more]** ([Factory, Aug 2026](https://factory.com/news/what-it-takes-for-coding-agents-to-complete-large-software-tasks); they sell it).
+- **Very big programs:** three roles working in turn raised the middle score of 24 tasks from 56.7 to 89.3, and the time from 8.5 to 96 hours **[more]** ([Factory, Aug 2026](https://factory.com/news/what-it-takes-for-coding-agents-to-complete-large-software-tasks); they sell the agent). This was a test setup. Factory said it was building it into the next version of Missions, its product with similar roles, which is [now being retired](switched-off.md). We found no word on whether the replacement uses it.
 - **By the seller's own count:** 3 to 10 times the tokens for the same task **[more]** ([Anthropic, Jan 2026](https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them)).
 - **What large teams buy is time.** 100 agents got halfway about 4 times faster than 10, for about 2.5 times the output tokens. To get 95% of the way: 10 times faster, for 1.14 times the tokens **[same agent hours]** ([Anthropic, Dec 2026](https://www.anthropic.com/institute/scaling-agents)). No single agent was tested.
 - **A newer model can beat a bigger team.** On 68 open maths problems, GPT-6.3 Astra settled 21 with one $300 try each, in December 2026. The 32-agent team on GPT-6.2 Astra had settled 17, for up to about $6,300 each. The new run used a different test runner. By our count, 15 of the 21 had a public proof by then. Epoch says no model it tested has a published knowledge cutoff after June 2026, which is before any of those proofs ([benchmark page](https://epoch.ai/benchmarks/frontiermath-erdos), [counts](https://github.com/epoch-research/LeanOpenProblems-results)).
@@ -41,7 +41,7 @@ About 35 loops in this directory sell a swarm or a number of agents. We know of 
 
 Anthropic, Capy, Cognition, Google, Microsoft, Cohere, Factory, Nous and Hugging Face sell or make agent tools. Vals AI and Artificial Analysis sell testing.
 
-**Before you add agents, try a better first instruction:** explore, build, then check. In the Cohere test it gave 5.6 of a team's 9.7 points. With Opus 4.7 it made the score worse, so test it on your own model.
+**Before you add agents, try a better first instruction:** explore, build, then check. In the Cohere test it took one GPT-5.6 Sol agent from 52.1% to 57.7%. Teams without it got 55.9% and 61.8%. With Opus 4.7 it made the score worse, so test it on your own model.
 
 ## Can a cheap model write while a strong one leads?
 
