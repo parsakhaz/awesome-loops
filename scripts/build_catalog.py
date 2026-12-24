@@ -1665,7 +1665,7 @@ Schedule an offline 'dreaming' pass between active sessions:
         "channels": ["anthropic"],
         "author": "Prithvi Rajasekaran (Anthropic)",
         "source_url": "https://www.anthropic.com/research/harness-design-long-running-apps",
-        "prompt": """[Our summary of two Anthropic posts. The initializer and the feature list come from the older one, by Justin Young]
+        "prompt": """[Our summary of two Anthropic posts. The initializer and the feature list come from the older one, by Justin Young. The evaluator without write tools comes from Anthropic's example repo]
 
 Multi-agent long-running app harness:
 1. Initializer / Planner: Expand the brief into an explicit `features.json` / spec contract and clean dev environment.
@@ -1673,10 +1673,7 @@ Multi-agent long-running app harness:
 3. Independent Evaluator (no write tools): Launch the live app in a real browser, test every interactive flow, grade both functional correctness and visual craft against a concrete rubric, and reject with specific defects until all criteria pass.""",
         "verifier": "A separate agent uses the live app in a browser and scores it. Each score has a hard limit, and one score below its limit fails the sprint.",
         "outcome": "One run each: a single agent took 20 minutes and $9, and play was broken. The harness took 6 hours and $200, and it worked. With a newer model the author dropped the sprints: 4 hours and $124, on a different app.",
-        "receipts": [
-            "https://www.anthropic.com/research/harness-design-long-running-apps",
-            "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents"
-        ],
+        "receipts": ["https://www.anthropic.com/research/harness-design-long-running-apps", "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents", "https://github.com/anthropics/cwc-long-running-agents"],
         "tags": ["anthropic", "evaluator", "planner", "long-running", "frontend", "harness"]
     },
     {
@@ -2278,8 +2275,8 @@ Interview me to find the recurring work in my week that an agent could take over
 - For every loop we settle, write a spec in `workflows/<name>.md`. Do not force a structure on it: a workflow needs no AI, no checkpoint and no schedule unless the interview shows it does.
 - A spec is done when another agent could build it without asking a single question.""",
         "verifier": "A spec is done when another agent could build it without asking a single question.",
-        "outcome": "Recipe only. The skill is still in the repo's in-progress folder, and no result of using it is published.",
-        "receipts": ["https://github.com/mattpocock/skills/blob/main/skills/in-progress/loop-me/SKILL.md"],
+        "outcome": "Recipe only. No result of using it is published, and the author has an open pull request to remove the skill (seen on December 24, 2026).",
+        "receipts": ["https://github.com/mattpocock/skills/blob/main/skills/in-progress/loop-me/SKILL.md", "https://github.com/mattpocock/skills/pull/1628"],
         "tags": ["loop-discovery", "grilling", "workflows", "personal-ops", "matt-pocock"]
     },
     {
@@ -2970,7 +2967,7 @@ Run an autonomous microarchitecture tournament on `cores/<name>/` (each core on 
         "channels": ["oss-forensics"],
         "author": "maxjohannn (openroad-autoresearch-ibex)",
         "source_url": "https://github.com/maxjohannn/openroad-autoresearch-ibex",
-        "prompt": """[Our summary of the repo, not its prompt. The real loop keeps one best score, not a Pareto set, and tries settings from a short fixed list]
+        "prompt": """[Our summary of the repo, not its prompt. The real loop keeps one best score, not a Pareto set, and tries settings from a short fixed list. The README names no DRC check, so that part is ours]
 
 Run a closed-loop OpenROAD RTL-to-GDSII design-space exploration on the 32-bit Ibex RISC-V CPU (SkyWater 130nm `sky130hd` PDK):
 1. Propose one physical-synthesis / floorplan / placement / clock-tree / routing knob change.

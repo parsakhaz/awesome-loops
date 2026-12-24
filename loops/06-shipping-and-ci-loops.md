@@ -288,7 +288,7 @@ Schedule an offline 'dreaming' pass between active sessions:
 - **Ambition:** `delusional` · **Runtimes:** `Claude Code`, `Multi-Model`, `Enterprise Harness` · **Discovery Channels:** `anthropic`
 
 ```text
-[Our summary of two Anthropic posts. The initializer and the feature list come from the older one, by Justin Young]
+[Our summary of two Anthropic posts. The initializer and the feature list come from the older one, by Justin Young. The evaluator without write tools comes from Anthropic's example repo]
 
 Multi-agent long-running app harness:
 1. Initializer / Planner: Expand the brief into an explicit `features.json` / spec contract and clean dev environment.
@@ -298,7 +298,7 @@ Multi-agent long-running app harness:
 
 - **Verifier / Stop Signal:** A separate agent uses the live app in a browser and scores it. Each score has a hard limit, and one score below its limit fails the sprint.
 - **Observed Outcome / Receipts:** One run each: a single agent took 20 minutes and $9, and play was broken. The harness took 6 hours and $200, and it worked. With a newer model the author dropped the sprints: 4 hours and $124, on a different app.
-- **Primary Links:** [receipt 1](https://www.anthropic.com/research/harness-design-long-running-apps) · [receipt 2](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents)
+- **Primary Links:** [receipt 1](https://www.anthropic.com/research/harness-design-long-running-apps) · [receipt 2](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents) · [receipt 3](https://github.com/anthropics/cwc-long-running-agents)
 
 ---
 

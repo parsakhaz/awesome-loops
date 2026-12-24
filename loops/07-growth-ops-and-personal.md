@@ -314,8 +314,8 @@ Interview me to find the recurring work in my week that an agent could take over
 ```
 
 - **Verifier / Stop Signal:** A spec is done when another agent could build it without asking a single question.
-- **Observed Outcome / Receipts:** Recipe only. The skill is still in the repo's in-progress folder, and no result of using it is published.
-- **Primary Links:** [receipt 1](https://github.com/mattpocock/skills/blob/main/skills/in-progress/loop-me/SKILL.md)
+- **Observed Outcome / Receipts:** Recipe only. No result of using it is published, and the author has an open pull request to remove the skill (seen on December 24, 2026).
+- **Primary Links:** [receipt 1](https://github.com/mattpocock/skills/blob/main/skills/in-progress/loop-me/SKILL.md) · [receipt 2](https://github.com/mattpocock/skills/pull/1628)
 
 ---
 
@@ -404,7 +404,7 @@ You have $100 and 90 days to make $20,000. I click the buttons and pay the bills
 - **Ambition:** `delusional` · **Runtimes:** `Any Agent`, `Autoresearch` · **Discovery Channels:** `oss-forensics`
 
 ```text
-[Our summary of the repo, not its prompt. The real loop keeps one best score, not a Pareto set, and tries settings from a short fixed list]
+[Our summary of the repo, not its prompt. The real loop keeps one best score, not a Pareto set, and tries settings from a short fixed list. The README names no DRC check, so that part is ours]
 
 Run a closed-loop OpenROAD RTL-to-GDSII design-space exploration on the 32-bit Ibex RISC-V CPU (SkyWater 130nm `sky130hd` PDK):
 1. Propose one physical-synthesis / floorplan / placement / clock-tree / routing knob change.
