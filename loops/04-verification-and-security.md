@@ -2,7 +2,7 @@
 
 > Adversarial review loops, formal TLA+ golden-path locks, 24/7 security scanners, autonomous red-teaming, and stabilitymaxxing.
 
-**49 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**50 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -55,6 +55,7 @@
 - [Take Back Only the Fix, and the Test Must Fail: A Bug Hunt Through All of SDL](#vittorio-romeo-sdl-take-back-the-fix-test-must-fail): Every bug gets one small commit and one test. The test has to fail without the fix, a second agent tries to refute it, and whatever could not be proven goes on its own list.
 - [Do Not Show the Judge the Plan: A Video Loop That Passed Its Own Failures](#riken-video-judge-sees-frames-only): A judge that also read the agent's log passed 22 of 31 clips that were wrong. Show it only the frames and the one thing to check, and the same loop starts to repair them.
 - [The Score Rewarded the Wrong Thing: Keep the Question Fixed While the Agent Works on the Answer](#jordan-golden-library-score-rewarded-drift): Lean checks a proof, not what the statement means. So the statement is locked once its proof has started, other agents test its meaning, and proofs are counted apart from meaning.
+- [No Fix Until the Bug Happens on Demand (Alibaba Cloud, PolarDB-X)](#polardb-x-no-fix-until-the-bug-happens): Every alert goes to an agent first, but a convincing report is not enough. It must make the problem happen on a test system before it may change code, and a person checks that it is the same problem.
 
 ---
 
@@ -285,6 +286,7 @@ Security oracle loop:
 
 - **Verifier / Stop Signal:** A second agent on a different model must write a real integration test, with two separate tenants and no stubbed controls, that extracts data it should not reach. What cannot be proven is rejected or marked low or medium.
 - **Observed Outcome / Receipts:** Shopify reports complete scans of over 80 applications, thousands of scans and over 300 findings in about six weeks, two of them critical by its own severity scale. A full scan costs $50 to $300 and a scan of only the changes $5 to $50. In one audit, more than 30 candidate bugs were all downgraded or rejected once tests had to prove them (July 29, 2026).
+- **Worth knowing:** No failing test does not mean no bug: a storage team at Meituan (China) tried to test each of 117 bugs an AI suspected in one project, and 36 were confirmed by a failing test, 3 were disproved, 41 could be confirmed only by reading the code and 37 not at all. A failing test is not always a bug either: one showed data expiring during a move, and that was on purpose ([post in Chinese](https://tech.meituan.com/2026/10/29/AI-Coding-IN-Distributed-Storage-System.html), October 29, 2026, self-reported).
 
 ---
 
@@ -1378,5 +1380,41 @@ QUESTIONS AND STOP
 - **Observed Outcome / Receipts:** 385 landmark theorems in quantum topology, about 77 million lines of Lean, final build in two weeks (December 23, 2026). An earlier score let definitions drift about 25% of the time, and rewarded it. After the fix, work that Claude had put at three weeks was done in the first hours of one night. Biggest limit: the checks are the project's own. Its audit confirmed no serious error, to be taken "with a grain of salt", says Jordan. No cost is given.
 - **Worth knowing:** Three models: Opus 5.5, Opus 5.6 and Fable 5.2. Anthropic sells them and paid Jordan as a consultant. One wrong law passed every test, because all the test cases were too simple. Told not to try open conjectures, Claude took one for a theorem and worked on it for a week. The project's README says that no mathematician has refereed the proofs ([quoted in this report](https://maccus.fr/en/claude-cobordism-hypothesis/)). No spending cap was set.
 - **Primary Links:** [receipt 1](https://www.anthropic.com/research/tools-for-a-golden-library) · [receipt 2](https://maccus.fr/en/claude-cobordism-hypothesis/)
+
+---
+
+<a id="polardb-x-no-fix-until-the-bug-happens"></a>
+## No Fix Until the Bug Happens on Demand (Alibaba Cloud, PolarDB-X)
+
+*Every alert goes to an agent first, but a convincing report is not enough. It must make the problem happen on a test system before it may change code, and a person checks that it is the same problem.*
+
+- **Author / Source:** Sheng Taotao (盛涛涛, PolarDB-X team, Alibaba Cloud) · [https://www.cnblogs.com/alisystemsoftware/p/23616487](https://www.cnblogs.com/alisystemsoftware/p/23616487)
+- **Evidence:** `vendor` (the only evidence comes from someone selling the product)
+- **Ambition:** `production` · **Runtimes:** `Any Agent`, `Enterprise Harness` · **Discovery Channels:** `company-blog`
+
+```text
+[Our summary of a post in Chinese, our translation. The team published no prompt. Ours: the last sentence of step 1, the last two sentences of steps 2, 3 and 7, and all of steps 8 and 10]
+
+READY FIRST (people)
+1. Give the agent commands to look up logs, metrics, settings and code. On live systems it can only read.
+2. Give it a test system it can build and throw away, in the version and layout that had the problem. Give it a debugger that can hold one thread while the others run, and a way to search memory dumps. No customer data goes into the test system. If any of this is missing, the agent says so and does not start.
+
+EACH ALERT (the agent)
+3. Collect what happened, when and where, with the logs, and write down the likely cause. The alert still goes to the person on duty, and only they close it. If it is a known bug, or no bug in the code, hand over the evidence and stop.
+4. Make the problem happen on the test system. A convincing report is not proof. If it does not happen, use what you saw for the next guess. Do not change the product's code yet.
+5. When it happens reliably, turn the steps into a test. Put the error from the alert next to the error from the test. They must match.
+6. Fix the code. Run the same test, unchanged, on the old version and on the new one. It must show the problem on the old one and not on the new one. Then the full test suite must pass.
+7. Open a merge request with the code, the test and both results. Say what you had to force, such as holding a thread. Never merge or release.
+8. Stop after three failed guesses or fixes in all. Hand over what you tried, marked NOT REPRODUCED or NOT FIXED.
+
+REVIEW (a person)
+9. First check that the test shows the problem from the alert. Only then read the code and decide.
+10. Every month, count the alerts, the bugs, and the fixes that were merged, sent back or wrong.
+```
+
+- **Verifier / Stop Signal:** The same test shows the problem on the old version and not on the new one, and the full test suite passes. Then a person checks that it is the problem from the alert, reads the code and decides.
+- **Observed Outcome / Receipts:** In half a year the team recorded more than 200 bugs from more than 10,000 alerts. More than 70% of those bugs could be made to happen reliably, were fixed by the agent and went to code review. Biggest limit: the count stops at review. The post does not say how many fixes were merged, sent back or wrong, or what happened to the other bugs. It names no model, cost or time saved. The company sells this database.
+- **Worth knowing:** Source in Chinese, our translation. The numbers are the company's own and rounded. Its English version (second link) gives the same ones (November 10, 2026). What failed first: on a rare timing bug the agent wrote a convincing cause in minutes, and people needed about two hours to show it was wrong. The next ones were wrong too. It made the bug happen only once it had a test system and a debugger that can hold one thread. The post names no limit on tries.
+- **Primary Links:** [receipt 1](https://www.cnblogs.com/alisystemsoftware/p/23616487) · [receipt 2](https://www.alibabacloud.com/blog/reliably-reproducing-over-70%25-of-defects-an-agent-pipeline-from-alerts-to-automated-fixes-in-practice_603754)
 
 ---

@@ -2,7 +2,7 @@
   "name": "awesome-loops",
   "repository": "https://github.com/parsakhaz/awesome-loops",
   "updated_at": "2026-12-24",
-  "total_loops": 271,
+  "total_loops": 272,
   "categories": [
     {
       "id": "01-delusional-mega-prompts",
@@ -1583,6 +1583,7 @@
       "prompt": "Security oracle loop:\n1. Scan target routes, GraphQL resolvers, and authorization policies for candidate vulnerabilities.\n2. Reject any finding that cannot be proven by a real automated Rails test case failing under current code.\n3. Run a multi-agent validation filter to eliminate false positives, then generate a Shopify-idiomatic patch PR where the new security test passes.",
       "verifier": "A second agent on a different model must write a real integration test, with two separate tenants and no stubbed controls, that extracts data it should not reach. What cannot be proven is rejected or marked low or medium.",
       "outcome": "Shopify reports complete scans of over 80 applications, thousands of scans and over 300 findings in about six weeks, two of them critical by its own severity scale. A full scan costs $50 to $300 and a scan of only the changes $5 to $50. In one audit, more than 30 candidate bugs were all downgraded or rejected once tests had to prove them (July 29, 2026).",
+      "note": "No failing test does not mean no bug: a storage team at Meituan (China) tried to test each of 117 bugs an AI suspected in one project, and 36 were confirmed by a failing test, 3 were disproved, 41 could be confirmed only by reading the code and 37 not at all. A failing test is not always a bug either: one showed data expiring during a move, and that was on purpose ([post in Chinese](https://tech.meituan.com/2026/10/29/AI-Coding-IN-Distributed-Storage-System.html), October 29, 2026, self-reported).",
       "tags": [
         "shopify",
         "security",
@@ -4286,6 +4287,7 @@
       "prompt": "[Our summary of the README. To run the real tool, use /evo:discover and then /evo:optimize.]\n\nTurn any codebase into a tree-search optimization loop:\n1. Auto-Discover & Instrument: inspect the repo to identify its highest-leverage measurable metric (latency, throughput, memory, accuracy, bundle size) and synthesize a locked, reproducible benchmark harness.\n2. Parallel Tree Search: instead of greedy linear hill-climbing (which gets trapped in local optima), spawn parallel subagents exploring diverse architectural branches from the top-K frontier nodes.\n3. Score every branch against the locked benchmark, prune regressions, and compound winners.",
       "verifier": "A benchmark score plus gates. A gate is any command that must pass, such as the test suite or a minimum score on held-out cases. A change that fails a gate is dropped even if its score is higher.",
       "outcome": "By the maker's own report (May 2026): in one run of 50 experiments, evo rewrote the skill files of Claude Code, and right answers on 20 public SealQA questions rose from 5 to 11. No test on new questions is given, so the gain may not carry over. By default the loop stops after five rounds with no gain.",
+      "note": "Meituan (China) ran one model project both ways: one line of tries did 10 training jobs in 3 days with no breakthrough, then 3 or 4 rival guesses at a time did 12 jobs in 4.7 hours and reached the goal. The team calls that 18 times faster, but it counts every parallel job, the second way came later on the same project, and the post gives no scores and no number of machines ([post in Chinese](https://tech.meituan.com/2026/10/22/LOOP-AutoResearch.html), October 22, 2026, self-reported).",
       "receipts": [
         "https://github.com/evo-hq/evo",
         "https://x.com/alokbishoyi97/status/2059610305408462898",
@@ -9028,6 +9030,39 @@
         "hidden-tests",
         "reward-drift",
         "anthropic"
+      ]
+    },
+    {
+      "id": "polardb-x-no-fix-until-the-bug-happens",
+      "title": "No Fix Until the Bug Happens on Demand (Alibaba Cloud, PolarDB-X)",
+      "tagline": "Every alert goes to an agent first, but a convincing report is not enough. It must make the problem happen on a test system before it may change code, and a person checks that it is the same problem.",
+      "category": "04-verification-and-security",
+      "ambition": "production",
+      "evidence": "vendor",
+      "runtimes": [
+        "Any Agent",
+        "Enterprise Harness"
+      ],
+      "channels": [
+        "company-blog"
+      ],
+      "author": "Sheng Taotao (盛涛涛, PolarDB-X team, Alibaba Cloud)",
+      "source_url": "https://www.cnblogs.com/alisystemsoftware/p/23616487",
+      "prompt": "[Our summary of a post in Chinese, our translation. The team published no prompt. Ours: the last sentence of step 1, the last two sentences of steps 2, 3 and 7, and all of steps 8 and 10]\n\nREADY FIRST (people)\n1. Give the agent commands to look up logs, metrics, settings and code. On live systems it can only read.\n2. Give it a test system it can build and throw away, in the version and layout that had the problem. Give it a debugger that can hold one thread while the others run, and a way to search memory dumps. No customer data goes into the test system. If any of this is missing, the agent says so and does not start.\n\nEACH ALERT (the agent)\n3. Collect what happened, when and where, with the logs, and write down the likely cause. The alert still goes to the person on duty, and only they close it. If it is a known bug, or no bug in the code, hand over the evidence and stop.\n4. Make the problem happen on the test system. A convincing report is not proof. If it does not happen, use what you saw for the next guess. Do not change the product's code yet.\n5. When it happens reliably, turn the steps into a test. Put the error from the alert next to the error from the test. They must match.\n6. Fix the code. Run the same test, unchanged, on the old version and on the new one. It must show the problem on the old one and not on the new one. Then the full test suite must pass.\n7. Open a merge request with the code, the test and both results. Say what you had to force, such as holding a thread. Never merge or release.\n8. Stop after three failed guesses or fixes in all. Hand over what you tried, marked NOT REPRODUCED or NOT FIXED.\n\nREVIEW (a person)\n9. First check that the test shows the problem from the alert. Only then read the code and decide.\n10. Every month, count the alerts, the bugs, and the fixes that were merged, sent back or wrong.",
+      "verifier": "The same test shows the problem on the old version and not on the new one, and the full test suite passes. Then a person checks that it is the problem from the alert, reads the code and decides.",
+      "outcome": "In half a year the team recorded more than 200 bugs from more than 10,000 alerts. More than 70% of those bugs could be made to happen reliably, were fixed by the agent and went to code review. Biggest limit: the count stops at review. The post does not say how many fixes were merged, sent back or wrong, or what happened to the other bugs. It names no model, cost or time saved. The company sells this database.",
+      "note": "Source in Chinese, our translation. The numbers are the company's own and rounded. Its English version (second link) gives the same ones (November 10, 2026). What failed first: on a rare timing bug the agent wrote a convincing cause in minutes, and people needed about two hours to show it was wrong. The next ones were wrong too. It made the bug happen only once it had a test system and a debugger that can hold one thread. The post names no limit on tries.",
+      "receipts": [
+        "https://www.cnblogs.com/alisystemsoftware/p/23616487",
+        "https://www.alibabacloud.com/blog/reliably-reproducing-over-70%25-of-defects-an-agent-pipeline-from-alerts-to-automated-fixes-in-practice_603754"
+      ],
+      "tags": [
+        "on-call",
+        "bug-repair",
+        "reproduce-first",
+        "regression-test",
+        "human-gate",
+        "production"
       ]
     }
   ]
