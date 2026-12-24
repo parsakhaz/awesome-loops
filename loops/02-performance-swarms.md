@@ -567,6 +567,7 @@ Convert prose quality guidelines into continuous hill-climbing gauges with `uphi
 
 - **Verifier / Stop Signal:** Continuous multi-pack gauge report (perf, CPU, memory, UI/UX, bundle) + historical regression tracking.
 - **Observed Outcome / Receipts:** A public tool that scores its own repo on every change to main. The author says it works quite well, but gives no before and after numbers.
+- **Worth knowing:** Before you paste: this says "loop until the composite score climbs without regressing any sibling pack", with no limit on rounds if that never happens. Add this line: "Stop after 10 rounds or $AMOUNT, do not change a metric pack while you climb, and show me the scores before and after."
 - **Primary Links:** [receipt 1](https://github.com/wevm/uphill) · [receipt 2](https://x.com/_jxom/status/2128694750039691729)
 
 ---

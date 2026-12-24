@@ -791,7 +791,7 @@ Large-scale automated migration state-machine loop (per file in parallel):
 
 - **Verifier / Stop Signal:** Per-file Jest + ESLint + TypeScript compiler exit 0 before advancing state.
 - **Observed Outcome / Receipts:** Moved nearly 3,500 test files from Enzyme to RTL in 6 weeks (estimate by hand: 1.5 years). 75% passed in 4 hours and 97% four days later.
-- **Worth knowing:** Plan the hand-over too. In a 2026 study, one developer and a coding agent sent one commit per file: 639 commits, which jammed the build queue. The same kind of fix went up again as 24 commits, grouped by folder. After that the developer kept to 60 files per commit, about five minutes of reading, and waited 15 minutes between uploads ([paper](https://arxiv.org/abs/2609.29172); it does not name the company).
+- **Worth knowing:** Plan the hand-over too. In a 2026 study, one developer and a coding agent sent one commit per file: 639 commits, which jammed the build queue. The same kind of fix went up again as 24 commits, grouped by folder. After that the developer kept to 60 files per commit, about five minutes of reading, and waited 15 minutes between uploads ([paper](https://arxiv.org/abs/2609.29172); it does not name the company). Before you paste: when the files being rewritten are tests, as in the example, a file can turn "green" because a test was lost on the way. Add this line: "Count the tests that run in each file before and after, and if one was removed, skipped or left with nothing to check, leave that file for a person."
 - **Primary Links:** [receipt 1](https://medium.com/airbnb-engineering/accelerating-large-scale-test-migration-with-llms-9565c208023b)
 
 ---

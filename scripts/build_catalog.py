@@ -2875,7 +2875,7 @@ Large-scale automated migration state-machine loop (per file in parallel):
 5. State 4 (Complete): mark file done and open batched reviewable PRs; isolate only the stubborn 3–10% long tail for human finish.""",
         "verifier": "Per-file Jest + ESLint + TypeScript compiler exit 0 before advancing state.",
         "outcome": "Moved nearly 3,500 test files from Enzyme to RTL in 6 weeks (estimate by hand: 1.5 years). 75% passed in 4 hours and 97% four days later.",
-        "note": "Plan the hand-over too. In a 2026 study, one developer and a coding agent sent one commit per file: 639 commits, which jammed the build queue. The same kind of fix went up again as 24 commits, grouped by folder. After that the developer kept to 60 files per commit, about five minutes of reading, and waited 15 minutes between uploads ([paper](https://arxiv.org/abs/2609.29172); it does not name the company).",
+        "note": "Plan the hand-over too. In a 2026 study, one developer and a coding agent sent one commit per file: 639 commits, which jammed the build queue. The same kind of fix went up again as 24 commits, grouped by folder. After that the developer kept to 60 files per commit, about five minutes of reading, and waited 15 minutes between uploads ([paper](https://arxiv.org/abs/2609.29172); it does not name the company). Before you paste: when the files being rewritten are tests, as in the example, a file can turn \"green\" because a test was lost on the way. Add this line: \"Count the tests that run in each file before and after, and if one was removed, skipped or left with nothing to check, leave that file for a person.\"",
         "receipts": ["https://medium.com/airbnb-engineering/accelerating-large-scale-test-migration-with-llms-9565c208023b"],
         "tags": ["airbnb", "migration", "state-machine", "retry-loop", "enterprise"]
     },
@@ -3666,6 +3666,7 @@ Convert prose quality guidelines into continuous hill-climbing gauges with `uphi
 3. Point your autonomous optimization agent at the weakest gauge and loop until the composite score climbs without regressing any sibling pack.""",
         "verifier": "Continuous multi-pack gauge report (perf, CPU, memory, UI/UX, bundle) + historical regression tracking.",
         "outcome": "A public tool that scores its own repo on every change to main. The author says it works quite well, but gives no before and after numbers.",
+        "note": "Before you paste: this says \"loop until the composite score climbs without regressing any sibling pack\", with no limit on rounds if that never happens. Add this line: \"Stop after 10 rounds or $AMOUNT, do not change a metric pack while you climb, and show me the scores before and after.\"",
         "receipts": [
             "https://github.com/wevm/uphill",
             "https://x.com/_jxom/status/2128694750039691729"
@@ -4280,7 +4281,7 @@ Run an overnight persistent-mode mathematical conjecture swarm across open probl
 4. Lean 4 Formalization Queue: Promote audited written proofs into a tracked Lean 4 formalization ledger (`docs/lean-status.md`) distinguishing audited written arguments from machine-checked Lean proofs.""",
         "verifier": "Reproducible standard-library Python identity/bound checkers (`check_*.py`) + adversarial scope audit (`REVIEW.md`) + tracked Lean 4 formalization verification ledger.",
         "outcome": "On Dec 12, 2026 the author said a swarm had solved 8 open Erdős problems overnight (#66, #584, #611, #791, #819, #840, #1033, #1035), as written proofs only. The repo now lists Lean proofs for all but #1033. The author's whole collection has 566 entries, some only partial: Lean checks the stated result for 249, part of it for 124 and nothing for 193. The counts are the author's own, and some entries came from other people. erdosproblems.com lists some of the 8 as claims, without endorsing them.",
-        "note": "Give every result a trust label: machine-proved, read by two separate agents, read by one, measured, or open. The idea is from [niceness-conjectures](https://github.com/wasabipesto-bot/niceness-conjectures), which says plainly that no human has read its proofs yet.",
+        "note": "Give every result a trust label: machine-proved, read by two separate agents, read by one, measured, or open. The idea is from [niceness-conjectures](https://github.com/wasabipesto-bot/niceness-conjectures), which says plainly that no human has read its proofs yet. Before you paste: \"overnight\" is the only limit here, and the \"parallel persistent search threads\" work on problems that may never be solved. Add this line: \"Use at most 4 threads, stop after 8 hours or $AMOUNT, and list each problem that is still open.\"",
         "receipts": ["https://x.com/1337isnot1337/status/2131797120118116416", "https://github.com/1337isnot1337/solved-conjectures", "https://github.com/1337isnot1337/solved-conjectures/blob/main/docs/lean-status.md", "https://itsdavis.com/solved-conjectures/"],
         "tags": ["erdos", "math-proving", "lean4", "gpt-6-3-astra", "persistent-mode", "conjectures", "scientific-discovery"]
     },
