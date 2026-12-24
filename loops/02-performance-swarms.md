@@ -168,7 +168,7 @@ For each verified hot path (and ONLY the hot paths: leave the rest of the app un
 *Low-risk, high-signal diff sweep that parallelizes accidental waterfall awaits across hot code paths.*
 
 - **Author / Source:** @_dylanga (Dylan Garcia) · [https://x.com/_dylanga/status/2117099613022732412](https://x.com/_dylanga/status/2117099613022732412)
-- **Evidence:** `recipe` (a real public prompt or method with no published result)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `everyday` · **Runtimes:** `Any Agent`, `Claude Code`, `Codex` · **Discovery Channels:** `readwise`
 
 ```text
@@ -178,7 +178,8 @@ Do a deep scan of all hot paths in this codebase and fix any unnecessary sequent
 ```
 
 - **Verifier / Stop Signal:** Clean, reviewable diffs + unit/integration tests verifying identical semantics and lower p95 latency.
-- **Observed Outcome / Receipts:** The author says the diffs are easy to review and almost always find something good. No numbers are published.
+- **Observed Outcome / Receipts:** The author says the diffs are easy to review and almost always find something good. One user reports that a page went from 218 database requests to 4.
+- **Primary Links:** [receipt 1](https://x.com/_dylanga/status/2117099613022732412) · [receipt 2](https://x.com/FourLeaf_AI/status/2117345997982707792)
 
 ---
 
@@ -413,7 +414,7 @@ Point AutoKernel at a target PyTorch model:
 *Two commands that discover what to measure in your repo, instrument the benchmark automatically, and run parallel subagent tree search.*
 
 - **Author / Source:** evo-hq (evo-hq/evo) · [https://github.com/evo-hq/evo](https://github.com/evo-hq/evo)
-- **Evidence:** `recipe` (a real public prompt or method with no published result)
+- **Evidence:** `vendor` (the only evidence comes from someone selling the product)
 - **Ambition:** `high` · **Runtimes:** `Any Agent`, `Claude Code`, `Codex`, `Autoresearch` · **Discovery Channels:** `oss-forensics`
 
 ```text
@@ -426,8 +427,8 @@ Turn any codebase into a tree-search optimization loop:
 ```
 
 - **Verifier / Stop Signal:** A benchmark score plus gates. A gate is any command that must pass, such as the test suite or a minimum score on held-out cases. A change that fails a gate is dropped even if its score is higher.
-- **Observed Outcome / Receipts:** A working open source plugin, but the repo publishes no result of a finished run. By default the loop stops after five rounds with no gain.
-- **Primary Links:** [receipt 1](https://github.com/evo-hq/evo)
+- **Observed Outcome / Receipts:** By the maker's own report: in one run of 50 experiments, evo rewrote a Claude Code skill, and right answers on 20 hard questions rose from 5 to 11. No test on new questions is given. By default the loop stops after five rounds with no gain.
+- **Primary Links:** [receipt 1](https://github.com/evo-hq/evo) · [receipt 2](https://routerplus.com/blog/using-autoresearch-to-improve-harness-skills)
 
 ---
 
@@ -501,8 +502,8 @@ You have full access to our DevOps infrastructure, networking topology, and sign
 ```
 
 - **Verifier / Stop Signal:** Time from local price receipt to order sent, median and p95, as shown in the author's table.
-- **Observed Outcome / Receipts:** Self-reported, from an 8-hour run. The author's table shows the time from local price receipt to order sent at 2.91 ms median and 5.64 ms p95, down from 121 ms on one request. Signing fell from 43.8 ms to 0.02 ms by preparing the signature early. The full HTTP round trip was still 77.92 ms on one request, so the table does not show the 50 ms round trip target being met. The author reports about 283 trades in a month with a 75% win rate, until a rival with colocation pushed them out.
-- **Primary Links:** [receipt 1](https://x.com/danielsapkota/status/2129975495286738959)
+- **Observed Outcome / Receipts:** Self-reported, from an 8-hour run. The author's table shows the time from local price receipt to order sent at 2.91 ms median and 5.64 ms p95, down from 121 ms on one request. Signing fell from 43.8 ms to 0.02 ms by preparing the signature early. The 50 ms target was not met: the author later wrote that the full trip averages about 200 ms, because the other side's server is slow. They report about 283 trades in a month with a 75% win rate, until a rival with colocation pushed them out.
+- **Primary Links:** [receipt 1](https://x.com/danielsapkota/status/2129975495286738959) · [receipt 2](https://x.com/danielsapkota/status/2130054026603417711)
 
 ---
 
@@ -592,16 +593,18 @@ Invoke `$aae` (Codex) or `/aae` (Claude Code) with `AAE.md` to optimize running 
 - **Ambition:** `high` · **Runtimes:** `Claude Code`, `SSH + GPU VPS` · **Discovery Channels:** `x-dorks`
 
 ```text
-[Our longer version. The post only gives this: Make this 50% faster, with full SSH access to a GPU server that holds the code.]
+[The author's own condensed prompt, copied from a picture in a reply]
 
-Give your coding agent full SSH access to a dedicated, isolated GPU-equipped VPS containing your real inference/transcription codebase and representative workload samples:
+I'm giving you one isolated test server that mirrors production. It is the only machine you may log into, and nothing you do there may reach production. Show me every command you run on it. Production you may only observe, through read-only data I give you.
 
-"Make this 50% faster. You have full SSH access to this GPU VPS with my current transcription and diarization codebase. Profile the real GPU/CPU/IO pipeline, form hypotheses, run controlled experiments directly on the hardware, verify transcription + diarization quality does not regress, and iterate until you hit the biggest real throughput win you can prove."
+Your job: make this system better, and prove it. First measure today's system on real production samples, so you know what "normal" looks like. Then research what others have tried, list the ideas, and test each as its own experiment against that baseline. Check quality against an independent reference, not only against the system's own output. Be suspicious of your own numbers: re-run surprising results, find out why they happen, and correct earlier claims openly when you were wrong. Remember that an error that shows once on one server will show hundreds of times across the fleet. An idea wins only if quality, speed, resource use and stability are all at least as good as today. If any one of them dips, we don't ship it.
+
+Keep a live journal page I can read in a minute: one tab per experiment, the verdict and your honest estimate of the chance it ends as a win at the top, how far along it is, the details below, always compared with today's system. Keep working while I'm away: check every ten minutes that work is really still running, and start the next step yourself. When a decision is truly mine, ask it as multiple choice. Ship every winner as a small change behind a switch that is off by default, tested on the test server first.
 ```
 
-- **Verifier / Stop Signal:** Throughput before and after on the real workload. The post does not say how quality was checked.
-- **Observed Outcome / Receipts:** Self-reported. After less than 3 hours of work by the agent, a new engine went live on 5 December 2026. The author's chart shows average throughput going from 2,986 to 13,046, about 4.4 times. The chart has no unit. The author also says the output is better, but shows no quality test.
-- **Primary Links:** [receipt 1](https://x.com/arvidkahl/status/2130675065406497268)
+- **Verifier / Stop Signal:** Throughput before and after, plus a quality test on fresh production audio every 30 minutes.
+- **Observed Outcome / Receipts:** Self-reported. After less than 3 hours of work by the agent, a new engine went live on 5 December 2026. The author's chart shows average throughput going from 2,986 to 13,046, about 4.4 times, with no unit. The author says tests on fresh audio also show fewer wrong, missed and invented words, but gives no figures.
+- **Primary Links:** [receipt 1](https://x.com/arvidkahl/status/2130675065406497268) · [receipt 2](https://x.com/arvidkahl/status/2130691370029350927) · [receipt 3](https://x.com/arvidkahl/status/2130694724998824062)
 
 ---
 

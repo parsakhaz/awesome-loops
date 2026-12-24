@@ -917,7 +917,7 @@ Anything that changes code gets its own git worktree, and it isn't done until te
 - **Ambition:** `delusional` · **Runtimes:** `Codex`, `Claude Code` · **Discovery Channels:** `x-grok`
 
 ```text
-[Our reconstruction. The author published no prompt, and the skill names are our examples]
+[Our reconstruction. The author calls it "just a simple prompt saying that it had to get everything working right on Mac". The skill names are our examples]
 
 Sustain multi-day `/goal` runs without stalling by supplying a deep, composable library of always-useful engineering skills (profiling, fuzzing, edge-case hardening, dead-code pruning, test-coverage expansion, documentation sync, regression verification).
 Direct the `/goal` agent to cycle methodically through the skill catalog whenever a primary feature milestone completes, keeping every change verified and committed cleanly.
@@ -1043,11 +1043,11 @@ Build the closed-loop software factory FIRST before rewriting a live multi-tenan
 *Manage dozens of parallel agent threads without drowning: audit stale work against live `origin` and teammate PRs (`DROP` + handle-scoped cleanup + auto-settle vs `CONTINUE` + `git range-diff` + 15s ELI5), and vet swarm PRs with a 3-question Neon rubric.*
 
 - **Author / Source:** Theo Browne (`t3dotgg/tstack`) · [https://github.com/t3dotgg/tstack/blob/main/skills/catch-up/SKILL.md](https://github.com/t3dotgg/tstack/blob/main/skills/catch-up/SKILL.md)
-- **Evidence:** `recipe` (a real public prompt or method with no published result)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `everyday` · **Runtimes:** `T3 Code`, `Claude Code`, `Codex`, `Neon Swarm` · **Discovery Channels:** `theo-t3`, `youtube`, `github-dork`
 
 ```text
-[Part A is our summary of the tstack skill. Part B is from our notes on Theo's video, and we could not check its exact words]
+[Part A is our summary of the tstack skill. Part B gives the three questions from Theo's December 19 video in our words]
 
 # /catch-up Thread Lifecycle Loop + 3-Question Swarm Vetting Rubric (from t3dotgg/tstack)
 
@@ -1065,8 +1065,8 @@ Force every parallel swarm thread to vet its proposed diff with Neon (or a separ
 ```
 
 - **Verifier / Stop Signal:** Live `origin` + GitHub PR state verification, `git range-diff` conceptual-conflict audit, handle-scoped process cleanup, and a mandatory 3-question cross-model Neon vetting rubric before human merge review.
-- **Observed Outcome / Receipts:** Recipe only. `/catch-up` joined tstack on Dec 3, 2026 and no result of using it is published. T3 Code 0.1.17 came out on Dec 19 with 2,562 changes from 240 contributors, but nothing ties that to these steps.
-- **Primary Links:** [receipt 1](https://github.com/t3dotgg/tstack/blob/main/skills/catch-up/SKILL.md) · [receipt 2](https://www.youtube.com/watch?v=oOSVfJ3PUIs) · [receipt 3](https://www.youtube.com/watch?v=XR8DKGE-fMM)
+- **Observed Outcome / Receipts:** By a written summary of Theo's December 19 video, one swarm run checked with the three questions ended in 138 merged pull requests. No result is published for `/catch-up`, which joined tstack on Dec 3, 2026.
+- **Primary Links:** [receipt 1](https://github.com/t3dotgg/tstack/blob/main/skills/catch-up/SKILL.md) · [receipt 2](https://www.youtube.com/watch?v=oOSVfJ3PUIs) · [receipt 3](https://www.youtube.com/watch?v=XR8DKGE-fMM) · [receipt 4](https://youtubesummary.com/summary/XR8DKGE-fMM)
 
 ---
 

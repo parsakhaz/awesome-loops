@@ -61,7 +61,7 @@ Each round:
 ```
 
 - **Verifier / Stop Signal:** Side-by-side rendered screenshots + >=9/10 consensus from 3 independent frontier providers.
-- **Observed Outcome / Receipts:** Scores went from about 6 to 9 of 10 in 90 minutes. Shown next to rival apps, the design scored about 7, so a harder run went on for nearly 18 hours. All runs cost about $400. Theo calls the scores "vibes": the same screenshot can get three different ones.
+- **Observed Outcome / Receipts:** Scores went from about 6 to 9 of 10 in 90 minutes. Shown next to rival apps, the design scored about 7, so the work went on, for about 18 hours and 30-plus review rounds in all. It cost about $400. Theo calls the scores "vibes": the same screenshot can get three different ones.
 - **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=xq0eB8vxeqk) · [receipt 2](https://github.com/t3dotgg/tstack/blob/main/skills/council/SKILL.md) · [receipt 3](https://finance.biggo.com/news/8b11242133423fc5)
 
 ---
@@ -139,7 +139,7 @@ npx skills add Illyism/seo-skills
 *Mine 6 months of purchase emails for favorite brands, then monitor hourly across Rakuten, card offers, and promo codes.*
 
 - **Author / Source:** @pejmanjohn (Pejman Pour-Moezzi) · [https://x.com/pejmanjohn/status/2124610060223709529](https://x.com/pejmanjohn/status/2124610060223709529)
-- **Evidence:** `recipe` (a real public prompt or method with no published result)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `everyday` · **Runtimes:** `Personal Agent`, `Cloud Routine`, `GrokBot / Muse` · **Discovery Channels:** `readwise`
 
 ```text
@@ -151,7 +151,8 @@ Alert me when unusually good, relevant deals go live. Target 2–5 high-quality 
 ```
 
 - **Verifier / Stop Signal:** Strict 2–5 alerts/day cap + deduplication log + verified effective stacked discount math.
-- **Observed Outcome / Receipts:** Shared before Black Friday 2026 as a prompt to try. No savings or results are published.
+- **Observed Outcome / Receipts:** Shared before Black Friday 2026. The author showed three alerts from it the same day, such as AirPods Pro 3 at $169.99 in place of $249. Total savings are not published.
+- **Primary Links:** [receipt 1](https://x.com/pejmanjohn/status/2124610060223709529) · [receipt 2](https://x.com/pejmanjohn/status/2124629146907345245)
 
 ---
 
@@ -279,7 +280,7 @@ Bounded Research-to-Artifact / Competitor Delta Loop:
 - **Ambition:** `production` · **Runtimes:** `Autoresearch`, `Claude Code` · **Discovery Channels:** `x-grok`, `existing-directory`
 
 ```text
-[Our summary of the GEPA method. No source published this prompt]
+[Our summary of the GEPA method. The linked post has its own short set-up prompt with the same keep or revert rule]
 
 Overnight skill evolution loop (GEPA / Darwin-skill pattern):
 1. Collect execution traces and grading failures from today's agent runs.
@@ -288,7 +289,7 @@ Overnight skill evolution loop (GEPA / Darwin-skill pattern):
 ```
 
 - **Verifier / Stop Signal:** Held-out task regression benchmark measuring accuracy, hallucination score, and token count.
-- **Observed Outcome / Receipts:** GEPA (ICLR 2026 oral) beat the RL method GRPO by 6% on average over six tasks with up to 35x fewer runs. The 0.31 to 0.04 claim is one post with no data.
+- **Observed Outcome / Receipts:** GEPA (ICLR 2026 oral) beat the RL method GRPO by 6% on average over six tasks with up to 35x fewer runs. One post, with no data, claims a prompt score rose from 61% to 89% after 14 nights.
 - **Primary Links:** [receipt 1](https://arxiv.org/abs/2507.19457) · [receipt 2](https://github.com/gepa-ai/gepa) · [receipt 3](https://x.com/4rblaber/status/2130658359116197994)
 
 ---

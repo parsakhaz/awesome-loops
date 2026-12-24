@@ -190,13 +190,14 @@ You're the chief scientist of an AI lab with 8 GPUs. You're Andrej Karpathy. Run
 - **Ambition:** `moonshot` · **Runtimes:** `Neon Swarm` · **Discovery Channels:** `x-grok`
 
 ```text
-[Our reconstruction. The author did not publish a prompt. The rule that a result counts only when Lean compiles is ours, and the reported run did not meet it.]
+[Our reconstruction. The author's real starting letter is printed in the linked write-up. The rule that a result counts only when Lean compiles is ours, and the reported run did not meet it.]
 
 /goal Use a swarm to attack this curated list of open combinatorics/number-theory conjectures. For each problem, run computational search to discover tighter constructions or bounds, then formalize every candidate proof in Lean 4. A result counts ONLY when Lean compiles cleanly with zero `sorry`.
 ```
 
-- **Verifier / Stop Signal:** Lean checked 9 of the 34 claimed results. The post does not say how the other 25 were checked.
-- **Observed Outcome / Receipts:** The poster says a Neon swarm left alone for 24 hours solved 34 open problems, beat a 14-year record on Erdős problem 86 and set new records on the thrackle and Tuza conjectures. Nine results were verified in Lean. We found no public list, proofs or code, and on December 24, 2026 the public page for problem 86 did not show the record. Other authors have since published an improved bound for that problem with public code (arXiv 2611.27284).
+- **Verifier / Stop Signal:** Lean for 10 of the 35 results in the write-up. The rest are exact computations or written proofs, audited by another model.
+- **Observed Outcome / Receipts:** In about 27 hours a Neon swarm published 35 results on open problems, 10 of them checked end to end in Lean. The author first wrote "solved", then corrected it: 9 were proved or disproved, and the rest are new records, better bounds or partial results. The proofs and check scripts are public. Its bound for Erdős problem 86 beat a 14-year record, but other authors have since published a sharper one (arXiv 2611.27284). A later run with another model took the total to 70 results, 56 checked in Lean.
+- **Primary Links:** [receipt 1](https://x.com/miu21590/status/2126783054710456706) · [receipt 2](https://x.com/miu21590/status/2130806649027977341) · [receipt 3](https://octopus-os.si/experiments/octopus-autonomous-researcher/) · [receipt 4](https://github.com/octopus-sios/math-killer)
 
 ---
 
@@ -1041,8 +1042,8 @@ CONSTRAINTS & EVALUATION HARNESS:
 ```
 
 - **Verifier / Stop Signal:** Large head-to-head matches scored in bb/100 with 95% confidence intervals, against GTO Wizard v2 and v3.
-- **Observed Outcome / Receipts:** `Tidal7c` beat GTO Wizard v2 by 2.1 bb/100 (95% CI 0.2 to 3.9). `H6`, built from scratch in a second 48-hour window, showed no clear difference from `Tidal7c` (+0.2, 95% CI -0.4 to 0.8). A smaller copy made afterwards, `H6-Policy`, beat GTO Wizard v3 by 1.3 bb/100 (95% CI 0.1 to 2.5). Reported in one post by an OpenAI researcher about OpenAI's own model. We found no public bot or match data.
-- **Primary Links:** [receipt 1](https://x.com/polynoamial/status/2135017304492564807)
+- **Observed Outcome / Receipts:** `Tidal7c` beat GTO Wizard v2 by 2.1 bb/100 (95% CI 0.2 to 3.9). `H6`, built from scratch in a second 48-hour window, showed no clear difference from `Tidal7c` (+0.2, 95% CI -0.4 to 0.8). A smaller copy made afterwards, `H6-Policy`, beat GTO Wizard v3 by 1.3 bb/100 (95% CI 0.1 to 2.5). Reported by an OpenAI researcher about OpenAI's own model. The author later gave a raw win rate of +6 bb/100 over 175,000 hands. No bot or hand history is public yet, though an open source bot is planned.
+- **Primary Links:** [receipt 1](https://x.com/polynoamial/status/2135017304492564807) · [receipt 2](https://x.com/polynoamial/status/2135446626231779592)
 
 ---
 

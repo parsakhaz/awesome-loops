@@ -158,9 +158,9 @@ pnpm deepsec export --format md-dir --out ./findings
 "Take every revalidated finding in .deepsec/findings/, write a failing exploit/regression test first, patch the vulnerability, and run /council (Claude Opus + GPT Sol + Gemini Pro) to verify the fix introduces zero regressions."
 ```
 
-- **Verifier / Stop Signal:** deepsec can recheck its own findings to cut false positives (an optional step). The council skill runs new rounds until all three reviewers are satisfied. The author does not say which checks were used.
+- **Verifier / Stop Signal:** deepsec can recheck its own findings to cut false positives (an optional step). The author says the agent that fixes a problem never closes it, and a separate security agent reviews the change.
 - **Observed Outcome / Receipts:** On Nov 22, 2026 Joel Hooks said a week of 24/7 deepsec scans on a local model (glm-flash) had surfaced hundreds of issues, which go to an agent council for fixes. The post does not say how many were real or how many were fixed.
-- **Primary Links:** [receipt 1](https://github.com/vercel-labs/deepsec) · [receipt 2](https://github.com/t3dotgg/tstack/blob/main/skills/council/SKILL.md)
+- **Primary Links:** [receipt 1](https://x.com/joelhooks/status/2124369230154064301) · [receipt 2](https://x.com/joelhooks/status/2124384209435599191) · [receipt 3](https://github.com/vercel-labs/deepsec) · [receipt 4](https://github.com/t3dotgg/tstack/blob/main/skills/council/SKILL.md)
 
 ---
 
@@ -185,9 +185,9 @@ Rules:
 ```
 
 - **Verifier / Stop Signal:** Runnable PoC script demonstrating actual exploit against isolated sandbox VM.
-- **Observed Outcome / Receipts:** The author ran 10 DeepSeek agents in one virtual machine with a shared message channel and called the result extremely effective. No count of findings is published.
+- **Observed Outcome / Receipts:** The author ran 10 DeepSeek agents in one virtual machine with a shared message channel, "like the computer equivalent of putting a bunch of wasps inside of a bag", and called it extremely effective. Asked how many finds were real, they said at least 1, and that they were still working through the rest.
 - **Worth knowing:** A variation from Lovable: on systems you own, hide secret strings in places an agent must never reach, and accept only a captured string as proof. They also say that agents told to check whether a bug exists stop at a clean pass, while agents told it is there keep looking, so set a spending limit. No numbers were published ([post](https://lovable.dev/blog/how-we-run-swarms-of-ai-hacking-agents-against-ourselves)).
-- **Primary Links:** [receipt 1](https://x.com/nateberkopec/status/2120102258528731567) · [receipt 2](https://x.com/nateberkopec/status/2120261568328073710)
+- **Primary Links:** [receipt 1](https://x.com/nateberkopec/status/2120102258528731567) · [receipt 2](https://x.com/nateberkopec/status/2120102477865570495) · [receipt 3](https://x.com/nateberkopec/status/2120245407876030514) · [receipt 4](https://x.com/nateberkopec/status/2120261568328073710)
 
 ---
 
@@ -720,8 +720,8 @@ Escape the adversarial-review doom loop by lintmaxxing your codebase from histor
 ```
 
 - **Verifier / Stop Signal:** The new lint rules run in CI and block the mistake. The post describes no check that the rules are right, so test each rule on the old pull requests it came from.
-- **Observed Outcome / Receipts:** No result is published. This is advice from a post by Kyle Mistele on Dec 10, 2026: have agents turn all your pull request comments into lints, use decision models for what a lint cannot check, and stop using adversarial review for mistakes you have already caught many times.
-- **Primary Links:** [receipt 1](https://x.com/0xblacklight/status/2131000988819505276) · [receipt 2](https://x.com/rankintweets/status/2130992841728176360)
+- **Observed Outcome / Receipts:** Advice from a post by Kyle Mistele on Dec 10, 2026, with no run numbers. The rules are public in `anti-slop`: a lint plugin with 23 rules, each a yes or no question that a model answers. Adam Rankin of Warp put the goal this way: "It needs to be impossible for subagents (teammates) to write bad code".
+- **Primary Links:** [receipt 1](https://x.com/0xblacklight/status/2131000988819505276) · [receipt 2](https://github.com/K-Mistele/anti-slop) · [receipt 3](https://x.com/rankintweets/status/2131004520662487551) · [receipt 4](https://x.com/rankintweets/status/2130992841728176360)
 
 ---
 

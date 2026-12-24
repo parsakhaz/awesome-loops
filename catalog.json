@@ -648,7 +648,7 @@
       "tagline": "Low-risk, high-signal diff sweep that parallelizes accidental waterfall awaits across hot code paths.",
       "category": "02-performance-swarms",
       "ambition": "everyday",
-      "evidence": "recipe",
+      "evidence": "reported",
       "runtimes": [
         "Any Agent",
         "Claude Code",
@@ -661,7 +661,11 @@
       "source_url": "https://x.com/_dylanga/status/2117099613022732412",
       "prompt": "[Expanded from the author's one-line prompt]\n\nDo a deep scan of all hot paths in this codebase and fix any unnecessary sequential async function calls (waterfalls that can safely run concurrently with Promise.all / asyncio.gather / tokio::join!). Verify error-handling semantics, ordering dependencies, and concurrency limits for each change.",
       "verifier": "Clean, reviewable diffs + unit/integration tests verifying identical semantics and lower p95 latency.",
-      "outcome": "The author says the diffs are easy to review and almost always find something good. No numbers are published.",
+      "outcome": "The author says the diffs are easy to review and almost always find something good. One user reports that a page went from 218 database requests to 4.",
+      "receipts": [
+        "https://x.com/_dylanga/status/2117099613022732412",
+        "https://x.com/FourLeaf_AI/status/2117345997982707792"
+      ],
       "tags": [
         "async",
         "waterfalls",
@@ -857,7 +861,7 @@
       "tagline": "A 10-word prompt that makes an agent list the hidden states your code tracks with loose flags.",
       "category": "03-architecture-and-purges",
       "ambition": "delusional",
-      "evidence": "recipe",
+      "evidence": "reported",
       "runtimes": [
         "Any Agent",
         "Claude Code",
@@ -872,7 +876,12 @@
       "source_url": "https://x.com/steveruizok/status/2116552016218710389",
       "prompt": "Find all of the implicit state machines in my app.",
       "verifier": "Inventory of every boolean-flag/effect-driven implicit state machine with impossible-state examples.",
-      "outcome": "The author published no result. The post had 2.4 million views by December 24, 2026, and several longer versions followed, some of them listed here. Popularity is not proof that it finds bugs.",
+      "outcome": "Asked how many turned up, the author said \"A bunch\". Two days later they showed speed charts for the release that followed: deleting a selection took 1.16 ms, against a median of 1.43 ms. No bug list is published. Several longer versions followed, some of them listed here.",
+      "receipts": [
+        "https://x.com/steveruizok/status/2116552016218710389",
+        "https://x.com/steveruizok/status/2116574906997788841",
+        "https://x.com/steveruizok/status/2117168641037009105"
+      ],
       "tags": [
         "state-machines",
         "one-liner",
@@ -887,7 +896,7 @@
       "tagline": "Document every explicit/implicit state machine, find reachable invalid states under retries & concurrency, and fix with regression tests.",
       "category": "03-architecture-and-purges",
       "ambition": "production",
-      "evidence": "recipe",
+      "evidence": "reported",
       "runtimes": [
         "Claude Code",
         "Neon Swarm",
@@ -901,7 +910,12 @@
       "source_url": "https://x.com/trevin/status/2118690987153186845",
       "prompt": "Find the app's explicit and implicit state machines and document their states, invariants, and transition tables in one file. Identify invalid states or transitions the code can actually reach, with evidence, including through retries and concurrency. Prioritize confirmed bugs by impact, group related fixes into issues, then fix them with regression tests and keep the document updated.",
       "verifier": "Single living state-machine spec file + reproduction evidence + regression tests for every confirmed invalid transition.",
-      "outcome": "The author says it 'helps find a ton of bugs for me'. No bug list or run log was published.",
+      "outcome": "The author ran it on their own repo and had 4 areas to fix within 30 minutes. One user said half of their finds were not real bugs, so ask for proof of each one. No bug list is published.",
+      "receipts": [
+        "https://x.com/trevin/status/2118690987153186845",
+        "https://x.com/trevin/status/2118714432545083676",
+        "https://x.com/trevin/status/2118724559100916215"
+      ],
       "tags": [
         "state-machines",
         "concurrency",
@@ -916,7 +930,7 @@
       "tagline": "Turn messy app state into explicit state machines and mathematically model-check them with TLA+.",
       "category": "03-architecture-and-purges",
       "ambition": "delusional",
-      "evidence": "recipe",
+      "evidence": "reported",
       "runtimes": [
         "Claude Code",
         "Neon Swarm",
@@ -929,7 +943,7 @@
       "source_url": "https://x.com/elianiva_/status/2123796526434767197",
       "prompt": "[Expanded from the author's one-line description]\n\nFind all implicit state machines in this codebase, make them explicit discriminated unions / transition tables, write TLA+ specifications for the critical ones, run TLC to verify invariants and deadlock-freedom, and fix every counterexample until TLC passes with zero errors.",
       "verifier": "TLC model checker passing with zero invariant violations or deadlocks + unit tests matching the spec.",
-      "outcome": "The author says it feels like a dopamine hit every time. No bug count or checked model is published.",
+      "outcome": "The author's own table shows one pass: hidden state fields went from 22 to 0, TLA+ models from 6 to 15, rules checked from 14 to 57, and 12 bugs were fixed. The code is not linked.",
       "tags": [
         "tla+",
         "formal-verification",
@@ -1015,7 +1029,7 @@
       "tagline": "Feed the last week of bugfixes to a frontier model and ask what architectural shift eliminates the entire bug class.",
       "category": "03-architecture-and-purges",
       "ambition": "production",
-      "evidence": "recipe",
+      "evidence": "reported",
       "runtimes": [
         "Any Agent",
         "Claude Code",
@@ -1028,7 +1042,11 @@
       "source_url": "https://x.com/steveruizok/status/2124233664326467953",
       "prompt": "Look at the last week of bugfixes (git log + closed PRs/issues). If we were to start this project over from scratch, what architecture decisions or feature adjustments would totally obviate those problems?",
       "verifier": "Root-cause mapping from concrete historical bug commits to structural simplifications.",
-      "outcome": "The author shared the prompt after what they described as hundreds of correctness bugs. The linked post does not say what the answer changed.",
+      "outcome": "After hundreds of correctness bugs, the answer pointed the author at one feature: saving offline changes for signed-out guest editors. The author does not say whether they dropped it.",
+      "receipts": [
+        "https://x.com/steveruizok/status/2124233664326467953",
+        "https://x.com/steveruizok/status/2124237357377597703"
+      ],
       "tags": [
         "retrospective",
         "architecture",
@@ -1338,9 +1356,11 @@
       "author": "@joelhooks (Joel Hooks) · Vercel Labs · @theo",
       "source_url": "https://x.com/joelhooks/status/2124369230154064301",
       "prompt": "[Part 1 uses commands from the deepsec README. Part 2 is our own wording, not the author's prompt]\n\n# 1. Run continuous resumable deep security scans (local or cloud model):\nnpx deepsec init --max-cost-usd 100 --max-duration 2h\ncd .deepsec && pnpm deepsec scan && pnpm deepsec process && pnpm deepsec revalidate\npnpm deepsec export --format md-dir --out ./findings\n\n# 2. Hand revalidated findings to a multi-model council:\n\"Take every revalidated finding in .deepsec/findings/, write a failing exploit/regression test first, patch the vulnerability, and run /council (Claude Opus + GPT Sol + Gemini Pro) to verify the fix introduces zero regressions.\" ",
-      "verifier": "deepsec can recheck its own findings to cut false positives (an optional step). The council skill runs new rounds until all three reviewers are satisfied. The author does not say which checks were used.",
+      "verifier": "deepsec can recheck its own findings to cut false positives (an optional step). The author says the agent that fixes a problem never closes it, and a separate security agent reviews the change.",
       "outcome": "On Nov 22, 2026 Joel Hooks said a week of 24/7 deepsec scans on a local model (glm-flash) had surfaced hundreds of issues, which go to an agent council for fixes. The post does not say how many were real or how many were fixed.",
       "receipts": [
+        "https://x.com/joelhooks/status/2124369230154064301",
+        "https://x.com/joelhooks/status/2124384209435599191",
         "https://github.com/vercel-labs/deepsec",
         "https://github.com/t3dotgg/tstack/blob/main/skills/council/SKILL.md"
       ],
@@ -1373,9 +1393,11 @@
       "source_url": "https://x.com/nateberkopec/status/2120102258528731567",
       "prompt": "[The first paragraph is the author's own instruction. The rules below it are ours]\n\nClaude, make an isolated VM, cap CPU/RAM. Run 10 Pi agents (DeepSeek v4.1 1017) that self-organize w/ pi-intercom. Egress to LLM gateway only. Inside VM, provide source code + running copy of <app>, instruct swarm to report all repro'd exploits consistent w/our threat model.\n\nRules:\n- Test only an app you own, on a copy with no real user data.\n- Every reported exploit comes with a script that proves it against that copy.\n- Set a limit on time and spending before you start.",
       "verifier": "Runnable PoC script demonstrating actual exploit against isolated sandbox VM.",
-      "outcome": "The author ran 10 DeepSeek agents in one virtual machine with a shared message channel and called the result extremely effective. No count of findings is published.",
+      "outcome": "The author ran 10 DeepSeek agents in one virtual machine with a shared message channel, \"like the computer equivalent of putting a bunch of wasps inside of a bag\", and called it extremely effective. Asked how many finds were real, they said at least 1, and that they were still working through the rest.",
       "receipts": [
         "https://x.com/nateberkopec/status/2120102258528731567",
+        "https://x.com/nateberkopec/status/2120102477865570495",
+        "https://x.com/nateberkopec/status/2120245407876030514",
         "https://x.com/nateberkopec/status/2120261568328073710"
       ],
       "note": "A variation from Lovable: on systems you own, hide secret strings in places an agent must never reach, and accept only a captured string as proof. They also say that agents told to check whether a bug exists stop at a clean pass, while agents told it is there keep looking, so set a spending limit. No numbers were published ([post](https://lovable.dev/blog/how-we-run-swarms-of-ai-hacking-agents-against-ourselves)).",
@@ -1683,9 +1705,15 @@
       ],
       "author": "@miu21590",
       "source_url": "https://x.com/miu21590/status/2126783054710456706",
-      "prompt": "[Our reconstruction. The author did not publish a prompt. The rule that a result counts only when Lean compiles is ours, and the reported run did not meet it.]\n\n/goal Use a swarm to attack this curated list of open combinatorics/number-theory conjectures. For each problem, run computational search to discover tighter constructions or bounds, then formalize every candidate proof in Lean 4. A result counts ONLY when Lean compiles cleanly with zero `sorry`.",
-      "verifier": "Lean checked 9 of the 34 claimed results. The post does not say how the other 25 were checked.",
-      "outcome": "The poster says a Neon swarm left alone for 24 hours solved 34 open problems, beat a 14-year record on Erdős problem 86 and set new records on the thrackle and Tuza conjectures. Nine results were verified in Lean. We found no public list, proofs or code, and on December 24, 2026 the public page for problem 86 did not show the record. Other authors have since published an improved bound for that problem with public code (arXiv 2611.27284).",
+      "prompt": "[Our reconstruction. The author's real starting letter is printed in the linked write-up. The rule that a result counts only when Lean compiles is ours, and the reported run did not meet it.]\n\n/goal Use a swarm to attack this curated list of open combinatorics/number-theory conjectures. For each problem, run computational search to discover tighter constructions or bounds, then formalize every candidate proof in Lean 4. A result counts ONLY when Lean compiles cleanly with zero `sorry`.",
+      "verifier": "Lean for 10 of the 35 results in the write-up. The rest are exact computations or written proofs, audited by another model.",
+      "outcome": "In about 27 hours a Neon swarm published 35 results on open problems, 10 of them checked end to end in Lean. The author first wrote \"solved\", then corrected it: 9 were proved or disproved, and the rest are new records, better bounds or partial results. The proofs and check scripts are public. Its bound for Erdős problem 86 beat a 14-year record, but other authors have since published a sharper one (arXiv 2611.27284). A later run with another model took the total to 70 results, 56 checked in Lean.",
+      "receipts": [
+        "https://x.com/miu21590/status/2126783054710456706",
+        "https://x.com/miu21590/status/2130806649027977341",
+        "https://octopus-os.si/experiments/octopus-autonomous-researcher/",
+        "https://github.com/octopus-sios/math-killer"
+      ],
       "tags": [
         "lean",
         "math",
@@ -2317,7 +2345,7 @@
       "source_url": "https://www.youtube.com/watch?v=xq0eB8vxeqk",
       "prompt": "[Our reconstruction from the council skill and write-ups of the video]\n\n/goal Overhaul this UI and keep going until every model on the /council (one strong model from each of three companies, for example Claude Opus, GPT Sol and Muse) gives it at least 9 of 10.\n\nEach round:\n1. Take real screenshots on desktop and mobile. Put them next to the last version AND next to the apps you want to beat. Judged alone, a design scores too high.\n2. Ask all three judges at the same time, each without seeing the others. Do not tell them the target score, because it may push their scores up.\n3. Fix what they agree on and go again.\n4. Watch the scores of the rival apps, whose screenshots never change. If those rise too, the judges are drifting, not the design improving.",
       "verifier": "Side-by-side rendered screenshots + >=9/10 consensus from 3 independent frontier providers.",
-      "outcome": "Scores went from about 6 to 9 of 10 in 90 minutes. Shown next to rival apps, the design scored about 7, so a harder run went on for nearly 18 hours. All runs cost about $400. Theo calls the scores \"vibes\": the same screenshot can get three different ones.",
+      "outcome": "Scores went from about 6 to 9 of 10 in 90 minutes. Shown next to rival apps, the design scored about 7, so the work went on, for about 18 hours and 30-plus review rounds in all. It cost about $400. Theo calls the scores \"vibes\": the same screenshot can get three different ones.",
       "receipts": [
         "https://www.youtube.com/watch?v=xq0eB8vxeqk",
         "https://github.com/t3dotgg/tstack/blob/main/skills/council/SKILL.md",
@@ -2427,7 +2455,7 @@
       "tagline": "Mine 6 months of purchase emails for favorite brands, then monitor hourly across Rakuten, card offers, and promo codes.",
       "category": "07-growth-ops-and-personal",
       "ambition": "everyday",
-      "evidence": "recipe",
+      "evidence": "reported",
       "runtimes": [
         "Personal Agent",
         "Cloud Routine",
@@ -2440,7 +2468,11 @@
       "source_url": "https://x.com/pejmanjohn/status/2124610060223709529",
       "prompt": "Review my email from the past 6 months to identify brands I've purchased from and my shopping preferences.\n\nEvery hour through the sale window, monitor these brands for sales. Cross-reference Rakuten cash back, credit card offers, promo codes, and other stackable discounts to find the best effective prices.\n\nAlert me when unusually good, relevant deals go live. Target 2–5 high-quality alerts per day, prioritizing significant savings over routine promotions. Include the deal, effective discount, bonus offers, and purchase link. Avoid duplicates and unnecessary noise.",
       "verifier": "Strict 2–5 alerts/day cap + deduplication log + verified effective stacked discount math.",
-      "outcome": "Shared before Black Friday 2026 as a prompt to try. No savings or results are published.",
+      "outcome": "Shared before Black Friday 2026. The author showed three alerts from it the same day, such as AirPods Pro 3 at $169.99 in place of $249. Total savings are not published.",
+      "receipts": [
+        "https://x.com/pejmanjohn/status/2124610060223709529",
+        "https://x.com/pejmanjohn/status/2124629146907345245"
+      ],
       "tags": [
         "personal",
         "shopping",
@@ -2952,9 +2984,9 @@
       ],
       "author": "gepa-ai/gepa · one claim by @4rblaber",
       "source_url": "https://arxiv.org/abs/2507.19457",
-      "prompt": "[Our summary of the GEPA method. No source published this prompt]\n\nOvernight skill evolution loop (GEPA / Darwin-skill pattern):\n1. Collect execution traces and grading failures from today's agent runs.\n2. Reflect on the exact root cause of each hallucination or wasted tool call.\n3. Propose a minimal edit to the skill/prompt, evaluate against a regression benchmark of real past tasks, and keep the edit ONLY if accuracy rises or token cost drops with equal accuracy.",
+      "prompt": "[Our summary of the GEPA method. The linked post has its own short set-up prompt with the same keep or revert rule]\n\nOvernight skill evolution loop (GEPA / Darwin-skill pattern):\n1. Collect execution traces and grading failures from today's agent runs.\n2. Reflect on the exact root cause of each hallucination or wasted tool call.\n3. Propose a minimal edit to the skill/prompt, evaluate against a regression benchmark of real past tasks, and keep the edit ONLY if accuracy rises or token cost drops with equal accuracy.",
       "verifier": "Held-out task regression benchmark measuring accuracy, hallucination score, and token count.",
-      "outcome": "GEPA (ICLR 2026 oral) beat the RL method GRPO by 6% on average over six tasks with up to 35x fewer runs. The 0.31 to 0.04 claim is one post with no data.",
+      "outcome": "GEPA (ICLR 2026 oral) beat the RL method GRPO by 6% on average over six tasks with up to 35x fewer runs. One post, with no data, claims a prompt score rose from 61% to 89% after 14 nights.",
       "receipts": [
         "https://arxiv.org/abs/2507.19457",
         "https://github.com/gepa-ai/gepa",
@@ -4149,7 +4181,7 @@
       "tagline": "Two commands that discover what to measure in your repo, instrument the benchmark automatically, and run parallel subagent tree search.",
       "category": "02-performance-swarms",
       "ambition": "high",
-      "evidence": "recipe",
+      "evidence": "vendor",
       "runtimes": [
         "Any Agent",
         "Claude Code",
@@ -4163,9 +4195,10 @@
       "source_url": "https://github.com/evo-hq/evo",
       "prompt": "[Our summary of the README. To run the real tool, use /evo:discover and then /evo:optimize.]\n\nTurn any codebase into a tree-search optimization loop:\n1. Auto-Discover & Instrument: inspect the repo to identify its highest-leverage measurable metric (latency, throughput, memory, accuracy, bundle size) and synthesize a locked, reproducible benchmark harness.\n2. Parallel Tree Search: instead of greedy linear hill-climbing (which gets trapped in local optima), spawn parallel subagents exploring diverse architectural branches from the top-K frontier nodes.\n3. Score every branch against the locked benchmark, prune regressions, and compound winners.",
       "verifier": "A benchmark score plus gates. A gate is any command that must pass, such as the test suite or a minimum score on held-out cases. A change that fails a gate is dropped even if its score is higher.",
-      "outcome": "A working open source plugin, but the repo publishes no result of a finished run. By default the loop stops after five rounds with no gain.",
+      "outcome": "By the maker's own report: in one run of 50 experiments, evo rewrote a Claude Code skill, and right answers on 20 hard questions rose from 5 to 11. No test on new questions is given. By default the loop stops after five rounds with no gain.",
       "receipts": [
-        "https://github.com/evo-hq/evo"
+        "https://github.com/evo-hq/evo",
+        "https://routerplus.com/blog/using-autoresearch-to-improve-harness-skills"
       ],
       "tags": [
         "tree-search",
@@ -4522,9 +4555,10 @@
       "source_url": "https://x.com/danielsapkota/status/2129975495286738959",
       "prompt": "[Our longer version. The post only gives this: keep going until you can achieve a 50ms round trip on my orders without colocation.]\n\nKeep going until you achieve a <50ms round-trip order latency from exchange price update to order submission WITHOUT colocation.\nYou have full access to our DevOps infrastructure, networking topology, and signing SDK.\n- Measure end-to-end median and p95 latency on every iteration.\n- Attack EVERY layer: geographic region placement, cross-region internal cloud UDP relay, protocol framing, and cryptographic order-signing overhead.\n- Never stop at incremental 10% wins; re-architect until the latency floor is physically bounded by speed-of-light.",
       "verifier": "Time from local price receipt to order sent, median and p95, as shown in the author's table.",
-      "outcome": "Self-reported, from an 8-hour run. The author's table shows the time from local price receipt to order sent at 2.91 ms median and 5.64 ms p95, down from 121 ms on one request. Signing fell from 43.8 ms to 0.02 ms by preparing the signature early. The full HTTP round trip was still 77.92 ms on one request, so the table does not show the 50 ms round trip target being met. The author reports about 283 trades in a month with a 75% win rate, until a rival with colocation pushed them out.",
+      "outcome": "Self-reported, from an 8-hour run. The author's table shows the time from local price receipt to order sent at 2.91 ms median and 5.64 ms p95, down from 121 ms on one request. Signing fell from 43.8 ms to 0.02 ms by preparing the signature early. The 50 ms target was not met: the author later wrote that the full trip averages about 200 ms, because the other side's server is slow. They report about 283 trades in a month with a 75% win rate, until a rival with colocation pushed them out.",
       "receipts": [
-        "https://x.com/danielsapkota/status/2129975495286738959"
+        "https://x.com/danielsapkota/status/2129975495286738959",
+        "https://x.com/danielsapkota/status/2130054026603417711"
       ],
       "tags": [
         "latency",
@@ -4678,7 +4712,7 @@
       ],
       "author": "Jeffrey Emanuel (@doodlestein)",
       "source_url": "https://x.com/doodlestein/status/2054246107316634057",
-      "prompt": "[Our reconstruction. The author published no prompt, and the skill names are our examples]\n\nSustain multi-day `/goal` runs without stalling by supplying a deep, composable library of always-useful engineering skills (profiling, fuzzing, edge-case hardening, dead-code pruning, test-coverage expansion, documentation sync, regression verification).\nDirect the `/goal` agent to cycle methodically through the skill catalog whenever a primary feature milestone completes, keeping every change verified and committed cleanly.",
+      "prompt": "[Our reconstruction. The author calls it \"just a simple prompt saying that it had to get everything working right on Mac\". The skill names are our examples]\n\nSustain multi-day `/goal` runs without stalling by supplying a deep, composable library of always-useful engineering skills (profiling, fuzzing, edge-case hardening, dead-code pruning, test-coverage expansion, documentation sync, regression verification).\nDirect the `/goal` agent to cycle methodically through the skill catalog whenever a primary feature milestone completes, keeping every change verified and committed cleanly.",
       "verifier": "Release checks: macOS, Linux, unit, integration, stress and end-to-end tests, then Homebrew.",
       "outcome": "On May 12, 2026 one Codex goal (`gpt-5.5 xhigh`) ended after 5d 13h 40m with v0.4.22 of `storage_ballast_helper` released. This is goal time, not proven nonstop work.",
       "receipts": [
@@ -5388,11 +5422,13 @@
       ],
       "author": "@arvidkahl (Arvid Kahl)",
       "source_url": "https://x.com/arvidkahl/status/2130675065406497268",
-      "prompt": "[Our longer version. The post only gives this: Make this 50% faster, with full SSH access to a GPU server that holds the code.]\n\nGive your coding agent full SSH access to a dedicated, isolated GPU-equipped VPS containing your real inference/transcription codebase and representative workload samples:\n\n\"Make this 50% faster. You have full SSH access to this GPU VPS with my current transcription and diarization codebase. Profile the real GPU/CPU/IO pipeline, form hypotheses, run controlled experiments directly on the hardware, verify transcription + diarization quality does not regress, and iterate until you hit the biggest real throughput win you can prove.\" ",
-      "verifier": "Throughput before and after on the real workload. The post does not say how quality was checked.",
-      "outcome": "Self-reported. After less than 3 hours of work by the agent, a new engine went live on 5 December 2026. The author's chart shows average throughput going from 2,986 to 13,046, about 4.4 times. The chart has no unit. The author also says the output is better, but shows no quality test.",
+      "prompt": "[The author's own condensed prompt, copied from a picture in a reply]\n\nI'm giving you one isolated test server that mirrors production. It is the only machine you may log into, and nothing you do there may reach production. Show me every command you run on it. Production you may only observe, through read-only data I give you.\n\nYour job: make this system better, and prove it. First measure today's system on real production samples, so you know what \"normal\" looks like. Then research what others have tried, list the ideas, and test each as its own experiment against that baseline. Check quality against an independent reference, not only against the system's own output. Be suspicious of your own numbers: re-run surprising results, find out why they happen, and correct earlier claims openly when you were wrong. Remember that an error that shows once on one server will show hundreds of times across the fleet. An idea wins only if quality, speed, resource use and stability are all at least as good as today. If any one of them dips, we don't ship it.\n\nKeep a live journal page I can read in a minute: one tab per experiment, the verdict and your honest estimate of the chance it ends as a win at the top, how far along it is, the details below, always compared with today's system. Keep working while I'm away: check every ten minutes that work is really still running, and start the next step yourself. When a decision is truly mine, ask it as multiple choice. Ship every winner as a small change behind a switch that is off by default, tested on the test server first.",
+      "verifier": "Throughput before and after, plus a quality test on fresh production audio every 30 minutes.",
+      "outcome": "Self-reported. After less than 3 hours of work by the agent, a new engine went live on 5 December 2026. The author's chart shows average throughput going from 2,986 to 13,046, about 4.4 times, with no unit. The author says tests on fresh audio also show fewer wrong, missed and invented words, but gives no figures.",
       "receipts": [
-        "https://x.com/arvidkahl/status/2130675065406497268"
+        "https://x.com/arvidkahl/status/2130675065406497268",
+        "https://x.com/arvidkahl/status/2130691370029350927",
+        "https://x.com/arvidkahl/status/2130694724998824062"
       ],
       "tags": [
         "gpu-vps",
@@ -5523,9 +5559,11 @@
       "source_url": "https://x.com/0xblacklight/status/2131000988819505276",
       "prompt": "[Reconstructed from a five-line post; the author published no prompt]\n\nEscape the adversarial-review doom loop by lintmaxxing your codebase from historical PR review comments:\n1. Mine the last 100–200 merged PRs' review threads (human + automated Codex/Claude reviewer comments) and cluster every recurring mistake or nitpick that has been caught more than once.\n2. Partition recurring review comments into TWO tiers:\n   - Tier 1 (Deterministic AST / Static Lints): anything statically expressible becomes a blocking custom lint rule (e.g., custom `oxlint` / ESLint JS plugin rule, `golangci-lint` / `go/analysis` analyzer, or structural guard test) with zero LLM cost and instant feedback on edit/CI.\n   - Tier 2 (Fast Decision-Model Lints): for non-deterministically-verifiable comments too semantic for AST rules (copy/jargon leakage, missing error context, clinical/domain safety invariants), package each recurring rule as a narrow, single-purpose fast decision-model lint check rather than waiting for slow full-PR adversarial reviewers.\n3. Verify every new Tier-1 rule against the existing codebase (fixing or ratcheting violations cleanly) so subagents and teammates literally cannot write that bad code again.",
       "verifier": "The new lint rules run in CI and block the mistake. The post describes no check that the rules are right, so test each rule on the old pull requests it came from.",
-      "outcome": "No result is published. This is advice from a post by Kyle Mistele on Dec 10, 2026: have agents turn all your pull request comments into lints, use decision models for what a lint cannot check, and stop using adversarial review for mistakes you have already caught many times.",
+      "outcome": "Advice from a post by Kyle Mistele on Dec 10, 2026, with no run numbers. The rules are public in `anti-slop`: a lint plugin with 23 rules, each a yes or no question that a model answers. Adam Rankin of Warp put the goal this way: \"It needs to be impossible for subagents (teammates) to write bad code\".",
       "receipts": [
         "https://x.com/0xblacklight/status/2131000988819505276",
+        "https://github.com/K-Mistele/anti-slop",
+        "https://x.com/rankintweets/status/2131004520662487551",
         "https://x.com/rankintweets/status/2130992841728176360"
       ],
       "tags": [
@@ -6315,7 +6353,7 @@
       "tagline": "Manage dozens of parallel agent threads without drowning: audit stale work against live `origin` and teammate PRs (`DROP` + handle-scoped cleanup + auto-settle vs `CONTINUE` + `git range-diff` + 15s ELI5), and vet swarm PRs with a 3-question Neon rubric.",
       "category": "06-shipping-and-ci-loops",
       "ambition": "everyday",
-      "evidence": "recipe",
+      "evidence": "reported",
       "runtimes": [
         "T3 Code",
         "Claude Code",
@@ -6329,13 +6367,14 @@
       ],
       "author": "Theo Browne (`t3dotgg/tstack`)",
       "source_url": "https://github.com/t3dotgg/tstack/blob/main/skills/catch-up/SKILL.md",
-      "prompt": "[Part A is our summary of the tstack skill. Part B is from our notes on Theo's video, and we could not check its exact words]\n\n# /catch-up Thread Lifecycle Loop + 3-Question Swarm Vetting Rubric (from t3dotgg/tstack)\n\nPART A: /catch-up (run on any stale or background agent thread)\n1. Verify Against Live Origin: Fetch `origin` and check whether (a) our PR already merged/closed, (b) the bug was already fixed/obsoleted on `main`, or (c) a teammate's PR is already further along.\n2. Choose DROP (when clearly obsolete) or CONTINUE (when still needed or borderline):\n   - If DROP: Close our obsolete PR with a one-line reason, leave a handoff comment on any superseding teammate PR, stop ONLY task-started processes strictly by recorded handle/PID (never kill by port/name so you never nuke the host IDE), and auto-settle the thread so it vanishes.\n   - If CONTINUE: Check base-branch changes for conceptual conflicts (not just git merge conflicts), rebase cleanly, verify intent with `git range-diff`, run focused tests, push `--force-with-lease`, and emit a 15-second plain-English ELI5 (What this is / Where it's at / What's left / Next step).\n\nPART B: /swarm 3-Question Cross-Model Vetting Gate (before filing `full-stop` PRs)\nForce every parallel swarm thread to vet its proposed diff with Neon (or a separate frontier model) answering strictly:\n1. Do these changes deliver meaningful, measurable wins?\n2. What are the exact risks of merging this now?\n3. Do these changes introduce more complexity than they are worth?",
+      "prompt": "[Part A is our summary of the tstack skill. Part B gives the three questions from Theo's December 19 video in our words]\n\n# /catch-up Thread Lifecycle Loop + 3-Question Swarm Vetting Rubric (from t3dotgg/tstack)\n\nPART A: /catch-up (run on any stale or background agent thread)\n1. Verify Against Live Origin: Fetch `origin` and check whether (a) our PR already merged/closed, (b) the bug was already fixed/obsoleted on `main`, or (c) a teammate's PR is already further along.\n2. Choose DROP (when clearly obsolete) or CONTINUE (when still needed or borderline):\n   - If DROP: Close our obsolete PR with a one-line reason, leave a handoff comment on any superseding teammate PR, stop ONLY task-started processes strictly by recorded handle/PID (never kill by port/name so you never nuke the host IDE), and auto-settle the thread so it vanishes.\n   - If CONTINUE: Check base-branch changes for conceptual conflicts (not just git merge conflicts), rebase cleanly, verify intent with `git range-diff`, run focused tests, push `--force-with-lease`, and emit a 15-second plain-English ELI5 (What this is / Where it's at / What's left / Next step).\n\nPART B: /swarm 3-Question Cross-Model Vetting Gate (before filing `full-stop` PRs)\nForce every parallel swarm thread to vet its proposed diff with Neon (or a separate frontier model) answering strictly:\n1. Do these changes deliver meaningful, measurable wins?\n2. What are the exact risks of merging this now?\n3. Do these changes introduce more complexity than they are worth?",
       "verifier": "Live `origin` + GitHub PR state verification, `git range-diff` conceptual-conflict audit, handle-scoped process cleanup, and a mandatory 3-question cross-model Neon vetting rubric before human merge review.",
-      "outcome": "Recipe only. `/catch-up` joined tstack on Dec 3, 2026 and no result of using it is published. T3 Code 0.1.17 came out on Dec 19 with 2,562 changes from 240 contributors, but nothing ties that to these steps.",
+      "outcome": "By a written summary of Theo's December 19 video, one swarm run checked with the three questions ended in 138 merged pull requests. No result is published for `/catch-up`, which joined tstack on Dec 3, 2026.",
       "receipts": [
         "https://github.com/t3dotgg/tstack/blob/main/skills/catch-up/SKILL.md",
         "https://www.youtube.com/watch?v=oOSVfJ3PUIs",
-        "https://www.youtube.com/watch?v=XR8DKGE-fMM"
+        "https://www.youtube.com/watch?v=XR8DKGE-fMM",
+        "https://youtubesummary.com/summary/XR8DKGE-fMM"
       ],
       "tags": [
         "t3-stack",
@@ -6472,9 +6511,10 @@
       "source_url": "https://x.com/polynoamial/status/2135017304492564807",
       "prompt": "[Reconstructed; the only prompt described is 'make me the world's best poker bot in 48 hours']\n\n# 48-Hour Unsupervised Game-Theory & Algorithm Discovery Loop (Noam Brown x OpenAI Voyager)\n\nOBJECTIVE: Build the world's strongest 200BB heads-up no-limit Texas Hold'em bot from scratch in 48 hours (zero human research hints, zero access to external opponent bots during training/development).\n\nCONSTRAINTS & EVALUATION HARNESS:\n1. Decision Latency Budget: Every real-time decision must execute within ~2 seconds on target hardware (GB200), plus train a distilled policy network (`H6-Policy`) cheap enough to run on CPU.\n2. Open-Ended Algorithmic Freedom: You are free to invent new search, value-network, abstraction, and solver techniques .\n3. Self-Play & Blind Head-to-Head Verification: Continuously evaluate candidate architectures in large-sample statistically significant head-to-head matches (reporting bb/100 with 95% confidence intervals) and keep only architectures that strictly dominate prior generations.\n4. Clean-Room Reproducibility Check: Repeat from scratch in a separate 48-hour window (`H6`) without seeding from prior model attempts (`Tidal7c`) to confirm the discovery generalizes cleanly.",
       "verifier": "Large head-to-head matches scored in bb/100 with 95% confidence intervals, against GTO Wizard v2 and v3.",
-      "outcome": "`Tidal7c` beat GTO Wizard v2 by 2.1 bb/100 (95% CI 0.2 to 3.9). `H6`, built from scratch in a second 48-hour window, showed no clear difference from `Tidal7c` (+0.2, 95% CI -0.4 to 0.8). A smaller copy made afterwards, `H6-Policy`, beat GTO Wizard v3 by 1.3 bb/100 (95% CI 0.1 to 2.5). Reported in one post by an OpenAI researcher about OpenAI's own model. We found no public bot or match data.",
+      "outcome": "`Tidal7c` beat GTO Wizard v2 by 2.1 bb/100 (95% CI 0.2 to 3.9). `H6`, built from scratch in a second 48-hour window, showed no clear difference from `Tidal7c` (+0.2, 95% CI -0.4 to 0.8). A smaller copy made afterwards, `H6-Policy`, beat GTO Wizard v3 by 1.3 bb/100 (95% CI 0.1 to 2.5). Reported by an OpenAI researcher about OpenAI's own model. The author later gave a raw win rate of +6 bb/100 over 175,000 hands. No bot or hand history is public yet, though an open source bot is planned.",
       "receipts": [
-        "https://x.com/polynoamial/status/2135017304492564807"
+        "https://x.com/polynoamial/status/2135017304492564807",
+        "https://x.com/polynoamial/status/2135446626231779592"
       ],
       "tags": [
         "openai-voyager",
@@ -7096,9 +7136,12 @@
       "source_url": "https://x.com/gwevans6/status/2135441238375489556",
       "prompt": "[Reconstructed from the author's description; the original prompt was not posted]\n\nRead my past coding sessions in <SESSION FOLDER>. Work locally and never copy secrets, customer data or private text into the output.\n\n1. Extract every message where I corrected, reverted, re-asked for or rejected your work. Keep the session id, date and a short quote.\n2. Group them by the underlying rule I was enforcing, not by wording. Count sessions, not messages, so one bad day does not dominate.\n3. For each group seen in at least 5 sessions, write one short positive rule that would have prevented it, with three source quotes.\n4. Mark which rules a script or linter can enforce. Build those as checks, and leave only the rest as prose.\n5. Test it: take 10 past requests that needed correction, run them fresh with the rules, and report which corrections would still have been needed.\n6. Show me the ranked list before changing any instruction file. Delete a rule that prevents nothing.",
       "verifier": "Rules must trace to repeated corrections in real sessions. Step 5, a replay of past failures, is an addition here: the author reports no controlled before and after.",
-      "outcome": "Opus 5.6 read more than 4,000 of the author's Claude Code sessions to find the corrections they repeat most. The author counts over 7,000 UI corrections in 12 months. The result is a public list of rules on text, less UI, layout, behavior, consistency and design process. No before and after test is reported.",
+      "outcome": "Opus 5.6 read more than 4,000 of the author's sessions, which held over 7,000 UI corrections in 12 months, and turned them into a public list of rules. It is now a skill in `gwevans/skills`. The author says it \"pretty much stopped\" the habits, with no before and after test.",
       "receipts": [
-        "https://x.com/gwevans6/status/2135441238375489556"
+        "https://x.com/gwevans6/status/2135441238375489556",
+        "https://github.com/gwevans/skills",
+        "https://x.com/gwevans6/status/2135456675842928909",
+        "https://x.com/gwevans6/status/2135491339009880438"
       ],
       "tags": [
         "session-mining",

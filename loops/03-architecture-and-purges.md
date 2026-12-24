@@ -38,7 +38,7 @@
 *A 10-word prompt that makes an agent list the hidden states your code tracks with loose flags.*
 
 - **Author / Source:** @steveruizok (Steve Ruiz, tldraw) · [https://x.com/steveruizok/status/2116552016218710389](https://x.com/steveruizok/status/2116552016218710389)
-- **Evidence:** `recipe` (a real public prompt or method with no published result)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `delusional` · **Runtimes:** `Any Agent`, `Claude Code`, `Neon Swarm`, `Codex` · **Discovery Channels:** `readwise`, `x-grok`
 
 ```text
@@ -46,7 +46,8 @@ Find all of the implicit state machines in my app.
 ```
 
 - **Verifier / Stop Signal:** Inventory of every boolean-flag/effect-driven implicit state machine with impossible-state examples.
-- **Observed Outcome / Receipts:** The author published no result. The post had 2.4 million views by December 24, 2026, and several longer versions followed, some of them listed here. Popularity is not proof that it finds bugs.
+- **Observed Outcome / Receipts:** Asked how many turned up, the author said "A bunch". Two days later they showed speed charts for the release that followed: deleting a selection took 1.16 ms, against a median of 1.43 ms. No bug list is published. Several longer versions followed, some of them listed here.
+- **Primary Links:** [receipt 1](https://x.com/steveruizok/status/2116552016218710389) · [receipt 2](https://x.com/steveruizok/status/2116574906997788841) · [receipt 3](https://x.com/steveruizok/status/2117168641037009105)
 
 ---
 
@@ -56,7 +57,7 @@ Find all of the implicit state machines in my app.
 *Document every explicit/implicit state machine, find reachable invalid states under retries & concurrency, and fix with regression tests.*
 
 - **Author / Source:** @trevin (Trevin Chow) · [https://x.com/trevin/status/2118690987153186845](https://x.com/trevin/status/2118690987153186845)
-- **Evidence:** `recipe` (a real public prompt or method with no published result)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `production` · **Runtimes:** `Claude Code`, `Neon Swarm`, `Codex` · **Discovery Channels:** `readwise`, `x-grok`
 
 ```text
@@ -64,7 +65,8 @@ Find the app's explicit and implicit state machines and document their states, i
 ```
 
 - **Verifier / Stop Signal:** Single living state-machine spec file + reproduction evidence + regression tests for every confirmed invalid transition.
-- **Observed Outcome / Receipts:** The author says it 'helps find a ton of bugs for me'. No bug list or run log was published.
+- **Observed Outcome / Receipts:** The author ran it on their own repo and had 4 areas to fix within 30 minutes. One user said half of their finds were not real bugs, so ask for proof of each one. No bug list is published.
+- **Primary Links:** [receipt 1](https://x.com/trevin/status/2118690987153186845) · [receipt 2](https://x.com/trevin/status/2118714432545083676) · [receipt 3](https://x.com/trevin/status/2118724559100916215)
 
 ---
 
@@ -74,7 +76,7 @@ Find the app's explicit and implicit state machines and document their states, i
 *Turn messy app state into explicit state machines and mathematically model-check them with TLA+.*
 
 - **Author / Source:** @elianiva_ · [https://x.com/elianiva_/status/2123796526434767197](https://x.com/elianiva_/status/2123796526434767197)
-- **Evidence:** `recipe` (a real public prompt or method with no published result)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `delusional` · **Runtimes:** `Claude Code`, `Neon Swarm`, `Codex` · **Discovery Channels:** `readwise`
 
 ```text
@@ -84,7 +86,7 @@ Find all implicit state machines in this codebase, make them explicit discrimina
 ```
 
 - **Verifier / Stop Signal:** TLC model checker passing with zero invariant violations or deadlocks + unit tests matching the spec.
-- **Observed Outcome / Receipts:** The author says it feels like a dopamine hit every time. No bug count or checked model is published.
+- **Observed Outcome / Receipts:** The author's own table shows one pass: hidden state fields went from 22 to 0, TLA+ models from 6 to 15, rules checked from 14 to 57, and 12 bugs were fixed. The code is not linked.
 
 ---
 
@@ -150,7 +152,7 @@ Select the exact behaviors of this repository to preserve, build a behavioral ve
 *Feed the last week of bugfixes to a frontier model and ask what architectural shift eliminates the entire bug class.*
 
 - **Author / Source:** @steveruizok (Steve Ruiz, tldraw) · [https://x.com/steveruizok/status/2124233664326467953](https://x.com/steveruizok/status/2124233664326467953)
-- **Evidence:** `recipe` (a real public prompt or method with no published result)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `production` · **Runtimes:** `Any Agent`, `Claude Code`, `Neon Swarm` · **Discovery Channels:** `readwise`
 
 ```text
@@ -158,7 +160,8 @@ Look at the last week of bugfixes (git log + closed PRs/issues). If we were to s
 ```
 
 - **Verifier / Stop Signal:** Root-cause mapping from concrete historical bug commits to structural simplifications.
-- **Observed Outcome / Receipts:** The author shared the prompt after what they described as hundreds of correctness bugs. The linked post does not say what the answer changed.
+- **Observed Outcome / Receipts:** After hundreds of correctness bugs, the answer pointed the author at one feature: saving offline changes for signed-out guest editors. The author does not say whether they dropped it.
+- **Primary Links:** [receipt 1](https://x.com/steveruizok/status/2124233664326467953) · [receipt 2](https://x.com/steveruizok/status/2124237357377597703)
 
 ---
 
@@ -493,8 +496,8 @@ Read my past coding sessions in <SESSION FOLDER>. Work locally and never copy se
 ```
 
 - **Verifier / Stop Signal:** Rules must trace to repeated corrections in real sessions. Step 5, a replay of past failures, is an addition here: the author reports no controlled before and after.
-- **Observed Outcome / Receipts:** Opus 5.6 read more than 4,000 of the author's Claude Code sessions to find the corrections they repeat most. The author counts over 7,000 UI corrections in 12 months. The result is a public list of rules on text, less UI, layout, behavior, consistency and design process. No before and after test is reported.
-- **Primary Links:** [receipt 1](https://x.com/gwevans6/status/2135441238375489556)
+- **Observed Outcome / Receipts:** Opus 5.6 read more than 4,000 of the author's sessions, which held over 7,000 UI corrections in 12 months, and turned them into a public list of rules. It is now a skill in `gwevans/skills`. The author says it "pretty much stopped" the habits, with no before and after test.
+- **Primary Links:** [receipt 1](https://x.com/gwevans6/status/2135441238375489556) · [receipt 2](https://github.com/gwevans/skills) · [receipt 3](https://x.com/gwevans6/status/2135456675842928909) · [receipt 4](https://x.com/gwevans6/status/2135491339009880438)
 
 ---
 
