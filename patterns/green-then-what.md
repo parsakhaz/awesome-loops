@@ -24,6 +24,7 @@
 | [A search for trading strategies](https://github.com/Nunchi-trade/auto-researchtrading), 103 logged backtests | The score rose from 2.7 to 20.6 | The backtester has [an open bug](https://github.com/Nunchi-trade/auto-researchtrading/issues/7): when a trade flips from long to short, its profit or loss is not booked. [A user's own version](https://github.com/Nunchi-trade/auto-researchtrading/issues/2) lost money on 7 years of 4-hour prices | Outside users, who read the code and tried other data |
 | [A proof system made faster](https://chiefofautism.com/blog/autoresearch-loops) overnight for Octra, a blockchain project | Many times faster, and every proof identical byte for byte | The project's CTO said some changes broke the proofs' safety. The whole night was thrown away | An expert read the changes. Tests use honest inputs, and an attacker picks others |
 | [T3 Code's tool descriptions](https://github.com/pingdotgg/t3code/pull/24850), cut by 63% | 84 of 85 cases passed, up from 66 | A new line stopped agents from [starting two helpers on one model](https://github.com/pingdotgg/t3code/issues/24967) | A user reported it. No case covered it, and now one does |
+| [A web service](https://arxiv.org/abs/2607.25152) (the authors do not name it), improved by its own loop for about six weeks, 61 cycles | All 57 cycles that were judged were accepted. The loop judged them itself, from its own notes | Visits, sign-ups, payments and search listing were zero or flat the whole time | Records kept outside the loop. When those became the judge, the next cycles went from writing analysis to shipping |
 
 Three more runs looked back on purpose, as part of the loop:
 
@@ -60,6 +61,17 @@ The same [Google Cloud study](https://cloud.google.com/blog/topics/developers-pr
 
 The code was self-contained Python. The 14% is from 6 tasks, and Google has yet to repeat it on all 18. It means better tests, not better code.
 
+## A better judge did not help, because the answer was somewhere else
+
+The authors of the six-week case above then [tested it in a small lab](https://arxiv.org/abs/2607.25152). An agent changed a web page to win more sign-ups from simulated users. Only the judge was different.
+
+- **The agent as its own judge:** it said every one of its changes would help. In all 54 cycles of the test, 56% did not. It kept them all, and the page ended worse than its own best version.
+- **A stronger AI as judge:** it read every file, every change and its own past verdicts, and was told to doubt. It still let through 4 of 10 harmful changes and blocked 3 of 8 good ones. The paper gives these as 40% and 37.5%. The counts are our arithmetic.
+- **The real sign-up count as judge:** no harmful change got through. That is true by design, because only a higher count passes.
+- **When the goal could be read from the work itself**, such as "a form with three steps", the same AI judge made no mistakes.
+
+So ask where the answer is. If it is in the files, a careful reader can judge. If it is out in the world, such as sales, sign-ups or real speed, let that number decide. This is a draft paper with one task, one agent model and three repeats, and its plan was not frozen before the runs. Real numbers are also slower and noisier than simulated ones.
+
 ## The opposite problem: a check that is never green
 
 A reviewer can also keep a loop busy forever. On the Claude Code team, [one pull request went through more than fifty rounds](https://claude.dev/blog/solving-code-review-at-anthropic/) of review and fixes overnight, until its author stopped it. About 59% of what the reviewer kept flagging was code that had been there since its first pass. It was not finding new bugs. It was finding a few more old ones each time.
@@ -76,6 +88,7 @@ What the team changed:
 ```text
 Before the loop starts:
 1. Set aside a second check the agent is never told about: other inputs, recorded real traffic, or cases from projects you did not use.
+   If the goal lives outside the files, such as sales or real speed, use that number, not an opinion.
 2. Put the expected answers, the tests and the scoring script where the agent cannot write. Use permissions or a hook, not a sentence in the prompt.
 3. Write down what must not get worse, such as waiting time, memory or cost, and measure it on every run.
 
