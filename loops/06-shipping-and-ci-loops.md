@@ -12,7 +12,7 @@
 - [Ship a PR Until Every CI Check Is Green](#ship-pr-until-green): Full autonomous ship loop: implement → local tests → push → `gh pr create` → keep fixing CI failures until green.
 - [Theo's full-send & full-stop Unattended Shipping Skills](#theo-full-send-and-full-stop): Explicit autonomy contracts: `full-stop` drives a feature all the way to merge-ready PR; `full-send` merges it when gates pass.
 - [Ralph Wiggum Loop: Fresh Context Every Turn, Filesystem as Memory](#ralph-wiggum-fresh-context-loop): The original bash loop: a fresh agent every turn, state kept in a plan file and git, and tests that push back on bad work.
-- [Bounded API Migration /goal (No Orchestration Required)](#single-codex-goal-api-migration): Move every call site from legacy to v2 with a crystal-clear finish line, often beats complex multi-agent harnesses.
+- [Bounded API Migration /goal (No Orchestration Required)](#single-codex-goal-api-migration): Move every call site from legacy to v2 with a crystal-clear finish line. In one test it beat a multi-agent setup.
 - [Cloud /schedule Routines: Morning Triage & Docs-Drift Sync](#cloud-schedule-triage-and-docs-sync): Cloud tasks on a schedule that label new issues and check /docs for drift, even with your laptop closed.
 - [Anthropic's 'Dreaming' Offline Memory Consolidation Loop](#anthropic-dreaming-memory-loop): Batch offline reflection loop scanning recent agent transcripts to fix recurring mistakes, prune stale notes, and upgrade future sessions.
 - [Anthropic's GAN-Style Planner → Generator → Evaluator App Loop](#anthropic-long-running-app-harness): For app builds that take hours. A model loses the thread as its context fills, and it is too kind to its own work. So a planner, a builder and a separate strict judge share the job.
@@ -216,7 +216,7 @@ When all specs pass, output <promise>COMPLETE</promise>.
 <a id="single-codex-goal-api-migration"></a>
 ## Bounded API Migration /goal (No Orchestration Required)
 
-*Move every call site from legacy to v2 with a crystal-clear finish line, often beats complex multi-agent harnesses.*
+*Move every call site from legacy to v2 with a crystal-clear finish line. In one test it beat a multi-agent setup.*
 
 - **Author / Source:** @KingBootoshi · serenakeyitan/awesome-agent-loops · [https://x.com/KingBootoshi/status/2060068980728184842](https://x.com/KingBootoshi/status/2060068980728184842)
 - **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)

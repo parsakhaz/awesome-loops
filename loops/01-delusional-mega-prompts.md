@@ -14,7 +14,7 @@
 - [MVP → $100M Production Finish-Line Orchestrator](#mvp-100m-finish-line-orchestrator): Hand a prototype to an orchestrator whose /goal is to boil the ocean and beat real-world competitors.
 - [Recover My Program's Minimal Semantic Model](#minimal-semantic-model-recovery): Extract formal state, transitions, dependencies, hidden nondeterminism, and split refactors into 'provably equivalent' vs 'trust me'.
 - [Delusional Prompt Maxxing Toolkit (Ranked One-Liners)](#delusional-prompt-maxxing-list): High-density single-sentence vectors targeting race conditions, fuzzing, memory, and unrepresentable bug states.
-- [The Codebase Ownership Unlock (Anthropic Fable 5.2 Finding)](#anthropic-ownership-unlock): One sentence in CLAUDE.md or the system prompt that tells the model it owns the code, so it merges duplicates and sometimes fixes related problems.
+- [The Codebase Ownership Unlock (Anthropic Fable 5.2 Finding)](#anthropic-ownership-unlock): One sentence in CLAUDE.md or the system prompt that tells the model it owns the code, so it merges duplicates more often and sometimes fixes related problems.
 - [Alex Albert's New-Model Full-Project Audit](#new-model-full-project-audit): Run this simple whole-repo sweep every time a smarter frontier model drops.
 - [Delete → Simplify → Optimize → Automate Hierarchy Audit](#prefer-deleting-over-simplifying): Force the model to challenge weak assumptions and prioritize deletion above all else.
 - [Scrap & Implement the Elegant Solution (+ Grill & Diff-Proof)](#boris-scrap-and-implement-elegant): Three follow-up prompts from the Claude Code team for the moment after a first working draft.
@@ -338,7 +338,7 @@ Choose a target constraint and run as a /goal loop:
 <a id="anthropic-ownership-unlock"></a>
 ## The Codebase Ownership Unlock (Anthropic Fable 5.2 Finding)
 
-*One sentence in CLAUDE.md or the system prompt that tells the model it owns the code, so it merges duplicates and sometimes fixes related problems.*
+*One sentence in CLAUDE.md or the system prompt that tells the model it owns the code, so it merges duplicates more often and sometimes fixes related problems.*
 
 - **Author / Source:** Anthropic · [https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2)
 - **Evidence:** `vendor` (the main result comes from someone who sells the agent, model or tool)

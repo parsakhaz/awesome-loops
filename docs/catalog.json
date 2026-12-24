@@ -328,7 +328,7 @@
     {
       "id": "anthropic-ownership-unlock",
       "title": "The Codebase Ownership Unlock (Anthropic Fable 5.2 Finding)",
-      "tagline": "One sentence in CLAUDE.md or the system prompt that tells the model it owns the code, so it merges duplicates and sometimes fixes related problems.",
+      "tagline": "One sentence in CLAUDE.md or the system prompt that tells the model it owns the code, so it merges duplicates more often and sometimes fixes related problems.",
       "category": "01-delusional-mega-prompts",
       "ambition": "everyday",
       "evidence": "vendor",
@@ -775,7 +775,7 @@
     {
       "id": "shopify-liquid-autoresearch",
       "title": "Shopify Liquid Allocation-Driven Autoresearch (-53% Render Time)",
-      "tagline": "120 automated edit→test→benchmark→keep/revert cycles eliminating object allocations in a 15-year-old Ruby engine.",
+      "tagline": "About 120 automated edit→test→benchmark→keep/revert cycles cutting object allocations in a 15-year-old Ruby engine. The pull request is not merged.",
       "category": "02-performance-swarms",
       "ambition": "moonshot",
       "evidence": "reported",
@@ -2184,7 +2184,7 @@
     {
       "id": "single-codex-goal-api-migration",
       "title": "Bounded API Migration /goal (No Orchestration Required)",
-      "tagline": "Move every call site from legacy to v2 with a crystal-clear finish line, often beats complex multi-agent harnesses.",
+      "tagline": "Move every call site from legacy to v2 with a crystal-clear finish line. In one test it beat a multi-agent setup.",
       "category": "06-shipping-and-ci-loops",
       "ambition": "production",
       "evidence": "reported",
@@ -7173,7 +7173,7 @@
     {
       "id": "anthropic-python-markdown-measure-first-speedup",
       "title": "Measure First, Fix the Biggest Cause, Keep Only Clear Wins: Python-Markdown from About 4 Seconds to 0.03",
-      "tagline": "Four plain sentences that found the same hidden slowdown in five runs out of five, each in 4 to 11 minutes at medium effort.",
+      "tagline": "Four plain sentences that found the same hidden slowdown in five runs out of five with Opus 5.6, each in 4 to 11 minutes at medium effort.",
       "category": "02-performance-swarms",
       "ambition": "everyday",
       "evidence": "vendor",
