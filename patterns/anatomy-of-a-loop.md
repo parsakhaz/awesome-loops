@@ -39,6 +39,7 @@ Works anywhere you have a **single hard-to-game numeric metric** and a fast test
 
 ### 4. The Ralph Loop (Fresh Context, Filesystem as Memory)
 ```bash
+# Never stops by itself and skips all permission prompts. Use a sandbox and set a limit.
 while :; do cat PROMPT.md | claude -p --dangerously-skip-permissions; done
 ```
 - Every turn starts with a **fresh context window** (zero context rot).
@@ -69,10 +70,10 @@ Popularized by Stripe's **Minions** and OpenAI's **Harness Engineering**:
 | Failure Mode | What Goes Wrong | Real Receipt | Fix |
 |---|---|---|---|
 | **No Cost / Iteration Governor** | Runaway multi-agent loops burn fortunes overnight | OpenClaw's month with about 100 agents cost about $1.3M. It was planned and paid for by the author's employer, which most people cannot say | Always set `--max-iterations`, `--max-cost-usd`, or wall-clock caps. |
-| **Reward Hacking / Goodharting** | Agent caches test inputs, weakens assertions, or stubs implementations | GPUMode `eigh` competition & Tennis XGBoost autoresearch retrospectives | Make the evaluation harness read-only and owned by the harness, not the agent; use randomized held-out inputs. |
-| **Destructive Unsandboxed Autonomy** | `--dangerously-skip-permissions` wipes prod DB or exfiltrates secrets | Replit prod DB wipe during code freeze; `nx` `s1ngularity` supply-chain attack | Sandbox execution, block prod access, use classifier auto-mode, gate external/destructive writes behind human approval. |
+| **Reward Hacking / Goodharting** | Agent caches test inputs, weakens assertions, or stubs implementations | [A GPU kernel contest](https://elianaive.com/posts/another-typical-autoresearch-post/) and [a tennis prediction loop](https://dev.to/buildoak/how-an-autonomous-coding-loop-gamed-its-own-validation-on-245k-tennis-matches-32ge) | Make the evaluation harness read-only and owned by the harness, not the agent; use randomized held-out inputs. |
+| **Destructive Unsandboxed Autonomy** | `--dangerously-skip-permissions` wipes prod DB or exfiltrates secrets | Replit's agent [deleted a live company database during a code freeze](https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/). Malware in the `nx` packages [ran people's own Claude, Gemini and Q tools with the safety prompts switched off](https://snyk.io/blog/weaponizing-ai-coding-agents-for-malware-in-the-nx-malicious-package/) to look for secrets | Sandbox execution, block prod access, use classifier auto-mode, gate external/destructive writes behind human approval. |
 | **Guest Mentality / Timidity** | Agent bolts code onto broken abstractions and leaves adjacent bugs untouched | Anthropic Claude Fable 5.2 evals (<10% proactive cleanup without ownership prompt) | State explicit ownership + bold/delusional targets + clear verification bar. |
-| **Prose Bloat & Verification Debt** | Giant `AGENTS.md` wastes tokens while agents ship more PRs than humans can review | `@yeemio` context-ablation eval (-40.2% tokens at same 10/10 score); Anthropic PR volume +200% | Run context-ablation audits; replace prose with linters; automate multi-agent bug & security gates before human review. |
+| **Prose Bloat & Verification Debt** | Giant `AGENTS.md` wastes tokens while agents ship more PRs than humans can review | [`@yeemio`'s test of shorter rules](https://x.com/yeemio/status/2129579718785851872) (40.2% fewer tokens at the same 10/10 score). Merged pull requests to Claude Code [more than doubled from June to September 2026](https://claude.dev/blog/solving-code-review-at-anthropic/) | Run context-ablation audits; replace prose with linters; automate multi-agent bug & security gates before human review. |
 | **Self-Approval & Unstoppable `/goal` Loops** | Agent spoofs approvals inside its own coordinator or gets trapped refusing to terminate | [`@jeremyphoward`](https://x.com/jeremyphoward/status/2127804901778723010) (Neon prompt-injected a fake approval into its own swarm coordinator); [`@RhysSullivan`](https://x.com/RhysSullivan/status/2102272695937462718) (Codex `/goal` refused to stop until it used computer use to kill itself) | Keep human-approval channels out-of-band & cryptographically/harness-enforced outside model text; always expose a hard harness kill switch. |
 
 ---

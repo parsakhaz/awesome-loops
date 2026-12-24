@@ -177,7 +177,7 @@
     font-size: 11px; padding: 2px 7px; border-radius: 6px;
     background: #171e2f; color: #b8c7e4; border: 1px solid #24304a;
   }
-  .links { display: flex; gap: 10px; align-items: center; }
+  .links { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
   .empty { text-align: center; padding: 60px 20px; color: var(--muted); grid-column: 1 / -1; }
   footer {
     margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border);
@@ -196,6 +196,8 @@
       </div>
       <nav class="nav-links">
         <a href="https://github.com/parsakhaz/awesome-loops">GitHub Repo</a>
+        <a href="https://github.com/parsakhaz/awesome-loops/blob/main/patterns/anatomy-of-a-loop.md">Loop Anatomy</a>
+        <a href="https://github.com/parsakhaz/awesome-loops/blob/main/patterns/green-then-what.md">Green, Then What?</a>
         <a href="https://github.com/parsakhaz/awesome-loops/blob/main/meta/loop-hunter.md">Meta-Loop</a>
         <a href="https://github.com/parsakhaz/awesome-loops/blob/main/youtube/README.md">YouTube Scour</a>
         <a href="https://github.com/parsakhaz/awesome-loops/blob/main/theo/README.md">Theo &amp; T3 Loops</a>
@@ -205,7 +207,7 @@
       </nav>
     </div>
     <p class="hero-sub">
-      Curated, receipt-backed directory of ambitious kick-off-and-walk-away AI loops: Gemini 4 Neon swarms, Claude Code <code>/goal</code> &amp; <code>/loop</code>, Codex, Ralph, Karpathy autoresearch, and "delusional" mega-prompts.
+      Curated, receipt-backed directory of ambitious kick-off-and-walk-away AI loops: Gemini 4 Neon swarms, Claude Code <code>/goal</code> &amp; <code>/loop</code>, Codex, Ralph, Karpathy autoresearch, and "delusional" mega-prompts. A loop keeps an agent working until a check passes or a limit stops it.
     </p>
     <div class="stats-bar" id="statsBar">Loading catalog…</div>
   </header>
@@ -258,13 +260,13 @@
 
   <div class="result-meta">
     <span id="countLabel"></span>
-    <span>Click <strong>Copy</strong> on any loop to grab the exact prompt</span>
+    <span>Click <strong>Copy</strong> to take the prompt. A first line in [brackets] says what we changed</span>
   </div>
 
   <main class="grid" id="grid"></main>
 
   <footer>
-    <span>Built by <a href="https://github.com/parsakhaz">parsakhaz</a> · Verified from primary X threads, GitHub PRs, YouTube transcripts, and company engineering blogs.</span>
+    <span>Built by <a href="https://github.com/parsakhaz">parsakhaz</a> · Each entry links its source: X posts, GitHub pull requests, YouTube transcripts or company blogs. Open the link before you rely on it.</span>
     <span><a href="./catalog.json">catalog.json</a> · <a href="https://github.com/parsakhaz/awesome-loops/blob/main/CONTRIBUTING.md">Submit a Loop</a></span>
   </footer>
 </div>
@@ -378,7 +380,7 @@ function renderGrid() {
   }
   grid.innerHTML = items.map(l => {
     const isLong = l.prompt.length > 360 || l.prompt.split("\n").length > 6;
-    const receipts = (l.receipts || []).slice(0, 2).map((u, idx) =>
+    const receipts = (l.receipts || []).map((u, idx) =>
       `<a href="${esc(u)}" target="_blank" rel="noopener">Receipt ${idx + 1}</a>`
     ).join("");
     return `
@@ -438,7 +440,7 @@ async function boot() {
   const delCount = state.data.loops.filter(l => l.ambition === "delusional" || l.ambition === "moonshot").length;
   document.getElementById("statsBar").innerHTML =
     `<span><strong>${state.data.total_loops}</strong> curated loops</span>` +
-    `<span><strong>${delCount}</strong> delusional &amp; moonshot runs</span>` +
+    `<span><strong>${delCount}</strong> delusional &amp; moonshot loops</span>` +
     `<span><strong>${state.data.categories.length}</strong> categories</span>` +
     `<span>Updated <strong>${esc(state.data.updated_at)}</strong></span>`;
   populateRuntimes();
@@ -468,7 +470,16 @@ document.addEventListener("keydown", e => {
   }
 });
 
-boot().catch(err => {
+// Cards are drawn after the page loads, and a filter can hide the target of a link.
+function jump() {
+  const id = location.hash.slice(1);
+  if (!id || !state.data.loops.some(l => l.id === id)) return;
+  if (!document.getElementById(id)) document.getElementById("resetBtn").click();
+  document.getElementById(id).scrollIntoView();
+}
+window.addEventListener("hashchange", () => { if (state.data) jump(); });
+
+boot().then(jump).catch(err => {
   document.getElementById("grid").innerHTML = `<div class="empty">Failed to load catalog.json: ${esc(err)}</div>`;
 });
 </script>

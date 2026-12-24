@@ -8,7 +8,7 @@ Every loop entry in [`catalog.json`](catalog.json) should have:
 
 1. **A runnable, copy-paste prompt or contract** (exact wording where public, not vague summaries).
 2. **A concrete verifier or stop signal**: how the agent (or an external harness/judge) proves completion without vibes.
-3. **A primary source URL & real outcome/receipt**: a GitHub PR, X thread, engineering blog post, or measured benchmark result.
+3. **A link to the first source**: a GitHub PR, X thread, engineering blog post or paper. Give the outcome. If there is none, say so and use the grade `recipe`.
 
 4. **An evidence grade** (`evidence`), so readers know how far to trust the outcome:
 

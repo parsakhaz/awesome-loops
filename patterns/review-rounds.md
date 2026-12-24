@@ -32,7 +32,7 @@ On December 24, 2026 we looked for people who counted what each round adds. One 
 - **A cap of two would have missed most of them.** On the Zylos pull request, 14 of 21 bugs came after round 2 (our sum). The authors advise 3 to 5 rounds for new features of 100 to 500 lines, and going on until a clean round for security work.
 - **The last round before "clean" still found real problems.** One researcher had another company's model review nine research reports, not code. They passed at rounds 3, 3, 4, 6, 7, 9, 10, 11 and 21. Each time, the round before "still returned substantive findings", some of them caused by the repairs ([Dong, Sep 2026](https://arxiv.org/abs/2611.23250)).
 - **A fix is new code that nobody has read.** ZenBusiness says two rounds is the least whenever code changes. On one branch, rounds 2, 3 and 4 each caught damage from the fix before ([Dec 2026](https://tech.zenbusiness.com/wash-your-code-before-claude-has-to-smell-it/)).
-- **Anthropic agrees for risky work:** each pass finds something new, which "can be worthwhile on a risky change, but not on every PR".
+- **Anthropic agrees for risky work:** each pass finds something new, which ["can be worthwhile on a risky change, but not on every PR"](https://claude.dev/blog/solving-code-review-at-anthropic/).
 - **What a round costs:** $2.50 to $4.20 at ZenBusiness, about $0.10 to $0.50 plus the fix at Zylos. For [one developer](https://www.crichter.io/blog/claude-code-review-loop/), a median of $0.79 to review and $2.00 to fix, at list prices (updated Dec 2026).
 
 ## Stop rules and their evidence

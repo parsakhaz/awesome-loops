@@ -422,7 +422,7 @@ Outer-loop Meta-Harness optimization:
 
 - **Verifier / Stop Signal:** Held-out test sets for text and math. For TerminalBench-2, five trials per task on the same tasks used in the search.
 - **Observed Outcome / Receipts:** On held-out tests, a found harness beat the ACE method by 7.7 points on text classification (48.6 against 40.9) with about a quarter of the context tokens, and raised scores on 200 olympiad-level math problems by 4.7 points on average across five models it was not tuned on. It scored 76.4% on TerminalBench-2 with Opus 4.6, but there the search and the final score used the same 89 tasks, and the paper's own table lists a higher entry at 81.8%.
-- **Worth knowing:** Keep the full logs on disk, not all in the prompt. `hkust-mlevolver-context-folding-skill-deletion` shows the agent a short digest of each try and lets it reopen the full log.
+- **Worth knowing:** Keep the full logs on disk, not all in the prompt. [hkust-mlevolver-context-folding-skill-deletion](05-autoresearch-and-science.md#hkust-mlevolver-context-folding-skill-deletion) shows the agent a short digest of each try and lets it reopen the full log.
 - **Primary Links:** [receipt 1](https://arxiv.org/abs/2603.28052) · [receipt 2](https://yoonholee.com/meta-harness/) · [receipt 3](https://github.com/stanford-iris-lab/meta-harness) · [receipt 4](https://github.com/stanford-iris-lab/meta-harness-tbench2-artifact)
 
 ---

@@ -129,7 +129,7 @@ Audit all unstructured agent-facing text in this repo (AGENTS.md, skills, cursor
 
 - **Verifier / Stop Signal:** 5 consecutive exit-0 full test-suite executions with zero skipped regressions.
 - **Observed Outcome / Receipts:** Posted as one of three loops to try in Cursor. No result is published.
-- **Worth knowing:** Five greens is weak proof unless the suite used to fail at least 45% of the time. Count how often it failed before the fix (p), then ask for n clean runs where (1 - p)^n is 5% or less. A suite that failed 1 run in 20 needs at least 59, because with nothing fixed it would still pass five in a row 77% of the time. If the old failure comes back, reopen the fix and do not just rerun until it is green. The rule is from [Eon's paper](https://arxiv.org/abs/2612.14604); see `eon-statistically-confirmed-test-repair`.
+- **Worth knowing:** Five greens is weak proof unless the suite used to fail at least 45% of the time. Count how often it failed before the fix (p), then ask for n clean runs where (1 - p)^n is 5% or less. A suite that failed 1 run in 20 needs at least 59, because with nothing fixed it would still pass five in a row 77% of the time. If the old failure comes back, reopen the fix and do not just rerun until it is green. The rule is from [Eon's paper](https://arxiv.org/abs/2612.14604); see [eon-statistically-confirmed-test-repair](06-shipping-and-ci-loops.md#eon-statistically-confirmed-test-repair).
 
 ---
 
@@ -487,7 +487,7 @@ Fleet migration loop:
 
 - **Verifier / Stop Signal:** Coverage tool reports >=80% on `src/core/` + all tests exit 0.
 - **Observed Outcome / Receipts:** Listed in public loop catalogues. No result of running it is published.
-- **Worth knowing:** Coverage shows which lines ran, not whether a test would notice a bug. One team had over 90% coverage, and 566 planted bugs still got past its tests at first ([post](https://varoa.net/2026/12/07/are-your-tests-slop.html)). Use coverage to find untested code, then plant bugs: see `google-cloud-hand-back-surviving-mutants`.
+- **Worth knowing:** Coverage shows which lines ran, not whether a test would notice a bug. One team had over 90% coverage, and 566 planted bugs still got past its tests at first ([post](https://varoa.net/2026/12/07/are-your-tests-slop.html)). Use coverage to find untested code, then plant bugs: see [google-cloud-hand-back-surviving-mutants](04-verification-and-security.md#google-cloud-hand-back-surviving-mutants).
 
 ---
 
@@ -882,7 +882,7 @@ You are working on this repo alone overnight. Your job:
 
 - **Verifier / Stop Signal:** Codebase issue verification + `/ship` pipeline (review agent → gate → rail check → merge → deploy verification).
 - **Observed Outcome / Receipts:** On Oct 19, 2026, 37 pull requests with a `Decisions made overnight` section were opened and merged within 5 hours. The first version of the command got almost nothing done.
-- **Worth knowing:** Decide or stop? This prompt lets the agent decide and write it down. `voxyz-self-driving-l1-l5-issue-goal` stops and waits for you. Let it decide only what you can undo. Stop for money, data and public posts.
+- **Worth knowing:** Decide or stop? This prompt lets the agent decide and write it down. [voxyz-self-driving-l1-l5-issue-goal](06-shipping-and-ci-loops.md#voxyz-self-driving-l1-l5-issue-goal) stops and waits for you. Let it decide only what you can undo. Stop for money, data and public posts.
 - **Primary Links:** [receipt 1](https://github.com/2anki/server/blob/main/.claude/commands/overnight-prs.md) · [receipt 2](https://github.com/2anki/server/pull/4861) · [receipt 3](https://github.com/2anki/server/pull/4876) · [receipt 4](https://github.com/2anki/server/pull/3017)
 
 ---
@@ -911,7 +911,7 @@ Anything that changes code gets its own git worktree, and it isn't done until te
 
 - **Verifier / Stop Signal:** Per-issue git worktree isolation + passing test suite + explicit L1–L5 risk boundary.
 - **Observed Outcome / Receipts:** Recipe only. The author posted the prompt on Nov 6, 2026 and reports no run, repo or result.
-- **Worth knowing:** Decide or stop? This prompt stops and waits for you. `2anki-overnight-issue-to-deploy` lets the agent decide and write it down. Let it decide only what you can undo. Stop for money, data and public posts.
+- **Worth knowing:** Decide or stop? This prompt stops and waits for you. [2anki-overnight-issue-to-deploy](06-shipping-and-ci-loops.md#2anki-overnight-issue-to-deploy) lets the agent decide and write it down. Let it decide only what you can undo. Stop for money, data and public posts.
 - **Primary Links:** [receipt 1](https://x.com/Voxyz_ai/status/2118689868016713934)
 
 ---

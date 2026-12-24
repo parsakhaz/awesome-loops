@@ -339,7 +339,7 @@ Apply Karpathy's autoresearch pattern to outbound / ad creatives via an hourly o
 
 - **Verifier / Stop Signal:** Live API reply/conversion rate with minimum sample size + hard spend cap + append-only `results.tsv`.
 - **Observed Outcome / Receipts:** Recipe only. The video builds the loop for cold email with Instantly. We found no reply-rate result from it that we could check.
-- **Worth knowing:** Hourly is too fast when sales arrive late. A builder who ran 589 Meta ads in four weeks gives each idea seven days before any verdict, and lets only one agent change budgets: 'When four Claude sessions all scaled the same ad set, it went 9x in 36 hours' ([post](https://x.com/joshiii999/status/2131409568496336969), December 2026; ad spend and profit are not published). See also `danonino80-book-ads-never-judge-the-last-two-days`.
+- **Worth knowing:** Hourly is too fast when sales arrive late. A builder who ran 589 Meta ads in four weeks gives each idea seven days before any verdict, and lets only one agent change budgets: 'When four Claude sessions all scaled the same ad set, it went 9x in 36 hours' ([post](https://x.com/joshiii999/status/2131409568496336969), December 2026; ad spend and profit are not published). See also [danonino80-book-ads-never-judge-the-last-two-days](07-growth-ops-and-personal.md#danonino80-book-ads-never-judge-the-last-two-days).
 - **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=4Cb_l2LJAW8)
 
 ---

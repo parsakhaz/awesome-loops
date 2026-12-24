@@ -10,8 +10,8 @@
 
 | Video | Speaker / Channel | Views | Key Loop / Architecture Extracted |
 |---|---|---:|---|
-| [*I think I'm addicted to Neon*](https://www.youtube.com/watch?v=fpjDwg-1ATA) | Theo (`t3.gg`) |, | `[NBR]` 16-PR byte-reduction swarm (-69.1% to -77%), Thanos Snap v2 (-424k LOC), 12h mobile -86% latency, Proof-of-Possibility Neon → Claude handoff |
-| [*Your prompts should feel delusional*](https://www.youtube.com/watch?v=DkNUoPbqdQ4) | Theo (`t3.gg`) |, | `@poteto`'s delusional prompts, PR `#22557` Thanos Snap v1 (-11k tests), `#24899`, `#49160`, `ts-rust`, psychosis-score self-audit |
+| [*I think I'm addicted to Neon*](https://www.youtube.com/watch?v=fpjDwg-1ATA) | Theo (`t3.gg`) | | `[NBR]` 16-PR byte-reduction swarm (-69.1% to -77%), Thanos Snap v2 (-424k LOC), 12h mobile -86% latency, Proof-of-Possibility Neon → Claude handoff |
+| [*Your prompts should feel delusional*](https://www.youtube.com/watch?v=DkNUoPbqdQ4) | Theo (`t3.gg`) | | `@poteto`'s delusional prompts, PR `#22557` Thanos Snap v1 (-11k tests), `#24899`, `#49160`, `ts-rust`, psychosis-score self-audit |
 | [*Rethinking Claude Code Best Practices*](https://www.youtube.com/watch?v=vlfCjWuv4es) | Lydia Hallie (Anthropic · AI Engineer) | 1.36M | Minimalist `CLAUDE.md` (only what the model can't discover), distributed oversight, automated verification gates |
 | [*OpenClaw: The Viral AI Agent*](https://www.youtube.com/watch?v=YFjfBk8HI5o) & [*I ship code I don't read*](https://www.youtube.com/watch?v=8lF7HmQ_RgY) | Peter Steinberger (`@steipete`) | 1.36M / 533k | 5–10 parallel local terminals over clean modular boundaries + fast CLI verification loops. [Since August 2026](https://x.com/steipete/status/2094290652649636173) the team uses one shared agent instead |
 | [*He Asked AI To Make Money. It Did.*](https://www.youtube.com/watch?v=l0Vqm0ZIySc) | Chris Koerner (OpenClaw Experiment) | 1.24M | $100 budget → a viral video → $10 deposits from 617 people → $8,374 a month at day 13, by the owner's count. What happened later is in [the entry](../loops/07-growth-ops-and-personal.md#openclaw-100-dollar-autonomous-business) |

@@ -503,7 +503,7 @@
       ],
       "author": "@PatrickToulme (DeepMind) · @theo",
       "source_url": "https://x.com/PatrickToulme/status/2127833137883312497",
-      "prompt": "/goal Use a swarm to minimize the total number of bytes sent and received by my application over the wire. Aim for 50% reduction and make PRs as you go.\n\nLabel all of the PRs in title as \"NBR\" (neon byte reduction).\nFirst establish an automated RX+TX transfer-budget baseline scoreboard, then audit transport framing/compression, RPC envelopes, HTTP caching/zstd, live streaming deltas, and redundant client prefetches in parallel. Attach before/after byte measurements to every PR.",
+      "prompt": "[The goal and the line about labels are the author's. The rest is ours.]\n\n/goal Use a swarm to minimize the total number of bytes sent and received by my application over the wire. Aim for 50% reduction and make PRs as you go.\n\nLabel all of the PRs in title as \"NBR\" (neon byte reduction).\nFirst establish an automated RX+TX transfer-budget baseline scoreboard, then audit transport framing/compression, RPC envelopes, HTTP caching/zstd, live streaming deltas, and redundant client prefetches in parallel. Attach before/after byte measurements to every PR.",
       "verifier": "Automated RX+TX wire transfer scoreboard across representative session buckets + regression checks in CI.",
       "outcome": "In pingdotgg/t3code, Neon opened 16 pull requests marked [NBR]. 14 were merged and 2 were closed, including the scoreboard and a binary message format. Theo reports 69.1% fewer bytes in a video; the merged result may be smaller, because two parts were left out.",
       "receipts": [

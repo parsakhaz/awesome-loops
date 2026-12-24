@@ -54,6 +54,8 @@
 - **Ambition:** `delusional` · **Runtimes:** `Neon Swarm`, `Claude Code`, `Codex` · **Discovery Channels:** `theo-t3`, `x-grok`
 
 ```text
+[The goal and the line about labels are the author's. The rest is ours.]
+
 /goal Use a swarm to minimize the total number of bytes sent and received by my application over the wire. Aim for 50% reduction and make PRs as you go.
 
 Label all of the PRs in title as "NBR" (neon byte reduction).
@@ -951,7 +953,7 @@ Set-up:
 
 - **Verifier / Stop Signal:** Proofs identical byte for byte, the old verifier accepts them, checking at most 10% slower, core files frozen, and an expert who reads the kept changes.
 - **Observed Outcome / Receipts:** The first night was many times faster and passed every check. The project's CTO said some changes broke the proofs' safety, so all of it was thrown away. Those rules became checks. The next run took 6 hours: 151 attempts, 31 kept, 102 seconds down to 6.3. The author says 12 to 15 shipped. We found no timing from Octra and no outside audit.
-- **Worth knowing:** Identical output is not always enough. Tests use honest inputs, and an attacker picks others. `big2-identical-output-speed-audit` relies on identical output, which works when nobody is trying to cheat.
+- **Worth knowing:** Identical output is not always enough. Tests use honest inputs, and an attacker picks others. [big2-identical-output-speed-audit](02-performance-swarms.md#big2-identical-output-speed-audit) relies on identical output, which works when nobody is trying to cheat.
 - **Primary Links:** [receipt 1](https://chiefofautism.com/blog/autoresearch-loops) · [receipt 2](https://github.com/octra-labs/webcli/commit/a9a6ce6)
 
 ---

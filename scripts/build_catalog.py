@@ -5,6 +5,7 @@ for parsakhaz/awesome-loops from verified, primary-sourced loop definitions.
 """
 import json
 import os
+import re
 from collections import Counter
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -452,7 +453,9 @@ And before kicking off a truly unhinged rewrite, calibrate with:
         "channels": ["theo-t3", "x-grok"],
         "author": "@PatrickToulme (DeepMind) · @theo",
         "source_url": "https://x.com/PatrickToulme/status/2127833137883312497",
-        "prompt": """/goal Use a swarm to minimize the total number of bytes sent and received by my application over the wire. Aim for 50% reduction and make PRs as you go.
+        "prompt": """[The goal and the line about labels are the author's. The rest is ours.]
+
+/goal Use a swarm to minimize the total number of bytes sent and received by my application over the wire. Aim for 50% reduction and make PRs as you go.
 
 Label all of the PRs in title as "NBR" (neon byte reduction).
 First establish an automated RX+TX transfer-budget baseline scoreboard, then audit transport framing/compression, RPC envelopes, HTTP caching/zstd, live streaming deltas, and redundant client prefetches in parallel. Attach before/after byte measurements to every PR.""",
@@ -6693,7 +6696,9 @@ def main():
             lines.append(f"- **Verifier / Stop Signal:** {it['verifier']}")
             lines.append(f"- **Observed Outcome / Receipts:** {it['outcome']}")
             if it.get("note"):
-                lines.append(f"- **Worth knowing:** {it['note']}")
+                home = {l["id"]: l["category"] for l in LOOPS}
+                note = re.sub(r"`([a-z0-9-]+)`", lambda m: f"[{m[1]}]({home[m[1]]}.md#{m[1]})" if m[1] in home else m[0], it["note"])
+                lines.append(f"- **Worth knowing:** {note}")
             if it.get("receipts"):
                 rec_links = " · ".join(f"[receipt {i+1}]({u})" for i, u in enumerate(it["receipts"]))
                 lines.append(f"- **Primary Links:** {rec_links}")
