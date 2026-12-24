@@ -830,7 +830,7 @@ Define a portable, model-agnostic Goose recipe:
 ```
 
 - **Verifier / Stop Signal:** Shell checks in the recipe run after each try, up to a set number of retries.
-- **Observed Outcome / Receipts:** On the goose blog (August 2025), one recipe run cut the tool descriptions of a GitHub tool server by 72.5%, and 35 of 36 test requests still gave the exact expected call. Block's security team uses recipes to go from an idea for a detection rule to a pull request, with no numbers given. An outside user, Anil Muppalla, shows one that repaired a build broken by a library upgrade (August 2026).
+- **Observed Outcome / Receipts:** On the goose blog (August 2025), one recipe run cut the tool descriptions of a GitHub tool server by 72.5%, counted in tokens, and 35 of 36 test requests still gave the exact expected call. Block's security team uses recipes to go from an idea for a detection rule to a pull request, with no numbers given. An outside user, Anil Muppalla, shows one that repaired a build broken by a library upgrade (August 2026).
 - **Primary Links:** [receipt 1](https://goose-docs.ai/docs/guides/recipes/session-recipes) · [receipt 2](https://github.com/aaif-goose/goose) · [receipt 3](https://goose-docs.ai/blog/2025/08/12/mcp-testing/) · [receipt 4](https://goose-docs.ai/blog/2025/07/28/streamlining-detection-development-with-goose-recipes/) · [receipt 5](https://anilmuppalla.substack.com/p/loop-engineering-with-goose-from) · [receipt 6](https://github.com/anilmuppalla/goose-dependency-update-loop-demo)
 
 ---

@@ -157,7 +157,15 @@ Put known errors in a copy of your text and count how many the checker finds. In
 - **One new link was weak:** unopened by one reader, a news report from the other.
 - **Cost:** 88,000 to 207,000 tokens and 4 to 6 minutes per reader.
 
-**What this does not show.** One model wrote the faults and looked for them, and we kept the score. Long pages are harder. Each reader ran once. We did not score the new wording, or try another prompt or model.
+**A stricter prompt did not do better.** We took 13 more claims from our own audits: six true with a link that does not prove them, five false, and two true with the right link. One fresh reader had the prompt above. Another had a stricter one: an older page cannot overrule a claim about today, and three searches come before any cut.
+
+- Both flagged the five false claims and passed the two plain ones.
+- The prompt above kept all six others, two in softer words, and found the interview. It made 13 searches.
+- The stricter one kept five, one in softer words, and missed the interview after 24 searches. But it wrote NOT FOUND, not REMOVE.
+
+So the prompt stays as it is. Of four readers who checked the interview claim, one found the proof. **Do not cut a claim on one reader's word.**
+
+**What this does not show.** One model wrote most of the faults and looked for them, and we kept the score. Long pages are harder. Each reader ran once. We did not score the new wording, or try another model.
 
 ## Loop 2: The research swarm with a hostile checker
 
@@ -205,7 +213,7 @@ Once a week:
 4. Write down how many had gone wrong since the last check. That number tells you how often to run this.
 ```
 
-**Status:** not run on a schedule yet. We can only report a first look: of 355 links in this directory, one had moved and one was gone. The text was a much bigger problem than the links.
+**Status:** not run on a schedule yet. We can only report a first look: of 355 links in this directory, one had moved and one was gone. The text was a much bigger problem than the links. In that audit, both readers judged that 6 of 219 older entries had been right once and were later changed by their author.
 
 ---
 
