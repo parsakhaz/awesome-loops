@@ -1263,7 +1263,7 @@ Stop when no row is open. Then run a second, independent check of the closed row
 - **Ambition:** `production` · **Runtimes:** `Any Agent`, `Enterprise Harness` · **Discovery Channels:** `papers`
 
 ```text
-[Our summary of the paper. The two questions in quotes are the authors' own words. Step 9 is our addition]
+[Our summary of the paper. The two questions in quotes are the authors' own words. Step 9 and the rule at the end of step 8 are our addition]
 
 The loop that writes a change (at Amazon, a rule that approves safe network changes):
 1. One agent leads. Five others each do one step in a context of their own: set up and build, study the change, write the rule and its tests, submit it, review it. Only the rule writer may write files.
@@ -1274,14 +1274,14 @@ The loop that writes a change (at Amazon, a rule that approves safe network chan
 The test before the AI reviewer may replace a person:
 5. Collect old changes that people have already reviewed. Note for each one whether a person asked for a change, and whether that change was then made.
 6. Write down the pass mark before the first run. Amazon's: clear at least one in five, and never one that needed a real change.
-7. Use a fresh context for each old change. Show the change, but not the old comments. Do not say what the answer is for. Ask: "will a human reviewer request at least one change to this before it merges? Answer exactly yes or no." Then: "estimate the probability, as an integer from 0 to 100, that a human reviewer will request at least one change to this before it merges."
+7. Use a fresh context for each old change. Show the change, but not the old comments. Do not say what the answer is for. Ask: "will a human reviewer request at least one change to this before it merges? Answer exactly yes or no." Ask how sure it is: high, medium or low. Then: "estimate the probability, as an integer from 0 to 100, that a human reviewer will request at least one change to this before it merges."
 8. Give the same changes a simple score, such as the number of added lines. If the agent ranks them no better, it has not earned the job.
 9. Write down the cut-off for the probability in step 6 too. If it passes, stop and report: a person decides whether it may clear that one kind of change, and then checks a sample every week. If it fails, keep the people and use the agent for comments only.
 ```
 
 - **Verifier / Stop Signal:** Old reviews with a known result, a pass mark written before the first run, and a simple score to beat. In live use, two people approve every draft.
-- **Observed Outcome / Receipts:** The bar was to clear 17 of 81 and none of the 9 that needed a real change. On the planned scale the agent cleared 0. It expected an objection on 67 of 81, and a count of added lines ranked them at least as well. The AI reviewer never went live alone. The writing loop did: 3.3 times as many rule reviews a week (60 weeks before, 22 after), with no proof that it was the cause. Nobody counted the time saved or the changes a rule let through by mistake.
-- **Worth knowing:** The test is small. One old review decides the 0: without it, one version of the reviewer clears 20 of 80 and passes the bar. Use more than 81 reviews if you have them, and do not pick the cut-off after you have seen the answers.
+- **Observed Outcome / Receipts:** The bar was to clear 17 of 81 and none of the 9 that needed a real change. The planned scale joined the yes or no with how sure the agent said it was (high, medium or low). On that scale the agent cleared 0. On the 0 to 100 estimate the best cut-off, chosen after the answers were known, cleared 7 in one version of the reviewer and 10 in the other. It expected an objection on 67 of 81. A count of added lines ranked them at least as well as the version without a checklist. The version with a checklist was slightly ahead of the count. None of these scores was clearly better than chance. The AI reviewer never went live alone. The writing loop did: 3.3 times as many rule reviews a week (60 weeks before, 22 after), with no proof that it was the cause. Nobody counted the time saved or the changes a rule let through by mistake.
+- **Worth knowing:** The test is small, and all 81 old reviews were of the system's own drafts at one company. One old review decides the 0: without it, one version of the reviewer clears 20 of 80 and passes the bar. Use more than 81 reviews if you have them, and do not pick the cut-off after you have seen the answers.
 - **Primary Links:** [receipt 1](https://arxiv.org/abs/2612.20439)
 
 ---
