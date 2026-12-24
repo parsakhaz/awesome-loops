@@ -164,6 +164,12 @@
   .btn-sm:hover { border-color: var(--accent); }
   .btn-sm.copied { border-color: var(--accent-2); color: var(--accent-2); }
 
+  /* Phones: the filter bar wraps to over half the screen, so it must not stick. Bigger buttons for thumbs. */
+  @media (max-width: 640px) {
+    .controls { position: static; }
+    .btn-sm { padding: 8px 12px; }
+  }
+
   .detail-block { font-size: 12.8px; color: var(--muted); display: flex; flex-direction: column; gap: 5px; }
   .detail-block strong { color: #d6dff2; font-weight: 600; }
 
@@ -477,7 +483,8 @@ function jump() {
   if (!document.getElementById(id)) document.getElementById("resetBtn").click();
   const card = document.getElementById(id);
   // The filter bar stays on screen, so stop below it.
-  card.style.scrollMarginTop = document.querySelector(".controls").offsetHeight + 12 + "px";
+  const bar = document.querySelector(".controls");
+  card.style.scrollMarginTop = (getComputedStyle(bar).position === "sticky" ? bar.offsetHeight : 0) + 12 + "px";
   card.scrollIntoView({ behavior: "instant" });
 }
 window.addEventListener("hashchange", () => { if (state.data) jump(); });
