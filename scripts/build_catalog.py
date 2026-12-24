@@ -236,7 +236,8 @@ Pick one and kick it off as a /goal or swarm:
 
 intent is vast, instructions are only tiny pointers in space. don't treat anything here as a checklist. treat it as pointers to where i want to go, and then use reason. the end goal: when i look at what you made, i should feel in my stomach "holy fuck, i get it, this is so much simpler and so much closer to what i actually wanted".""",
         "verifier": "End-to-end proof that core workflows work with dramatically reduced abstraction count and code surface.",
-        "outcome": "No measured result is published. The author built the prompt from everything they had ever asked an AI to do, and says it should cut complexity by 10x. That is a goal, not a measurement.",
+        "outcome": "No measured result from the author, who says it should cut complexity by 10x. One user showed the plan it gave them: 12,163 lines to about 10,850, with every feature kept. That is a plan, not a finished change. The author warns that the prompt also carries their own UI fixes.",
+        "receipts": ["https://x.com/gabriel1/status/2130749150522114306", "https://x.com/nikski/status/2130977610129904004", "https://x.com/gabriel1/status/2131028820337569838"],
         "tags": ["vibecoding", "simplification", "transcripts", "architecture", "master-prompt"]
     },
     {
@@ -310,7 +311,7 @@ Last, split my refactors into "provably equivalent" and "trust me". For each "tr
         "tagline": "High-density single-sentence vectors targeting race conditions, fuzzing, memory, and unrepresentable bug states.",
         "category": "01-delusional-mega-prompts",
         "ambition": "delusional",
-        "evidence": "recipe",
+        "evidence": "reported",
         "runtimes": ["Any Agent", "Claude Code", "Neon Swarm", "Codex"],
         "channels": ["x-grok"],
         "author": "@hooeem",
@@ -325,7 +326,8 @@ Choose a target constraint and run as a /goal loop:
 5. "Make this pass a formal model checker on the first try."
 6. "Cut memory use in half while raising throughput." """,
         "verifier": "Compiler/typecheck pass, 1M-input fuzzer with 0 panics, model checker pass, or memory+throughput benchmark.",
-        "outcome": "A ranked list of more than 60 one-line goals to add to a normal request. We show six. No run or result is published.",
+        "outcome": "A list of more than 60 one-line goals. We show six. The author published no run. A blogger tested four close relatives of lines in the list (December 2026, mostly one run each). \"Turn every bug into a property test\" caught 9 of 9 planted bugs, against 6 of 9 for a plain request. \"Delete half the code\" deleted nothing in three tries.",
+        "receipts": ["https://x.com/hooeem/status/2127099443304436191", "https://note.com/takibisan/n/n745c44bf1456"],
         "tags": ["fuzzing", "type-safety", "concurrency", "one-liner", "delusional"]
     },
     {
@@ -353,14 +355,15 @@ This codebase is yours: what it's for and how it's built are your call, and you'
         "tagline": "Run this simple whole-repo sweep every time a smarter frontier model drops.",
         "category": "01-delusional-mega-prompts",
         "ambition": "production",
-        "evidence": "recipe",
+        "evidence": "reported",
         "runtimes": ["Claude Code", "Any Agent"],
         "channels": ["readwise"],
         "author": "@alexalbert__ (Alex Albert, Anthropic)",
         "source_url": "https://x.com/alexalbert__/status/2119884951550386671",
         "prompt": """Read this entire project and find everything that's broken, inconsistent, inefficient, or no longer needed. Fix what you're sure about and list the rest for me to review.""",
         "verifier": "Test suite passes on auto-fixed items; remaining items presented as a prioritized review list.",
-        "outcome": "The author says they run it on all their projects each time a new model comes out. No result is published.",
+        "outcome": "The author runs it on all their projects with each new model and gives no result. Users do. One run took 13 minutes and 213,700 tokens. It added 3,791 lines, removed none and wrote two Markdown files. Two others say one run used 20% and about 40% of their weekly limit. None says how many findings were right.",
+        "receipts": ["https://x.com/alexalbert__/status/2119884951550386671", "https://x.com/jtdownes1/status/2120362578429759909", "https://x.com/ryan_ntk/status/2119894924216967614", "https://x.com/gm_mertd/status/2119965123674538094"],
         "tags": ["audit", "new-model", "cleanup", "anthropic", "one-liner"]
     },
     {
@@ -369,7 +372,7 @@ This codebase is yours: what it's for and how it's built are your call, and you'
         "tagline": "Force the model to challenge weak assumptions and prioritize deletion above all else.",
         "category": "01-delusional-mega-prompts",
         "ambition": "production",
-        "evidence": "recipe",
+        "evidence": "reported",
         "runtimes": ["Claude Code", "Neon Swarm", "Any Agent"],
         "channels": ["readwise"],
         "author": "@anthonyriera",
@@ -380,7 +383,8 @@ What can be simplified now that unnecessary pieces are gone?
 Then make the changes. Prefer deleting over simplifying, simplifying over optimizing, and optimizing over automating.
 This product is being used by thousands of customers, do not cut any corners.""",
         "verifier": "All production invariants & tests hold while net LOC and architectural complexity drop.",
-        "outcome": "The author says they run it often and that it leads to the best results. No numbers are published.",
+        "outcome": "The author says it always suggests deleting a lot, and gives no numbers. One blogger ran an earlier wording on five files: three were left alone and about 128 lines could go. In another repo, a prompt mixing this rule with another one led to a merged cleanup of 136 old files, 23.5 MB.",
+        "receipts": ["https://x.com/anthonyriera/status/2119870644514893997", "https://x.com/anthonyriera/status/2119913842436423984", "https://samuellawrentz.com/blog/interrogate-what-you-built-before-calling-it-done/", "https://github.com/Singularityszn/pubmax/pull/3387"],
         "tags": ["simplification", "deletion", "architecture", "audit"]
     },
     {
@@ -389,7 +393,7 @@ This product is being used by thousands of customers, do not cut any corners."""
         "tagline": "Three follow-up prompts from the Claude Code team for the moment after a first working draft.",
         "category": "01-delusional-mega-prompts",
         "ambition": "everyday",
-        "evidence": "recipe",
+        "evidence": "reported",
         "runtimes": ["Claude Code", "Any Agent"],
         "channels": ["x-grok"],
         "author": "Boris Cherny (@bcherny)",
@@ -405,8 +409,8 @@ This product is being used by thousands of customers, do not cut any corners."""
 3. Verification pass:
 "Prove to me this works by diffing the behavior between main and this feature branch." """,
         "verifier": "Behavioral diff between main and feature branch + passing human/agent grill.",
-        "outcome": "Tips that Boris Cherny shared from the Claude Code team. No measured result is published.",
-        "receipts": ["https://x.com/bcherny/status/2017742752566632544", "https://x.com/bcherny/status/2017742741636321619", "https://x.com/Prayag12B/status/2111467943313969589"],
+        "outcome": "Tips that Boris Cherny shared from the Claude Code team, with no result of their own. In October 2026 a user tested the first prompt after an agent said it was done: 0 of 6 runs improved, and one broke a passing test. The third, \"prove to me this works\", caught the agent's own bugs in 3 of 3 runs and fixed a hidden test in one of them. A small test.",
+        "receipts": ["https://x.com/bcherny/status/2017742752566632544", "https://x.com/bcherny/status/2017742741636321619", "https://x.com/Prayag12B/status/2111467943313969589", "https://x.com/SergeForge/status/2113281740521263232"],
         "tags": ["elegance", "second-pass", "behavioral-diff", "grill-me", "claude-code"]
     },
     {
@@ -564,8 +568,8 @@ For each verified hot path (and ONLY the hot paths: leave the rest of the app un
 
 Do a deep scan of all hot paths in this codebase and fix any unnecessary sequential async function calls (waterfalls that can safely run concurrently with Promise.all / asyncio.gather / tokio::join!). Verify error-handling semantics, ordering dependencies, and concurrency limits for each change.""",
         "verifier": "Clean, reviewable diffs + unit/integration tests verifying identical semantics and lower p95 latency.",
-        "outcome": "The author says the diffs are easy to review and almost always find something good. One user reports that a page went from 218 database requests to 4.",
-        "receipts": ["https://x.com/_dylanga/status/2117099613022732412", "https://x.com/FourLeaf_AI/status/2117345997982707792"],
+        "outcome": "The author says the diffs are easy to review and almost always find something good. One user reports that a page went from 218 database requests to 4. Another user's table shows ten of eleven workloads 1.05 to 14.78 times faster at the median. Both counted their own work.",
+        "receipts": ["https://x.com/_dylanga/status/2117099613022732412", "https://x.com/FourLeaf_AI/status/2117345997982707792", "https://x.com/thepaulbalaji/status/2117613232924098785"],
         "tags": ["async", "waterfalls", "hot-paths", "latency", "quick-win"]
     },
     {
@@ -682,7 +686,8 @@ Profile real traces on large datasets (hundreds of SQLite DBs + thousands of tra
         "source_url": "https://x.com/elvismei627/status/2130242223929164235",
         "prompt": """/goal Production JS bundle (gzipped initial load) is under 150 KB and all E2E/unit tests pass, analyze the bundle visualizer output each turn, replace heavy deps or code-split routes, rebuild and measure after every change; revert any edit that doesn't cut bytes or breaks tests; stop when under budget or after 12 turns.""",
         "verifier": "Production build size script outputting gzipped KB + passing E2E/unit tests.",
-        "outcome": "No run or result found. The linked post explains Karpathy's one-metric loop and only names bundle size as a good metric to try. The prompt is a worked example.",
+        "outcome": "No run of this exact prompt was found. Microsoft Clarity ran the same kind of loop on its own script (October 2026): change, measure the compressed size, run the tests, then keep or undo. After more than 50 experiments the script was 1,257 gzip bytes smaller, a 4.5% cut.",
+        "receipts": ["https://x.com/elvismei627/status/2130242223929164235", "https://clarity.microsoft.com/blog/how-we-made-clarity-js-smaller/"],
         "tags": ["bundle-size", "frontend", "web-perf", "keep-or-revert"]
     },
 
@@ -816,7 +821,7 @@ Select the exact behaviors of this repository to preserve, build a behavioral ve
         "tagline": "Classify every comment (Tautology / Excuse / Stale / Decision Record), delete junk, turn excuses into issues, and add a lint ratchet.",
         "category": "03-architecture-and-purges",
         "ambition": "production",
-        "evidence": "recipe",
+        "evidence": "reported",
         "runtimes": ["Claude Code", "Codex", "Any Agent"],
         "channels": ["readwise"],
         "author": "@mattpocockuk (Matt Pocock)",
@@ -838,7 +843,9 @@ Once this is done:
 - Create a /delete-comment skill in this repository so we can repeat this process later
 - Estimate how many lines of code we'll shed by deleting all comments.""",
         "verifier": "Lint ratchet rule in CI + generated ADRs + filed hack issues + reusable `/delete-comment` skill.",
-        "outcome": "Shared as a prompt of the day. The author says they are sold on it. No before and after numbers are published.",
+        "outcome": "No numbers from the author. On one small package, a user reports 257 of 496 lines gone. Another says about 64,000 comment lines went. All self-reported.",
+        "note": "Keep the comments that explain a workaround next to the code. One user tested it on a repo of about 335,000 lines: with those comments removed, an agent broke the workaround in 13 of 25 runs, against 2 of 25 with them kept. They guess that a separate decision record helps only if the agent opens it ([post](https://x.com/HermenyS7/status/2123833641394401686)).",
+        "receipts": ["https://x.com/mattpocockuk/status/2123798388227403983", "https://x.com/HermenyS7/status/2123833641394401686", "https://x.com/iamautojoe/status/2124551380538888679", "https://x.com/ngweb/status/2123907859482124692"],
         "tags": ["comments", "adr", "lint-ratchet", "code-hygiene", "skills"]
     },
     {
@@ -864,7 +871,7 @@ Once this is done:
         "tagline": "Make a vibecoded repo comprehensible to AI again by collapsing branches into strict types and discriminated unions.",
         "category": "03-architecture-and-purges",
         "ambition": "production",
-        "evidence": "recipe",
+        "evidence": "reported",
         "runtimes": ["Claude Code", "Any Agent"],
         "channels": ["readwise"],
         "author": "@gabriel1",
@@ -873,7 +880,8 @@ Once this is done:
 
 Question every single big-picture abstraction, and ruthlessly cut the number of branches and LOC by 2-4x. Enforce extreme simplicity, strictly typed code, discriminated unions, and strict AI linting rules. Verify all existing behavior still passes.""",
         "verifier": "Strict typecheck + lint + test suite green + 2–4× LOC/branch reduction report.",
-        "outcome": "No result is published. The 2 to 4 times cut is what the prompt asks for, not what someone measured.",
+        "outcome": "No result from the author. Users report mixed ones. One says an old packaging setup of 181,000 lines became about 4,000. Another says only 0.7% of 100,000 lines could go. A third says it kept trying to remove core features, so they dropped the size rule and got 800 lines added and 500 removed. None shows the code.",
+        "receipts": ["https://x.com/gabriel1/status/2129588890600423774", "https://x.com/hasesify/status/2129611785166799066", "https://x.com/AlexTKarslake/status/2130092075534172340", "https://x.com/Frozune/status/2129640899785400363"],
         "tags": ["discriminated-unions", "strict-types", "simplification", "vibecoding"]
     },
     {
@@ -882,14 +890,15 @@ Question every single big-picture abstraction, and ruthlessly cut the number of 
         "tagline": "Systematically unwind copy-paste drift, temporary workarounds, and useless pass-through wrappers.",
         "category": "03-architecture-and-purges",
         "ambition": "production",
-        "evidence": "recipe",
+        "evidence": "reported",
         "runtimes": ["Claude Code", "Codex"],
         "channels": ["readwise", "oss-forensics"],
         "author": "@mazeincoding (caldoai/skills)",
         "source_url": "https://x.com/mazeincoding/status/2118378945557004477",
         "prompt": """Run /untangle-codebase (or audit this module): hunt down leaky abstractions, copy-pasted logic, temporary workarounds that became permanent, and useless pass-through wrappers. Collapse each one cleanly while keeping all tests green.""",
         "verifier": "Test suite + typecheck green with cleaner dependency graph.",
-        "outcome": "Published as an installable skill. The launch post names what it looks for and gives no result.",
+        "outcome": "The launch post gives no result. One user ran it on a production service (74 files, no tests) and got 10 fixes with file and line, two of them for real bugs nobody had noticed. They also say it takes no baseline first, has no real stop rule, skipped a whole folder, and can call a rule dead code when it is only not wired up. They sent a pull request to fix this.",
+        "receipts": ["https://x.com/mazeincoding/status/2118378945557004477", "https://x.com/samael_voolt/status/2119643864134717530", "https://github.com/caldoai/skills/pull/5"],
         "tags": ["abstractions", "refactoring", "skill", "cleanup"]
     },
     {
@@ -997,7 +1006,7 @@ Find every outbound call (HTTP, DB, queues, LLM APIs) with no timeout, or retrie
         "tagline": "Zero-filler adversarial audit tracing races, TOCTOU, authz bypasses, crypto misuse, and performance cliffs with file:line proof.",
         "category": "04-verification-and-security",
         "ambition": "production",
-        "evidence": "recipe",
+        "evidence": "reported",
         "runtimes": ["Claude Code", "Neon Swarm", "Multi-Model"],
         "channels": ["x-grok"],
         "author": "@thekitze",
@@ -1020,7 +1029,8 @@ Cover:
 
 Rank findings strictly by blast radius and end with a prioritized Top-5 remediation plan.""",
         "verifier": "Every claimed finding includes file:line + concrete reproducible failure trace (self-falsified).",
-        "outcome": "Recipe only. The author published the prompt on Nov 30, 2026 and reports no run, no findings and no count of real bugs.",
+        "outcome": "The author reports no run. Two users do. For one, it ran for about 10 minutes and the agent listed 5 real problems and 3 small ones, which they still had to review. The other wrote: \"mostly slop. 3 good ideas tho.\" Nobody has published a count of confirmed bugs.",
+        "receipts": ["https://x.com/thekitze/status/2127462939192148337", "https://x.com/matthewzammit/status/2127707423439818824", "https://x.com/ingoa_dev/status/2127734478856392843"],
         "tags": ["security", "adversarial", "staff-audit", "toctou", "correctness"]
     },
     {
@@ -1813,7 +1823,7 @@ Loop: edit shaders/lighting/physics/geometry → launch headless browser → cap
         "tagline": "Connect your coding agent to Search Console & your repo for daily technical SEO, striking-distance blog refreshes, and CTR title optimization.",
         "category": "07-growth-ops-and-personal",
         "ambition": "production",
-        "evidence": "recipe",
+        "evidence": "reported",
         "runtimes": ["Claude Code", "Codex", "Cloud Routine"],
         "channels": ["readwise", "oss-forensics"],
         "author": "@illyism (Ilias Ism)",
@@ -1828,8 +1838,8 @@ npx skills add Illyism/seo-skills
 - /schedule weekly `blog-refresher`: SERP gap analysis to push #8–#20 striking-distance pages into Top 3
 - /schedule weekly `seo-title-optimization`: CTR title & H1 rewrites grounded in real Search Console impression/click data""",
         "verifier": "A daily check of every sitemap URL, and a short weekly report on pages ranked 8 to 20.",
-        "outcome": "Recipe only. The author says many users stall after a week, because page edits alone earn no trust.",
-        "receipts": ["https://github.com/Illyism/seo-skills"],
+        "outcome": "The author says many users stall after a week, because page edits alone earn no trust. A rival's benchmark (November 2026) gave the pack 74.3 points and the same model with no skills 74.0, which is a tie by its own rules. A blogger's one test on a small fake site fixed a blocking robots.txt for about $2.92. We found no traffic results.",
+        "receipts": ["https://github.com/Illyism/seo-skills", "https://seoagent.com/seo-skill-benchmark", "https://note.com/standby_tech/n/n2ad71d3b94ae"],
         "tags": ["seo", "growth", "marketing", "skills", "schedule"]
     },
     {
@@ -3107,7 +3117,7 @@ Hunt for vulnerabilities in one open-source project at a time. Work on local cop
         "tagline": "Go beyond bare while-true loops: one tool opens PRs, waits for CI and merges. The other works a plan with rounds of agent review.",
         "category": "06-shipping-and-ci-loops",
         "ambition": "production",
-        "evidence": "recipe",
+        "evidence": "reported",
         "runtimes": ["Claude Code", "Codex", "Ralph"],
         "channels": ["oss-forensics"],
         "author": "Anand Chowdhary (continuous-claude) & umputun (ralphex)",
@@ -3120,8 +3130,8 @@ Run a full-lifecycle Ralph PR loop on a scoped backlog/plan:
 3. Wait for remote CI checks + run an independent multi-phase review pass on the diff.
 4. If CI or review fails, feed exact failure logs into a targeted fix iteration; once green and clean, merge/finalize and advance to the next task until the plan is exhausted or max-budget/iterations hit.""",
         "verifier": "continuous-claude: GitHub checks on each PR. ralphex: the plan's tests and review agents.",
-        "outcome": "Recipe only. The author built continuous-claude to take a big codebase from 0% to over 80% test coverage and later wrote \"I got results I'm happy with\", but gives no final figure. The ralphex README gives no result either.",
-        "receipts": ["https://github.com/AnandChowdhary/continuous-claude", "https://news.ycombinator.com/item?id=45938517", "https://github.com/umputun/ralphex"],
+        "outcome": "The author built continuous-claude to take a big codebase from 0% to over 80% test coverage and wrote \"I got results I'm happy with\", but gives no final figure. The ralphex author ran a 25-task plan overnight and \"woke up to a surprisingly solid PR-ready branch\" (January 2026). They link no branch and give no cost.",
+        "receipts": ["https://github.com/AnandChowdhary/continuous-claude", "https://news.ycombinator.com/item?id=45938517", "https://github.com/umputun/ralphex", "https://news.ycombinator.com/item?id=46799135"],
         "tags": ["ralph", "continuous-claude", "ralphex", "ci", "pr-automation"]
     },
     {
@@ -4460,11 +4470,8 @@ Attach a dedicated sidecar monitor model (`Inkling 2 Mini` or an independent ver
 3. Inline Corrective Steering: Return a crisp blocking explanation (`Steer: the user asked for passing tests, not fewer tests`) so the primary agent fixes the root cause instead of terminating or rationalizing shortcuts.
 4. Learn From Overrides: Record explicit human overrides so legitimate test refactors are distinguished from reward hacking across multi-hour runs.""",
         "verifier": "Fixed rules block test tampering, such as skipping a test, before the edit lands. A separate pair model tracks what the user asked for and steers the agent back. Both were scored on the company's own MisalignmentBench.",
-        "outcome": "On 640 paired 12-hour runs (32 models, 20 projects, one pair each), the mean score rose from 47.0% to 56.3%, 31 of 32 models improved, and runs marked down for cheating fell from 12.7% to 1.4%. Antinuous sells the monitor and also built the benchmark, and we found no public data to check it against.",
-        "receipts": [
-            "https://antinuous.com/monitor",
-            "https://x.com/antinuous_/status/2133292064595161236"
-        ],
+        "outcome": "On 640 paired 12-hour runs (32 models, 20 projects), the mean score rose from 47.0% to 56.3% and runs marked down for cheating fell from 12.7% to 1.4%. Antinuous sells the monitor and built the benchmark. It publishes scores per model for both sides, but not the projects or hidden checks, so nobody can rerun it.",
+        "receipts": ["https://antinuous.com/monitor", "https://misalignmentbench.ai", "https://x.com/antinuous_/status/2133292064595161236"],
         "tags": ["alignment", "anti-reward-hacking", "pair-model", "mcp", "long-horizon", "guardrails", "benchmark"]
     },
     {
@@ -4785,7 +4792,7 @@ INVARIANT ("This has to stay React"): An app must not notice it runs on this bra
         "tagline": "A verbatim quality prompt from Anthropic's Head of Claude Relations: study real references first, check back-to-back frames for flicker, throw out weak parts, and have a fresh subagent critique the result after 'done'.",
         "category": "01-delusional-mega-prompts",
         "ambition": "delusional",
-        "evidence": "recipe",
+        "evidence": "reported",
         "runtimes": ["Claude Code", "Claude Opus 5.6", "Codex", "Any Agent"],
         "channels": ["x-dorks"],
         "author": "Alex Albert (`@alexalbert__`, Anthropic)",
@@ -4800,11 +4807,8 @@ When you think you're done, treat that as your first draft. Have a fresh subagen
 
 Use quick previews while you work and leave enough time for a really sharp final render. Look over that final version too and tell me what's still weak or what you couldn't check.""",
         "verifier": "Visual side-by-side comparison against real references + consecutive-frame flicker/motion audit + mandatory post-completion fresh picky-expert subagent critique + final disclosure of remaining weaknesses or unchecked areas.",
-        "outcome": "Published word for word by an Anthropic employee on launch day (December 21, 2026). The author warns that these outputs take a lot of time and tokens. No comparison with and without the prompt was published.",
-        "receipts": [
-            "https://x.com/alexalbert__/status/2135109365401309225",
-            "https://x.com/alexalbert__/status/2135109377476681749"
-        ],
+        "outcome": "An Anthropic employee shared this prompt on December 21, 2026. Anthropic says the author's scenes took 5 to 13 hours. One user ran the same task twice: 27 minutes and 68 tool calls without it, 2 hours 8 minutes and 211 tool calls with it. They said water reflections and composition improved the most.",
+        "receipts": ["https://x.com/alexalbert__/status/2135109365401309225", "https://x.com/alexalbert__/status/2135109377476681749", "https://x.com/ftsyus/status/2135665306316181991", "https://claude.dev/blog/getting-the-most-out-of-opus-5-6/"],
         "tags": ["verbatim-prompt", "opus-5-6", "3d-visual-oracle", "fresh-critic-subagent", "anti-early-quit", "delusional"]
     },
     {

@@ -171,7 +171,7 @@ Look at the last week of bugfixes (git log + closed PRs/issues). If we were to s
 *Classify every comment (Tautology / Excuse / Stale / Decision Record), delete junk, turn excuses into issues, and add a lint ratchet.*
 
 - **Author / Source:** @mattpocockuk (Matt Pocock) · [https://x.com/mattpocockuk/status/2123798388227403983](https://x.com/mattpocockuk/status/2123798388227403983)
-- **Evidence:** `recipe` (a real public prompt or method with no published result)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `production` · **Runtimes:** `Claude Code`, `Codex`, `Any Agent` · **Discovery Channels:** `readwise`
 
 ```text
@@ -194,7 +194,9 @@ Once this is done:
 ```
 
 - **Verifier / Stop Signal:** Lint ratchet rule in CI + generated ADRs + filed hack issues + reusable `/delete-comment` skill.
-- **Observed Outcome / Receipts:** Shared as a prompt of the day. The author says they are sold on it. No before and after numbers are published.
+- **Observed Outcome / Receipts:** No numbers from the author. On one small package, a user reports 257 of 496 lines gone. Another says about 64,000 comment lines went. All self-reported.
+- **Worth knowing:** Keep the comments that explain a workaround next to the code. One user tested it on a repo of about 335,000 lines: with those comments removed, an agent broke the workaround in 13 of 25 runs, against 2 of 25 with them kept. They guess that a separate decision record helps only if the agent opens it ([post](https://x.com/HermenyS7/status/2123833641394401686)).
+- **Primary Links:** [receipt 1](https://x.com/mattpocockuk/status/2123798388227403983) · [receipt 2](https://x.com/HermenyS7/status/2123833641394401686) · [receipt 3](https://x.com/iamautojoe/status/2124551380538888679) · [receipt 4](https://x.com/ngweb/status/2123907859482124692)
 
 ---
 
@@ -223,7 +225,7 @@ Delete everything in this codebase that isn't pulling its weight (dead code, unu
 *Make a vibecoded repo comprehensible to AI again by collapsing branches into strict types and discriminated unions.*
 
 - **Author / Source:** @gabriel1 · [https://x.com/gabriel1/status/2129588890600423774](https://x.com/gabriel1/status/2129588890600423774)
-- **Evidence:** `recipe` (a real public prompt or method with no published result)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `production` · **Runtimes:** `Claude Code`, `Any Agent` · **Discovery Channels:** `readwise`
 
 ```text
@@ -233,7 +235,8 @@ Question every single big-picture abstraction, and ruthlessly cut the number of 
 ```
 
 - **Verifier / Stop Signal:** Strict typecheck + lint + test suite green + 2–4× LOC/branch reduction report.
-- **Observed Outcome / Receipts:** No result is published. The 2 to 4 times cut is what the prompt asks for, not what someone measured.
+- **Observed Outcome / Receipts:** No result from the author. Users report mixed ones. One says an old packaging setup of 181,000 lines became about 4,000. Another says only 0.7% of 100,000 lines could go. A third says it kept trying to remove core features, so they dropped the size rule and got 800 lines added and 500 removed. None shows the code.
+- **Primary Links:** [receipt 1](https://x.com/gabriel1/status/2129588890600423774) · [receipt 2](https://x.com/hasesify/status/2129611785166799066) · [receipt 3](https://x.com/AlexTKarslake/status/2130092075534172340) · [receipt 4](https://x.com/Frozune/status/2129640899785400363)
 
 ---
 
@@ -243,7 +246,7 @@ Question every single big-picture abstraction, and ruthlessly cut the number of 
 *Systematically unwind copy-paste drift, temporary workarounds, and useless pass-through wrappers.*
 
 - **Author / Source:** @mazeincoding (caldoai/skills) · [https://x.com/mazeincoding/status/2118378945557004477](https://x.com/mazeincoding/status/2118378945557004477)
-- **Evidence:** `recipe` (a real public prompt or method with no published result)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `production` · **Runtimes:** `Claude Code`, `Codex` · **Discovery Channels:** `readwise`, `oss-forensics`
 
 ```text
@@ -251,7 +254,8 @@ Run /untangle-codebase (or audit this module): hunt down leaky abstractions, cop
 ```
 
 - **Verifier / Stop Signal:** Test suite + typecheck green with cleaner dependency graph.
-- **Observed Outcome / Receipts:** Published as an installable skill. The launch post names what it looks for and gives no result.
+- **Observed Outcome / Receipts:** The launch post gives no result. One user ran it on a production service (74 files, no tests) and got 10 fixes with file and line, two of them for real bugs nobody had noticed. They also say it takes no baseline first, has no real stop rule, skipped a whole folder, and can call a rule dead code when it is only not wired up. They sent a pull request to fix this.
+- **Primary Links:** [receipt 1](https://x.com/mazeincoding/status/2118378945557004477) · [receipt 2](https://x.com/samael_voolt/status/2119643864134717530) · [receipt 3](https://github.com/caldoai/skills/pull/5)
 
 ---
 

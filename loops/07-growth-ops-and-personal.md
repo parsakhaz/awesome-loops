@@ -112,7 +112,7 @@ Clean up stale agent sessions and coding worktrees on my machine. Scan my activi
 *Connect your coding agent to Search Console & your repo for daily technical SEO, striking-distance blog refreshes, and CTR title optimization.*
 
 - **Author / Source:** @illyism (Ilias Ism) · [https://x.com/illyism/status/2120418039963509183](https://x.com/illyism/status/2120418039963509183)
-- **Evidence:** `recipe` (a real public prompt or method with no published result)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `production` · **Runtimes:** `Claude Code`, `Codex`, `Cloud Routine` · **Discovery Channels:** `readwise`, `oss-forensics`
 
 ```text
@@ -128,8 +128,8 @@ npx skills add Illyism/seo-skills
 ```
 
 - **Verifier / Stop Signal:** A daily check of every sitemap URL, and a short weekly report on pages ranked 8 to 20.
-- **Observed Outcome / Receipts:** Recipe only. The author says many users stall after a week, because page edits alone earn no trust.
-- **Primary Links:** [receipt 1](https://github.com/Illyism/seo-skills)
+- **Observed Outcome / Receipts:** The author says many users stall after a week, because page edits alone earn no trust. A rival's benchmark (November 2026) gave the pack 74.3 points and the same model with no skills 74.0, which is a tie by its own rules. A blogger's one test on a small fake site fixed a blocking robots.txt for about $2.92. We found no traffic results.
+- **Primary Links:** [receipt 1](https://github.com/Illyism/seo-skills) · [receipt 2](https://seoagent.com/seo-skill-benchmark) · [receipt 3](https://note.com/standby_tech/n/n2ad71d3b94ae)
 
 ---
 

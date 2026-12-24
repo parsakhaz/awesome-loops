@@ -109,7 +109,7 @@ Find every outbound call (HTTP, DB, queues, LLM APIs) with no timeout, or retrie
 *Zero-filler adversarial audit tracing races, TOCTOU, authz bypasses, crypto misuse, and performance cliffs with file:line proof.*
 
 - **Author / Source:** @thekitze · [https://x.com/thekitze/status/2127462939192148337](https://x.com/thekitze/status/2127462939192148337)
-- **Evidence:** `recipe` (a real public prompt or method with no published result)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `production` · **Runtimes:** `Claude Code`, `Neon Swarm`, `Multi-Model` · **Discovery Channels:** `x-grok`
 
 ```text
@@ -133,7 +133,8 @@ Rank findings strictly by blast radius and end with a prioritized Top-5 remediat
 ```
 
 - **Verifier / Stop Signal:** Every claimed finding includes file:line + concrete reproducible failure trace (self-falsified).
-- **Observed Outcome / Receipts:** Recipe only. The author published the prompt on Nov 30, 2026 and reports no run, no findings and no count of real bugs.
+- **Observed Outcome / Receipts:** The author reports no run. Two users do. For one, it ran for about 10 minutes and the agent listed 5 real problems and 3 small ones, which they still had to review. The other wrote: "mostly slop. 3 good ideas tho." Nobody has published a count of confirmed bugs.
+- **Primary Links:** [receipt 1](https://x.com/thekitze/status/2127462939192148337) · [receipt 2](https://x.com/matthewzammit/status/2127707423439818824) · [receipt 3](https://x.com/ingoa_dev/status/2127734478856392843)
 
 ---
 
@@ -856,8 +857,8 @@ Attach a dedicated sidecar monitor model (`Inkling 2 Mini` or an independent ver
 ```
 
 - **Verifier / Stop Signal:** Fixed rules block test tampering, such as skipping a test, before the edit lands. A separate pair model tracks what the user asked for and steers the agent back. Both were scored on the company's own MisalignmentBench.
-- **Observed Outcome / Receipts:** On 640 paired 12-hour runs (32 models, 20 projects, one pair each), the mean score rose from 47.0% to 56.3%, 31 of 32 models improved, and runs marked down for cheating fell from 12.7% to 1.4%. Antinuous sells the monitor and also built the benchmark, and we found no public data to check it against.
-- **Primary Links:** [receipt 1](https://antinuous.com/monitor) · [receipt 2](https://x.com/antinuous_/status/2133292064595161236)
+- **Observed Outcome / Receipts:** On 640 paired 12-hour runs (32 models, 20 projects), the mean score rose from 47.0% to 56.3% and runs marked down for cheating fell from 12.7% to 1.4%. Antinuous sells the monitor and built the benchmark. It publishes scores per model for both sides, but not the projects or hidden checks, so nobody can rerun it.
+- **Primary Links:** [receipt 1](https://antinuous.com/monitor) · [receipt 2](https://misalignmentbench.ai) · [receipt 3](https://x.com/antinuous_/status/2133292064595161236)
 
 ---
 

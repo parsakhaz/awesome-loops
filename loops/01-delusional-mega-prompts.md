@@ -229,7 +229,8 @@ intent is vast, instructions are only tiny pointers in space. don't treat anythi
 ```
 
 - **Verifier / Stop Signal:** End-to-end proof that core workflows work with dramatically reduced abstraction count and code surface.
-- **Observed Outcome / Receipts:** No measured result is published. The author built the prompt from everything they had ever asked an AI to do, and says it should cut complexity by 10x. That is a goal, not a measurement.
+- **Observed Outcome / Receipts:** No measured result from the author, who says it should cut complexity by 10x. One user showed the plan it gave them: 12,163 lines to about 10,850, with every feature kept. That is a plan, not a finished change. The author warns that the prompt also carries their own UI fixes.
+- **Primary Links:** [receipt 1](https://x.com/gabriel1/status/2130749150522114306) · [receipt 2](https://x.com/nikski/status/2130977610129904004) · [receipt 3](https://x.com/gabriel1/status/2131028820337569838)
 
 ---
 
@@ -308,7 +309,7 @@ Last, split my refactors into "provably equivalent" and "trust me". For each "tr
 *High-density single-sentence vectors targeting race conditions, fuzzing, memory, and unrepresentable bug states.*
 
 - **Author / Source:** @hooeem · [https://x.com/hooeem/status/2127099443304436191](https://x.com/hooeem/status/2127099443304436191)
-- **Evidence:** `recipe` (a real public prompt or method with no published result)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `delusional` · **Runtimes:** `Any Agent`, `Claude Code`, `Neon Swarm`, `Codex` · **Discovery Channels:** `x-grok`
 
 ```text
@@ -324,7 +325,8 @@ Choose a target constraint and run as a /goal loop:
 ```
 
 - **Verifier / Stop Signal:** Compiler/typecheck pass, 1M-input fuzzer with 0 panics, model checker pass, or memory+throughput benchmark.
-- **Observed Outcome / Receipts:** A ranked list of more than 60 one-line goals to add to a normal request. We show six. No run or result is published.
+- **Observed Outcome / Receipts:** A list of more than 60 one-line goals. We show six. The author published no run. A blogger tested four close relatives of lines in the list (December 2026, mostly one run each). "Turn every bug into a property test" caught 9 of 9 planted bugs, against 6 of 9 for a plain request. "Delete half the code" deleted nothing in three tries.
+- **Primary Links:** [receipt 1](https://x.com/hooeem/status/2127099443304436191) · [receipt 2](https://note.com/takibisan/n/n745c44bf1456)
 
 ---
 
@@ -355,7 +357,7 @@ This codebase is yours: what it's for and how it's built are your call, and you'
 *Run this simple whole-repo sweep every time a smarter frontier model drops.*
 
 - **Author / Source:** @alexalbert__ (Alex Albert, Anthropic) · [https://x.com/alexalbert__/status/2119884951550386671](https://x.com/alexalbert__/status/2119884951550386671)
-- **Evidence:** `recipe` (a real public prompt or method with no published result)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `production` · **Runtimes:** `Claude Code`, `Any Agent` · **Discovery Channels:** `readwise`
 
 ```text
@@ -363,7 +365,8 @@ Read this entire project and find everything that's broken, inconsistent, ineffi
 ```
 
 - **Verifier / Stop Signal:** Test suite passes on auto-fixed items; remaining items presented as a prioritized review list.
-- **Observed Outcome / Receipts:** The author says they run it on all their projects each time a new model comes out. No result is published.
+- **Observed Outcome / Receipts:** The author runs it on all their projects with each new model and gives no result. Users do. One run took 13 minutes and 213,700 tokens. It added 3,791 lines, removed none and wrote two Markdown files. Two others say one run used 20% and about 40% of their weekly limit. None says how many findings were right.
+- **Primary Links:** [receipt 1](https://x.com/alexalbert__/status/2119884951550386671) · [receipt 2](https://x.com/jtdownes1/status/2120362578429759909) · [receipt 3](https://x.com/ryan_ntk/status/2119894924216967614) · [receipt 4](https://x.com/gm_mertd/status/2119965123674538094)
 
 ---
 
@@ -373,7 +376,7 @@ Read this entire project and find everything that's broken, inconsistent, ineffi
 *Force the model to challenge weak assumptions and prioritize deletion above all else.*
 
 - **Author / Source:** @anthonyriera · [https://x.com/anthonyriera/status/2119870644514893997](https://x.com/anthonyriera/status/2119870644514893997)
-- **Evidence:** `recipe` (a real public prompt or method with no published result)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `production` · **Runtimes:** `Claude Code`, `Neon Swarm`, `Any Agent` · **Discovery Channels:** `readwise`
 
 ```text
@@ -385,7 +388,8 @@ This product is being used by thousands of customers, do not cut any corners.
 ```
 
 - **Verifier / Stop Signal:** All production invariants & tests hold while net LOC and architectural complexity drop.
-- **Observed Outcome / Receipts:** The author says they run it often and that it leads to the best results. No numbers are published.
+- **Observed Outcome / Receipts:** The author says it always suggests deleting a lot, and gives no numbers. One blogger ran an earlier wording on five files: three were left alone and about 128 lines could go. In another repo, a prompt mixing this rule with another one led to a merged cleanup of 136 old files, 23.5 MB.
+- **Primary Links:** [receipt 1](https://x.com/anthonyriera/status/2119870644514893997) · [receipt 2](https://x.com/anthonyriera/status/2119913842436423984) · [receipt 3](https://samuellawrentz.com/blog/interrogate-what-you-built-before-calling-it-done/) · [receipt 4](https://github.com/Singularityszn/pubmax/pull/3387)
 
 ---
 
@@ -395,7 +399,7 @@ This product is being used by thousands of customers, do not cut any corners.
 *Three follow-up prompts from the Claude Code team for the moment after a first working draft.*
 
 - **Author / Source:** Boris Cherny (@bcherny) · [https://x.com/bcherny/status/2017742752566632544](https://x.com/bcherny/status/2017742752566632544)
-- **Evidence:** `recipe` (a real public prompt or method with no published result)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `everyday` · **Runtimes:** `Claude Code`, `Any Agent` · **Discovery Channels:** `x-grok`
 
 ```text
@@ -412,8 +416,8 @@ This product is being used by thousands of customers, do not cut any corners.
 ```
 
 - **Verifier / Stop Signal:** Behavioral diff between main and feature branch + passing human/agent grill.
-- **Observed Outcome / Receipts:** Tips that Boris Cherny shared from the Claude Code team. No measured result is published.
-- **Primary Links:** [receipt 1](https://x.com/bcherny/status/2017742752566632544) · [receipt 2](https://x.com/bcherny/status/2017742741636321619) · [receipt 3](https://x.com/Prayag12B/status/2111467943313969589)
+- **Observed Outcome / Receipts:** Tips that Boris Cherny shared from the Claude Code team, with no result of their own. In October 2026 a user tested the first prompt after an agent said it was done: 0 of 6 runs improved, and one broke a passing test. The third, "prove to me this works", caught the agent's own bugs in 3 of 3 runs and fixed a hidden test in one of them. A small test.
+- **Primary Links:** [receipt 1](https://x.com/bcherny/status/2017742752566632544) · [receipt 2](https://x.com/bcherny/status/2017742741636321619) · [receipt 3](https://x.com/Prayag12B/status/2111467943313969589) · [receipt 4](https://x.com/SergeForge/status/2113281740521263232)
 
 ---
 
@@ -527,7 +531,7 @@ your job is to orchestrate codex (gpt-6.3 astra) agents to 1000x this game, in a
 *A verbatim quality prompt from Anthropic's Head of Claude Relations: study real references first, check back-to-back frames for flicker, throw out weak parts, and have a fresh subagent critique the result after 'done'.*
 
 - **Author / Source:** Alex Albert (`@alexalbert__`, Anthropic) · [https://x.com/alexalbert__/status/2135109365401309225](https://x.com/alexalbert__/status/2135109365401309225)
-- **Evidence:** `recipe` (a real public prompt or method with no published result)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `delusional` · **Runtimes:** `Claude Code`, `Claude Opus 5.6`, `Codex`, `Any Agent` · **Discovery Channels:** `x-dorks`
 
 ```text
@@ -543,8 +547,8 @@ Use quick previews while you work and leave enough time for a really sharp final
 ```
 
 - **Verifier / Stop Signal:** Visual side-by-side comparison against real references + consecutive-frame flicker/motion audit + mandatory post-completion fresh picky-expert subagent critique + final disclosure of remaining weaknesses or unchecked areas.
-- **Observed Outcome / Receipts:** Published word for word by an Anthropic employee on launch day (December 21, 2026). The author warns that these outputs take a lot of time and tokens. No comparison with and without the prompt was published.
-- **Primary Links:** [receipt 1](https://x.com/alexalbert__/status/2135109365401309225) · [receipt 2](https://x.com/alexalbert__/status/2135109377476681749)
+- **Observed Outcome / Receipts:** An Anthropic employee shared this prompt on December 21, 2026. Anthropic says the author's scenes took 5 to 13 hours. One user ran the same task twice: 27 minutes and 68 tool calls without it, 2 hours 8 minutes and 211 tool calls with it. They said water reflections and composition improved the most.
+- **Primary Links:** [receipt 1](https://x.com/alexalbert__/status/2135109365401309225) · [receipt 2](https://x.com/alexalbert__/status/2135109377476681749) · [receipt 3](https://x.com/ftsyus/status/2135665306316181991) · [receipt 4](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/)
 
 ---
 

@@ -834,7 +834,7 @@ Define a portable, model-agnostic Goose recipe:
 *Go beyond bare while-true loops: one tool opens PRs, waits for CI and merges. The other works a plan with rounds of agent review.*
 
 - **Author / Source:** Anand Chowdhary (continuous-claude) & umputun (ralphex) · [https://github.com/AnandChowdhary/continuous-claude](https://github.com/AnandChowdhary/continuous-claude)
-- **Evidence:** `recipe` (a real public prompt or method with no published result)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `production` · **Runtimes:** `Claude Code`, `Codex`, `Ralph` · **Discovery Channels:** `oss-forensics`
 
 ```text
@@ -848,8 +848,8 @@ Run a full-lifecycle Ralph PR loop on a scoped backlog/plan:
 ```
 
 - **Verifier / Stop Signal:** continuous-claude: GitHub checks on each PR. ralphex: the plan's tests and review agents.
-- **Observed Outcome / Receipts:** Recipe only. The author built continuous-claude to take a big codebase from 0% to over 80% test coverage and later wrote "I got results I'm happy with", but gives no final figure. The ralphex README gives no result either.
-- **Primary Links:** [receipt 1](https://github.com/AnandChowdhary/continuous-claude) · [receipt 2](https://news.ycombinator.com/item?id=45938517) · [receipt 3](https://github.com/umputun/ralphex)
+- **Observed Outcome / Receipts:** The author built continuous-claude to take a big codebase from 0% to over 80% test coverage and wrote "I got results I'm happy with", but gives no final figure. The ralphex author ran a 25-task plan overnight and "woke up to a surprisingly solid PR-ready branch" (January 2026). They link no branch and give no cost.
+- **Primary Links:** [receipt 1](https://github.com/AnandChowdhary/continuous-claude) · [receipt 2](https://news.ycombinator.com/item?id=45938517) · [receipt 3](https://github.com/umputun/ralphex) · [receipt 4](https://news.ycombinator.com/item?id=46799135)
 
 ---
 

@@ -178,8 +178,8 @@ Do a deep scan of all hot paths in this codebase and fix any unnecessary sequent
 ```
 
 - **Verifier / Stop Signal:** Clean, reviewable diffs + unit/integration tests verifying identical semantics and lower p95 latency.
-- **Observed Outcome / Receipts:** The author says the diffs are easy to review and almost always find something good. One user reports that a page went from 218 database requests to 4.
-- **Primary Links:** [receipt 1](https://x.com/_dylanga/status/2117099613022732412) · [receipt 2](https://x.com/FourLeaf_AI/status/2117345997982707792)
+- **Observed Outcome / Receipts:** The author says the diffs are easy to review and almost always find something good. One user reports that a page went from 218 database requests to 4. Another user's table shows ten of eleven workloads 1.05 to 14.78 times faster at the median. Both counted their own work.
+- **Primary Links:** [receipt 1](https://x.com/_dylanga/status/2117099613022732412) · [receipt 2](https://x.com/FourLeaf_AI/status/2117345997982707792) · [receipt 3](https://x.com/thepaulbalaji/status/2117613232924098785)
 
 ---
 
@@ -305,7 +305,8 @@ Profile real traces on large datasets (hundreds of SQLite DBs + thousands of tra
 ```
 
 - **Verifier / Stop Signal:** Production build size script outputting gzipped KB + passing E2E/unit tests.
-- **Observed Outcome / Receipts:** No run or result found. The linked post explains Karpathy's one-metric loop and only names bundle size as a good metric to try. The prompt is a worked example.
+- **Observed Outcome / Receipts:** No run of this exact prompt was found. Microsoft Clarity ran the same kind of loop on its own script (October 2026): change, measure the compressed size, run the tests, then keep or undo. After more than 50 experiments the script was 1,257 gzip bytes smaller, a 4.5% cut.
+- **Primary Links:** [receipt 1](https://x.com/elvismei627/status/2130242223929164235) · [receipt 2](https://clarity.microsoft.com/blog/how-we-made-clarity-js-smaller/)
 
 ---
 
