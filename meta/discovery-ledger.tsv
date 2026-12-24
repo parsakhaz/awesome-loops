@@ -83,3 +83,4 @@ date	channel	source_id	status	loops_added	notes
 2026-12-24	last week	SDL bug hunt; Mollick onet-tasks	keep	2	Entries. The SDL total is a count of commits. The office tasks were written, done and graded by AI
 2026-12-24	last week	Epoch same-money maths test; FeMoCo (2612.39749); OpenAI EIM-1 wedding; ts-rattle	merged	0	On one-agent-or-many, green-then-what and as a note on theo-ts-rust-binary-speed-swarm
 2026-12-24	last week	Vals AI hand-built model; The Broken Sky; WSJ trading agents; Datadog to SigNoz	ledger-only	0	No outside check, only the author's numbers, second hand, or one X post
+2026-12-24	papers	arXiv 2608.14446, 2608.29307, 2601.13217, 2610.38691, 2609.15964, 2610.01471: does a separate checker cut false claims?	merged	0	On the research and wiki page. A second reader removed a ranking that no study made. No test has people judging whole reports before and after

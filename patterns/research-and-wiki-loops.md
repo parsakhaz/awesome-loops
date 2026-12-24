@@ -35,22 +35,22 @@ Every row was read in its source by one agent and checked again by a second read
 
 Our reading: build a wiki when many questions will join facts from several places, or when people will read it themselves. For a few simple questions, search the files.
 
-**A gap:** we found no public test that adds a separate checker and shows how far unsupported claims fall. If you see a number for that, ask for the source.
+**What a checker changes.** In its makers' test on [27 AI-written reports](https://arxiv.org/abs/2608.14446), one agent checked each claim against its sources, and another fixed or cut what failed. Claims backed by their citation rose from 60.9% to 73.8%. A model judged, and the paper does not say how much was cut. Cutting has a price: in [916 flagged answers](https://arxiv.org/abs/2608.29307), it removed 36% of the text, and about 60% of the checker's flags were wrong by people's labels. Rewriting has one too: when [four research agents](https://arxiv.org/abs/2601.13217) revised their reports, citation support fell in 35 of 36 comparisons (our count), even after one exact request. **Still missing:** we found no test where people judge whole reports before and after a check.
 
 ## Rules that follow
 
 1. **Check support, not links.** Open the source and find the claim. A working link proves little.
-2. **One exact quote per claim, found by a program.** The model may choose the quote. It may not vouch for it.
-3. **Compare numbers, dates and names exactly.** "Close" is wrong.
+2. **One exact quote per claim, found by a program.** The model may choose the quote. It may not vouch for it. Then ask if the quote covers every part of the claim. In [a medical test](https://arxiv.org/abs/2609.15964), one model put real quotes on 98% of its claims, but in three runs they fully supported only 37 to 43%. A model judged.
+3. **Compare numbers, dates and names exactly, and check what they belong to.** "Close" is wrong. In [one test](https://arxiv.org/abs/2610.38691), 47 of 53 unsupported numbers in AI-written papers did exist in the agent's files, but for a different experiment, run or measure.
 4. **Read fewer sources, in full.** Cap the searches, and never cut a source short before the checker sees it.
 5. **Check the joining sentences hardest.** "So", "because" and "this shows" are where most errors sit.
-6. **Allow three answers:** supported, not supported, could not check. Never fill the third with a guess. "I did not find it" belongs in the third.
+6. **Allow three answers:** supported, not supported, could not check. Never fill the third with a guess. "I did not find it" belongs in the third. In [the test from rule 3](https://arxiv.org/abs/2610.38691), 80 of 126 numbers that a strict program could not confirm did have a source (our sum).
 7. **Ask the checker narrow questions.** "Is this number in the source?" works. "Is this good?" does not.
-8. **Patch, do not rewrite.** Compare the page before and after.
+8. **Patch, do not rewrite.** Compare the page before and after, and count the citations. After [one research agent](https://arxiv.org/abs/2601.13217) was told to reflect and revise, 68% of its reports had no citations left.
 9. **One owner page for each fact that changes, with a date.** Other pages link to it.
 10. **Only raw sources count.** A wiki page never cites a wiki page, and an AI summary is not a source.
 
-Rules 1, 4, 5, 7 and 8 rest on measured work. The others rest on people who run wikis, or on our own judgement.
+Rules 1 and 3 to 8 rest on measured work, some of it small. So does the warning in rule 2. The rest comes from people who run wikis, or from our own judgement.
 
 ---
 
@@ -63,24 +63,32 @@ You are an auditor. You did not write this text and you gain nothing if it passe
 
 For each entry in <BATCH>:
 1. Open its source and enough of its links to judge it. Do not work from memory.
-2. For each claim, find the words in the source that support it. Compare numbers, dates and names exactly.
+2. For each claim, find the words in the source that support it, and ask if they cover every part of it.
+   Compare numbers, dates and names exactly. Check that each number is about the same test, group and unit.
 3. Look for a later correction by the same author, and for what the text leaves out.
-4. Decide: HOLDS, FIX or REMOVE. HOLDS is a good answer when it is true.
-5. For FIX, write the replacement, no longer than the original. For REMOVE, say what is lost.
+4. Decide: HOLDS, FIX, REMOVE or NOT FOUND. HOLDS is a good answer when it is true.
+   REMOVE means a source says otherwise. NOT FOUND means you looked and no source has it.
+5. For FIX, write the replacement, no longer than the original. For REMOVE and NOT FOUND, say what is lost.
 6. Grade the evidence: measured, reported, vendor or recipe.
 7. If a page will not open, write CANNOT OPEN. Never guess what it says.
-8. Before you cut a claim because no source has it, search twice in different words and look for later posts
+8. Before you write NOT FOUND, search twice in different words and look for later posts
    by the same author. Then write "not found after <N> searches", never "there is no source".
 
 Write one row per field to change: entry, grade, verdict, field, replacement, reason, links opened.
 Change nothing yourself.
 
 For the first two batches, give the same batch to a second auditor who does not know about the first.
+If you can, make that one a different model, at least as strong as the first.
 Count how often they agree before you trust one auditor alone. Then use the facts from both.
 
-Then give every claim you cut to a defender: a fresh agent whose only job is to find the source the auditors missed.
-Restore what it can prove, with the link.
+Before anything is cut, give every REMOVE and NOT FOUND to a defender: a fresh agent whose only job is to find
+the source the auditors missed.
+Keep only what it can prove, with the link. Cut the rest.
+
+Apply the fixes as exact swaps of old text for new. Never ask an agent to rewrite the whole page from this list.
 ```
+
+We added NOT FOUND, the different model and the defender's place before the cut after the runs below. They are not tested yet.
 
 **Our run, December 24, 2026.** We gave 37 entries of this directory, in two batches, to two auditors per batch. None of the four could see another's work.
 
@@ -90,7 +98,7 @@ Restore what it can prove, with the link.
 - Each found facts the other missed. One found an outside build of a compiler that failed at the link step. Another found the public page of a model that its partner could not find.
 - Three of the four audits have a cost on record: about 8,000 to 12,000 tokens and 1 to 1.5 minutes per entry.
 
-**What this does not show.** All four auditors were the same model with the same instructions, so they can share a blind spot. High agreement means the instructions are clear. It does not prove the answers are right.
+**What this does not show.** All four auditors were the same model with the same instructions, so they can share a blind spot. In [one small test](https://arxiv.org/abs/2610.01471) with planted errors, two reviews by one model found 64 of 150. One by that model and one by a strong model from another company found 85. The test cannot say if strength or difference did it. High agreement means the instructions are clear. It does not prove the answers are right.
 
 **The blind spot was real, and we published it before we found it.** Auditors often wrote "no source" when they had only failed to find one. Two fresh defenders tested 154 of the claims we had cut:
 
@@ -108,7 +116,7 @@ This is not the error rate of all our cuts. The first defender began with the do
 - In 8, the author had published a result after all.
 - In 16, somebody else had tried it and said what happened. Some of those results go against the loop.
 - In 4, our sentence was wrong in another way.
-- 41 stand. 3 could not be checked yet.
+- 42 stand. 2 could not be checked yet.
 
 **What had been wrong, counted by two blind readers.** Earlier AI hunts wrote the 219 older entries that are still here. After the audit, two fresh agents compared the old and new text of each one. Neither saw the other's work. Each gave one main fault per entry, and they chose the same one for 191 of 219 (87%).
 
@@ -143,7 +151,7 @@ RESEARCHER (one question each)
 4. Copy numbers exactly, with what they are divided by. Say when the source sells something.
 5. List what you searched and what you could not open. An empty result is a result.
 
-CHECKER (a fresh agent that found none of these)
+CHECKER (a fresh agent that found none of these and opens each source itself)
 6. Try to get each find rejected. Is it a copy of something we have? Is it exaggerated? Is it unproven?
 7. Say what the numbers do not show, and who measured them.
 8. Verdict: keep, keep with changes (write the exact wording), merge, ledger only, or reject.
