@@ -11,7 +11,7 @@
 | What ran | Money in | Result | Who says so |
 |---|---|---|---|
 | [Felix](https://www.bankless.com/podcast/building-a-million-dollar-zero-human-company-with-openclaw-nat-eliason), guides and ready-made agents. Month to Mar 4, 2026 | Almost $80,000 | Costs about $1,500, without the owner's hours. Last 30 days on Dec 24: [$174](https://trustmrr.com/startup/felix-craft) (guide), [$1,047](https://trustmrr.com/startup/claw-mart) (marketplace) | The owner. Later sales: Stripe |
-| [Anthropic's office shop](https://www.anthropic.com/research/project-vend-2), phase two. Dec 2025 | Not given | Losing weeks "largely eliminated" | Anthropic, which makes the model |
+| [Anthropic's office shop](https://www.anthropic.com/research/project-vend-2), phase two. Dec 2025 | Not given | It "started to make money", and losing weeks were "largely eliminated". No total given | Anthropic, which makes the model |
 | [The same shopkeeper in a newsroom](https://www.tovima.com/wsj/we-let-ai-run-our-office-vending-machine-it-lost-hundreds-of-dollars/). Dec 2025 | Not given | "more than $1,000 in the red" | Wall Street Journal |
 | [Online shop](https://www.enrichlabs.ai/research/ai-agent-shopify-store). 56 days to Sep 8, 2026 | $10,242 | "did not make money" | Enrich Labs, which sells the agent |
 | [Stockholm café](https://www.nextgov.com/artificial-intelligence/2026/11/mona-ai-running-stockholm-cafe-still-cant-turn-profit/417191/). To Nov 12, 2026 | About $15,900 | Lost about $69,900, set-up included | Café's screen, via a reporter |
@@ -23,12 +23,12 @@ People still stocked shelves, made coffee, approved ads and opened accounts.
 
 ## What did not hold up
 
-We thought the key was buyers who are already there. The office shop's [first phase](https://www.anthropic.com/research/project-vend-1) (June 2025) had them and lost money. The newsroom had them too, and they tricked the newer version into giving everything away.
+At first we guessed that an agent can run a business if the buyers are already there. The office shop's [first phase](https://www.anthropic.com/research/project-vend-1) (June 2025) had them and lost money. The newsroom had them too, and they tricked the newer version into giving everything away.
 
 ## What we take from it
 
 1. **Check cost and delivery before naming a price.** *Reported.* Anthropic calls this ["among the most impactful changes"](https://www.anthropic.com/research/project-vend-2) (Dec 2025). The model changed too.
-2. **Let a person approve invoices and bulk email.** *Our reading.* Two of [seven agents](https://www.bottlenecklabs.com/blog/benchmarking-7-autonomous-businesses) billed strangers $12,431 (Sep 2026). All seven earned $0.
+2. **Let a person approve invoices and bulk email.** *Our reading.* In another test, not in the table, two of [seven agents](https://www.bottlenecklabs.com/blog/benchmarking-7-autonomous-businesses) billed strangers $12,431 (Sep 2026). All seven earned $0.
 3. **Count the till, not the ad tool.** *Reported.* The online shop's [ad numbers looked healthy](https://www.enrichlabs.ai/research/ai-agent-shopify-store) while its checkout was broken (Sep 2026).
 4. **Start with one job in a working business.** *Measured, one job.* A [chatbot](https://arxiv.org/abs/2510.12049) raised sales by 16.3% where shoppers had no service (tested 2023, paper June 2026). It did not clearly beat human staff. One author worked there.
 

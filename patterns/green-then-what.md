@@ -46,7 +46,7 @@ That gap shows up in four ways:
 
 **A result can also be real and not last.** In October 2026 agents cut the T3 Code test suite [from 25,928 tests to 14,847](https://github.com/pingdotgg/t3code/pull/22557). About six weeks later it had 38,122, and [a second purge](https://github.com/pingdotgg/t3code/pull/49319) cut it to 17,231. The purge worked both times. What kept adding the tests was still running. If your loop cleans something up, ask what fills it again.
 
-**It can shrink on the way to users.** In December 2026 Theo reported [86% faster](https://x.com/theo/status/2128344768203927826) after a 12-hour run on a mobile app. [That pull request](https://github.com/pingdotgg/t3code/pull/47395), about 36,000 added lines, was closed without merging. Another model then put the biggest win into about 300 lines: an Android resume went from over 4 seconds to under 1.5, [by Theo's account](https://viewrankai.com/tools/youtube-transcript/DkNUoPbqdQ4), and that was merged. [A later one](https://github.com/pingdotgg/t3code/pull/51419) made cold reopening about 25% faster. We found no test that measures all three in the same way.
+**It can shrink on the way to users.** In December 2026 Theo reported [86% faster](https://x.com/theo/status/2128344768203927826) after a 12-hour run on a mobile app. [That pull request](https://github.com/pingdotgg/t3code/pull/47395), about 36,000 added lines, was closed without merging. Fable then put the biggest win into about 300 lines: an Android resume went from over 4 seconds to under 1.5, [by Theo's account](https://viewrankai.com/tools/youtube-transcript/DkNUoPbqdQ4), and that was merged. [A later one](https://github.com/pingdotgg/t3code/pull/51419) made cold reopening about 25% faster. We found no test that measures all three in the same way.
 
 **A losing score can hide a win.** In a chemistry project, two teams of four agents had 23.5 hours each to push one number down, the energy of a model of an enzyme's iron core. The better team ended short of the published record. But its run was small. Against the old method at more than three times the size, it was already ahead. So the authors kept the agents' method, ran it larger themselves, and beat the record. In their words, "Judging the agents by the energy at the end of their search would have missed the value of the orbitals they found" ([paper, Dec 2026](https://arxiv.org/abs/2612.39749), new and not yet reviewed). Before you throw a run away, compare it with the old way at the same cost.
 
@@ -59,7 +59,7 @@ The same [Google Cloud study](https://cloud.google.com/blog/topics/developers-pr
 - **Tell the agent to check edge cases.** Agents said they had checked 304. They had tested about 37.
 - **Add an AI check of the design.** All 149 requirements it flagged were repaired. The rest failed more often than with no check: 6.8% against 5.1%. No error margin is given.
 - **Add a second approver with the same checklist.** In a simulated contract check, it stopped none of the attacks the first one missed. A less agreeable second one helped. So did another company's model.
-- **Add more workers.** One worker caught none of 12 planted faults. Twenty did no better.
+- **Add more workers.** With damaged instructions, one worker caught none of 12 planted faults. Twenty did no better.
 - **Break the code on purpose and hand back what the tests missed.** This helped on 5 of 6 tasks. Gaps in the tests fell by 14%, on breaks the agent had not seen. The loop is [in the catalogue](../loops/04-verification-and-security.md#google-cloud-hand-back-surviving-mutants).
 
 The code was self-contained Python. The 14% is from 6 tasks, and Google has yet to repeat it on all 18. It means better tests, not better code.
@@ -120,7 +120,7 @@ After it ships:
 4. **10 to 28:** for each, write how it could be wrong and what you would see. Then test the real thing. (Measured as a link only)
 5. **28 to 30:** mark the rest "not checked". Do not merge it. (Ours)
 
-**Why choices:** 94 OpenAI researchers were quizzed on their own agents' work. On those they rated most important, 51% of their answers were right. Guessing gives 33% ([Dec 18, 2026](https://openai.com/index/human-oversight-of-ai-research/); OpenAI sells the agent).
+**Why choices:** 94 OpenAI researchers were quizzed on their own agents' work. On those they rated most important, 51% of their answers were right. Over all the questions they tried, it was 45%. Guessing gives 33% ([Dec 18, 2026](https://openai.com/index/human-oversight-of-ai-research/); OpenAI sells the agent).
 
 **Why your own test:** 36 people got code with hidden bugs. They fixed 26 of 40 when they checked a risk of that task, 2 of 31 otherwise (our sum). Skill and task mattered too: a link, not a cause ([Singapore and MIT, Oct 20, 2026](https://arxiv.org/html/2610.27801v1)).
 

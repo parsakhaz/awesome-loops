@@ -29,7 +29,7 @@ Source: [Holiday 2026 usage promotion](https://support.claude.com/en/articles/19
 
 - **Run bug hunts at xhigh.** Effort is how long the model thinks before it answers, and xhigh is the second-highest setting. It fixed 5 to 7 more bugs than the lower settings for about twice the cost of low.
 - **Save max for one job that matters.** It fixed about 6 more bugs than xhigh, for about 6 times the cost and 9 times the wait.
-- Low, medium and high are nearly tied here, so use low or medium for routine work.
+- Low, medium and high are nearly tied here, so use low or medium for routine work. Do not use low to search a lot of code without testing it first: [Opus 5.5 did much worse at low](../patterns/review-rounds.md#how-it-goes-wrong).
 - 17 of the 105 bugs have never been fixed by any model. More effort does not replace a better check.
 
 ## How Fast Usage Burns: Reported Runs

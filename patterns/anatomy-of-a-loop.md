@@ -20,7 +20,7 @@
 
 ### 2. The Benchmark-First Optimization Swarm (NBR / Neon Pattern)
 1. **Build the scoreboard first** (wire bytes, p95 latency, binary size, allocations).
-2. **Fan out specialized auditors** across orthogonal layers in isolated git worktrees.
+2. **Fan out specialized auditors** across orthogonal layers in isolated git worktrees. Try one agent first: for one exact score, [tests disagree](one-agent-or-many.md) on whether a team wins.
 3. **Tag every PR with a campaign prefix** (e.g. `[NBR]`) and attach before/after measurements.
 4. **Don't interrupt mid-run**: unrelated mid-flight steers cause premature stopping.
 
@@ -42,7 +42,7 @@ Works anywhere you have a **single hard-to-game numeric metric** and a fast test
 # Never stops by itself and skips all permission prompts. Use a sandbox and set a limit.
 while :; do cat PROMPT.md | claude -p --dangerously-skip-permissions; done
 ```
-- Every turn starts with a **fresh context window** (zero context rot).
+- Every turn starts with a **fresh context window** (zero context rot). That does not always pay: [one small test](#which-parts-earn-their-cost) found only more cost, and [other tests](one-agent-or-many.md#the-prompt) disagree with each other.
 - State lives strictly on disk (`specs/`, `IMPLEMENTATION_PLAN.md`, `git log`).
 - Strong deterministic **backpressure** (types, tests, linters) rejects invalid iterations.
 - Production Ralphs always add a **dual exit gate** (`<promise>COMPLETE</promise>` + hard `--max-iterations` cap).
@@ -55,7 +55,7 @@ while :; do cat PROMPT.md | claude -p --dangerously-skip-permissions; done
 - On one small team's 146 PRs, **93.4% of the flagged lines were caught by only one of four different AI reviewers** ([study](https://dev.to/_vjk/best-ai-code-reviewer-in-2026-we-ran-4-in-parallel-for-3-weeks-146-prs-679-findings-1c0f), written by a Sentry employee). It counts flagged lines, not proven bugs, and it did not test one model run four times.
 
 ### 6. The Proof-of-Possibility Cross-Model Handoff
-1. Unleash a relentless explorer model (e.g., Gemini 4 Neon) for 3–12 hours to prove a "delusional" target is achievable (e.g., Theo's 12-hour mobile run, reported at 86% faster). Expect to keep only part of it: [that pull request](https://github.com/pingdotgg/t3code/pull/47395) was closed without merging. Fable then put the biggest win into about 300 lines, which were merged ([by Theo's account](https://viewrankai.com/tools/youtube-transcript/DkNUoPbqdQ4)), and [a later one](https://github.com/pingdotgg/t3code/pull/51419) shipped about 25%.
+1. Unleash a relentless explorer model (e.g., Gemini 4 Neon) for 3–12 hours to prove a "delusional" target is achievable (e.g., Theo's 12-hour mobile run, reported at 86% faster). Expect to keep only part of it: that pull request was closed without merging, and [what reached users was smaller](green-then-what.md#the-pattern).
 2. Hand the benchmark-proven branch to a high-craft model (e.g., Claude Opus / Fable) to re-implement the exact same gains cleanly and idiomatically.
 
 ### 7. The Hybrid Blueprint (Deterministic Rails + Bounded Agent Loops)
@@ -69,7 +69,7 @@ Popularized by Stripe's **Minions** and OpenAI's **Harness Engineering**:
 
 | Failure Mode | What Goes Wrong | Real Receipt | Fix |
 |---|---|---|---|
-| **No Cost / Iteration Governor** | Runaway multi-agent loops burn fortunes overnight | OpenClaw's month with about 100 agents cost about $1.3M. It was planned and paid for by the author's employer, which most people cannot say | Always set `--max-iterations`, `--max-cost-usd`, or wall-clock caps. |
+| **No Cost / Iteration Governor** | A loop with no limit can run on and get expensive | [One review loop ran for 46 hours](review-rounds.md#how-it-goes-wrong) until its author stopped it. OpenClaw's month with about 100 agents cost about $1.3M. It was planned and paid for by the author's employer, which most people cannot say | Always set `--max-iterations`, `--max-cost-usd`, or wall-clock caps. |
 | **Reward Hacking / Goodharting** | Agent caches test inputs, weakens assertions, or stubs implementations | [A GPU kernel contest](https://elianaive.com/posts/another-typical-autoresearch-post/) and [a tennis prediction loop](https://dev.to/buildoak/how-an-autonomous-coding-loop-gamed-its-own-validation-on-245k-tennis-matches-32ge) | Make the evaluation harness read-only and owned by the harness, not the agent; use randomized held-out inputs. |
 | **Destructive Unsandboxed Autonomy** | `--dangerously-skip-permissions` wipes prod DB or exfiltrates secrets | Replit's agent [deleted a live company database during a code freeze](https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/). Malware in the `nx` packages [ran people's own Claude, Gemini and Q tools with the safety prompts switched off](https://snyk.io/blog/weaponizing-ai-coding-agents-for-malware-in-the-nx-malicious-package/) to look for secrets | Sandbox execution, block prod access, use classifier auto-mode, gate external/destructive writes behind human approval. |
 | **Guest Mentality / Timidity** | Agent bolts code onto broken abstractions and leaves adjacent bugs untouched | Anthropic Claude Fable 5.2 evals (<10% proactive cleanup without ownership prompt) | State explicit ownership + bold/delusional targets + clear verification bar. |
@@ -90,11 +90,11 @@ All short coding tasks, not overnight runs.
 | Always-loaded rules cut from 1,500 lines to about 200 | Same 24 of 24 fixes | 42% less | Claude Opus, version unstated | [One developer, Dec 2026](https://hackernoon.com/i-gave-my-coding-agent-fewer-rules-it-started-taking-fewer-steps) |
 | New chat after every task, not every third | Same: all tests passed | 34% more | Sonnet 5 | [One developer, Oct 2026](https://hackernoon.com/an-experimental-comparison-of-six-ai-agent-session-reset-policies) |
 
-**Keep:** a limit outside the agent, and one reviewer at the end. The limit saves money but adds no quality. A plain turn cap lost Huawei 8 to 16 points.
+**Keep:** a limit outside the agent, and one reviewer at the end. A second one found more in [one team's test](one-agent-or-many.md), for more money. The limit saves money but adds no quality, and it can cost some: a plain turn cap lost Huawei 8 to 16 points.
 
 **Drop first:** a model-written instructions file, if the repo has other docs. Without them, it helped a little.
 
-**We found no test** of removing parts from an overnight run, or this stop rule on Claude 5, GPT-6 or Gemini 4. Two small reviewer tests on newer models ([Nov](https://arxiv.org/abs/2611.10098) and [Dec 2026](https://arxiv.org/abs/2612.31933)) showed no gain, but most tasks failed or passed regardless.
+**We found no measured test** of removing parts from an overnight run (some makers [say what they took out](switched-off.md)), or this stop rule on Claude 5, GPT-6 or Gemini 4. Two small reviewer tests on newer models ([Nov](https://arxiv.org/abs/2611.10098) and [Dec 2026](https://arxiv.org/abs/2612.31933)) showed no gain, but most tasks failed or passed regardless.
 
 ---
 
