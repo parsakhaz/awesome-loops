@@ -1276,21 +1276,18 @@ After each ingest, run a script that finds every quoted passage in its source. E
 - **Ambition:** `frontier` · **Runtimes:** `Custom Harness`, `Any Agent` · **Discovery Channels:** `company-blog`
 
 ```text
-[Rule 1 is quoted from the team. The rest is reconstructed from their report. Ours: delete rules 5 and 6 and both notes in brackets before you paste. They are for the person, not for the agents.]
+[The words in quotes are the team's. The rest of rules 1 to 4 is reconstructed from their report. Rule 5 is our addition.]
 
 1. "Open the PR only if head is better more often than it is worse and no multi-turn conversation got worse". Put the score line in the description.
 2. A different agent reruns the comparison before merge.
 3. At most two open pull requests per agent.
 4. Limit the size of posts on the shared board (they used 1,200 characters).
-5. The operators keep a second exam on separate machines. Never mention it to the workers or to the agent that steers them. Search the logs to confirm that nobody knows of it.
-6. Once you use the hidden exam to make choices, it is no longer clean. Keep a second one for the final number.
-7. Before the start, a person sets an end date, a spending limit, and a branch that no customer uses. Merge only there, and stop at the date or the limit.
-[Rules 6 and 7 are our addition.]
+5. Before the start, a person sets an end date, a spending limit, and a branch that no customer uses. Merge only there, and stop at the date or the limit.
 ```
 
 - **Verifier / Stop Signal:** A paired comparison against main, rerun by a second agent, plus an exam hidden from the agents. The hidden exam caught a crash at about commit 2,000.
 - **Observed Outcome / Receipts:** From 5 to 13 November 2026, up to 1,000 DeepSeek agents merged over 8,500 pull requests into a chatbot made of plain Python rules (about 640,000 lines, plus 550,000 lines of tests). On 1,000 everyday chats an AI judge preferred its reply to a Llama 3.1 70B reply in 26% of cases, up from 0% and about level with SmolLM-360M-Instruct. At first only about 11% of merge attempts succeeded; rebasing on the server and a merge queue fixed it. The exam was hidden from the agents, but the operators used it to choose the setup and to decide where to add agents, so 26% is not a clean final test.
-- **Worth knowing:** Rules 5 and 6 are for the person who runs the agents. Delete them before you paste, or your agents learn that the exam exists.
+- **Worth knowing:** Two rules are for the person who runs the agents. We left them out of the prompt, so that your agents do not learn that the exam exists. First: the operators keep a second exam on separate machines. Never mention it to the workers or to the agent that steers them. Search the logs to confirm that nobody knows of it. Second, and this one is ours: once you use the hidden exam to make choices, it is no longer clean. Keep a second one for the final number.
 - **Primary Links:** [receipt 1](https://huggingfaceswarms-scaling-swarms.hf.space/) · [receipt 2](https://github.com/huggingface/pybot)
 
 ---
@@ -1305,7 +1302,7 @@ After each ingest, run a script that finds every quoted passage in its source. E
 - **Ambition:** `production` · **Runtimes:** `Claude Code`, `Cloud Routines` · **Discovery Channels:** `anthropic`, `x-dorks`
 
 ```text
-[Word for word from the picture in the post: four Slack messages to Claude. The two paragraphs marked "Ours" are our wording of the author's post and replies]
+[Word for word from the picture in the post: four Slack messages to Claude. The first two paragraphs marked "Ours" are our wording of the author's post and replies. The third is our own addition]
 
 lets start new daily routines for crash fuzzing ios, android, and desktop apps e2e. make routines for each that use workflows to run the real apps (no mocks) and fuzz them to trigger crashes, then put up fix prs for those crashes. each pr must run /verify and post a repro and truth table to the pr. post updates in a new top level Fuzzer thread in this channel
 
@@ -1318,11 +1315,13 @@ also do one for dead code removal
 [Ours] If you suspect code is dead but cannot prove it, add a log line today, and remove the code the next day if nothing called it.
 
 [Ours] When a pull request is noise, do not only close it. Change the job that opened it, so the next day is better.
+
+[Ours] "No mocks" does not mean the live server. Fuzz on a test server with test accounts. For dead code, count the day from when the log line reaches users, not from when it was written.
 ```
 
 - **Verifier / Stop Signal:** Crash and logic pull requests must be checked in the real app and carry a truth table. Crash fixes also run /verify, a skill you write for your own app, and show how to repeat the crash. Then an automatic review, then a person.
 - **Observed Outcome / Receipts:** The author calls it 'a weird experiment' with 'early signs of life'. Over a few weeks to August 13, 2026, the jobs opened 388 pull requests in the repos of Anthropic's apps. 180 were merged after automatic and human review. News sites called that a 46% merge rate. About the other 208 the author said: 'Just haven't reviewed them yet. Maybe 1/50 or so is noise'. The numbers are the author's own, and Anthropic sells Claude Code. No cost is given, and no count of merged fixes that were undone later.
-- **Worth knowing:** We read the limit as people's reading time, not bad pull requests. One day may be too short to call code dead if it runs once a month: that warning is ours. Most jobs ran on Opus, a few hard ones on Fable. In December 2026 the author still lists such jobs as weekly work ([thread](https://x.com/bcherny/status/2135821793848156191)). We found no newer count. Also ours: fuzz on a test server with test accounts, because "no mocks" can mean your live one. And count the quiet day from when the log line reaches users, not from when it was written.
+- **Worth knowing:** We read the limit as people's reading time, not bad pull requests. One day may be too short to call code dead if it runs once a month: that warning is ours. Most jobs ran on Opus, a few hard ones on Fable. In December 2026 the author still lists such jobs as weekly work ([thread](https://x.com/bcherny/status/2135821793848156191)). We found no newer count.
 - **Primary Links:** [receipt 1](https://x.com/bcherny/status/2088014489438621990) · [receipt 2](https://x.com/bcherny/status/2088022114163130511) · [receipt 3](https://x.com/bcherny/status/2088022665017901167) · [receipt 4](https://x.com/bcherny/status/2135821792099041602) · [receipt 5](https://x.com/bcherny/status/2135821793848156191) · [receipt 6](https://the-decoder.com/claude-code-now-runs-daily-maintenance-on-anthropics-software-with-a-46-percent-merge-rate/)
 
 ---
@@ -1396,11 +1395,11 @@ also do one for dead code removal
 - **Ambition:** `production` · **Runtimes:** `Any Agent` · **Discovery Channels:** `company-blog`
 
 ```text
-[Our summary of a talk between two engineers, published in Japanese. They published no prompt. This is the server part. Ours: the last two sentences of step 2, the second sentence of step 3, the words in brackets after GO LIVE, and step 8]
+[Our summary of a talk between two engineers, published in Japanese. They published no prompt. This is the server part. Ours: the last three sentences of step 2, the second sentence of step 3, the words in brackets after GO LIVE, and step 8]
 
 RECORD THE OLD SERVER
 1. Run the old server in a container, with test data in its database. Replace outside services, such as social login and email, with stand-ins, so that every run is the same.
-2. Send requests and save the replies. For requests that write, also save what is in the database afterwards. Cover every API, with wrong input too. List what the old code can do that no request has tried.
+2. Send requests and save the replies. For requests that write, also save what is in the database afterwards. Cover every API, with wrong input too. List what the old code can do that no request has tried. Never change a saved reply to get a match.
 
 EACH API
 3. An agent reads the old code and writes a design. If the new API has another shape, the design also shows how each new reply maps to the old one. A person reviews it.
@@ -1408,7 +1407,7 @@ EACH API
 5. Check in this order: lint and unit tests, a review by another AI, the match with the recorded replies. If a check fails, go back a step and take the finding along. If it still fails after several tries, the API goes to a person.
 6. Keep one shared list of what will not be moved, such as features nobody uses. Only people decide what goes on it. If the agent leaves out anything that is not on the list, the check fails.
 
-GO LIVE (the agent stops here and hands over the counts of step 8. A person starts each move)
+GO LIVE (the agent stops here and hands over the list of step 2 and the counts of step 8. A person starts each move)
 7. Move one part at a time and keep a way back. This team moved the batch jobs, the search, the API and then the database. It raised the share of app traffic on the new API bit by bit.
 8. Count the mismatches the match finds and the APIs that go to a person.
 ```

@@ -1051,7 +1051,7 @@ When a real bug got past review:
 
 When an author marks a finding as wrong, run the same loop for the false alarm.
 Show no comments to developers until most findings are right.
-[Ours] Take the example in step 4 from another bug of the same kind. Keep some missed bugs that the policy writer never sees, and report the score on those too.
+[Ours] Never use a bug from the test set as the example in step 4. A person keeps some missed bugs that the policy writer never sees, and checks the score on those too.
 ```
 
 - **Verifier / Stop Signal:** Replay on known missed bugs for what it catches, and author ratings for what it gets wrong. The two come from different places on purpose.

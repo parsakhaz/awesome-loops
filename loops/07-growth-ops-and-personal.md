@@ -744,7 +744,7 @@ Full score needs zero violations, both equivalence checks passed, and a win on a
 6. If no article can fix the reason, give the bot an action. For a feature request: attach the ticket to that request and tell the customer it is logged. Never write an article that promises it.
 7. Report confirmed answers and silent customers as two numbers.
 8. Stop when two weeks bring no gain in confirmed answers, or when the biggest reason left is one a bot should not win.
-9. Run the test in step 4 on saved chats, so that no customer sees the new text. A person approves every new action and every message to a customer.
+9. In step 4, use saved chats from that new week, so that no customer sees the new text. Step 5 also covers every new action and the words it sends to customers.
 ```
 
 - **Verifier / Stop Signal:** Run the bot with the new articles on a fresh week of tickets, never on the tickets the articles came from. A person approves every article. Ours: read a sample of chats that closed in silence and count how many were really solved.
@@ -888,9 +888,9 @@ Full score needs zero violations, both equivalence checks passed, and a win on a
 - **Ambition:** `everyday` · **Runtimes:** `Claude Code`, `Any Agent` · **Discovery Channels:** `forums`
 
 ```text
-[Our summary of two posts. The words in quotes are Benjamin Mateev's. Steps 1 to 5 follow Mateev, steps 6 and 7 follow Ken Imoto. Ours: testing before the first real month with a fresh agent that cannot see the answers, and fixing until all is right, the trained person in step 7, and step 8]
+[Our summary of two posts. The words in quotes are Benjamin Mateev's. Steps 1 to 5 follow Mateev, steps 6 and 7 follow Ken Imoto. Ours: testing before the first real month with a fresh agent that cannot see the answers, fixing until all is right without putting an answer in the instructions, the trained person in step 7, and step 8]
 
-1. Build a practice month and write down the right answers. Put traps in it: a payment in foreign currency, a refund that must be skipped, a private card on the same account, two invoices with the same amount, two receipts that do not exist. Run a fresh agent on it that cannot see the answers. Fix the instructions until every answer is right.
+1. Build a practice month and write down the right answers. Put traps in it: a payment in foreign currency, a refund that must be skipped, a private card on the same account, two invoices with the same amount, two receipts that do not exist. Run a fresh agent on it that cannot see the answers. Fix the instructions until every answer is right, but never put an answer from the practice month in them.
 2. Read in. Put every payment of the month in one list. Set refunds, card fees and private spending apart.
 3. Resolve. For each payment, look for the receipt in the inbox folder, the month's folder, the month before and the email. The rule: "If you are not certain a receipt matches a transaction, leave the item open and tell me why. Never attach a receipt you cannot defend."
 4. Assemble. Put the card statement first, then the receipts in the same order.

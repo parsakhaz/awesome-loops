@@ -5605,7 +5605,7 @@ When a real bug got past review:
 
 When an author marks a finding as wrong, run the same loop for the false alarm.
 Show no comments to developers until most findings are right.
-[Ours] Take the example in step 4 from another bug of the same kind. Keep some missed bugs that the policy writer never sees, and report the score on those too.""",
+[Ours] Never use a bug from the test set as the example in step 4. A person keeps some missed bugs that the policy writer never sees, and checks the score on those too.""",
         "verifier": "Replay on known missed bugs for what it catches, and author ratings for what it gets wrong. The two come from different places on purpose.",
         "outcome": "In week one only 4 of 27 findings were valid, so comments stayed hidden until at least 70% were right over two weeks. The test set is 66 real bugs that had passed human review and static analysis. Two reviewers together catch 75.8% of them. For one reviewer, the written policy raised the bounty-weighted score from 44.4% to 64.2%. A model does the grading, and the policy was tuned on the same 66 bugs, so expect less on new ones.",
         "note": "The same loop in office work: OpenAI and Thrive Holdings compare an agent's draft tax return with the one that was filed. First they set aside changes that were not the agent's mistake, such as a preference or a value from last year. Only repeated mistakes become tests. Codex may also change the grader there. We would not allow that ([post](https://openai.com/index/building-self-improving-tax-agents-with-codex/), May 2026; both companies gain from the story).",
@@ -5844,8 +5844,8 @@ Experiment: one run, one benchmark, one verdict. Then write a reflection before 
 If the query times out, halve the date range (30, 14, 7, 3, 1 days) until it takes 1 to 10 seconds.
 Retest the current best at full range now and then. When it completes there, go back to full range.
 Run only on a throwaway cluster with anonymised data of the same shape as production.
-[Ours] Compare the rows of the old and new query every time. Different rows mean the experiment failed.
-[Ours] Set an end time and a spending limit before the start. Then stop, and hand a person the branch, the old and new times, and the reflections.""",
+[Ours] Compare the rows of the old and new query on the same dates every time. Different rows mean the experiment failed.
+[Ours] Before the start, a person sets an end time and a spending limit. When either one is reached, stop and hand a person the branch, the old and new times, and the reflections.""",
         "verifier": "A benchmark and the query plan on a separate cluster, then five runs each of old and new on the same production data.",
         "outcome": "On one real 7-day query, five runs each, the trimmed mean fell from 4,694 to 2,954 ms (37% less). The gain is smaller on long date ranges. People picked the slow queries by hand, and the post gives no cost and no count of experiments (June 2026).",
         "receipts": ["https://posthog.com/blog/autoresearch-query-bug"],
@@ -6091,19 +6091,16 @@ Full score needs zero violations, both equivalence checks passed, and a win on a
         "channels": ["company-blog"],
         "author": "Carlos Miguel Patiño, Lewis Tunstall, Ben Burtenshaw and Leandro von Werra (Hugging Face)",
         "source_url": "https://huggingfaceswarms-scaling-swarms.hf.space/",
-        "prompt": """[Rule 1 is quoted from the team. The rest is reconstructed from their report. Ours: delete rules 5 and 6 and both notes in brackets before you paste. They are for the person, not for the agents.]
+        "prompt": """[The words in quotes are the team's. The rest of rules 1 to 4 is reconstructed from their report. Rule 5 is our addition.]
 
 1. "Open the PR only if head is better more often than it is worse and no multi-turn conversation got worse". Put the score line in the description.
 2. A different agent reruns the comparison before merge.
 3. At most two open pull requests per agent.
 4. Limit the size of posts on the shared board (they used 1,200 characters).
-5. The operators keep a second exam on separate machines. Never mention it to the workers or to the agent that steers them. Search the logs to confirm that nobody knows of it.
-6. Once you use the hidden exam to make choices, it is no longer clean. Keep a second one for the final number.
-7. Before the start, a person sets an end date, a spending limit, and a branch that no customer uses. Merge only there, and stop at the date or the limit.
-[Rules 6 and 7 are our addition.]""",
+5. Before the start, a person sets an end date, a spending limit, and a branch that no customer uses. Merge only there, and stop at the date or the limit.""",
         "verifier": "A paired comparison against main, rerun by a second agent, plus an exam hidden from the agents. The hidden exam caught a crash at about commit 2,000.",
         "outcome": "From 5 to 13 November 2026, up to 1,000 DeepSeek agents merged over 8,500 pull requests into a chatbot made of plain Python rules (about 640,000 lines, plus 550,000 lines of tests). On 1,000 everyday chats an AI judge preferred its reply to a Llama 3.1 70B reply in 26% of cases, up from 0% and about level with SmolLM-360M-Instruct. At first only about 11% of merge attempts succeeded; rebasing on the server and a merge queue fixed it. The exam was hidden from the agents, but the operators used it to choose the setup and to decide where to add agents, so 26% is not a clean final test.",
-        "note": "Rules 5 and 6 are for the person who runs the agents. Delete them before you paste, or your agents learn that the exam exists.",
+        "note": "Two rules are for the person who runs the agents. We left them out of the prompt, so that your agents do not learn that the exam exists. First: the operators keep a second exam on separate machines. Never mention it to the workers or to the agent that steers them. Search the logs to confirm that nobody knows of it. Second, and this one is ours: once you use the hidden exam to make choices, it is no longer clean. Keep a second one for the final number.",
         "receipts": ["https://huggingfaceswarms-scaling-swarms.hf.space/", "https://github.com/huggingface/pybot"],
         "tags": ["swarm", "merge-rule", "hidden-exam", "merge-queue", "huggingface"]
     },
@@ -6262,7 +6259,7 @@ Full score needs zero violations, both equivalence checks passed, and a win on a
 6. If no article can fix the reason, give the bot an action. For a feature request: attach the ticket to that request and tell the customer it is logged. Never write an article that promises it.
 7. Report confirmed answers and silent customers as two numbers.
 8. Stop when two weeks bring no gain in confirmed answers, or when the biggest reason left is one a bot should not win.
-9. Run the test in step 4 on saved chats, so that no customer sees the new text. A person approves every new action and every message to a customer.""",
+9. In step 4, use saved chats from that new week, so that no customer sees the new text. Step 5 also covers every new action and the words it sends to customers.""",
         "verifier": "Run the bot with the new articles on a fresh week of tickets, never on the tickets the articles came from. A person approves every article. Ours: read a sample of chats that closed in silence and count how many were really solved.",
         "outcome": "Ambrook, a bookkeeping company with a four-person support team, says its bot (Fin, made by Intercom) went from solving about 20% of questions to 50% (June 2026). Part of that came from first removing contradictions between help articles. It gives no ticket counts. Pylon, which sells a support bot, counted the reasons on its own queue for seven weeks in early 2026: tickets handed over for missing knowledge fell from about 100 a week to 26 in the best week, and the bot's rate settled at 40.9%. Most of Pylon's 'resolved' tickets are customers who stopped replying, and Intercom also counts a customer who simply leaves. Pylon's later pages give a different starting point. Neither team publishes customer satisfaction.",
         "note": "Do not trust the word \"fixed\" in a tracker. In a 43-day pilot at Amazon, all 92 gaps in the docs were marked as fixed, but only 7 had a commit that named the gap. When 35 old questions were answered again, 29 answers still reported a gap. Close a gap only when a commit names it ([paper](https://arxiv.org/abs/2611.23142), December 2026).",
@@ -6408,7 +6405,7 @@ Set-up:
 5. Run the agents in a sandbox where only their own copy is writable.
 6. Start fresh agents from the best version at about 40% and 70% of the night.
 7. In the morning a person who knows the field reads the kept changes. Their answer is the spec for the next night.
-8. A person does or checks steps 1 to 5 before the night, and sets an end time and a spending limit. The agents get only the first block.""",
+8. A person does or checks steps 1 to 5 before the night, and sets an end time and a spending limit that shut the agents down from outside. The agents get only the first block, and it has no stop.""",
         "verifier": "Proofs identical byte for byte, the old verifier accepts them, checking at most 10% slower, core files frozen, and an expert who reads the kept changes.",
         "outcome": "The first night was many times faster and passed every check. The project's CTO said some changes broke the proofs' safety, so all of it was thrown away. Those rules became checks. The next run took 6 hours: 151 attempts, 31 kept, 102 seconds down to 6.3. The author says 12 to 15 shipped. We found no timing from Octra and no outside audit.",
         "note": "Identical output is not always enough. Tests use honest inputs, and an attacker picks others. `big2-identical-output-speed-audit` relies on identical output, which works when nobody is trying to cheat.",
@@ -6450,7 +6447,7 @@ Set-up:
         "channels": ["anthropic", "x-dorks"],
         "author": "Boris Cherny (Anthropic)",
         "source_url": "https://x.com/bcherny/status/2088014489438621990",
-        "prompt": """[Word for word from the picture in the post: four Slack messages to Claude. The two paragraphs marked "Ours" are our wording of the author's post and replies]
+        "prompt": """[Word for word from the picture in the post: four Slack messages to Claude. The first two paragraphs marked "Ours" are our wording of the author's post and replies. The third is our own addition]
 
 lets start new daily routines for crash fuzzing ios, android, and desktop apps e2e. make routines for each that use workflows to run the real apps (no mocks) and fuzz them to trigger crashes, then put up fix prs for those crashes. each pr must run /verify and post a repro and truth table to the pr. post updates in a new top level Fuzzer thread in this channel
 
@@ -6462,10 +6459,12 @@ also do one for dead code removal
 
 [Ours] If you suspect code is dead but cannot prove it, add a log line today, and remove the code the next day if nothing called it.
 
-[Ours] When a pull request is noise, do not only close it. Change the job that opened it, so the next day is better.""",
+[Ours] When a pull request is noise, do not only close it. Change the job that opened it, so the next day is better.
+
+[Ours] "No mocks" does not mean the live server. Fuzz on a test server with test accounts. For dead code, count the day from when the log line reaches users, not from when it was written.""",
         "verifier": "Crash and logic pull requests must be checked in the real app and carry a truth table. Crash fixes also run /verify, a skill you write for your own app, and show how to repeat the crash. Then an automatic review, then a person.",
         "outcome": "The author calls it 'a weird experiment' with 'early signs of life'. Over a few weeks to August 13, 2026, the jobs opened 388 pull requests in the repos of Anthropic's apps. 180 were merged after automatic and human review. News sites called that a 46% merge rate. About the other 208 the author said: 'Just haven't reviewed them yet. Maybe 1/50 or so is noise'. The numbers are the author's own, and Anthropic sells Claude Code. No cost is given, and no count of merged fixes that were undone later.",
-        "note": "We read the limit as people's reading time, not bad pull requests. One day may be too short to call code dead if it runs once a month: that warning is ours. Most jobs ran on Opus, a few hard ones on Fable. In December 2026 the author still lists such jobs as weekly work ([thread](https://x.com/bcherny/status/2135821793848156191)). We found no newer count. Also ours: fuzz on a test server with test accounts, because \"no mocks\" can mean your live one. And count the quiet day from when the log line reaches users, not from when it was written.",
+        "note": "We read the limit as people's reading time, not bad pull requests. One day may be too short to call code dead if it runs once a month: that warning is ours. Most jobs ran on Opus, a few hard ones on Fable. In December 2026 the author still lists such jobs as weekly work ([thread](https://x.com/bcherny/status/2135821793848156191)). We found no newer count.",
         "receipts": ["https://x.com/bcherny/status/2088014489438621990", "https://x.com/bcherny/status/2088022114163130511", "https://x.com/bcherny/status/2088022665017901167", "https://x.com/bcherny/status/2135821792099041602", "https://x.com/bcherny/status/2135821793848156191", "https://the-decoder.com/claude-code-now-runs-daily-maintenance-on-anthropics-software-with-a-46-percent-merge-rate/"],
         "tags": ["maintenance", "routines", "crash-fuzzing", "dead-code", "flaky-tests", "slack"]
     },
@@ -6781,9 +6780,9 @@ Stop when every candidate is fixed, refuted or on the NOT PROVEN list.""",
         "channels": ["forums"],
         "author": "Benjamin Mateev (the four stages and the test month); Ken Imoto (one real month, counted)",
         "source_url": "https://buttondown.com/benmateev/archive/a-month-of-invoices-in-one-command/",
-        "prompt": """[Our summary of two posts. The words in quotes are Benjamin Mateev's. Steps 1 to 5 follow Mateev, steps 6 and 7 follow Ken Imoto. Ours: testing before the first real month with a fresh agent that cannot see the answers, and fixing until all is right, the trained person in step 7, and step 8]
+        "prompt": """[Our summary of two posts. The words in quotes are Benjamin Mateev's. Steps 1 to 5 follow Mateev, steps 6 and 7 follow Ken Imoto. Ours: testing before the first real month with a fresh agent that cannot see the answers, fixing until all is right without putting an answer in the instructions, the trained person in step 7, and step 8]
 
-1. Build a practice month and write down the right answers. Put traps in it: a payment in foreign currency, a refund that must be skipped, a private card on the same account, two invoices with the same amount, two receipts that do not exist. Run a fresh agent on it that cannot see the answers. Fix the instructions until every answer is right.
+1. Build a practice month and write down the right answers. Put traps in it: a payment in foreign currency, a refund that must be skipped, a private card on the same account, two invoices with the same amount, two receipts that do not exist. Run a fresh agent on it that cannot see the answers. Fix the instructions until every answer is right, but never put an answer from the practice month in them.
 2. Read in. Put every payment of the month in one list. Set refunds, card fees and private spending apart.
 3. Resolve. For each payment, look for the receipt in the inbox folder, the month's folder, the month before and the email. The rule: "If you are not certain a receipt matches a transaction, leave the item open and tell me why. Never attach a receipt you cannot defend."
 4. Assemble. Put the card statement first, then the receipts in the same order.
@@ -6904,11 +6903,11 @@ STOP AND SHIP
         "channels": ["company-blog"],
         "author": "Yutaka Uchiyama and tsuchiya (CyberAgent Developers Blog)",
         "source_url": "https://developers.cyberagent.co.jp/blog/archives/68521/",
-        "prompt": """[Our summary of a talk between two engineers, published in Japanese. They published no prompt. This is the server part. Ours: the last two sentences of step 2, the second sentence of step 3, the words in brackets after GO LIVE, and step 8]
+        "prompt": """[Our summary of a talk between two engineers, published in Japanese. They published no prompt. This is the server part. Ours: the last three sentences of step 2, the second sentence of step 3, the words in brackets after GO LIVE, and step 8]
 
 RECORD THE OLD SERVER
 1. Run the old server in a container, with test data in its database. Replace outside services, such as social login and email, with stand-ins, so that every run is the same.
-2. Send requests and save the replies. For requests that write, also save what is in the database afterwards. Cover every API, with wrong input too. List what the old code can do that no request has tried.
+2. Send requests and save the replies. For requests that write, also save what is in the database afterwards. Cover every API, with wrong input too. List what the old code can do that no request has tried. Never change a saved reply to get a match.
 
 EACH API
 3. An agent reads the old code and writes a design. If the new API has another shape, the design also shows how each new reply maps to the old one. A person reviews it.
@@ -6916,7 +6915,7 @@ EACH API
 5. Check in this order: lint and unit tests, a review by another AI, the match with the recorded replies. If a check fails, go back a step and take the finding along. If it still fails after several tries, the API goes to a person.
 6. Keep one shared list of what will not be moved, such as features nobody uses. Only people decide what goes on it. If the agent leaves out anything that is not on the list, the check fails.
 
-GO LIVE (the agent stops here and hands over the counts of step 8. A person starts each move)
+GO LIVE (the agent stops here and hands over the list of step 2 and the counts of step 8. A person starts each move)
 7. Move one part at a time and keep a way back. This team moved the batch jobs, the search, the API and then the database. It raised the share of app traffic on the new API bit by bit.
 8. Count the mismatches the match finds and the APIs that go to a person.""",
         "verifier": "The recorded replies and database contents of the old server, after lint, unit tests and a review by another AI. Leaving something out fails unless people put it on the list. People review every design.",

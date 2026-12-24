@@ -917,8 +917,8 @@ Experiment: one run, one benchmark, one verdict. Then write a reflection before 
 If the query times out, halve the date range (30, 14, 7, 3, 1 days) until it takes 1 to 10 seconds.
 Retest the current best at full range now and then. When it completes there, go back to full range.
 Run only on a throwaway cluster with anonymised data of the same shape as production.
-[Ours] Compare the rows of the old and new query every time. Different rows mean the experiment failed.
-[Ours] Set an end time and a spending limit before the start. Then stop, and hand a person the branch, the old and new times, and the reflections.
+[Ours] Compare the rows of the old and new query on the same dates every time. Different rows mean the experiment failed.
+[Ours] Before the start, a person sets an end time and a spending limit. When either one is reached, stop and hand a person the branch, the old and new times, and the reflections.
 ```
 
 - **Verifier / Stop Signal:** A benchmark and the query plan on a separate cluster, then five runs each of old and new on the same production data.
@@ -958,7 +958,7 @@ Set-up:
 5. Run the agents in a sandbox where only their own copy is writable.
 6. Start fresh agents from the best version at about 40% and 70% of the night.
 7. In the morning a person who knows the field reads the kept changes. Their answer is the spec for the next night.
-8. A person does or checks steps 1 to 5 before the night, and sets an end time and a spending limit. The agents get only the first block.
+8. A person does or checks steps 1 to 5 before the night, and sets an end time and a spending limit that shut the agents down from outside. The agents get only the first block, and it has no stop.
 ```
 
 - **Verifier / Stop Signal:** Proofs identical byte for byte, the old verifier accepts them, checking at most 10% slower, core files frozen, and an expert who reads the kept changes.
