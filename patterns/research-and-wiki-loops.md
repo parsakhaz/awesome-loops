@@ -88,7 +88,7 @@ Keep only what it can prove, with the link. Cut the rest.
 Apply the fixes as exact swaps of old text for new. Never ask an agent to rewrite the whole page from this list.
 ```
 
-We added NOT FOUND, the different model and the defender's place before the cut after the runs below. They are not tested yet.
+We added NOT FOUND, the different model and the defender's place before the cut after the first runs below. A [small trial](#test-the-checker-first) has since tried all of it but the different model.
 
 **Our run, December 24, 2026.** We gave 37 entries of this directory, in two batches, to two auditors per batch. None of the four could see another's work.
 
@@ -136,6 +136,28 @@ This is not the error rate of all our cuts. The first defender began with the do
 - **A detail that no source had:** 15 entries (7%).
 
 So invention was the rare fault. Making things sound bigger was the common one. The readers judged from the old text, the new text and the auditor's reasons, not from the sources. They were one model with one set of instructions, so the count shares the audit's blind spots.
+
+### Test the checker first
+
+Put known errors in a copy of your text and count how many the checker finds. In [30 science papers with 357 planted errors](https://arxiv.org/abs/2611.17052) (November 12, 2026), wrong citations were missed most. In astrophysics, ten AI reviewers found on average 9% of the subtle ones and 24% of the blatant ones. In [10 psychology papers with 100 planted errors](https://arxiv.org/abs/2611.12820) (November 9, 2026), all systems together missed 7. All 7 were deletions: needed text had been taken out. So plant both kinds, and check a clean copy for false alarms. AI judged most results in both. Neither shows that finding planted errors means finding real ones.
+
+**Our trial, December 24, 2026.** We wrote 50 short claims with links, in two sets, and meant 28 to have a fault. Each set had two fresh readers. All four were Claude Opus 5.6 with the prompt above and at most 25 page reads. None saw another's work or was told of the faults.
+
+| By our key | Claims | First reader | Second reader |
+|---|---|---|---|
+| A wrong or invented fact or cause, or a lost limit | 13 | caught 13 | caught 13 |
+| A real finding made bigger | 11 | caught 10, one for another reason | caught 10 |
+| True, but the wrong link | 4 | 3 new links, 1 wrong REMOVE | the same |
+| True, with the right link | 22 | changed 0 | changed 1 |
+
+- **The second reader caught no fault that the first had missed.** The pairs agreed on 49 of 50 verdicts. This easy set left little to catch. In our real run, each found facts the other missed.
+- **The wrong REMOVE came from an old page.** A developer runs one agent in a February essay, and dozens in a [December interview](https://www.developing.dev/p/e079-mitchell-hashimoto). Both readers searched and missed it.
+- **A defender put that right.** One fresh agent got two of the cut claims. It found the interview, and it left an invented number cut.
+- **One fault is disputed:** "the shop made a profit". Both readers passed it but preferred softer words. Anthropic writes ["started to make money"](https://www.anthropic.com/research/project-vend-2) and gives no total. Counted as true, the score is 10 of 10.
+- **One new link was weak:** unopened by one reader, a news report from the other.
+- **Cost:** 88,000 to 207,000 tokens and 4 to 6 minutes per reader.
+
+**What this does not show.** One model wrote the faults and looked for them, and we kept the score. Long pages are harder. Each reader ran once. We did not score the new wording, or try another prompt or model.
 
 ## Loop 2: The research swarm with a hostile checker
 
