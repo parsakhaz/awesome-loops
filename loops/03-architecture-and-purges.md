@@ -552,14 +552,14 @@ THE TEST
 1. Ask the live experiment system what value each stale flag settled on. Never guess it from the code.
 2. A person confirms that value.
 3. One agent per flag, in its own worktree, with a one-hour limit. Remove the flag and the dead branch.
-4. Run build, tests, coverage of changed lines and static checks. A test fixer may edit test files only.
+4. Run build, tests, coverage of changed lines and static checks.
 5. A person reviews every pull request.
 
-[Uber's addition, no numbers published: separate reviewers with one question each (nothing added? same behaviour? no drift?), and any "no" drops the change.]
+[Uber's additions: a test fixer may edit test files only. Then separate reviewers with one question each (nothing added? same behaviour? no drift?), and any "no" drops the change. Uber gives totals for its whole tool, but no numbers for these reviewers.]
 ```
 
 - **Verifier / Stop Signal:** The live value of the flag, one human confirmation, CI, and a person on every pull request.
-- **Observed Outcome / Receipts:** On 50 stale flags, 31 pull requests were accepted first time, 14 after a small fix, and 5 needed an engineer. $4.79 and 13.8 minutes on average. No bug was seen, but no follow-up period is given. 1,659 more flags were waiting. Without separate worktrees, agents corrupted each other's changes.
+- **Observed Outcome / Receipts:** On 50 stale flags, 31 pull requests were accepted first time, 14 after a small fix, and 5 needed an engineer. Of the 26 complex flags, 11 were accepted first time. $4.79 and 13.8 minutes on average. No bug was seen, but no follow-up period is given. 1,659 more flags were waiting. Without separate worktrees, agents corrupted each other's changes. One company, Kotlin code only.
 - **Primary Links:** [receipt 1](https://arxiv.org/html/2610.31351v1) · [receipt 2](https://www.uber.com/us/en/blog/ai-code-cleanup/)
 
 ---

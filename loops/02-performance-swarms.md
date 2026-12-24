@@ -39,7 +39,7 @@
 - [Measure First, Fix the Biggest Cause, Keep Only Clear Wins: Python-Markdown from About 4 Seconds to 0.03](#anthropic-python-markdown-measure-first-speedup): Four plain sentences that found the same hidden slowdown in five runs out of five, each in 4 to 11 minutes at medium effort.
 - [Three Failed Ports of Postgres, Then Wire the Risky Joins First](#malisper-pgrust-wire-the-joins-first): Port one piece at a time, audit each piece against the original, and connect the pieces as you go. The third try left the joins for last, and about ten thousand of them did not fit.
 - [Know How Far You Are From the Floor: An LP Solver Rebuilt Overnight and Tested on Problems Picked by Hash](#convexfeld-know-your-floor-lp-solver): Prove the least time the job could take, so every gap has a name. Freeze the code, draw new test problems by the hash of their names, and print the score again without your best case.
-- [Overnight Query Hunt: Campaigns, Lanes and a Written Reflection After Every Experiment](#posthog-campaign-lanes-query-autoresearch): Give the loop one slow query, one branch and named lanes. Overnight it found a time zone wrapper that had slowed queries with a time filter for almost three years.
+- [Overnight Query Hunt: Campaigns, Lanes and a Reflection After Every Experiment](#posthog-campaign-lanes-query-autoresearch): Give the loop one slow query, one branch and named lanes. Overnight it found a time zone wrapper that had slowed queries with a time filter for almost three years.
 - [The Night That Went in the Bin: Turn the Expert's Objections Into Checks](#octra-expert-rules-become-guards): Run the swarm, show the result to someone who knows the field, turn every objection into a check, and run again.
 - [Practise on Old Contests, Then Nobody Types: a Solo Win at ISUCON2026](#kawasaki-isucon-practice-on-old-contests): Rebuild old contests and let the agent play them again and again. Those runs showed that an almost plain agent beat the carefully built one. With a few additions it then won the real 8-hour contest.
 
@@ -904,7 +904,7 @@ THE HONEST TEST
 ---
 
 <a id="posthog-campaign-lanes-query-autoresearch"></a>
-## Overnight Query Hunt: Campaigns, Lanes and a Written Reflection After Every Experiment
+## Overnight Query Hunt: Campaigns, Lanes and a Reflection After Every Experiment
 
 *Give the loop one slow query, one branch and named lanes. Overnight it found a time zone wrapper that had slowed queries with a time filter for almost three years.*
 
@@ -918,7 +918,7 @@ THE HONEST TEST
 Campaign: one slow query, one git branch.
 Lanes: one per suspected bottleneck (predicate order, JSON parsing, time zones, key use). Pause a lane with no signal. Split a lane that holds two ideas. Merge lanes whose wins combine.
 Hypothesis: concrete and testable, inside one lane.
-Experiment: one run, one benchmark, one verdict. Then write a reflection before the next one.
+Experiment: one run, one benchmark, one verdict. Then do an explicit reflection before the next one.
 If the query times out, halve the date range (30, 14, 7, 3, 1 days) until it takes 1 to 10 seconds.
 Retest the current best at full range now and then. When it completes there, go back to full range.
 Run only on a throwaway cluster with anonymised data of the same shape as production.
@@ -927,7 +927,7 @@ Run only on a throwaway cluster with anonymised data of the same shape as produc
 ```
 
 - **Verifier / Stop Signal:** A benchmark and the query plan on a separate cluster, then five runs each of old and new on the same production data.
-- **Observed Outcome / Receipts:** On one real 7-day query, five runs each, the trimmed mean fell from 4,694 to 2,954 ms (37% less). The gain is smaller on long date ranges. People picked the slow queries by hand, and the post gives no cost and no count of experiments (June 2026).
+- **Observed Outcome / Receipts:** On one real 7-day query, five runs each, the trimmed mean fell from 4,694 to 2,954 ms (37% less). The best run fell from 2,824 to 2,192 ms (22% less). The gain is smaller on long date ranges. People picked the slow queries by hand, and the post gives no cost and no count of experiments (June 2026).
 - **Primary Links:** [receipt 1](https://posthog.com/blog/autoresearch-query-bug)
 
 ---

@@ -5631,9 +5631,9 @@ When a real bug got past review:
 When an author marks a finding as wrong, run the same loop for the false alarm.
 Show no comments to developers until most findings are right.
 [Ours] Never use a bug from the test set as the example in step 4. A person keeps some missed bugs that the policy writer never sees, and checks the score on those too.""",
-        "verifier": "Replay on known missed bugs for what it catches, and author ratings for what it gets wrong. The two come from different places on purpose.",
-        "outcome": "In week one only 4 of 27 findings were valid, so comments stayed hidden until at least 70% were right over two weeks. The test set is 66 real bugs that had passed human review and static analysis. Two reviewers together catch 75.8% of them. For one reviewer, the written policy raised the bounty-weighted score from 44.4% to 64.2%. A model does the grading, and the policy was tuned on the same 66 bugs, so expect less on new ones.",
-        "note": "The same loop in office work: OpenAI and Thrive Holdings compare an agent's draft tax return with the one that was filed. First they set aside changes that were not the agent's mistake, such as a preference or a value from last year. Only repeated mistakes become tests. Codex may also change the grader there. We would not allow that ([post](https://openai.com/index/building-self-improving-tax-agents-with-codex/), May 2026; both companies gain from the story).",
+        "verifier": "Replay on known missed bugs for what it catches, and author ratings for what it gets wrong. The two come from different places, because a test set of only real bugs cannot show false alarms. An author's rating is not final: security decides disputed cases that are still in the code.",
+        "outcome": "In week one only 4 of 27 findings were valid, so comments stayed hidden until at least 70% were right over two weeks. The test set is 66 real bugs that had passed human review and static analysis. Two reviewers (Claude Code and Codex) together catch 75.8% of them. For one reviewer, the written policy raised the bounty-weighted score from 44.4% to 64.2%. A model does the grading. After a miss, the policy is changed until the reviewer catches that same bug, and Figma keeps no holdout set, so we expect less on new ones (July 2026).",
+        "note": "The same loop in office work: OpenAI and Thrive Holdings compare an agent's draft tax return with the one that was filed. First they set aside changes that were not the agent's mistake, such as a preference or a value from last year. Only repeated mistakes become tests. Codex may also change the grader there, in a pull request that goes to engineers for review. We would not allow that ([post](https://openai.com/index/building-self-improving-tax-agents-with-codex/), May 2026; both companies gain from the story).",
         "receipts": ["https://www.figma.com/blog/how-figma-stays-ahead-of-vulnerabilities-with-agents/"],
         "tags": ["code-review", "security", "evals", "missed-bugs", "shadow-mode"]
     },
@@ -5779,12 +5779,12 @@ Stop when no row is open. Then run a second, independent check of the closed row
 1. Ask the live experiment system what value each stale flag settled on. Never guess it from the code.
 2. A person confirms that value.
 3. One agent per flag, in its own worktree, with a one-hour limit. Remove the flag and the dead branch.
-4. Run build, tests, coverage of changed lines and static checks. A test fixer may edit test files only.
+4. Run build, tests, coverage of changed lines and static checks.
 5. A person reviews every pull request.
 
-[Uber's addition, no numbers published: separate reviewers with one question each (nothing added? same behaviour? no drift?), and any "no" drops the change.]""",
+[Uber's additions: a test fixer may edit test files only. Then separate reviewers with one question each (nothing added? same behaviour? no drift?), and any "no" drops the change. Uber gives totals for its whole tool, but no numbers for these reviewers.]""",
         "verifier": "The live value of the flag, one human confirmation, CI, and a person on every pull request.",
-        "outcome": "On 50 stale flags, 31 pull requests were accepted first time, 14 after a small fix, and 5 needed an engineer. $4.79 and 13.8 minutes on average. No bug was seen, but no follow-up period is given. 1,659 more flags were waiting. Without separate worktrees, agents corrupted each other's changes.",
+        "outcome": "On 50 stale flags, 31 pull requests were accepted first time, 14 after a small fix, and 5 needed an engineer. Of the 26 complex flags, 11 were accepted first time. $4.79 and 13.8 minutes on average. No bug was seen, but no follow-up period is given. 1,659 more flags were waiting. Without separate worktrees, agents corrupted each other's changes. One company, Kotlin code only.",
         "receipts": ["https://arxiv.org/html/2610.31351v1", "https://www.uber.com/us/en/blog/ai-code-cleanup/"],
         "tags": ["feature-flags", "dead-code", "cleanup", "worktrees", "source-of-truth"]
     },
@@ -5851,7 +5851,7 @@ THE HONEST TEST
     },
     {
         "id": "posthog-campaign-lanes-query-autoresearch",
-        "title": "Overnight Query Hunt: Campaigns, Lanes and a Written Reflection After Every Experiment",
+        "title": "Overnight Query Hunt: Campaigns, Lanes and a Reflection After Every Experiment",
         "tagline": "Give the loop one slow query, one branch and named lanes. Overnight it found a time zone wrapper that had slowed queries with a time filter for almost three years.",
         "category": "02-performance-swarms",
         "ambition": "production",
@@ -5865,14 +5865,14 @@ THE HONEST TEST
 Campaign: one slow query, one git branch.
 Lanes: one per suspected bottleneck (predicate order, JSON parsing, time zones, key use). Pause a lane with no signal. Split a lane that holds two ideas. Merge lanes whose wins combine.
 Hypothesis: concrete and testable, inside one lane.
-Experiment: one run, one benchmark, one verdict. Then write a reflection before the next one.
+Experiment: one run, one benchmark, one verdict. Then do an explicit reflection before the next one.
 If the query times out, halve the date range (30, 14, 7, 3, 1 days) until it takes 1 to 10 seconds.
 Retest the current best at full range now and then. When it completes there, go back to full range.
 Run only on a throwaway cluster with anonymised data of the same shape as production.
 [Ours] Compare the rows of the old and new query on the same dates every time. Different rows mean the experiment failed.
 [Ours] Before the start, a person sets an end time and a spending limit. When either one is reached, stop and hand a person the branch, the old and new times, and the reflections.""",
         "verifier": "A benchmark and the query plan on a separate cluster, then five runs each of old and new on the same production data.",
-        "outcome": "On one real 7-day query, five runs each, the trimmed mean fell from 4,694 to 2,954 ms (37% less). The gain is smaller on long date ranges. People picked the slow queries by hand, and the post gives no cost and no count of experiments (June 2026).",
+        "outcome": "On one real 7-day query, five runs each, the trimmed mean fell from 4,694 to 2,954 ms (37% less). The best run fell from 2,824 to 2,192 ms (22% less). The gain is smaller on long date ranges. People picked the slow queries by hand, and the post gives no cost and no count of experiments (June 2026).",
         "receipts": ["https://posthog.com/blog/autoresearch-query-bug"],
         "tags": ["database", "query-optimization", "overnight", "lanes", "autoresearch"]
     },
