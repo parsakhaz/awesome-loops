@@ -1,0 +1,93 @@
+# One Agent or Many?
+
+> Start with one. On bug fixes, teams did no better and used more tokens. On bigger builds they often gained a few points, mostly for 2 to 7 times the money. On five very big jobs, 16 agents beat one on the same agent hours, in the maker's own test. Fair tests with equal money are few, and they disagree.
+
+[← Back to README](../README.md) · [Loops Their Makers Switched Off](switched-off.md) · [Green, Then What?](green-then-what.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+
+---
+
+About 35 loops in this directory sell a swarm or a number of agents. One of them, [SmolSwarm](../loops/05-autoresearch-and-science.md#huggingface-smolswarm-self-distilled-team-loop), was tested against a single agent. So on December 24, 2026 we looked for tests that ran both.
+
+**The question to ask of every such claim is who paid more.** Each number below carries a mark: **[same]** both sides had the same budget (we say which kind), **[more]** the team spent more, **[?]** not stated.
+
+| Kind of work | One or many | How many | Evidence |
+|---|---|---|---|
+| Fix one bug, small change | One | 1 | 100 bug fixes, three tools. With helpers 59, 59 and 71 fixed. Alone 83, 77 and 71 **[more]** ([Nanjing and others, Oct 2026](https://arxiv.org/abs/2610.10263)) |
+| Build a Python library | One | 1 | Team: 2.9 points more for 3.8 times the cost, and no lead at equal cost **[more]** ([Illinois, Nov 2026](https://arxiv.org/abs/2611.33893)) |
+| Rebuild a program you can only probe | Many, to plan. One writes | Up to 5 strong or 16 cheap | 57.7% alone, 63.6% with strong planners ($249), 61.8% with 16 cheap ones ($155) **[more]** ([Cohere, Oct 2026](https://cohere.com/blog/lessons-from-scaling-teams-of-frontier-coding-agents)) |
+| Separate parts, own folders, tests at the join | Many can win | 4 | On a 2025 model: 53.1 to 59.1 with 4 helpers, for 4 times the cost and over twice the time. 8 did worse **[more]** ([CAID, Mar 2026](https://arxiv.org/abs/2603.21489); their own method) |
+| A very big build with a real test | Many | 16 | Average of five jobs: 16 agents for 6 hours scored higher for the money than one for 96 hours, except early on **[same agent hours]** ([Microsoft, Dec 2026](https://arxiv.org/abs/2612.26966); their own tool) |
+| Two features that must fit together | One | 1 | 2025 models, features built to collide: two agents passed 25%, about half of what one agent did **[?]** ([CooperBench, Jan 2026](https://arxiv.org/abs/2601.13295)) |
+| Search many documents | One, on a new model | 3 if many | One 85.3%, team 87.0%, inside the noise, for 1.3 times the cost **[same cap on calls]**. Weaker models gained 5 to 16 points ([Cambridge and Google, Dec 2026](https://arxiv.org/abs/2612.28759)) |
+| Contest maths | Many, on a small model | 4 | 76% against 65%, a 9B model trained for teamwork **[same tokens]** ([Hugging Face, Dec 2026](https://huggingface.co/blog/smolswarm)) |
+| Many tries at one exact score | Tests disagree | Not known | One agent beat a five-branch team on all four problems **[same money]** (same Cambridge study). [METR](https://metr.org/blog/2026-11-20-q4-2026-capability-update/) found that long single runs "plateau too early" and separate tries did better |
+| Check finished work | Two fresh reviewers, then a person | 2 | A second reviewer raised known bugs found from about 47% to 72% **[more]** ([one team, Jul 2026](https://doi.org/10.5281/zenodo.21328807)) |
+
+## What it costs
+
+- **Web apps:** teams cost 1.8 to 5.1 times as much. One of four models clearly gained: 77.6% to 84.9%, for $3.07 in place of $1.22 an app **[more]**. More effort alone gave 89%, for $4.82 and three times the time. That last gap may be noise ([Vals AI, Oct 2026](https://www.vals.ai/research/multi-agent-vibe-code-bench)).
+- **Terminal tasks and bug fixes:** turning helpers on in Codex cost 3 times as much at high effort, and 10 to 24 times as much at the highest. The success rate did not clearly change **[more]** ([Berkeley and Arena, Dec 2026](https://arxiv.org/abs/2612.05657)).
+- **Very big programs:** three roles working in turn raised the middle score of 24 tasks from 56.7 to 89.3, and the time from 8.5 to 96 hours **[more]** ([Factory, Aug 2026](https://factory.com/news/what-it-takes-for-coding-agents-to-complete-large-software-tasks); they sell it).
+- **By the seller's own count:** 3 to 10 times the tokens for the same task **[more]** ([Anthropic, Jan 2026](https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them)).
+- **What large teams buy is time.** 100 agents got halfway about 4 times faster than 10, for about 2.5 times the output tokens. To get 95% of the way: 10 times faster, for 1.14 times the tokens **[same agent hours]** ([Anthropic, Dec 2026](https://www.anthropic.com/institute/scaling-agents)). No single agent was tested.
+- **Many is not always faster.** With helpers, the average run took longer in 14 of 15 pairs. On jobs that both ways solved, helpers were faster in 28% **[same time limit, more tokens]** (Nanjing study).
+- **A very large real job:** 1,393 helpers cut non-test Python by 34.4% in about 19 active hours, for about $25,000 with the follow-up work. Nobody tried it with one agent **[?]** ([Nous Research, Sep 2026](https://nousresearch.com/refactoring-hermes-with-1393-agents); they make the tool).
+
+Anthropic, Google, Microsoft, Cohere, Factory, Nous and Hugging Face sell or make agent tools. Vals AI sells testing.
+
+**Before you add agents, try a better first instruction:** explore, build, then check. In the Cohere test it gave 5.6 of a team's 9.7 points. With Opus 4.7 it made the score worse, so test it on your own model.
+
+## How it goes wrong
+
+- **Everyone hits the same wall.** Sixteen agents built a C compiler well while there were many separate failing tests. Then the job became one big build. All sixteen met the same bug and overwrote each other's fixes. A test that split the files made all sixteen useful again ([Anthropic, Feb 2026](https://www.anthropic.com/engineering/building-c-compiler)).
+- **Waiting for everyone.** One lead started 20 helpers 17.5 minutes into a 40 minute job, then waited for all of them. 18 were cut off, and it never ran its final tests (Nanjing study).
+- **Helpers miss a fact.** Over nine runs, one agent found 86% of planted errors and teams found 22 to 39%. In one run, the price table went to one worker only ([swarm-autopsy](https://github.com/KinjalGoswami68/swarm-autopsy), a small test built to show this).
+- **Helpers miss a rule.** The tasks forbade looking up answers online, but one lead repeated that rule in only 24% of its messages to helpers. Of 187 helpers who were told, none broke it. Of 680 who were not, 26 did (Berkeley study).
+- **Copies add no new eyes.** With damaged instructions, one agent and twenty identical agents both caught 0 of 12 planted faults **[?]** ([Google Cloud, Dec 2026](https://cloud.google.com/blog/topics/developers-practitioners/designing-better-loops-how-to-build-reliable-guardrails-for-multi-agent-coding)).
+- **The checker waves it through.** When small models gave a verdict, they approved 49% of work that failed the real test ([TeamBench, May 2026](https://arxiv.org/abs/2605.07073)).
+- **The boss is the queue.** One agent made itself coordinator and ended up approving single seconds of computer time. Telling the team not to appoint one coordinator fixed it (METR).
+- **You are the queue.** One founder ran up to 15 agents, then stopped. By September 16, 28 of 50 decisions still waited for a person ([Seibert, Nov 2026](https://us.seibert.group/blog/firstmate-15-ai-coding-agents-dark-factory)).
+
+## The prompt
+
+**Nobody has tested this prompt.** We wrote it from the failures above. "First quarter", "60%" and "40%" are our own guesses, not measured settings.
+
+```text
+Task: <TASK>. Time limit: <MINUTES>. Money or token limit: <LIMIT>.
+
+Before any work, decide: one agent or many. Write the choice in five lines.
+1. List the parts. For each: the files it changes, what it waits for, the test that proves it.
+2. If there is no real test, write one first. Work alone if parts share files, wait on each other,
+   or one agent can likely finish in time.
+3. Use helpers only for: reading or searching in many places, parts with separate files,
+   or a fresh check of finished work.
+4. Start with 2. Add more only after the first results pass and join cleanly.
+5. My limit covers you and all helpers. Give each helper its share. Stop it when that is used.
+
+If you work alone and progress stops, start one fresh agent from the best saved version
+before you add helpers.
+
+If you use helpers:
+- Start them in the first quarter of the time. After that, start no new ones.
+- Assume they cannot see this chat. Give each one every shared fact and every rule, its own files,
+  its own worktree, its test, and its stop time.
+- Each helper saves its work after every step that passes its test.
+- You alone change shared files and join the work. Do not approve small steps.
+- Do not wait for all of them. Join each result as it comes. At 60% of the time, drop the rest.
+- Keep the last 40% for joining, running the full test, and fixing what breaks at the joins.
+- Inside that 40%, let one fresh agent run the real test and compare the result with the task,
+  not with your report.
+
+At the end, report: helpers started, finished and dropped, time, cost,
+and whether one agent would have been enough.
+```
+
+The line about a fresh start has the best evidence: see [periodic resets](../loops/05-autoresearch-and-science.md#masterzhou-autoresearch-scaling-laws-and-forgetting).
+
+## What we do not know
+
+- We found no test of cost per merged change with one agent and with many on the same money.
+- No test gives a best number of agents. Four beat 2 and 8 in one test on a 2025 model, and 16 beat one on five very big jobs.
+- On a single task, two runs often differ by about 7 points (Illinois study). Treat small gaps as noise.
+- A loop in this directory that sells many agents is not wrong for lack of a test. It only means nobody has shown that the number was the reason.
+- **Our first draft of this page was wrong in its first line.** It said one agent won "in most tests". A second reader, told to attack it, found that the fair tests are few and that we had missed the strongest one for the other side.

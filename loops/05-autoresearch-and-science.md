@@ -1071,7 +1071,7 @@ CONSTRAINTS & EVALUATION HARNESS:
 ```
 
 - **Verifier / Stop Signal:** Task-specific deterministic Harbor verifier grading swarm traces + held-out comparison across AoPS Math and SmallMath measuring accuracy, token efficiency, and derived latency against solo, independent, and 16-agent base swarms.
-- **Observed Outcome / Receipts:** On hard competition maths (AoPS Bench), 4 trained 9B agents reached 76.0% against 74.6% for 16 untrained ones, with 4.8 times fewer output tokens. Four agents also beat one agent with the same token budget, at more than 2.4 times the speed in calculated time. Model, data and code are public.
+- **Observed Outcome / Receipts:** On hard competition maths (AoPS Bench), 4 trained 9B agents reached 76.0% against 74.6% for 16 untrained ones, with 4.8 times fewer output tokens. One agent with the same token budget as the four reached 65%, and the four were more than 2.4 times faster in calculated time. Model, data and code are public.
 - **Primary Links:** [receipt 1](https://huggingface.co/blog/smolswarm) · [receipt 2](https://github.com/huggingface/smol-swarm) · [receipt 3](https://github.com/huggingface/legion) · [receipt 4](https://github.com/huggingface/pi-swarm)
 
 ---

@@ -4899,7 +4899,7 @@ CONSTRAINTS & EVALUATION HARNESS:
    - Compare base vs self-distilled checkpoints as solo agents, independent samples, 4-agent swarms, and 16-agent swarms under matched token budgets and derived latency.
    - Deploy locally in your terminal via `pi install git:github.com/huggingface/pi-swarm` and invoke `/swarm <task> ... Finish only after the verifier reports.`""",
         "verifier": "Task-specific deterministic Harbor verifier grading swarm traces + held-out comparison across AoPS Math and SmallMath measuring accuracy, token efficiency, and derived latency against solo, independent, and 16-agent base swarms.",
-        "outcome": "On hard competition maths (AoPS Bench), 4 trained 9B agents reached 76.0% against 74.6% for 16 untrained ones, with 4.8 times fewer output tokens. Four agents also beat one agent with the same token budget, at more than 2.4 times the speed in calculated time. Model, data and code are public.",
+        "outcome": "On hard competition maths (AoPS Bench), 4 trained 9B agents reached 76.0% against 74.6% for 16 untrained ones, with 4.8 times fewer output tokens. One agent with the same token budget as the four reached 65%, and the four were more than 2.4 times faster in calculated time. Model, data and code are public.",
         "receipts": [
             "https://huggingface.co/blog/smolswarm",
             "https://github.com/huggingface/smol-swarm",
