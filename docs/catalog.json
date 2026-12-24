@@ -2,7 +2,7 @@
   "name": "awesome-loops",
   "repository": "https://github.com/parsakhaz/awesome-loops",
   "updated_at": "2026-12-24",
-  "total_loops": 267,
+  "total_loops": 268,
   "categories": [
     {
       "id": "01-delusional-mega-prompts",
@@ -8901,6 +8901,38 @@
         "practice-runs",
         "harness",
         "unattended"
+      ]
+    },
+    {
+      "id": "cheng-neurogolf-failed-search-is-not-a-limit",
+      "title": "A Failed Search Is Not a Limit: 400 Contest Puzzles, One Idea at a Time",
+      "tagline": "Give each worker one puzzle, one idea and about 20 minutes. Keep a program only if it is correct and cheaper. Write down how far a failed search went: of 97 costs that searches had failed to beat, 51 were beaten by the deadline.",
+      "category": "05-autoresearch-and-science",
+      "ambition": "frontier",
+      "evidence": "reported",
+      "runtimes": [
+        "Claude",
+        "Codex"
+      ],
+      "channels": [
+        "papers"
+      ],
+      "author": "Bobber Cheng",
+      "source_url": "https://arxiv.org/abs/2609.13299",
+      "prompt": "[Our summary of the paper. Steps 2 to 5 and 9 follow the contest run. Steps 6 to 8 follow the author's advice, which was written afterwards and has not been tested. Steps 1 and 10 are ours]\n\n1. Use this for many small tasks that a script can score exactly. In a contest, first check that the rules allow AI agents and other people's public solutions.\n2. Start from the best full set of solutions you may use. Write down its score and where it came from.\n3. Give every task a turn before the deadline, also those you had set aside.\n4. One worker gets one task and the old notes on it. Before it tests, it writes down the one idea that will decide the matter. It has about 20 minutes or 20 tool calls. A script ends it after 25 minutes.\n5. Test the new program on all stored cases. Where you can make fresh cases, run 2,000 of those too. Keep the program only if it is correct and strictly cheaper than the one you hold.\n6. When a try fails, write down: the idea, the exact file and its hash, the test that stopped it, how far the search went, and what would be a reason to try again. Before you accept a program, run the cases on which earlier ones failed.\n7. Use three different labels: \"not new\", \"not measured\", \"measured and failed\". Do not turn them all into \"closed\" in a summary.\n8. \"We found nothing cheaper\" is not a limit. Stop a route only if there is a reason that covers that route. Other kinds of solution stay open.\n9. Put all solutions together and submit. Take back each one the site rejects.\n10. Stop at the deadline or when the budget is spent. Report three things apart: the score you started from, what you took from others, and what your agents added.",
+      "verifier": "Kaggle's scorer, which the author does not control: correct output and low cost on all 400 puzzles. Before that, a local gate: right on the stored cases and strictly cheaper. A timer ends each try after 25 minutes, and the contest deadline ends the run.",
+      "outcome": "One person with Claude and Codex, July 2026, about 213.5 hours: from 7,240.26 to 7,655.34 points. The author says the end score matches Kaggle's final table. Of 394 puzzles with full records, 348 got cheaper. The notes held 97 costs marked with at least two failed searches. At the deadline 51 had been beaten, 35 stood, 11 final programs cost more. Biggest limit: it started from another person's public package and used other public work too, so the agents' own share is unknown.",
+      "note": "The person sent 444 messages and steered the process, but did not review single solutions. $800 is the price of four subscriptions for a month, not the use. We could not open Kaggle's table or rules. A beaten cost does not prove that a note was wrong or stopped anybody. One worker accepted a program that an earlier worker had rejected under the same name (10 wrong of 2,000 fresh cases). A team with 330 ChatGPT agents came seventh here, [its university says](https://www.hse.ru/en/news/edu/1189861913.html).",
+      "receipts": [
+        "https://arxiv.org/html/2609.13299",
+        "https://www.hse.ru/en/news/edu/1189861913.html"
+      ],
+      "tags": [
+        "contest",
+        "failed-search-notes",
+        "code-golf",
+        "parallel",
+        "public-start"
       ]
     }
   ]

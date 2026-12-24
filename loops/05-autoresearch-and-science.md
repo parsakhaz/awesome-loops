@@ -2,7 +2,7 @@
 
 > Karpathy keep-or-revert loops, frontier physics & astronomy discovery prompts, multi-GPU lab swarms, and Lean math proving.
 
-**59 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**60 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -65,6 +65,7 @@
 - [The Agent Kept a Lessons File. When Amazon Checked It, a Fifth Was Wrong](#amazon-attune-check-the-agents-own-lessons): Let every run write down what it learned, but keep the lessons apart until someone checks them against the run's own records. Of 155 lessons, 31 were wrong, and one of them led a later search away from the best answer.
 - [A Long Run Gets Stuck on Its First Idea. Give the Same Files to Four Empty Chats](#microsoft-fork-and-flush-four-empty-chats): At one third and two thirds of the budget, copy the folder four times and start an empty chat in each. Give each a short turn, then go on with the best one. Microsoft Research calls it Fork-and-Flush.
 - [One Branch Crashes, Every Branch Learns the Fix. Steps That Ran Rose from 55% to 79%](#columbia-shared-list-of-broken-calls): When one try crashes, write down the broken call and what fixed it, and give that list to every other try before it writes code. Keep timeouts off the list.
+- [A Failed Search Is Not a Limit: 400 Contest Puzzles, One Idea at a Time](#cheng-neurogolf-failed-search-is-not-a-limit): Give each worker one puzzle, one idea and about 20 minutes. Keep a program only if it is correct and cheaper. Write down how far a failed search went: of 97 costs that searches had failed to beat, 51 were beaten by the deadline.
 
 ---
 
@@ -1628,5 +1629,36 @@ Lessons:
 - **Observed Outcome / Receipts:** Nine table-data tasks, ten runs each, two hours per run, GPT-5-mini. With the agent AIDE, steps that ran without a crash rose from 54.7% to 79.0%, runs with a valid answer from 73 to 90 of 90, and gold medals from 22 to 38. A second agent, ML-Master, went from 18 to 29 golds. On one task per agent, medals went from 0 to 10 of 10 runs, which is much of the gain. The new version also ended a branch after a timeout, so the list was not tested alone.
 - **Worth knowing:** Open question: at the first step the list should be empty, yet 69% of the new runs already worked, against 3% of the old ones. The paper does not say why. It can also hurt. In a 24-hour test with OpenAI's o3 (22 Kaggle tasks, 16 runs each), a similar memory made AIDE crash less, but runs with a medal fell from 34% to 23%. The four table tasks gained on average, image tasks lost. The authors blame less variety. On one image task, 41% of the records were timeouts, which pushed the agent to models too small for the job ([paper](https://aclanthology.org/2026.findings-acl.525/)).
 - **Primary Links:** [receipt 1](https://arxiv.org/abs/2608.10424) · [receipt 2](https://aclanthology.org/2026.findings-acl.525/)
+
+---
+
+<a id="cheng-neurogolf-failed-search-is-not-a-limit"></a>
+## A Failed Search Is Not a Limit: 400 Contest Puzzles, One Idea at a Time
+
+*Give each worker one puzzle, one idea and about 20 minutes. Keep a program only if it is correct and cheaper. Write down how far a failed search went: of 97 costs that searches had failed to beat, 51 were beaten by the deadline.*
+
+- **Author / Source:** Bobber Cheng · [https://arxiv.org/abs/2609.13299](https://arxiv.org/abs/2609.13299)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
+- **Ambition:** `frontier` · **Runtimes:** `Claude`, `Codex` · **Discovery Channels:** `papers`
+
+```text
+[Our summary of the paper. Steps 2 to 5 and 9 follow the contest run. Steps 6 to 8 follow the author's advice, which was written afterwards and has not been tested. Steps 1 and 10 are ours]
+
+1. Use this for many small tasks that a script can score exactly. In a contest, first check that the rules allow AI agents and other people's public solutions.
+2. Start from the best full set of solutions you may use. Write down its score and where it came from.
+3. Give every task a turn before the deadline, also those you had set aside.
+4. One worker gets one task and the old notes on it. Before it tests, it writes down the one idea that will decide the matter. It has about 20 minutes or 20 tool calls. A script ends it after 25 minutes.
+5. Test the new program on all stored cases. Where you can make fresh cases, run 2,000 of those too. Keep the program only if it is correct and strictly cheaper than the one you hold.
+6. When a try fails, write down: the idea, the exact file and its hash, the test that stopped it, how far the search went, and what would be a reason to try again. Before you accept a program, run the cases on which earlier ones failed.
+7. Use three different labels: "not new", "not measured", "measured and failed". Do not turn them all into "closed" in a summary.
+8. "We found nothing cheaper" is not a limit. Stop a route only if there is a reason that covers that route. Other kinds of solution stay open.
+9. Put all solutions together and submit. Take back each one the site rejects.
+10. Stop at the deadline or when the budget is spent. Report three things apart: the score you started from, what you took from others, and what your agents added.
+```
+
+- **Verifier / Stop Signal:** Kaggle's scorer, which the author does not control: correct output and low cost on all 400 puzzles. Before that, a local gate: right on the stored cases and strictly cheaper. A timer ends each try after 25 minutes, and the contest deadline ends the run.
+- **Observed Outcome / Receipts:** One person with Claude and Codex, July 2026, about 213.5 hours: from 7,240.26 to 7,655.34 points. The author says the end score matches Kaggle's final table. Of 394 puzzles with full records, 348 got cheaper. The notes held 97 costs marked with at least two failed searches. At the deadline 51 had been beaten, 35 stood, 11 final programs cost more. Biggest limit: it started from another person's public package and used other public work too, so the agents' own share is unknown.
+- **Worth knowing:** The person sent 444 messages and steered the process, but did not review single solutions. $800 is the price of four subscriptions for a month, not the use. We could not open Kaggle's table or rules. A beaten cost does not prove that a note was wrong or stopped anybody. One worker accepted a program that an earlier worker had rejected under the same name (10 wrong of 2,000 fresh cases). A team with 330 ChatGPT agents came seventh here, [its university says](https://www.hse.ru/en/news/edu/1189861913.html).
+- **Primary Links:** [receipt 1](https://arxiv.org/html/2609.13299) · [receipt 2](https://www.hse.ru/en/news/edu/1189861913.html)
 
 ---

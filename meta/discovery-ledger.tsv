@@ -98,3 +98,4 @@ date	channel	source_id	status	loops_added	notes
 2026-12-24	blog	Loops outside English (Japanese, Spanish, Chinese, Korean, German, French)	merged	1	ISUCON2026 is in. A podcast editor and a 35-hour Kaggle run became notes. Korean, German and French searches gave nothing usable
 2026-12-24	forums	Tank bot contest win (v2ex.com, Chinese)	rejected	0	First of 89 by the author's word, no hours, rounds, cost or code, and we did not open the contest page
 2026-12-24	blog	Japanese December posts (advent calendars on qiita.com and company blogs)	merged	0	Two cases on review-rounds.md, one on the usage page. A local model harness run was left out: the same 15 questions steered and scored the work
+2026-12-24	papers	Contests with an outside score (NeuroGolf, ROGII, Gemma 4 agents on Kaggle; AtCoder)	merged	1	NeuroGolf is in, two others are examples on anatomy-of-a-loop.md. Kaggle's own tables did not open. No loop report found for AtCoder's heuristic contests

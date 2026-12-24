@@ -37,6 +37,8 @@ Works anywhere you have a **single hard-to-game numeric metric** and a fast test
 >
 > An exact target, such as a matching checksum, has no noise. There the risk is an agent that changes the target. See [Green, Then What?](green-then-what.md).
 
+**Two contest entries show why.** On fresh data the order can turn: one entrant's version with the smaller public error (6.404 against 6.874) had the larger hidden error (8.509 against 8.163, [ROGII on Kaggle](https://andlukyane.com/blog/rogii-geosteering-kaggle)). And test on tasks the agent solves only sometimes. [Another entrant](https://dev.to/notclyv/same-agent-byte-identical-two-different-scores-what-a-kaggle-silver-medal-taught-me-about-4759) had 20 test tasks. For six versions the same 5 passed and the same 14 failed, some probably because the test setup was broken.
+
 **Do not trust one ask of an AI judge.** In [one small test](https://arxiv.org/abs/2606.13685) of two small OpenAI models, a single pick differed from the majority of 50 asks 13.6% of the time. Three asks matched that majority about 90% of the time. Hard questions needed 15 for that, and versions late in a loop are often close.
 
 Our rule, not tested as a whole:
