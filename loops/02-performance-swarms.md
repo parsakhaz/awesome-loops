@@ -7,10 +7,10 @@
 ## Quick Index
 
 - [NBR: A Swarm That Cuts the Bytes Your App Sends](#nbr-neon-byte-reduction): Unleash a swarm across transport, WebSocket framing, HTTP compression, payload diffs, and prefetching to slash wire bytes.
-- [12-Hour 'Anything Over 20ms Dies' Performance Swarm (-86% Latency)](#theo-12h-mobile-perf-loop): Force the agent to build a measurement harness first, then relentlessly hunt every operation above a hard millisecond budget.
-- [Compiler Port + 10-Hour Binary Size & Warm-Start Swarm](#theo-ts-rust-binary-speed-swarm): Port a compiler (tsc → Rust) and then unleash a swarm to shrink the binary 6× and accelerate warm starts 20×.
+- [12-Hour Mobile Performance Run (86% Faster, by Theo's Account)](#theo-12h-mobile-perf-loop): Give the model a hard speed goal and a benchmark, and let it keep going after other models have stopped.
+- [TypeScript Compiler Port to Rust, Then a Smaller and Faster Core](#theo-ts-rust-binary-speed-swarm): Port a compiler (tsc to Rust), then shrink it and speed it up while the full compatibility suite stays the judge.
 - [The 5-Part 100x Performance & Re-Architecture /goal](#devin-100x-performance-goal): Combine 100x speed, 50% code deletion, edge-case hunting, and unlimited-time re-evaluation in one loop.
-- [Fast-Anything: Rewrite Only the Slow Hot Paths in Rust](#fast-anything-rust-hotpaths): Don't rewrite your whole app, profile bottlenecks, port only slow kernels to Rust, verify parity, and benchmark.
+- [Fast-Anything: Change Only the Slow Hot Paths](#fast-anything-rust-hotpaths): Do not rewrite the whole app. Profile it, change or port only the slow parts, check the output is the same, and measure.
 - [Eliminate Unnecessary Sequential Async Calls on Hot Paths](#sequential-async-hotpath-scan): Low-risk, high-signal diff sweep that parallelizes accidental waterfall awaits across hot code paths.
 - [API Route → Database Query, N+1 & Missing Index Audit](#api-db-query-index-audit): Trace every API endpoint down to SQL plans, eliminate N+1s and full table scans, and add exact indexes.
 - [Build Eval Suite First → Autoresearch Custom Metal 4 Inference Engine](#custom-metal4-inference-engine): Construct a strict correctness/reasoning eval suite first, then let an agent loop hill-climb Metal GPU kernels.
@@ -19,8 +19,8 @@
 - [Multi-Machine Cold-Load & Cache Architecture Speedup (-90%)](#theo-usage-tab-90pct-speedup): Turn a 6-second multi-DB dashboard load into sub-second via disk caches, selective decoding, and WAL stat short-circuits.
 - [Frontend Bundle Size Budget Loop](#bundle-size-budget-loop): Iteratively tree-shake, lazy-load, and replace heavy dependencies until the production bundle sits under a hard KB ceiling.
 - [Anthropic: Live-Traffic Python → Rust Migration Loop](#anthropic-messages-api-rust-migration): How to loop on migrating a mission-critical production API when verifying edge-case parity is harder than writing the Rust code.
-- [Proof-of-Possibility Cross-Model Handoff Loop (Neon → Opus/Fable)](#proof-of-possibility-cross-model): Let Gemini Neon go wild for hours to prove an 'impossible' speedup, then hand its diff to Claude Opus/Fable to re-engineer cleanly.
-- [Cloudflare `vinext`: Clean-Room Framework Reimplementation in 1 Week ($1,100)](#cloudflare-vinext-1100-framework-rewrite): Use an upstream framework's public API & test suite as a machine-readable spec to clean-room reimplement Next.js on Vite across ~800 coding sessions.
+- [Proof-of-Possibility Cross-Model Handoff Loop (Neon → Opus/Fable)](#proof-of-possibility-cross-model): Let one model run for hours to prove that a hard speed goal can be met. Then give its branch to a second model to rebuild cleanly.
+- [Cloudflare vinext: Next.js Rebuilt on Vite in One Week for About $1,100 in Tokens](#cloudflare-vinext-1100-framework-rewrite): Use a framework's public API and its own tests as the specification, and rebuild it on a new base over about 800 coding sessions.
 - [AutoKernel: Sleep-to-Optimized Triton & CUDA GPU Kernel Autoresearch](#rightnow-autokernel-triton): Hand it any PyTorch model, go to sleep, and wake up to profiled Triton or CUDA C++ kernels that were checked against PyTorch.
 - [Evo: Turn Any Codebase Into a Parallel Tree-Search Autoresearch Loop](#evo-codebase-tree-search): Two commands that discover what to measure in your repo, instrument the benchmark automatically, and run parallel subagent tree search.
 - [Depyler Overnight 80% Single-Shot Compile Loop (`.claude/commands/overnight-80.md`)](#depyler-overnight-compiler-80): Checked-in 50-iteration overnight compiler-convergence loop for a Python→Rust transpiler that self-heals dirty git state and grinds corpus compile pass rate all night.
@@ -66,14 +66,17 @@ First establish an automated RX+TX transfer-budget baseline scoreboard, then aud
 ---
 
 <a id="theo-12h-mobile-perf-loop"></a>
-## 12-Hour 'Anything Over 20ms Dies' Performance Swarm (-86% Latency)
+## 12-Hour Mobile Performance Run (86% Faster, by Theo's Account)
 
-*Force the agent to build a measurement harness first, then relentlessly hunt every operation above a hard millisecond budget.*
+*Give the model a hard speed goal and a benchmark, and let it keep going after other models have stopped.*
 
-- **Author / Source:** @theo (Theo Browne) · [https://www.youtube.com/watch?v=fpjDwg-1ATA](https://www.youtube.com/watch?v=fpjDwg-1ATA)
+- **Author / Source:** @theo (Theo Browne) · [https://x.com/theo/status/2128344768203927826](https://x.com/theo/status/2128344768203927826)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `delusional` · **Runtimes:** `Neon Swarm`, `Multi-Model` · **Discovery Channels:** `theo-t3`
 
 ```text
+[Our reconstruction. The post does not give the prompt.]
+
 /goal Make thread opening and navigation dramatically faster across all platforms (aim for >50% reduction in latency).
 
 Step 1: Before changing app code, build a deterministic, reproducible benchmark environment that measures every frame and startup path.
@@ -81,27 +84,30 @@ Step 2: Profile end-to-end and hunt down every single operation taking more than
 Step 3: If the resulting diff is huge, split it cleanly into independently verifiable, mergeable PRs with before/after benchmark tables.
 ```
 
-- **Verifier / Stop Signal:** Self-built reproducible latency benchmark harness measuring cold start, thread open, and per-operation >20ms traces.
-- **Observed Outcome / Receipts:** Where Claude Fable topped out at 20–30%, Gemini 4 Neon ran 12 hours and delivered an 86% performance improvement across all platforms (38k LOC diff, then split into clean PRs like #51419 & #47395).
-- **Primary Links:** [receipt 1](https://github.com/pingdotgg/t3code/pull/51419) · [receipt 2](https://github.com/pingdotgg/t3code/pull/47395)
+- **Verifier / Stop Signal:** Release builds compared on iPhone, iPad and Android, 9 launches per side, with 95 percent intervals. In a reply Theo says Fable wrote the bench.
+- **Observed Outcome / Receipts:** Theo asked three models to make T3 Code's mobile apps open threads 50 percent faster. Theo reports that Opus stopped at 8 percent and Fable at 30 percent, while Gemini 4 Neon ran for 12 hours and reached 86 percent. The chart in the post shows 56 to 83 percent for a cold reopen on three devices and 45 percent for showing a thread on an iPad. That pull request, #47395, was later cut down and closed without merging. A smaller one by Neon, #51419, was merged and made cold reopening about 25 percent faster.
+- **Primary Links:** [receipt 1](https://x.com/theo/status/2128344768203927826) · [receipt 2](https://x.com/theo/status/2128349280465482053) · [receipt 3](https://github.com/pingdotgg/t3code/pull/47395) · [receipt 4](https://github.com/pingdotgg/t3code/pull/51419) · [receipt 5](https://www.youtube.com/watch?v=fpjDwg-1ATA)
 
 ---
 
 <a id="theo-ts-rust-binary-speed-swarm"></a>
-## Compiler Port + 10-Hour Binary Size & Warm-Start Swarm
+## TypeScript Compiler Port to Rust, Then a Smaller and Faster Core
 
-*Port a compiler (tsc → Rust) and then unleash a swarm to shrink the binary 6× and accelerate warm starts 20×.*
+*Port a compiler (tsc to Rust), then shrink it and speed it up while the full compatibility suite stays the judge.*
 
 - **Author / Source:** @theo (pingdotgg/ts-rust) · [https://github.com/pingdotgg/ts-rust](https://github.com/pingdotgg/ts-rust)
+- **Evidence:** `measured` (the method and data are public)
 - **Ambition:** `moonshot` · **Runtimes:** `Neon Swarm`, `Claude Code`, `Codex` · **Discovery Channels:** `theo-t3`, `oss-forensics`, `x-grok`
 
 ```text
+[Our reconstruction. We did not find the exact prompt.]
+
 /goal Minimize release binary size and maximize cold & warm type-checking speed on real-world TypeScript monorepos while maintaining 100% diagnostic compatibility against tsc 7. Run continuous benchmark sweeps against the full compatibility suite and keep only verified wins.
 ```
 
 - **Verifier / Stop Signal:** Full tsc 7 compatibility test suite + release binary byte count + median wall-clock timing on T3 Code with Effect diagnostics.
-- **Observed Outcome / Receipts:** In pingdotgg/ts-rust: Opus 5.5 built a working v0 in 10h (~$24k over 2 weeks); Neon's 10h swarm shrank binary size 5.95× (47.44 MB → 7.97 MB), cut full-suite time ~49%, and hit up to 20× faster warm starts (`tsc-rs --fast` 4.35× faster than `tsc 7`).
-- **Primary Links:** [receipt 1](https://github.com/pingdotgg/ts-rust) · [receipt 2](https://www.youtube.com/watch?v=ND_kRgU_WlY)
+- **Observed Outcome / Receipts:** Opus 5.5 had a working first version in 10 hours and used about $24,000 of tokens at API prices over 2 weeks. Earlier attempts with other models had used over $400,000 and stopped near 84 percent compatibility. A new core merged on 2026-12-21 cut the Linux binary from 47.44 MB to 12.19 MB, and its fast mode is 6.7 times as fast as tsc 7 on 11 projects (geometric mean, 6 cores).
+- **Primary Links:** [receipt 1](https://github.com/pingdotgg/ts-rust) · [receipt 2](https://github.com/pingdotgg/ts-rust/pull/215) · [receipt 3](https://www.youtube.com/watch?v=ND_kRgU_WlY)
 
 ---
 
@@ -111,6 +117,7 @@ Step 3: If the resulting diff is huge, split it cleanly into independently verif
 *Combine 100x speed, 50% code deletion, edge-case hunting, and unlimited-time re-evaluation in one loop.*
 
 - **Author / Source:** @noah_z_zhang (inspired by @poteto) · [https://x.com/noah_z_zhang/status/2128602340743909548](https://x.com/noah_z_zhang/status/2128602340743909548)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `delusional` · **Runtimes:** `Devin`, `Neon Swarm`, `Claude Code`, `Codex` · **Discovery Channels:** `readwise`
 
 ```text
@@ -122,20 +129,24 @@ Step 3: If the resulting diff is huge, split it cleanly into independently verif
 5. Refine this project to the standard of a top-tier engineer
 ```
 
-- **Verifier / Stop Signal:** Benchmark suite verifying speedups + full regression test suite ensuring preserved functionality.
-- **Observed Outcome / Receipts:** Reported 40x+ real speed improvements on test apps when run autonomously.
+- **Verifier / Stop Signal:** The prompt names no check. Add a benchmark and a full regression test before you start.
+- **Observed Outcome / Receipts:** In a reply the author says some runs were over 40x faster. Later screenshots show timings for single functions: 3,864x on one text pattern in a math renderer and 152,257x on a function that builds a text file. Other functions in the first table gained 2x to 327x. No whole-app speed or code is published.
+- **Primary Links:** [receipt 1](https://x.com/noah_z_zhang/status/2128602340743909548) · [receipt 2](https://x.com/noah_z_zhang/status/2128609109322735917) · [receipt 3](https://x.com/noah_z_zhang/status/2128625068653654492) · [receipt 4](https://x.com/noah_z_zhang/status/2128678878679912677)
 
 ---
 
 <a id="fast-anything-rust-hotpaths"></a>
-## Fast-Anything: Rewrite Only the Slow Hot Paths in Rust
+## Fast-Anything: Change Only the Slow Hot Paths
 
-*Don't rewrite your whole app, profile bottlenecks, port only slow kernels to Rust, verify parity, and benchmark.*
+*Do not rewrite the whole app. Profile it, change or port only the slow parts, check the output is the same, and measure.*
 
-- **Author / Source:** @rammcodes / EL4CTEO/fast-anything · [https://x.com/rammcodes/status/2124218896546992453](https://x.com/rammcodes/status/2124218896546992453)
+- **Author / Source:** EL4CTEO (fast-anything) · [https://github.com/EL4CTEO/fast-anything](https://github.com/EL4CTEO/fast-anything)
+- **Evidence:** `measured` (the method and data are public)
 - **Ambition:** `production` · **Runtimes:** `Claude Code`, `Codex`, `Neon Swarm` · **Discovery Channels:** `readwise`, `oss-forensics`
 
 ```text
+[Our own version of the idea, not the tool's text. The 2x limit is ours.]
+
 Profile this repository to locate the top real-world CPU/latency bottlenecks.
 For each verified hot path (and ONLY the hot paths: leave the rest of the app untouched):
 1. Write a strict parity test suite capturing current behavior and edge cases.
@@ -144,9 +155,9 @@ For each verified hot path (and ONLY the hot paths: leave the rest of the app un
 4. Benchmark before/after throughput and latency; revert if speedup is <2x.
 ```
 
-- **Verifier / Stop Signal:** Parity test suite + before/after benchmark harness with >=2x threshold.
-- **Observed Outcome / Receipts:** Popularized via github.com/EL4CTEO/fast-anything as the pragmatic alternative to full-repo rewrites.
-- **Primary Links:** [receipt 1](https://github.com/EL4CTEO/fast-anything)
+- **Verifier / Stop Signal:** The project's checks pass, the output is the same and the time gain is clear of the noise. If not, the change cannot be applied.
+- **Observed Outcome / Receipts:** The tool publishes three results on Windows x64: 1.71x on Zod numeric enums, 1.31x on Zod from source and 1.13x on Vue class and style code. Version 1 ported hot functions to Rust. Version 3 also tries fixes in the same language.
+- **Primary Links:** [receipt 1](https://github.com/EL4CTEO/fast-anything) · [receipt 2](https://github.com/EL4CTEO/fast-anything/blob/main/docs/benchmarks.md) · [receipt 3](https://github.com/EL4CTEO/fast-anything/blob/main/docs/migrating-from-v1.md) · [receipt 4](https://x.com/rammcodes/status/2124218896546992453)
 
 ---
 
@@ -196,16 +207,20 @@ Go through my API routes and trace every database query they run. Find the table
 *Construct a strict correctness/reasoning eval suite first, then let an agent loop hill-climb Metal GPU kernels.*
 
 - **Author / Source:** @taha_rafiq · [https://x.com/taha_rafiq/status/2130189937157030058](https://x.com/taha_rafiq/status/2130189937157030058)
+- **Evidence:** `measured` (the method and data are public)
 - **Ambition:** `moonshot` · **Runtimes:** `Neon Swarm`, `Autoresearch` · **Discovery Channels:** `x-grok`
 
 ```text
+[Our summary of the post and the repo's program.md, not the original prompt.]
+
 /goal Build and optimize a custom Metal 4 inference engine for Qwen4-35B-A3B on Apple Silicon.
 Phase 1: Build a rock-solid end-to-end correctness & reasoning eval suite (0 degenerate loops allowed) before touching optimization.
 Phase 2: Run an autoresearch loop profiling prefill, decode, and native vision kernels, edit one kernel at a time, verify reasoning accuracy holds, keep only verified tok/s wins.
 ```
 
-- **Verifier / Stop Signal:** Reasoning accuracy benchmark (96.4%+, 0 degenerate loops) + measured decode/prefill tok/s on hardware.
-- **Observed Outcome / Receipts:** Hit 206 tok/s decode (2.5× base, 1.9× end-to-end), massive prefill speedup, and 2.85× native vision on M5 Max.
+- **Verifier / Stop Signal:** A fixed suite of 31 reasoning tasks and 6 vision tasks, plus public benchmarks. A change stays only if accuracy holds against the baseline and speed goes up.
+- **Observed Outcome / Receipts:** On an M5 Max the engine decodes about 203 to 206 tokens per second, 2.5 times llama.cpp without speculative decoding, and finishes the test suite 1.9 times faster than llama.cpp with it. Long prompts load 1.7 to 2.2 times faster and images 2.85 times faster to the first token. It passed 27 of 28 reasoning tasks, llama.cpp 26. The repo logs 20 runs, kept and dropped.
+- **Primary Links:** [receipt 1](https://x.com/taha_rafiq/status/2130189937157030058) · [receipt 2](https://github.com/taharafiq/qwen4-metal) · [receipt 3](https://github.com/taharafiq/qwen4-metal/blob/main/results.tsv)
 
 ---
 
@@ -238,14 +253,17 @@ Run an allocation-driven autoresearch loop on the template engine:
 *Point a Neon swarm at bloated self-hosted Docker/Python services and rewrite them into tiny, low-RAM Go binaries.*
 
 - **Author / Source:** @thekitze · [https://x.com/thekitze/status/2129833034585366943](https://x.com/thekitze/status/2129833034585366943)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `delusional` · **Runtimes:** `Neon Swarm` · **Discovery Channels:** `x-grok`
 
 ```text
+[Our reconstruction. The post does not give the prompt.]
+
 /goal Use a swarm to audit every self-hosted Python/Node service in this homelab stack, write behavioral integration tests against the running containers, and rewrite each service into a minimal single-binary Go implementation with identical API/UI behavior and drastically lower RAM and CPU usage.
 ```
 
-- **Verifier / Stop Signal:** Behavioral API/UI parity tests + Docker image size and steady-state RSS memory measurements.
-- **Observed Outcome / Receipts:** Rewrote ~99% of self-hosted Python stack into Go; massively slashed RAM usage for identical functionality.
+- **Verifier / Stop Signal:** None published. We suggest behavior tests against the running containers, plus RAM and image size before and after.
+- **Observed Outcome / Receipts:** The author says a Gemini Neon swarm rewrote 99 percent of their homelab apps in Go and freed a lot of RAM for the same functions. No before and after numbers and no parity check are published.
 
 ---
 
@@ -255,16 +273,19 @@ Run an allocation-driven autoresearch loop on the template engine:
 *Turn a 6-second multi-DB dashboard load into sub-second via disk caches, selective decoding, and WAL stat short-circuits.*
 
 - **Author / Source:** @theo (pingdotgg/t3code) · [https://github.com/pingdotgg/t3code/pull/49160](https://github.com/pingdotgg/t3code/pull/49160)
+- **Evidence:** `measured` (the method and data are public)
 - **Ambition:** `production` · **Runtimes:** `Neon Swarm`, `Claude Code` · **Discovery Channels:** `theo-t3`, `oss-forensics`
 
 ```text
+[Our reconstruction from the pull request. The exact prompt is not in it.]
+
 /goal Cut cold load time of the Usage tab across multi-machine histories by 90% without changing accuracy, deduplication, or consent boundaries.
 Profile real traces on large datasets (hundreds of SQLite DBs + thousands of transcript files), add persistent atomic disk caches, selective protobuf/WAL stat short-circuits, and verify exact numeric parity with the uncached path.
 ```
 
-- **Verifier / Stop Signal:** Exact numeric parity tests against uncached scans + real-trace cold load and window-switch latency measurements.
+- **Verifier / Stop Signal:** Benchmarks on real history before and after, 250 unit tests with new cache tests, 18 web and mobile usage tests, and 11 review rounds by a second model.
 - **Observed Outcome / Receipts:** t3code PR #49160 cut cold loads from >6s (4.4s first paint) and >300ms window switches down by ~90%.
-- **Primary Links:** [receipt 1](https://github.com/pingdotgg/t3code/pull/49160)
+- **Primary Links:** [receipt 1](https://github.com/pingdotgg/t3code/pull/49160) · [receipt 2](https://github.com/pingdotgg/t3code/issues/50658)
 
 ---
 
@@ -292,17 +313,22 @@ Profile real traces on large datasets (hundreds of SQLite DBs + thousands of tra
 *How to loop on migrating a mission-critical production API when verifying edge-case parity is harder than writing the Rust code.*
 
 - **Author / Source:** Anthropic Engineering · [https://www.anthropic.com/research/migrating-api-to-rust](https://www.anthropic.com/research/migrating-api-to-rust)
+- **Evidence:** `vendor` (the only evidence comes from someone selling the product)
 - **Ambition:** `moonshot` · **Runtimes:** `Claude Code`, `Enterprise Harness` · **Discovery Channels:** `anthropic`
 
 ```text
-Live-system migration loop (when generation is easier than verification):
-1. Build a shadow-traffic differential verifier comparing every status code, header, streaming chunk, and error edge case between the legacy Python service and the new Rust service.
-2. Replay real anonymized request corpora and fuzz malformed inputs; cluster every behavioral divergence.
-3. Loop: fix the highest-frequency divergence in Rust, re-run the full differential corpus, and expand regression tests until divergence reaches zero before progressive traffic cutover.
+[Our summary of the post. Anthropic published no prompt.]
+
+Move a live service when checking is harder than writing:
+1. Send each live request through the old and the new version. The model runs once and both versions handle the same reply.
+2. Compare every step on the way in and on the way out. Every step must match exactly.
+3. Log only the place and the size of a difference, not the customer's text.
+4. Group the differences. Send each new kind to an agent to fix, and have an engineer review the fix.
+5. After the fix is deployed, check it again on live traffic. Move public traffic only when the match holds.
 ```
 
-- **Verifier / Stop Signal:** Zero behavioral divergence across shadow-traffic differential replay + latency/memory benchmarks.
-- **Observed Outcome / Receipts:** Anthropic migrated their core production Messages API (serving customers, Claude Code, and Cowork) from Python to Rust (Nov 2026).
+- **Verifier / Stop Signal:** Shadow traffic: the model runs once, both versions handle the same request and reply, and every step must match exactly. Only the place and size of a difference are logged, not the text. Engineers review each fix.
+- **Observed Outcome / Receipts:** The Rust API uses about 70 percent less CPU per request and cuts median time to first token by about 20 percent. Claude wrote the first version of the core in about a week. In April it passed about 98 percent of its tests but matched only about a quarter of production inputs, so most of the work was checking. Public traffic moved to Rust in September 2026.
 - **Primary Links:** [receipt 1](https://www.anthropic.com/research/migrating-api-to-rust)
 
 ---
@@ -310,13 +336,15 @@ Live-system migration loop (when generation is easier than verification):
 <a id="proof-of-possibility-cross-model"></a>
 ## Proof-of-Possibility Cross-Model Handoff Loop (Neon → Opus/Fable)
 
-*Let Gemini Neon go wild for hours to prove an 'impossible' speedup, then hand its diff to Claude Opus/Fable to re-engineer cleanly.*
+*Let one model run for hours to prove that a hard speed goal can be met. Then give its branch to a second model to rebuild cleanly.*
 
 - **Author / Source:** @theo (Theo Browne) · [https://www.youtube.com/watch?v=fpjDwg-1ATA](https://www.youtube.com/watch?v=fpjDwg-1ATA)
-- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
 - **Ambition:** `delusional` · **Runtimes:** `Multi-Model / Council`, `Neon Swarm`, `Claude Code` · **Discovery Channels:** `theo-t3`
 
 ```text
+[Our version of the idea. No published prompt was found.]
+
 Phase 1 (Explorer. Gemini 4 Neon Swarm):
 "/goal Push this metric past 50% improvement. Build a benchmark harness first and don't stop until you prove it's possible."
 
@@ -325,28 +353,32 @@ Phase 2 (Craftsman: Claude Opus / Fable):
 ```
 
 - **Verifier / Stop Signal:** Preserved benchmark speedup from Phase 1 + clean, minimal, review-approved architecture in Phase 2.
-- **Observed Outcome / Receipts:** Theo's signature multi-model workflow combining Neon's relentless multi-hour performance hunting with Claude's code elegance.
+- **Observed Outcome / Receipts:** Recipe. The run behind it is real: Theo reports that Gemini 4 Neon reached 86 percent on a mobile speed goal in 12 hours, where other models had stopped at 8 and 30. That pull request (#47395) was cut down and closed without merging, and a smaller one (#51419) was merged at about 25 percent. We found no written source for the second phase, the clean rebuild by another model.
+- **Primary Links:** [receipt 1](https://x.com/theo/status/2128344768203927826) · [receipt 2](https://github.com/pingdotgg/t3code/pull/47395) · [receipt 3](https://github.com/pingdotgg/t3code/pull/51419) · [receipt 4](https://www.youtube.com/watch?v=fpjDwg-1ATA)
 
 ---
 
 <a id="cloudflare-vinext-1100-framework-rewrite"></a>
-## Cloudflare `vinext`: Clean-Room Framework Reimplementation in 1 Week ($1,100)
+## Cloudflare vinext: Next.js Rebuilt on Vite in One Week for About $1,100 in Tokens
 
-*Use an upstream framework's public API & test suite as a machine-readable spec to clean-room reimplement Next.js on Vite across ~800 coding sessions.*
+*Use a framework's public API and its own tests as the specification, and rebuild it on a new base over about 800 coding sessions.*
 
 - **Author / Source:** Steve Faulkner (Cloudflare · cloudflare/vinext) · [https://github.com/cloudflare/vinext](https://github.com/cloudflare/vinext)
+- **Evidence:** `measured` (the method and data are public)
 - **Ambition:** `moonshot` · **Runtimes:** `Claude Code`, `Autonomous Harness` · **Discovery Channels:** `oss-forensics`, `company-blog`
 
 ```text
+[Our reconstruction from the blog post, not a published prompt.]
+
 /goal Clean-room reimplement the target framework's public API surface on a modern faster core (e.g., Next.js App/Pages Router on Vite):
 1. Treat the upstream framework's public API contract and test fixtures as the authoritative specification.
 2. Build module by module (routing, SSR/RSC, server actions, middleware, caching), writing compatibility tests for every API surface before moving on.
 3. Run the full compatibility suite + real production sample apps after every batch; maintain an explicit 'Known Gaps' matrix so progress is brutally transparent.
 ```
 
-- **Verifier / Stop Signal:** Thousands of compatibility unit & integration tests + real upstream sample apps building and deploying cleanly.
-- **Observed Outcome / Receipts:** cloudflare/vinext (9,465★): built in ~1 week across ~800 AI coding sessions by 1 engineering director for ~$1,100 in tokens; faster builds, smaller bundles, native Workers deployment.
-- **Primary Links:** [receipt 1](https://github.com/cloudflare/vinext) · [receipt 2](https://blog.cloudflare.com/vinext/)
+- **Verifier / Stop Signal:** Over 1,700 Vitest tests and 380 Playwright tests, some ported from the Next.js suite, plus the App Router Playground.
+- **Observed Outcome / Receipts:** One engineering manager directed Claude through more than 800 sessions in under a week, for about $1,100 in tokens. On one 33-route test app, builds were up to 4.4 times faster and client bundles 57 percent smaller than Next.js 16. Three days after launch a security company published 24 findings it had checked by hand, and says they were fixed. Version 1.0 came out on 2026-09-28, with some Next.js features still incomplete.
+- **Primary Links:** [receipt 1](https://github.com/cloudflare/vinext) · [receipt 2](https://blog.cloudflare.com/vinext/) · [receipt 3](https://vinext.dev/blog/vinext-1-0) · [receipt 4](https://www.hacktron.ai/blog/hacking-cloudflare-vinext)
 
 ---
 

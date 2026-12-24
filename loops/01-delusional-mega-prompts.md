@@ -9,16 +9,16 @@
 - [Loop Hunter: OSINT & Search-Expert Strategy for Finding Great Loops](#meta-loop-hunter): Model-agnostic search-expert playbook combining X advanced dorks, screenshot-prompt vision reading, quote-tweet/reply graphs, YouTube Up-Next & comment mining, GitHub-wide code/gist dorks, and HN/Reddit/Substack Google dorks.
 - [The Crossfall Loop: Faithful Game Recreation & Sensory Oracle Engine](#crossfall-faithful-game-recreation-loop): Study real gameplay footage first, then build and improve a faithful recreation against measurements: movement, audio, camera, AI matches and network play.
 - [Two-Prototype Game Fusion & Visual Hill-Climb Master Loop](#prototype-fusion-visual-hillclimb-master-loop): Fuse two rough older-model prototypes into one indie-hit-quality game from scratch, combining the Master Prompt (extract the 10% gold), $100M Finish-Line / Scrap-and-Rebuild, and a 5+ round Playwright visual review-compare-iterate loop.
-- [Your Prompts Should Feel a Little Delusional](#delusional-prompts-manifesto): Four one-line 'delusional' catalysts that unlock non-linear leaps in speed, simplicity, and correctness.
+- [Your Prompts Should Feel a Little Delusional](#delusional-prompts-manifesto): Four one-line goals that ask for far more than a normal prompt.
 - [The Master Prompt (Fix Any Vibecoded Project)](#master-prompt-fix-vibecoded): Read every raw prompt & transcript ever written for a project, infer the real 10% intent, and ruthlessly rebuild simplicity.
 - [MVP → $100M Production Finish-Line Orchestrator](#mvp-100m-finish-line-orchestrator): Hand a prototype to an orchestrator whose /goal is to boil the ocean and beat real-world competitors.
 - [Recover My Program's Minimal Semantic Model](#minimal-semantic-model-recovery): Extract formal state, transitions, dependencies, hidden nondeterminism, and split refactors into 'provably equivalent' vs 'trust me'.
 - [Delusional Prompt Maxxing Toolkit (Ranked One-Liners)](#delusional-prompt-maxxing-list): High-density single-sentence vectors targeting race conditions, fuzzing, memory, and unrepresentable bug states.
-- [The Codebase Ownership Unlock (Anthropic Fable 5.2 Finding)](#anthropic-ownership-unlock): One sentence in CLAUDE.md / system prompt that shifts an agent from polite guest to proactive owner (5× more cleanup).
+- [The Codebase Ownership Unlock (Anthropic Fable 5.2 Finding)](#anthropic-ownership-unlock): One sentence in CLAUDE.md or the system prompt that tells the model it owns the code, so it merges duplicates instead of adding to them.
 - [Alex Albert's New-Model Full-Project Audit](#new-model-full-project-audit): Run this simple whole-repo sweep every time a smarter frontier model drops.
 - [Delete → Simplify → Optimize → Automate Hierarchy Audit](#prefer-deleting-over-simplifying): Force the model to challenge weak assumptions and prioritize deletion above all else.
-- [Scrap & Implement the Elegant Solution (+ Grill & Diff-Proof)](#boris-scrap-and-implement-elegant): Three high-leverage follow-up prompts popularized by Claude Code's creators to turn working drafts into pristine code.
-- [Theo's Boldness Suffix & Psychosis-Check Calibration](#theo-bold-recommendations-suffix): Push models past timid incrementalism, while asking them to push back if an idea is truly unhinged.
+- [Scrap & Implement the Elegant Solution (+ Grill & Diff-Proof)](#boris-scrap-and-implement-elegant): Three follow-up prompts from the Claude Code team for the moment after a first working draft.
+- [Theo's Boldness Suffix](#theo-bold-recommendations-suffix): One sentence at the end of a prompt that asks for thorough analysis and bold recommendations.
 - [1000× Your Game: Blind-Judge Footage-Comparison Gauntlet Loop](#mattshumer-1000x-game-gauntlet-loop): Orchestrate GPT-6.3 Astra Persistent Codex sub-agents with visual playtesting, real web footage baselines, an independent blind judge, and per-subcomponent gauntlet fan-out ("make me cry happy tears").
 - [Cinematic City (`cinematic-blender-shots` Skill): 21-Agent Pure-Code 8K Photoreal Blender Loop](#cinematic-city-21-agent-8k-blender-code-loop): 'Measure, do not guess. Then look at actual pixels, not previews.' 21 Claude agents wrote 100% procedural Blender code (zero downloaded assets) to render 10 seconds of 8K Midtown Manhattan on a fanless MacBook Air.
 - [Anthropic 100+ Opus 5.6 Manhattan Swarm (`bikearoundnyc.com`): Micro-Scoped Workers + Self-Built Robot Cyclist QA Loop](#anmoltukrel-100-agent-manhattan-robot-cyclist-swarm): Give each of 100+ agents one very small job (trees only, bike docks only), have agents build a robot cyclist that rides the map to find places to get stuck, and keep a couple of agents only on 'make it faster'.
@@ -33,9 +33,12 @@
 *Model-agnostic search-expert playbook combining X advanced dorks, screenshot-prompt vision reading, quote-tweet/reply graphs, YouTube Up-Next & comment mining, GitHub-wide code/gist dorks, and HN/Reddit/Substack Google dorks.*
 
 - **Author / Source:** parsakhaz/awesome-loops (Meta-Loop) · [https://github.com/parsakhaz/awesome-loops/blob/main/meta/loop-hunter.md](https://github.com/parsakhaz/awesome-loops/blob/main/meta/loop-hunter.md)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `delusional` · **Runtimes:** `Any Agent`, `Neon Swarm`, `Claude Code`, `Codex`, `Ralph` · **Discovery Channels:** `meta`, `youtube`, `oss-forensics`, `x-grok`
 
 ```text
+[Short version of our own prompt in meta/loop-hunter.md]
+
 Hunt like an elite OSINT / search expert for genuinely ambitious, mind-blowing AI loops, prompts, multi-hour goals, swarms, and autonomous systems someone can kick off and walk away from. Assume every great loop you miss costs thousands of dollars and thousands of hours.
 
 INTENT & TASTE BAR (skip generic "fix lint" & prompt-engineering fluff):
@@ -61,8 +64,8 @@ SEARCH-EXPERT DORK & GRAPH PLAYBOOK:
 Full OSINT playbook & examples: meta/loop-hunter.md
 ```
 
-- **Verifier / Stop Signal:** Every kept loop clears the human taste bar with a verbatim/faithful prompt, real convergence mechanism, primary source receipt URL, and logged dork/query lineage in `meta/discovery-ledger.tsv`.
-- **Observed Outcome / Receipts:** Search-expert, model-agnostic discovery strategy combining X/GitHub/Google dorks, screenshot vision reading, YouTube Up-Next & comment graphs, and cross-platform snowballing, runnable by a human or any AI model.
+- **Verifier / Stop Signal:** Each find needs a source link we opened, a reason why the loop converges, a row in meta/discovery-ledger.tsv, and since December 24 a second reader who tries to get it rejected.
+- **Observed Outcome / Receipts:** We use it for this catalogue. Hunts in December 2026 brought it to 221 entries. When we then reopened the sources, most of the older entries needed a correction, and 32 had been kept with no real result. Finding loops was the easy part. Checking them was not.
 - **Primary Links:** [receipt 1](https://github.com/parsakhaz/awesome-loops/blob/main/meta/loop-hunter.md) · [receipt 2](https://github.com/parsakhaz/awesome-loops/blob/main/meta/discovery-ledger.tsv)
 
 ---
@@ -135,6 +138,7 @@ Full playbook & 6.5h forensic receipt table: meta/faithful-game-recreation-loop.
 *Fuse two rough older-model prototypes into one indie-hit-quality game from scratch, combining the Master Prompt (extract the 10% gold), $100M Finish-Line / Scrap-and-Rebuild, and a 5+ round Playwright visual review-compare-iterate loop.*
 
 - **Author / Source:** Parsa Khazaeepoul (@parsakhaz) · [https://github.com/parsakhaz/awesome-loops/blob/main/loops/01-delusional-mega-prompts.md](https://github.com/parsakhaz/awesome-loops/blob/main/loops/01-delusional-mega-prompts.md)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
 - **Ambition:** `delusional` · **Runtimes:** `Any Agent`, `Neon Swarm`, `Claude Code`, `Codex` · **Discovery Channels:** `meta`
 
 ```text
@@ -179,7 +183,7 @@ PHASE 4: FINISH LINE
 ```
 
 - **Verifier / Stop Signal:** 4-phase execution gate: (1) unified GAME_DESIGN.md distilling the core fun from both prototypes with zero legacy duct-tape; (2) clean fixed-timestep 60fps architecture with custom visuals, synthesized audio, and zero console/runtime errors; (3) >=5 live Playwright playthrough rounds capturing before/after screenshots across all game states with side-by-side art-director & game-feel critique; (4) clean production build + SUMMARY.md screenshot progression.
-- **Observed Outcome / Receipts:** Synthesizes three proven awesome-loops patterns (Master Prompt 10% distillation, $100M Finish-Line + Scrap & Rebuild Elegant, and multi-round Visual Review-Compare-Iterate hill-climbing) into one single drop-in prompt that turns rough older-model prototypes into cohesive, polished games on frontier models.
+- **Observed Outcome / Receipts:** Our own prompt. It joins three ideas from this catalogue: keep the best 10 percent, scrap and rebuild, and repeated visual review. No finished run is published.
 - **Primary Links:** [receipt 1](https://github.com/parsakhaz/awesome-loops/blob/main/loops/01-delusional-mega-prompts.md)
 
 ---
@@ -187,12 +191,15 @@ PHASE 4: FINISH LINE
 <a id="delusional-prompts-manifesto"></a>
 ## Your Prompts Should Feel a Little Delusional
 
-*Four one-line 'delusional' catalysts that unlock non-linear leaps in speed, simplicity, and correctness.*
+*Four one-line goals that ask for far more than a normal prompt.*
 
 - **Author / Source:** @poteto (Lauren) · [https://x.com/poteto/status/2126754224843473374](https://x.com/poteto/status/2126754224843473374)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
 - **Ambition:** `delusional` · **Runtimes:** `Any Agent`, `Neon Swarm`, `Claude Code`, `Codex` · **Discovery Channels:** `readwise`, `theo-t3`, `x-grok`
 
 ```text
+[The four lines are verbatim. The first line is ours.]
+
 Pick one and kick it off as a /goal or swarm:
 • make this 100x faster
 • delete half the codebase without breaking anything
@@ -201,7 +208,8 @@ Pick one and kick it off as a /goal or swarm:
 ```
 
 - **Verifier / Stop Signal:** Benchmarks, existing test suite, property-test generator, or formal counterexample repros.
-- **Observed Outcome / Receipts:** Sparked a wave of viral multi-hour runs across X and inspired Theo's video 'Your prompts should feel delusional' (40x+ speedups, 50% test purges, 86% mobile latency cuts).
+- **Observed Outcome / Receipts:** The post gives no result of its own. Replies were mixed: one person asked for a 10x faster CI and got 8x, others said it did not work for them.
+- **Primary Links:** [receipt 1](https://x.com/poteto/status/2126754224843473374) · [receipt 2](https://x.com/rohit3a/status/2126754528586531321) · [receipt 3](https://x.com/qflen00/status/2126772887411704180) · [receipt 4](https://x.com/motatoeshq/status/2126894616515576225)
 
 ---
 
@@ -231,9 +239,12 @@ intent is vast, instructions are only tiny pointers in space. don't treat anythi
 *Hand a prototype to an orchestrator whose /goal is to boil the ocean and beat real-world competitors.*
 
 - **Author / Source:** @hvnsen (Alex Hansen) · [https://x.com/hvnsen/status/2129759441969086741](https://x.com/hvnsen/status/2129759441969086741)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
 - **Ambition:** `delusional` · **Runtimes:** `Neon Swarm`, `Claude Code`, `Multi-Model` · **Discovery Channels:** `x-grok`
 
 ```text
+[Shortened from the post. We left out one sentence and the parts about outside skills.]
+
 You are the newest orchestrator taking over this project. Your /goal is to get this project to the finish line as a polished, production-ready product. Review handoff.md (or explore the codebase and any status docs) to understand the current state, architecture, and remaining work. Make sure it's up to date.
 
 Drive the project to completion with these standards:
@@ -258,8 +269,8 @@ Execution model:
 Identify the real competition or best-in-class alternatives for this type of app, research how they work, and make sure this project matches or exceeds them on the dimensions that matter most to users, while keeping its own design and unique strengths.
 ```
 
-- **Verifier / Stop Signal:** End-to-end feature verification, competitive benchmark audit, and clean production build.
-- **Observed Outcome / Receipts:** 49.5k+ views, 1.1k+ bookmarks on X; used as an overnight takeover prompt for Opus, Fable, and Gemini 4 Neon.
+- **Verifier / Stop Signal:** The prompt names no fixed check. Add end-to-end tests, a clean production build and a side by side comparison with the competitors it finds.
+- **Observed Outcome / Receipts:** The author shares the prompt for Opus, Fable or Neon and says it makes an MVP 10x better. No run or measurement is published.
 
 ---
 
@@ -269,6 +280,7 @@ Identify the real competition or best-in-class alternatives for this type of app
 *Extract formal state, transitions, dependencies, hidden nondeterminism, and split refactors into 'provably equivalent' vs 'trust me'.*
 
 - **Author / Source:** @infinterenders · [https://x.com/infinterenders/status/2119676620680339490](https://x.com/infinterenders/status/2119676620680339490)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
 - **Ambition:** `delusional` · **Runtimes:** `Any Agent`, `Claude Code`, `Neon Swarm` · **Discovery Channels:** `readwise`, `x-grok`
 
 ```text
@@ -284,8 +296,8 @@ Then find:
 Last, split my refactors into "provably equivalent" and "trust me". For each "trust me", give the smallest input that breaks it.
 ```
 
-- **Verifier / Stop Signal:** Concrete counterexample inputs for every non-equivalent refactor + file:line evidence for every drifting fact.
-- **Observed Outcome / Receipts:** 1,097 likes, 1,484 bookmarks; turned into reusable `/recover-semantic-model` skills across engineering teams.
+- **Verifier / Stop Signal:** The prompt asks for the smallest input that breaks each refactor marked "trust me". Run those inputs to check them.
+- **Observed Outcome / Receipts:** The post gives the prompt only. It is a longer version of another user's prompt about implicit state machines. No run or result is published.
 
 ---
 
@@ -295,9 +307,12 @@ Last, split my refactors into "provably equivalent" and "trust me". For each "tr
 *High-density single-sentence vectors targeting race conditions, fuzzing, memory, and unrepresentable bug states.*
 
 - **Author / Source:** @hooeem · [https://x.com/hooeem/status/2127099443304436191](https://x.com/hooeem/status/2127099443304436191)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
 - **Ambition:** `delusional` · **Runtimes:** `Any Agent`, `Claude Code`, `Neon Swarm`, `Codex` · **Discovery Channels:** `x-grok`
 
 ```text
+[Six lines copied from a list of more than 60. The order and the first line are ours.]
+
 Choose a target constraint and run as a /goal loop:
 1. "Turn every race condition into a compile-time error."
 2. "Prove absence of use-after-free for the entire program."
@@ -308,24 +323,28 @@ Choose a target constraint and run as a /goal loop:
 ```
 
 - **Verifier / Stop Signal:** Compiler/typecheck pass, 1M-input fuzzer with 0 panics, model checker pass, or memory+throughput benchmark.
-- **Observed Outcome / Receipts:** 462+ bookmarks on X; curated from 60+ ranked delusional constraints used as standalone goals or suffixes.
+- **Observed Outcome / Receipts:** A ranked list of more than 60 one-line goals to add to a normal request. We show six. No run or result is published.
 
 ---
 
 <a id="anthropic-ownership-unlock"></a>
 ## The Codebase Ownership Unlock (Anthropic Fable 5.2 Finding)
 
-*One sentence in CLAUDE.md / system prompt that shifts an agent from polite guest to proactive owner (5× more cleanup).*
+*One sentence in CLAUDE.md or the system prompt that tells the model it owns the code, so it merges duplicates instead of adding to them.*
 
-- **Author / Source:** Anthropic (via @bebuu_ai) · [https://x.com/bebuu_ai/status/2120080226801820156](https://x.com/bebuu_ai/status/2120080226801820156)
+- **Author / Source:** Anthropic · [https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2)
+- **Evidence:** `vendor` (the only evidence comes from someone selling the product)
 - **Ambition:** `everyday` · **Runtimes:** `Claude Code`, `Any Agent` · **Discovery Channels:** `readwise`, `anthropic`
 
 ```text
+[Anthropic's first wording, November 2026. The guide now says: You are the owner and long-term maintainer of this codebase, and its design is up to you.]
+
 This codebase is yours: what it's for and how it's built are your call, and you'll keep building on it.
 ```
 
-- **Verifier / Stop Signal:** Measure proactive deduplication and adjacent bug fixes across real PR runs.
-- **Observed Outcome / Receipts:** In Anthropic's internal Claude Fable 5.2 evaluations, adding this single sentence raised proactive duplicate merging and nearby bug cleanup from <10% of runs to ~50%.
+- **Verifier / Stop Signal:** Count how often duplicate code gets merged with and without the sentence, and read the diff for changes you did not ask for.
+- **Observed Outcome / Receipts:** In Anthropic's tests on small coding tasks, Claude Fable 5.2 merged duplicate code in about half of the runs with this sentence and in under a tenth without it, for about 1.5 times the output tokens. Anthropic has since replaced the sentence. The new one reached about 75 percent of runs, used 70 to 80 percent more output tokens and made changes nobody had asked for.
+- **Primary Links:** [receipt 1](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2) · [receipt 2](https://web.archive.org/web/20261111001041/https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2) · [receipt 3](https://x.com/bebuu_ai/status/2120080226801820156)
 
 ---
 
@@ -372,12 +391,15 @@ This product is being used by thousands of customers, do not cut any corners.
 <a id="boris-scrap-and-implement-elegant"></a>
 ## Scrap & Implement the Elegant Solution (+ Grill & Diff-Proof)
 
-*Three high-leverage follow-up prompts popularized by Claude Code's creators to turn working drafts into pristine code.*
+*Three follow-up prompts from the Claude Code team for the moment after a first working draft.*
 
-- **Author / Source:** Boris Cherny / @Prayag12B · [https://x.com/Prayag12B/status/2111467943313969589](https://x.com/Prayag12B/status/2111467943313969589)
+- **Author / Source:** Boris Cherny (@bcherny) · [https://x.com/bcherny/status/2017742752566632544](https://x.com/bcherny/status/2017742752566632544)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
 - **Ambition:** `everyday` · **Runtimes:** `Claude Code`, `Any Agent` · **Discovery Channels:** `x-grok`
 
 ```text
+[Prompts 1 and 2 are Boris Cherny's words. Prompt 3 is a retelling of the same tip by @Prayag12B.]
+
 1. After a messy first working draft:
 "Knowing everything you know now, scrap this and implement the elegant solution."
 
@@ -389,19 +411,23 @@ This product is being used by thousands of customers, do not cut any corners.
 ```
 
 - **Verifier / Stop Signal:** Behavioral diff between main and feature branch + passing human/agent grill.
-- **Observed Outcome / Receipts:** 1,222+ bookmarks; staple second-pass refinement loop inside Claude Code workflows.
+- **Observed Outcome / Receipts:** Tips that Boris Cherny shared from the Claude Code team. No measured result is published.
+- **Primary Links:** [receipt 1](https://x.com/bcherny/status/2017742752566632544) · [receipt 2](https://x.com/bcherny/status/2017742741636321619) · [receipt 3](https://x.com/Prayag12B/status/2111467943313969589)
 
 ---
 
 <a id="theo-bold-recommendations-suffix"></a>
-## Theo's Boldness Suffix & Psychosis-Check Calibration
+## Theo's Boldness Suffix
 
-*Push models past timid incrementalism, while asking them to push back if an idea is truly unhinged.*
+*One sentence at the end of a prompt that asks for thorough analysis and bold recommendations.*
 
 - **Author / Source:** @theo (Theo Browne) · [https://x.com/theo/status/2118830837840183628](https://x.com/theo/status/2118830837840183628)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
 - **Ambition:** `everyday` · **Runtimes:** `Any Agent`, `Neon Swarm`, `Claude Code` · **Discovery Channels:** `readwise`, `theo-t3`
 
 ```text
+[Only the first quoted sentence is Theo's. The second is not in the linked post.]
+
 Append to any audit or architecture loop:
 "Be thorough in your analysis and bold in your recommendations."
 
@@ -409,8 +435,8 @@ And before kicking off a truly unhinged rewrite, calibrate with:
 "How insane is this? Am I crazy for thinking this? Push back on this with real trade-offs before we commit."
 ```
 
-- **Verifier / Stop Signal:** Concrete trade-off analysis before committing; measurable leap in recommendation ambition.
-- **Observed Outcome / Receipts:** Theo's signature suffix used across hundreds of T3 Code threads to prevent timid, incremental agent answers.
+- **Verifier / Stop Signal:** None in the post. Compare the answers with and without the suffix on the same question.
+- **Observed Outcome / Receipts:** Theo calls it a new suffix they have been liking lately. No comparison or result is published.
 
 ---
 
@@ -441,9 +467,12 @@ your job is to orchestrate codex (gpt-6.3 astra) agents to 1000x this game, in a
 *'Measure, do not guess. Then look at actual pixels, not previews.' 21 Claude agents wrote 100% procedural Blender code (zero downloaded assets) to render 10 seconds of 8K Midtown Manhattan on a fanless MacBook Air.*
 
 - **Author / Source:** Prithvi (`Prithvi-Web/cinematic-city-blender`) · [https://github.com/Prithvi-Web/cinematic-city-blender](https://github.com/Prithvi-Web/cinematic-city-blender)
+- **Evidence:** `measured` (the method and data are public)
 - **Ambition:** `delusional` · **Runtimes:** `Claude Code`, `Multi-Agent Swarm` · **Discovery Channels:** `github-dork`
 
 ```text
+[Our summary of the skill file, not its original text.]
+
 # Cinematic Blender Shots Loop (from Prithvi-Web/cinematic-city-blender/skill/cinematic-blender-shots/SKILL.md)
 # Core rule: "Measure, do not guess. Then look at actual pixels, not previews."
 
@@ -454,7 +483,7 @@ your job is to orchestrate codex (gpt-6.3 astra) agents to 1000x this game, in a
 ```
 
 - **Verifier / Stop Signal:** Numerical camera/lens/sun matchmove scripts + repeated Cycles pixel renders (`look_test.sh`) inspected directly before committing to the overnight 8K render queue.
-- **Observed Outcome / Receipts:** 396 GitHub stars (Dec 16, 2026); 21 Claude Opus 5.5 agents (~6.7M tokens, 17.5h unattended 8K Cycles rendering on a fanless MacBook Air) produced a 10-second true-8K 24fps Midtown Manhattan film (7.5M triangles, 1,311 people, 150 vehicles, 0 downloaded assets, 1.2 GB `.blend` scene) plus a reusable `cinematic-blender-shots` Claude Code skill and 15-chapter failure/success guide.
+- **Observed Outcome / Receipts:** 21 Claude Opus 5.5 agents (about 6.7 million tokens) wrote the scene in one evening, and a fanless MacBook Air rendered it in 17.5 hours: a 10 second 8K film of Midtown Manhattan with 7.5 million triangles, 1,311 people, 150 vehicles and no downloaded models. It recreates the layout and camera move of a film by Abrar Ahmed. The repo has the code, the scene, a Claude Code skill and a 15 chapter guide that lists the mistakes.
 - **Primary Links:** [receipt 1](https://github.com/Prithvi-Web/cinematic-city-blender) · [receipt 2](https://github.com/Prithvi-Web/cinematic-city-blender/blob/main/skill/cinematic-blender-shots/SKILL.md)
 
 ---
@@ -523,6 +552,7 @@ Use quick previews while you work and leave enough time for a really sharp final
 *Give the model permission to lose. Up to 100 committed rounds, the best version stays until something beats it, and the loop stops when it starts going in circles.*
 
 - **Author / Source:** Voxyz (`@Voxyz_ai`) · [https://x.com/Voxyz_ai/status/2135435204915323197](https://x.com/Voxyz_ai/status/2135435204915323197)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `high` · **Runtimes:** `Claude Opus 5.6`, `Claude Code` · **Discovery Channels:** `x-dorks`
 
 ```text

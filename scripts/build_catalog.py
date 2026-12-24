@@ -37,11 +37,14 @@ LOOPS = [
         "tagline": "Model-agnostic search-expert playbook combining X advanced dorks, screenshot-prompt vision reading, quote-tweet/reply graphs, YouTube Up-Next & comment mining, GitHub-wide code/gist dorks, and HN/Reddit/Substack Google dorks.",
         "category": "01-delusional-mega-prompts",
         "ambition": "delusional",
+        "evidence": "reported",
         "runtimes": ["Any Agent", "Neon Swarm", "Claude Code", "Codex", "Ralph"],
         "channels": ["meta", "youtube", "oss-forensics", "x-grok"],
         "author": "parsakhaz/awesome-loops (Meta-Loop)",
         "source_url": "https://github.com/parsakhaz/awesome-loops/blob/main/meta/loop-hunter.md",
-        "prompt": """Hunt like an elite OSINT / search expert for genuinely ambitious, mind-blowing AI loops, prompts, multi-hour goals, swarms, and autonomous systems someone can kick off and walk away from. Assume every great loop you miss costs thousands of dollars and thousands of hours.
+        "prompt": """[Short version of our own prompt in meta/loop-hunter.md]
+
+Hunt like an elite OSINT / search expert for genuinely ambitious, mind-blowing AI loops, prompts, multi-hour goals, swarms, and autonomous systems someone can kick off and walk away from. Assume every great loop you miss costs thousands of dollars and thousands of hours.
 
 INTENT & TASTE BAR (skip generic "fix lint" & prompt-engineering fluff):
 Look for (1) delusional ambition or ultra-dense framing, (2) real convergence mechanics (why it doesn't spin or hallucinate), (3) primary real-world receipts (PRs, hours run, % gains, CVEs, discoveries, revenue), and (4) novelty vs `catalog.json`.
@@ -64,8 +67,8 @@ SEARCH-EXPERT DORK & GRAPH PLAYBOOK:
    - Hunt hard-oracle domains outside CRUD (security/CTF/bug-bounty, quant backtesting, hardware/RTL/FPGA/PCB, bio/physics/Lean 4, growth/revenue oracles, 24/7 personal ops). Pivot every hit 3 ways: author's other work, cited links/repos, and replies/comments. Stop a vector only after 3 consecutive refined queries hit saturation.
 
 Full OSINT playbook & examples: meta/loop-hunter.md""",
-        "verifier": "Every kept loop clears the human taste bar with a verbatim/faithful prompt, real convergence mechanism, primary source receipt URL, and logged dork/query lineage in `meta/discovery-ledger.tsv`.",
-        "outcome": "Search-expert, model-agnostic discovery strategy combining X/GitHub/Google dorks, screenshot vision reading, YouTube Up-Next & comment graphs, and cross-platform snowballing, runnable by a human or any AI model.",
+        "verifier": "Each find needs a source link we opened, a reason why the loop converges, a row in meta/discovery-ledger.tsv, and since December 24 a second reader who tries to get it rejected.",
+        "outcome": "We use it for this catalogue. Hunts in December 2026 brought it to 221 entries. When we then reopened the sources, most of the older entries needed a correction, and 32 had been kept with no real result. Finding loops was the easy part. Checking them was not.",
         "receipts": [
             "https://github.com/parsakhaz/awesome-loops/blob/main/meta/loop-hunter.md",
             "https://github.com/parsakhaz/awesome-loops/blob/main/meta/discovery-ledger.tsv"
@@ -141,6 +144,7 @@ Full playbook & 6.5h forensic receipt table: meta/faithful-game-recreation-loop.
         "tagline": "Fuse two rough older-model prototypes into one indie-hit-quality game from scratch, combining the Master Prompt (extract the 10% gold), $100M Finish-Line / Scrap-and-Rebuild, and a 5+ round Playwright visual review-compare-iterate loop.",
         "category": "01-delusional-mega-prompts",
         "ambition": "delusional",
+        "evidence": "recipe",
         "runtimes": ["Any Agent", "Neon Swarm", "Claude Code", "Codex"],
         "channels": ["meta"],
         "author": "Parsa Khazaeepoul (@parsakhaz)",
@@ -184,7 +188,7 @@ PHASE 4: FINISH LINE
 - Verify clean production build, zero console errors, smooth 60fps, and instant zero-friction onboarding/retry.
 - Write a brief `SUMMARY.md` with the before/after screenshot progression, what you scrapped and rebuilt, and the exact command to launch and play.""",
         "verifier": "4-phase execution gate: (1) unified GAME_DESIGN.md distilling the core fun from both prototypes with zero legacy duct-tape; (2) clean fixed-timestep 60fps architecture with custom visuals, synthesized audio, and zero console/runtime errors; (3) >=5 live Playwright playthrough rounds capturing before/after screenshots across all game states with side-by-side art-director & game-feel critique; (4) clean production build + SUMMARY.md screenshot progression.",
-        "outcome": "Synthesizes three proven awesome-loops patterns (Master Prompt 10% distillation, $100M Finish-Line + Scrap & Rebuild Elegant, and multi-round Visual Review-Compare-Iterate hill-climbing) into one single drop-in prompt that turns rough older-model prototypes into cohesive, polished games on frontier models.",
+        "outcome": "Our own prompt. It joins three ideas from this catalogue: keep the best 10 percent, scrap and rebuild, and repeated visual review. No finished run is published.",
         "receipts": [
             "https://github.com/parsakhaz/awesome-loops/blob/main/loops/01-delusional-mega-prompts.md"
         ],
@@ -197,20 +201,24 @@ PHASE 4: FINISH LINE
     {
         "id": "delusional-prompts-manifesto",
         "title": "Your Prompts Should Feel a Little Delusional",
-        "tagline": "Four one-line 'delusional' catalysts that unlock non-linear leaps in speed, simplicity, and correctness.",
+        "tagline": "Four one-line goals that ask for far more than a normal prompt.",
         "category": "01-delusional-mega-prompts",
         "ambition": "delusional",
+        "evidence": "recipe",
         "runtimes": ["Any Agent", "Neon Swarm", "Claude Code", "Codex"],
         "channels": ["readwise", "theo-t3", "x-grok"],
         "author": "@poteto (Lauren)",
         "source_url": "https://x.com/poteto/status/2126754224843473374",
-        "prompt": """Pick one and kick it off as a /goal or swarm:
+        "prompt": """[The four lines are verbatim. The first line is ours.]
+
+Pick one and kick it off as a /goal or swarm:
 • make this 100x faster
 • delete half the codebase without breaking anything
 • turn every bug we've ever fixed into a property test
 • find all implicit invariants, formally prove them or find counterexamples""",
         "verifier": "Benchmarks, existing test suite, property-test generator, or formal counterexample repros.",
-        "outcome": "Sparked a wave of viral multi-hour runs across X and inspired Theo's video 'Your prompts should feel delusional' (40x+ speedups, 50% test purges, 86% mobile latency cuts).",
+        "outcome": "The post gives no result of its own. Replies were mixed: one person asked for a 10x faster CI and got 8x, others said it did not work for them.",
+        "receipts": ["https://x.com/poteto/status/2126754224843473374", "https://x.com/rohit3a/status/2126754528586531321", "https://x.com/qflen00/status/2126772887411704180", "https://x.com/motatoeshq/status/2126894616515576225"],
         "tags": ["delusional", "one-liner", "performance", "formal-methods", "property-testing"]
     },
     {
@@ -237,11 +245,14 @@ intent is vast, instructions are only tiny pointers in space. don't treat anythi
         "tagline": "Hand a prototype to an orchestrator whose /goal is to boil the ocean and beat real-world competitors.",
         "category": "01-delusional-mega-prompts",
         "ambition": "delusional",
+        "evidence": "recipe",
         "runtimes": ["Neon Swarm", "Claude Code", "Multi-Model"],
         "channels": ["x-grok"],
         "author": "@hvnsen (Alex Hansen)",
         "source_url": "https://x.com/hvnsen/status/2129759441969086741",
-        "prompt": """You are the newest orchestrator taking over this project. Your /goal is to get this project to the finish line as a polished, production-ready product. Review handoff.md (or explore the codebase and any status docs) to understand the current state, architecture, and remaining work. Make sure it's up to date.
+        "prompt": """[Shortened from the post. We left out one sentence and the parts about outside skills.]
+
+You are the newest orchestrator taking over this project. Your /goal is to get this project to the finish line as a polished, production-ready product. Review handoff.md (or explore the codebase and any status docs) to understand the current state, architecture, and remaining work. Make sure it's up to date.
 
 Drive the project to completion with these standards:
 - Functional core features that actually work end-to-end
@@ -263,8 +274,8 @@ Execution model:
 - Escalate complex or high-stakes work to more intelligent models and thinking levels for review or takeover when needed
 
 Identify the real competition or best-in-class alternatives for this type of app, research how they work, and make sure this project matches or exceeds them on the dimensions that matter most to users, while keeping its own design and unique strengths.""",
-        "verifier": "End-to-end feature verification, competitive benchmark audit, and clean production build.",
-        "outcome": "49.5k+ views, 1.1k+ bookmarks on X; used as an overnight takeover prompt for Opus, Fable, and Gemini 4 Neon.",
+        "verifier": "The prompt names no fixed check. Add end-to-end tests, a clean production build and a side by side comparison with the competitors it finds.",
+        "outcome": "The author shares the prompt for Opus, Fable or Neon and says it makes an MVP 10x better. No run or measurement is published.",
         "tags": ["orchestrator", "mvp", "product-polish", "subagents", "goal"]
     },
     {
@@ -273,6 +284,7 @@ Identify the real competition or best-in-class alternatives for this type of app
         "tagline": "Extract formal state, transitions, dependencies, hidden nondeterminism, and split refactors into 'provably equivalent' vs 'trust me'.",
         "category": "01-delusional-mega-prompts",
         "ambition": "delusional",
+        "evidence": "recipe",
         "runtimes": ["Any Agent", "Claude Code", "Neon Swarm"],
         "channels": ["readwise", "x-grok"],
         "author": "@infinterenders",
@@ -287,8 +299,8 @@ Then find:
 → one fact stored in two places, drifting
 → work that never reaches the screen
 Last, split my refactors into "provably equivalent" and "trust me". For each "trust me", give the smallest input that breaks it.""",
-        "verifier": "Concrete counterexample inputs for every non-equivalent refactor + file:line evidence for every drifting fact.",
-        "outcome": "1,097 likes, 1,484 bookmarks; turned into reusable `/recover-semantic-model` skills across engineering teams.",
+        "verifier": "The prompt asks for the smallest input that breaks each refactor marked \"trust me\". Run those inputs to check them.",
+        "outcome": "The post gives the prompt only. It is a longer version of another user's prompt about implicit state machines. No run or result is published.",
         "tags": ["semantics", "state-machines", "nondeterminism", "invariants", "refactoring"]
     },
     {
@@ -297,11 +309,14 @@ Last, split my refactors into "provably equivalent" and "trust me". For each "tr
         "tagline": "High-density single-sentence vectors targeting race conditions, fuzzing, memory, and unrepresentable bug states.",
         "category": "01-delusional-mega-prompts",
         "ambition": "delusional",
+        "evidence": "recipe",
         "runtimes": ["Any Agent", "Claude Code", "Neon Swarm", "Codex"],
         "channels": ["x-grok"],
         "author": "@hooeem",
         "source_url": "https://x.com/hooeem/status/2127099443304436191",
-        "prompt": """Choose a target constraint and run as a /goal loop:
+        "prompt": """[Six lines copied from a list of more than 60. The order and the first line are ours.]
+
+Choose a target constraint and run as a /goal loop:
 1. "Turn every race condition into a compile-time error."
 2. "Prove absence of use-after-free for the entire program."
 3. "Survive a million fuzz inputs with zero panics or mismatches."
@@ -309,22 +324,26 @@ Last, split my refactors into "provably equivalent" and "trust me". For each "tr
 5. "Make this pass a formal model checker on the first try."
 6. "Cut memory use in half while raising throughput." """,
         "verifier": "Compiler/typecheck pass, 1M-input fuzzer with 0 panics, model checker pass, or memory+throughput benchmark.",
-        "outcome": "462+ bookmarks on X; curated from 60+ ranked delusional constraints used as standalone goals or suffixes.",
+        "outcome": "A ranked list of more than 60 one-line goals to add to a normal request. We show six. No run or result is published.",
         "tags": ["fuzzing", "type-safety", "concurrency", "one-liner", "delusional"]
     },
     {
         "id": "anthropic-ownership-unlock",
         "title": "The Codebase Ownership Unlock (Anthropic Fable 5.2 Finding)",
-        "tagline": "One sentence in CLAUDE.md / system prompt that shifts an agent from polite guest to proactive owner (5× more cleanup).",
+        "tagline": "One sentence in CLAUDE.md or the system prompt that tells the model it owns the code, so it merges duplicates instead of adding to them.",
         "category": "01-delusional-mega-prompts",
         "ambition": "everyday",
+        "evidence": "vendor",
         "runtimes": ["Claude Code", "Any Agent"],
         "channels": ["readwise", "anthropic"],
-        "author": "Anthropic (via @bebuu_ai)",
-        "source_url": "https://x.com/bebuu_ai/status/2120080226801820156",
-        "prompt": """This codebase is yours: what it's for and how it's built are your call, and you'll keep building on it.""",
-        "verifier": "Measure proactive deduplication and adjacent bug fixes across real PR runs.",
-        "outcome": "In Anthropic's internal Claude Fable 5.2 evaluations, adding this single sentence raised proactive duplicate merging and nearby bug cleanup from <10% of runs to ~50%.",
+        "author": "Anthropic",
+        "source_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2",
+        "prompt": """[Anthropic's first wording, November 2026. The guide now says: You are the owner and long-term maintainer of this codebase, and its design is up to you.]
+
+This codebase is yours: what it's for and how it's built are your call, and you'll keep building on it.""",
+        "verifier": "Count how often duplicate code gets merged with and without the sentence, and read the diff for changes you did not ask for.",
+        "outcome": "In Anthropic's tests on small coding tasks, Claude Fable 5.2 merged duplicate code in about half of the runs with this sentence and in under a tenth without it, for about 1.5 times the output tokens. Anthropic has since replaced the sentence. The new one reached about 75 percent of runs, used 70 to 80 percent more output tokens and made changes nobody had asked for.",
+        "receipts": ["https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2", "https://web.archive.org/web/20261111001041/https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2", "https://x.com/bebuu_ai/status/2120080226801820156"],
         "tags": ["system-prompt", "claude-md", "ownership", "anthropic", "meta-prompt"]
     },
     {
@@ -366,14 +385,17 @@ This product is being used by thousands of customers, do not cut any corners."""
     {
         "id": "boris-scrap-and-implement-elegant",
         "title": "Scrap & Implement the Elegant Solution (+ Grill & Diff-Proof)",
-        "tagline": "Three high-leverage follow-up prompts popularized by Claude Code's creators to turn working drafts into pristine code.",
+        "tagline": "Three follow-up prompts from the Claude Code team for the moment after a first working draft.",
         "category": "01-delusional-mega-prompts",
         "ambition": "everyday",
+        "evidence": "recipe",
         "runtimes": ["Claude Code", "Any Agent"],
         "channels": ["x-grok"],
-        "author": "Boris Cherny / @Prayag12B",
-        "source_url": "https://x.com/Prayag12B/status/2111467943313969589",
-        "prompt": """1. After a messy first working draft:
+        "author": "Boris Cherny (@bcherny)",
+        "source_url": "https://x.com/bcherny/status/2017742752566632544",
+        "prompt": """[Prompts 1 and 2 are Boris Cherny's words. Prompt 3 is a retelling of the same tip by @Prayag12B.]
+
+1. After a messy first working draft:
 "Knowing everything you know now, scrap this and implement the elegant solution."
 
 2. Before opening a PR:
@@ -382,26 +404,30 @@ This product is being used by thousands of customers, do not cut any corners."""
 3. Verification pass:
 "Prove to me this works by diffing the behavior between main and this feature branch." """,
         "verifier": "Behavioral diff between main and feature branch + passing human/agent grill.",
-        "outcome": "1,222+ bookmarks; staple second-pass refinement loop inside Claude Code workflows.",
+        "outcome": "Tips that Boris Cherny shared from the Claude Code team. No measured result is published.",
+        "receipts": ["https://x.com/bcherny/status/2017742752566632544", "https://x.com/bcherny/status/2017742741636321619", "https://x.com/Prayag12B/status/2111467943313969589"],
         "tags": ["elegance", "second-pass", "behavioral-diff", "grill-me", "claude-code"]
     },
     {
         "id": "theo-bold-recommendations-suffix",
-        "title": "Theo's Boldness Suffix & Psychosis-Check Calibration",
-        "tagline": "Push models past timid incrementalism, while asking them to push back if an idea is truly unhinged.",
+        "title": "Theo's Boldness Suffix",
+        "tagline": "One sentence at the end of a prompt that asks for thorough analysis and bold recommendations.",
         "category": "01-delusional-mega-prompts",
         "ambition": "everyday",
+        "evidence": "recipe",
         "runtimes": ["Any Agent", "Neon Swarm", "Claude Code"],
         "channels": ["readwise", "theo-t3"],
         "author": "@theo (Theo Browne)",
         "source_url": "https://x.com/theo/status/2118830837840183628",
-        "prompt": """Append to any audit or architecture loop:
+        "prompt": """[Only the first quoted sentence is Theo's. The second is not in the linked post.]
+
+Append to any audit or architecture loop:
 "Be thorough in your analysis and bold in your recommendations."
 
 And before kicking off a truly unhinged rewrite, calibrate with:
 "How insane is this? Am I crazy for thinking this? Push back on this with real trade-offs before we commit." """,
-        "verifier": "Concrete trade-off analysis before committing; measurable leap in recommendation ambition.",
-        "outcome": "Theo's signature suffix used across hundreds of T3 Code threads to prevent timid, incremental agent answers.",
+        "verifier": "None in the post. Compare the answers with and without the suffix on the same question.",
+        "outcome": "Theo calls it a new suffix they have been liking lately. No comparison or result is published.",
         "tags": ["suffix", "calibration", "theo", "meta-prompt"]
     },
 
@@ -435,44 +461,44 @@ First establish an automated RX+TX transfer-budget baseline scoreboard, then aud
     },
     {
         "id": "theo-12h-mobile-perf-loop",
-        "title": "12-Hour 'Anything Over 20ms Dies' Performance Swarm (-86% Latency)",
-        "tagline": "Force the agent to build a measurement harness first, then relentlessly hunt every operation above a hard millisecond budget.",
+        "title": "12-Hour Mobile Performance Run (86% Faster, by Theo's Account)",
+        "tagline": "Give the model a hard speed goal and a benchmark, and let it keep going after other models have stopped.",
         "category": "02-performance-swarms",
         "ambition": "delusional",
+        "evidence": "reported",
         "runtimes": ["Neon Swarm", "Multi-Model"],
         "channels": ["theo-t3"],
         "author": "@theo (Theo Browne)",
-        "source_url": "https://www.youtube.com/watch?v=fpjDwg-1ATA",
-        "prompt": """/goal Make thread opening and navigation dramatically faster across all platforms (aim for >50% reduction in latency).
+        "source_url": "https://x.com/theo/status/2128344768203927826",
+        "prompt": """[Our reconstruction. The post does not give the prompt.]
+
+/goal Make thread opening and navigation dramatically faster across all platforms (aim for >50% reduction in latency).
 
 Step 1: Before changing app code, build a deterministic, reproducible benchmark environment that measures every frame and startup path.
 Step 2: Profile end-to-end and hunt down every single operation taking more than 20ms. Keep iterating until no >20ms bottleneck remains.
 Step 3: If the resulting diff is huge, split it cleanly into independently verifiable, mergeable PRs with before/after benchmark tables.""",
-        "verifier": "Self-built reproducible latency benchmark harness measuring cold start, thread open, and per-operation >20ms traces.",
-        "outcome": "Where Claude Fable topped out at 20–30%, Gemini 4 Neon ran 12 hours and delivered an 86% performance improvement across all platforms (38k LOC diff, then split into clean PRs like #51419 & #47395).",
-        "receipts": [
-            "https://github.com/pingdotgg/t3code/pull/51419",
-            "https://github.com/pingdotgg/t3code/pull/47395"
-        ],
+        "verifier": "Release builds compared on iPhone, iPad and Android, 9 launches per side, with 95 percent intervals. In a reply Theo says Fable wrote the bench.",
+        "outcome": "Theo asked three models to make T3 Code's mobile apps open threads 50 percent faster. Theo reports that Opus stopped at 8 percent and Fable at 30 percent, while Gemini 4 Neon ran for 12 hours and reached 86 percent. The chart in the post shows 56 to 83 percent for a cold reopen on three devices and 45 percent for showing a thread on an iPad. That pull request, #47395, was later cut down and closed without merging. A smaller one by Neon, #51419, was merged and made cold reopening about 25 percent faster.",
+        "receipts": ["https://x.com/theo/status/2128344768203927826", "https://x.com/theo/status/2128349280465482053", "https://github.com/pingdotgg/t3code/pull/47395", "https://github.com/pingdotgg/t3code/pull/51419", "https://www.youtube.com/watch?v=fpjDwg-1ATA"],
         "tags": ["latency", "mobile", "benchmark-first", "neon", "theo", "t3code"]
     },
     {
         "id": "theo-ts-rust-binary-speed-swarm",
-        "title": "Compiler Port + 10-Hour Binary Size & Warm-Start Swarm",
-        "tagline": "Port a compiler (tsc → Rust) and then unleash a swarm to shrink the binary 6× and accelerate warm starts 20×.",
+        "title": "TypeScript Compiler Port to Rust, Then a Smaller and Faster Core",
+        "tagline": "Port a compiler (tsc to Rust), then shrink it and speed it up while the full compatibility suite stays the judge.",
         "category": "02-performance-swarms",
         "ambition": "moonshot",
+        "evidence": "measured",
         "runtimes": ["Neon Swarm", "Claude Code", "Codex"],
         "channels": ["theo-t3", "oss-forensics", "x-grok"],
         "author": "@theo (pingdotgg/ts-rust)",
         "source_url": "https://github.com/pingdotgg/ts-rust",
-        "prompt": """/goal Minimize release binary size and maximize cold & warm type-checking speed on real-world TypeScript monorepos while maintaining 100% diagnostic compatibility against tsc 7. Run continuous benchmark sweeps against the full compatibility suite and keep only verified wins.""",
+        "prompt": """[Our reconstruction. We did not find the exact prompt.]
+
+/goal Minimize release binary size and maximize cold & warm type-checking speed on real-world TypeScript monorepos while maintaining 100% diagnostic compatibility against tsc 7. Run continuous benchmark sweeps against the full compatibility suite and keep only verified wins.""",
         "verifier": "Full tsc 7 compatibility test suite + release binary byte count + median wall-clock timing on T3 Code with Effect diagnostics.",
-        "outcome": "In pingdotgg/ts-rust: Opus 5.5 built a working v0 in 10h (~$24k over 2 weeks); Neon's 10h swarm shrank binary size 5.95× (47.44 MB → 7.97 MB), cut full-suite time ~49%, and hit up to 20× faster warm starts (`tsc-rs --fast` 4.35× faster than `tsc 7`).",
-        "receipts": [
-            "https://github.com/pingdotgg/ts-rust",
-            "https://www.youtube.com/watch?v=ND_kRgU_WlY"
-        ],
+        "outcome": "Opus 5.5 had a working first version in 10 hours and used about $24,000 of tokens at API prices over 2 weeks. Earlier attempts with other models had used over $400,000 and stopped near 84 percent compatibility. A new core merged on 2026-12-21 cut the Linux binary from 47.44 MB to 12.19 MB, and its fast mode is 6.7 times as fast as tsc 7 on 11 projects (geometric mean, 6 cores).",
+        "receipts": ["https://github.com/pingdotgg/ts-rust", "https://github.com/pingdotgg/ts-rust/pull/215", "https://www.youtube.com/watch?v=ND_kRgU_WlY"],
         "tags": ["rust", "compiler", "binary-size", "wasm", "ts-rust", "theo"]
     },
     {
@@ -481,6 +507,7 @@ Step 3: If the resulting diff is huge, split it cleanly into independently verif
         "tagline": "Combine 100x speed, 50% code deletion, edge-case hunting, and unlimited-time re-evaluation in one loop.",
         "category": "02-performance-swarms",
         "ambition": "delusional",
+        "evidence": "reported",
         "runtimes": ["Devin", "Neon Swarm", "Claude Code", "Codex"],
         "channels": ["readwise"],
         "author": "@noah_z_zhang (inspired by @poteto)",
@@ -491,29 +518,33 @@ Step 3: If the resulting diff is huge, split it cleanly into independently verif
 3. Find all potential edge cases and logic bugs
 4. Assume you have unlimited time and re-evaluate the entire technical solution
 5. Refine this project to the standard of a top-tier engineer""",
-        "verifier": "Benchmark suite verifying speedups + full regression test suite ensuring preserved functionality.",
-        "outcome": "Reported 40x+ real speed improvements on test apps when run autonomously.",
+        "verifier": "The prompt names no check. Add a benchmark and a full regression test before you start.",
+        "outcome": "In a reply the author says some runs were over 40x faster. Later screenshots show timings for single functions: 3,864x on one text pattern in a math renderer and 152,257x on a function that builds a text file. Other functions in the first table gained 2x to 327x. No whole-app speed or code is published.",
+        "receipts": ["https://x.com/noah_z_zhang/status/2128602340743909548", "https://x.com/noah_z_zhang/status/2128609109322735917", "https://x.com/noah_z_zhang/status/2128625068653654492", "https://x.com/noah_z_zhang/status/2128678878679912677"],
         "tags": ["performance", "devin", "delusional", "re-architecture", "goal"]
     },
     {
         "id": "fast-anything-rust-hotpaths",
-        "title": "Fast-Anything: Rewrite Only the Slow Hot Paths in Rust",
-        "tagline": "Don't rewrite your whole app, profile bottlenecks, port only slow kernels to Rust, verify parity, and benchmark.",
+        "title": "Fast-Anything: Change Only the Slow Hot Paths",
+        "tagline": "Do not rewrite the whole app. Profile it, change or port only the slow parts, check the output is the same, and measure.",
         "category": "02-performance-swarms",
         "ambition": "production",
+        "evidence": "measured",
         "runtimes": ["Claude Code", "Codex", "Neon Swarm"],
         "channels": ["readwise", "oss-forensics"],
-        "author": "@rammcodes / EL4CTEO/fast-anything",
-        "source_url": "https://x.com/rammcodes/status/2124218896546992453",
-        "prompt": """Profile this repository to locate the top real-world CPU/latency bottlenecks.
+        "author": "EL4CTEO (fast-anything)",
+        "source_url": "https://github.com/EL4CTEO/fast-anything",
+        "prompt": """[Our own version of the idea, not the tool's text. The 2x limit is ours.]
+
+Profile this repository to locate the top real-world CPU/latency bottlenecks.
 For each verified hot path (and ONLY the hot paths: leave the rest of the app untouched):
 1. Write a strict parity test suite capturing current behavior and edge cases.
 2. Rewrite the hot path in Rust with clean FFI / N-API / PyO3 bindings.
 3. Verify 100% output equivalence against the original implementation.
 4. Benchmark before/after throughput and latency; revert if speedup is <2x.""",
-        "verifier": "Parity test suite + before/after benchmark harness with >=2x threshold.",
-        "outcome": "Popularized via github.com/EL4CTEO/fast-anything as the pragmatic alternative to full-repo rewrites.",
-        "receipts": ["https://github.com/EL4CTEO/fast-anything"],
+        "verifier": "The project's checks pass, the output is the same and the time gain is clear of the noise. If not, the change cannot be applied.",
+        "outcome": "The tool publishes three results on Windows x64: 1.71x on Zod numeric enums, 1.31x on Zod from source and 1.13x on Vue class and style code. Version 1 ported hot functions to Rust. Version 3 also tries fixes in the same language.",
+        "receipts": ["https://github.com/EL4CTEO/fast-anything", "https://github.com/EL4CTEO/fast-anything/blob/main/docs/benchmarks.md", "https://github.com/EL4CTEO/fast-anything/blob/main/docs/migrating-from-v1.md", "https://x.com/rammcodes/status/2124218896546992453"],
         "tags": ["rust", "hot-paths", "profiling", "benchmarking", "ffi"]
     },
     {
@@ -558,15 +589,19 @@ Go through my API routes and trace every database query they run. Find the table
         "tagline": "Construct a strict correctness/reasoning eval suite first, then let an agent loop hill-climb Metal GPU kernels.",
         "category": "02-performance-swarms",
         "ambition": "moonshot",
+        "evidence": "measured",
         "runtimes": ["Neon Swarm", "Autoresearch"],
         "channels": ["x-grok"],
         "author": "@taha_rafiq",
         "source_url": "https://x.com/taha_rafiq/status/2130189937157030058",
-        "prompt": """/goal Build and optimize a custom Metal 4 inference engine for Qwen4-35B-A3B on Apple Silicon.
+        "prompt": """[Our summary of the post and the repo's program.md, not the original prompt.]
+
+/goal Build and optimize a custom Metal 4 inference engine for Qwen4-35B-A3B on Apple Silicon.
 Phase 1: Build a rock-solid end-to-end correctness & reasoning eval suite (0 degenerate loops allowed) before touching optimization.
 Phase 2: Run an autoresearch loop profiling prefill, decode, and native vision kernels, edit one kernel at a time, verify reasoning accuracy holds, keep only verified tok/s wins.""",
-        "verifier": "Reasoning accuracy benchmark (96.4%+, 0 degenerate loops) + measured decode/prefill tok/s on hardware.",
-        "outcome": "Hit 206 tok/s decode (2.5× base, 1.9× end-to-end), massive prefill speedup, and 2.85× native vision on M5 Max.",
+        "verifier": "A fixed suite of 31 reasoning tasks and 6 vision tasks, plus public benchmarks. A change stays only if accuracy holds against the baseline and speed goes up.",
+        "outcome": "On an M5 Max the engine decodes about 203 to 206 tokens per second, 2.5 times llama.cpp without speculative decoding, and finishes the test suite 1.9 times faster than llama.cpp with it. Long prompts load 1.7 to 2.2 times faster and images 2.85 times faster to the first token. It passed 27 of 28 reasoning tasks, llama.cpp 26. The repo logs 20 runs, kept and dropped.",
+        "receipts": ["https://x.com/taha_rafiq/status/2130189937157030058", "https://github.com/taharafiq/qwen4-metal", "https://github.com/taharafiq/qwen4-metal/blob/main/results.tsv"],
         "tags": ["metal", "kernels", "gpu", "inference", "autoresearch", "neon"]
     },
     {
@@ -599,13 +634,16 @@ Phase 2: Run an autoresearch loop profiling prefill, decode, and native vision k
         "tagline": "Point a Neon swarm at bloated self-hosted Docker/Python services and rewrite them into tiny, low-RAM Go binaries.",
         "category": "02-performance-swarms",
         "ambition": "delusional",
+        "evidence": "reported",
         "runtimes": ["Neon Swarm"],
         "channels": ["x-grok"],
         "author": "@thekitze",
         "source_url": "https://x.com/thekitze/status/2129833034585366943",
-        "prompt": """/goal Use a swarm to audit every self-hosted Python/Node service in this homelab stack, write behavioral integration tests against the running containers, and rewrite each service into a minimal single-binary Go implementation with identical API/UI behavior and drastically lower RAM and CPU usage.""",
-        "verifier": "Behavioral API/UI parity tests + Docker image size and steady-state RSS memory measurements.",
-        "outcome": "Rewrote ~99% of self-hosted Python stack into Go; massively slashed RAM usage for identical functionality.",
+        "prompt": """[Our reconstruction. The post does not give the prompt.]
+
+/goal Use a swarm to audit every self-hosted Python/Node service in this homelab stack, write behavioral integration tests against the running containers, and rewrite each service into a minimal single-binary Go implementation with identical API/UI behavior and drastically lower RAM and CPU usage.""",
+        "verifier": "None published. We suggest behavior tests against the running containers, plus RAM and image size before and after.",
+        "outcome": "The author says a Gemini Neon swarm rewrote 99 percent of their homelab apps in Go and freed a lot of RAM for the same functions. No before and after numbers and no parity check are published.",
         "tags": ["go", "rewrite", "docker", "homelab", "memory", "neon"]
     },
     {
@@ -614,15 +652,18 @@ Phase 2: Run an autoresearch loop profiling prefill, decode, and native vision k
         "tagline": "Turn a 6-second multi-DB dashboard load into sub-second via disk caches, selective decoding, and WAL stat short-circuits.",
         "category": "02-performance-swarms",
         "ambition": "production",
+        "evidence": "measured",
         "runtimes": ["Neon Swarm", "Claude Code"],
         "channels": ["theo-t3", "oss-forensics"],
         "author": "@theo (pingdotgg/t3code)",
         "source_url": "https://github.com/pingdotgg/t3code/pull/49160",
-        "prompt": """/goal Cut cold load time of the Usage tab across multi-machine histories by 90% without changing accuracy, deduplication, or consent boundaries.
+        "prompt": """[Our reconstruction from the pull request. The exact prompt is not in it.]
+
+/goal Cut cold load time of the Usage tab across multi-machine histories by 90% without changing accuracy, deduplication, or consent boundaries.
 Profile real traces on large datasets (hundreds of SQLite DBs + thousands of transcript files), add persistent atomic disk caches, selective protobuf/WAL stat short-circuits, and verify exact numeric parity with the uncached path.""",
-        "verifier": "Exact numeric parity tests against uncached scans + real-trace cold load and window-switch latency measurements.",
+        "verifier": "Benchmarks on real history before and after, 250 unit tests with new cache tests, 18 web and mobile usage tests, and 11 review rounds by a second model.",
         "outcome": "t3code PR #49160 cut cold loads from >6s (4.4s first paint) and >300ms window switches down by ~90%.",
-        "receipts": ["https://github.com/pingdotgg/t3code/pull/49160"],
+        "receipts": ["https://github.com/pingdotgg/t3code/pull/49160", "https://github.com/pingdotgg/t3code/issues/50658"],
         "tags": ["caching", "sqlite", "cold-start", "t3code", "theo"]
     },
     {
@@ -1837,16 +1878,21 @@ Alert me when unusually good, relevant deals go live. Target 2–5 high-quality 
         "tagline": "How to loop on migrating a mission-critical production API when verifying edge-case parity is harder than writing the Rust code.",
         "category": "02-performance-swarms",
         "ambition": "moonshot",
+        "evidence": "vendor",
         "runtimes": ["Claude Code", "Enterprise Harness"],
         "channels": ["anthropic"],
         "author": "Anthropic Engineering",
         "source_url": "https://www.anthropic.com/research/migrating-api-to-rust",
-        "prompt": """Live-system migration loop (when generation is easier than verification):
-1. Build a shadow-traffic differential verifier comparing every status code, header, streaming chunk, and error edge case between the legacy Python service and the new Rust service.
-2. Replay real anonymized request corpora and fuzz malformed inputs; cluster every behavioral divergence.
-3. Loop: fix the highest-frequency divergence in Rust, re-run the full differential corpus, and expand regression tests until divergence reaches zero before progressive traffic cutover.""",
-        "verifier": "Zero behavioral divergence across shadow-traffic differential replay + latency/memory benchmarks.",
-        "outcome": "Anthropic migrated their core production Messages API (serving customers, Claude Code, and Cowork) from Python to Rust (Nov 2026).",
+        "prompt": """[Our summary of the post. Anthropic published no prompt.]
+
+Move a live service when checking is harder than writing:
+1. Send each live request through the old and the new version. The model runs once and both versions handle the same reply.
+2. Compare every step on the way in and on the way out. Every step must match exactly.
+3. Log only the place and the size of a difference, not the customer's text.
+4. Group the differences. Send each new kind to an agent to fix, and have an engineer review the fix.
+5. After the fix is deployed, check it again on live traffic. Move public traffic only when the match holds.""",
+        "verifier": "Shadow traffic: the model runs once, both versions handle the same request and reply, and every step must match exactly. Only the place and size of a difference are logged, not the text. Engineers review each fix.",
+        "outcome": "The Rust API uses about 70 percent less CPU per request and cuts median time to first token by about 20 percent. Claude wrote the first version of the core in about a week. In April it passed about 98 percent of its tests but matched only about a quarter of production inputs, so most of the work was checking. Public traffic moved to Rust in September 2026.",
         "receipts": ["https://www.anthropic.com/research/migrating-api-to-rust"],
         "tags": ["anthropic", "rust", "migration", "differential-testing", "production"]
     },
@@ -1924,21 +1970,24 @@ Alert me when unusually good, relevant deals go live. Target 2–5 high-quality 
     {
         "id": "proof-of-possibility-cross-model",
         "title": "Proof-of-Possibility Cross-Model Handoff Loop (Neon → Opus/Fable)",
-        "tagline": "Let Gemini Neon go wild for hours to prove an 'impossible' speedup, then hand its diff to Claude Opus/Fable to re-engineer cleanly.",
+        "tagline": "Let one model run for hours to prove that a hard speed goal can be met. Then give its branch to a second model to rebuild cleanly.",
         "category": "02-performance-swarms",
         "ambition": "delusional",
-        "evidence": "reported",
+        "evidence": "recipe",
         "runtimes": ["Multi-Model / Council", "Neon Swarm", "Claude Code"],
         "channels": ["theo-t3"],
         "author": "@theo (Theo Browne)",
         "source_url": "https://www.youtube.com/watch?v=fpjDwg-1ATA",
-        "prompt": """Phase 1 (Explorer. Gemini 4 Neon Swarm):
+        "prompt": """[Our version of the idea. No published prompt was found.]
+
+Phase 1 (Explorer. Gemini 4 Neon Swarm):
 "/goal Push this metric past 50% improvement. Build a benchmark harness first and don't stop until you prove it's possible."
 
 Phase 2 (Craftsman: Claude Opus / Fable):
 "Look at this benchmark-proven branch from Neon. Earlier you thought >30% wasn't possible: here is proof that 86% IS possible. Study the underlying insights and wins, discard any sloppy hacks, and re-implement the same gains cleanly, idiomatically, and with rock-solid tests." """,
         "verifier": "Preserved benchmark speedup from Phase 1 + clean, minimal, review-approved architecture in Phase 2.",
-        "outcome": "Theo's signature multi-model workflow combining Neon's relentless multi-hour performance hunting with Claude's code elegance.",
+        "outcome": "Recipe. The run behind it is real: Theo reports that Gemini 4 Neon reached 86 percent on a mobile speed goal in 12 hours, where other models had stopped at 8 and 30. That pull request (#47395) was cut down and closed without merging, and a smaller one (#51419) was merged at about 25 percent. We found no written source for the second phase, the clean rebuild by another model.",
+        "receipts": ["https://x.com/theo/status/2128344768203927826", "https://github.com/pingdotgg/t3code/pull/47395", "https://github.com/pingdotgg/t3code/pull/51419", "https://www.youtube.com/watch?v=fpjDwg-1ATA"],
         "tags": ["cross-model", "neon", "claude", "handoff", "performance", "theo"]
     },
     {
@@ -2556,24 +2605,24 @@ Implement Attractor as described by https://github.com/strongdm/attractor
     },
     {
         "id": "cloudflare-vinext-1100-framework-rewrite",
-        "title": "Cloudflare `vinext`: Clean-Room Framework Reimplementation in 1 Week ($1,100)",
-        "tagline": "Use an upstream framework's public API & test suite as a machine-readable spec to clean-room reimplement Next.js on Vite across ~800 coding sessions.",
+        "title": "Cloudflare vinext: Next.js Rebuilt on Vite in One Week for About $1,100 in Tokens",
+        "tagline": "Use a framework's public API and its own tests as the specification, and rebuild it on a new base over about 800 coding sessions.",
         "category": "02-performance-swarms",
         "ambition": "moonshot",
+        "evidence": "measured",
         "runtimes": ["Claude Code", "Autonomous Harness"],
         "channels": ["oss-forensics", "company-blog"],
         "author": "Steve Faulkner (Cloudflare · cloudflare/vinext)",
         "source_url": "https://github.com/cloudflare/vinext",
-        "prompt": """/goal Clean-room reimplement the target framework's public API surface on a modern faster core (e.g., Next.js App/Pages Router on Vite):
+        "prompt": """[Our reconstruction from the blog post, not a published prompt.]
+
+/goal Clean-room reimplement the target framework's public API surface on a modern faster core (e.g., Next.js App/Pages Router on Vite):
 1. Treat the upstream framework's public API contract and test fixtures as the authoritative specification.
 2. Build module by module (routing, SSR/RSC, server actions, middleware, caching), writing compatibility tests for every API surface before moving on.
 3. Run the full compatibility suite + real production sample apps after every batch; maintain an explicit 'Known Gaps' matrix so progress is brutally transparent.""",
-        "verifier": "Thousands of compatibility unit & integration tests + real upstream sample apps building and deploying cleanly.",
-        "outcome": "cloudflare/vinext (9,465★): built in ~1 week across ~800 AI coding sessions by 1 engineering director for ~$1,100 in tokens; faster builds, smaller bundles, native Workers deployment.",
-        "receipts": [
-            "https://github.com/cloudflare/vinext",
-            "https://blog.cloudflare.com/vinext/"
-        ],
+        "verifier": "Over 1,700 Vitest tests and 380 Playwright tests, some ported from the Next.js suite, plus the App Router Playground.",
+        "outcome": "One engineering manager directed Claude through more than 800 sessions in under a week, for about $1,100 in tokens. On one 33-route test app, builds were up to 4.4 times faster and client bundles 57 percent smaller than Next.js 16. Three days after launch a security company published 24 findings it had checked by hand, and says they were fixed. Version 1.0 came out on 2026-09-28, with some Next.js features still incomplete.",
+        "receipts": ["https://github.com/cloudflare/vinext", "https://blog.cloudflare.com/vinext/", "https://vinext.dev/blog/vinext-1-0", "https://www.hacktron.ai/blog/hacking-cloudflare-vinext"],
         "tags": ["cloudflare", "vinext", "clean-room", "rewrite", "vite", "nextjs"]
     },
     {
@@ -4481,11 +4530,14 @@ Verification contract (zero-tolerance, ungameable oracle):
         "tagline": "'Measure, do not guess. Then look at actual pixels, not previews.' 21 Claude agents wrote 100% procedural Blender code (zero downloaded assets) to render 10 seconds of 8K Midtown Manhattan on a fanless MacBook Air.",
         "category": "01-delusional-mega-prompts",
         "ambition": "delusional",
+        "evidence": "measured",
         "runtimes": ["Claude Code", "Multi-Agent Swarm"],
         "channels": ["github-dork"],
         "author": "Prithvi (`Prithvi-Web/cinematic-city-blender`)",
         "source_url": "https://github.com/Prithvi-Web/cinematic-city-blender",
-        "prompt": """# Cinematic Blender Shots Loop (from Prithvi-Web/cinematic-city-blender/skill/cinematic-blender-shots/SKILL.md)
+        "prompt": """[Our summary of the skill file, not its original text.]
+
+# Cinematic Blender Shots Loop (from Prithvi-Web/cinematic-city-blender/skill/cinematic-blender-shots/SKILL.md)
 # Core rule: "Measure, do not guess. Then look at actual pixels, not previews."
 
 1. Numerical Calibration First (Matchmove Before Geometry): Before placing a single building or prop, run the matchmove scripts (`lens.py`, `level.py`, `sun.py`, `solve.py`, `track.py`) to lock real camera focal length, horizon tilt, sun azimuth/elevation, and metric scale.
@@ -4493,7 +4545,7 @@ Verification contract (zero-tolerance, ungameable oracle):
 3. Pixel-Verification Hill-Climb: Render fast draft frames via `look_test.sh` (e.g., 1600-2560px stills or 16-sample camera-move strips), inspect the actual rendered Cycles pixels visually for floating geometry, lighting leaks, or scale breaks, fix the generating code, and re-render until photoreal.
 4. Safe Unattended Full Render: Only after stills and draft motion pass pixel review, launch the overnight 4K/8K Cycles render queue with thermal-safe settings and per-frame resume checkpoints.""",
         "verifier": "Numerical camera/lens/sun matchmove scripts + repeated Cycles pixel renders (`look_test.sh`) inspected directly before committing to the overnight 8K render queue.",
-        "outcome": "396 GitHub stars (Dec 16, 2026); 21 Claude Opus 5.5 agents (~6.7M tokens, 17.5h unattended 8K Cycles rendering on a fanless MacBook Air) produced a 10-second true-8K 24fps Midtown Manhattan film (7.5M triangles, 1,311 people, 150 vehicles, 0 downloaded assets, 1.2 GB `.blend` scene) plus a reusable `cinematic-blender-shots` Claude Code skill and 15-chapter failure/success guide.",
+        "outcome": "21 Claude Opus 5.5 agents (about 6.7 million tokens) wrote the scene in one evening, and a fanless MacBook Air rendered it in 17.5 hours: a 10 second 8K film of Midtown Manhattan with 7.5 million triangles, 1,311 people, 150 vehicles and no downloaded models. It recreates the layout and camera move of a film by Abrar Ahmed. The repo has the code, the scene, a Claude Code skill and a 15 chapter guide that lists the mistakes.",
         "receipts": [
             "https://github.com/Prithvi-Web/cinematic-city-blender",
             "https://github.com/Prithvi-Web/cinematic-city-blender/blob/main/skill/cinematic-blender-shots/SKILL.md"
@@ -5178,6 +5230,7 @@ FINAL ROUND: Here are your test results and the review feedback. One last pass."
         "tagline": "Give the model permission to lose. Up to 100 committed rounds, the best version stays until something beats it, and the loop stops when it starts going in circles.",
         "category": "01-delusional-mega-prompts",
         "ambition": "high",
+        "evidence": "reported",
         "runtimes": ["Claude Opus 5.6", "Claude Code"],
         "channels": ["x-dorks"],
         "author": "Voxyz (`@Voxyz_ai`)",

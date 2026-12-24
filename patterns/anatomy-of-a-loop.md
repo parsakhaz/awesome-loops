@@ -53,7 +53,7 @@ while :; do cat PROMPT.md | claude -p --dangerously-skip-permissions; done
 - Empirical proof (Sentry 4-reviewer study over 146 PRs): **93.4% of bugs were caught by only one of four different reviewers**, heterogeneity beats running the same model 4 times.
 
 ### 6. The Proof-of-Possibility Cross-Model Handoff
-1. Unleash a relentless explorer model (e.g., Gemini 4 Neon) for 3–12 hours to prove a "delusional" target is achievable (e.g., Theo's 12-hour mobile latency run).
+1. Unleash a relentless explorer model (e.g., Gemini 4 Neon) for 3–12 hours to prove a "delusional" target is achievable (e.g., Theo's 12-hour mobile run, reported at 86% faster). Expect to keep only part of it: [that pull request](https://github.com/pingdotgg/t3code/pull/47395) was closed without merging, and [a smaller one](https://github.com/pingdotgg/t3code/pull/51419) shipped about 25%.
 2. Hand the benchmark-proven branch to a high-craft model (e.g., Claude Opus / Fable) to re-implement the exact same gains cleanly and idiomatically.
 
 ### 7. The Hybrid Blueprint (Deterministic Rails + Bounded Agent Loops)
