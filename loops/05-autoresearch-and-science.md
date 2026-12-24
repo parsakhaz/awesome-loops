@@ -66,7 +66,7 @@
 - [A Long Run Gets Stuck on Its First Idea. Give the Same Files to Four Empty Chats](#microsoft-fork-and-flush-four-empty-chats): At one third and two thirds of the budget, copy the folder four times and start an empty chat in each. Give each a short turn, then go on with the best one. Microsoft Research calls it Fork-and-Flush.
 - [One Branch Crashes, Every Branch Learns the Fix. Steps That Ran Rose from 55% to 79%](#columbia-shared-list-of-broken-calls): When one try crashes, write down the broken call and what fixed it, and give that list to every other try before it writes code. Keep timeouts off the list.
 - [A Failed Search Is Not a Limit: 400 Contest Puzzles, One Idea at a Time](#cheng-neurogolf-failed-search-is-not-a-limit): Give each worker one puzzle, one idea and about 20 minutes. Keep a program only if it is correct and cheaper. Write down how far a failed search went: of 97 costs that searches had failed to beat, 51 were beaten by the deadline.
-- [The Agent Writes the Idea, the Pipeline Keeps the Answers (ZOZO)](#zozo-pipeline-keeps-the-answers): An agent writes new versions of a live prediction model, but it cannot run its own code or see the answers. A separate pipeline scores every idea. In the end, most of the gain came from data that people added.
+- [The Agent Writes the Idea, the Pipeline Keeps the Answers (ZOZO)](#zozo-pipeline-keeps-the-answers): An agent writes new versions of a live prediction model, but it cannot run its own code or see the answers. A separate pipeline scores every idea that passes two checks. In the end, most of the gain came from data that people added.
 
 ---
 
@@ -1675,7 +1675,7 @@ Lessons:
 <a id="zozo-pipeline-keeps-the-answers"></a>
 ## The Agent Writes the Idea, the Pipeline Keeps the Answers (ZOZO)
 
-*An agent writes new versions of a live prediction model, but it cannot run its own code or see the answers. A separate pipeline scores every idea. In the end, most of the gain came from data that people added.*
+*An agent writes new versions of a live prediction model, but it cannot run its own code or see the answers. A separate pipeline scores every idea that passes two checks. In the end, most of the gain came from data that people added.*
 
 - **Author / Source:** 吉本 (data science team, ZOZO) · [https://techblog.zozo.com/entry/ai-agent-model-exploration](https://techblog.zozo.com/entry/ai-agent-model-exploration)
 - **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
@@ -1702,7 +1702,7 @@ STOP AND SHIP
 
 - **Verifier / Stop Signal:** A separate pipeline that alone holds the true answers. The agent cannot run its own code. The final score comes from later days that were not used to train or to choose.
 - **Observed Outcome / Receipts:** About 150 ideas scored in about a month from the end of May 2026, about 200 in all, nearly 90% written by the agent. The model now in use scores about 37% higher offline than the old one (Qini AUC, 95% range +32% to +40%), on 6 later days. Biggest limit: most of that came from people, who raised the inputs from 4 to 97. The new method added nothing on the 4 and about 8% on the 97, and people steered part of that. The post does not claim more sales.
-- **Worth knowing:** Source in Japanese, our translation. The numbers are ZOZO's own (December 15, 2026). The 8% has a 95% range of +5% to +12%. By the end of the month, new methods on the same inputs hardly beat the best one any more. Then people added inputs, and scores rose again. A person started every batch, sometimes with a direction. Not given: the cost, how often the agent's forecasts were right, and what a plain automatic search finds in as many tries. The agent is built with the Claude Agent SDK.
+- **Worth knowing:** Source in Japanese, our translation. The numbers are ZOZO's own (December 15, 2026). The 8% has a 95% range of +5% to +12%. By the end of the month, new methods on the same inputs hardly beat the best one any more. Then people added inputs, and scores rose again. People decided what to add, and an AI they directed in a chat wrote some of that code. A person started every batch, sometimes with a direction. For some ideas the agent could also search the web. Not given: the cost, how often the agent's forecasts were right, and what a plain automatic search finds in as many tries. The agent is built with the Claude Agent SDK.
 - **Primary Links:** [receipt 1](https://techblog.zozo.com/entry/ai-agent-model-exploration)
 
 ---
