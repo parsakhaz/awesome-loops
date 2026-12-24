@@ -254,7 +254,7 @@ When all specs pass, output <promise>COMPLETE</promise>.
 
 - **Verifier / Stop Signal:** Labeled issues / clean docs PR opened automatically on drift.
 - **Observed Outcome / Receipts:** Recipe only. In a talk, Anthropic showed the docs check as one it uses for the Claude Code docs. It gives no results for either half.
-- **Worth knowing:** Before you paste: routine 1 posts a one-line summary on each new issue every weekday, and it does not ask you first. To read them before others do, add: "Do not post on the issues. Give me the summaries as a draft."
+- **Worth knowing:** Before you paste: routine 1 posts on each new issue without asking you first, and its 24 hours miss every issue opened between Friday 9am and Sunday 9am. Add this line to routine 1: "Do not post on the issues, give me the summaries as a draft, and on Mondays look back 72 hours."
 - **Primary Links:** [receipt 1](https://claude.com/blog/introducing-routines-in-claude-code) · [receipt 2](https://code.claude.com/docs/en/routines)
 
 ---
@@ -865,7 +865,7 @@ Run a full-lifecycle Ralph PR loop on a scoped backlog/plan:
 
 - **Verifier / Stop Signal:** continuous-claude: GitHub checks on each PR. ralphex: the plan's tests and review agents.
 - **Observed Outcome / Receipts:** The author built continuous-claude to take a big codebase from 0% to over 80% test coverage and wrote "I got results I'm happy with", but gives no final figure. The ralphex author ran a 25-task plan overnight and "woke up to a surprisingly solid PR-ready branch" (January 2026). They link no branch and give no cost.
-- **Worth knowing:** Before you paste: once checks and review pass, the prompt lets the agent merge its pull request and start the next task, and it does not ask you first. To keep the merge for yourself, add: "Stop when the pull request is green and wait for my yes before you merge."
+- **Worth knowing:** Before you paste: the prompt lets the agent merge its own pull requests without asking you, and it names "max-budget/iterations" but gives no number. Add this line: "Do not merge. Leave each green pull request open for me, go on only with tasks that do not need an unmerged one, and stop after 20 rounds or $AMOUNT in all."
 - **Primary Links:** [receipt 1](https://github.com/AnandChowdhary/continuous-claude) · [receipt 2](https://news.ycombinator.com/item?id=45938517) · [receipt 3](https://github.com/umputun/ralphex) · [receipt 4](https://news.ycombinator.com/item?id=46799135)
 
 ---
@@ -1123,7 +1123,7 @@ Force every parallel swarm thread to vet its proposed diff with Neon (or a separ
 
 - **Verifier / Stop Signal:** Cross-source corroboration (error trace + session replay user-blocking proof) + isolated cloud sandbox CI/branch-protection checks + mandatory human merge gate optimizing for signal-to-noise rather than raw PR volume.
 - **Observed Outcome / Receipts:** PostHog had merged more than 6,500 pull requests in October 2026 by the 28th. It says 11% of them were opened by this loop on its own, after a scout found something. PostHog sells this product.
-- **Worth knowing:** Before you paste: this describes a service that runs without an end, reads customers' tickets and recordings, and drops what is not a code problem. Add this line: "Do one pass over the last 7 days, set up no schedule, list what you dropped, and put no customer details in a pull request."
+- **Worth knowing:** Before you paste: this describes a service that runs without an end, reads customers' tickets and recordings, and drops what is not a code problem. Add this line: "Run each scout at most once a day, and pause everything after 14 days or $AMOUNT in all until I say go on. List what you dropped, and put no customer details in a pull request."
 - **Primary Links:** [receipt 1](https://posthog.com/self-driving) · [receipt 2](https://posthog.com/blog/self-driving-ci) · [receipt 3](https://www.youtube.com/watch?v=bQp756z71R0)
 
 ---

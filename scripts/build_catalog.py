@@ -995,7 +995,7 @@ Success means:
 Stop ONLY when intentionally breaking any golden path causes CI to fail by itself.""",
         "verifier": "Mutation check: intentionally break a golden path and confirm CI/TLC/lint fails automatically.",
         "outcome": "The author published the prompt on Dec 6, 2026 and reports no run. A day later MalibuAI merged a pull request with almost the same wording: 7 golden paths, 7 specs and 7 broken configs that must fail. No bug it caught is reported.",
-        "note": "Before you paste: this short version stops only when breaking any golden path makes CI fail, and it sets no limit on time or money. Add this line: \"Lock only the 3 most important paths, on a branch, and stop when they are done or after 6 hours.\"",
+        "note": "Before you paste: this short version stops only when breaking any golden path makes CI fail, and it sets no limit on time or money. Add this line: \"Work on a branch, most important path first. Stop after 6 hours even if some paths are not locked, and list those.\"",
         "tags": ["formal-verification", "tla+", "golden-paths", "ci", "fuzzing", "goal"]
     },
     {
@@ -1654,7 +1654,7 @@ When all specs pass, output <promise>COMPLETE</promise>.""",
 /schedule every weekday at 6pm, check whether the code merged today drifted from the docs in /docs, and open a PR fixing anything out of date""",
         "verifier": "Labeled issues / clean docs PR opened automatically on drift.",
         "outcome": "Recipe only. In a talk, Anthropic showed the docs check as one it uses for the Claude Code docs. It gives no results for either half.",
-        "note": "Before you paste: routine 1 posts a one-line summary on each new issue every weekday, and it does not ask you first. To read them before others do, add: \"Do not post on the issues. Give me the summaries as a draft.\"",
+        "note": "Before you paste: routine 1 posts on each new issue without asking you first, and its 24 hours miss every issue opened between Friday 9am and Sunday 9am. Add this line to routine 1: \"Do not post on the issues, give me the summaries as a draft, and on Mondays look back 72 hours.\"",
         "receipts": ["https://claude.com/blog/introducing-routines-in-claude-code", "https://code.claude.com/docs/en/routines"],
         "tags": ["schedule", "routines", "cloud", "triage", "docs-sync"]
     },
@@ -3181,7 +3181,7 @@ Run a full-lifecycle Ralph PR loop on a scoped backlog/plan:
 4. If CI or review fails, feed exact failure logs into a targeted fix iteration; once green and clean, merge/finalize and advance to the next task until the plan is exhausted or max-budget/iterations hit.""",
         "verifier": "continuous-claude: GitHub checks on each PR. ralphex: the plan's tests and review agents.",
         "outcome": "The author built continuous-claude to take a big codebase from 0% to over 80% test coverage and wrote \"I got results I'm happy with\", but gives no final figure. The ralphex author ran a 25-task plan overnight and \"woke up to a surprisingly solid PR-ready branch\" (January 2026). They link no branch and give no cost.",
-        "note": "Before you paste: once checks and review pass, the prompt lets the agent merge its pull request and start the next task, and it does not ask you first. To keep the merge for yourself, add: \"Stop when the pull request is green and wait for my yes before you merge.\"",
+        "note": "Before you paste: the prompt lets the agent merge its own pull requests without asking you, and it names \"max-budget/iterations\" but gives no number. Add this line: \"Do not merge. Leave each green pull request open for me, go on only with tasks that do not need an unmerged one, and stop after 20 rounds or $AMOUNT in all.\"",
         "receipts": ["https://github.com/AnandChowdhary/continuous-claude", "https://news.ycombinator.com/item?id=45938517", "https://github.com/umputun/ralphex", "https://news.ycombinator.com/item?id=46799135"],
         "tags": ["ralph", "continuous-claude", "ralphex", "ci", "pr-automation"]
     },
@@ -3231,7 +3231,7 @@ Autonomous 50-iteration compiler-convergence loop (handles ANY starting repo sta
    - Commit every verified % gain and log timestamp + pass rate to the overnight log until hitting 80% single-shot compile.""",
         "verifier": "`cargo test` + release binary rebuild + corpus-wide single-shot Rust compile pass rate.",
         "outcome": "The command was added on 30 November 2025. A commit in its format that day reads 23.2% to 23.9%, and the rate was 39.6% on 2 December. The 80% goal was called met on 27 January 2026 (256 of 320 files), after type hints were added to some of the Python test files. A 100% claim one day earlier was withdrawn within minutes, because the full set showed 34.83%. The commits do not say how much of this came from the overnight command.",
-        "note": "Before you paste: the score is how many files compile, and no step in this short version forbids changing those files. Add this line: \"Do not edit, add or remove corpus files, and check that the compiled programs give the same output as the Python ones.\"",
+        "note": "Before you paste: the score is how many files compile, so a program that compiles and gives wrong results still counts, and no step in this short version forbids changing the corpus files. Add this line: \"Do not edit, add or remove corpus files. Count a program that can run only if its output matches the Python one, and tell me how many were only compiled.\"",
         "receipts": ["https://github.com/paiml/depyler/blob/main/.claude/commands/overnight-80.md", "https://github.com/paiml/depyler/commit/b60a2ad5", "https://github.com/paiml/depyler/commit/6affe3df", "https://github.com/paiml/depyler/commit/9c032d0f168a5dbdde3e14c053119a82556338a5", "https://github.com/paiml/depyler/commit/d115dbec2a9f2bb923b814f67318cb7628dbf9f5"],
         "tags": ["compiler", "rust", "transpiler", "overnight", "claude-commands"]
     },
@@ -4428,7 +4428,7 @@ Deploy a multi-client content/growth agency loop directly inside client Slack ro
 (Orchestrator note from @mattshumer_: Neon or Opus are great fits to orchestrate the GPT-6.3 Astra Persistent Codex sessions, or Astra can orchestrate itself. @PalmerLuckey's variant: additionally force the agents to read the entire public body of work by John Carmack and act as him.)""",
         "verifier": "Visual-understanding encoder playtesting + side-by-side comparison against real web gameplay footage + independent blind judge repeating per game subcomponent until ours beats the reference.",
         "outcome": "A public prompt from December 2026. Palmer Luckey replied that 'my prompts are pretty similar to this', with John Carmack's public work added as reading. Neither post shows a finished game or a before and after.",
-        "note": "Before you paste: this repeats \"until ours is better\" with no limit on rounds or money, and it says \"ship fast and often\" without saying where. Add this line: \"Stop after 10 rounds or $AMOUNT, and ship only to a local copy, not to players.\"",
+        "note": "Before you paste: this repeats \"until ours is better\" with no limit on rounds or money, and it says \"ship fast and often\" without saying where. Add this line: \"Stop after 10 rounds for each part of the game, or at $AMOUNT for all agents together, and ship only to a local copy, not to players.\"",
         "receipts": [
             "https://x.com/mattshumer_/status/2132208873868292126",
             "https://x.com/PalmerLuckey/status/2132238789695402457"
@@ -5075,7 +5075,7 @@ CONSTRAINTS & EVALUATION HARNESS:
    - Only for high-confidence actionable reports, launch an isolated cloud sandbox agent that reproduces the issue, writes the fix/feature, runs full CI/branch checks, and attaches a ready PR directly to the Inbox report. Robots never press Merge.""",
         "verifier": "Cross-source corroboration (error trace + session replay user-blocking proof) + isolated cloud sandbox CI/branch-protection checks + mandatory human merge gate optimizing for signal-to-noise rather than raw PR volume.",
         "outcome": "PostHog had merged more than 6,500 pull requests in October 2026 by the 28th. It says 11% of them were opened by this loop on its own, after a scout found something. PostHog sells this product.",
-        "note": "Before you paste: this describes a service that runs without an end, reads customers' tickets and recordings, and drops what is not a code problem. Add this line: \"Do one pass over the last 7 days, set up no schedule, list what you dropped, and put no customer details in a pull request.\"",
+        "note": "Before you paste: this describes a service that runs without an end, reads customers' tickets and recordings, and drops what is not a code problem. Add this line: \"Run each scout at most once a day, and pause everything after 14 days or $AMOUNT in all until I say go on. List what you dropped, and put no customer details in a pull request.\"",
         "receipts": ["https://posthog.com/self-driving", "https://posthog.com/blog/self-driving-ci", "https://www.youtube.com/watch?v=bQp756z71R0"],
         "tags": ["posthog", "self-driving", "telemetry-loop", "scouts", "session-replay", "sandboxed-prs", "production"]
     },

@@ -85,7 +85,7 @@ Stop ONLY when intentionally breaking any golden path causes CI to fail by itsel
 
 - **Verifier / Stop Signal:** Mutation check: intentionally break a golden path and confirm CI/TLC/lint fails automatically.
 - **Observed Outcome / Receipts:** The author published the prompt on Dec 6, 2026 and reports no run. A day later MalibuAI merged a pull request with almost the same wording: 7 golden paths, 7 specs and 7 broken configs that must fail. No bug it caught is reported.
-- **Worth knowing:** Before you paste: this short version stops only when breaking any golden path makes CI fail, and it sets no limit on time or money. Add this line: "Lock only the 3 most important paths, on a branch, and stop when they are done or after 6 hours."
+- **Worth knowing:** Before you paste: this short version stops only when breaking any golden path makes CI fail, and it sets no limit on time or money. Add this line: "Work on a branch, most important path first. Stop after 6 hours even if some paths are not locked, and list those."
 
 ---
 

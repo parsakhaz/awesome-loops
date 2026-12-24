@@ -467,7 +467,7 @@ Autonomous 50-iteration compiler-convergence loop (handles ANY starting repo sta
 
 - **Verifier / Stop Signal:** `cargo test` + release binary rebuild + corpus-wide single-shot Rust compile pass rate.
 - **Observed Outcome / Receipts:** The command was added on 30 November 2025. A commit in its format that day reads 23.2% to 23.9%, and the rate was 39.6% on 2 December. The 80% goal was called met on 27 January 2026 (256 of 320 files), after type hints were added to some of the Python test files. A 100% claim one day earlier was withdrawn within minutes, because the full set showed 34.83%. The commits do not say how much of this came from the overnight command.
-- **Worth knowing:** Before you paste: the score is how many files compile, and no step in this short version forbids changing those files. Add this line: "Do not edit, add or remove corpus files, and check that the compiled programs give the same output as the Python ones."
+- **Worth knowing:** Before you paste: the score is how many files compile, so a program that compiles and gives wrong results still counts, and no step in this short version forbids changing the corpus files. Add this line: "Do not edit, add or remove corpus files. Count a program that can run only if its output matches the Python one, and tell me how many were only compiled."
 - **Primary Links:** [receipt 1](https://github.com/paiml/depyler/blob/main/.claude/commands/overnight-80.md) · [receipt 2](https://github.com/paiml/depyler/commit/b60a2ad5) · [receipt 3](https://github.com/paiml/depyler/commit/6affe3df) · [receipt 4](https://github.com/paiml/depyler/commit/9c032d0f168a5dbdde3e14c053119a82556338a5) · [receipt 5](https://github.com/paiml/depyler/commit/d115dbec2a9f2bb923b814f67318cb7628dbf9f5)
 
 ---

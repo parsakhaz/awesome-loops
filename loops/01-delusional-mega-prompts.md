@@ -468,7 +468,7 @@ your job is to orchestrate codex (gpt-6.3 astra) agents to 1000x this game, in a
 
 - **Verifier / Stop Signal:** Visual-understanding encoder playtesting + side-by-side comparison against real web gameplay footage + independent blind judge repeating per game subcomponent until ours beats the reference.
 - **Observed Outcome / Receipts:** A public prompt from December 2026. Palmer Luckey replied that 'my prompts are pretty similar to this', with John Carmack's public work added as reading. Neither post shows a finished game or a before and after.
-- **Worth knowing:** Before you paste: this repeats "until ours is better" with no limit on rounds or money, and it says "ship fast and often" without saying where. Add this line: "Stop after 10 rounds or $AMOUNT, and ship only to a local copy, not to players."
+- **Worth knowing:** Before you paste: this repeats "until ours is better" with no limit on rounds or money, and it says "ship fast and often" without saying where. Add this line: "Stop after 10 rounds for each part of the game, or at $AMOUNT for all agents together, and ship only to a local copy, not to players."
 - **Primary Links:** [receipt 1](https://x.com/mattshumer_/status/2132208873868292126) · [receipt 2](https://x.com/PalmerLuckey/status/2132238789695402457)
 
 ---
