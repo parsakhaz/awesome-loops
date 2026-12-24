@@ -213,7 +213,7 @@ Once a week:
 4. Write down how many had gone wrong since the last check. That number tells you how often to run this.
 ```
 
-**Status:** not run on a schedule yet. We can only report a first look: of 355 links in this directory, one had moved and one was gone. The text was a much bigger problem than the links. In that audit, both readers judged that 6 of 219 older entries had been right once and were later changed by their author.
+**Status:** not run on a schedule yet. We can only report a first look: of 355 links in this directory, one had moved and two posts on X were gone. The text was a much bigger problem than the links. In that audit, both readers judged that 6 of 219 older entries had been right once and were later changed by their author.
 
 ---
 
