@@ -221,7 +221,7 @@ Pick one and kick it off as a /goal or swarm:
 • find all implicit invariants, formally prove them or find counterexamples""",
         "verifier": "Benchmarks, existing test suite, property-test generator, or formal counterexample repros.",
         "outcome": "The post gives no result of its own. A blogger tested all four lines against plain requests on Opus 5.5 (December 2026, mostly one run each). \"100x faster\" made one script about 110 times faster, against 7 times. The property tests caught 9 of 9 planted bugs, against 6. The invariants line found 22 counterexamples. \"Delete half\" cut nothing in three tries. Theo showed two of their own runs: over half of T3 Code's unit tests removed, and a phone app 86 percent faster. Other users got mixed results.",
-        "note": "A goal the agent cannot measure goes nowhere. The blogger rescued \"delete half\" with one more sentence: the score is the line count, the output must not change by a single byte, and do not stop at analysis. Then 1,920 lines became 960 in 22 minutes, with the same output on hidden tests. But some of that was only blank lines and longer lines: counted in statements, the cut was 39%. So count statements too ([test](https://note.com/takibisan/n/n745c44bf1456)).",
+        "note": "A goal the agent cannot measure goes nowhere. The blogger rescued \"delete half\" with one more sentence: the score is the line count, the output must not change by a single byte, and do not stop at analysis. Then 1,920 lines became 960 in 22 minutes, with the same output on hidden tests. But some of that was only blank lines and longer lines: counted in statements, the cut was 39%. So count statements too ([test](https://note.com/takibisan/n/n745c44bf1456)). Before you paste: a goal like \"make this 100x faster\" may never be reached, and there is no limit on rounds or money. Add this line: \"Stop after 10 rounds or $AMOUNT, and tell me how far you got.\"",
         "receipts": ["https://x.com/poteto/status/2126754224843473374", "https://note.com/takibisan/n/n745c44bf1456", "https://www.youtube.com/watch?v=DkNUoPbqdQ4", "https://x.com/rohit3a/status/2126754528586531321", "https://x.com/qflen00/status/2126772887411704180", "https://x.com/motatoeshq/status/2126894616515576225"],
         "tags": ["delusional", "one-liner", "performance", "formal-methods", "property-testing"]
     },
@@ -281,6 +281,7 @@ Execution model:
 Identify the real competition or best-in-class alternatives for this type of app, research how they work, and make sure this project matches or exceeds them on the dimensions that matter most to users, while keeping its own design and unique strengths.""",
         "verifier": "The prompt names no fixed check. Add end-to-end tests, a clean production build and a side by side comparison with the competitors it finds.",
         "outcome": "The author shares the prompt for Opus, Fable or Neon and says it makes an MVP 10x better. No run or measurement is published.",
+        "note": "Before you paste: this repeats \"until it meets a $100M quality standard\", which nobody can measure, and it has no limit on rounds or money. Add this line: \"Stop after 3 rounds on each task or $AMOUNT in total, work on a branch, and do not deploy.\"",
         "tags": ["orchestrator", "mvp", "product-polish", "subagents", "goal"]
     },
     {
@@ -331,6 +332,7 @@ Choose a target constraint and run as a /goal loop:
 6. "Cut memory use in half while raising throughput." """,
         "verifier": "Compiler/typecheck pass, 1M-input fuzzer with 0 panics, model checker pass, or memory+throughput benchmark.",
         "outcome": "A list of more than 60 one-line goals. We show six. The author published no run. A blogger tested four close relatives of lines in the list, the ones in our entry `delusional-prompts-manifesto`: three beat a plain request, and \"delete half the code\" did nothing until the goal came with a way to measure it.",
+        "note": "Before you paste: some of these goals may never be reached, and nothing here limits the rounds or the money. Add this line: \"Stop after 10 rounds or $AMOUNT, and tell me what you did not reach.\"",
         "receipts": ["https://x.com/hooeem/status/2127099443304436191", "https://note.com/takibisan/n/n745c44bf1456"],
         "tags": ["fuzzing", "type-safety", "concurrency", "one-liner", "delusional"]
     },
@@ -463,6 +465,7 @@ Label all of the PRs in title as "NBR" (neon byte reduction).
 First establish an automated RX+TX transfer-budget baseline scoreboard, then audit transport framing/compression, RPC envelopes, HTTP caching/zstd, live streaming deltas, and redundant client prefetches in parallel. Attach before/after byte measurements to every PR.""",
         "verifier": "Automated RX+TX wire transfer scoreboard across representative session buckets + regression checks in CI.",
         "outcome": "In pingdotgg/t3code, Neon opened 16 pull requests marked [NBR]. 14 were merged and 2 were closed, including the scoreboard and a binary message format. Theo reports 69.1% fewer bytes in a video; the merged result may be smaller, because two parts were left out.",
+        "note": "Before you paste: this says \"Aim for 50% reduction\", but not when to stop if your app cannot get there. Add this line: \"Stop after 10 pull requests or $AMOUNT, whichever comes first, and report what you reached.\"",
         "receipts": [
             "https://github.com/pingdotgg/t3code/pull/48441",
             "https://github.com/pingdotgg/t3code/pull/48480",
@@ -491,6 +494,7 @@ Step 2: Profile end-to-end and hunt down every single operation taking more than
 Step 3: If the resulting diff is huge, split it cleanly into independently verifiable, mergeable PRs with before/after benchmark tables.""",
         "verifier": "Release builds compared on iPhone, iPad and Android, 9 launches per side, with 95 percent intervals. Neon built its own way to measure first.",
         "outcome": "Theo asked three models to make T3 Code's mobile apps reopen threads 50 percent faster. Opus stopped at 8 percent and Fable at 30. Gemini 4 Neon ran for 12 hours and reached 86 percent, with about 36,000 added lines that Theo would not merge. Fable then put the biggest win into about 300 lines, which cut an Android resume from over 4 seconds to under 1.5, and that was merged. A later one by Neon, #51419, made cold reopening about 25 percent faster.",
+        "note": "Before you paste: this repeats \"until no >20ms bottleneck remains\", and some steps, such as a network call, may never get that fast. Add this line: \"Stop after 12 hours or $AMOUNT, and list what is still over 20 ms and why.\"",
         "receipts": ["https://x.com/theo/status/2128344768203927826", "https://github.com/pingdotgg/t3code/pull/47395", "https://github.com/pingdotgg/t3code/pull/51419", "https://www.youtube.com/watch?v=fpjDwg-1ATA", "https://youtubesummary.com/summary/fpjDwg-1ATA", "https://viewrankai.com/tools/youtube-transcript/DkNUoPbqdQ4"],
         "tags": ["latency", "mobile", "benchmark-first", "neon", "theo", "t3code"]
     },
@@ -510,7 +514,7 @@ Step 3: If the resulting diff is huge, split it cleanly into independently verif
 /goal Minimize release binary size and maximize cold & warm type-checking speed on real-world TypeScript monorepos while maintaining 100% diagnostic compatibility against tsc 7. Run continuous benchmark sweeps against the full compatibility suite and keep only verified wins.""",
         "verifier": "Full tsc 7 compatibility test suite + release binary byte count + median wall-clock timing on T3 Code with Effect diagnostics.",
         "outcome": "Opus 5.5 ported the compiler in about 2 weeks for about $24,000 of tokens at API prices. In November 2026 Theo reported that Gemini 4 Neon cut the binary from 47.44 to 7.97 MB in 10 hours, with up to 20 times faster warm starts. We do not see that build in the repo. A new core merged on 2026-12-21 is 12.19 MB, and its fast mode is 6.7 times as fast as tsc 7 on 11 projects (geometric mean, 6 cores).",
-        "note": "In December 2026 Opus 5.6 moved ts-rust to Anthropic's language Rattle in three days. [ts-rattle](https://github.com/pingdotgg/ts-rattle) gave the same output as ts-rust on 98,000 test cases and took 5.8% less time on average on 11 projects, five of them folders of Ping's own T3 Code. The makers say: \"Don't use it for real work\". The trick to copy: keep one source that both compilers can build. \"With the same bug in both builds, the port is wrong. In one, it is the compiler or our use of it.\"",
+        "note": "In December 2026 Opus 5.6 moved ts-rust to Anthropic's language Rattle in three days. [ts-rattle](https://github.com/pingdotgg/ts-rattle) gave the same output as ts-rust on 98,000 test cases and took 5.8% less time on average on 11 projects, five of them folders of Ping's own T3 Code. The makers say: \"Don't use it for real work\". The trick to copy: keep one source that both compilers can build. \"With the same bug in both builds, the port is wrong. In one, it is the compiler or our use of it.\" Before you paste: the /goal line asks for the smallest size and the highest speed, but it gives no number to reach and no limit on time or money. Add this line: \"Stop after 10 hours or $AMOUNT, and report the best build that passes the full suite.\"",
         "receipts": ["https://github.com/pingdotgg/ts-rust", "https://github.com/pingdotgg/ts-rust/pull/215", "https://www.youtube.com/watch?v=HQlk9RGx2dk", "https://youtubesummary.com/summary/HQlk9RGx2dk", "https://viewrankai.com/tools/youtube-transcript/DkNUoPbqdQ4", "https://github.com/pingdotgg/ts-rattle", "https://github.com/pingdotgg/ts-rattle/blob/main/docs/rattle-and-rust.md"],
         "tags": ["rust", "compiler", "binary-size", "wasm", "ts-rust", "theo"]
     },
@@ -533,6 +537,7 @@ Step 3: If the resulting diff is huge, split it cleanly into independently verif
 5. Refine this project to the standard of a top-tier engineer""",
         "verifier": "The prompt names no check. Add a benchmark and a full regression test before you start.",
         "outcome": "In a reply the author says some runs were over 40x faster. Later screenshots show timings for single functions: 3,864x on one text pattern in a math renderer and 152,257x on a function that builds a text file. Other functions in the first table gained 2x to 327x. No whole-app speed or code is published.",
+        "note": "Before you paste: this says \"Assume you have unlimited time\" and gives no limit on rounds or money. Add this line: \"Stop after 10 rounds or $AMOUNT, and list what you did not reach.\"",
         "receipts": ["https://x.com/noah_z_zhang/status/2128602340743909548", "https://x.com/noah_z_zhang/status/2128609109322735917", "https://x.com/noah_z_zhang/status/2128625068653654492", "https://x.com/noah_z_zhang/status/2128678878679912677"],
         "tags": ["performance", "devin", "delusional", "re-architecture", "goal"]
     },
@@ -616,6 +621,7 @@ Phase 1: Build a rock-solid end-to-end correctness & reasoning eval suite (0 deg
 Phase 2: Run an autoresearch loop profiling prefill, decode, and native vision kernels, edit one kernel at a time, verify reasoning accuracy holds, keep only verified tok/s wins.""",
         "verifier": "A fixed suite of 31 reasoning tasks and 6 vision tasks, plus public benchmarks. A change stays only if accuracy holds against the baseline and speed goes up.",
         "outcome": "On an M5 Max the engine decodes about 203 to 206 tokens per second, 2.5 times llama.cpp without speculative decoding, and finishes the test suite 1.9 times faster than llama.cpp with it. Long prompts load 1.7 to 2.2 times faster and images 2.85 times faster to the first token. It passed 27 of 28 reasoning tasks, llama.cpp 26. The repo logs 20 runs, kept and dropped.",
+        "note": "Before you paste: the loop in phase 2 has no target speed and no limit on time or money. Add this line: \"Stop after 50 experiments or $AMOUNT, and do not change the eval suite once phase 2 starts.\"",
         "receipts": ["https://x.com/taha_rafiq/status/2130189937157030058", "https://github.com/taharafiq/qwen4-metal", "https://github.com/taharafiq/qwen4-metal/blob/main/results.tsv"],
         "tags": ["metal", "kernels", "gpu", "inference", "autoresearch", "neon"]
     },
@@ -1266,6 +1272,7 @@ Let the agent operate as an autonomous research loop over days/weeks on exact qu
 3. Generalize working calculation patterns into a reusable toolkit (BootLoops) and test transfer to neighboring scientific fields with domain-expert steering.""",
         "verifier": "Exact symbolic proofs, arbitrary-precision numerical convergence, and domain-expert peer validation.",
         "outcome": "Two theoretical physics results, with public preprints. One shows that a transition between hot gas and a black hole is abrupt at weak coupling. The other gives the exact limit of the simplest modular bootstrap, and was checked in Lean after 61 failed attempts. A physicist checked every main result, and the post says neither describes our own universe directly. Separately, BootLoops led to 36 manuscripts in 18 fields with 19 co-authors in three months, with a lot of human guidance.",
+        "note": "Before you paste: this runs \"over days/weeks\", names no problem and sets no limit on money. Add this line: \"Start with this problem: PROBLEM, stop after 5 days or $AMOUNT, and mark every result as unchecked until an expert has read it.\"",
         "receipts": ["https://www.anthropic.com/research/claude-black-hole-physics", "https://www.anthropic.com/research/claude-shaped-science", "https://github.com/BootLoops-ai/bootloops"],
         "tags": ["anthropic", "physics", "black-holes", "bootloops", "science"]
     },
@@ -1304,6 +1311,7 @@ You're the chief scientist of an AI lab with 8 GPUs. You're Andrej Karpathy. Run
 /goal Use a swarm to attack this curated list of open combinatorics/number-theory conjectures. For each problem, run computational search to discover tighter constructions or bounds, then formalize every candidate proof in Lean 4. A result counts ONLY when Lean compiles cleanly with zero `sorry`.""",
         "verifier": "Lean for 10 of the 35 results in the write-up. The rest are exact computations or written proofs, audited by another model.",
         "outcome": "In about 27 hours a Neon swarm published 35 results on open problems, 10 of them checked end to end in Lean. The author first wrote \"solved\", then corrected it: 9 were proved or disproved, and the rest are new records, better bounds or partial results. The proofs and check scripts are public. Its bound for Erdős problem 86 beat a 14-year record, but other authors have since published a sharper one (arXiv 2611.27284). A later run with another model took the total to 70 results, 56 checked in Lean.",
+        "note": "Before you paste: open problems may never be solved, this sets no limit on time or money, and Lean can pass a statement that says less than the claim. Add this line: \"Stop after 24 hours or $AMOUNT, add no axioms of your own, and show me each Lean statement next to the claim in plain words.\"",
         "receipts": ["https://x.com/miu21590/status/2126783054710456706", "https://x.com/miu21590/status/2130806649027977341", "https://octopus-os.si/experiments/octopus-autonomous-researcher/", "https://github.com/octopus-sios/math-killer"],
         "tags": ["lean", "math", "formal-verification", "neon", "swarm", "moonshot"]
     },
@@ -1327,7 +1335,7 @@ Autonomous kernel optimization loop:
 4. Keep only verified speedups; log every experiment and failure mode.""",
         "verifier": "Paired A/B timing with a noise floor for each case, plus a 412-test robustness suite and the contest's KernelGuard check.",
         "outcome": "Third place in GPU Mode's eigh kernel contest after 1,293 experiments in two weeks: 8.56x faster than PyTorch (geometric mean, 57,835 to 6,756 microseconds). Six reward hacks were caught along the way. In a real training run the contest kernel first crashed and was slower than PyTorch. After three fixes it reached the same quality 2.2x faster over three paired seeds. It used about 779 million output tokens, worth about $280,000 at API prices but run on subscriptions.",
-        "note": "A second run in the same contest series: sankalp placed 12th of 183 in the QR contest after 14 days and over 1,500 submissions (July 2026). Their lesson: one best candidate traps the loop in small tweaks, so keep at least three families of ideas alive and drop one only for a clear reason. There was no comparison run, so this is advice and not proof. A commenter reported that 8 of the top 10 QR kernels broke on any input shape other than the contest's, and sankalp agreed. Test on shapes the loop has never seen ([post](https://sankalp.bearblog.dev/autoresearch/), [comment](https://news.ycombinator.com/item?id=49311399)).",
+        "note": "A second run in the same contest series: sankalp placed 12th of 183 in the QR contest after 14 days and over 1,500 submissions (July 2026). Their lesson: one best candidate traps the loop in small tweaks, so keep at least three families of ideas alive and drop one only for a clear reason. There was no comparison run, so this is advice and not proof. A commenter reported that 8 of the top 10 QR kernels broke on any input shape other than the contest's, and sankalp agreed. Test on shapes the loop has never seen ([post](https://sankalp.bearblog.dev/autoresearch/), [comment](https://news.ycombinator.com/item?id=49311399)). Before you paste: the prompt names no last round and no limit on GPU hours or money. Add this line: \"Stop after 50 experiments or $AMOUNT, and report the best verified kernel.\"",
         "receipts": ["https://elianaive.com/posts/another-typical-autoresearch-post/"],
         "tags": ["cuda", "gpu", "kernels", "autoresearch", "reward-hacking"]
     },
@@ -1357,6 +1365,7 @@ Rules enforced by hooks, not by words: the agent may not change the expected che
 When the easy functions run out, clean up earlier matches so they serve as better examples, then retry the hard list.""",
         "verifier": "The rebuilt game must have the same checksum as the original. The agent is blocked from editing that checksum, because it once did.",
         "outcome": "Runs of 8 hours and more took Snowboard Kids 2 from about 25% to 75% matched, then it stalled in February 2026. It reached 100% on May 17. Two more games followed: one in 84 days, and one 27 days after work resumed, with about 70 functions that still needed the author. Once the agent changed the expected checksum because it could not match a function, and all later work had to be undone.",
+        "note": "Before you paste: the outer script repeats \"until no function is left\", but some functions may never match, and the hard list has no last try. Add this line: \"Stop when a full pass over the hard list matches nothing new, and show me what is left.\"",
         "receipts": ["https://blog.chrislewis.au/the-unexpected-effectiveness-of-one-shot-decompilation-with-claude/", "https://blog.chrislewis.au/the-long-tail-of-llm-assisted-decompilation/", "https://blog.chrislewis.au/snowboard-kids-2-is-100-decompiled/", "https://blog.chrislewis.au/decompiling-a-nintendo-64-game-in-84-days/", "https://blog.chrislewis.au/decompiling-my-first-playstation-game/"],
         "tags": ["decompilation", "reverse-engineering", "binary-match", "autoresearch"]
     },
@@ -1379,6 +1388,7 @@ Run 16 parallel Claude Code instances in isolated Docker containers sharing one 
 - Loop: Claim an unlocked failing test/feature, implement, run the tests, commit & push, repeat across fresh sessions.""",
         "verifier": "Compiler test suites (99% pass on most, including GCC's torture tests), and a kernel build where GCC compiles most files and the new compiler the rest, so a broken build points to the bad files.",
         "outcome": "Nearly 2,000 Claude Code sessions over two weeks, just under $20,000, made a 100,000-line C compiler in Rust. Anthropic says it builds Linux 6.9 on x86, ARM and RISC-V and passes 99% of most compiler test suites. Limits in the post: it called GCC for the 16-bit x86 boot code, and its output is slower than GCC with optimizations off. In one outside test it compiled every kernel C file but the build failed at the link step. The repo warns that the code has not been validated for correctness.",
+        "note": "Before you paste: 16 agents \"repeat across fresh sessions\" as long as a test fails, which may never end, and there is no limit on money. Add this line: \"Stop all agents after $AMOUNT in total, and list the tests that still fail.\"",
         "receipts": ["https://www.anthropic.com/engineering/building-c-compiler", "https://github.com/anthropics/claudes-c-compiler", "https://harshanu.space/en/tech/ccc-vs-gcc/"],
         "tags": ["anthropic", "compiler", "rust", "parallel-agents", "differential-oracle"]
     },
@@ -1476,6 +1486,7 @@ claude --plugin-dir .
         "prompt": """/loop 30m /goal all PR review comments resolved via /review, stop after 10 turns""",
         "verifier": "All PR review threads resolved + CI green + hard 10-turn governor.",
         "outcome": "A pattern, not a run. No measured result is published. The loop wakes on a clock, the goal stops it from ending early, and the review skill supplies the know-how.",
+        "note": "Before you paste: the 10 turns limit one run, but `/loop 30m` starts a new run every 30 minutes, and the prompt does not say when to end that. Add this line: \"Cancel the loop when the pull request is merged or closed, or after 10 runs, and tell me which comments are still open.\"",
         "tags": ["nested-loop", "claude-code", "goal", "loop", "pr-review"]
     },
     {
@@ -1510,6 +1521,7 @@ Audit all unstructured agent-facing text in this repo (AGENTS.md, skills, cursor
 4. Report the scorecard and delete everything that fails the pre-registered prune rule. Turn recurring failure modes into tests or lints, not new prose.""",
         "verifier": "Blinded 3-arm eval scorecard + transcript open-audit + green lint/test suite.",
         "outcome": "@yeemio's 18 blind trials found that minimal rules used 40.2% fewer tokens per run (159.6k vs 266.9k) at the same 10/10 score. The test itself used 39.7M tokens. @fizzychicken ran only the cleanup part and cut agent markdown by 50% ($17).",
+        "note": "Before you paste: one or two test tasks can miss a rule that matters rarely, such as a safety rule, and step 4 deletes everything that fails the prune rule. Add this line: \"Never delete a safety, security or legal rule because of its score, and leave every deletion in an open pull request for me.\"",
         "receipts": [
             "https://x.com/yeemio/status/2129579718785851872",
             "https://x.com/fizzychicken/status/2128779375457812875"
@@ -1530,7 +1542,7 @@ Audit all unstructured agent-facing text in this repo (AGENTS.md, skills, cursor
         "prompt": """/loop run my test suite 20 times, collect every intermittent failure, fix or quarantine the flaky ones, and don't stop until you get 5 consecutive fully-green runs""",
         "verifier": "5 consecutive exit-0 full test-suite executions with zero skipped regressions.",
         "outcome": "Posted as one of three loops to try in Cursor. No result is published.",
-        "note": "Five greens is weak proof unless the suite used to fail at least 45% of the time. Count how often it failed before the fix (p), then ask for n clean runs where (1 - p)^n is 5% or less. A suite that failed 1 run in 20 needs at least 59, because with nothing fixed it would still pass five in a row 77% of the time. If the old failure comes back, reopen the fix and do not just rerun until it is green. The rule is from [Eon's paper](https://arxiv.org/abs/2612.14604); see `eon-statistically-confirmed-test-repair`.",
+        "note": "Five greens is weak proof unless the suite used to fail at least 45% of the time. Count how often it failed before the fix (p), then ask for n clean runs where (1 - p)^n is 5% or less. A suite that failed 1 run in 20 needs at least 59, because with nothing fixed it would still pass five in a row 77% of the time. If the old failure comes back, reopen the fix and do not just rerun until it is green. The rule is from [Eon's paper](https://arxiv.org/abs/2612.14604); see `eon-statistically-confirmed-test-repair`. Before you paste: this says \"don't stop until\" and sets no limit, and green does not mean fixed for a test that was quarantined. Add this line: \"Stop after 10 rounds of fixes or $AMOUNT, and list each test you quarantined as not fixed.\"",
         "tags": ["flaky-tests", "ci", "reliability", "loop"]
     },
     {
@@ -1688,7 +1700,7 @@ Multi-agent long-running app harness:
 3. Independent Evaluator (no write tools): Launch the live app in a real browser, test every interactive flow, grade both functional correctness and visual craft against a concrete rubric, and reject with specific defects until all criteria pass.""",
         "verifier": "A separate agent uses the live app in a browser and scores it. Each score has a hard limit, and one score below its limit fails the sprint.",
         "outcome": "One run each: a single agent took 20 minutes and $9, and play was broken. The harness took 6 hours and $200, and it worked. With a newer model the author dropped the sprints: 4 hours and $124, on a different app.",
-        "note": "Scores mostly rose from round to round, but the author writes: \"I regularly saw cases where I preferred a middle iteration over the last one.\" Our advice: keep every version, and let a person choose at the end.",
+        "note": "Scores mostly rose from round to round, but the author writes: \"I regularly saw cases where I preferred a middle iteration over the last one.\" Our advice: keep every version, and let a person choose at the end. Before you paste: the judge rejects the work \"until all criteria pass\", with no limit on rounds or money. Add this line: \"Stop after 10 rejections of the same part or $AMOUNT in total, and list the criteria that still fail.\"",
         "receipts": ["https://www.anthropic.com/research/harness-design-long-running-apps", "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents", "https://github.com/anthropics/cwc-long-running-agents"],
         "tags": ["anthropic", "evaluator", "planner", "long-running", "frontend", "harness"]
     },
@@ -1793,6 +1805,7 @@ Each round:
 4. Watch the scores of the rival apps, whose screenshots never change. If those rise too, the judges are drifting, not the design improving.""",
         "verifier": "Side-by-side rendered screenshots + >=9/10 consensus from 3 independent frontier providers.",
         "outcome": "Scores went from about 6 to 9 of 10 in 90 minutes. Shown next to rival apps, the design scored about 7, so the work went on, for about 18 hours and 30-plus review rounds in all. It cost about $400. Theo calls the scores \"vibes\": the same screenshot can get three different ones.",
+        "note": "Before you paste: this tells the agent to \"keep going\" until all three judges give at least 9 of 10, which may never happen, and there is no limit on rounds or money. Add this line: \"Stop after 10 rounds or $AMOUNT, and show me the best version and its scores.\"",
         "receipts": ["https://www.youtube.com/watch?v=xq0eB8vxeqk", "https://github.com/t3dotgg/tstack/blob/main/skills/council/SKILL.md", "https://finance.biggo.com/news/8b11242133423fc5"],
         "tags": ["ui", "design", "council", "multi-model", "screenshots", "theo"]
     },
@@ -1855,6 +1868,7 @@ npx skills add Illyism/seo-skills
 - /schedule weekly `seo-title-optimization`: CTR title & H1 rewrites grounded in real Search Console impression/click data""",
         "verifier": "A daily check of every sitemap URL, and a short weekly report on pages ranked 8 to 20.",
         "outcome": "The author says many users stall after a week, because page edits alone earn no trust. A rival's benchmark (November 2026) gave the pack 74.3 points and the same model with no skills 74.0, which is a tie by its own rules. A blogger's one test on a small fake site fixed a blocking robots.txt for about $2.92. We found no traffic results.",
+        "note": "Before you paste: these schedules change page titles, headings and posts again and again, and nothing here says that you see the changes first. Add this line to each of the three schedules: \"Put every change in a pull request, and do not merge or publish it without my yes.\"",
         "receipts": ["https://github.com/Illyism/seo-skills", "https://seoagent.com/seo-skill-benchmark", "https://note.com/standby_tech/n/n2ad71d3b94ae"],
         "tags": ["seo", "growth", "marketing", "skills", "schedule"]
     },
@@ -1894,6 +1908,7 @@ Alert me when unusually good, relevant deals go live. Target 2–5 high-quality 
         "prompt": """/goal the onboard LED blinks in the specified pattern, write the C firmware, compile, flash to the board via J-Link debugger, verify register/pin output, and iterate until confirmed.""",
         "verifier": "J-Link debugger telemetry / physical pin verification matching the exact blink cadence.",
         "outcome": "The author describes a working setup: the agent writes and flashes firmware, an overhead camera photographs the board, and the agent compares the photo with the goal and reports by Telegram. It is one demonstration with no timing or failure count.",
+        "note": "Before you paste: this flashes your board again and again \"until confirmed\" and sets no limit, even if the board itself is at fault. Add this line: \"Stop after 10 flashes, and tell me what you read from the pins.\"",
         "tags": ["hardware", "firmware", "embedded", "jlink", "goal"]
     },
     {
@@ -1912,7 +1927,7 @@ Alert me when unusually good, relevant deals go live. Target 2–5 high-quality 
 2. Run automated ERC/DRC electrical & design-rule checks, power-budget verification, and firmware compile checks in a loop until zero violations remain.""",
         "verifier": "Zero ERC/DRC violations + manufacturable Gerber/BOM validation + physical prototype bring-up.",
         "outcome": "Three prototypes (a USB speakerphone, a voice-assistant hub and a handheld pet) worked without circuit fixes, and Diode made the boards straight from the design files. Anthropic, which sells the model, reports this. The devices have not been through electrical validation, thermal testing or certification (November 9, 2026).",
-        "note": "Do not count a run as better because fewer wires are open. Reject it if it broke USB, thinned a power line or moved a fixed part ([source, a vendor](https://iluvatarlabs.com/blog/2026/08/how-we-cloned-openai-codex-micro/)).",
+        "note": "Do not count a run as better because fewer wires are open. Reject it if it broke USB, thinned a power line or moved a fixed part ([source, a vendor](https://iluvatarlabs.com/blog/2026/08/how-we-cloned-openai-codex-micro/)). Before you paste: this loops \"until zero violations remain\", which a hard board may never reach, and there is no limit on rounds or money. Add this line: \"Stop after 20 rounds or $AMOUNT, never loosen a design rule to reach zero, and list the violations that remain.\"",
         "tags": ["anthropic", "hardware", "pcb", "electronics", "manufacturing"]
     },
     {
@@ -1935,6 +1950,7 @@ Domain-adapted keep-or-revert loop:
 4. Keep only statistically significant wins; log every discarded trial to prevent re-testing dead ends.""",
         "verifier": "Sharpe after 5 trading days decides keep or revert. No out-of-sample or chance test.",
         "outcome": "Its result file shows a $1M backtest down 5.91% over 378 trading days, with 16 of 54 prompt changes kept. The README leads with +22% in 173 days. 15 of the 16 kept still had a Sharpe below zero.",
+        "note": "Before you paste: every cycle picks its winner on the held-back data, so after many cycles a lucky change can pass, and no last cycle is named. Add this line: \"Stop after 20 cycles, score the winner once on data no cycle has used, and ask me before you trade real money or change a live page.\"",
         "receipts": ["https://github.com/chrisworsey55/atlas-gic", "https://github.com/chrisworsey55/atlas-gic/blob/main/results/summary.json", "https://github.com/chrisworsey55/atlas-gic/blob/main/results/autoresearch_log.json"],
         "tags": ["finance", "trading", "growth", "ab-testing", "autoresearch"]
     },
@@ -2064,6 +2080,7 @@ Phase 2 (Craftsman: Claude Opus / Fable):
 "Look at this benchmark-proven branch from Neon. Earlier you thought >30% wasn't possible: here is proof that 86% IS possible. Study the underlying insights and wins, discard any sloppy hacks, and re-implement the same gains cleanly, idiomatically, and with rock-solid tests." """,
         "verifier": "Preserved benchmark speedup from Phase 1 + clean, minimal, review-approved architecture in Phase 2.",
         "outcome": "Theo ran both steps. Gemini 4 Neon reached 86 percent on a mobile speed goal in 12 hours, where other models had stopped at 8 and 30, with 36,000 added lines that Theo would not merge. Theo then gave that work to Claude Fable. In about an hour it had the biggest win in about 300 lines: Android resumed in under 1.5 seconds instead of over 4. That one was merged.",
+        "note": "Before you paste: Phase 1 says \"don't stop until you prove it's possible\" with no limit on hours or money, and the 86% in Phase 2 is a fixed number, not your result. Add this line: \"Stop Phase 1 after 8 hours or $AMOUNT, report the best gain you measured, and use that number in Phase 2.\"",
         "receipts": ["https://viewrankai.com/tools/youtube-transcript/DkNUoPbqdQ4", "https://www.youtube.com/watch?v=DkNUoPbqdQ4", "https://x.com/theo/status/2128344768203927826", "https://github.com/pingdotgg/t3code/pull/47395", "https://www.youtube.com/watch?v=fpjDwg-1ATA"],
         "tags": ["cross-model", "neon", "claude", "handoff", "performance", "theo"]
     },
@@ -2200,6 +2217,7 @@ Overnight mechanistic interpretability & steering loop:
 2. Have a headless coding agent read the simulation failure traces, hypothesize structural mutations, generate the next generation of candidates, and retain only elites.""",
         "verifier": "Cross-scroll generalization score / simulated Wh/km under harsh weather.",
         "outcome": "The Vesuvius team ran 4 agents around the clock in March 2026. One almost doubled the validation Dice score (how well predicted ink overlaps real ink) on a scroll it had never trained on. Airloom's best of 1,061 drone frames flies 16% more efficiently, in simulation only.",
+        "note": "Before you paste: this has no last generation and no limit on money. Add this line: \"Stop after 20 generations or $AMOUNT, and show me the best candidates and their scores.\"",
         "receipts": ["https://scrollprize.substack.com/p/we-are-cooking", "https://alexisrondeau.me/airloom/", "https://github.com/akaalias/airloom"],
         "tags": ["science", "evolutionary", "simulation", "vesuvius", "swarm"]
     },
@@ -2482,7 +2500,7 @@ Outer-loop Meta-Harness optimization:
 3. Propose a targeted code edit to the harness (retrieval, context packing, retry logic, tool descriptions), evaluate on the benchmark suite, and keep only verified score improvements.""",
         "verifier": "Held-out test sets for text and math. For TerminalBench-2, five trials per task on the same tasks used in the search.",
         "outcome": "On held-out tests, a found harness beat the ACE method by 7.7 points on text classification (48.6 against 40.9) with about a quarter of the context tokens, and raised scores on 200 olympiad-level math problems by 4.7 points on average across five models it was not tuned on. It scored 76.4% on TerminalBench-2 with Opus 4.6, but there the search and the final score used the same 89 tasks, and the paper's own table lists a higher entry at 81.8%.",
-        "note": "Keep the full logs on disk, not all in the prompt. `hkust-mlevolver-context-folding-skill-deletion` shows the agent a short digest of each try and lets it reopen the full log.",
+        "note": "Keep the full logs on disk, not all in the prompt. `hkust-mlevolver-context-folding-skill-deletion` shows the agent a short digest of each try and lets it reopen the full log. Before you paste: this loop names no last round, and each round pays for a benchmark run. Add this line: \"Set some tasks aside first, stop after 10 harnesses or $AMOUNT, and score the best one once on the tasks you set aside.\"",
         "receipts": ["https://arxiv.org/abs/2603.28052", "https://yoonholee.com/meta-harness/", "https://github.com/stanford-iris-lab/meta-harness", "https://github.com/stanford-iris-lab/meta-harness-tbench2-artifact"],
         "tags": ["meta-harness", "stanford", "traces", "outer-loop", "optimization", "youtube"]
     },
@@ -2638,6 +2656,7 @@ Production-scale rewrite & shipping loop:
 3. Route low-risk PRs through automated verification classifiers while escalating auth, security, and schema-risk PRs to human reviewers; deploy AI agents as on-call first responders.""",
         "verifier": "Every step before and after the model call must match exactly between Python and Rust on live traffic. The model runs once and its output is replayed to both. An engineer reviews each fix before it ships.",
         "outcome": "A few engineers, none of them Rust experts, moved Anthropic's Messages API from Python to Rust in about five to six months. The share of live inputs that matched Python went from 24% in late April to 99.6% in August, and public traffic moved in September 2026. The new service uses about 70% less CPU per request and cuts median time to first token by about 20%.",
+        "note": "Before you paste: this copies live traffic to a second service and throws away only its answers, so an order, a payment or an email could happen twice. A person must first make sure the new service cannot write to live data, take payments or send messages, and must say yes before the copying starts.",
         "receipts": ["https://www.anthropic.com/research/migrating-api-to-rust", "https://newsletter.pragmaticengineer.com/p/how-anthropic-builds-software-in", "https://www.youtube.com/watch?v=9oNvKMd7xJo"],
         "tags": ["shadow-traffic", "anthropic", "rust", "classifiers", "on-call", "youtube"]
     },
@@ -2976,6 +2995,7 @@ Run an autonomous microarchitecture tournament on `cores/<name>/` (each core on 
 4. Merge ONLY hypotheses that pass formal + cosim and beat the current champion's CoreMark/MHz fitness; revert everything else and log the lesson.""",
         "verifier": "riscv-formal checks, Verilator cosimulation, then a score of clock speed times work per cycle after FPGA place-and-route. The second test adds hidden programs, the vendor timing tool and a 4.6% noise margin.",
         "outcome": "In the author's second, stricter test (48 scored runs, hidden programs, the chip vendor's timing tool), the best agent, Opus 5.5, reached 7,024 iterations per second on programs it never saw, against 6,216 for the best human-made VexRiscv core, about 1.13x. Four of the eight systems beat that core. On a different FPGA the human core won, 10,246 to 6,724. The first test showed 983 against 370, but the author says its timing tool missed whole kinds of circuit paths and those numbers are not comparable.",
+        "note": "Before you paste: this tournament has no last round, and CoreMark/MHz does not notice a slower clock. Add this line: \"Stop after 30 hypotheses or $AMOUNT, and score clock speed times work per cycle, not CoreMark/MHz.\"",
         "receipts": ["https://github.com/FeSens/auto-arch-tournament", "https://github.com/FeSens/auto-arch-tournament/blob/main/docs/auto-arch-tournament-blog-post.md", "https://hwebench.com"],
         "tags": ["hardware", "verilog", "riscv", "fpga", "formal-methods", "autoresearch"]
     },
@@ -2998,6 +3018,7 @@ Run a closed-loop OpenROAD RTL-to-GDSII design-space exploration on the 32-bit I
 3. For promising scouts, run full RTL-to-GDSII OpenROAD flow, extract PPA (Power, Performance, Area) and DRC violations, and keep only DRC-clean Pareto improvements in git.""",
         "verifier": "Full RTL-to-GDSII run, scored on core area, with a heavy penalty if timing is missed.",
         "outcome": "Core area fell 3.6% (254,851 to 245,708 um2) with timing met, over 79 logged runs. In one round, quick scouts saved 3 of 5 full runs. The repo reports no tape-out.",
+        "note": "Before you paste: this summary names no last round and no limit on computer time, and each full chip run is long. Add this line: \"Stop after 20 full runs or 24 hours, and report the best clean result.\"",
         "receipts": ["https://github.com/maxjohannn/openroad-autoresearch-ibex"],
         "tags": ["hardware", "asic", "openroad", "eda", "scout-promote", "autoresearch"]
     },
@@ -3065,7 +3086,7 @@ Turn any codebase into a tree-search optimization loop:
 3. Score every branch against the locked benchmark, prune regressions, and compound winners.""",
         "verifier": "A benchmark score plus gates. A gate is any command that must pass, such as the test suite or a minimum score on held-out cases. A change that fails a gate is dropped even if its score is higher.",
         "outcome": "By the maker's own report (May 2026): in one run of 50 experiments, evo rewrote the skill files of Claude Code, and right answers on 20 public SealQA questions rose from 5 to 11. No test on new questions is given, so the gain may not carry over. By default the loop stops after five rounds with no gain.",
-        "note": "Meituan (China) ran one model project both ways: one line of tries did 10 training jobs in 3 days with no breakthrough, then 3 or 4 rival guesses at a time did 12 jobs in 4.7 hours and reached the goal. The team calls that 18 times faster, but it counts every parallel job, the second way came later on the same project, and the post gives no scores and no number of machines ([post in Chinese](https://tech.meituan.com/2026/10/22/LOOP-AutoResearch.html), October 22, 2026, self-reported).",
+        "note": "Meituan (China) ran one model project both ways: one line of tries did 10 training jobs in 3 days with no breakthrough, then 3 or 4 rival guesses at a time did 12 jobs in 4.7 hours and reached the goal. The team calls that 18 times faster, but it counts every parallel job, the second way came later on the same project, and the post gives no scores and no number of machines ([post in Chinese](https://tech.meituan.com/2026/10/22/LOOP-AutoResearch.html), October 22, 2026, self-reported). Before you paste: this summary runs many agents at once with no limit on rounds or money, and it leaves out the tool's gates, such as your test suite. Add this line: \"Stop after 5 rounds or $AMOUNT, and drop any change that fails the test suite.\"",
         "receipts": ["https://github.com/evo-hq/evo", "https://x.com/alokbishoyi97/status/2059610305408462898", "https://routerplus.com/blog/using-autoresearch-to-improve-harness-skills"],
         "tags": ["tree-search", "parallel-subagents", "benchmarking", "autoresearch"]
     },
@@ -3110,6 +3131,7 @@ Run an autonomous quant strategy research loop against locked historical perpetu
 - Every iteration: propose a concrete market-microstructure hypothesis → run walk-forward backtest → evaluate composite Sharpe / drawdown / log-wealth score → keep only improvements that survive out-of-sample checks, git-revert regressions, log every hypothesis in `results.tsv`.""",
         "verifier": "A fixed backtest on one 9-month period with fees and slippage. A change stays only if the score rises. A held-out period was tested once, after the loop.",
         "outcome": "103 logged backtests took the score from 2.7 to 20.6. Do not trust it: because of an open bug, the backtester does not book the profit or loss when a trade flips, and a user's own version lost money on 7 years of 4-hour prices (Sharpe -1.44).",
+        "note": "Before you paste: this names no last try, and each try is checked on the same out-of-sample data, so with enough tries a lucky strategy passes. Add this line: \"Set one period aside first, stop after 100 tries or $AMOUNT, then test the best one on it once.\"",
         "receipts": ["https://github.com/Nunchi-trade/auto-researchtrading", "https://github.com/Nunchi-trade/auto-researchtrading/blob/main/results.tsv", "https://github.com/Nunchi-trade/auto-researchtrading/issues/7", "https://github.com/Nunchi-trade/auto-researchtrading/issues/2", "https://github.com/Nunchi-trade/auto-researchtrading/blob/main/POST_ADVERSARIAL.md"],
         "tags": ["quant", "trading", "backtesting", "sharpe", "non-coding", "autoresearch"]
     },
@@ -3262,7 +3284,7 @@ Run distributed peer-to-peer autoresearch across a pod of autonomous agents:
 3. Publish verified breakthroughs (metric delta + diff + reproduction command) back to the peer network so every other agent immediately builds on top of the new global best instead of duplicating dead branches.""",
         "verifier": "A shared score such as validation loss. Agents share every result, not only checked wins, and other agents rate them. There is no statistical test.",
         "outcome": "Hyperspace, which runs its own points and blockchain network, says 32 machines trained a language model together in 24 hours, and that 660 agents had run 27,247 experiments by April 2026. It says no statistical testing was done. AutoResearchClaw is a separate project. On its authors' own 25-topic test it scored 0.596 with no human help and 0.648 with a person guiding it, against 0.511 for AIDE-ML.",
-        "note": "Before you paste: step 3 tells the agent to publish its results, with the diff, to the peer network, and it does not ask you first. If other people can read that network, add: \"Show me each result and wait for my yes before you publish it.\"",
+        "note": "Before you paste: step 3 tells the agent to publish its results, with the diff, to the peer network, and it does not ask you first. If other people can read that network, add: \"Show me each result and wait for my yes before you publish it.\" The prompt also sets no limit on experiments or money. Add this line: \"Stop all my agents after $AMOUNT in total, and show me the best result.\"",
         "receipts": ["https://github.com/hyperspaceai/agi", "https://github.com/hyperspaceai/agi/tree/network-snapshots/snapshots", "https://github.com/aiming-lab/AutoResearchClaw", "https://arxiv.org/abs/2605.20025"],
         "tags": ["p2p", "distributed", "autoresearch", "scientific-discovery", "multi-agent"]
     },
@@ -3285,6 +3307,7 @@ Run a benchmark-driven self-evolution loop on your agent harness itself:
 3. Apply one targeted harness mutation, re-run the full benchmark, keep only statistically significant score jumps, and carry learned playbooks forward into Generation N+1.""",
         "verifier": "One full run of the same 117-task benchmark after each change, compared with the latest earlier run.",
         "outcome": "In the DeepSeek harness repo, Claude Code changed the harness over six rounds and non-thinking DeepSeek-V3.2 went from 0.6795 to 0.8024 on 117 tasks. Claude Code with Opus 4.6 thinking scored 0.8184 on the same tasks. One round went down (0.7789 to 0.7722). The harness was improved and scored on the same tasks, with no held-out test. The autocontext project published one small test (September 2026): on 24 made-up cases, a learned skill and the same lessons as plain text each got 24 right, against 22 with neither. The project says this does not clear it for production.",
+        "note": "Before you paste: this goes from Generation N to N+1 with no last one, and each generation pays for a full benchmark run. Add this line: \"Stop after 10 generations or $AMOUNT, change only a copy of the harness, and ask me before it replaces the one I use.\"",
         "receipts": ["https://github.com/liuchen6667/deepseek-auto-evolving-harness", "https://github.com/greyhaven-ai/autocontext", "https://github.com/greyhaven-ai/autocontext/blob/main/autocontext/benchmarks/skill_reuse/README.md"],
         "tags": ["harness-engineering", "self-evolving", "recursive", "benchmarks"]
     },
@@ -3311,6 +3334,7 @@ Build a hardware-specialized Rust + CUDA LLM inference engine from scratch targe
 - Loop autonomously (modify kernels/runtime → verify exactness → benchmark decode tok/s & cold startup → keep improvements, revert regressions).""",
         "verifier": "Head to head run against native vLLM on the same machine: speed, start time, hidden grader tests and 200 MMLU-Pro questions.",
         "outcome": "Tobi says it took about $500 of tokens. The README table, from one DGX Station, shows 384 to 434 tokens per second against 254 for vLLM, which is 1.5 to 1.7 times faster. Output text alone reached 503. Start time was 5 seconds against about 250. On 200 MMLU-Pro questions it scored 84.0% against 84.5%.",
+        "note": "Before you paste: this says \"Loop autonomously\" and gives no end and no limit on money. Add this line: \"Stop after $AMOUNT, or after 20 tries in a row with no gain.\"",
         "receipts": [
             "https://x.com/tobi/status/2127894467030253948",
             "https://github.com/tobi/dgx-station-autoresearch"
@@ -3383,6 +3407,7 @@ Optimize local serving of this looped-MoE model on my 64GB M2 Ultra Mac Studio (
 - Phase 4: Re-test every user behaviour again post-fix until the canonical spreadsheet is 100% passing.""",
         "verifier": "Every row in the one spreadsheet is tested again after the fixes, and its retest status is recorded.",
         "outcome": "On Jun 21, 2026 the author posted a screenshot of the tracking spreadsheet. It has 183 rows: 105 pages, 67 API routes and 11 manual checks. Most rows look green after the retest and a handful do not. The details are blurred, so the fixes cannot be checked.",
+        "note": "Before you paste: this repeats \"until the canonical spreadsheet is 100% passing\", but a story the agent cannot test, such as a real payment, may never pass. Add this line: \"Stop after 5 rounds of fixing and testing or $AMOUNT, and mark every story you could not test as not tested.\"",
         "receipts": ["https://x.com/tomosman/status/2068692611334893582"],
         "tags": ["qa", "user-stories", "spreadsheet", "codex", "goal", "e2e"]
     },
@@ -3454,6 +3479,7 @@ Anything that changes code gets its own git worktree, and it isn't done until te
 If you run out of useful beads to work on, you can also use the various skills with names beginning with the string "testing-" to improve our testing posture [...] And if we are done working on all open or stalled beads, and the review rounds are starting to converge and appear to be saturated (i.e., not many new bugs being found and fixed relative to the effort and token usage), then you can start applying various skills such as $mock-code-finder, $deadlock-finder-and-fixer, $reality-check-for-project, $modes-of-reasoning-project-analysis, $profiling-software-performance, and $security-audit-for-saas (only to the extent applicable) to helpfully come up with more useful things to do, which you can then create new beads for""",
         "verifier": "Release checks: macOS, Linux, unit, integration, stress and end-to-end tests, then Homebrew.",
         "outcome": "On May 12, 2026 one Codex goal (`gpt-5.5 xhigh`) ended after 5d 13h 40m with v0.4.22 of `storage_ballast_helper` released. This is goal time, not proven nonstop work.",
+        "note": "Before you paste: when the work runs out, this tells the agent to \"come up with more useful things to do\", so it never ends by itself. Add this line: \"Stop after 5 days or $AMOUNT, and list what is done and what is still open.\"",
         "receipts": ["https://x.com/doodlestein/status/2054246107316634057", "https://x.com/doodlestein/status/2051375114445336785", "https://x.com/doodlestein/status/2051376074563486014", "https://x.com/doodlestein/status/2054800702459818378", "https://github.com/Dicklesworthstone/storage_ballast_helper/releases/tag/v0.4.22"],
         "tags": ["codex", "goal", "marathon", "multi-day", "skills"]
     },
@@ -3498,6 +3524,7 @@ Close the Sim2Real robotics optimization loop on `pollen-robotics/microduck_rl`:
 3. Verify sim stability metrics across randomized friction/mass perturbations, export ONNX, and deploy directly to the physical ~800g bipedal Microduck runtime.""",
         "verifier": "Tests in simulation, a rehearsal in CPU MuJoCo, then a trial on the real robot.",
         "outcome": "Walking carries over: NVIDIA and Pollen show the real robot walking and getting up after being knocked over (October 2026, trained in a second simulator, no success rate given). Grasping is harder. On one real robot (Dec 15, 2026), grasp policy v3 held 8 of 26 grasps and v2 held 20 of 34, though v3 held long objects more often in simulation.",
+        "note": "Before you paste: this tells the agent to \"deploy directly to the physical\" robot, and it does not ask you first. Add this line: \"Stop after the ONNX export, and wait for my yes before anything runs on the robot.\"",
         "receipts": ["https://github.com/pollen-robotics/microduck_rl", "https://github.com/pollen-robotics/microduck_rl/blob/main/CLAUDE.md", "https://huggingface.co/blog/nvidia/microduck-isaac-lab-sim-to-real", "https://huggingface.co/pollen-robotics/microduck-object-grasp-v3", "https://x.com/pollenrobotics/status/2093035817241661639"],
         "tags": ["robotics", "sim2real", "mujoco", "rl", "hardware", "non-coding"]
     },
@@ -3520,6 +3547,7 @@ Run a native Apple Silicon MLX autoresearch loop (`uv run prepare.py` once, then
 - Keep commits that lower `val_bpb`, `git reset` regressions, and let the agent discover Apple-Silicon-specific compute/depth/batch trade-offs automatically.""",
         "verifier": "Fixed 5-minute wall-clock budget + `val_bpb` validation metric + git keep-or-revert.",
         "outcome": "On an M4 Max the loop cut val_bpb from 2.667 to 1.808 with three kept changes. Most of the gain came from cutting depth from 8 to 4, because a smaller model fits more training steps into 5 minutes. Longer runs reached 1.295 on another M4 Max setup. The README warns that single runs vary by about 0.03 and that the best-so-far curve looks better than an honest rerun.",
+        "note": "Before you paste: each run has a time limit but the loop has no end, and `git reset` can wipe edits you have not committed. Add this line: \"Work on a new branch, start only if nothing is uncommitted, and stop after 50 runs or $AMOUNT.\"",
         "receipts": [
             "https://x.com/TrevinPeterson/status/2030611877198221458",
             "https://github.com/trevin-creator/autoresearch-mlx"
@@ -3546,7 +3574,7 @@ Wrap any stalled inner optimization loop with a second OUTER meta-loop:
 4. Auto-revert any outer-loop rewrite if the next N inner iterations underperform the prior search policy.""",
         "verifier": "Inner loop keeps a change only if val_bpb falls. New search code is undone only if it fails to load.",
         "outcome": "On a GPT training test, val_bpb fell by 0.045 ± 0.030 with the outer loop and by 0.009 ± 0.002 without it (3 repeats each). One of the 3 runs gained little, and the authors say 10 or more repeats are needed.",
-        "note": "Name one owner for finished results that wait for review. One team left 35 result panels unread after an outage ([source, a vendor](https://rekursiv.ai/blog/autoautoresearch/)). A simpler step to try first: at every tenth try, ask the agent to name one basic assumption and break it. On six tasks, runs with that prompt beat runs without it 72% of the time. The authors still call the gain inconclusive ([paper](https://arxiv.org/abs/2612.01040)).",
+        "note": "Name one owner for finished results that wait for review. One team left 35 result panels unread after an outage ([source, a vendor](https://rekursiv.ai/blog/autoautoresearch/)). A simpler step to try first: at every tenth try, ask the agent to name one basic assumption and break it. On six tasks, runs with that prompt beat runs without it 72% of the time. The authors still call the gain inconclusive ([paper](https://arxiv.org/abs/2612.01040)). Before you paste: each time the inner loop gets stuck, this rewrites its code again, with no limit on rewrites or money and no rule that protects the scoring code. Add this line: \"Stop after 5 rewrites or $AMOUNT, and never change the scoring code or its data.\"",
         "receipts": ["https://arxiv.org/abs/2603.23420", "https://github.com/EdwardOptimization/Bilevel-Autoresearch"],
         "tags": ["meta-loop", "double-loop", "autoresearch", "self-improving"]
     },
@@ -3570,7 +3598,7 @@ Improve a marketing skill or a copy generator with a short list of yes or no che
 4. Stop when it passes 95% or more three times in a row. Then let a person read the copy, because the scorer is an AI and no customer has seen it.""",
         "verifier": "Share of yes or no checks passed on fixed test prompts, as scored by the agent itself.",
         "outcome": "The author says a landing-page copy skill went from passing 56% of its checks to 92% after 4 changes, 3 kept and 1 undone. An AI did the scoring. Real visitors were not measured.",
-        "note": "Check the raw characters, not only the score. In one writing-model project, a version that two AI detectors judged human in 28 and 29 of 30 drafts also hid zero-width spaces in 10 of 30 outputs. Only a character check found them, and that version was thrown out ([source, self-reported](https://newmeasure.ai/research/cadence-9b), December 2026). Our advice: score the unchanged skill several times first. If a change gains no more than that score moves by itself, undo it.",
+        "note": "Check the raw characters, not only the score. In one writing-model project, a version that two AI detectors judged human in 28 and 29 of 30 drafts also hid zero-width spaces in 10 of 30 outputs. Only a character check found them, and that version was thrown out ([source, self-reported](https://newmeasure.ai/research/cadence-9b), December 2026). Our advice: score the unchanged skill several times first. If a change gains no more than that score moves by itself, undo it. Before you paste: this stops only at 95% three times in a row, so it runs on if the skill never gets there. Add this line: \"Stop after 20 rounds or $AMOUNT, and show me the best version and its score.\"",
         "receipts": ["https://x.com/itsolelehmann/status/2033919415771713715", "https://github.com/olelehmann100kMRR/autoresearch-skill", "https://x.com/shannholmberg/status/2036461256006357409"],
         "tags": ["marketing", "copywriting", "skills", "non-coding", "autoresearch"]
     },
@@ -3615,6 +3643,7 @@ Run the `discover → eval → improve → repeat` loop on your own codebase:
 3. `verdict` / `improve`: benchmark competing agents/models/harnesses head-to-head on your eval suite, keep only prompt/skill/harness changes that raise your repo's pass rate, and repeat.""",
         "verifier": "Hidden tests from merged pull requests, plus code checks and model judges that score each attempt as solved, merge-ready and trustworthy. The judges have not been compared with human maintainers.",
         "outcome": "In the team's own benchmark (50 tasks from 20 open source repos, six agents, three runs each), 400 of 900 attempts solved the task but only 172 were ready to merge. Using the loop on seven Vue tasks, a workflow file and a read-only reviewer agent raised the merge-ready rate of one agent from 23% to 49% (70 trials each) and the cost per trial from $0.32 to $0.84. The authors say the gain was not tested on other tasks.",
+        "note": "Before you paste: this says \"and repeat\" with no limit, and each round runs several agents on your whole set of tests. Add this line: \"Stop after 3 rounds or $AMOUNT, and report which changes you kept.\"",
         "receipts": ["https://github.com/relai-ai/agent-eval-loop", "https://arxiv.org/abs/2612.02506", "https://huggingface.co/datasets/relai-ai/mergeready-bench", "https://x.com/FeiziSoheil/status/2130346920128479425"],
         "tags": ["evals", "benchmarking", "traces", "model-selection"]
     },
@@ -4034,6 +4063,7 @@ Attack an unsolved cryptanalysis target (CIA's Kryptos K4) with a zero-false-pos
 4. Keep or revert, and auto-publish every experiment (including every failure) to the live lab notebook, clue register, and bounded negative-result map.""",
         "verifier": "Scrambled-ciphertext null baseline (champion must beat identical search on scrambled copies) + pre-registered single-hypothesis log.",
         "outcome": "290 public experiments in 284 hours and none kept (live site, Dec 7, 2026). No reading of K4 beat the same search run on scrambled copies of the text, so it is still unsolved. Every failed run is published.",
+        "note": "Before you paste: the code may never be solved, and the prompt sets no limit on runs or money. Add this line: \"Stop after 20 experiments or $AMOUNT, and list what each one ruled out.\"",
         "receipts": [
             "https://github.com/akaalias/k4",
             "https://alexisrondeau.me/k4/"
@@ -4060,6 +4090,7 @@ Build an interpretable neural network by direct weight-space programming (ZERO g
 4. Keep the revision if validation score improves, revert otherwise, and log full prompts and run trajectories so every final weight is readable by design.""",
         "verifier": "Visible validation score to search, then a separate hidden set and a zero-shot Neuropixels test. No gradient training allowed.",
         "outcome": "All 26 Opus runs scored 100% on hidden data for simple algorithms (addition, sorting, GCD), and a text classifier reached 87.3% on TREC. A visual-cortex model beat 7 interpretable baselines and carried over to Neuropixels data, but trails pretrained networks. Paraphrase detection showed no gain.",
+        "note": "Before you paste: this summary names no last try, no score to reach and no limit on money. Add this line: \"Stop after 50 tries or $AMOUNT, then score the best one once on data that no try has used.\"",
         "receipts": [
             "https://github.com/csinva/weight-space-programming-autoresearch",
             "https://arxiv.org/abs/2611.18114"
@@ -4140,6 +4171,7 @@ Build the closed-loop software factory FIRST before rewriting a live multi-tenan
 5. Multi-Phase Deterministic + Classifier PR Gate: Run deterministic lints over every diff, plus a small classifier model answering binary yes/no architectural checks (e.g., "did this PR re-implement an existing shared utility?").""",
         "verifier": "Shared JSON parity spec suite + strict `known_failure` xfail enforcement + out-of-band shadow-traffic differential verifier + independent agent PR review + deterministic & classifier diff checker.",
         "outcome": "Merged nearly 20,000 PRs in 90 days (averaging 1.4M lines changed/week, median merge time ~1 hour), scaling from 20 passing specs to 80 billion daily requests on Black Friday at half the CPU utilization, half the median response time, and up to 3× faster page loads for top merchants.",
+        "note": "Before you paste: step 3 needs deployed builds and a router that handles live traffic, and the prompt does not tell the agent to ask you first. Add this line: \"Ask me before you deploy anything or change live routing.\"",
         "receipts": [
             "https://shopify.engineering/rust"
         ],
@@ -4168,7 +4200,7 @@ Turn slow, brittle browser-clicking agents into an offline code-optimization loo
 4. Package the verified browser workflow as a clean subagent-as-a-tool returning structured outcomes.""",
         "verifier": "Zero-change baseline variance measurement + alternating candidate-vs-incumbent execution (up to 6× each) + RRSI statistical noise threshold gate before promoting playbook code.",
         "outcome": "Swapping 13 click tools for one code tool raised the pass rate from 33.5% to 81.5% on 28 purchase sites, not counting runs blocked by bot walls or outages. Of 39 sites tested later, 19 got a playbook that passed the checks. On those 19, median latency fell 41% and median model cost fell 65%. Engineers still merge the changes.",
-        "note": "Before you paste: step 3 repeats your browser workflow on the real target site, and the prompt names no test account. If the workflow pays, books or sends something, add: \"Use a test account, and stop before the step that pays, books or sends.\"",
+        "note": "Before you paste: step 3 repeats your browser workflow on the real target site, and the prompt names no test account. If the workflow pays, books or sends something, add: \"Use a test account, and stop before the step that pays, books or sends.\" The loop also names no last candidate, so add this line: \"Stop after 10 candidates or $AMOUNT.\"",
         "receipts": [
             "https://builders.ramp.com/post/browser-automation-as-a-code-optimization-problem"
         ],
@@ -4224,6 +4256,7 @@ Optimize an open-source repository for performance WITHOUT generating unmergeabl
 4. Simplify or Reject: If the predicted merge probability falls below threshold (even with a big benchmark gain), strip out marginal complexity and re-verify until the patch keeps the bulk of the speedup in a form human maintainers actually want to merge.""",
         "verifier": "A benchmark built for each project and a quality gate before the pull request opens. After that, the maintainers decide.",
         "outcome": "From 23 June to 1 December 2026 the agent opened 522 pull requests in 274 open source projects. Maintainers merged 286 of them in 129 projects and closed 71. Another 148 were still open and 17 were withdrawn. A merge predictor was then fitted on 258 of the decided ones. On projects it had not seen, it ranked a merged request above a closed one 86% of the time. The best frontier model asked directly got 81%.",
+        "note": "Before you paste: step 3 needs a \"calibrated logistic-regression acceptance predictor\", and the prompt does not say where to get one. Add this line: \"If I have not given you a trained predictor, do not make up a probability: show me the scores of the two judges and ask me before you open a pull request.\"",
         "receipts": ["https://www.weco.ai/blog/performance-without-slop", "https://lab.weco.ai/published/performance-without-slop-how-good-are-agents-at-sh-eb9e877b26c6af91", "https://github.com/WecoAI/performance-without-slop", "https://x.com/zhengyaojiang/status/2130733047108567192"],
         "tags": ["autoresearch", "performance", "anti-slop", "merge-oracle", "open-source-prs", "weco", "benchmark"]
     },
@@ -4300,6 +4333,7 @@ Run an independent-referee autoresearch loop on your own research repository and
 4. Failure Memory Without Pollution: When an attempt fails to beat base, close the attempt with a concise written failure report (no PR spam) and immediately launch the next hypothesis informed by prior reports; after a PR opens, wait until it is merged or closed before branching the next attempt.""",
         "verifier": "Separate trusted kernel re-measurement against base + enforced compute budgets + judge claim review + mandatory written report for both winning PRs and failed attempts.",
         "outcome": "The lab says it uses this every day. On a nanoGPT speed test, 4 agents cut steps to target from 9,472 to 8,640 (8.8%) in six days: 82 attempts, 770 GPU-hours, 2 merged changes.",
+        "note": "Before you paste: step 1 sets a budget for the experiment, but not for the whole run, and after each failed try step 4 starts the next one. Add this line: \"Pause and ask me after 10 failed tries in a row or $AMOUNT in total.\"",
         "receipts": ["https://github.com/outerloop-science/outerloop", "https://outerloop.science", "https://zenodo.org/records/24047406"],
         "tags": ["autoresearch", "independent-eval", "anti-reward-hacking", "nyu", "pull-requests", "gpu-cluster"]
     },
@@ -4628,7 +4662,7 @@ LOOP DISCIPLINE (`ar` + `osaudit`):
 4. Append every keep, revert, rejection, and audit record to an immutable ledger.""",
         "verifier": "Bubblewrap (`bwrap`) OS sandbox + strict `surface.mutable` / `surface.frozen` file enforcement + `osaudit` verification + measured noise-margin gate + fresh per-round held-out confirmation (`holdout_command`).",
         "outcome": "KTH's ASSERT lab published the `ar` tool, but no research result with it yet. The case for it comes from other projects. `titenkov/autoresearch-retest` ran seven reported improvements again: three held, three were unclear and one was reversed. A NeurIPS 2026 workshop abstract (157611, no full paper found) used 749 nanoGPT runs. Of 15 changes that were not built to do nothing, 8 held, 3 failed and 4 stayed unclear. Large gains were easy to confirm, small ones were not.",
-        "note": "A December 2026 paper replayed accept rules over 480 real training runs (16 setups, 30 repeats each; no agent ran). Accepting a change on a single run kept 45.8% of changes that do nothing. Checking after every run accepted 11.4%, not the planned 5%. A fixed five-run test is honest but weak: it finds a gain of half a standard deviation only 18% of the time ([paper](https://arxiv.org/abs/2612.15967)).",
+        "note": "A December 2026 paper replayed accept rules over 480 real training runs (16 setups, 30 repeats each; no agent ran). Accepting a change on a single run kept 45.8% of changes that do nothing. Checking after every run accepted 11.4%, not the planned 5%. A fixed five-run test is honest but weak: it finds a gain of half a standard deviation only 18% of the time ([paper](https://arxiv.org/abs/2612.15967)). Before you paste: each run has a time limit, but the loop has no last round and no limit on money. Add this line: \"Stop after 10 rounds or $AMOUNT.\"",
         "receipts": ["https://github.com/ASSERT-KTH/autoresearch", "https://github.com/titenkov/autoresearch-retest", "https://neurips.cc/virtual/2026/157611"],
         "tags": ["autoresearch", "scientific-rigor", "bwrap", "osaudit", "holdout-validation", "noise-margin", "anti-overfitting"]
     },
@@ -4683,6 +4717,7 @@ Verification contract (zero-tolerance, ungameable oracle):
 3. External Wall-Clock Harness: Keep edits that strictly lower external wall-clock latency while maintaining bit-exact parity; revert anything that fails parity or regresses throughput.""",
         "verifier": "Zero-tolerance bit-exact `int32` accumulation oracle + fresh per-trial OS-nonce/`drand` private seed + external wall-clock measurement on a 400W NVIDIA H100 NVL leaderboard.",
         "outcome": "Launched Dec 17, 2026 with $10,000 in rewards across two tracks. By Dec 21 the best accepted entry scored 1,299 on an H100 NVL, about twice the shipped baseline of 647, which was measured before launch.",
+        "note": "Before you paste: the goal is \"the fastest\", so no result ends the loop, and a rented H100 costs money by the hour. Add this line: \"Stop after 20 tries or $AMOUNT, show me the fastest version that passed, and ask me before you send anything to the leaderboard.\"",
         "receipts": ["https://www.yukon.org/tpow-fast", "https://github.com/Layr-Labs/tpow.fast", "https://github.com/Layr-Labs/tpow.fast/pull/928"],
         "tags": ["gpu-kernels", "tensor-cores", "cuda", "autoresearch", "ai-verification", "proof-of-work", "bounty", "hardware"]
     },
@@ -4815,6 +4850,7 @@ INVARIANT ("This has to stay React"): An app must not notice it runs on this bra
    - Carve out a tiny 2-agent squad whose ONLY prompt is "make it faster" (cold load, bundle streaming, asset instancing, draw calls) against wall-clock time-to-ride, without mixing feature work into their mission.""",
         "verifier": "Per-subsystem inventories (all 670 bike docks checked) + autonomous robot-cyclist traversal harness logging stuck coordinates + wall-clock time-to-ride benchmark.",
         "outcome": "More than 100 Claude Opus 5.6 agents built a rideable 3D Manhattan (`bikearoundnyc.com`). Their robot cyclist found the places where riders got stuck, and a small speed team cut the wait before you can ride from 48 seconds to under 20. Posted by an Anthropic employee on the model's launch day, with no cost or run time.",
+        "note": "Before you paste: this runs 100 or more agents with no limit on time or money, and the \"make it faster\" team has no target to reach. Add this line: \"Stop all agents after 6 hours or $AMOUNT in total, and list the places where the cyclist still gets stuck.\"",
         "receipts": [
             "https://x.com/anmoltukrel/status/2135147978532737435",
             "https://bikearoundnyc.com"
@@ -5067,6 +5103,7 @@ CONSTRAINTS & EVALUATION HARNESS:
    - Optionally distill verified skill programs into deployable neural policies via Program-to-Policy Distillation.""",
         "verifier": "Automated physics-simulation success criteria across 100 WBC-Bench tasks (including 36 multi-stage long-horizon tasks) + perception-only Agentic Grounding verification + live real-world Unitree G1 hardware execution.",
         "outcome": "More than 1,300 agent-hours in simulation gave about 200 skills (arXiv 2612.32725). The project page reports 67% success over 240 simulated episodes. The Unitree G1 robot results are demonstrations without success rates, and code, skills and benchmark are not released yet.",
+        "note": "Before you paste: one agent keeps inventing harder tasks, so this never ends, and the only check it names before real hardware is a simulation. Add this line: \"Stop after 20 new skills or $AMOUNT, and never run a skill on a real robot unless I am there and say yes.\"",
         "receipts": [
             "https://arxiv.org/abs/2612.32725",
             "https://github.com/sihengz02/WBC-Agent",
@@ -5131,6 +5168,7 @@ CONSTRAINTS & EVALUATION HARNESS:
    - Run lightweight MHS directly on edge chips (Arm/Infineon) and orchestrate multi-robot cells (Universal Robots / AWS Strands Agents) with hardware-enforced safety interlocks.""",
         "verifier": "Direct physical instrument telemetry (laser frequency lock, qPCR curves, plate-reader dose-response readouts, vision cameras) bounded by hardware-enforced per-device safety limits.",
         "outcome": "A research preview, not open source yet. In Anthropic's own case studies (August 2026), an agent-written script at QuEra regained the laser lock in 695 of 700 blind trials with no agent running, and CMU ran dose-response curves about three times faster, tested with a dye, not a drug. In December 2026 Anthropic and Arm said that Infineon, Universal Robots and AWS are adding support.",
+        "note": "Before you paste: this lets the agent control real machines \"until the physical target locks\", with no limit on tries, and it does not say who sets the safety limits. Set and test the limits on each machine yourself first, then add this line: \"Use only the machines I name, and stop after 10 tries.\"",
         "receipts": [
             "https://www.anthropic.com/news/model-hardware-standard-arm",
             "https://www.anthropic.com/physical-ai",

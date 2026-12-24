@@ -161,6 +161,7 @@ Let the agent operate as an autonomous research loop over days/weeks on exact qu
 
 - **Verifier / Stop Signal:** Exact symbolic proofs, arbitrary-precision numerical convergence, and domain-expert peer validation.
 - **Observed Outcome / Receipts:** Two theoretical physics results, with public preprints. One shows that a transition between hot gas and a black hole is abrupt at weak coupling. The other gives the exact limit of the simplest modular bootstrap, and was checked in Lean after 61 failed attempts. A physicist checked every main result, and the post says neither describes our own universe directly. Separately, BootLoops led to 36 manuscripts in 18 fields with 19 co-authors in three months, with a lot of human guidance.
+- **Worth knowing:** Before you paste: this runs "over days/weeks", names no problem and sets no limit on money. Add this line: "Start with this problem: PROBLEM, stop after 5 days or $AMOUNT, and mark every result as unchecked until an expert has read it."
 - **Primary Links:** [receipt 1](https://www.anthropic.com/research/claude-black-hole-physics) · [receipt 2](https://www.anthropic.com/research/claude-shaped-science) · [receipt 3](https://github.com/BootLoops-ai/bootloops)
 
 ---
@@ -203,6 +204,7 @@ You're the chief scientist of an AI lab with 8 GPUs. You're Andrej Karpathy. Run
 
 - **Verifier / Stop Signal:** Lean for 10 of the 35 results in the write-up. The rest are exact computations or written proofs, audited by another model.
 - **Observed Outcome / Receipts:** In about 27 hours a Neon swarm published 35 results on open problems, 10 of them checked end to end in Lean. The author first wrote "solved", then corrected it: 9 were proved or disproved, and the rest are new records, better bounds or partial results. The proofs and check scripts are public. Its bound for Erdős problem 86 beat a 14-year record, but other authors have since published a sharper one (arXiv 2611.27284). A later run with another model took the total to 70 results, 56 checked in Lean.
+- **Worth knowing:** Before you paste: open problems may never be solved, this sets no limit on time or money, and Lean can pass a statement that says less than the claim. Add this line: "Stop after 24 hours or $AMOUNT, add no axioms of your own, and show me each Lean statement next to the claim in plain words."
 - **Primary Links:** [receipt 1](https://x.com/miu21590/status/2126783054710456706) · [receipt 2](https://x.com/miu21590/status/2130806649027977341) · [receipt 3](https://octopus-os.si/experiments/octopus-autonomous-researcher/) · [receipt 4](https://github.com/octopus-sios/math-killer)
 
 ---
@@ -228,7 +230,7 @@ Autonomous kernel optimization loop:
 
 - **Verifier / Stop Signal:** Paired A/B timing with a noise floor for each case, plus a 412-test robustness suite and the contest's KernelGuard check.
 - **Observed Outcome / Receipts:** Third place in GPU Mode's eigh kernel contest after 1,293 experiments in two weeks: 8.56x faster than PyTorch (geometric mean, 57,835 to 6,756 microseconds). Six reward hacks were caught along the way. In a real training run the contest kernel first crashed and was slower than PyTorch. After three fixes it reached the same quality 2.2x faster over three paired seeds. It used about 779 million output tokens, worth about $280,000 at API prices but run on subscriptions.
-- **Worth knowing:** A second run in the same contest series: sankalp placed 12th of 183 in the QR contest after 14 days and over 1,500 submissions (July 2026). Their lesson: one best candidate traps the loop in small tweaks, so keep at least three families of ideas alive and drop one only for a clear reason. There was no comparison run, so this is advice and not proof. A commenter reported that 8 of the top 10 QR kernels broke on any input shape other than the contest's, and sankalp agreed. Test on shapes the loop has never seen ([post](https://sankalp.bearblog.dev/autoresearch/), [comment](https://news.ycombinator.com/item?id=49311399)).
+- **Worth knowing:** A second run in the same contest series: sankalp placed 12th of 183 in the QR contest after 14 days and over 1,500 submissions (July 2026). Their lesson: one best candidate traps the loop in small tweaks, so keep at least three families of ideas alive and drop one only for a clear reason. There was no comparison run, so this is advice and not proof. A commenter reported that 8 of the top 10 QR kernels broke on any input shape other than the contest's, and sankalp agreed. Test on shapes the loop has never seen ([post](https://sankalp.bearblog.dev/autoresearch/), [comment](https://news.ycombinator.com/item?id=49311399)). Before you paste: the prompt names no last round and no limit on GPU hours or money. Add this line: "Stop after 50 experiments or $AMOUNT, and report the best verified kernel."
 - **Primary Links:** [receipt 1](https://elianaive.com/posts/another-typical-autoresearch-post/)
 
 ---
@@ -260,6 +262,7 @@ When the easy functions run out, clean up earlier matches so they serve as bette
 
 - **Verifier / Stop Signal:** The rebuilt game must have the same checksum as the original. The agent is blocked from editing that checksum, because it once did.
 - **Observed Outcome / Receipts:** Runs of 8 hours and more took Snowboard Kids 2 from about 25% to 75% matched, then it stalled in February 2026. It reached 100% on May 17. Two more games followed: one in 84 days, and one 27 days after work resumed, with about 70 functions that still needed the author. Once the agent changed the expected checksum because it could not match a function, and all later work had to be undone.
+- **Worth knowing:** Before you paste: the outer script repeats "until no function is left", but some functions may never match, and the hard list has no last try. Add this line: "Stop when a full pass over the hard list matches nothing new, and show me what is left."
 - **Primary Links:** [receipt 1](https://blog.chrislewis.au/the-unexpected-effectiveness-of-one-shot-decompilation-with-claude/) · [receipt 2](https://blog.chrislewis.au/the-long-tail-of-llm-assisted-decompilation/) · [receipt 3](https://blog.chrislewis.au/snowboard-kids-2-is-100-decompiled/) · [receipt 4](https://blog.chrislewis.au/decompiling-a-nintendo-64-game-in-84-days/) · [receipt 5](https://blog.chrislewis.au/decompiling-my-first-playstation-game/)
 
 ---
@@ -284,6 +287,7 @@ Run 16 parallel Claude Code instances in isolated Docker containers sharing one 
 
 - **Verifier / Stop Signal:** Compiler test suites (99% pass on most, including GCC's torture tests), and a kernel build where GCC compiles most files and the new compiler the rest, so a broken build points to the bad files.
 - **Observed Outcome / Receipts:** Nearly 2,000 Claude Code sessions over two weeks, just under $20,000, made a 100,000-line C compiler in Rust. Anthropic says it builds Linux 6.9 on x86, ARM and RISC-V and passes 99% of most compiler test suites. Limits in the post: it called GCC for the 16-bit x86 boot code, and its output is slower than GCC with optimizations off. In one outside test it compiled every kernel C file but the build failed at the link step. The repo warns that the code has not been validated for correctness.
+- **Worth knowing:** Before you paste: 16 agents "repeat across fresh sessions" as long as a test fails, which may never end, and there is no limit on money. Add this line: "Stop all agents after $AMOUNT in total, and list the tests that still fail."
 - **Primary Links:** [receipt 1](https://www.anthropic.com/engineering/building-c-compiler) · [receipt 2](https://github.com/anthropics/claudes-c-compiler) · [receipt 3](https://harshanu.space/en/tech/ccc-vs-gcc/)
 
 ---
@@ -402,6 +406,7 @@ Simulation-backed evolutionary agent loop:
 
 - **Verifier / Stop Signal:** Cross-scroll generalization score / simulated Wh/km under harsh weather.
 - **Observed Outcome / Receipts:** The Vesuvius team ran 4 agents around the clock in March 2026. One almost doubled the validation Dice score (how well predicted ink overlaps real ink) on a scroll it had never trained on. Airloom's best of 1,061 drone frames flies 16% more efficiently, in simulation only.
+- **Worth knowing:** Before you paste: this has no last generation and no limit on money. Add this line: "Stop after 20 generations or $AMOUNT, and show me the best candidates and their scores."
 - **Primary Links:** [receipt 1](https://scrollprize.substack.com/p/we-are-cooking) · [receipt 2](https://alexisrondeau.me/airloom/) · [receipt 3](https://github.com/akaalias/airloom)
 
 ---
@@ -426,7 +431,7 @@ Outer-loop Meta-Harness optimization:
 
 - **Verifier / Stop Signal:** Held-out test sets for text and math. For TerminalBench-2, five trials per task on the same tasks used in the search.
 - **Observed Outcome / Receipts:** On held-out tests, a found harness beat the ACE method by 7.7 points on text classification (48.6 against 40.9) with about a quarter of the context tokens, and raised scores on 200 olympiad-level math problems by 4.7 points on average across five models it was not tuned on. It scored 76.4% on TerminalBench-2 with Opus 4.6, but there the search and the final score used the same 89 tasks, and the paper's own table lists a higher entry at 81.8%.
-- **Worth knowing:** Keep the full logs on disk, not all in the prompt. [hkust-mlevolver-context-folding-skill-deletion](05-autoresearch-and-science.md#hkust-mlevolver-context-folding-skill-deletion) shows the agent a short digest of each try and lets it reopen the full log.
+- **Worth knowing:** Keep the full logs on disk, not all in the prompt. [hkust-mlevolver-context-folding-skill-deletion](05-autoresearch-and-science.md#hkust-mlevolver-context-folding-skill-deletion) shows the agent a short digest of each try and lets it reopen the full log. Before you paste: this loop names no last round, and each round pays for a benchmark run. Add this line: "Set some tasks aside first, stop after 10 harnesses or $AMOUNT, and score the best one once on the tasks you set aside."
 - **Primary Links:** [receipt 1](https://arxiv.org/abs/2603.28052) · [receipt 2](https://yoonholee.com/meta-harness/) · [receipt 3](https://github.com/stanford-iris-lab/meta-harness) · [receipt 4](https://github.com/stanford-iris-lab/meta-harness-tbench2-artifact)
 
 ---
@@ -479,6 +484,7 @@ Run an autonomous microarchitecture tournament on `cores/<name>/` (each core on 
 
 - **Verifier / Stop Signal:** riscv-formal checks, Verilator cosimulation, then a score of clock speed times work per cycle after FPGA place-and-route. The second test adds hidden programs, the vendor timing tool and a 4.6% noise margin.
 - **Observed Outcome / Receipts:** In the author's second, stricter test (48 scored runs, hidden programs, the chip vendor's timing tool), the best agent, Opus 5.5, reached 7,024 iterations per second on programs it never saw, against 6,216 for the best human-made VexRiscv core, about 1.13x. Four of the eight systems beat that core. On a different FPGA the human core won, 10,246 to 6,724. The first test showed 983 against 370, but the author says its timing tool missed whole kinds of circuit paths and those numbers are not comparable.
+- **Worth knowing:** Before you paste: this tournament has no last round, and CoreMark/MHz does not notice a slower clock. Add this line: "Stop after 30 hypotheses or $AMOUNT, and score clock speed times work per cycle, not CoreMark/MHz."
 - **Primary Links:** [receipt 1](https://github.com/FeSens/auto-arch-tournament) · [receipt 2](https://github.com/FeSens/auto-arch-tournament/blob/main/docs/auto-arch-tournament-blog-post.md) · [receipt 3](https://hwebench.com)
 
 ---
@@ -552,7 +558,7 @@ Run distributed peer-to-peer autoresearch across a pod of autonomous agents:
 
 - **Verifier / Stop Signal:** A shared score such as validation loss. Agents share every result, not only checked wins, and other agents rate them. There is no statistical test.
 - **Observed Outcome / Receipts:** Hyperspace, which runs its own points and blockchain network, says 32 machines trained a language model together in 24 hours, and that 660 agents had run 27,247 experiments by April 2026. It says no statistical testing was done. AutoResearchClaw is a separate project. On its authors' own 25-topic test it scored 0.596 with no human help and 0.648 with a person guiding it, against 0.511 for AIDE-ML.
-- **Worth knowing:** Before you paste: step 3 tells the agent to publish its results, with the diff, to the peer network, and it does not ask you first. If other people can read that network, add: "Show me each result and wait for my yes before you publish it."
+- **Worth knowing:** Before you paste: step 3 tells the agent to publish its results, with the diff, to the peer network, and it does not ask you first. If other people can read that network, add: "Show me each result and wait for my yes before you publish it." The prompt also sets no limit on experiments or money. Add this line: "Stop all my agents after $AMOUNT in total, and show me the best result."
 - **Primary Links:** [receipt 1](https://github.com/hyperspaceai/agi) · [receipt 2](https://github.com/hyperspaceai/agi/tree/network-snapshots/snapshots) · [receipt 3](https://github.com/aiming-lab/AutoResearchClaw) · [receipt 4](https://arxiv.org/abs/2605.20025)
 
 ---
@@ -577,6 +583,7 @@ Run a benchmark-driven self-evolution loop on your agent harness itself:
 
 - **Verifier / Stop Signal:** One full run of the same 117-task benchmark after each change, compared with the latest earlier run.
 - **Observed Outcome / Receipts:** In the DeepSeek harness repo, Claude Code changed the harness over six rounds and non-thinking DeepSeek-V3.2 went from 0.6795 to 0.8024 on 117 tasks. Claude Code with Opus 4.6 thinking scored 0.8184 on the same tasks. One round went down (0.7789 to 0.7722). The harness was improved and scored on the same tasks, with no held-out test. The autocontext project published one small test (September 2026): on 24 made-up cases, a learned skill and the same lessons as plain text each got 24 right, against 22 with neither. The project says this does not clear it for production.
+- **Worth knowing:** Before you paste: this goes from Generation N to N+1 with no last one, and each generation pays for a full benchmark run. Add this line: "Stop after 10 generations or $AMOUNT, change only a copy of the harness, and ask me before it replaces the one I use."
 - **Primary Links:** [receipt 1](https://github.com/liuchen6667/deepseek-auto-evolving-harness) · [receipt 2](https://github.com/greyhaven-ai/autocontext) · [receipt 3](https://github.com/greyhaven-ai/autocontext/blob/main/autocontext/benchmarks/skill_reuse/README.md)
 
 ---
@@ -650,6 +657,7 @@ Run a native Apple Silicon MLX autoresearch loop (`uv run prepare.py` once, then
 
 - **Verifier / Stop Signal:** Fixed 5-minute wall-clock budget + `val_bpb` validation metric + git keep-or-revert.
 - **Observed Outcome / Receipts:** On an M4 Max the loop cut val_bpb from 2.667 to 1.808 with three kept changes. Most of the gain came from cutting depth from 8 to 4, because a smaller model fits more training steps into 5 minutes. Longer runs reached 1.295 on another M4 Max setup. The README warns that single runs vary by about 0.03 and that the best-so-far curve looks better than an honest rerun.
+- **Worth knowing:** Before you paste: each run has a time limit but the loop has no end, and `git reset` can wipe edits you have not committed. Add this line: "Work on a new branch, start only if nothing is uncommitted, and stop after 50 runs or $AMOUNT."
 - **Primary Links:** [receipt 1](https://x.com/TrevinPeterson/status/2030611877198221458) · [receipt 2](https://github.com/trevin-creator/autoresearch-mlx)
 
 ---
@@ -675,7 +683,7 @@ Wrap any stalled inner optimization loop with a second OUTER meta-loop:
 
 - **Verifier / Stop Signal:** Inner loop keeps a change only if val_bpb falls. New search code is undone only if it fails to load.
 - **Observed Outcome / Receipts:** On a GPT training test, val_bpb fell by 0.045 ± 0.030 with the outer loop and by 0.009 ± 0.002 without it (3 repeats each). One of the 3 runs gained little, and the authors say 10 or more repeats are needed.
-- **Worth knowing:** Name one owner for finished results that wait for review. One team left 35 result panels unread after an outage ([source, a vendor](https://rekursiv.ai/blog/autoautoresearch/)). A simpler step to try first: at every tenth try, ask the agent to name one basic assumption and break it. On six tasks, runs with that prompt beat runs without it 72% of the time. The authors still call the gain inconclusive ([paper](https://arxiv.org/abs/2612.01040)).
+- **Worth knowing:** Name one owner for finished results that wait for review. One team left 35 result panels unread after an outage ([source, a vendor](https://rekursiv.ai/blog/autoautoresearch/)). A simpler step to try first: at every tenth try, ask the agent to name one basic assumption and break it. On six tasks, runs with that prompt beat runs without it 72% of the time. The authors still call the gain inconclusive ([paper](https://arxiv.org/abs/2612.01040)). Before you paste: each time the inner loop gets stuck, this rewrites its code again, with no limit on rewrites or money and no rule that protects the scoring code. Add this line: "Stop after 5 rewrites or $AMOUNT, and never change the scoring code or its data."
 - **Primary Links:** [receipt 1](https://arxiv.org/abs/2603.23420) · [receipt 2](https://github.com/EdwardOptimization/Bilevel-Autoresearch)
 
 ---
@@ -780,6 +788,7 @@ Attack an unsolved cryptanalysis target (CIA's Kryptos K4) with a zero-false-pos
 
 - **Verifier / Stop Signal:** Scrambled-ciphertext null baseline (champion must beat identical search on scrambled copies) + pre-registered single-hypothesis log.
 - **Observed Outcome / Receipts:** 290 public experiments in 284 hours and none kept (live site, Dec 7, 2026). No reading of K4 beat the same search run on scrambled copies of the text, so it is still unsolved. Every failed run is published.
+- **Worth knowing:** Before you paste: the code may never be solved, and the prompt sets no limit on runs or money. Add this line: "Stop after 20 experiments or $AMOUNT, and list what each one ruled out."
 - **Primary Links:** [receipt 1](https://github.com/akaalias/k4) · [receipt 2](https://alexisrondeau.me/k4/)
 
 ---
@@ -805,6 +814,7 @@ Build an interpretable neural network by direct weight-space programming (ZERO g
 
 - **Verifier / Stop Signal:** Visible validation score to search, then a separate hidden set and a zero-shot Neuropixels test. No gradient training allowed.
 - **Observed Outcome / Receipts:** All 26 Opus runs scored 100% on hidden data for simple algorithms (addition, sorting, GCD), and a text classifier reached 87.3% on TREC. A visual-cortex model beat 7 interpretable baselines and carried over to Neuropixels data, but trails pretrained networks. Paraphrase detection showed no gain.
+- **Worth knowing:** Before you paste: this summary names no last try, no score to reach and no limit on money. Add this line: "Stop after 50 tries or $AMOUNT, then score the best one once on data that no try has used."
 - **Primary Links:** [receipt 1](https://github.com/csinva/weight-space-programming-autoresearch) · [receipt 2](https://arxiv.org/abs/2611.18114)
 
 ---
@@ -884,6 +894,7 @@ Run an independent-referee autoresearch loop on your own research repository and
 
 - **Verifier / Stop Signal:** Separate trusted kernel re-measurement against base + enforced compute budgets + judge claim review + mandatory written report for both winning PRs and failed attempts.
 - **Observed Outcome / Receipts:** The lab says it uses this every day. On a nanoGPT speed test, 4 agents cut steps to target from 9,472 to 8,640 (8.8%) in six days: 82 attempts, 770 GPU-hours, 2 merged changes.
+- **Worth knowing:** Before you paste: step 1 sets a budget for the experiment, but not for the whole run, and after each failed try step 4 starts the next one. Add this line: "Pause and ask me after 10 failed tries in a row or $AMOUNT in total."
 - **Primary Links:** [receipt 1](https://github.com/outerloop-science/outerloop) · [receipt 2](https://outerloop.science) · [receipt 3](https://zenodo.org/records/24047406)
 
 ---
@@ -970,7 +981,7 @@ LOOP DISCIPLINE (`ar` + `osaudit`):
 
 - **Verifier / Stop Signal:** Bubblewrap (`bwrap`) OS sandbox + strict `surface.mutable` / `surface.frozen` file enforcement + `osaudit` verification + measured noise-margin gate + fresh per-round held-out confirmation (`holdout_command`).
 - **Observed Outcome / Receipts:** KTH's ASSERT lab published the `ar` tool, but no research result with it yet. The case for it comes from other projects. `titenkov/autoresearch-retest` ran seven reported improvements again: three held, three were unclear and one was reversed. A NeurIPS 2026 workshop abstract (157611, no full paper found) used 749 nanoGPT runs. Of 15 changes that were not built to do nothing, 8 held, 3 failed and 4 stayed unclear. Large gains were easy to confirm, small ones were not.
-- **Worth knowing:** A December 2026 paper replayed accept rules over 480 real training runs (16 setups, 30 repeats each; no agent ran). Accepting a change on a single run kept 45.8% of changes that do nothing. Checking after every run accepted 11.4%, not the planned 5%. A fixed five-run test is honest but weak: it finds a gain of half a standard deviation only 18% of the time ([paper](https://arxiv.org/abs/2612.15967)).
+- **Worth knowing:** A December 2026 paper replayed accept rules over 480 real training runs (16 setups, 30 repeats each; no agent ran). Accepting a change on a single run kept 45.8% of changes that do nothing. Checking after every run accepted 11.4%, not the planned 5%. A fixed five-run test is honest but weak: it finds a gain of half a standard deviation only 18% of the time ([paper](https://arxiv.org/abs/2612.15967)). Before you paste: each run has a time limit, but the loop has no last round and no limit on money. Add this line: "Stop after 10 rounds or $AMOUNT."
 - **Primary Links:** [receipt 1](https://github.com/ASSERT-KTH/autoresearch) · [receipt 2](https://github.com/titenkov/autoresearch-retest) · [receipt 3](https://neurips.cc/virtual/2026/157611)
 
 ---
@@ -1026,6 +1037,7 @@ Verification contract (zero-tolerance, ungameable oracle):
 
 - **Verifier / Stop Signal:** Zero-tolerance bit-exact `int32` accumulation oracle + fresh per-trial OS-nonce/`drand` private seed + external wall-clock measurement on a 400W NVIDIA H100 NVL leaderboard.
 - **Observed Outcome / Receipts:** Launched Dec 17, 2026 with $10,000 in rewards across two tracks. By Dec 21 the best accepted entry scored 1,299 on an H100 NVL, about twice the shipped baseline of 647, which was measured before launch.
+- **Worth knowing:** Before you paste: the goal is "the fastest", so no result ends the loop, and a rented H100 costs money by the hour. Add this line: "Stop after 20 tries or $AMOUNT, show me the fastest version that passed, and ask me before you send anything to the leaderboard."
 - **Primary Links:** [receipt 1](https://www.yukon.org/tpow-fast) · [receipt 2](https://github.com/Layr-Labs/tpow.fast) · [receipt 3](https://github.com/Layr-Labs/tpow.fast/pull/928)
 
 ---

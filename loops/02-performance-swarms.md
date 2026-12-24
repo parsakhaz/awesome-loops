@@ -65,6 +65,7 @@ First establish an automated RX+TX transfer-budget baseline scoreboard, then aud
 
 - **Verifier / Stop Signal:** Automated RX+TX wire transfer scoreboard across representative session buckets + regression checks in CI.
 - **Observed Outcome / Receipts:** In pingdotgg/t3code, Neon opened 16 pull requests marked [NBR]. 14 were merged and 2 were closed, including the scoreboard and a binary message format. Theo reports 69.1% fewer bytes in a video; the merged result may be smaller, because two parts were left out.
+- **Worth knowing:** Before you paste: this says "Aim for 50% reduction", but not when to stop if your app cannot get there. Add this line: "Stop after 10 pull requests or $AMOUNT, whichever comes first, and report what you reached."
 - **Primary Links:** [receipt 1](https://github.com/pingdotgg/t3code/pull/48441) · [receipt 2](https://github.com/pingdotgg/t3code/pull/48480) · [receipt 3](https://github.com/pingdotgg/t3code/pull/48522) · [receipt 4](https://www.youtube.com/watch?v=fpjDwg-1ATA)
 
 ---
@@ -90,6 +91,7 @@ Step 3: If the resulting diff is huge, split it cleanly into independently verif
 
 - **Verifier / Stop Signal:** Release builds compared on iPhone, iPad and Android, 9 launches per side, with 95 percent intervals. Neon built its own way to measure first.
 - **Observed Outcome / Receipts:** Theo asked three models to make T3 Code's mobile apps reopen threads 50 percent faster. Opus stopped at 8 percent and Fable at 30. Gemini 4 Neon ran for 12 hours and reached 86 percent, with about 36,000 added lines that Theo would not merge. Fable then put the biggest win into about 300 lines, which cut an Android resume from over 4 seconds to under 1.5, and that was merged. A later one by Neon, #51419, made cold reopening about 25 percent faster.
+- **Worth knowing:** Before you paste: this repeats "until no >20ms bottleneck remains", and some steps, such as a network call, may never get that fast. Add this line: "Stop after 12 hours or $AMOUNT, and list what is still over 20 ms and why."
 - **Primary Links:** [receipt 1](https://x.com/theo/status/2128344768203927826) · [receipt 2](https://github.com/pingdotgg/t3code/pull/47395) · [receipt 3](https://github.com/pingdotgg/t3code/pull/51419) · [receipt 4](https://www.youtube.com/watch?v=fpjDwg-1ATA) · [receipt 5](https://youtubesummary.com/summary/fpjDwg-1ATA) · [receipt 6](https://viewrankai.com/tools/youtube-transcript/DkNUoPbqdQ4)
 
 ---
@@ -111,7 +113,7 @@ Step 3: If the resulting diff is huge, split it cleanly into independently verif
 
 - **Verifier / Stop Signal:** Full tsc 7 compatibility test suite + release binary byte count + median wall-clock timing on T3 Code with Effect diagnostics.
 - **Observed Outcome / Receipts:** Opus 5.5 ported the compiler in about 2 weeks for about $24,000 of tokens at API prices. In November 2026 Theo reported that Gemini 4 Neon cut the binary from 47.44 to 7.97 MB in 10 hours, with up to 20 times faster warm starts. We do not see that build in the repo. A new core merged on 2026-12-21 is 12.19 MB, and its fast mode is 6.7 times as fast as tsc 7 on 11 projects (geometric mean, 6 cores).
-- **Worth knowing:** In December 2026 Opus 5.6 moved ts-rust to Anthropic's language Rattle in three days. [ts-rattle](https://github.com/pingdotgg/ts-rattle) gave the same output as ts-rust on 98,000 test cases and took 5.8% less time on average on 11 projects, five of them folders of Ping's own T3 Code. The makers say: "Don't use it for real work". The trick to copy: keep one source that both compilers can build. "With the same bug in both builds, the port is wrong. In one, it is the compiler or our use of it."
+- **Worth knowing:** In December 2026 Opus 5.6 moved ts-rust to Anthropic's language Rattle in three days. [ts-rattle](https://github.com/pingdotgg/ts-rattle) gave the same output as ts-rust on 98,000 test cases and took 5.8% less time on average on 11 projects, five of them folders of Ping's own T3 Code. The makers say: "Don't use it for real work". The trick to copy: keep one source that both compilers can build. "With the same bug in both builds, the port is wrong. In one, it is the compiler or our use of it." Before you paste: the /goal line asks for the smallest size and the highest speed, but it gives no number to reach and no limit on time or money. Add this line: "Stop after 10 hours or $AMOUNT, and report the best build that passes the full suite."
 - **Primary Links:** [receipt 1](https://github.com/pingdotgg/ts-rust) · [receipt 2](https://github.com/pingdotgg/ts-rust/pull/215) · [receipt 3](https://www.youtube.com/watch?v=HQlk9RGx2dk) · [receipt 4](https://youtubesummary.com/summary/HQlk9RGx2dk) · [receipt 5](https://viewrankai.com/tools/youtube-transcript/DkNUoPbqdQ4) · [receipt 6](https://github.com/pingdotgg/ts-rattle) · [receipt 7](https://github.com/pingdotgg/ts-rattle/blob/main/docs/rattle-and-rust.md)
 
 ---
@@ -136,6 +138,7 @@ Step 3: If the resulting diff is huge, split it cleanly into independently verif
 
 - **Verifier / Stop Signal:** The prompt names no check. Add a benchmark and a full regression test before you start.
 - **Observed Outcome / Receipts:** In a reply the author says some runs were over 40x faster. Later screenshots show timings for single functions: 3,864x on one text pattern in a math renderer and 152,257x on a function that builds a text file. Other functions in the first table gained 2x to 327x. No whole-app speed or code is published.
+- **Worth knowing:** Before you paste: this says "Assume you have unlimited time" and gives no limit on rounds or money. Add this line: "Stop after 10 rounds or $AMOUNT, and list what you did not reach."
 - **Primary Links:** [receipt 1](https://x.com/noah_z_zhang/status/2128602340743909548) · [receipt 2](https://x.com/noah_z_zhang/status/2128609109322735917) · [receipt 3](https://x.com/noah_z_zhang/status/2128625068653654492) · [receipt 4](https://x.com/noah_z_zhang/status/2128678878679912677)
 
 ---
@@ -227,6 +230,7 @@ Phase 2: Run an autoresearch loop profiling prefill, decode, and native vision k
 
 - **Verifier / Stop Signal:** A fixed suite of 31 reasoning tasks and 6 vision tasks, plus public benchmarks. A change stays only if accuracy holds against the baseline and speed goes up.
 - **Observed Outcome / Receipts:** On an M5 Max the engine decodes about 203 to 206 tokens per second, 2.5 times llama.cpp without speculative decoding, and finishes the test suite 1.9 times faster than llama.cpp with it. Long prompts load 1.7 to 2.2 times faster and images 2.85 times faster to the first token. It passed 27 of 28 reasoning tasks, llama.cpp 26. The repo logs 20 runs, kept and dropped.
+- **Worth knowing:** Before you paste: the loop in phase 2 has no target speed and no limit on time or money. Add this line: "Stop after 50 experiments or $AMOUNT, and do not change the eval suite once phase 2 starts."
 - **Primary Links:** [receipt 1](https://x.com/taha_rafiq/status/2130189937157030058) · [receipt 2](https://github.com/taharafiq/qwen4-metal) · [receipt 3](https://github.com/taharafiq/qwen4-metal/blob/main/results.tsv)
 
 ---
@@ -363,6 +367,7 @@ Phase 2 (Craftsman: Claude Opus / Fable):
 
 - **Verifier / Stop Signal:** Preserved benchmark speedup from Phase 1 + clean, minimal, review-approved architecture in Phase 2.
 - **Observed Outcome / Receipts:** Theo ran both steps. Gemini 4 Neon reached 86 percent on a mobile speed goal in 12 hours, where other models had stopped at 8 and 30, with 36,000 added lines that Theo would not merge. Theo then gave that work to Claude Fable. In about an hour it had the biggest win in about 300 lines: Android resumed in under 1.5 seconds instead of over 4. That one was merged.
+- **Worth knowing:** Before you paste: Phase 1 says "don't stop until you prove it's possible" with no limit on hours or money, and the 86% in Phase 2 is a fixed number, not your result. Add this line: "Stop Phase 1 after 8 hours or $AMOUNT, report the best gain you measured, and use that number in Phase 2."
 - **Primary Links:** [receipt 1](https://viewrankai.com/tools/youtube-transcript/DkNUoPbqdQ4) · [receipt 2](https://www.youtube.com/watch?v=DkNUoPbqdQ4) · [receipt 3](https://x.com/theo/status/2128344768203927826) · [receipt 4](https://github.com/pingdotgg/t3code/pull/47395) · [receipt 5](https://www.youtube.com/watch?v=fpjDwg-1ATA)
 
 ---
@@ -435,7 +440,7 @@ Turn any codebase into a tree-search optimization loop:
 
 - **Verifier / Stop Signal:** A benchmark score plus gates. A gate is any command that must pass, such as the test suite or a minimum score on held-out cases. A change that fails a gate is dropped even if its score is higher.
 - **Observed Outcome / Receipts:** By the maker's own report (May 2026): in one run of 50 experiments, evo rewrote the skill files of Claude Code, and right answers on 20 public SealQA questions rose from 5 to 11. No test on new questions is given, so the gain may not carry over. By default the loop stops after five rounds with no gain.
-- **Worth knowing:** Meituan (China) ran one model project both ways: one line of tries did 10 training jobs in 3 days with no breakthrough, then 3 or 4 rival guesses at a time did 12 jobs in 4.7 hours and reached the goal. The team calls that 18 times faster, but it counts every parallel job, the second way came later on the same project, and the post gives no scores and no number of machines ([post in Chinese](https://tech.meituan.com/2026/10/22/LOOP-AutoResearch.html), October 22, 2026, self-reported).
+- **Worth knowing:** Meituan (China) ran one model project both ways: one line of tries did 10 training jobs in 3 days with no breakthrough, then 3 or 4 rival guesses at a time did 12 jobs in 4.7 hours and reached the goal. The team calls that 18 times faster, but it counts every parallel job, the second way came later on the same project, and the post gives no scores and no number of machines ([post in Chinese](https://tech.meituan.com/2026/10/22/LOOP-AutoResearch.html), October 22, 2026, self-reported). Before you paste: this summary runs many agents at once with no limit on rounds or money, and it leaves out the tool's gates, such as your test suite. Add this line: "Stop after 5 rounds or $AMOUNT, and drop any change that fails the test suite."
 - **Primary Links:** [receipt 1](https://github.com/evo-hq/evo) · [receipt 2](https://x.com/alokbishoyi97/status/2059610305408462898) · [receipt 3](https://routerplus.com/blog/using-autoresearch-to-improve-harness-skills)
 
 ---
@@ -487,6 +492,7 @@ Build a hardware-specialized Rust + CUDA LLM inference engine from scratch targe
 
 - **Verifier / Stop Signal:** Head to head run against native vLLM on the same machine: speed, start time, hidden grader tests and 200 MMLU-Pro questions.
 - **Observed Outcome / Receipts:** Tobi says it took about $500 of tokens. The README table, from one DGX Station, shows 384 to 434 tokens per second against 254 for vLLM, which is 1.5 to 1.7 times faster. Output text alone reached 503. Start time was 5 seconds against about 250. On 200 MMLU-Pro questions it scored 84.0% against 84.5%.
+- **Worth knowing:** Before you paste: this says "Loop autonomously" and gives no end and no limit on money. Add this line: "Stop after $AMOUNT, or after 20 tries in a row with no gain."
 - **Primary Links:** [receipt 1](https://x.com/tobi/status/2127894467030253948) · [receipt 2](https://github.com/tobi/dgx-station-autoresearch)
 
 ---
@@ -643,7 +649,7 @@ Turn slow, brittle browser-clicking agents into an offline code-optimization loo
 
 - **Verifier / Stop Signal:** Zero-change baseline variance measurement + alternating candidate-vs-incumbent execution (up to 6× each) + RRSI statistical noise threshold gate before promoting playbook code.
 - **Observed Outcome / Receipts:** Swapping 13 click tools for one code tool raised the pass rate from 33.5% to 81.5% on 28 purchase sites, not counting runs blocked by bot walls or outages. Of 39 sites tested later, 19 got a playbook that passed the checks. On those 19, median latency fell 41% and median model cost fell 65%. Engineers still merge the changes.
-- **Worth knowing:** Before you paste: step 3 repeats your browser workflow on the real target site, and the prompt names no test account. If the workflow pays, books or sends something, add: "Use a test account, and stop before the step that pays, books or sends."
+- **Worth knowing:** Before you paste: step 3 repeats your browser workflow on the real target site, and the prompt names no test account. If the workflow pays, books or sends something, add: "Use a test account, and stop before the step that pays, books or sends." The loop also names no last candidate, so add this line: "Stop after 10 candidates or $AMOUNT."
 - **Primary Links:** [receipt 1](https://builders.ramp.com/post/browser-automation-as-a-code-optimization-problem)
 
 ---
@@ -669,6 +675,7 @@ Optimize an open-source repository for performance WITHOUT generating unmergeabl
 
 - **Verifier / Stop Signal:** A benchmark built for each project and a quality gate before the pull request opens. After that, the maintainers decide.
 - **Observed Outcome / Receipts:** From 23 June to 1 December 2026 the agent opened 522 pull requests in 274 open source projects. Maintainers merged 286 of them in 129 projects and closed 71. Another 148 were still open and 17 were withdrawn. A merge predictor was then fitted on 258 of the decided ones. On projects it had not seen, it ranked a merged request above a closed one 86% of the time. The best frontier model asked directly got 81%.
+- **Worth knowing:** Before you paste: step 3 needs a "calibrated logistic-regression acceptance predictor", and the prompt does not say where to get one. Add this line: "If I have not given you a trained predictor, do not make up a probability: show me the scores of the two judges and ask me before you open a pull request."
 - **Primary Links:** [receipt 1](https://www.weco.ai/blog/performance-without-slop) · [receipt 2](https://lab.weco.ai/published/performance-without-slop-how-good-are-agents-at-sh-eb9e877b26c6af91) · [receipt 3](https://github.com/WecoAI/performance-without-slop) · [receipt 4](https://x.com/zhengyaojiang/status/2130733047108567192)
 
 ---

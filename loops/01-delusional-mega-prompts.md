@@ -211,7 +211,7 @@ Pick one and kick it off as a /goal or swarm:
 
 - **Verifier / Stop Signal:** Benchmarks, existing test suite, property-test generator, or formal counterexample repros.
 - **Observed Outcome / Receipts:** The post gives no result of its own. A blogger tested all four lines against plain requests on Opus 5.5 (December 2026, mostly one run each). "100x faster" made one script about 110 times faster, against 7 times. The property tests caught 9 of 9 planted bugs, against 6. The invariants line found 22 counterexamples. "Delete half" cut nothing in three tries. Theo showed two of their own runs: over half of T3 Code's unit tests removed, and a phone app 86 percent faster. Other users got mixed results.
-- **Worth knowing:** A goal the agent cannot measure goes nowhere. The blogger rescued "delete half" with one more sentence: the score is the line count, the output must not change by a single byte, and do not stop at analysis. Then 1,920 lines became 960 in 22 minutes, with the same output on hidden tests. But some of that was only blank lines and longer lines: counted in statements, the cut was 39%. So count statements too ([test](https://note.com/takibisan/n/n745c44bf1456)).
+- **Worth knowing:** A goal the agent cannot measure goes nowhere. The blogger rescued "delete half" with one more sentence: the score is the line count, the output must not change by a single byte, and do not stop at analysis. Then 1,920 lines became 960 in 22 minutes, with the same output on hidden tests. But some of that was only blank lines and longer lines: counted in statements, the cut was 39%. So count statements too ([test](https://note.com/takibisan/n/n745c44bf1456)). Before you paste: a goal like "make this 100x faster" may never be reached, and there is no limit on rounds or money. Add this line: "Stop after 10 rounds or $AMOUNT, and tell me how far you got."
 - **Primary Links:** [receipt 1](https://x.com/poteto/status/2126754224843473374) · [receipt 2](https://note.com/takibisan/n/n745c44bf1456) · [receipt 3](https://www.youtube.com/watch?v=DkNUoPbqdQ4) · [receipt 4](https://x.com/rohit3a/status/2126754528586531321) · [receipt 5](https://x.com/qflen00/status/2126772887411704180) · [receipt 6](https://x.com/motatoeshq/status/2126894616515576225)
 
 ---
@@ -275,6 +275,7 @@ Identify the real competition or best-in-class alternatives for this type of app
 
 - **Verifier / Stop Signal:** The prompt names no fixed check. Add end-to-end tests, a clean production build and a side by side comparison with the competitors it finds.
 - **Observed Outcome / Receipts:** The author shares the prompt for Opus, Fable or Neon and says it makes an MVP 10x better. No run or measurement is published.
+- **Worth knowing:** Before you paste: this repeats "until it meets a $100M quality standard", which nobody can measure, and it has no limit on rounds or money. Add this line: "Stop after 3 rounds on each task or $AMOUNT in total, work on a branch, and do not deploy."
 
 ---
 
@@ -329,6 +330,7 @@ Choose a target constraint and run as a /goal loop:
 
 - **Verifier / Stop Signal:** Compiler/typecheck pass, 1M-input fuzzer with 0 panics, model checker pass, or memory+throughput benchmark.
 - **Observed Outcome / Receipts:** A list of more than 60 one-line goals. We show six. The author published no run. A blogger tested four close relatives of lines in the list, the ones in our entry `delusional-prompts-manifesto`: three beat a plain request, and "delete half the code" did nothing until the goal came with a way to measure it.
+- **Worth knowing:** Before you paste: some of these goals may never be reached, and nothing here limits the rounds or the money. Add this line: "Stop after 10 rounds or $AMOUNT, and tell me what you did not reach."
 - **Primary Links:** [receipt 1](https://x.com/hooeem/status/2127099443304436191) · [receipt 2](https://note.com/takibisan/n/n745c44bf1456)
 
 ---
@@ -526,6 +528,7 @@ your job is to orchestrate codex (gpt-6.3 astra) agents to 1000x this game, in a
 
 - **Verifier / Stop Signal:** Per-subsystem inventories (all 670 bike docks checked) + autonomous robot-cyclist traversal harness logging stuck coordinates + wall-clock time-to-ride benchmark.
 - **Observed Outcome / Receipts:** More than 100 Claude Opus 5.6 agents built a rideable 3D Manhattan (`bikearoundnyc.com`). Their robot cyclist found the places where riders got stuck, and a small speed team cut the wait before you can ride from 48 seconds to under 20. Posted by an Anthropic employee on the model's launch day, with no cost or run time.
+- **Worth knowing:** Before you paste: this runs 100 or more agents with no limit on time or money, and the "make it faster" team has no target to reach. Add this line: "Stop all agents after 6 hours or $AMOUNT in total, and list the places where the cyclist still gets stuck."
 - **Primary Links:** [receipt 1](https://x.com/anmoltukrel/status/2135147978532737435) · [receipt 2](https://bikearoundnyc.com)
 
 ---

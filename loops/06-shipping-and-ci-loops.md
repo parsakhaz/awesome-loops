@@ -75,6 +75,7 @@
 
 - **Verifier / Stop Signal:** All PR review threads resolved + CI green + hard 10-turn governor.
 - **Observed Outcome / Receipts:** A pattern, not a run. No measured result is published. The loop wakes on a clock, the goal stops it from ending early, and the review skill supplies the know-how.
+- **Worth knowing:** Before you paste: the 10 turns limit one run, but `/loop 30m` starts a new run every 30 minutes, and the prompt does not say when to end that. Add this line: "Cancel the loop when the pull request is merged or closed, or after 10 runs, and tell me which comments are still open."
 
 ---
 
@@ -111,6 +112,7 @@ Audit all unstructured agent-facing text in this repo (AGENTS.md, skills, cursor
 
 - **Verifier / Stop Signal:** Blinded 3-arm eval scorecard + transcript open-audit + green lint/test suite.
 - **Observed Outcome / Receipts:** @yeemio's 18 blind trials found that minimal rules used 40.2% fewer tokens per run (159.6k vs 266.9k) at the same 10/10 score. The test itself used 39.7M tokens. @fizzychicken ran only the cleanup part and cut agent markdown by 50% ($17).
+- **Worth knowing:** Before you paste: one or two test tasks can miss a rule that matters rarely, such as a safety rule, and step 4 deletes everything that fails the prune rule. Add this line: "Never delete a safety, security or legal rule because of its score, and leave every deletion in an open pull request for me."
 - **Primary Links:** [receipt 1](https://x.com/yeemio/status/2129579718785851872) · [receipt 2](https://x.com/fizzychicken/status/2128779375457812875)
 
 ---
@@ -130,7 +132,7 @@ Audit all unstructured agent-facing text in this repo (AGENTS.md, skills, cursor
 
 - **Verifier / Stop Signal:** 5 consecutive exit-0 full test-suite executions with zero skipped regressions.
 - **Observed Outcome / Receipts:** Posted as one of three loops to try in Cursor. No result is published.
-- **Worth knowing:** Five greens is weak proof unless the suite used to fail at least 45% of the time. Count how often it failed before the fix (p), then ask for n clean runs where (1 - p)^n is 5% or less. A suite that failed 1 run in 20 needs at least 59, because with nothing fixed it would still pass five in a row 77% of the time. If the old failure comes back, reopen the fix and do not just rerun until it is green. The rule is from [Eon's paper](https://arxiv.org/abs/2612.14604); see [eon-statistically-confirmed-test-repair](06-shipping-and-ci-loops.md#eon-statistically-confirmed-test-repair).
+- **Worth knowing:** Five greens is weak proof unless the suite used to fail at least 45% of the time. Count how often it failed before the fix (p), then ask for n clean runs where (1 - p)^n is 5% or less. A suite that failed 1 run in 20 needs at least 59, because with nothing fixed it would still pass five in a row 77% of the time. If the old failure comes back, reopen the fix and do not just rerun until it is green. The rule is from [Eon's paper](https://arxiv.org/abs/2612.14604); see [eon-statistically-confirmed-test-repair](06-shipping-and-ci-loops.md#eon-statistically-confirmed-test-repair). Before you paste: this says "don't stop until" and sets no limit, and green does not mean fixed for a test that was quarantined. Add this line: "Stop after 10 rounds of fixes or $AMOUNT, and list each test you quarantined as not fixed."
 
 ---
 
@@ -302,7 +304,7 @@ Multi-agent long-running app harness:
 
 - **Verifier / Stop Signal:** A separate agent uses the live app in a browser and scores it. Each score has a hard limit, and one score below its limit fails the sprint.
 - **Observed Outcome / Receipts:** One run each: a single agent took 20 minutes and $9, and play was broken. The harness took 6 hours and $200, and it worked. With a newer model the author dropped the sprints: 4 hours and $124, on a different app.
-- **Worth knowing:** Scores mostly rose from round to round, but the author writes: "I regularly saw cases where I preferred a middle iteration over the last one." Our advice: keep every version, and let a person choose at the end.
+- **Worth knowing:** Scores mostly rose from round to round, but the author writes: "I regularly saw cases where I preferred a middle iteration over the last one." Our advice: keep every version, and let a person choose at the end. Before you paste: the judge rejects the work "until all criteria pass", with no limit on rounds or money. Add this line: "Stop after 10 rejections of the same part or $AMOUNT in total, and list the criteria that still fail."
 - **Primary Links:** [receipt 1](https://www.anthropic.com/research/harness-design-long-running-apps) · [receipt 2](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents) · [receipt 3](https://github.com/anthropics/cwc-long-running-agents)
 
 ---
@@ -943,6 +945,7 @@ If you run out of useful beads to work on, you can also use the various skills w
 
 - **Verifier / Stop Signal:** Release checks: macOS, Linux, unit, integration, stress and end-to-end tests, then Homebrew.
 - **Observed Outcome / Receipts:** On May 12, 2026 one Codex goal (`gpt-5.5 xhigh`) ended after 5d 13h 40m with v0.4.22 of `storage_ballast_helper` released. This is goal time, not proven nonstop work.
+- **Worth knowing:** Before you paste: when the work runs out, this tells the agent to "come up with more useful things to do", so it never ends by itself. Add this line: "Stop after 5 days or $AMOUNT, and list what is done and what is still open."
 - **Primary Links:** [receipt 1](https://x.com/doodlestein/status/2054246107316634057) · [receipt 2](https://x.com/doodlestein/status/2051375114445336785) · [receipt 3](https://x.com/doodlestein/status/2051376074563486014) · [receipt 4](https://x.com/doodlestein/status/2054800702459818378) · [receipt 5](https://github.com/Dicklesworthstone/storage_ballast_helper/releases/tag/v0.4.22)
 
 ---
@@ -1051,6 +1054,7 @@ Build the closed-loop software factory FIRST before rewriting a live multi-tenan
 
 - **Verifier / Stop Signal:** Shared JSON parity spec suite + strict `known_failure` xfail enforcement + out-of-band shadow-traffic differential verifier + independent agent PR review + deterministic & classifier diff checker.
 - **Observed Outcome / Receipts:** Merged nearly 20,000 PRs in 90 days (averaging 1.4M lines changed/week, median merge time ~1 hour), scaling from 20 passing specs to 80 billion daily requests on Black Friday at half the CPU utilization, half the median response time, and up to 3× faster page loads for top merchants.
+- **Worth knowing:** Before you paste: step 3 needs deployed builds and a router that handles live traffic, and the prompt does not tell the agent to ask you first. Add this line: "Ask me before you deploy anything or change live routing."
 - **Primary Links:** [receipt 1](https://shopify.engineering/rust)
 
 ---

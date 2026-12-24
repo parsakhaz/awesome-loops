@@ -394,6 +394,7 @@ Production-scale rewrite & shipping loop:
 
 - **Verifier / Stop Signal:** Every step before and after the model call must match exactly between Python and Rust on live traffic. The model runs once and its output is replayed to both. An engineer reviews each fix before it ships.
 - **Observed Outcome / Receipts:** A few engineers, none of them Rust experts, moved Anthropic's Messages API from Python to Rust in about five to six months. The share of live inputs that matched Python went from 24% in late April to 99.6% in August, and public traffic moved in September 2026. The new service uses about 70% less CPU per request and cuts median time to first token by about 20%.
+- **Worth knowing:** Before you paste: this copies live traffic to a second service and throws away only its answers, so an order, a payment or an email could happen twice. A person must first make sure the new service cannot write to live data, take payments or send messages, and must say yes before the copying starts.
 - **Primary Links:** [receipt 1](https://www.anthropic.com/research/migrating-api-to-rust) · [receipt 2](https://newsletter.pragmaticengineer.com/p/how-anthropic-builds-software-in) · [receipt 3](https://www.youtube.com/watch?v=9oNvKMd7xJo)
 
 ---
@@ -575,6 +576,7 @@ Hunt for vulnerabilities in one open-source project at a time. Work on local cop
 
 - **Verifier / Stop Signal:** Every row in the one spreadsheet is tested again after the fixes, and its retest status is recorded.
 - **Observed Outcome / Receipts:** On Jun 21, 2026 the author posted a screenshot of the tracking spreadsheet. It has 183 rows: 105 pages, 67 API routes and 11 manual checks. Most rows look green after the retest and a handful do not. The details are blurred, so the fixes cannot be checked.
+- **Worth knowing:** Before you paste: this repeats "until the canonical spreadsheet is 100% passing", but a story the agent cannot test, such as a real payment, may never pass. Add this line: "Stop after 5 rounds of fixing and testing or $AMOUNT, and mark every story you could not test as not tested."
 - **Primary Links:** [receipt 1](https://x.com/tomosman/status/2068692611334893582)
 
 ---
@@ -623,6 +625,7 @@ Run the `discover → eval → improve → repeat` loop on your own codebase:
 
 - **Verifier / Stop Signal:** Hidden tests from merged pull requests, plus code checks and model judges that score each attempt as solved, merge-ready and trustworthy. The judges have not been compared with human maintainers.
 - **Observed Outcome / Receipts:** In the team's own benchmark (50 tasks from 20 open source repos, six agents, three runs each), 400 of 900 attempts solved the task but only 172 were ready to merge. Using the loop on seven Vue tasks, a workflow file and a read-only reviewer agent raised the merge-ready rate of one agent from 23% to 49% (70 trials each) and the cost per trial from $0.32 to $0.84. The authors say the gain was not tested on other tasks.
+- **Worth knowing:** Before you paste: this says "and repeat" with no limit, and each round runs several agents on your whole set of tests. Add this line: "Stop after 3 rounds or $AMOUNT, and report which changes you kept."
 - **Primary Links:** [receipt 1](https://github.com/relai-ai/agent-eval-loop) · [receipt 2](https://arxiv.org/abs/2612.02506) · [receipt 3](https://huggingface.co/datasets/relai-ai/mergeready-bench) · [receipt 4](https://x.com/FeiziSoheil/status/2130346920128479425)
 
 ---

@@ -65,6 +65,7 @@ Each round:
 
 - **Verifier / Stop Signal:** Side-by-side rendered screenshots + >=9/10 consensus from 3 independent frontier providers.
 - **Observed Outcome / Receipts:** Scores went from about 6 to 9 of 10 in 90 minutes. Shown next to rival apps, the design scored about 7, so the work went on, for about 18 hours and 30-plus review rounds in all. It cost about $400. Theo calls the scores "vibes": the same screenshot can get three different ones.
+- **Worth knowing:** Before you paste: this tells the agent to "keep going" until all three judges give at least 9 of 10, which may never happen, and there is no limit on rounds or money. Add this line: "Stop after 10 rounds or $AMOUNT, and show me the best version and its scores."
 - **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=xq0eB8vxeqk) · [receipt 2](https://github.com/t3dotgg/tstack/blob/main/skills/council/SKILL.md) · [receipt 3](https://finance.biggo.com/news/8b11242133423fc5)
 
 ---
@@ -133,6 +134,7 @@ npx skills add Illyism/seo-skills
 
 - **Verifier / Stop Signal:** A daily check of every sitemap URL, and a short weekly report on pages ranked 8 to 20.
 - **Observed Outcome / Receipts:** The author says many users stall after a week, because page edits alone earn no trust. A rival's benchmark (November 2026) gave the pack 74.3 points and the same model with no skills 74.0, which is a tie by its own rules. A blogger's one test on a small fake site fixed a blocking robots.txt for about $2.92. We found no traffic results.
+- **Worth knowing:** Before you paste: these schedules change page titles, headings and posts again and again, and nothing here says that you see the changes first. Add this line to each of the three schedules: "Put every change in a pull request, and do not merge or publish it without my yes."
 - **Primary Links:** [receipt 1](https://github.com/Illyism/seo-skills) · [receipt 2](https://seoagent.com/seo-skill-benchmark) · [receipt 3](https://note.com/standby_tech/n/n2ad71d3b94ae)
 
 ---
@@ -176,6 +178,7 @@ Alert me when unusually good, relevant deals go live. Target 2–5 high-quality 
 
 - **Verifier / Stop Signal:** J-Link debugger telemetry / physical pin verification matching the exact blink cadence.
 - **Observed Outcome / Receipts:** The author describes a working setup: the agent writes and flashes firmware, an overhead camera photographs the board, and the agent compares the photo with the goal and reports by Telegram. It is one demonstration with no timing or failure count.
+- **Worth knowing:** Before you paste: this flashes your board again and again "until confirmed" and sets no limit, even if the board itself is at fault. Add this line: "Stop after 10 flashes, and tell me what you read from the pins."
 
 ---
 
@@ -196,7 +199,7 @@ Design a complete manufacturable hardware device (e.g., USB speakerphone or voic
 
 - **Verifier / Stop Signal:** Zero ERC/DRC violations + manufacturable Gerber/BOM validation + physical prototype bring-up.
 - **Observed Outcome / Receipts:** Three prototypes (a USB speakerphone, a voice-assistant hub and a handheld pet) worked without circuit fixes, and Diode made the boards straight from the design files. Anthropic, which sells the model, reports this. The devices have not been through electrical validation, thermal testing or certification (November 9, 2026).
-- **Worth knowing:** Do not count a run as better because fewer wires are open. Reject it if it broke USB, thinned a power line or moved a fixed part ([source, a vendor](https://iluvatarlabs.com/blog/2026/08/how-we-cloned-openai-codex-micro/)).
+- **Worth knowing:** Do not count a run as better because fewer wires are open. Reject it if it broke USB, thinned a power line or moved a fixed part ([source, a vendor](https://iluvatarlabs.com/blog/2026/08/how-we-cloned-openai-codex-micro/)). Before you paste: this loops "until zero violations remain", which a hard board may never reach, and there is no limit on rounds or money. Add this line: "Stop after 20 rounds or $AMOUNT, never loosen a design rule to reach zero, and list the violations that remain."
 
 ---
 
@@ -221,6 +224,7 @@ Domain-adapted keep-or-revert loop:
 
 - **Verifier / Stop Signal:** Sharpe after 5 trading days decides keep or revert. No out-of-sample or chance test.
 - **Observed Outcome / Receipts:** Its result file shows a $1M backtest down 5.91% over 378 trading days, with 16 of 54 prompt changes kept. The README leads with +22% in 173 days. 15 of the 16 kept still had a Sharpe below zero.
+- **Worth knowing:** Before you paste: every cycle picks its winner on the held-back data, so after many cycles a lucky change can pass, and no last cycle is named. Add this line: "Stop after 20 cycles, score the winner once on data no cycle has used, and ask me before you trade real money or change a live page."
 - **Primary Links:** [receipt 1](https://github.com/chrisworsey55/atlas-gic) · [receipt 2](https://github.com/chrisworsey55/atlas-gic/blob/main/results/summary.json) · [receipt 3](https://github.com/chrisworsey55/atlas-gic/blob/main/results/autoresearch_log.json)
 
 ---
@@ -421,6 +425,7 @@ Run a closed-loop OpenROAD RTL-to-GDSII design-space exploration on the 32-bit I
 
 - **Verifier / Stop Signal:** Full RTL-to-GDSII run, scored on core area, with a heavy penalty if timing is missed.
 - **Observed Outcome / Receipts:** Core area fell 3.6% (254,851 to 245,708 um2) with timing met, over 79 logged runs. In one round, quick scouts saved 3 of 5 full runs. The repo reports no tape-out.
+- **Worth knowing:** Before you paste: this summary names no last round and no limit on computer time, and each full chip run is long. Add this line: "Stop after 20 full runs or 24 hours, and report the best clean result."
 - **Primary Links:** [receipt 1](https://github.com/maxjohannn/openroad-autoresearch-ibex)
 
 ---
@@ -445,6 +450,7 @@ Run an autonomous quant strategy research loop against locked historical perpetu
 
 - **Verifier / Stop Signal:** A fixed backtest on one 9-month period with fees and slippage. A change stays only if the score rises. A held-out period was tested once, after the loop.
 - **Observed Outcome / Receipts:** 103 logged backtests took the score from 2.7 to 20.6. Do not trust it: because of an open bug, the backtester does not book the profit or loss when a trade flips, and a user's own version lost money on 7 years of 4-hour prices (Sharpe -1.44).
+- **Worth knowing:** Before you paste: this names no last try, and each try is checked on the same out-of-sample data, so with enough tries a lucky strategy passes. Add this line: "Set one period aside first, stop after 100 tries or $AMOUNT, then test the best one on it once."
 - **Primary Links:** [receipt 1](https://github.com/Nunchi-trade/auto-researchtrading) · [receipt 2](https://github.com/Nunchi-trade/auto-researchtrading/blob/main/results.tsv) · [receipt 3](https://github.com/Nunchi-trade/auto-researchtrading/issues/7) · [receipt 4](https://github.com/Nunchi-trade/auto-researchtrading/issues/2) · [receipt 5](https://github.com/Nunchi-trade/auto-researchtrading/blob/main/POST_ADVERSARIAL.md)
 
 ---
@@ -469,6 +475,7 @@ Close the Sim2Real robotics optimization loop on `pollen-robotics/microduck_rl`:
 
 - **Verifier / Stop Signal:** Tests in simulation, a rehearsal in CPU MuJoCo, then a trial on the real robot.
 - **Observed Outcome / Receipts:** Walking carries over: NVIDIA and Pollen show the real robot walking and getting up after being knocked over (October 2026, trained in a second simulator, no success rate given). Grasping is harder. On one real robot (Dec 15, 2026), grasp policy v3 held 8 of 26 grasps and v2 held 20 of 34, though v3 held long objects more often in simulation.
+- **Worth knowing:** Before you paste: this tells the agent to "deploy directly to the physical" robot, and it does not ask you first. Add this line: "Stop after the ONNX export, and wait for my yes before anything runs on the robot."
 - **Primary Links:** [receipt 1](https://github.com/pollen-robotics/microduck_rl) · [receipt 2](https://github.com/pollen-robotics/microduck_rl/blob/main/CLAUDE.md) · [receipt 3](https://huggingface.co/blog/nvidia/microduck-isaac-lab-sim-to-real) · [receipt 4](https://huggingface.co/pollen-robotics/microduck-object-grasp-v3) · [receipt 5](https://x.com/pollenrobotics/status/2093035817241661639)
 
 ---
@@ -494,7 +501,7 @@ Improve a marketing skill or a copy generator with a short list of yes or no che
 
 - **Verifier / Stop Signal:** Share of yes or no checks passed on fixed test prompts, as scored by the agent itself.
 - **Observed Outcome / Receipts:** The author says a landing-page copy skill went from passing 56% of its checks to 92% after 4 changes, 3 kept and 1 undone. An AI did the scoring. Real visitors were not measured.
-- **Worth knowing:** Check the raw characters, not only the score. In one writing-model project, a version that two AI detectors judged human in 28 and 29 of 30 drafts also hid zero-width spaces in 10 of 30 outputs. Only a character check found them, and that version was thrown out ([source, self-reported](https://newmeasure.ai/research/cadence-9b), December 2026). Our advice: score the unchanged skill several times first. If a change gains no more than that score moves by itself, undo it.
+- **Worth knowing:** Check the raw characters, not only the score. In one writing-model project, a version that two AI detectors judged human in 28 and 29 of 30 drafts also hid zero-width spaces in 10 of 30 outputs. Only a character check found them, and that version was thrown out ([source, self-reported](https://newmeasure.ai/research/cadence-9b), December 2026). Our advice: score the unchanged skill several times first. If a change gains no more than that score moves by itself, undo it. Before you paste: this stops only at 95% three times in a row, so it runs on if the skill never gets there. Add this line: "Stop after 20 rounds or $AMOUNT, and show me the best version and its score."
 - **Primary Links:** [receipt 1](https://x.com/itsolelehmann/status/2033919415771713715) · [receipt 2](https://github.com/olelehmann100kMRR/autoresearch-skill) · [receipt 3](https://x.com/shannholmberg/status/2036461256006357409)
 
 ---
@@ -576,6 +583,7 @@ Deploy a multi-client content/growth agency loop directly inside client Slack ro
 
 - **Verifier / Stop Signal:** Automated physics-simulation success criteria across 100 WBC-Bench tasks (including 36 multi-stage long-horizon tasks) + perception-only Agentic Grounding verification + live real-world Unitree G1 hardware execution.
 - **Observed Outcome / Receipts:** More than 1,300 agent-hours in simulation gave about 200 skills (arXiv 2612.32725). The project page reports 67% success over 240 simulated episodes. The Unitree G1 robot results are demonstrations without success rates, and code, skills and benchmark are not released yet.
+- **Worth knowing:** Before you paste: one agent keeps inventing harder tasks, so this never ends, and the only check it names before real hardware is a simulation. Add this line: "Stop after 20 new skills or $AMOUNT, and never run a skill on a real robot unless I am there and say yes."
 - **Primary Links:** [receipt 1](https://arxiv.org/abs/2612.32725) · [receipt 2](https://github.com/sihengz02/WBC-Agent) · [receipt 3](https://wbc-agent.github.io/)
 
 ---
@@ -637,6 +645,7 @@ Deploy a multi-client content/growth agency loop directly inside client Slack ro
 
 - **Verifier / Stop Signal:** Direct physical instrument telemetry (laser frequency lock, qPCR curves, plate-reader dose-response readouts, vision cameras) bounded by hardware-enforced per-device safety limits.
 - **Observed Outcome / Receipts:** A research preview, not open source yet. In Anthropic's own case studies (August 2026), an agent-written script at QuEra regained the laser lock in 695 of 700 blind trials with no agent running, and CMU ran dose-response curves about three times faster, tested with a dye, not a drug. In December 2026 Anthropic and Arm said that Infineon, Universal Robots and AWS are adding support.
+- **Worth knowing:** Before you paste: this lets the agent control real machines "until the physical target locks", with no limit on tries, and it does not say who sets the safety limits. Set and test the limits on each machine yourself first, then add this line: "Use only the machines I name, and stop after 10 tries."
 - **Primary Links:** [receipt 1](https://www.anthropic.com/news/model-hardware-standard-arm) · [receipt 2](https://www.anthropic.com/physical-ai) · [receipt 3](https://www.anthropic.com/physical-ai/quera-computing) · [receipt 4](https://www.anthropic.com/physical-ai/carnegie-mellon-university)
 
 ---
