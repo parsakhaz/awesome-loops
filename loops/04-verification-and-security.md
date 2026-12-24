@@ -831,9 +831,9 @@ Run an autonomous, Kubernetes-native offensive security loop against an authoriz
 ```
 
 - **Verifier / Stop Signal:** A fresh cloud machine running a second model family gets only the frozen reproduction kit, no notes from the finder, and tests the exploit beside a control. Hard limits on spend, memory and models stop a run.
-- **Observed Outcome / Receipts:** Two captains ran 104,397 agent sessions on 8,121 cloud machines in 3 weeks (117.9B tokens, 96.95% from cache). Capy reports 1,498 vulnerabilities triaged across 325 open-source projects and 990 with a working proof. Of the maintainer verdicts that came back, 94.6% confirmed a real bug. Capy does not say how many came back or list the findings, and it sells this product.
+- **Observed Outcome / Receipts:** Two captains ran 104,397 agent sessions on 8,121 cloud machines in 3 weeks (117.9B tokens, 96.95% from cache). Capy reports 1,498 vulnerabilities triaged across 325 open-source projects and 990 with a working proof, but its own changelog says 890. Of the maintainer verdicts that came back, 94.6% confirmed a real bug. Capy does not say how many came back or list the findings, and it sells this product.
 - **Worth knowing:** In Capy's own small test (40 runs, five repos), four workers that only split the folders made the stronger model worse: it hit 3 of 5 repos in place of 5, for $94 against $32 alone. With shared state and separate checks it hit all 5 and proved more bugs (44 against 19), for $120. A cheaper lead model hit 1 repo alone, and all 5 with that setup and cheap helpers, for $14 ([post](https://capy.ai/blog/introducing-capy-swarms)).
-- **Primary Links:** [receipt 1](https://capy.ai/blog/introducing-capy-swarms) · [receipt 2](https://x.com/capydotai/status/2133972355907309693)
+- **Primary Links:** [receipt 1](https://capy.ai/blog/introducing-capy-swarms) · [receipt 2](https://capy.ai/changelog) · [receipt 3](https://x.com/capydotai/status/2133972355907309693)
 
 ---
 
