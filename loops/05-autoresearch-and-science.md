@@ -28,8 +28,8 @@
 - [Hyperspace: Autoresearch Shared Between Machines, and AutoResearchClaw](#hyperspace-p2p-gossip-autoresearch): Scale single-agent autoresearch to peer-to-peer multi-machine pods that run experiments, gossip breakthroughs across peers, and compound findings from idea to paper.
 - [AutoContext & DeepSeek Auto-Evolving Harness: Benchmark-Driven Harness Self-Evolution](#greyhaven-autocontext-recursive-harness): Treat the agent harness itself as the mutable artifact: evolve prompts, tool-call parsers, execution paths, and post-run reflection across generations against a fixed eval.
 - [46-Hour, 89-Member Antigravity ML Training Swarm With Overnight Oversight Agent](#scarletkc-46h-89-agent-ml-swarm): Push `/swarm` to the limit: 89 agents and 580+ messages orchestrating 7 parallel ablation rounds across multi-node GPUs while a dedicated oversight agent watches checkpoints.
-- [Game Agent Skill: Vibe-Train Superhuman RL Bots for Any Game](#kzdagoof-game-autoresearch-bench): Point an autonomous RL research skill at any game simulator under a frozen compute/rulebook contract and let `/goal` train superhuman policies.
-- [Autoresearch-MLX: Native Apple Silicon Keep-or-Revert Loop (Zero PyTorch/CUDA)](#trevin-autoresearch-mlx-apple-silicon): Run Karpathy's 5-minute `program.md` research loop natively on your Mac via Apple MLX, uncovering hardware-specific scaling laws while you sleep.
+- [Game Autoresearch: Let an Agent Train Game-Playing Bots on a Fixed Budget](#kzdagoof-game-autoresearch-bench): Point an RL research skill at a game simulator with a fixed budget and locked test seeds, and let `/goal` train and check the policies.
+- [Autoresearch-MLX: Native Apple Silicon Keep-or-Revert Loop (Zero PyTorch/CUDA)](#trevin-autoresearch-mlx-apple-silicon): Run Karpathy's 5-minute `program.md` research loop natively on your Mac with Apple MLX, and find out what trains best on your own hardware.
 - [Double-Loop Meta-Autoresearch: Outer Loop Rewrites the Inner Loop's Search Strategy (5× Gain)](#codila-double-loop-meta-autoresearch): Single autoresearch loops eventually plateau reproposing the same LLM priors; add an outer meta-loop that reads inner logs and rewrites search rules/code live with auto-revert.
 - [Google Research `Harness²`: Two-Level Open-World Recursive Agent Harnessing (27.8k★)](#google-research-harness2-recursive): Optimize 8 editable harness components around frozen model weights via task-level contrastive Propose–Probe–Compose (zero ground truth) + cross-task Experience Reflector recursion.
 - [Weco `AIDE²`: 8-Day Autoresearch-on-Autoresearch Recursive Self-Improvement](#weco-aide2-recursive-self-improvement): Outer autoresearch loop rewrites the inner autoresearch agent's own harness code for 100 iterations under a fixed token+compute budget, inventing new search algorithms and anti-cheating guards.
@@ -593,14 +593,17 @@ Lead a full end-to-end model retraining `/swarm` across all available GPU nodes:
 ---
 
 <a id="kzdagoof-game-autoresearch-bench"></a>
-## Game Agent Skill: Vibe-Train Superhuman RL Bots for Any Game
+## Game Autoresearch: Let an Agent Train Game-Playing Bots on a Fixed Budget
 
-*Point an autonomous RL research skill at any game simulator under a frozen compute/rulebook contract and let `/goal` train superhuman policies.*
+*Point an RL research skill at a game simulator with a fixed budget and locked test seeds, and let `/goal` train and check the policies.*
 
 - **Author / Source:** Kevin Z (@kzdagoof · Game Autoresearch Bench) · [https://github.com/gameautoresearch/gameautoresearch.github.io](https://github.com/gameautoresearch/gameautoresearch.github.io)
+- **Evidence:** `measured` (the method and data are public)
 - **Ambition:** `high` · **Runtimes:** `Any Agent`, `Claude Code`, `Codex`, `Autoresearch` · **Discovery Channels:** `x-grok`, `oss-forensics`
 
 ```text
+[Our short summary. The linked skill is much longer and adds a free local test gate and a separate checker agent]
+
 Point `.agents/skills/game-autoresearch` at a target game simulator under a frozen hardware & compute contract:
 1. Read the machine-readable game contract, rulebook, and minimal RL starter.
 2. Run iterative policy-training experiments (reward shaping, observation encoding, architecture, curriculum, self-play opponents) inside the fixed compute budget.
@@ -608,20 +611,23 @@ Point `.agents/skills/game-autoresearch` at a target game simulator under a froz
 ```
 
 - **Verifier / Stop Signal:** Frozen hardware/compute contract + deterministic match-replay Elo & win-rate evaluation.
-- **Observed Outcome / Receipts:** Discovered via X `url:github.com` dork (2,706 likes, 3,981 bookmarks; 502★ repo): open autonomous RL benchmark across 7 games including Polytopia.
-- **Primary Links:** [receipt 1](https://x.com/kzdagoof/status/2128260314898866671) · [receipt 2](https://github.com/gameautoresearch/gameautoresearch.github.io)
+- **Observed Outcome / Receipts:** We found no published scores for a bot trained with the skill itself. The benchmark paper in the same repo tests eleven models on four games with fixed GPU budgets. The best Hex policy, trained by GPT-6.3 Astra, won 79.7% of its games against the MoHex-50k anchor. Most Polytopia recipes did not earn back their research cost within 8 hours of training.
+- **Primary Links:** [receipt 1](https://x.com/kzdagoof/status/2128260314898866671) · [receipt 2](https://github.com/gameautoresearch/gameautoresearch.github.io) · [receipt 3](https://github.com/gameautoresearch/gameautoresearch.github.io/blob/main/.agents/skills/game-autoresearch/SKILL.md) · [receipt 4](https://github.com/gameautoresearch/gameautoresearch.github.io/blob/main/paper/main.pdf)
 
 ---
 
 <a id="trevin-autoresearch-mlx-apple-silicon"></a>
 ## Autoresearch-MLX: Native Apple Silicon Keep-or-Revert Loop (Zero PyTorch/CUDA)
 
-*Run Karpathy's 5-minute `program.md` research loop natively on your Mac via Apple MLX, uncovering hardware-specific scaling laws while you sleep.*
+*Run Karpathy's 5-minute `program.md` research loop natively on your Mac with Apple MLX, and find out what trains best on your own hardware.*
 
 - **Author / Source:** Trevin Peterson (@TrevinPeterson) · [https://github.com/trevin-creator/autoresearch-mlx](https://github.com/trevin-creator/autoresearch-mlx)
+- **Evidence:** `measured` (the method and data are public)
 - **Ambition:** `high` · **Runtimes:** `Claude Code`, `Codex`, `Autoresearch` · **Discovery Channels:** `x-grok`, `oss-forensics`
 
 ```text
+[Our summary of the repo's README. The working instructions are in the repo's program.md]
+
 Run a native Apple Silicon MLX autoresearch loop (`uv run prepare.py` once, then loop `uv run train.py` under a strict 5-minute wall-clock budget):
 - Edit ONLY `train.py` guided by `program.md`.
 - Score every 5-minute run on `val_bpb` (validation bits-per-byte).
@@ -629,7 +635,7 @@ Run a native Apple Silicon MLX autoresearch loop (`uv run prepare.py` once, then
 ```
 
 - **Verifier / Stop Signal:** Fixed 5-minute wall-clock budget + `val_bpb` validation metric + git keep-or-revert.
-- **Observed Outcome / Receipts:** 1,911★ GitHub repo & 1,110 likes on X: the autonomous loop discovered on an M4 Max that `depth=4` beats `depth=8` because more optimizer steps outweigh extra parameters within a 5-minute budget.
+- **Observed Outcome / Receipts:** On an M4 Max the loop cut val_bpb from 2.667 to 1.808 with three kept changes. Most of the gain came from cutting depth from 8 to 4, because a smaller model fits more training steps into 5 minutes. Longer runs reached 1.295 on another M4 Max setup. The README warns that single runs vary by about 0.03 and that the best-so-far curve looks better than an honest rerun.
 - **Primary Links:** [receipt 1](https://x.com/TrevinPeterson/status/2030611877198221458) · [receipt 2](https://github.com/trevin-creator/autoresearch-mlx)
 
 ---

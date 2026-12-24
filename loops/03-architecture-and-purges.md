@@ -23,8 +23,8 @@
 - [The 6-Month Blank-Slate Prompt & Harness Wipe Loop](#boris-6month-blank-slate-prompt-wipe): Every time a new frontier model lands, wipe 80%+ of your legacy system prompts, CLAUDE.md band-aids, and scaffolding, re-adding rules ONLY when the new model demonstrably fails.
 - [Amp Trestle: Extract → Resolve → Survey Graph-Driven Migration Loop](#ampcode-trestle-extract-resolve-survey): Sourcegraph Amp's checked-in migration skill: materialize your codebase into a disposable Cypher graph and let the ranked unresolved-population survey choose every iteration.
 - [Weekly Codebase Gardener: PR-Scoped Weed Patrol That Converts Fixes Into Loud Rules](#paarangat-weekly-codebase-gardener): Run once a week on new PRs: list dead code and repeated AI mistakes, fix the weeds you approve, and turn every fix into a rule, preferably one that fails loudly.
-- [Microsoft `Freehand`: The Bitter-Lesson 200-Word Single-Bash Agent Harness (9.6k★)](#microsoft-freehand-bitter-lesson-harness): Strip preset workflows and tool wrappers down to ~200 words, one `bash` tool, self-managed context, and a cost/time/context meter, beating every first-party harness on score, cost, and speed.
-- [Anthropic `harness-audit` & `prompt-audit`: Unhobbling Stale Agent Scaffolding](#anthropic-unhobbling-harness-prompt-audit): Treat every harness guard and prompt rule as a per-model expiring artifact: produce a file:line audit report and a measurement-backed diff stripping obsolete scaffolding.
+- [Microsoft `Freehand`: One Bash Tool and a 200-Word Prompt as the Whole Agent Harness](#microsoft-freehand-bitter-lesson-harness): Strip the harness down to about 200 words, one `bash` tool, a context the model edits itself, and a meter for cost, time and context. With frontier models it beat each model's own harness on score and cost in all 11 settings tested.
+- [Anthropic `harness-audit` & `prompt-audit`: Unhobbling Stale Agent Scaffolding](#anthropic-unhobbling-harness-prompt-audit): Treat every harness guard and prompt rule as something that expires with the model: get a file:line report and a proposed diff, then measure each removal on your own evals.
 - [Correction Archaeology: Mine 4,000+ Past Sessions for Every Fix You Keep Repeating](#gwevans-correction-archaeology-to-skill): Your chat history is a labeled dataset of your own taste. Read all of it once, and turn a year of repeated corrections into one short set of rules.
 - [The Expired-Rule Canary: Plant Outdated Instructions and Count How Often Your Agent Obeys Them](#nazik-expired-rule-canary-audit): Agents treat notes as evidence and CLAUDE.md as orders, including orders that stopped being true. Date every rule, plant a few expired ones, and measure obedience before and after.
 - [Delete the Dead Flag, but Ask Production What It Was Set To First](#doordash-ask-production-before-deleting-a-flag): Read the live rollout value, get one human yes, then let one agent per flag remove the code.
@@ -390,14 +390,17 @@ you're my codebase gardener.
 ---
 
 <a id="microsoft-freehand-bitter-lesson-harness"></a>
-## Microsoft `Freehand`: The Bitter-Lesson 200-Word Single-Bash Agent Harness (9.6k★)
+## Microsoft `Freehand`: One Bash Tool and a 200-Word Prompt as the Whole Agent Harness
 
-*Strip preset workflows and tool wrappers down to ~200 words, one `bash` tool, self-managed context, and a cost/time/context meter, beating every first-party harness on score, cost, and speed.*
+*Strip the harness down to about 200 words, one `bash` tool, a context the model edits itself, and a meter for cost, time and context. With frontier models it beat each model's own harness on score and cost in all 11 settings tested.*
 
 - **Author / Source:** Microsoft Research AgentOpt (microsoft/FreeHand · arXiv:2612.02442) · [https://github.com/microsoft/FreeHand](https://github.com/microsoft/FreeHand)
+- **Evidence:** `measured` (the method and data are public)
 - **Ambition:** `delusional` · **Runtimes:** `Freehand`, `GPT-6 Astra`, `Claude Opus 5.5`, `Frontier Models` · **Discovery Channels:** `x-dorks`, `github-dork`
 
 ```text
+[Our summary of the Freehand README and paper. The authors did not publish this as a prompt]
+
 Apply the Bitter Lesson directly to your agent harness (for frontier models only, run inside an isolated container/VM):
 1. Delete preset multi-stage workflows, rigid tool catalogs, and defensive orchestration scaffolding that were patches for weaker models.
 2. Give the model ONLY:
@@ -409,21 +412,23 @@ Apply the Bitter Lesson directly to your agent harness (for frontier models only
 ```
 
 - **Verifier / Stop Signal:** End-to-end task benchmark suite + live context/cost/time meter inside container/VM isolation.
-- **Observed Outcome / Receipts:** 9,677★ (`arXiv:2612.02442`, Dec 2026). Evaluated across 5 benchmarks with GPT-6-Astra and Claude Opus 5.5 against Codex, Claude Code, Gemini CLI, OpenCode, Pi, and DeepSeek Harness: Freehand achieved the highest mean score (63.2%), lowest mean cost ($3.41/task), and fastest mean normalized time (31.7 min).
-- **Primary Links:** [receipt 1](https://github.com/microsoft/FreeHand) · [receipt 2](https://arxiv.org/abs/2612.02442) · [receipt 3](https://x.com/0xAsm0d3us/status/2129522023676403901)
+- **Observed Outcome / Receipts:** Averaged over ten settings (five benchmarks with GPT-6 Astra and Claude Opus 5.5), Freehand scored 63.2% at $3.41 per task. The models' own harnesses, Codex and Claude Code, scored 58.4% at $6.48. With weaker models the order flips and the models' own harnesses win.
+- **Primary Links:** [receipt 1](https://github.com/microsoft/FreeHand) · [receipt 2](https://arxiv.org/abs/2612.02442)
 
 ---
 
 <a id="anthropic-unhobbling-harness-prompt-audit"></a>
 ## Anthropic `harness-audit` & `prompt-audit`: Unhobbling Stale Agent Scaffolding
 
-*Treat every harness guard and prompt rule as a per-model expiring artifact: produce a file:line audit report and a measurement-backed diff stripping obsolete scaffolding.*
+*Treat every harness guard and prompt rule as something that expires with the model: get a file:line report and a proposed diff, then measure each removal on your own evals.*
 
 - **Author / Source:** Anthropic (Lance Martin · `anthropics/skills` `harness-audit` & `prompt-audit`) · [https://claude.dev/blog/unhobbling-agent-harnesses/](https://claude.dev/blog/unhobbling-agent-harnesses/)
 - **Evidence:** `vendor` (the only evidence comes from someone selling the product)
 - **Ambition:** `production` · **Runtimes:** `Claude Code`, `Claude API`, `Any Agent` · **Discovery Channels:** `anthropic`, `x-dorks`, `github-dork`
 
 ```text
+[The two commands are real. The steps below them are our summary of the linked skill files]
+
 Run `/claude-api harness-audit` and `/claude-api prompt-audit` against your agent repo:
 
 Prime directive: a harness setting is a per-model artifact. A component that is dead weight on today's model may have been load-bearing on the previous generation.
@@ -435,7 +440,7 @@ Prime directive: a harness setting is a per-model artifact. A component that is 
 
 - **Verifier / Stop Signal:** Before/after eval suite measuring accuracy, token spend, and latency on each hypothesized removal (no blind deletions).
 - **Observed Outcome / Receipts:** Anthropic's post of 8 December 2026 says that a reviewer checking every tool call raised cost per ticket by about 89% and did not improve accuracy on its own toy support-desk benchmark (44 tickets), and that Claude Code removed over 80% of its system prompt with no measurable loss on coding evaluations. In a second Fermat run, Git and a SQL database replaced a custom platform. The 1,000-agent team finished faster and used one third of the output tokens, but it started from parts of the earlier proof and used a different model, so the saving cannot be credited to the simpler harness alone. The two audit commands cut cost by about 23% on problems that Anthropic had planted itself.
-- **Primary Links:** [receipt 1](https://claude.dev/blog/unhobbling-agent-harnesses/) · [receipt 2](https://github.com/anthropics/skills/blob/main/skills/claude-api/shared/harness-audit.md) · [receipt 3](https://github.com/anthropics/skills/blob/main/skills/claude-api/shared/prompt-audit.md) · [receipt 4](https://x.com/kirisando/status/2130379105887752352)
+- **Primary Links:** [receipt 1](https://claude.dev/blog/unhobbling-agent-harnesses/) · [receipt 2](https://github.com/anthropics/skills/blob/main/skills/claude-api/shared/harness-audit.md) · [receipt 3](https://github.com/anthropics/skills/blob/main/skills/claude-api/shared/prompt-audit.md)
 
 ---
 
@@ -445,6 +450,7 @@ Prime directive: a harness setting is a per-model artifact. A component that is 
 *Your chat history is a labeled dataset of your own taste. Read all of it once, and turn a year of repeated corrections into one short set of rules.*
 
 - **Author / Source:** `@gwevans6` · [https://x.com/gwevans6/status/2135441238375489556](https://x.com/gwevans6/status/2135441238375489556)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `high` · **Runtimes:** `Claude Opus 5.6`, `Claude Code` · **Discovery Channels:** `x-dorks`
 
 ```text
@@ -461,7 +467,7 @@ Read my past coding sessions in <SESSION FOLDER>. Work locally and never copy se
 ```
 
 - **Verifier / Stop Signal:** Rules must trace to repeated corrections in real sessions. Step 5, a replay of past failures, is an addition here: the author reports no controlled before and after.
-- **Observed Outcome / Receipts:** More than 4,000 Claude Code sessions, covering what the author counts as over 7,000 UI corrections in 12 months, became a published rule set covering text, less UI, layout, behavior, consistency and design process. 1,152 likes in its first hours on Dec 22, 2026.
+- **Observed Outcome / Receipts:** Opus 5.6 read more than 4,000 of the author's Claude Code sessions to find the corrections they repeat most. The author counts over 7,000 UI corrections in 12 months. The result is a public list of rules on text, less UI, layout, behavior, consistency and design process. No before and after test is reported.
 - **Primary Links:** [receipt 1](https://x.com/gwevans6/status/2135441238375489556)
 
 ---

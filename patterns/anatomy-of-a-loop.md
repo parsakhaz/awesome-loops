@@ -30,6 +30,13 @@ lock evaluator (read-only) → mutate 1 hypothesis → run fixed budget → keep
 ```
 Works anywhere you have a **single hard-to-game numeric metric** and a fast test cycle: ML `val_bpb`, Shopify Liquid allocations, GPU kernels, SQL query plans, bundle KB, game decompilation SHA-256, or out-of-sample Sharpe ratio.
 
+> **Measure the noise before you trust a keep.** Of 18 deployed loops of this kind surveyed in December 2026, [16 kept a change after a single run](https://arxiv.org/abs/2612.36359). In a replay of 480 real training runs, that rule [kept 45.8% of changes that do nothing](https://arxiv.org/abs/2612.15967).
+> 1. Run the unchanged baseline at least ten times. Write down how much the score moves on its own.
+> 2. Keep a change only if it beats the best by more than that. Choose the number of runs in advance, and do not peek.
+> 3. When the loop stops, score the winner again on data the loop never saw, and report only that number.
+>
+> An exact target, such as a matching checksum, has no noise. There the risk is an agent that changes the target. See [Green, Then What?](green-then-what.md).
+
 ### 4. The Ralph Loop (Fresh Context, Filesystem as Memory)
 ```bash
 while :; do cat PROMPT.md | claude -p --dangerously-skip-permissions; done

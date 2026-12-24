@@ -9,23 +9,23 @@
 - [Lock Golden User Paths With Formal Specs, Fuzzing & Unskippable CI](#golden-user-paths-formal-lock): Audit golden paths, prove them in TLA+/TLC, bind specs to real code with drift locks, and enforce laws unskippably in CI.
 - [Stabilitymaxxing: Outbound Timeouts, Exponential Backoff & Pool Sizing](#stabilitymaxxing-timeouts-backoff-pools): Audit every HTTP, DB, queue, and LLM API call for missing timeouts, unbacked retries, and mismatched connection pools.
 - [Adversarial Staff+ Engineer & Security Researcher Deep-Dive](#kitze-adversarial-staff-security-audit): Zero-filler adversarial audit tracing races, TOCTOU, authz bypasses, crypto misuse, and performance cliffs with file:line proof.
-- [24/7 Local DeepSec Scanner → Multi-Model Council Fix Loop](#deepsec-247-plus-council-loop): Run Vercel Labs' deepsec continuously on a local model, then feed verified vulns into Theo's multi-model council skill to patch.
+- [24/7 Local DeepSec Scanner → Multi-Model Council Fix Loop](#deepsec-247-plus-council-loop): Run Vercel Labs' deepsec around the clock on a local model, then pass what it finds to Theo's multi-model council skill to fix.
 - [10-Agent Intercom Exploit Swarm ('Wasps in a Bag')](#wasps-in-a-bag-exploit-swarm): Drop 10 parallel agents into an isolated VM with a shared intercom and one order: find exploits.
 - [RedAmon: Autonomous Recon → Exploit → Remediation PR Loop](#redamon-autonomous-red-team-pr): An open-source loop for systems you own: map the attack surface, test it behind human approval gates, rank what is real, and open pull requests with fixes.
-- [Theo's sol-loop: Budgeted Cross-Model Adversarial Review Loop](#theo-sol-loop-adversarial-review): Have GPT-6.1 Sol aggressively review your Claude/Neon diff in a bounded 3–5 round loop with a findings ledger until clean.
+- [Theo's sol-loop: Budgeted Cross-Model Adversarial Review Loop](#theo-sol-loop-adversarial-review): Have GPT Sol review your diff in a loop of up to 3 rounds (5 for risky code), with numbered findings, until it approves or the rounds run out.
 - [Anthropic Mozilla Firefox & Project Glasswing Vuln-Hunting Loop](#anthropic-firefox-glasswing-security): Autonomous high-severity zero-day discovery, verification, and patch-triage loops across critical open-source software.
 - [Shopify's Agentic Security & Test-Oracle Harness](#shopify-security-test-oracle): Discover vulnerabilities in a massive Rails monolith, prove each one by writing an automated test case, and open a tuned fix PR.
 - [A11y & Visual Regression Until Clean Loop](#a11y-and-visual-regression-loop): Run axe/Playwright accessibility and visual diff checks across changed routes until zero serious violations remain.
 - [Safe One-by-One Dependency & Vulnerability Upgrade Loop](#npm-audit-one-by-one-loop): Upgrade vulnerable or outdated packages one at a time, running full build + tests after each bump, reverting breakages automatically.
-- [Pre-Tool-Use Guard + Stop-Hook Transcript Observability Loop](#indydevdan-hooks-safety-observability-loop): Make unattended YOLO loops safe and observable: deterministically block destructive commands (`rm -rf`), announce completion via TTS, and log full transcripts on every Stop hook.
-- [Event-Classifier → Durable On-Call Agent Loop (Jev + Pi Durable)](#indydevdan-jev-proactive-oncall-pi): Watch live production logs 24/7 with a cheap event classifier; when a real incident fires, wake a crash-resilient durable agent to root-cause, patch, and pause for human approval.
-- [Shadow-Traffic Differential Replay + Classifier-Routed PR Loop](#anthropic-shadow-traffic-and-classifier-ops): Anthropic's 2026 platform engineering loop: replay live prod traffic against legacy and new services in parallel while automated classifiers route PRs and AI handles first-responder on-call.
-- [StrongDM 'Dark Factory': NLSpecs, Digital Twin Universe & Holdout Scenarios](#strongdm-dark-factory-dtu-holdouts): Level-5 autonomous factory where humans neither write nor review code: agents build against behavioral clones of SaaS APIs (DTU) and are graded strictly against hidden holdout scenarios.
-- [LangChain Harness Middleware: PreCompletionChecklist + LoopDetection](#langchain-precompletion-loopdetection-harness): Jump the exact same model from outside Top 30 to Top 5 on Terminal-Bench 2.0 (52.8% → 66.5%) purely via two deterministic loop middlewares.
-- [The Iron Law: Verification Before Completion Gate](#obra-iron-law-verification-before-completion): Zero completion claims without fresh, full command output read in the current turn, banishing 'should pass', stale runs, and agent self-delusion.
-- [Simon Willison's Red/Green Agentic TDD & Linear Walkthrough Loops](#simon-willison-agentic-tdd-and-walkthroughs): Force red-before-green test discipline to stop agents skipping assertions, then generate interactive linear code walkthroughs to eliminate comprehension debt.
+- [Pre-Tool-Use Guard + Stop-Hook Transcript Observability Loop](#indydevdan-hooks-safety-observability-loop): Make unattended loops safer and easier to follow: one hook blocks destructive commands such as `rm -rf`, others speak when the agent stops or needs you, and every hook event is logged.
+- [Event-Classifier → Durable On-Call Agent Loop (Jev + Pi Durable)](#indydevdan-jev-proactive-oncall-pi): Watch a log stream with a cheap event classifier. When failures cluster, start a crash-safe agent that finds the cause, writes and tests a fix, then waits for a person to approve the deploy.
+- [Shadow-Traffic Differential Replay + Classifier-Routed PR Loop](#anthropic-shadow-traffic-and-classifier-ops): Run live traffic through the old and the new service, send each new kind of mismatch to an agent to fix, let a classifier decide which pull requests need a person, and let an agent look at on-call alerts first.
+- [StrongDM Software Factory: Natural Language Specs, Digital Twins & Holdout Scenarios](#strongdm-dark-factory-dtu-holdouts): A software factory where people neither write nor review code. Agents build against working copies of outside services and are judged on user scenarios that are often kept out of the codebase.
+- [LangChain Harness Middleware: PreCompletionChecklist + LoopDetection](#langchain-precompletion-loopdetection-harness): LangChain kept the model fixed and raised its coding agent from 52.8% to 66.5% on Terminal-Bench 2.0 by changing the harness, including one hook that asks for a final check and one that spots edit loops.
+- [The Iron Law: Verification Before Completion Gate](#obra-iron-law-verification-before-completion): No claim that work is done until the agent has run the full check in the same message and read its output.
+- [Simon Willison's Red/Green Agentic TDD & Linear Walkthrough Loops](#simon-willison-agentic-tdd-and-walkthroughs): Make the agent watch its tests fail before it writes code, then have it write a step-by-step walkthrough of the code so you understand what was built.
 - [Post-'Peak Harness' Loop Design: Runtime, Scoped Credentials & Cost Control](#spacexai-durable-harness-three-pillars): Strip away brittle model-trick scaffolding (frontier models absorbed it) and invest harness engineering strictly in cloud runtimes, scoped secret isolation, and token/cache economics.
-- [find-cve-agent: 5-Agent Team & 20-Skill Autonomous OSS CVE Hunting Loop](#find-cve-agent-5-agent-team): Structured multi-agent vulnerability research harness (Director, Recon, Hunter, Exploiter, Validator) that demands local PoC repros and kills false positives.
+- [find-cve-agent: 5 Agents and 20 Skills for CVE Hunting, With a Human Director](#find-cve-agent-5-agent-team): A vulnerability research harness with Recon, Registry, Hunter, Exploiter and Validator agents. A human Director approves targets and plans, and each finding needs a local proof of concept and must pass six checks.
 - [Canonical User-Story Spreadsheet QA & Fix Loop (Codex `/goal`)](#tomosman-canonical-user-story-qa-loop): Auto-derive a user story for every feature from the codebase, track status in one canonical spreadsheet, test all of them, fix every logic/UX bug, and re-test post-fix.
 - [Ratchet: Compile `CLAUDE.md` / `AGENTS.md` / `SKILL.md` Into Pre-Execution Hard Blocks](#ratchet-typecheck-agent-guardrails): Stop hoping models remember markdown guidelines at hour 4: typecheck your agent rules into a ~4MB Rust gate that intercepts and blocks bad tool calls BEFORE they run.
 - [RELAI `agent-eval-loop` (`verdict`): Turn Merged Pull Requests Into Evals and Compare Agents on Your Repo](#relai-verdict-agent-eval-loop): Stop guessing which coding agent is best for your repo: turn your merged pull requests into tests, run each agent on them several times, and keep only the setup changes that raise the merge-ready rate.
@@ -59,9 +59,12 @@
 *Audit golden paths, prove them in TLA+/TLC, bind specs to real code with drift locks, and enforce laws unskippably in CI.*
 
 - **Author / Source:** @KingBootoshi · [https://x.com/KingBootoshi/status/2129532783521616088](https://x.com/KingBootoshi/status/2129532783521616088)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
 - **Ambition:** `delusional` · **Runtimes:** `Claude Code`, `Neon Swarm`, `Codex` · **Discovery Channels:** `x-grok`
 
 ```text
+[Shortened from the author's post, which has seven steps. We also reworded the stop rule]
+
 /goal Lock this codebase's golden user paths so any future change is proven not to break them.
 
 Success means:
@@ -75,7 +78,7 @@ Stop ONLY when intentionally breaking any golden path causes CI to fail by itsel
 ```
 
 - **Verifier / Stop Signal:** Mutation check: intentionally break a golden path and confirm CI/TLC/lint fails automatically.
-- **Observed Outcome / Receipts:** 1,115 likes, 2,344 bookmarks, 79k+ views; widely praised by formal-verification engineers.
+- **Observed Outcome / Receipts:** Recipe only. The author published the prompt on Dec 6, 2026, right after writing it, and reports no run, repo or measured result.
 
 ---
 
@@ -105,9 +108,12 @@ Find every outbound call (HTTP, DB, queues, LLM APIs) with no timeout, or retrie
 *Zero-filler adversarial audit tracing races, TOCTOU, authz bypasses, crypto misuse, and performance cliffs with file:line proof.*
 
 - **Author / Source:** @thekitze · [https://x.com/thekitze/status/2127462939192148337](https://x.com/thekitze/status/2127462939192148337)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
 - **Ambition:** `production` · **Runtimes:** `Claude Code`, `Neon Swarm`, `Multi-Model` · **Discovery Channels:** `x-grok`
 
 ```text
+[Shortened from the author's post. The full prompt, with the exact format for each finding, is at the source link]
+
 You are conducting an adversarial, deep-dive technical audit of this codebase as a Staff+ Engineer and Security Researcher. Your job is to find the highest-impact flaws that actually break correctness, security, performance at scale, or long-term evolvability.
 
 Strict rules:
@@ -126,19 +132,22 @@ Rank findings strictly by blast radius and end with a prioritized Top-5 remediat
 ```
 
 - **Verifier / Stop Signal:** Every claimed finding includes file:line + concrete reproducible failure trace (self-falsified).
-- **Observed Outcome / Receipts:** 1,854 bookmarks, 50k+ views; used as a high-signal pre-launch audit swarm starter.
+- **Observed Outcome / Receipts:** Recipe only. The author published the prompt on Nov 30, 2026 and reports no run, no findings and no count of real bugs.
 
 ---
 
 <a id="deepsec-247-plus-council-loop"></a>
 ## 24/7 Local DeepSec Scanner → Multi-Model Council Fix Loop
 
-*Run Vercel Labs' deepsec continuously on a local model, then feed verified vulns into Theo's multi-model council skill to patch.*
+*Run Vercel Labs' deepsec around the clock on a local model, then pass what it finds to Theo's multi-model council skill to fix.*
 
 - **Author / Source:** @joelhooks (Joel Hooks) · Vercel Labs · @theo · [https://x.com/joelhooks/status/2124369230154064301](https://x.com/joelhooks/status/2124369230154064301)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `delusional` · **Runtimes:** `Multi-Model / Council`, `Local LLM`, `Claude Code` · **Discovery Channels:** `readwise`, `oss-forensics`
 
 ```text
+[Part 1 uses commands from the deepsec README. Part 2 is our own wording, not the author's prompt]
+
 # 1. Run continuous resumable deep security scans (local or cloud model):
 npx deepsec init --max-cost-usd 100 --max-duration 2h
 cd .deepsec && pnpm deepsec scan && pnpm deepsec process && pnpm deepsec revalidate
@@ -148,8 +157,8 @@ pnpm deepsec export --format md-dir --out ./findings
 "Take every revalidated finding in .deepsec/findings/, write a failing exploit/regression test first, patch the vulnerability, and run /council (Claude Opus + GPT Sol + Gemini Pro) to verify the fix introduces zero regressions."
 ```
 
-- **Verifier / Stop Signal:** deepsec revalidation + exploit regression tests passing + 3-model council approval.
-- **Observed Outcome / Receipts:** Surfaced hundreds of real issues continuously over a week using local glm-flash + deepsec, then resolved cleanly via Theo's tstack council skill.
+- **Verifier / Stop Signal:** deepsec can recheck its own findings to cut false positives (an optional step). The council skill runs new rounds until all three reviewers are satisfied. The author does not say which checks were used.
+- **Observed Outcome / Receipts:** On Nov 22, 2026 Joel Hooks said a week of 24/7 deepsec scans on a local model (glm-flash) had surfaced hundreds of issues, which go to an agent council for fixes. The post does not say how many were real or how many were fixed.
 - **Primary Links:** [receipt 1](https://github.com/vercel-labs/deepsec) · [receipt 2](https://github.com/t3dotgg/tstack/blob/main/skills/council/SKILL.md)
 
 ---
@@ -202,12 +211,15 @@ Run an authorized closed-loop red-team cycle against the staging target:
 <a id="theo-sol-loop-adversarial-review"></a>
 ## Theo's sol-loop: Budgeted Cross-Model Adversarial Review Loop
 
-*Have GPT-6.1 Sol aggressively review your Claude/Neon diff in a bounded 3–5 round loop with a findings ledger until clean.*
+*Have GPT Sol review your diff in a loop of up to 3 rounds (5 for risky code), with numbered findings, until it approves or the rounds run out.*
 
 - **Author / Source:** @theo (t3dotgg/tstack) · [https://github.com/t3dotgg/tstack/blob/main/skills/sol-loop/SKILL.md](https://github.com/t3dotgg/tstack/blob/main/skills/sol-loop/SKILL.md)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `production` · **Runtimes:** `Multi-Model / Council`, `Claude Code`, `Codex` · **Discovery Channels:** `theo-t3`, `oss-forensics`
 
 ```text
+[Our summary of the sol-loop skill. The full text is in the linked file]
+
 Run /sol-loop before filing or merging a PR:
 - Dispatch a separate reviewer model (e.g. GPT-6.1 Sol) to review the current diff.
 - Budget: 3 rounds default (extend to 5 only for security, auth, permissions, data loss, or concurrency with open blockers).
@@ -216,8 +228,8 @@ Run /sol-loop before filing or merging a PR:
 ```
 
 - **Verifier / Stop Signal:** Reviewer verdict: approved (zero open blockers/shoulds) + full local checks passing.
-- **Observed Outcome / Receipts:** Used across nearly half of Theo's merged PRs in pingdotgg/t3code (including PR #22557 Thanos Snap).
-- **Primary Links:** [receipt 1](https://github.com/t3dotgg/tstack/blob/main/skills/sol-loop/SKILL.md)
+- **Observed Outcome / Receipts:** Some of Theo's merged pull requests in pingdotgg/t3code carry a line naming the loop. One is #22557, which deleted about 11,000 of 25,928 tests and was approved after 2 rounds with GPT-6.1 Sol. No count of bugs caught is published.
+- **Primary Links:** [receipt 1](https://github.com/t3dotgg/tstack/blob/main/skills/sol-loop/SKILL.md) · [receipt 2](https://github.com/pingdotgg/t3code/pull/22557)
 
 ---
 
@@ -227,9 +239,12 @@ Run /sol-loop before filing or merging a PR:
 *Autonomous high-severity zero-day discovery, verification, and patch-triage loops across critical open-source software.*
 
 - **Author / Source:** Anthropic & Mozilla (Project Glasswing) · [https://www.anthropic.com/news/mozilla-firefox-security](https://www.anthropic.com/news/mozilla-firefox-security)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `moonshot` · **Runtimes:** `Enterprise Harness`, `Claude Code` · **Discovery Channels:** `anthropic`
 
 ```text
+[Our summary of the method in the linked posts. Anthropic did not publish this prompt]
+
 Autonomous defensive security audit loop (authorized repos only):
 1. Fan out specialized analyzers across memory-unsafe parsers, JS engines, IPC boundaries, and auth paths.
 2. Require every candidate vulnerability to be paired with a deterministic reproducer / crash / test oracle (eliminating speculative false positives).
@@ -237,8 +252,8 @@ Autonomous defensive security audit loop (authorized repos only):
 ```
 
 - **Verifier / Stop Signal:** Deterministic crash/exploit reproducer + sanitizer verification + maintainer triage.
-- **Observed Outcome / Receipts:** Claude Opus 4.6 found 22 Firefox vulnerabilities in 2 weeks (14 high-severity, more than any single month of 2025). Project Glasswing partners using Mythos Preview found 10,000+ high/critical vulnerabilities across critical OSS.
-- **Primary Links:** [receipt 1](https://www.anthropic.com/news/mozilla-firefox-security) · [receipt 2](https://www.anthropic.com/news/glasswing-initial-update) · [receipt 3](https://www.anthropic.com/news/claude-code-security)
+- **Observed Outcome / Receipts:** Claude Opus 4.6 found 22 Firefox vulnerabilities in two weeks. Mozilla rated 14 of them high severity and shipped most fixes in Firefox 148. Separately, Anthropic said in May 2026 that its Glasswing partners had found more than 10,000 high or critical vulnerabilities in their own software. In Anthropic's own open source scan, 1,752 high or critical findings were checked, mostly by outside firms, and 90.6% were real.
+- **Primary Links:** [receipt 1](https://www.anthropic.com/news/mozilla-firefox-security) · [receipt 2](https://www.firefox.com/en-US/blog/hardening-firefox-anthropic-red-team/) · [receipt 3](https://www.anthropic.com/news/glasswing-initial-update) · [receipt 4](https://anthropic.com/research/oss-scanner-dec-2026)
 
 ---
 
@@ -302,32 +317,38 @@ Security oracle loop:
 <a id="indydevdan-hooks-safety-observability-loop"></a>
 ## Pre-Tool-Use Guard + Stop-Hook Transcript Observability Loop
 
-*Make unattended YOLO loops safe and observable: deterministically block destructive commands (`rm -rf`), announce completion via TTS, and log full transcripts on every Stop hook.*
+*Make unattended loops safer and easier to follow: one hook blocks destructive commands such as `rm -rf`, others speak when the agent stops or needs you, and every hook event is logged.*
 
 - **Author / Source:** IndyDevDan · [https://www.youtube.com/watch?v=J5B9UGTuNoM](https://www.youtube.com/watch?v=J5B9UGTuNoM)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
 - **Ambition:** `production` · **Runtimes:** `Claude Code`, `Any Agent` · **Discovery Channels:** `youtube`
 
 ```text
+[Our summary, with extra block rules we added. The author's working hooks are in the linked repo]
+
 Configure deterministic lifecycle hooks around every unattended agent loop:
 1. `PreToolUse` hook: inspect every shell command before execution and hard-block destructive patterns (`rm -rf`, prod DB commands, force-push to main, credential exfiltration), returning a clear denial reason so the agent self-corrects.
 2. `Stop` & `SubagentStop` hooks: capture the full session `transcript_path` into a structured observability log, run deterministic post-turn verifiers, and trigger a concise audio/push notification when human input is needed.
 ```
 
 - **Verifier / Stop Signal:** Simulated `rm -rf` command deterministically blocked by `PreToolUse` + complete JSONL transcript archived on `Stop`.
-- **Observed Outcome / Receipts:** 125k+ YouTube views ('I'm HOOKED on Claude Code Hooks'); foundational safety & observability harness for running unattended autonomous loops.
-- **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=J5B9UGTuNoM)
+- **Observed Outcome / Receipts:** Recipe with working code. The author's public repo has hooks that block `rm -rf` and `.env` access, speak when the agent stops or needs input, and log each hook event as JSON. No result from a long unattended run is published.
+- **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=J5B9UGTuNoM) · [receipt 2](https://github.com/disler/claude-code-hooks-mastery)
 
 ---
 
 <a id="indydevdan-jev-proactive-oncall-pi"></a>
 ## Event-Classifier → Durable On-Call Agent Loop (Jev + Pi Durable)
 
-*Watch live production logs 24/7 with a cheap event classifier; when a real incident fires, wake a crash-resilient durable agent to root-cause, patch, and pause for human approval.*
+*Watch a log stream with a cheap event classifier. When failures cluster, start a crash-safe agent that finds the cause, writes and tests a fix, then waits for a person to approve the deploy.*
 
 - **Author / Source:** IndyDevDan (disler/durable-pi) · [https://www.youtube.com/watch?v=DNDYYHsypZg](https://www.youtube.com/watch?v=DNDYYHsypZg)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `production` · **Runtimes:** `Pi`, `Autonomous Harness`, `Claude Code` · **Discovery Channels:** `youtube`, `oss-forensics`
 
 ```text
+[Our summary of the demo. The author's playbook is in the linked repo]
+
 Proactive 'Near-the-Loop' On-Call Architecture:
 1. Run a lightweight event classifier (`Jev`) streaming production error logs / alerts to filter noise from actionable incidents.
 2. On a real incident, trigger a durable, SQLite-checkpointed coding agent (`durable-pi` / cloud sandbox) that survives restarts and network drops.
@@ -335,41 +356,47 @@ Proactive 'Near-the-Loop' On-Call Architecture:
 ```
 
 - **Verifier / Stop Signal:** Reproduced incident test fails before patch and passes after + human sign-off gate.
-- **Observed Outcome / Receipts:** 87k+ YouTube views; flagship example of moving from Class 1 ('In the Loop') to Class 2 ('Near the Loop') proactive engineering.
-- **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=DNDYYHsypZg) · [receipt 2](https://www.youtube.com/watch?v=52JX83rGPLc)
+- **Observed Outcome / Receipts:** A public demo on a mock log stream with a planted bug. In 2 timed runs on Oct 5, 2026 the bad deploy landed at 5 seconds, the tested fix was ready at about 21 seconds, and the agent had asked to deploy by about 30 seconds. One incident cost about $0.09. No production use is reported.
+- **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=DNDYYHsypZg) · [receipt 2](https://github.com/disler/durable-pi) · [receipt 3](https://github.com/disler/durable-pi/blob/main/apps/proactive-dpi-demo/README.md) · [receipt 4](https://www.youtube.com/watch?v=52JX83rGPLc)
 
 ---
 
 <a id="anthropic-shadow-traffic-and-classifier-ops"></a>
 ## Shadow-Traffic Differential Replay + Classifier-Routed PR Loop
 
-*Anthropic's 2026 platform engineering loop: replay live prod traffic against legacy and new services in parallel while automated classifiers route PRs and AI handles first-responder on-call.*
+*Run live traffic through the old and the new service, send each new kind of mismatch to an agent to fix, let a classifier decide which pull requests need a person, and let an agent look at on-call alerts first.*
 
-- **Author / Source:** Katelyn Lesse (Head of Platform Engineering, Anthropic · Pragmatic Engineer) · [https://www.youtube.com/watch?v=9oNvKMd7xJo](https://www.youtube.com/watch?v=9oNvKMd7xJo)
+- **Author / Source:** Katelyn Lesse (Head of Platform Engineering, Anthropic · Pragmatic Engineer) · [https://www.anthropic.com/research/migrating-api-to-rust](https://www.anthropic.com/research/migrating-api-to-rust)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `moonshot` · **Runtimes:** `Enterprise Harness`, `Claude Code` · **Discovery Channels:** `youtube`, `anthropic`
 
 ```text
+[Our summary of the linked post and interview. Anthropic did not publish this prompt]
+
 Production-scale rewrite & shipping loop:
 1. Mirror live production traffic asynchronously to both the legacy service and the agent-built replacement (discarding replacement responses from user-facing output).
 2. Diff every status code, payload field, header, and tail-latency spike; feed clustered mismatches directly back into coding agents to self-correct.
 3. Route low-risk PRs through automated verification classifiers while escalating auth, security, and schema-risk PRs to human reviewers; deploy AI agents as on-call first responders.
 ```
 
-- **Verifier / Stop Signal:** Zero shadow-traffic semantic divergence across real production distribution + classifier risk gate.
-- **Observed Outcome / Receipts:** 321k+ YouTube views; enabled a small team of non-Rust engineers at Anthropic to rewrite their core Python API monolith to Rust in 5–6 months.
-- **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=9oNvKMd7xJo) · [receipt 2](https://www.anthropic.com/research/migrating-api-to-rust)
+- **Verifier / Stop Signal:** Every step before and after the model call must match exactly between Python and Rust on live traffic. The model runs once and its output is replayed to both. An engineer reviews each fix before it ships.
+- **Observed Outcome / Receipts:** A few engineers, none of them Rust experts, moved Anthropic's Messages API from Python to Rust in about five to six months. The share of live inputs that matched Python went from 24% in late April to 99.6% in August, and public traffic moved in September 2026. The new service uses about 70% less CPU per request and cuts median time to first token by about 20%.
+- **Primary Links:** [receipt 1](https://www.anthropic.com/research/migrating-api-to-rust) · [receipt 2](https://newsletter.pragmaticengineer.com/p/how-anthropic-builds-software-in) · [receipt 3](https://www.youtube.com/watch?v=9oNvKMd7xJo)
 
 ---
 
 <a id="strongdm-dark-factory-dtu-holdouts"></a>
-## StrongDM 'Dark Factory': NLSpecs, Digital Twin Universe & Holdout Scenarios
+## StrongDM Software Factory: Natural Language Specs, Digital Twins & Holdout Scenarios
 
-*Level-5 autonomous factory where humans neither write nor review code: agents build against behavioral clones of SaaS APIs (DTU) and are graded strictly against hidden holdout scenarios.*
+*A software factory where people neither write nor review code. Agents build against working copies of outside services and are judged on user scenarios that are often kept out of the codebase.*
 
-- **Author / Source:** StrongDM (Justin McCarthy · strongdm/attractor) · [https://github.com/strongdm/attractor](https://github.com/strongdm/attractor)
+- **Author / Source:** StrongDM (Justin McCarthy · strongdm/attractor) · [https://factory.strongdm.ai/](https://factory.strongdm.ai/)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `moonshot` · **Runtimes:** `Autonomous Harness`, `Claude Code`, `Codex` · **Discovery Channels:** `oss-forensics`, `company-blog`
 
 ```text
+[The first line is quoted from the attractor README. The contract below it is our summary of factory.strongdm.ai]
+
 # Bootstrap your own software factory from NLSpecs:
 Implement Attractor as described by https://github.com/strongdm/attractor
 
@@ -381,40 +408,47 @@ Implement Attractor as described by https://github.com/strongdm/attractor
 ```
 
 - **Verifier / Stop Signal:** Independent satisfaction-score evaluation against hidden external holdout scenarios running on a Digital Twin Universe.
-- **Observed Outcome / Receipts:** strongdm/attractor (1,371★) ships pure NLSpecs with zero source code; defined the industry's Level-5 'Dark Factory' standard eliminating Goodharting of in-repo tests.
-- **Primary Links:** [receipt 1](https://github.com/strongdm/attractor)
+- **Observed Outcome / Receipts:** StrongDM says it built twins of Okta, Jira, Slack, Google Docs, Drive and Sheets and can run thousands of scenarios per hour against them. Simon Willison saw working demos in October 2025. No satisfaction scores or defect rates are published. The attractor repo holds three specs and no code.
+- **Primary Links:** [receipt 1](https://factory.strongdm.ai/) · [receipt 2](https://github.com/strongdm/attractor) · [receipt 3](https://simonwillison.net/2026/Feb/7/software-factory)
 
 ---
 
 <a id="langchain-precompletion-loopdetection-harness"></a>
 ## LangChain Harness Middleware: PreCompletionChecklist + LoopDetection
 
-*Jump the exact same model from outside Top 30 to Top 5 on Terminal-Bench 2.0 (52.8% → 66.5%) purely via two deterministic loop middlewares.*
+*LangChain kept the model fixed and raised its coding agent from 52.8% to 66.5% on Terminal-Bench 2.0 by changing the harness, including one hook that asks for a final check and one that spots edit loops.*
 
-- **Author / Source:** LangChain Engineering · [https://blog.langchain.com](https://blog.langchain.com)
+- **Author / Source:** LangChain Engineering · [https://langchain.com/blog/improving-deep-agents-with-harness-engineering](https://langchain.com/blog/improving-deep-agents-with-harness-engineering)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `production` · **Runtimes:** `Enterprise Harness`, `Codex`, `Claude Code` · **Discovery Channels:** `company-blog`, `oss-forensics`
 
 ```text
+[Our stricter version. LangChain's hooks only remind the agent to verify, and suggest a new approach after many edits to one file]
+
 Wrap every autonomous coding agent in two deterministic runtime middlewares:
 1. `PreCompletionChecklistMiddleware`: intercept every agent termination attempt and force a fresh verification pass (re-read requirements, run actual test scripts, inspect full exit output) before allowing exit, eliminating self-confirmation bias.
 2. `LoopDetectionMiddleware`: monitor tool-call & file-edit history; if the agent edits the same file or repeats the same failing command N times without metric progress, inject a mandatory step-back prompt forcing an alternative hypothesis.
 ```
 
 - **Verifier / Stop Signal:** Terminal-Bench 2.0 / internal eval accuracy lift on fixed base model weights.
-- **Observed Outcome / Receipts:** Raised `gpt-5.2-codex` accuracy on Terminal-Bench 2.0 from 52.8% (outside Top 30) to 66.5% (Top 5) with zero model weight changes.
+- **Observed Outcome / Receipts:** With gpt-5.2-codex fixed, LangChain's deepagents-cli went from 52.8% (just outside the Top 30) to 66.5% (Top 5) on Terminal-Bench 2.0 in February 2026. Several changes were made together: prompt guidance, context about the environment, time warnings, reasoning budget and these two hooks. The post does not say how much each one added.
 - **Worth knowing:** In a ByteDance replay of 200 frozen tasks, closing a task when the tool reported success gave 17 false completions, and closing it only on a checked outcome gave 4. Naming the failed condition gave 4, and saying only 'check the diagnosis' gave 12. One run per setup, graded by the team that sells the product ([paper](https://arxiv.org/abs/2612.10222)).
+- **Primary Links:** [receipt 1](https://langchain.com/blog/improving-deep-agents-with-harness-engineering)
 
 ---
 
 <a id="obra-iron-law-verification-before-completion"></a>
 ## The Iron Law: Verification Before Completion Gate
 
-*Zero completion claims without fresh, full command output read in the current turn, banishing 'should pass', stale runs, and agent self-delusion.*
+*No claim that work is done until the agent has run the full check in the same message and read its output.*
 
 - **Author / Source:** Jesse Vincent (obra/superpowers) · [https://github.com/obra/superpowers/blob/main/skills/verification-before-completion/SKILL.md](https://github.com/obra/superpowers/blob/main/skills/verification-before-completion/SKILL.md)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
 - **Ambition:** `everyday` · **Runtimes:** `Any Agent`, `Claude Code`, `Codex` · **Discovery Channels:** `oss-forensics`
 
 ```text
+[Shortened and reworded from the linked skill]
+
 IRON LAW: NO COMPLETION CLAIMS WITHOUT FRESH VERIFICATION EVIDENCE.
 Before claiming tests pass, lint is clean, a bug is fixed, or a PR is ready:
 1. IDENTIFY the exact command that proves the claim.
@@ -424,7 +458,7 @@ Before claiming tests pass, lint is clean, a bug is fixed, or a PR is ready:
 ```
 
 - **Verifier / Stop Signal:** Fresh command execution output & exit code 0 present in the same turn as every completion claim.
-- **Observed Outcome / Receipts:** Eliminates premature agent victory declarations across single-turn and multi-hour autonomous loops.
+- **Observed Outcome / Receipts:** Recipe only. The rule is a public skill in obra/superpowers. The skill file reports no measured effect on false completion claims.
 - **Primary Links:** [receipt 1](https://github.com/obra/superpowers/blob/main/skills/verification-before-completion/SKILL.md)
 
 ---
@@ -432,12 +466,15 @@ Before claiming tests pass, lint is clean, a bug is fixed, or a PR is ready:
 <a id="simon-willison-agentic-tdd-and-walkthroughs"></a>
 ## Simon Willison's Red/Green Agentic TDD & Linear Walkthrough Loops
 
-*Force red-before-green test discipline to stop agents skipping assertions, then generate interactive linear code walkthroughs to eliminate comprehension debt.*
+*Make the agent watch its tests fail before it writes code, then have it write a step-by-step walkthrough of the code so you understand what was built.*
 
 - **Author / Source:** Simon Willison (Agentic Engineering Patterns) · [https://simonwillison.net/guides/agentic-engineering-patterns/](https://simonwillison.net/guides/agentic-engineering-patterns/)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `everyday` · **Runtimes:** `Any Agent`, `Claude Code`, `Codex` · **Discovery Channels:** `company-blog`
 
 ```text
+[Both prompts are our longer versions. The originals are short: 'Use red/green TDD' and 'Read the source and then plan a linear walkthrough of the code that explains how it all works in detail']
+
 1. Red/Green Agentic TDD Loop:
 "Use red/green TDD for this feature. First write failing tests that prove the missing behavior and RUN them to confirm they fail for the expected reason. Only then implement the minimal code to turn them green, refactor cleanly, and re-run the full suite."
 
@@ -446,8 +483,8 @@ Before claiming tests pass, lint is clean, a bug is fixed, or a PR is ready:
 ```
 
 - **Verifier / Stop Signal:** Observed failing test output (red) prior to implementation + passing test suite (green) + concise linear walkthrough.
-- **Observed Outcome / Receipts:** Core patterns from Simon Willison's 2026 'Agentic Engineering Patterns' guide tackling both test reliability and human comprehension debt.
-- **Primary Links:** [receipt 1](https://simonwillison.net/guides/agentic-engineering-patterns/)
+- **Observed Outcome / Receipts:** Two chapters of Simon Willison's guide. The walkthrough prompt was used on a SwiftUI app made only by prompting, and the agent explained all six Swift files in detail. For red/green TDD the guide gives reasons and an example prompt, but no measured effect.
+- **Primary Links:** [receipt 1](https://simonwillison.net/guides/agentic-engineering-patterns/red-green-tdd/) · [receipt 2](https://simonwillison.net/guides/agentic-engineering-patterns/linear-walkthroughs/) · [receipt 3](https://simonwillison.net/guides/agentic-engineering-patterns/interactive-explanations/)
 
 ---
 
@@ -457,9 +494,12 @@ Before claiming tests pass, lint is clean, a bug is fixed, or a PR is ready:
 *Strip away brittle model-trick scaffolding (frontier models absorbed it) and invest harness engineering strictly in cloud runtimes, scoped secret isolation, and token/cache economics.*
 
 - **Author / Source:** Jediah Katz (SpaceXAI, ex-Cursor · AI Engineer) · [https://www.youtube.com/watch?v=7Y4sbZgBdnc](https://www.youtube.com/watch?v=7Y4sbZgBdnc)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
 - **Ambition:** `production` · **Runtimes:** `Enterprise Harness`, `Cloud Routine`, `Any Agent` · **Discovery Channels:** `youtube`
 
 ```text
+[Our checklist based on the talk. The speaker did not publish a prompt]
+
 Audit your agent harness against the 3 durable pillars that models CANNOT absorb:
 1. Delete clever prompt/editing hacks meant to patch older models: let the frontier model use clean native tools.
 2. Move multi-hour loops off laptops onto crash-resilient cloud/sandbox runtimes.
@@ -467,30 +507,35 @@ Audit your agent harness against the 3 durable pillars that models CANNOT absorb
 ```
 
 - **Verifier / Stop Signal:** Zero raw secrets in agent context + resilient resumable runtime + hard per-run cost/latency cap.
-- **Observed Outcome / Receipts:** 449k+ YouTube views ('Is the Agent Harness Dead?' at AI Engineer); clarifies where harness engineering yields lasting leverage vs wasted scaffolding.
+- **Observed Outcome / Receipts:** An opinion talk from October 2026. Katz cites two studies where the choice of harness barely changed benchmark scores but did change cost, and says tuning caching, token use and model choice made Grok Bot cheaper and faster with no loss in quality. No figures are given for that.
 - **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=7Y4sbZgBdnc)
 
 ---
 
 <a id="find-cve-agent-5-agent-team"></a>
-## find-cve-agent: 5-Agent Team & 20-Skill Autonomous OSS CVE Hunting Loop
+## find-cve-agent: 5 Agents and 20 Skills for CVE Hunting, With a Human Director
 
-*Structured multi-agent vulnerability research harness (Director, Recon, Hunter, Exploiter, Validator) that demands local PoC repros and kills false positives.*
+*A vulnerability research harness with Recon, Registry, Hunter, Exploiter and Validator agents. A human Director approves targets and plans, and each finding needs a local proof of concept and must pass six checks.*
 
 - **Author / Source:** ByamB4 (ByamB4/find-cve-agent) · [https://github.com/ByamB4/find-cve-agent](https://github.com/ByamB4/find-cve-agent)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
 - **Ambition:** `high` · **Runtimes:** `Claude Code`, `Multi-Agent` · **Discovery Channels:** `oss-forensics`
 
 ```text
-Run a 5-agent CVE hunting pipeline on an authorized open-source target:
-1. Director & Recon: map entry points, parsers, auth boundaries, deserialization, and unsafe sinks.
-2. Hunter: trace tainted data flows and hypothesize concrete exploitable vulnerabilities (skip theoretical or lint-only warnings).
-3. Exploiter: write a minimal, deterministic local Proof-of-Concept (PoC) triggering the bug cleanly in an isolated sandbox.
-4. Validator (Adversarial Gate): attempt to disprove exploitability, check security model / threat boundary, and reject every false positive.
-5. Only findings with a passing local PoC and Validator sign-off are drafted for responsible disclosure.
+[Our summary of the repo's CLAUDE.md]
+
+Hunt for vulnerabilities in one open-source project at a time. Work on local copies only. Never scan in bulk, never touch a live system.
+1. Director (a person): approves each target, each proof-of-concept plan, and each submission.
+2. Recon: proposes a target and says why.
+3. Registry: tracks every target and every result, and answers 'has this been looked at already?'
+4. Hunter: reviews the code in depth and sends findings on. If there is nothing, mark the target as skipped.
+5. Exploiter: writes a plan for a harmless local proof of concept, and waits for the Director's yes before building it.
+6. Validator: tests the finding in a real local setup and tries to show it is false. The verdict is CONFIRMED or FALSE_POSITIVE, and both go to the Registry.
+7. Report to the maintainers first, with 90 days before anything is made public.
 ```
 
 - **Verifier / Stop Signal:** Working local PoC exploit reproduction in sandbox + adversarial Validator false-positive elimination gate.
-- **Observed Outcome / Receipts:** Open-source 20-skill, 5-agent Claude Code plugin encoding real CVE acceptance/rejection criteria ('one confirmed CVE beats ten speculative reports').
+- **Observed Outcome / Receipts:** Recipe only. The repo publishes the agents, skills and rules, but its README names no CVE found with them. Its rule is that one confirmed CVE beats ten false positives.
 - **Primary Links:** [receipt 1](https://github.com/ByamB4/find-cve-agent)
 
 ---
@@ -501,9 +546,12 @@ Run a 5-agent CVE hunting pipeline on an authorized open-source target:
 *Auto-derive a user story for every feature from the codebase, track status in one canonical spreadsheet, test all of them, fix every logic/UX bug, and re-test post-fix.*
 
 - **Author / Source:** Tom Osman (@tomosman) · [https://x.com/tomosman/status/2068692611334893582](https://x.com/tomosman/status/2068692611334893582)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `high` · **Runtimes:** `Codex`, `Claude Code`, `Any Agent` · **Discovery Channels:** `x-grok`
 
 ```text
+[Expanded from the author's short prompt. The phase names and the 100% passing rule are ours]
+
 /goal go over every single feature in this app, create a user story with expected behaviour based on the code, and keep a single canonical spreadsheet tracking every feature's status:
 - Phase 1: Enumerate every route & feature into the canonical user-story spreadsheet.
 - Phase 2: Switch loop to testing every user story end-to-end and documenting all errors.
@@ -511,8 +559,8 @@ Run a 5-agent CVE hunting pipeline on an authorized open-source target:
 - Phase 4: Re-test every user behaviour again post-fix until the canonical spreadsheet is 100% passing.
 ```
 
-- **Verifier / Stop Signal:** Single canonical user-story spreadsheet where every route/feature reaches Verified-Post-Fix status.
-- **Observed Outcome / Receipts:** Discovered via `filter:images` X dork (5,318 likes, 12,580 bookmarks): autonomously walked, tested, fixed, and re-verified 183 user stories across 105 app routes.
+- **Verifier / Stop Signal:** Every row in the one spreadsheet is tested again after the fixes, and its retest status is recorded.
+- **Observed Outcome / Receipts:** On Jun 21, 2026 the author posted a screenshot of the tracking spreadsheet. It has 183 rows: 105 pages, 67 API routes and 11 manual checks. Most rows look green after the retest and a handful do not. The details are blurred, so the fixes cannot be checked.
 - **Primary Links:** [receipt 1](https://x.com/tomosman/status/2068692611334893582)
 
 ---
