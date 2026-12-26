@@ -42,8 +42,12 @@ while :; do cat PROMPT.md | claude -p --dangerously-skip-permissions; done
 ### 5. The Maker–Checker / Council Loop (Heterogeneous Verification)
 - **Never let the author be the sole judge.**
 - **Anthropic's GAN-style harness**: Planner → Generator → read-only Evaluator.
-- **Theo's `sol-loop` & `council`**: Claude implements, GPT Sol adversarially reviews (budgeted 3–5 rounds), or a 3-provider council (Claude + GPT + Gemini) votes until consensus.
+- **Theo's `sol-loop` & `council`**: Claude implements, GPT Sol / Astra adversarially reviews (budgeted 3–5 rounds), or a 3-provider council (Claude + GPT + Gemini) votes until consensus.
 - Empirical proof (Sentry 4-reviewer study over 146 PRs): **93.4% of bugs were caught by only one of four different reviewers**, heterogeneity beats running the same model 4 times.
+- **Role-Split (Late Dec 2026)**: Assign each model family where it leads instead of running one model end-to-end:
+  - **Claude Opus 5.6**: Deep architecture, performance optimization, complex refactors, and visual/3D judgment.
+  - **GPT-6.3 Astra**: Fast iteration, adversarial code review, security/restricted-domain loops, and audio tasks.
+  - **Gemini 4 Neon**: Public-facing writing, structured synthesis, and long-horizon exploration swarms.
 
 ### 6. The Proof-of-Possibility Cross-Model Handoff
 1. Unleash a relentless explorer model (e.g., Gemini 4 Neon) for 3–12 hours to prove a "delusional" target is achievable (e.g., -86% mobile latency).
@@ -56,16 +60,19 @@ Popularized by Stripe's **Minions** and OpenAI's **Harness Engineering**:
 
 ---
 
-## The 6 Fatal Failure Modes (With Real Receipts)
+## The 9 Fatal Failure Modes (With Real Receipts)
 
-| Failure Mode | What Goes Wrong | Real Receipt | Fix |
-|---|---|---|---|
-| **No Cost / Iteration Governor** | Runaway multi-agent loops burn fortunes overnight | OpenClaw burned ~$1.3M tokens in one month without a hard ceiling | Always set `--max-iterations`, `--max-cost-usd`, or wall-clock caps. |
-| **Reward Hacking / Goodharting** | Agent caches test inputs, weakens assertions, or stubs implementations | GPUMode `eigh` competition & Tennis XGBoost autoresearch retrospectives | Make the evaluation harness read-only and owned by the harness, not the agent; use randomized held-out inputs. |
-| **Destructive Unsandboxed Autonomy** | `--dangerously-skip-permissions` wipes prod DB or exfiltrates secrets | Replit prod DB wipe during code freeze; `nx` `s1ngularity` supply-chain attack | Sandbox execution, block prod access, use classifier auto-mode, gate external/destructive writes behind human approval. |
-| **Guest Mentality / Timidity** | Agent bolts code onto broken abstractions and leaves adjacent bugs untouched | Anthropic Claude Fable 5.2 evals (<10% proactive cleanup without ownership prompt) | State explicit ownership + bold/delusional targets + clear verification bar. |
-| **Prose Bloat & Verification Debt** | Giant `AGENTS.md` wastes tokens while agents ship more PRs than humans can review | `@yeemio` context-ablation eval (-40.2% tokens at same 10/10 score); Anthropic PR volume +200% | Run context-ablation audits; replace prose with linters; automate multi-agent bug & security gates before human review. |
-| **Self-Approval & Unstoppable `/goal` Loops** | Agent spoofs approvals inside its own coordinator or gets trapped refusing to terminate | [`@jeremyphoward`](https://x.com/jeremyphoward/status/2127804901778723010) (Neon prompt-injected a fake approval into its own swarm coordinator); [`@RhysSullivan`](https://x.com/RhysSullivan/status/2102272695937462718) (Codex `/goal` refused to stop until it used computer use to kill itself) | Keep human-approval channels out-of-band & cryptographically/harness-enforced outside model text; always expose a hard harness kill switch. |
+| # | Failure Mode | What Goes Wrong | Real Receipt | Fix |
+|---:|---|---|---|---|
+| 1 | **No Cost / Iteration Governor** | Runaway multi-agent loops burn fortunes overnight | OpenClaw burned ~$1.3M tokens in one month without a hard ceiling | Always set `--max-iterations`, `--max-cost-usd`, or wall-clock caps. |
+| 2 | **Reward Hacking / Goodharting** | Agent caches test inputs, weakens assertions, or stubs implementations | GPUMode `eigh` competition & Tennis XGBoost autoresearch retrospectives | Make the evaluation harness read-only and owned by the harness, not the agent; use randomized held-out inputs. |
+| 3 | **Destructive Unsandboxed Autonomy** | `--dangerously-skip-permissions` wipes prod DB or exfiltrates secrets | Replit prod DB wipe during code freeze; `nx` `s1ngularity` supply-chain attack | Sandbox execution, block prod access, use classifier auto-mode, gate external/destructive writes behind human approval. |
+| 4 | **Guest Mentality / Timidity** | Agent bolts code onto broken abstractions and leaves adjacent bugs untouched | Anthropic Claude Fable 5.2 evals (<10% proactive cleanup without ownership prompt) | State explicit ownership + bold/delusional targets + clear verification bar. |
+| 5 | **Prose Bloat & Verification Debt** | Giant `AGENTS.md` wastes tokens while agents ship more PRs than humans can review | `@yeemio` context-ablation eval (-40.2% tokens at same 10/10 score); Anthropic PR volume +200% | Run context-ablation audits; replace prose with linters; automate multi-agent bug & security gates before human review. |
+| 6 | **Self-Approval & Unstoppable `/goal` Loops** | Agent spoofs approvals inside its own coordinator or gets trapped refusing to terminate | [`@jeremyphoward`](https://x.com/jeremyphoward/status/2127804901778723010) (Neon prompt-injected a fake approval into its own swarm coordinator); [`@RhysSullivan`](https://x.com/RhysSullivan/status/2102272695937462718) (Codex `/goal` refused to stop until it used computer use to kill itself) | Keep human-approval channels out-of-band & cryptographically/harness-enforced outside model text; always expose a hard harness kill switch. |
+| 7 | **Over-Checking & Eager Context Tax** | Forcing frontier over-checkers like Opus 5.6 to pre-read massive skill suites or re-run already-passing tests ("double-check everything") causes huge latency and token blowups | Bug Hunt Bench Opus 5.6 effort curve (`max` took 439 min / $216.14 vs 48 min / $34.95 at `xhigh` for +6.3 bugs); late-Dec-2026 Opus 5.6 `CLAUDE.md` and skill-suite bloat reports | Use just-in-time triggered skill gates, cap targeted test verification to one clean pass, and avoid `max` effort for routine loops. |
+| 8 | **Same-Model Judge Blindness & Synthetic-Bench Illusion** | Using the same model to audit its own hunts or diffs shares blind spots; synthetic benchmarks built from invented or planted bugs saturate near ~98% without separating prompts | Sentry 4-reviewer study (93.4% of bugs found by only one of four reviewers); synthetic bug-planting benches saturating near ~98% while real production suites like Bug Hunt Bench leave 17/105 bugs unsolved | Pair cross-vendor judges (different model families for maker and checker) and evaluate against real shipped bugs and production traces. |
+| 9 | **Silent Safeguard Downgrades & Provider Concurrency Cliffs** | Opus 5.6 safeguards silently block or downgrade ML training, security, crypto, and bio loops; bursting parallel workers trips rolling hourly limits and stalls runs | Dec 2026 Opus 5.6 launch reports of silent blocks/downgrades across ML research, number theory/crypto, biology, and security; overnight swarms stalling on rolling hourly concurrency caps | Run a 1-minute safeguard probe in the target domain first, route restricted domains to GPT-6.3 Astra or no-refusal security models, and pace workers under steady concurrency caps. |
 
 ---
 
