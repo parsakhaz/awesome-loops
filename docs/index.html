@@ -130,6 +130,11 @@
   .badge.moonshot { color: var(--moonshot); background: rgba(167,139,250,0.12); border-color: rgba(167,139,250,0.3); }
   .badge.production { color: var(--production); background: rgba(78,225,179,0.11); border-color: rgba(78,225,179,0.28); }
   .badge.everyday { color: var(--everyday); background: rgba(96,165,250,0.12); border-color: rgba(96,165,250,0.28); }
+  .badge.high { color: #fbbf24; background: rgba(251,191,36,0.11); border-color: rgba(251,191,36,0.28); }
+  .badge.frontier { color: #fb923c; background: rgba(251,146,60,0.12); border-color: rgba(251,146,60,0.3); }
+  .badge.ev { text-transform: none; letter-spacing: 0; color: #d6dff2; background: transparent; border-color: var(--border-hover); }
+  .badge.ev-measured { color: var(--accent-2); border-color: var(--accent-2); }
+  .badge.ev-recipe, .badge.ev-vendor { border-style: dashed; color: var(--muted); }
   .badge.cat { color: var(--muted); background: var(--bg-elev); border-color: var(--border); text-transform: none; letter-spacing: 0; font-weight: 500; }
 
   .card h2 { margin: 0; font-size: 17px; line-height: 1.3; letter-spacing: -0.01em; }
@@ -159,6 +164,12 @@
   .btn-sm:hover { border-color: var(--accent); }
   .btn-sm.copied { border-color: var(--accent-2); color: var(--accent-2); }
 
+  /* Phones: the filter bar wraps to over half the screen, so it must not stick. Bigger buttons for thumbs. */
+  @media (max-width: 640px) {
+    .controls { position: static; }
+    .btn-sm { padding: 8px 12px; }
+  }
+
   .detail-block { font-size: 12.8px; color: var(--muted); display: flex; flex-direction: column; gap: 5px; }
   .detail-block strong { color: #d6dff2; font-weight: 600; }
 
@@ -172,7 +183,7 @@
     font-size: 11px; padding: 2px 7px; border-radius: 6px;
     background: #171e2f; color: #b8c7e4; border: 1px solid #24304a;
   }
-  .links { display: flex; gap: 10px; align-items: center; }
+  .links { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
   .empty { text-align: center; padding: 60px 20px; color: var(--muted); grid-column: 1 / -1; }
   footer {
     margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border);
@@ -191,6 +202,8 @@
       </div>
       <nav class="nav-links">
         <a href="https://github.com/parsakhaz/awesome-loops">GitHub Repo</a>
+        <a href="https://github.com/parsakhaz/awesome-loops/blob/main/patterns/anatomy-of-a-loop.md">Loop Anatomy</a>
+        <a href="https://github.com/parsakhaz/awesome-loops/blob/main/patterns/green-then-what.md">Green, Then What?</a>
         <a href="https://github.com/parsakhaz/awesome-loops/blob/main/meta/loop-hunter.md">Meta-Loop</a>
         <a href="https://github.com/parsakhaz/awesome-loops/blob/main/youtube/README.md">YouTube Scour</a>
         <a href="https://github.com/parsakhaz/awesome-loops/blob/main/theo/README.md">Theo &amp; T3 Loops</a>
@@ -200,7 +213,7 @@
       </nav>
     </div>
     <p class="hero-sub">
-      Curated, receipt-backed directory of ambitious kick-off-and-walk-away AI loops: Gemini 4 Neon swarms, Claude Code <code>/goal</code> &amp; <code>/loop</code>, Codex, Ralph, Karpathy autoresearch, and "delusional" mega-prompts.
+      Curated, receipt-backed directory of ambitious kick-off-and-walk-away AI loops: Gemini 4 Neon swarms, Claude Code <code>/goal</code> &amp; <code>/loop</code>, Codex, Ralph, Karpathy autoresearch, and "delusional" mega-prompts. A loop keeps an agent working until a check passes or a limit stops it.
     </p>
     <div class="stats-bar" id="statsBar">Loading catalog…</div>
   </header>
@@ -217,6 +230,15 @@
         <option value="moonshot">Moonshot</option>
         <option value="production">Production</option>
         <option value="everyday">Everyday</option>
+        <option value="high">High</option>
+        <option value="frontier">Frontier</option>
+      </select>
+      <select id="evidenceSelect" class="filter-select" aria-label="Filter by evidence">
+        <option value="">All Evidence</option>
+        <option value="measured">Measured: public method and numbers</option>
+        <option value="reported">Reported: by the people who ran it</option>
+        <option value="vendor">Vendor claim: by the seller</option>
+        <option value="recipe">Recipe: no published result</option>
       </select>
       <select id="channelSelect" class="filter-select" aria-label="Filter by discovery channel">
         <option value="">All Sources / Channels</option>
@@ -226,8 +248,12 @@
         <option value="theo-t3">Theo &amp; T3 Code</option>
         <option value="anthropic">Anthropic Research</option>
         <option value="company-blog">Company Eng Blogs</option>
+        <option value="papers">Research Papers</option>
+        <option value="forums">Forums &amp; Personal Blogs</option>
         <option value="oss-forensics">OSS Repo Forensics</option>
         <option value="x-grok">X / Grok Sweeps</option>
+        <option value="x-dorks">X Advanced Search</option>
+        <option value="github-dork">GitHub Search</option>
         <option value="existing-directory">Existing Directories</option>
       </select>
       <select id="runtimeSelect" class="filter-select" aria-label="Filter by runtime">
@@ -240,13 +266,13 @@
 
   <div class="result-meta">
     <span id="countLabel"></span>
-    <span>Click <strong>Copy</strong> on any loop to grab the exact prompt</span>
+    <span>Click <strong>Copy</strong> to take the prompt. A first line in [brackets] says what we changed</span>
   </div>
 
   <main class="grid" id="grid"></main>
 
   <footer>
-    <span>Built by <a href="https://github.com/parsakhaz">parsakhaz</a> · Verified from primary X threads, GitHub PRs, YouTube transcripts, and company engineering blogs.</span>
+    <span>Built by <a href="https://github.com/parsakhaz">parsakhaz</a> · Each entry links its source: X posts, GitHub pull requests, YouTube transcripts or company blogs. Open the link before you rely on it.</span>
     <span><a href="./catalog.json">catalog.json</a> · <a href="https://github.com/parsakhaz/awesome-loops/blob/main/CONTRIBUTING.md">Submit a Loop</a></span>
   </footer>
 </div>
@@ -257,6 +283,7 @@ const state = {
   q: "",
   category: "",
   ambition: "",
+  evidence: "",
   channel: "",
   runtime: "",
 };
@@ -271,12 +298,26 @@ const CAT_SHORT = {
   "07-growth-ops-and-personal": "Growth, Ops & Wild",
 };
 
+const EVIDENCE = {
+  measured: ["Measured", "The method and the numbers are public; the raw data may not be"],
+  reported: ["Reported", "The people who ran it say so; outsiders cannot check the data"],
+  vendor: ["Vendor claim", "The main result comes from someone who sells the agent, model or tool"],
+  recipe: ["Recipe", "A real public prompt or method with no published result"],
+};
+
 function esc(s) {
   return String(s ?? "")
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
+}
+
+// Notes hold plain text, `ids` and [label](https://...) links. Escape first, then turn those two into HTML.
+function mdLinks(s) {
+  return esc(s)
+    .replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+    .replace(/`([a-z0-9-]+)`/g, '<a href="#$1">$1</a>');
 }
 
 async function copyText(text, btn) {
@@ -323,10 +364,11 @@ function populateRuntimes() {
 function matches(l) {
   if (state.category && l.category !== state.category) return false;
   if (state.ambition && l.ambition !== state.ambition) return false;
+  if (state.evidence && l.evidence !== state.evidence) return false;
   if (state.channel && !(l.channels || []).includes(state.channel)) return false;
   if (state.runtime && !(l.runtimes || []).includes(state.runtime)) return false;
   if (state.q) {
-    const hay = [l.title, l.tagline, l.prompt, l.author, l.outcome, l.verifier, ...(l.tags || []), ...(l.runtimes || [])].join(" ").toLowerCase();
+    const hay = [l.title, l.tagline, l.prompt, l.author, l.outcome, l.note, l.verifier, ...(l.tags || []), ...(l.runtimes || [])].join(" ").toLowerCase();
     for (const tok of state.q.toLowerCase().split(/\s+/).filter(Boolean)) {
       if (!hay.includes(tok)) return false;
     }
@@ -344,7 +386,7 @@ function renderGrid() {
   }
   grid.innerHTML = items.map(l => {
     const isLong = l.prompt.length > 360 || l.prompt.split("\n").length > 6;
-    const receipts = (l.receipts || []).slice(0, 2).map((u, idx) =>
+    const receipts = (l.receipts || []).map((u, idx) =>
       `<a href="${esc(u)}" target="_blank" rel="noopener">Receipt ${idx + 1}</a>`
     ).join("");
     return `
@@ -352,6 +394,7 @@ function renderGrid() {
         <div class="card-top">
           <div class="badges">
             <span class="badge ${esc(l.ambition)}">${esc(l.ambition)}</span>
+            ${EVIDENCE[l.evidence] ? `<span class="badge ev ev-${esc(l.evidence)}" title="${esc(EVIDENCE[l.evidence][1])}">${EVIDENCE[l.evidence][0]}</span>` : ""}
             <span class="badge cat">${esc(CAT_SHORT[l.category] || l.category)}</span>
           </div>
         </div>
@@ -370,6 +413,7 @@ function renderGrid() {
         <div class="detail-block">
           <div><strong>Verifier:</strong> ${esc(l.verifier)}</div>
           <div><strong>Outcome:</strong> ${esc(l.outcome)}</div>
+          ${l.note ? `<div><strong>Worth knowing:</strong> ${mdLinks(l.note)}</div>` : ""}
         </div>
         <div class="card-foot">
           <div class="runtimes">${l.runtimes.slice(0, 3).map(r => `<span class="rt">${esc(r)}</span>`).join("")}</div>
@@ -402,7 +446,7 @@ async function boot() {
   const delCount = state.data.loops.filter(l => l.ambition === "delusional" || l.ambition === "moonshot").length;
   document.getElementById("statsBar").innerHTML =
     `<span><strong>${state.data.total_loops}</strong> curated loops</span>` +
-    `<span><strong>${delCount}</strong> delusional &amp; moonshot runs</span>` +
+    `<span><strong>${delCount}</strong> delusional &amp; moonshot loops</span>` +
     `<span><strong>${state.data.categories.length}</strong> categories</span>` +
     `<span>Updated <strong>${esc(state.data.updated_at)}</strong></span>`;
   populateRuntimes();
@@ -412,12 +456,14 @@ async function boot() {
 
 document.getElementById("q").addEventListener("input", e => { state.q = e.target.value; renderGrid(); });
 document.getElementById("ambitionSelect").addEventListener("change", e => { state.ambition = e.target.value; renderGrid(); });
+document.getElementById("evidenceSelect").addEventListener("change", e => { state.evidence = e.target.value; renderGrid(); });
 document.getElementById("channelSelect").addEventListener("change", e => { state.channel = e.target.value; renderGrid(); });
 document.getElementById("runtimeSelect").addEventListener("change", e => { state.runtime = e.target.value; renderGrid(); });
 document.getElementById("resetBtn").addEventListener("click", () => {
-  state.q = ""; state.category = ""; state.ambition = ""; state.channel = ""; state.runtime = "";
+  state.q = ""; state.category = ""; state.ambition = ""; state.evidence = ""; state.channel = ""; state.runtime = "";
   document.getElementById("q").value = "";
   document.getElementById("ambitionSelect").value = "";
+  document.getElementById("evidenceSelect").value = "";
   document.getElementById("channelSelect").value = "";
   document.getElementById("runtimeSelect").value = "";
   renderChips();
@@ -430,7 +476,20 @@ document.addEventListener("keydown", e => {
   }
 });
 
-boot().catch(err => {
+// Cards are drawn after the page loads, and a filter can hide the target of a link.
+function jump() {
+  const id = location.hash.slice(1);
+  if (!id || !state.data.loops.some(l => l.id === id)) return;
+  if (!document.getElementById(id)) document.getElementById("resetBtn").click();
+  const card = document.getElementById(id);
+  // The filter bar stays on screen, so stop below it.
+  const bar = document.querySelector(".controls");
+  card.style.scrollMarginTop = (getComputedStyle(bar).position === "sticky" ? bar.offsetHeight : 0) + 12 + "px";
+  card.scrollIntoView({ behavior: "instant" });
+}
+window.addEventListener("hashchange", () => { if (state.data) jump(); });
+
+boot().then(jump).catch(err => {
   document.getElementById("grid").innerHTML = `<div class="empty">Failed to load catalog.json: ${esc(err)}</div>`;
 });
 </script>
