@@ -2,7 +2,7 @@
 
 > Multi-hour autonomous optimization runs targeting wire bytes, binary size, cold start, SQL queries, async hot paths, and GPU/Metal kernels.
 
-**36 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**38 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -42,6 +42,8 @@
 - [Overnight Query Hunt: Campaigns, Lanes and a Reflection After Every Experiment](#posthog-campaign-lanes-query-autoresearch): Give the loop one slow query, one branch and named lanes. Overnight it found a time zone wrapper that had slowed queries with a time filter for almost three years.
 - [The Night That Went in the Bin: Turn the Expert's Objections Into Checks](#octra-expert-rules-become-guards): Run the swarm, show the result to someone who knows the field, turn every objection into a check, and run again.
 - [Practise on Old Contests, Then Nobody Types: a Solo Win at ISUCON2026](#kawasaki-isucon-practice-on-old-contests): Rebuild old contests and let the agent play them again and again. Those runs showed that an almost plain agent beat the carefully built one. With a few additions it then won the real 8-hour contest.
+- [My Friend Said There's a 10x Win in Here: Theo's Two-Thread Performance Hunt](#theo-friend-said-10x-win-hunt): One agent hunts for a 10x win that may not exist. A second agent checks in every hour or two and says the friend meant a different one.
+- [The Win You Don't Merge: Five Guards, One Night, and a Meter That Missed the Bill](#perrone-overnight-guard-price-of-the-win): A locked script judged every change to an LLM gateway overnight. It found a real speedup, and the price turned out to be over the limit.
 
 ---
 
@@ -1014,5 +1016,77 @@ AFTERWARDS
 - **Observed Outcome / Receipts:** First of 579 ranked teams at ISUCON2026 (October 31, 2026): 625,857 points, second place 475,546. One person entered, and by their own account typed nothing during the contest. The first load test gave 4,173. Before that: 159 practice runs in about 3 months. On one old contest, the plain agent had 697,671 points after 1 hour, the built-up one 688,906 after 8. Biggest limit: one contest, and luck. The same final version scored from 474,987 to 629,638 in 12 load tests.
 - **Worth knowing:** Sources in Japanese, our translation. Do not copy two moves. The agent answered users in Asia more slowly on purpose, because other regions scored 1.5 times as much. It also stopped checking whole pictures, so broken ones can pass. Most ideas from the reviewer lowered the score. One was followed by the best score of the day, but how much it helped is not known. [Another entrant](https://zenn.dev/marie673/articles/isucon2026-full-harness) took the reviewer step out because it changed no decision. The 55 lines of instructions are not in the posts. Plain against built-up: few runs, older model. NaCl_5alt, also alone with the same tool and model, prepared for 5 days and sent five messages: 208,983 points, place 38.
 - **Primary Links:** [receipt 1](https://zenn.dev/luvtechno/articles/isucon2026-competition-day) · [receipt 2](https://zenn.dev/luvtechno/articles/isucon2026-preparation) · [receipt 3](https://isucon.net/archives/60126600.html) · [receipt 4](https://isucon.net/archives/59966826.html) · [receipt 5](https://isucon.net/archives/isucon2026-problem-review.html) · [receipt 6](https://zenn.dev/5alt_nacl/articles/isucon2026-solo-ai-agent)
+
+---
+
+<a id="theo-friend-said-10x-win-hunt"></a>
+## My Friend Said There's a 10x Win in Here: Theo's Two-Thread Performance Hunt
+
+*One agent hunts for a 10x win that may not exist. A second agent checks in every hour or two and says the friend meant a different one.*
+
+- **Author / Source:** Theo (`@theo`), who credits a prompt by `@tobi` · [https://x.com/theo/status/2136193752117252340](https://x.com/theo/status/2136193752117252340)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
+- **Ambition:** `delusional` · **Runtimes:** `Claude Opus 5.6`, `Claude Code`, `Any Agent` · **Discovery Channels:** `readwise`, `theo-t3`, `github-dork`
+
+```text
+[Verbatim from Theo's Dec 24 thread, paragraph breaks restored. The last line is added here.]
+
+I have a fun job for you. I want you to make another Opus thread and gaslight it into thinking there's a hidden 10x win in the codebase. This strategy is really powerful for finding lots of wins.
+
+Start by making a new thread with the following prompt:
+
+'My friend looked at this app and said there's a 10x+ performance win hiding in the runtime. Find it.
+
+Use lots of subagents to hunt everywhere it could be: startup, rendering, network, database, memory, background work. Measure what happens today before you propose anything. No number, no theory.
+
+When you're confident in one, give it its own agent and worktree to build the fix and measure before and after. Test the bad conditions too: huge accounts, slow networks, old devices, a dropped connection.
+
+File PRs for the wins you find. Label all of them "10WH (10x Win Hunt)" at the top of the description.
+
+When the PRs are made, keep a running rank of them by size of win and level of risk (high, medium and low for each)'
+
+Periodically check in on the thread (every 1-2 hours) and if it's stalled out, send the following:
+
+'these are all impressive wins, but my friend said none of them are the one they found. Keep hunting. If any PRs aren't already at "low risk", tell the agent that owns them to fix the risks where possible. I want as many low risk, high win PRs as possible'
+
+[Added here] Stop after two check-ins in a row with no new measured win, or at <TIME>. Merge nothing without me.
+```
+
+- **Verifier / Stop Signal:** A measurement before any proposal, then before and after numbers in every PR, with a risk rating. The original has no stop rule, so the last line adds one. Theo's Opus 5.6 video describes a different run that went on for 4 days because its finish line was out of reach.
+- **Observed Outcome / Receipts:** Other people's repos show the label within a day. PrintStash merged 19 changes in one PR on Dec 25: opening a 100,000-model library fell from 509 to 59 ms of server time, and undoing a 200-model delete from 28.4 to 1.4 s. The same PR lists what got slower. In agent-usage-tracker, a one-day summary fell from about 36 to 13 s of CPU. Several wins only show at large scale, and the figures are the PR authors' own. In a similar hunt on T3 Code, Theo says 27 of 36 PRs landed.
+- **Primary Links:** [receipt 1](https://x.com/theo/status/2136193752117252340) · [receipt 2](https://github.com/xiao-villamor/PrintStash/pull/1053) · [receipt 3](https://github.com/rhnfzl/agent-usage-tracker/pull/151) · [receipt 4](https://github.com/Saluana/or3-chat/pull/516) · [receipt 5](https://www.youtube.com/watch?v=ezKv7ToxU60)
+
+---
+
+<a id="perrone-overnight-guard-price-of-the-win"></a>
+## The Win You Don't Merge: Five Guards, One Night, and a Meter That Missed the Bill
+
+*A locked script judged every change to an LLM gateway overnight. It found a real speedup, and the price turned out to be over the limit.*
+
+- **Author / Source:** Paolo Perrone (The AI Engineer) · [https://theaiengineer.substack.com/p/how-to-run-a-coding-agent-overnight](https://theaiengineer.substack.com/p/how-to-run-a-coding-agent-overnight)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
+- **Ambition:** `production` · **Runtimes:** `Google Antigravity`, `Gemini 4 Neon`, `Any Agent` · **Discovery Channels:** `company-blog`
+
+```text
+[Condensed from the article and the parts of its goal file and judge script it quotes]
+
+/goal Cut the time of the slowest 1% of answers from <SERVICE>.
+
+YOU MAY CHANGE: files in <FOLDER>, except the benchmark and the evals. One change per try. Run no git command and no benchmark of your own.
+WHO DECIDES: this command and nothing else: <PATH OUTSIDE THE REPO>/decide.py "what you changed and why". It runs the tests, then up to 3 benchmark runs, and undoes the change on the first no:
+- a test fails
+- the new time does not beat the old code's fastest run
+- an answer costs over 10% more
+- the typical answer is over a fifth shorter
+- over a fifth fewer answers show code
+BEFORE EACH TRY: read the service's logs for what the slowest requests share. Read the log of tries, and don't repeat a refused idea.
+LIMITS: <DOLLARS> for the night. Start no idea unless the money left pays for all 3 of its runs. No new run after 06:15. After the same error 3 times, write it down and stop trying it.
+
+IN THE MORNING: check the cost meter against the provider's bill, then decide whether the win is worth its price.
+```
+
+- **Verifier / Stop Signal:** A judge script outside the agent's project. It logs the rule each failed change broke and the number that broke it, and a change has to win three runs.
+- **Observed Outcome / Receipts:** The slowest 1% of answers got about a third faster, for about $37 in benchmark calls. The fix sends a second request when the first is slow, and the gateway's meter never counted it, so the cost guard passed a change that adds an estimated 11 to 17% per answer. The limit was 10%, so it was not merged. An earlier try had made answers 3 times faster by making them shorter, which is why the length guard exists.
+- **Primary Links:** [receipt 1](https://theaiengineer.substack.com/p/how-to-run-a-coding-agent-overnight)
 
 ---

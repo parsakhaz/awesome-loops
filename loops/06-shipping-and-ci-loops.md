@@ -2,7 +2,7 @@
 
 > /goal, /loop, /schedule, Ralph, context ablation, and pull requests that ship while you are away. Some are used in production. Those marked recipe have no published result.
 
-**51 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**52 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -57,6 +57,7 @@
 - [Google's Agent Found Fixes for 421,818 Failing Changes. People Applied 28,554](#google-flowagent-the-fix-came-too-late): An agent repairs failing tests before a change is merged. Three in ten of its working fixes were thrown away, because the author had already moved on. Measure how long people wait, and finish before that.
 - [The Agent Said It Had Worked in 87% of the Tasks It Failed. Judge by the Logs](#tencent-skilltide-who-owns-the-failure): Take failures from real use, judge them by the logs, and find out who can fix each one before you edit a skill. At Tencent, four in ten problems were not in the skills at all.
 - [Nobody Knows the Old Rules, So the Old Server Is the Answer Key (CyberAgent)](#cyberagent-old-server-is-the-answer-key): Agents first wrote specs from the code of an app more than ten years old, and nobody could tell if they were right. Then the team recorded what the old server really does, and checked every rebuilt API against that.
+- [Tool Call Wins: Read Your Agents' Old Sessions and Fix What They Waited On](#theo-tool-call-wins-history-audit): Your session logs record every slow command an agent sat through. Add up the waiting, then fix the worst offenders for every future run.
 
 ---
 
@@ -1429,5 +1430,28 @@ GO LIVE (the agent stops here and hands over the list of step 2 and the counts o
 - **Observed Outcome / Receipts:** The old server had about 210 APIs. Some were dropped or merged, and about 160 were rebuilt in Go, 80 of them in September 2026. The new app shipped in October, still on the old API. Traffic then moved step by step, and the database in December, the team says without big problems. Biggest limit: no count of mismatches found or of APIs handed to people. The new API has another shape, and the post does not say how the match deals with that.
 - **Worth knowing:** Source in Japanese, our translation. The numbers are the team's own (December 21, 2026). What failed first: one spec took hours to write, and people approved specs that could not be built. The app team stayed with that plan until the end of July. An outside firm tested the new app, but that app still used the old API. The recorded cases were picked from tests an AI had written, so what those miss may stay unseen. For old bugs they found, an AI offered options and people decided with the business side. Five people at the end, a little over a year in all. No cost figure. The team says the project did cost them something and ran later than planned.
 - **Primary Links:** [receipt 1](https://developers.cyberagent.co.jp/blog/archives/68521/)
+
+---
+
+<a id="theo-tool-call-wins-history-audit"></a>
+## Tool Call Wins: Read Your Agents' Old Sessions and Fix What They Waited On
+
+*Your session logs record every slow command an agent sat through. Add up the waiting, then fix the worst offenders for every future run.*
+
+- **Author / Source:** Theo (`@theo`) · [https://x.com/theo/status/2136193752117252340](https://x.com/theo/status/2136193752117252340)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
+- **Ambition:** `production` · **Runtimes:** `Claude Code`, `Codex`, `Any Agent` · **Discovery Channels:** `readwise`, `theo-t3`, `github-dork`
+
+```text
+[Verbatim: two prompts from Theo's Dec 24 thread. Run the first one early, since the audit needs history to read.]
+
+1. Go through all the agent configs on all my machines for the code agents I use, such as Claude Code, Codex, Antigravity etc. Make sure they all preserve history for at least 6 months.
+
+2. Audit my history using agents in this codebase and find places where tool calls were slow. How much time is spent waiting on things? What things can we speed up by 10x? Open PRs for all the wins you find, and rank them by size of win and level of risk (high, medium and low). Label them all "TOOL CALL WINS" at the top of the description.
+```
+
+- **Verifier / Stop Signal:** Each PR times the same command before and after, and has to show the faster version still catches what the old one caught.
+- **Observed Outcome / Receipts:** Passdown merged two on Dec 25: a package check went from 16.8 to about 1 s with identical verdicts on a deliberately bad package, and proving 21 GB of artifacts unchanged went from about 82 to 8 s. Its logs held 178 earlier fingerprint calls. In gno, 13 test files that slept through fixed waits went from 81 s to under 1 s, and three injected faults still failed the tests.
+- **Primary Links:** [receipt 1](https://x.com/theo/status/2136193752117252340) · [receipt 2](https://github.com/KASHO7/Passdown/pull/19) · [receipt 3](https://github.com/KASHO7/Passdown/pull/20) · [receipt 4](https://github.com/gmickel/gno/pull/402)
 
 ---
