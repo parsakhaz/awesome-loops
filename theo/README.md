@@ -80,14 +80,11 @@ One of the sharpest insights from Theo's Neon video (`fpjDwg-1ATA`):
 
 ## 5. Dec 21, 2026 Update: Early-Access Opus 5.6 Findings
 
-In his December 21 Opus 5.6 early-access breakdown, Theo shared concrete results and workflow shifts from pushing the new model on real repos:
+In his December 21 early-access breakdown, Theo pushed Opus 5.6 across real codebases and updated two core daily habits:
 
-- **`ts-rust` pushed further:** Opus 5.6 drove `pingdotgg/ts-rust` to **4.5x faster** and **4x smaller** than prior baselines.
-- **Systems ports (Rattle + V8):** Ran deep low-level ports spanning **Rattle** and **V8** codebases.
-- **27-PR T3 Code performance swarm:** Shipped a **27-PR perf swarm** across `pingdotgg/t3code`.
-- **4-day Slopwater loop:** Sustained a **4-day autonomous WebGPU / Unreal Engine 5.9 loop** on Slopwater without babying each turn.
-- **Opus 5.6 builder + GPT-6.3 Astra reviewer:** Standardized on Opus 5.6 for deep implementation paired with **GPT-6.3 Astra** for fast adversarial diff review (updating his `sol-loop` workflow so a second model family checks every change).
-- **Pruning bloated `CLAUDE.md`:** Stripped down oversized `CLAUDE.md` files; Opus 5.6 follows instructions aggressively enough that stale rules and eager skill pre-loading trigger severe over-checking and token waste.
+- **Benchmarks & campaigns:** Drove [`pingdotgg/ts-rust`](https://github.com/pingdotgg/ts-rust) to **4.5x faster** and **4x smaller** than prior baselines, ran systems ports across **Rattle** and **V8**, shipped a **27-PR performance swarm** on [`pingdotgg/t3code`](https://github.com/pingdotgg/t3code), and sustained a **4-day autonomous WebGPU / Unreal Engine 5.9 loop** on Slopwater.
+- **Cross-vendor builder/reviewer split:** Standardized on **Opus 5.6** for implementation paired with **GPT-6.3 Astra** for fast adversarial diff review (updating his `sol-loop` habit).
+- **Lean `CLAUDE.md` files:** Pruned oversized `CLAUDE.md` rules because Opus 5.6 follows instructions aggressively enough that stale rules and eager skill pre-loading cause severe over-checking and token waste.
 
 ---
 

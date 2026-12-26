@@ -32,12 +32,9 @@ Source: [Holiday 2026 usage promotion](https://support.claude.com/en/articles/19
 - Low, medium and high are nearly tied here, so use low or medium for routine work.
 - 17 of the 105 bugs have never been fixed by any model. More effort does not replace a better check.
 
-## Model-Routing & Anti-Over-Checking
+## Model Routing & Anti-Over-Checking
 
-- **Effort defaults:** Run routine loops at `medium`, step up to `xhigh` for bug hunts and hard root-cause investigations, and avoid `max` unless a single high-stakes job warrants 6x the cost and 9x the wait.
-- **Stop over-checking before it starts:** Opus 5.6 burns heavy latency and tokens when prompts say "double-check everything" or pre-load giant skill suites. Keep skills behind just-in-time triggers, trim stale `CLAUDE.md` rules, and cap targeted test verification to one clean pass.
-- **Route work to the right model family:** Use **Opus 5.6** for deep engineering, performance work, and visual/3D tasks (run a 1-minute safeguard probe first on ML training, crypto, bio, or security jobs). Keep public copy and release writing on **Gemini 4 Neon** or **GPT-6.3 Astra**, route fast adversarial code review and **all audio tasks** to **GPT-6.3 Astra**, and use **Gemini 4 Neon** for structured synthesis and long-horizon exploration.
-- **Steady concurrency beats bursts:** Launching too many parallel agents at once trips rolling hourly provider caps; pace workers steadily instead.
+Start Opus 5.6 at `medium`, step up to `xhigh` for bug hunts and hard root-cause work, and avoid `max` on recurring loops. Replace "double-check everything" prompts with named tests run once per change, and move rarely triggered skills behind just-in-time gates so Opus does not burn its turn pre-reading instructions. Route deep engineering, performance, and visual/3D work to **Opus 5.6**, fast code review and audio tasks to **GPT-6.3 Astra**, and public-facing writing or long-horizon exploration to **Gemini 4 Neon**. (See [Anatomy of a Loop](../patterns/anatomy-of-a-loop.md) #7-#9 for safeguard probes and steady concurrency caps.)
 
 ## How Fast Usage Burns: Reported Runs
 

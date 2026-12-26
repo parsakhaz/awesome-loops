@@ -8,12 +8,12 @@ You are the scheduled `awesome-loops-hunter` loop, triggered on a Pane Session e
 
 ## Step 1: Load Persistent Memory & Recent State (Never Repeat Yourself)
 
-Use OS-neutral Pane paths so this prompt works identically on Windows and macOS: `$PANE_DIR` defaults to `~/.pane` (macOS/Linux) or `%USERPROFILE%\.pane` (Windows), and `$PANE_SESSION_DIR` points to the current Session folder (`$PANE_DIR/sessions/<session-id>`).
+Use OS-neutral Pane paths so this prompt works identically on Windows and macOS: `$PANE_DIR` (`$env:PANE_DIR` in PowerShell) defaults to `~/.pane` or `%USERPROFILE%\.pane`, and `$PANE_SESSION_DIR` (`$env:PANE_SESSION_DIR`) points to the current Session folder. Keep this loop's persistent state isolated under `$PANE_SESSION_DIR/awesome-loops-hunter/`.
 
 1. Ensure the working tree is synced to the latest `origin/main` (`git fetch origin main`).
 2. Read the persistent cross-run state and repo catalog:
-   - `$PANE_SESSION_DIR/ledger.json` (last run date, look-back window, previously surfaced items, any open PR number, and any unanswered approval card ID)
-   - The last 1-2 run summaries in `$PANE_SESSION_DIR/out/` (if any exist)
+   - `$PANE_SESSION_DIR/awesome-loops-hunter/ledger.json` (last run date, look-back window, previously surfaced items, any open PR number, and any unanswered approval card ID)
+   - The last 1-2 run summaries in `$PANE_SESSION_DIR/awesome-loops-hunter/out/` (if any exist)
    - `catalog.json` and `meta/discovery-ledger.tsv` in this repo
    - `meta/loop-hunter.md` (your authoritative OSINT search-expert hunting strategy)
 3. Check for any answers on earlier cards (`runpane inbox --json`, omitting `--pane-dir` unless overriding `$PANE_DIR`) and any already-open PRs (`gh pr list --state open --json number,title,headRefName,url`).
@@ -49,23 +49,23 @@ Keep a candidate ONLY if it clears **all four** criteria from `meta/loop-hunter.
 3. **Primary real-world receipts** (exact tweet/PR/repo/video/blog URL + observed metric or outcome).
 4. **Genuine novelty** by meaning against `catalog.json` and `ledger.json`.
 
-Before adding surviving candidates to the PR, run a **cross-vendor verification pass** using a different model family than the hunter (for example, open a fresh reviewer tab in the same Pane via `runpane panels create` running GPT-6.3 Astra or Gemini 4 Neon if Claude ran the hunt, or Claude Opus 5.6 / GPT-6.3 Astra if Gemini ran the hunt):
-- **Receipt audit:** Have the second model family verify every primary URL, metric, and novelty claim against the raw sources and `catalog.json` so same-model blind spots and inflated claims do not ship.
-- **Public copy polish:** Have it tighten all new descriptions, titles, and `README.md` bullets so public copy reads cleanly and directly with zero stiff AI filler and zero em dashes.
+Before drafting catalog entries for surviving candidates, run a **cross-vendor receipt audit** using a different model family than the hunter (for example, open a fresh reviewer tab in the same Pane via `runpane panels create` running GPT-6.3 Astra or Gemini 4 Neon if Claude ran the hunt, or Claude Opus 5.6 / GPT-6.3 Astra if Gemini ran the hunt):
+- Have the second model family verify every primary URL, metric, and novelty claim against the raw sources and `catalog.json` so same-model blind spots and inflated claims do not ship. Drop or fix any entry whose receipt fails verification.
+- If no independent reviewer is available, report a blocker before opening a PR.
 
 ---
 
 ## Step 4: Build, Validate, and Open/Update a Clean PR (Only If New Loops Qualify)
 
 - **If 0 candidates clear the bar:**
-  - Update `$PANE_SESSION_DIR/ledger.json` (new `lastRunAt`, window used, queries run) and write a brief run log in `$PANE_SESSION_DIR/out/<YYYY-MM-DD>.html`.
+  - Update `$PANE_SESSION_DIR/awesome-loops-hunter/ledger.json` (new `lastRunAt`, window used, queries run) and write a brief run log in `$PANE_SESSION_DIR/awesome-loops-hunter/out/<YYYY-MM-DD>.html`.
   - **Stay quiet**: open no empty PR, leave zero uncommitted changes in the worktree (so Pane can archive this run cleanly), and post **no** card.
 - **If ≥ 1 strong net-new loops qualify:**
-  1. Add them to `scripts/build_catalog.py`, run `python scripts/build_catalog.py` (`python3` on macOS/Linux) to regenerate `catalog.json`, `docs/catalog.json`, and `loops/*.md`, update `README.md` counts and the `Latest Additions` bullets (keep each `Directory Map` `Signature Loops` cell concise at 4-6 signature items, never piling every new entry into the table), and append the run's queries & yield to `meta/discovery-ledger.tsv`.
-  2. Complete the **cross-vendor receipt audit and copy polish** from Step 3 on the generated diff before committing. Drop or fix any entry whose receipt fails verification, and resolve copy edits cleanly.
+  1. Add them to `scripts/build_catalog.py`, run `python3 scripts/build_catalog.py` (`py -3 scripts/build_catalog.py` on Windows) to regenerate `catalog.json`, `docs/catalog.json`, and `loops/*.md`, update `README.md` counts and the `Latest Additions` bullets (keep each `Directory Map` `Signature Loops` cell concise at 4-6 signature items, never piling every new entry into the table), and append the run's queries & yield to `meta/discovery-ledger.tsv`.
+  2. Run a **public copy polish pass** on the generated diff (with the cross-vendor reviewer or a strong writer model such as Gemini 4 Neon) to tighten new titles, summaries, and `README.md` bullets so public copy reads directly with zero stiff AI filler and zero em dashes.
   3. Style & validation: **zero em dashes (U+2014)** in any public-facing copy (use colons, commas, periods, or parentheses instead; `build_catalog.py` enforces this), unique IDs, `catalog.json == docs/catalog.json`, zero broken relative Markdown links, zero leaked secrets, and ensure `AGENTS.md` is not staged.
   4. Commit and push to your run branch and open a clean PR on `parsakhaz/awesome-loops` (never merge to `main` without Parsa's explicit approval!).
-  5. Write a self-contained HTML run summary (no JS, no remote images) at `$PANE_SESSION_DIR/out/<YYYY-MM-DD>.html` linking the previous run's HTML report, explaining every new loop, its primary receipt, the cross-vendor audit result, and why it cleared the bar.
+  5. Write a self-contained HTML run summary (no JS, no remote images) at `$PANE_SESSION_DIR/awesome-loops-hunter/out/<YYYY-MM-DD>.html` linking the previous run's HTML report, explaining every new loop, its primary receipt, the cross-vendor audit result, and why it cleared the bar.
 
 ---
 
@@ -76,4 +76,4 @@ Parsa never opens a loop's terminal or Pane: he only sees Pane Approvals cards a
 - **One card per run, or none.** NEVER use `--ui info` (it disappears). Always use `--ui options` (waiting card) validated with `--check` first, including `--headline` (<=40 chars), `--subhead` (<=80 chars), `short` button words (<=12 chars), one recommended choice, and `--links` pointing to BOTH the local HTML summary (`path`) and the GitHub PR (`url`).
 - **Update unanswered cards instead of spamming:** If `ledger.json` already has an unanswered `openCardId` from a prior run, update it with `runpane notify --update <openCardId> --what-changed "<one line summary>" ...` rather than posting a second card.
 - **Failures & blockers get one clear card too:** If a key source is broken (e.g., X browser login expired, Readwise API returned 401, `gh` auth failed), post ONE waiting `--ui options` card naming what failed, what you tried, and the single concrete action Parsa can take.
-- Save the new `lastRunAt`, surfaced URLs/IDs, `openPrNumber`, and `openCardId` back to `$PANE_SESSION_DIR/ledger.json` before finishing.
+- Save the new `lastRunAt`, surfaced URLs/IDs, `openPrNumber`, and `openCardId` back to `$PANE_SESSION_DIR/awesome-loops-hunter/ledger.json` before finishing.
