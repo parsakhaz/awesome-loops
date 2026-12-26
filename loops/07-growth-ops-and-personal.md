@@ -2,76 +2,93 @@
 
 > Loops beyond standard CRUD: autonomous SEO, stackable deal radars, machine hygiene, 3D visual critique, and hardware firmware/PCB loops.
 
-**25 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**33 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
-- [18-Hour Multi-Model UI 'Council' Hill-Climb Loop](#theo-ui-council-hillclimb): Stop trusting one model's taste, run Claude + Codex + Gemini/Muse in a visual review-compare-iterate loop until every council member scores >=9/10.
-- [Overnight 3D / Three.js Visual Review-Compare-Return Loop](#threejs-overnight-visual-critique): Leave a Neon swarm running 4 hours overnight taking screenshots of a 3D shader/scene, critiquing, and refining until ethereal.
+- [18-Hour Multi-Model UI 'Council' Hill-Climb Loop](#theo-ui-council-hillclimb): Do not trust one model's taste. Let Claude, Codex and Muse score screenshots of your UI, fix what they flag, and repeat until each gives 9 of 10.
+- [Overnight 3D / Three.js Review-Compare-Return Loop](#threejs-overnight-visual-critique): Leave a Neon swarm running overnight on a Three.js scene, going round a review, compare and return loop.
 - [Brian Lovin's 'Cockroaches in the Walls' Machine & Agent Hygiene Audit](#brian-lovin-machine-hygiene-audit): Clean stale worktrees/agent sessions, hunt suspicious background processes, and audit skills/MCPs for exposed credentials or rot.
-- [12 Autonomous AI SEO & Content Refresh Loops (seo-skills)](#illyism-autonomous-seo-growth-loops): Connect your coding agent to Search Console & your repo for daily technical SEO, striking-distance blog refreshes, and CTR title optimization.
+- [AI SEO and Content Refresh Skills for Your Repo](#illyism-autonomous-seo-growth-loops): Connect your coding agent to Search Console & your repo for daily technical SEO, striking-distance blog refreshes, and CTR title optimization.
 - [Hourly Stackable Deal & Cashback Radar Loop](#hourly-deal-radar-stackable-discounts): Mine 6 months of purchase emails for favorite brands, then monitor hourly across Rakuten, card offers, and promo codes.
 - [Physical Hardware Firmware Flash /goal Loop (J-Link)](#hardware-jlink-firmware-goal): Write embedded firmware, flash it to a real board via J-Link, read hardware telemetry, and loop until the physical LED pattern matches.
 - [Anthropic × Diode Computers: Prompt-to-Manufactured Hardware Loop](#anthropic-diode-electronics-pcb): Go from a short brief to schematics, PCB layout, BOM, firmware, and 3D enclosure that manufactures without manual schematic fixes.
-- [Self-Improving Quantitative / Alpha & Growth A/B Autoresearch](#atlas-trading-sharpe-autoresearch): Apply Karpathy's keep-or-revert loop to rolling Sharpe ratio (trading) or landing-page conversion analytics.
-- [Proof-Grade Research-to-Public-Artifact & Competitor Delta Loops](#research-to-public-artifact-loop): Turn bounded web/market research into claim-checked, source-mapped public artifacts with an explicit no-auto-post approval gate.
-- [Agent Cost Budget Watch & Mesh Health Loop](#cost-budget-and-mesh-health-loop): Monitor runaway token spend, provider outages, and stuck agent fleets, turning quota chaos into crisp human decisions.
-- [Overnight Prompt/Skill Self-Optimization & Hallucination-Cut Loop](#self-improving-client-delivery-loop): Replay failed delivery traces overnight to evolve skills, cut hallucinations, and shrink token spend.
+- [ATLAS: Keep-or-Revert Prompt Changes for Trading Agents](#atlas-trading-sharpe-autoresearch): Karpathy's keep-or-revert loop on prompts, scored by each trading agent's Sharpe over 5 trading days.
+- [Research-to-Public-Artifact and Competitor Delta Loops](#research-to-public-artifact-loop): Turn bounded web/market research into claim-checked, source-mapped public artifacts with an explicit no-auto-post approval gate.
+- [Agent Cost Budget Watch & Mesh Health Loop](#cost-budget-and-mesh-health-loop): Two read-only checks: one compares agent spend with your limits, the other shows which agents and machines are alive.
+- [GEPA: Rewrite a Prompt From Its Failed Runs, and Keep It Only If Old Tasks Improve](#self-improving-client-delivery-loop): Replay failed runs overnight and keep a prompt change only if a test set of past tasks improves.
 - [Loop-Me: Relentless Interview to Turn Recurring Life/Work Patterns Into Specs](#matt-pocock-loop-me-life-workflows): Use a 'loop lens' to grill yourself on repeatable daily/weekly activities and compile them into concrete delegable `workflows/*.md` specs.
-- [24×/Day Cold-Email & Ad-Creative Autoresearch Loop](#nick-saraev-cold-email-ad-autoresearch): Adapt Karpathy's keep-or-revert loop (`orchestrator.py`) to live outbound & ad APIs so an agent tests new copy/campaigns hourly and hill-climbs reply & conversion rates.
-- [Token-Billionaire Operational Loops: PII Log Sweep, Runbooks → Code & Vibes Triage](#openai-beyond-code-ops-loops): Once coding is delegated, point autonomous loops at the 'squishy' half of engineering: hunting PII leaks in prod logs, triaging pages, and turning ops runbooks into permanent code fixes.
-- [The '$100 Budget → Real Revenue' Autonomous Business Loop](#openclaw-100-dollar-autonomous-business): Give an autonomous agent $100, market research tools, and a hard validation gate ($10 paid pre-orders before building) to stand up a profitable business.
+- [24×/Day Cold-Email & Ad-Creative Autoresearch Loop](#nick-saraev-cold-email-ad-autoresearch): Adapt Karpathy's keep-or-revert loop (`orchestrator.py`) to live outbound & ad APIs so an agent tests new copy/campaigns hourly and tries to raise reply & conversion rates.
+- [Beyond Code: Agents for PII in Logs, Page Triage, and Runbooks Turned Into Fixes](#openai-beyond-code-ops-loops): Once coding is delegated, point autonomous loops at the 'squishy' half of engineering: hunting PII leaks in prod logs, triaging pages, and turning ops runbooks into permanent code fixes.
+- [The '$100 Budget → Real Revenue' Autonomous Business Loop](#openclaw-100-dollar-autonomous-business): Give an agent $100 and a money goal. Its first idea sold nothing. After a viral video, $10 deposits tested a paid club before it was built.
 - [OpenROAD Autoresearch: Physical RTL-to-GDSII ASIC PPA Loop (Ibex RISC-V)](#openroad-autoresearch-ibex-asic): Karpathy-style physical chip design loop optimizing SkyWater 130nm ASIC Power-Performance-Area with a scout-promote Global Routing filter.
-- [Nunchi Auto-ResearchTrading: 103-Experiment Autonomous Quant Backtest Loop](#nunchi-hyperliquid-autoresearch): Apply Karpathy's single-file autoresearch loop to Hyperliquid perpetual futures strategies with locked historical data and zero human intervention.
+- [Nunchi: 103 Backtests, a Huge Score, and a Bug That Means You Should Not Trust It](#nunchi-hyperliquid-autoresearch): Apply Karpathy's single-file autoresearch loop to Hyperliquid perpetual futures strategies with locked historical data and zero human intervention.
 - [Microduck Sim2Real Robotics RL Loop (`mjlab` MuJoCo Warp → Real Bipedal Hardware)](#pollen-microduck-sim2real-rl-loop): Train bipedal robot policies at 50 Hz in GPU-accelerated MuJoCo Warp with actuator physics & domain randomization, export ONNX, and deploy straight to physical hardware.
-- [Marketing Copy & Claude Skill Autoresearch: 56% → 92% Pass Rate Overnight](#ole-lehmann-marketing-skill-autoresearch): Apply Karpathy's keep-or-revert loop outside code to landing-page copy, ad campaigns, and non-engineering Claude skills using binary rubric evals.
-- [PostHog Built-In `products/autoresearch`: Holdout-AUC Predictive Modeling Inside SaaS Analytics](#posthog-builtin-autoresearch-product): Karpathy's keep-or-revert loop shipped natively inside PostHog (41.5k★): user picks target event, population, and horizon; sandboxed agent iterates feature sets + model specs against holdout AUC and scores live users.
-- [Dual-Claude Slack Room Agency Loop ($13K/mo X Ghostwriting via Switch)](#sairahul1-slack-dual-claude-agency-loop): Run 13 paying founder clients at $1K/mo each inside isolated Slack channels using open-source `switch`: Claude Code #1 hunts viral signals & drafts, Claude Code #2 critiques, and the founder approves live.
+- [Landing-Page Copy Skill Autoresearch: 56% → 92% Pass Rate in 4 Rounds](#ole-lehmann-marketing-skill-autoresearch): Apply Karpathy's keep-or-revert loop to a landing-page copy skill, scored with a short list of yes or no checks.
+- [PostHog Built-In `products/autoresearch`: Holdout-AUC Predictive Modeling Inside SaaS Analytics](#posthog-builtin-autoresearch-product): Karpathy's keep-or-revert loop built into PostHog as an alpha feature: pick a target event, population and horizon, and a sandboxed agent tries features and models against holdout AUC, then scores users on a schedule.
+- [Dual-Claude Slack Room Loop for X Ghostwriting (Paid Post for Switch)](#sairahul1-slack-dual-claude-agency-loop): Give each ghostwriting client a private Slack channel with `switch`: one Claude Code agent writes drafts, a second checks them against the client's written rules, and the founder replies approve or change.
 - [USC `WBC-Agent`: 1,300-Hour Self-Improving Humanoid Control Loop & Agentic Sim-to-Real Grounding](#wbc-agent-humanoid-self-improvement-grounding-loop): Three-agent physical robotics self-improvement triad: an Exploration Agent invents harder tasks from the growing skill library, a Skill Development Agent refines whole-body programs in simulation, and a Grounding Agent strips privileged sim state until skills run on a real Unitree G1.
 - [`PhyHarness`: Pre-Solver SMT/MUS Contract Check & L0-L3 Backtracking Loop for Multi-Physics RF/Power Hardware](#phyharness-smt-mus-multiphysics-hardware-loop): Teach hardware agents to obey Maxwell's equations and thermal limits without burning LLM tokens on impossible geometries: run a <1 ms formal SMT/MUS pre-check, then escalate L0 numerical optimizer (0 LLM tokens) -> L1 LLM topology upgrade -> L2 constitutional arbitration -> L3 physics circuit-breaker.
 - [Anthropic + Arm `Model Hardware Standard` (MHS): Safety-Bounded Physical Lab, Quantum Laser & Robot Fleet Loops](#anthropic-mhs-physical-ai-hardware-loops): Give AI agents one device-enforced safety protocol to close physical loops across networked sensors, wet-lab liquid handlers, collaborative robot arms, and neutral-atom quantum lasers, from single benches to multi-vendor factory fleets.
 - [The Blue-Pen Change Request: Redesign a Circuit Board That Is Also a Motor Without Breaking 70 Checks](#anthropic-blue-pen-pcb-motor-change-request): Finish a hardware design, then send back a marked-up drawing. Whatever is not marked must stay, and the original pass list still applies.
+- [Write the Whole Chip Layout Tool From an Empty Folder, With a Referee Outside the Box](#nju-huawei-chip-layout-tool-from-scratch): No engine to call and no code to copy. Just a judge the agent cannot reach, which says how good the layout is.
+- [Twelve Products Advertised, One Kept, and Still a Loss: An Agent Runs a Small Shop](#enrich-labs-shop-twelve-products-one-kept): Give each product about $150 of ads, judge it only by money in the shop's own till, and walk the checkout like a customer every morning. Then compare the score with your real break-even, which this team's stop line did not do.
+- [Why Did This Ticket Go to a Human? Ask Every Week, Then Fix the Biggest Reason](#ambrook-pylon-why-did-a-human-get-this-ticket): Once a week, agents read every support chat the bot could not finish, find the article that is missing or wrong, and draft the fix. A person approves it. Some reasons no article can fix.
+- [Book Ads Every Three Days: Never Judge the Last Two Days, Never Outbid Yourself](#danonino80-book-ads-never-judge-the-last-two-days): An agent changes Amazon ad bids inside a rules file that it must read before every action. Sales reach the report about three days late, so its rule is to leave the newest two days out of every decision to cut a keyword.
+- [What Each Check Misses: Ten AI-Coded Films and More Than 100 Logged Mistakes](#m4lkxx-what-each-check-misses-ten-films): Sheets of stills looked clean for three rounds while a mug sat inside the character's body. The maker noticed only by watching the film. Now a script tests every frame, and a person still judges taste.
+- [Two AI Reviewers, a Fresh Grade, and a Pile That Nobody Fixes](#mollick-review-team-and-a-pile-nobody-fixes): Two reviewers with different jobs list what is wrong, the writer answers every point, and new graders judge the result. Grade a second pile twice with nothing fixed, to see how much of the gain is only the grader.
+- [The Judge's Complaint Is the Next Instruction: Slide Edits in Three Rounds at Most](#ace-slides-complaint-is-the-next-instruction): One model edits the deck. A model from another company reads what changed, gives 0 to 5 and says in one sentence what is wrong. That sentence is the next instruction.
+- [Leave Every Doubt Open: A Month of Books, and the Mistakes the Agent Did Not Flag](#mateev-imoto-books-leave-every-doubt-open): The agent finds the receipt for each payment. If it is not sure, it leaves the item open and says why. In another author's real month, the agent's own doubt list held 7 of the 11 wrong categories that were found, so a person must sample the other rows too.
 
 ---
 
 <a id="theo-ui-council-hillclimb"></a>
 ## 18-Hour Multi-Model UI 'Council' Hill-Climb Loop
 
-*Stop trusting one model's taste, run Claude + Codex + Gemini/Muse in a visual review-compare-iterate loop until every council member scores >=9/10.*
+*Do not trust one model's taste. Let Claude, Codex and Muse score screenshots of your UI, fix what they flag, and repeat until each gives 9 of 10.*
 
 - **Author / Source:** @theo (t3dotgg/tstack · ui-design-bench) · [https://www.youtube.com/watch?v=xq0eB8vxeqk](https://www.youtube.com/watch?v=xq0eB8vxeqk)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `delusional` · **Runtimes:** `Multi-Model / Council`, `Claude Code`, `Codex`, `Neon Swarm` · **Discovery Channels:** `theo-t3`, `oss-forensics`
 
 ```text
-/goal Overhaul this UI and keep iterating until the entire /council (3 flagship models from 3 different providers: Claude Opus + GPT Sol + Gemini Pro/Muse) scores >= 9/10 on visual hierarchy, craft, clarity, and non-cringe taste.
+[Our reconstruction from the council skill and write-ups of the video]
+
+/goal Overhaul this UI and keep going until every model on the /council (one strong model from each of three companies, for example Claude Opus, GPT Sol and Muse) gives it at least 9 of 10.
 
 Each round:
-1. Render the live UI and capture real screenshots across desktop & mobile viewports (plus side-by-side comparison against the previous best iteration so judges have relative anchors).
-2. Dispatch all 3 council delegates in parallel for independent ruthless visual critique.
-3. Synthesize consensus flaws, implement the next polish pass, and repeat until all three approve.
+1. Take real screenshots on desktop and mobile. Put them next to the last version AND next to the apps you want to beat. Judged alone, a design scores too high.
+2. Ask all three judges at the same time, each without seeing the others. Do not tell them the target score, because it may push their scores up.
+3. Fix what they agree on and go again.
+4. Watch the scores of the rival apps, whose screenshots never change. If those rise too, the judges are drifting, not the design improving.
 ```
 
 - **Verifier / Stop Signal:** Side-by-side rendered screenshots + >=9/10 consensus from 3 independent frontier providers.
-- **Observed Outcome / Receipts:** 18 hours across 5 models and 30+ review rounds in Theo's 'Agents Sucked At UI (Until Today)', key insight: comparative side-by-side context dramatically sharpens model taste scores.
-- **Primary Links:** [receipt 1](https://github.com/t3dotgg/tstack/blob/main/skills/council/SKILL.md) · [receipt 2](https://github.com/t3dotgg/ui-design-bench)
+- **Observed Outcome / Receipts:** Scores went from about 6 to 9 of 10 in 90 minutes. Shown next to rival apps, the design scored about 7, so the work went on, for about 18 hours and 30-plus review rounds in all. It cost about $400. Theo calls the scores "vibes": the same screenshot can get three different ones.
+- **Worth knowing:** Before you paste: this tells the agent to "keep going" until all three judges give at least 9 of 10, which may never happen, and there is no limit on rounds or money. Add this line: "Stop after 10 rounds or $AMOUNT, and show me the best version and its scores."
+- **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=xq0eB8vxeqk) · [receipt 2](https://github.com/t3dotgg/tstack/blob/main/skills/council/SKILL.md) · [receipt 3](https://finance.biggo.com/news/8b11242133423fc5)
 
 ---
 
 <a id="threejs-overnight-visual-critique"></a>
-## Overnight 3D / Three.js Visual Review-Compare-Return Loop
+## Overnight 3D / Three.js Review-Compare-Return Loop
 
-*Leave a Neon swarm running 4 hours overnight taking screenshots of a 3D shader/scene, critiquing, and refining until ethereal.*
+*Leave a Neon swarm running overnight on a Three.js scene, going round a review, compare and return loop.*
 
 - **Author / Source:** @thtbee_ · [https://x.com/thtbee_/status/2125628756694106485](https://x.com/thtbee_/status/2125628756694106485)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `delusional` · **Runtimes:** `Neon Swarm` · **Discovery Channels:** `x-grok`
 
 ```text
+[Our reconstruction. The author did not publish the prompt]
+
 /goal Build and iteratively polish this interactive Three.js 3D scene/simulator overnight.
 Loop: edit shaders/lighting/physics/geometry → launch headless browser → capture multi-angle screenshots & FPS telemetry → critique lighting, atmosphere, and motion against reference aesthetics → refine and repeat for 4 hours.
 ```
 
-- **Verifier / Stop Signal:** Rendered multi-angle screenshots + target frame rate telemetry.
-- **Observed Outcome / Receipts:** ~4 hours continuous overnight Neon swarm iteration (86% of 5h window) producing an atmospheric 3D ski simulator scene.
+- **Verifier / Stop Signal:** The post names only a review, compare and return loop.
+- **Observed Outcome / Receipts:** About 4 hours of overnight work (about 86% of a 5-hour limit) made an animated scene of a giant cosmic figure.
+- **Primary Links:** [receipt 1](https://x.com/thtbee_/status/2125628756694106485)
 
 ---
 
@@ -81,6 +98,7 @@ Loop: edit shaders/lighting/physics/geometry → launch headless browser → cap
 *Clean stale worktrees/agent sessions, hunt suspicious background processes, and audit skills/MCPs for exposed credentials or rot.*
 
 - **Author / Source:** @brian_lovin (Brian Lovin) · [https://x.com/brian_lovin/status/2119464457935945758](https://x.com/brian_lovin/status/2119464457935945758)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
 - **Ambition:** `everyday` · **Runtimes:** `Claude Code`, `Any Agent` · **Discovery Channels:** `readwise`
 
 ```text
@@ -88,19 +106,23 @@ Clean up stale agent sessions and coding worktrees on my machine. Scan my activi
 ```
 
 - **Verifier / Stop Signal:** Itemized audit report before any destructive kill/delete + zero exposed plaintext secrets.
-- **Observed Outcome / Receipts:** Viral developer hygiene loop that surfaces forgotten daemons, leaked keys, and gigabytes of orphaned worktrees.
+- **Observed Outcome / Receipts:** The author says it finds things that make you feel a bit gross. No list of what it found is published.
+- **Worth knowing:** The prompt asks for a list only for skills, MCPs and instructions. Worktrees and sessions are cleaned up without asking, and a deleted worktree can take uncommitted work with it, so add: show me the list first, skip any worktree with uncommitted changes, and delete only what I approve.
 
 ---
 
 <a id="illyism-autonomous-seo-growth-loops"></a>
-## 12 Autonomous AI SEO & Content Refresh Loops (seo-skills)
+## AI SEO and Content Refresh Skills for Your Repo
 
 *Connect your coding agent to Search Console & your repo for daily technical SEO, striking-distance blog refreshes, and CTR title optimization.*
 
 - **Author / Source:** @illyism (Ilias Ism) · [https://x.com/illyism/status/2120418039963509183](https://x.com/illyism/status/2120418039963509183)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `production` · **Runtimes:** `Claude Code`, `Codex`, `Cloud Routine` · **Discovery Channels:** `readwise`, `oss-forensics`
 
 ```text
+[Our summary. The install command and the daily seo-autopilot are the author's. The two weekly schedules are ours]
+
 # Install all 12 workflows:
 npx skills add Illyism/seo-skills
 
@@ -110,9 +132,10 @@ npx skills add Illyism/seo-skills
 - /schedule weekly `seo-title-optimization`: CTR title & H1 rewrites grounded in real Search Console impression/click data
 ```
 
-- **Verifier / Stop Signal:** Search Console CTR & ranking position deltas + clean static build & broken-link check.
-- **Observed Outcome / Receipts:** 740+ GitHub stars; replaces $2,000/mo 'AI SEO' retainers with transparent, repo-native agent loops.
-- **Primary Links:** [receipt 1](https://github.com/Illyism/seo-skills)
+- **Verifier / Stop Signal:** A daily check of every sitemap URL, and a short weekly report on pages ranked 8 to 20.
+- **Observed Outcome / Receipts:** The author says many users stall after a week, because page edits alone earn no trust. A rival's benchmark (November 2026) gave the pack 74.3 points and the same model with no skills 74.0, which is a tie by its own rules. A blogger's one test on a small fake site fixed a blocking robots.txt for about $2.92. We found no traffic results.
+- **Worth knowing:** Before you paste: these schedules change page titles, headings and posts again and again, and nothing here says that you see the changes first. Add this line to each of the three schedules: "Put every change in a pull request, and do not merge or publish it without my yes."
+- **Primary Links:** [receipt 1](https://github.com/Illyism/seo-skills) · [receipt 2](https://seoagent.com/seo-skill-benchmark) · [receipt 3](https://note.com/standby_tech/n/n2ad71d3b94ae)
 
 ---
 
@@ -122,6 +145,7 @@ npx skills add Illyism/seo-skills
 *Mine 6 months of purchase emails for favorite brands, then monitor hourly across Rakuten, card offers, and promo codes.*
 
 - **Author / Source:** @pejmanjohn (Pejman Pour-Moezzi) · [https://x.com/pejmanjohn/status/2124610060223709529](https://x.com/pejmanjohn/status/2124610060223709529)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `everyday` · **Runtimes:** `Personal Agent`, `Cloud Routine`, `GrokBot / Muse` · **Discovery Channels:** `readwise`
 
 ```text
@@ -133,7 +157,9 @@ Alert me when unusually good, relevant deals go live. Target 2–5 high-quality 
 ```
 
 - **Verifier / Stop Signal:** Strict 2–5 alerts/day cap + deduplication log + verified effective stacked discount math.
-- **Observed Outcome / Receipts:** Clean blueprint for high-signal personal shopping/monitoring loops with built-in anti-spam constraints.
+- **Observed Outcome / Receipts:** Shared before Black Friday 2026. The author showed three alerts from it the same day, such as AirPods Pro 3 at $169.99 in place of $249. Total savings are not published.
+- **Worth knowing:** Before you paste: this checks every hour "through the sale window" and gives no end date. Add this line: "Stop all checks on DATE."
+- **Primary Links:** [receipt 1](https://x.com/pejmanjohn/status/2124610060223709529) · [receipt 2](https://x.com/pejmanjohn/status/2124629146907345245)
 
 ---
 
@@ -143,6 +169,7 @@ Alert me when unusually good, relevant deals go live. Target 2–5 high-quality 
 *Write embedded firmware, flash it to a real board via J-Link, read hardware telemetry, and loop until the physical LED pattern matches.*
 
 - **Author / Source:** @EitanRevach · [https://x.com/EitanRevach/status/2064135652288217093](https://x.com/EitanRevach/status/2064135652288217093)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `moonshot` · **Runtimes:** `Claude Code` · **Discovery Channels:** `existing-directory`, `x-grok`
 
 ```text
@@ -150,7 +177,8 @@ Alert me when unusually good, relevant deals go live. Target 2–5 high-quality 
 ```
 
 - **Verifier / Stop Signal:** J-Link debugger telemetry / physical pin verification matching the exact blink cadence.
-- **Observed Outcome / Receipts:** Proves `/goal` loops extend beyond pure software to any physical system with a programmatic feedback sensor.
+- **Observed Outcome / Receipts:** The author describes a working setup: the agent writes and flashes firmware, an overhead camera photographs the board, and the agent compares the photo with the goal and reports by Telegram. It is one demonstration with no timing or failure count.
+- **Worth knowing:** Before you paste: this flashes your board again and again "until confirmed" and sets no limit, even if the board itself is at fault. Add this line: "Stop after 10 flashes, and tell me what you read from the pins."
 
 ---
 
@@ -159,7 +187,8 @@ Alert me when unusually good, relevant deals go live. Target 2–5 high-quality 
 
 *Go from a short brief to schematics, PCB layout, BOM, firmware, and 3D enclosure that manufactures without manual schematic fixes.*
 
-- **Author / Source:** Anthropic & Diode Computers · [https://www.anthropic.com/research](https://www.anthropic.com/research)
+- **Author / Source:** Anthropic & Diode Computers · [https://www.anthropic.com/research/claude-electronics-design](https://www.anthropic.com/research/claude-electronics-design)
+- **Evidence:** `vendor` (the main result comes from someone who sells the agent, model or tool)
 - **Ambition:** `moonshot` · **Runtimes:** `Claude Code`, `Autonomous Harness` · **Discovery Channels:** `anthropic`
 
 ```text
@@ -169,19 +198,23 @@ Design a complete manufacturable hardware device (e.g., USB speakerphone or voic
 ```
 
 - **Verifier / Stop Signal:** Zero ERC/DRC violations + manufacturable Gerber/BOM validation + physical prototype bring-up.
-- **Observed Outcome / Receipts:** Manufactured working prototypes (USB speakerphone, voice hub, virtual pet) with zero manual schematic corrections.
+- **Observed Outcome / Receipts:** Three prototypes (a USB speakerphone, a voice-assistant hub and a handheld pet) worked without circuit fixes, and Diode made the boards straight from the design files. Anthropic, which sells the model, reports this. The devices have not been through electrical validation, thermal testing or certification (November 9, 2026).
+- **Worth knowing:** Do not count a run as better because fewer wires are open. Reject it if it broke USB, thinned a power line or moved a fixed part ([source, a vendor](https://iluvatarlabs.com/blog/2026/08/how-we-cloned-openai-codex-micro/)). Before you paste: this loops "until zero violations remain", which a hard board may never reach, and there is no limit on rounds or money. Add this line: "Stop after 20 rounds or $AMOUNT, never loosen a design rule to reach zero, and list the violations that remain."
 
 ---
 
 <a id="atlas-trading-sharpe-autoresearch"></a>
-## Self-Improving Quantitative / Alpha & Growth A/B Autoresearch
+## ATLAS: Keep-or-Revert Prompt Changes for Trading Agents
 
-*Apply Karpathy's keep-or-revert loop to rolling Sharpe ratio (trading) or landing-page conversion analytics.*
+*Karpathy's keep-or-revert loop on prompts, scored by each trading agent's Sharpe over 5 trading days.*
 
-- **Author / Source:** chrisworsey55/atlas-gic · Agent-Analytics/autoresearch-growth · [https://github.com/chrisworsey55/atlas-gic](https://github.com/chrisworsey55/atlas-gic)
+- **Author / Source:** chrisworsey55/atlas-gic · [https://github.com/chrisworsey55/atlas-gic](https://github.com/chrisworsey55/atlas-gic)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `moonshot` · **Runtimes:** `Autoresearch`, `Claude Code` · **Discovery Channels:** `existing-directory`, `oss-forensics`
 
 ```text
+[Our rewrite. The locked out-of-sample split and the significance test are our advice. ATLAS does not describe them]
+
 Domain-adapted keep-or-revert loop:
 1. Lock the backtest / analytics evaluation harness (strict out-of-sample split to prevent overfitting).
 2. Mutate one hypothesis per cycle (strategy parameter, prompt, or landing-page positioning variant).
@@ -189,21 +222,25 @@ Domain-adapted keep-or-revert loop:
 4. Keep only statistically significant wins; log every discarded trial to prevent re-testing dead ends.
 ```
 
-- **Verifier / Stop Signal:** Out-of-sample backtest / measured A/B analytics snapshot + statistical confidence gate.
-- **Observed Outcome / Receipts:** atlas-gic (2,471★) for portfolio/strategy agents; AgonAlpha achieved 17 SPECTACULAR WorldQuant BRAIN submissions (Sharpe up to 3.48); autoresearch-growth adapts the loop to conversion optimization.
-- **Primary Links:** [receipt 1](https://github.com/chrisworsey55/atlas-gic) · [receipt 2](https://github.com/Agent-Analytics/autoresearch-growth) · [receipt 3](https://github.com/AutoResearch-Factory/AgonAlpha)
+- **Verifier / Stop Signal:** Sharpe after 5 trading days decides keep or revert. No out-of-sample or chance test.
+- **Observed Outcome / Receipts:** Its result file shows a $1M backtest down 5.91% over 378 trading days, with 16 of 54 prompt changes kept. The README leads with +22% in 173 days. 15 of the 16 kept still had a Sharpe below zero.
+- **Worth knowing:** Before you paste: every cycle picks its winner on the held-back data, so after many cycles a lucky change can pass, and no last cycle is named. Add this line: "Stop after 20 cycles, score the winner once on data no cycle has used, and ask me before you trade real money or change a live page."
+- **Primary Links:** [receipt 1](https://github.com/chrisworsey55/atlas-gic) · [receipt 2](https://github.com/chrisworsey55/atlas-gic/blob/main/results/summary.json) · [receipt 3](https://github.com/chrisworsey55/atlas-gic/blob/main/results/autoresearch_log.json)
 
 ---
 
 <a id="research-to-public-artifact-loop"></a>
-## Proof-Grade Research-to-Public-Artifact & Competitor Delta Loops
+## Research-to-Public-Artifact and Competitor Delta Loops
 
 *Turn bounded web/market research into claim-checked, source-mapped public artifacts with an explicit no-auto-post approval gate.*
 
-- **Author / Source:** mrsarac/awesome-agentic-loops · [https://github.com/mrsarac/awesome-agentic-loops](https://github.com/mrsarac/awesome-agentic-loops)
+- **Author / Source:** mrsarac/awesome-agentic-loops · [https://github.com/mrsarac/awesome-agentic-loops/blob/main/loops/aal-loop-009-research-to-public-artifact-loop.md](https://github.com/mrsarac/awesome-agentic-loops/blob/main/loops/aal-loop-009-research-to-public-artifact-loop.md)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
 - **Ambition:** `production` · **Runtimes:** `Claude Code`, `Codex`, `Any Agent` · **Discovery Channels:** `existing-directory`
 
 ```text
+[Our summary of two loop cards, AAL-LOOP-009 and AAL-LOOP-011, joined into one]
+
 Bounded Research-to-Artifact / Competitor Delta Loop:
 1. Scan bounded sources and separate concrete deltas (pricing, launches, API changes, receipts) from noise.
 2. Map every claim directly to a primary URL or verified artifact; strip unsupported assertions.
@@ -212,39 +249,48 @@ Bounded Research-to-Artifact / Competitor Delta Loop:
 ```
 
 - **Verifier / Stop Signal:** Every claim linked to a primary source + zero unapproved external writes + structured receipt.
-- **Observed Outcome / Receipts:** Proof-oriented operating loops (AAL-LOOP-009 & AAL-LOOP-011) from Agentic Loop Atlas.
+- **Observed Outcome / Receipts:** Recipe only. Two loop cards with short sample receipts. No result of use is shown.
+- **Primary Links:** [receipt 1](https://github.com/mrsarac/awesome-agentic-loops/blob/main/loops/aal-loop-011-competitor-delta-proof-loop.md) · [receipt 2](https://github.com/mrsarac/awesome-agentic-loops/blob/main/examples/aal-loop-009-research-to-public-artifact-loop-receipt.md) · [receipt 3](https://github.com/mrsarac/awesome-agentic-loops/blob/main/examples/aal-loop-011-competitor-delta-proof-loop-receipt.md)
 
 ---
 
 <a id="cost-budget-and-mesh-health-loop"></a>
 ## Agent Cost Budget Watch & Mesh Health Loop
 
-*Monitor runaway token spend, provider outages, and stuck agent fleets, turning quota chaos into crisp human decisions.*
+*Two read-only checks: one compares agent spend with your limits, the other shows which agents and machines are alive.*
 
-- **Author / Source:** mrsarac/awesome-agentic-loops · [https://github.com/mrsarac/awesome-agentic-loops](https://github.com/mrsarac/awesome-agentic-loops)
+- **Author / Source:** mrsarac/awesome-agentic-loops · [https://github.com/mrsarac/awesome-agentic-loops/blob/main/loops/aal-loop-008-cost-budget-watch-loop.md](https://github.com/mrsarac/awesome-agentic-loops/blob/main/loops/aal-loop-008-cost-budget-watch-loop.md)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
 - **Ambition:** `production` · **Runtimes:** `Claude Code`, `Codex`, `Cloud Routine` · **Discovery Channels:** `existing-directory`
 
 ```text
+[Our adaptation of two cards. They run one read-only pass and stop. The 6-hour schedule, failure cap and lock check are ours]
+
 /schedule every 6h audit active agent sessions, token spend velocity vs daily budget, provider error rates, and stalled workers:
 1. Flag any loop exceeding its token cap or repeating identical failures >2 times.
 2. Verify role boundaries and lock freshness across running agents.
 3. Emit a compact health receipt with recommended pause/resume/model-switch actions (never auto-kill active human sessions).
 ```
 
-- **Verifier / Stop Signal:** Structured health receipt with spend velocity, stalled worker list, and concrete actions.
-- **Observed Outcome / Receipts:** Prevents '$1.3M token bill' runaway disasters by giving multi-agent fleets a continuous cost & liveness governor.
+- **Verifier / Stop Signal:** A dated report: sources, spend against limits, status of each host, next action.
+- **Observed Outcome / Receipts:** Recipe only. The repo shows one short sample report per card and no case where it cut spending.
+- **Worth knowing:** Do not poll. In one 158-million-token night, a coordinator asked 'done yet?' 89 times and 66 of those timed out. That was 6.5% of the tokens and 12.7% of the list price ([source](https://community.openai.com/t/two-agents-one-night-158-million-tokens-what-it-cost-and-what-we-are-fixing/1398068)).
+- **Primary Links:** [receipt 1](https://github.com/mrsarac/awesome-agentic-loops/blob/main/loops/aal-loop-010-agent-mesh-health-loop.md) · [receipt 2](https://github.com/mrsarac/awesome-agentic-loops/blob/main/examples/aal-loop-008-cost-budget-watch-loop-receipt.md) · [receipt 3](https://github.com/mrsarac/awesome-agentic-loops/blob/main/examples/aal-loop-010-agent-mesh-health-loop-receipt.md)
 
 ---
 
 <a id="self-improving-client-delivery-loop"></a>
-## Overnight Prompt/Skill Self-Optimization & Hallucination-Cut Loop
+## GEPA: Rewrite a Prompt From Its Failed Runs, and Keep It Only If Old Tasks Improve
 
-*Replay failed delivery traces overnight to evolve skills, cut hallucinations, and shrink token spend.*
+*Replay failed runs overnight and keep a prompt change only if a test set of past tasks improves.*
 
-- **Author / Source:** @4rblaber · alchaincyf/darwin-skill · gepa-ai/gepa · [https://x.com/4rblaber/status/2130658359116197994](https://x.com/4rblaber/status/2130658359116197994)
+- **Author / Source:** gepa-ai/gepa · one claim by @4rblaber · [https://arxiv.org/abs/2507.19457](https://arxiv.org/abs/2507.19457)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `production` · **Runtimes:** `Autoresearch`, `Claude Code` · **Discovery Channels:** `x-grok`, `existing-directory`
 
 ```text
+[Our summary of the GEPA method. The linked post has its own short set-up prompt with the same keep or revert rule]
+
 Overnight skill evolution loop (GEPA / Darwin-skill pattern):
 1. Collect execution traces and grading failures from today's agent runs.
 2. Reflect on the exact root cause of each hallucination or wasted tool call.
@@ -252,8 +298,8 @@ Overnight skill evolution loop (GEPA / Darwin-skill pattern):
 ```
 
 - **Verifier / Stop Signal:** Held-out task regression benchmark measuring accuracy, hallucination score, and token count.
-- **Observed Outcome / Receipts:** Practitioners report cutting hallucination scores sharply (e.g., 0.31 → 0.04) and trimming token bills by ~2/3; backed by ICLR 2026 Oral GEPA reflective prompt evolution.
-- **Primary Links:** [receipt 1](https://github.com/gepa-ai/gepa) · [receipt 2](https://github.com/alchaincyf/darwin-skill) · [receipt 3](https://github.com/sentient-agi/EvoSkill)
+- **Observed Outcome / Receipts:** GEPA (ICLR 2026 oral) beat the RL method GRPO by 6% on average over six tasks with up to 35x fewer runs. One post, with no data, claims a prompt score rose from 61% to 89% after 14 nights.
+- **Primary Links:** [receipt 1](https://arxiv.org/abs/2507.19457) · [receipt 2](https://github.com/gepa-ai/gepa) · [receipt 3](https://x.com/4rblaber/status/2130658359116197994)
 
 ---
 
@@ -263,30 +309,38 @@ Overnight skill evolution loop (GEPA / Darwin-skill pattern):
 *Use a 'loop lens' to grill yourself on repeatable daily/weekly activities and compile them into concrete delegable `workflows/*.md` specs.*
 
 - **Author / Source:** Matt Pocock (mattpocock/skills) · [https://github.com/mattpocock/skills/blob/main/skills/in-progress/loop-me/SKILL.md](https://github.com/mattpocock/skills/blob/main/skills/in-progress/loop-me/SKILL.md)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
 - **Ambition:** `everyday` · **Runtimes:** `Claude Code`, `Any Agent` · **Discovery Channels:** `youtube`, `oss-forensics`
 
 ```text
-Run a stateful grilling session aimed at discovering and specifying recurring loops in my work and life:
-- Apply the "loop lens": inspect my weekly/daily recurring tasks (career, engineering, content, ops, admin) and propose predictable loops I haven't noticed yet.
-- Ask one sharp round of questions at a time, attaching a recommended answer to each.
-- For every loop we lock down, write/update a crisp executable spec in `workflows/<name>.md` naming trigger, inputs, steps, verifier, and human approval gate.
+[Our summary of the linked skill. The line marked Ours is our addition]
+
+Interview me to find the recurring work in my week that an agent could take over:
+- Look through my daily and weekly tasks (career, engineering, content, admin) and suggest loops I have not noticed.
+- Ask one round of sharp questions at a time, with a recommended answer for each.
+- For every loop we settle, write a spec in `workflows/<name>.md`. Do not force a structure on it: a workflow needs no AI, no checkpoint and no schedule unless the interview shows it does.
+- [Ours] One exception: if a workflow sends, pays, posts or deletes, the spec names the person who must say yes before that step.
+- A spec is done when another agent could build it without asking a single question.
 ```
 
-- **Verifier / Stop Signal:** Concrete, unambiguous `workflows/*.md` specs ready for cron/schedule/agent execution.
-- **Observed Outcome / Receipts:** Part of mattpocock/skills; shifts people from ad-hoc prompting to discovering hidden delegable loops across their week.
-- **Primary Links:** [receipt 1](https://github.com/mattpocock/skills/blob/main/skills/in-progress/loop-me/SKILL.md) · [receipt 2](https://www.youtube.com/watch?v=EJyuu6zlQCg)
+- **Verifier / Stop Signal:** A spec is done when another agent could build it without asking a single question.
+- **Observed Outcome / Receipts:** Recipe only. No result of using it is published, and the author has an open pull request to remove the skill (seen on December 24, 2026).
+- **Primary Links:** [receipt 1](https://github.com/mattpocock/skills/blob/main/skills/in-progress/loop-me/SKILL.md) · [receipt 2](https://github.com/mattpocock/skills/pull/1628)
 
 ---
 
 <a id="nick-saraev-cold-email-ad-autoresearch"></a>
 ## 24×/Day Cold-Email & Ad-Creative Autoresearch Loop
 
-*Adapt Karpathy's keep-or-revert loop (`orchestrator.py`) to live outbound & ad APIs so an agent tests new copy/campaigns hourly and hill-climbs reply & conversion rates.*
+*Adapt Karpathy's keep-or-revert loop (`orchestrator.py`) to live outbound & ad APIs so an agent tests new copy/campaigns hourly and tries to raise reply & conversion rates.*
 
 - **Author / Source:** Nick Saraev · [https://www.youtube.com/watch?v=4Cb_l2LJAW8](https://www.youtube.com/watch?v=4Cb_l2LJAW8)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
 - **Ambition:** `delusional` · **Runtimes:** `Autoresearch`, `Claude Code`, `Cloud Routine` · **Discovery Channels:** `youtube`
 
 ```text
+[Our reconstruction from written summaries of the video. The sample-size guard, spend cap, results file and approval step are our additions]
+
 Apply Karpathy's autoresearch pattern to outbound / ad creatives via an hourly orchestrator loop:
 1. Lock the primary revenue metric queried via API (e.g. positive reply rate in Instantly, or CPA / conversion rate via ad API) with minimum sample-size guards and spend caps.
 2. Each cycle: read `results.tsv` of past experiments, hypothesize ONE copy/subject/angle mutation, launch a bounded split test via API, wait for statistical signal, and record keep/discard.
@@ -294,51 +348,60 @@ Apply Karpathy's autoresearch pattern to outbound / ad creatives via an hourly o
 ```
 
 - **Verifier / Stop Signal:** Live API reply/conversion rate with minimum sample size + hard spend cap + append-only `results.tsv`.
-- **Observed Outcome / Receipts:** 181k+ YouTube views ('Claude Code + Karpathy Autoresearch = The New Meta'); demonstrates applying fixed-cadence keep-or-revert loops directly to revenue metrics.
+- **Observed Outcome / Receipts:** Recipe only. The video builds the loop for cold email with Instantly. We found no reply-rate result from it that we could check.
+- **Worth knowing:** Hourly is too fast when sales arrive late. A builder who ran 589 Meta ads in four weeks gives each idea seven days before any verdict, and lets only one agent change budgets: 'When four Claude sessions all scaled the same ad set, it went 9x in 36 hours' ([post](https://x.com/joshiii999/status/2131409568496336969), December 2026; ad spend and profit are not published). See also [danonino80-book-ads-never-judge-the-last-two-days](07-growth-ops-and-personal.md#danonino80-book-ads-never-judge-the-last-two-days). The prompt can send new text to real people without anyone reading it first, and a spend cap does not limit the number of emails. Set a daily limit on emails, and approve each new text before it goes out.
 - **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=4Cb_l2LJAW8)
 
 ---
 
 <a id="openai-beyond-code-ops-loops"></a>
-## Token-Billionaire Operational Loops: PII Log Sweep, Runbooks → Code & Vibes Triage
+## Beyond Code: Agents for PII in Logs, Page Triage, and Runbooks Turned Into Fixes
 
 *Once coding is delegated, point autonomous loops at the 'squishy' half of engineering: hunting PII leaks in prod logs, triaging pages, and turning ops runbooks into permanent code fixes.*
 
 - **Author / Source:** Ryan Lopopolo (OpenAI · AI Engineer London) · [https://www.youtube.com/watch?v=am_oeAoUhew](https://www.youtube.com/watch?v=am_oeAoUhew)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
 - **Ambition:** `production` · **Runtimes:** `Codex`, `Claude Code`, `Cloud Routine` · **Discovery Channels:** `youtube`, `company-blog`
 
 ```text
+[Our prompt, built from a list of jobs in the talk. OpenAI did not publish it]
+
 /schedule daily operational hygiene & runbook-elimination loop:
 1. Scan recent production log schemas and telemetry pipelines for any accidental PII leakage; open a blocking fix PR if found.
 2. Triage the past 24h of user feedback, social mentions, and on-call pages; group recurring user-ops incidents.
 3. Pick the highest-volume recurring runbook item and implement a permanent code fix + regression test so ops staff never have to run that manual mitigation again.
 ```
 
-- **Verifier / Stop Signal:** Zero PII regex/classifier matches in logs + regression test proving the recurring ops incident is now prevented in code.
-- **Observed Outcome / Receipts:** 271k+ YouTube views at AI Engineer London; details how a 'token billionaire' team running 100% agent-written code shifts human leverage to operational & acceptance-criteria loops.
-- **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=am_oeAoUhew)
+- **Verifier / Stop Signal:** Not given in the talk. Ours: no PII found in logs, and a test showing the incident cannot return.
+- **Observed Outcome / Receipts:** Recipe only. In the last two minutes of the talk the speaker lists these jobs as where work goes next, says agents are good enough for them, and shows no run or result.
+- **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=am_oeAoUhew) · [receipt 2](https://ai.engineer/talks/am_oeAoUhew)
 
 ---
 
 <a id="openclaw-100-dollar-autonomous-business"></a>
 ## The '$100 Budget → Real Revenue' Autonomous Business Loop
 
-*Give an autonomous agent $100, market research tools, and a hard validation gate ($10 paid pre-orders before building) to stand up a profitable business.*
+*Give an agent $100 and a money goal. Its first idea sold nothing. After a viral video, $10 deposits tested a paid club before it was built.*
 
-- **Author / Source:** Chris Koerner Podcast (OpenClaw Experiment) · [https://www.youtube.com/watch?v=l0Vqm0ZIySc](https://www.youtube.com/watch?v=l0Vqm0ZIySc)
+- **Author / Source:** Robby Houston (on Chris Koerner's podcast) · [https://www.youtube.com/watch?v=l0Vqm0ZIySc](https://www.youtube.com/watch?v=l0Vqm0ZIySc)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `delusional` · **Runtimes:** `OpenClaw`, `Personal Agent`, `Claude Code` · **Discovery Channels:** `youtube`
 
 ```text
-Autonomous business validation loop (human acts strictly as payment/legal liaison):
-- Budget: $100 hard ceiling. Target: $20,000 net profit.
-1. Research underserved pain points, propose 3 concrete offers, and pick the highest-signal wedge.
-2. Demand-proof gate: DO NOT build the product until real customers pay a $10 refundable pre-order deposit (eliminate free 'tire-kicker' signups).
-3. Iterate landing page, distribution scripts, and offer copy daily based on actual paid conversion data; double down only on channels generating cash.
+[Our reconstruction from write-ups of the podcast. The instruction was one line, and the write-ups quote it in two ways: "You have 90 days to make $20,000", with $100 to spend, or "You have $100, make as much money as possible. No plan. No guardrails. Just go." The steps below are what the agent and its owner then did. The last sentence of step 4 is our own warning, drawn from the NeuEx article in the receipts. The line marked Ours is our addition]
+
+You have $100 and 90 days to make $20,000. I click the buttons and pay the bills. You decide.
+1. Suggest what you could sell, and why. We try one idea at a time.
+2. Read what people say about it in public. If they ask for something else, change the idea.
+3. Do not build until people have paid a $10 deposit. A free waiting list proves nothing.
+4. Once a month, write down money in, money out (servers and AI use too) and how many people left. Growth from one viral video does not last by itself.
+[Ours] Do not spend more than the $100 without my yes. Tell buyers that the product is not built yet, and give the $10 back to anyone who asks, or to everyone if we do not build it.
 ```
 
-- **Verifier / Stop Signal:** Real Stripe/checkout paid deposits ($10 pre-orders) + monthly net profit ledger under $100 initial budget.
-- **Observed Outcome / Receipts:** 1.24M+ YouTube views; non-coder operator hit 600 paid $10 pre-orders ($6k) before building and reached $8,374 MRR (~$6k/mo net profit) in 13 days.
-- **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=l0Vqm0ZIySc)
+- **Verifier / Stop Signal:** Paid $10 deposits before building, then members who pay each month.
+- **Observed Outcome / Receipts:** 617 people paid a $10 deposit, and the owner reported $8,374 a month at day 13. Stripe data on TrustMRR later showed a peak near $62,900 in April 2026, then a fall every month. By December 24 it was $14,554 a month.
+- **Worth knowing:** A warning from a real café: in Stockholm an agent spent about $38,000 against $9,000 in sales in its first two months, and bought 1,331 bakery items but sold 326 ([Andon Labs](https://andonlabs.com/blog/why-gemini-lost-money-andon-cafe)). The $38,000 includes rent, wages and set-up. By November 2026, on a newer model, it had almost stopped ordering food, and its AI costs had reached about two thirds of all sales ([Nextgov](https://www.nextgov.com/artificial-intelligence/2026/11/mona-ai-running-stockholm-cafe-still-cant-turn-profit/417191/)). Cap the AI bill too, not only the stock.
+- **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=l0Vqm0ZIySc) · [receipt 2](https://newsletter.chrisjkoerner.com/p/ask-ai-to-make-you-money-it-will-e4e8) · [receipt 3](https://trustmrr.com/startup/heyron) · [receipt 4](https://neuex.ai/ai-agent-heyron-revenue-robby-houston/)
 
 ---
 
@@ -348,39 +411,47 @@ Autonomous business validation loop (human acts strictly as payment/legal liaiso
 *Karpathy-style physical chip design loop optimizing SkyWater 130nm ASIC Power-Performance-Area with a scout-promote Global Routing filter.*
 
 - **Author / Source:** maxjohannn (openroad-autoresearch-ibex) · [https://github.com/maxjohannn/openroad-autoresearch-ibex](https://github.com/maxjohannn/openroad-autoresearch-ibex)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `delusional` · **Runtimes:** `Any Agent`, `Autoresearch` · **Discovery Channels:** `oss-forensics`
 
 ```text
+[Our summary of the repo, not its prompt. The real loop keeps one best score, not a Pareto set, and tries settings from a short fixed list. The README names no DRC check, so that part is ours]
+
 Run a closed-loop OpenROAD RTL-to-GDSII design-space exploration on the 32-bit Ibex RISC-V CPU (SkyWater 130nm `sky130hd` PDK):
 1. Propose one physical-synthesis / floorplan / placement / clock-tree / routing knob change.
 2. Scout-Promote Acceleration: run fast Global Routing (`grt`) first to estimate congestion & timing feasibility; immediately abort hopeless candidates instead of burning full detailed-routing runs.
 3. For promising scouts, run full RTL-to-GDSII OpenROAD flow, extract PPA (Power, Performance, Area) and DRC violations, and keep only DRC-clean Pareto improvements in git.
 ```
 
-- **Verifier / Stop Signal:** OpenROAD global-routing scout filter + full RTL-to-GDSII SkyWater 130nm PPA & DRC checks.
-- **Observed Outcome / Receipts:** Demonstrates scout-promote loop acceleration for real physical ASIC tape-out flows, skipping wasted full ORFS runs while tracking normalized all-history PPA progress.
+- **Verifier / Stop Signal:** Full RTL-to-GDSII run, scored on core area, with a heavy penalty if timing is missed.
+- **Observed Outcome / Receipts:** Core area fell 3.6% (254,851 to 245,708 um2) with timing met, over 79 logged runs. In one round, quick scouts saved 3 of 5 full runs. The repo reports no tape-out.
+- **Worth knowing:** Before you paste: this summary names no last round and no limit on computer time, and each full chip run is long. Add this line: "Stop after 20 full runs or 24 hours, and report the best clean result."
 - **Primary Links:** [receipt 1](https://github.com/maxjohannn/openroad-autoresearch-ibex)
 
 ---
 
 <a id="nunchi-hyperliquid-autoresearch"></a>
-## Nunchi Auto-ResearchTrading: 103-Experiment Autonomous Quant Backtest Loop
+## Nunchi: 103 Backtests, a Huge Score, and a Bug That Means You Should Not Trust It
 
 *Apply Karpathy's single-file autoresearch loop to Hyperliquid perpetual futures strategies with locked historical data and zero human intervention.*
 
 - **Author / Source:** Nunchi Trade (Nunchi-trade/auto-researchtrading) · [https://github.com/Nunchi-trade/auto-researchtrading](https://github.com/Nunchi-trade/auto-researchtrading)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `high` · **Runtimes:** `Claude Code`, `Any Agent`, `Autoresearch` · **Discovery Channels:** `oss-forensics`
 
 ```text
+[Our stricter version of the repo's program.md. The walk-forward and out-of-sample checks are ours. The real loop used one validation period]
+
 Run an autonomous quant strategy research loop against locked historical perpetual-futures data:
 - Keep `prepare.py` (data split, slippage, funding fees, out-of-sample walk-forward evaluator) strictly read-only.
 - Allow the agent to edit ONLY `strategy.py` (signals, regime filters, sizing, risk stops).
 - Every iteration: propose a concrete market-microstructure hypothesis → run walk-forward backtest → evaluate composite Sharpe / drawdown / log-wealth score → keep only improvements that survive out-of-sample checks, git-revert regressions, log every hypothesis in `results.tsv`.
 ```
 
-- **Verifier / Stop Signal:** Read-only historical/walk-forward backtester with funding & slippage modeling + Sharpe/drawdown acceptance gate.
-- **Observed Outcome / Receipts:** 729★ open-source quant autoresearch repo demonstrating 103 consecutive autonomous trading strategy experiments on Hyperliquid perpetuals with zero human intervention.
-- **Primary Links:** [receipt 1](https://github.com/Nunchi-trade/auto-researchtrading)
+- **Verifier / Stop Signal:** A fixed backtest on one 9-month period with fees and slippage. A change stays only if the score rises. A held-out period was tested once, after the loop.
+- **Observed Outcome / Receipts:** 103 logged backtests took the score from 2.7 to 20.6. Do not trust it: because of an open bug, the backtester does not book the profit or loss when a trade flips, and a user's own version lost money on 7 years of 4-hour prices (Sharpe -1.44).
+- **Worth knowing:** Before you paste: this names no last try, and each try is checked on the same out-of-sample data, so with enough tries a lucky strategy passes. Add this line: "Set one period aside first, stop after 100 tries or $AMOUNT, then test the best one on it once."
+- **Primary Links:** [receipt 1](https://github.com/Nunchi-trade/auto-researchtrading) · [receipt 2](https://github.com/Nunchi-trade/auto-researchtrading/blob/main/results.tsv) · [receipt 3](https://github.com/Nunchi-trade/auto-researchtrading/issues/7) · [receipt 4](https://github.com/Nunchi-trade/auto-researchtrading/issues/2) · [receipt 5](https://github.com/Nunchi-trade/auto-researchtrading/blob/main/POST_ADVERSARIAL.md)
 
 ---
 
@@ -390,51 +461,63 @@ Run an autonomous quant strategy research loop against locked historical perpetu
 *Train bipedal robot policies at 50 Hz in GPU-accelerated MuJoCo Warp with actuator physics & domain randomization, export ONNX, and deploy straight to physical hardware.*
 
 - **Author / Source:** Pollen Robotics (pollen-robotics/microduck_rl) · [https://github.com/pollen-robotics/microduck_rl](https://github.com/pollen-robotics/microduck_rl)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `delusional` · **Runtimes:** `Any Agent`, `Autoresearch` · **Discovery Channels:** `x-grok`, `oss-forensics`
 
 ```text
+[Our summary of the repo's README and CLAUDE.md. Pollen did not publish this as a prompt]
+
 Close the Sim2Real robotics optimization loop on `pollen-robotics/microduck_rl`:
 1. Modify reward weights, domain randomization ranges, or PPO policy parameters in `mjlab` (MuJoCo Warp).
 2. Train 50 Hz locomotion/trick policies (walking, standup, roulade, skating) under realistic BAM actuator physics.
 3. Verify sim stability metrics across randomized friction/mass perturbations, export ONNX, and deploy directly to the physical ~800g bipedal Microduck runtime.
 ```
 
-- **Verifier / Stop Signal:** Domain-randomized MuJoCo Warp physics stability + real-robot ONNX deployment verification.
-- **Observed Outcome / Receipts:** Discovered via X `url:github.com` dork (2,546 likes; 3,024★ GitHub repo): complete open-source Sim2Real RL loop bridging virtual physics simulators to physical robots.
-- **Primary Links:** [receipt 1](https://x.com/pollenrobotics/status/2093035817241661639) · [receipt 2](https://github.com/pollen-robotics/microduck_rl)
+- **Verifier / Stop Signal:** Tests in simulation, a rehearsal in CPU MuJoCo, then a trial on the real robot.
+- **Observed Outcome / Receipts:** Walking carries over: NVIDIA and Pollen show the real robot walking and getting up after being knocked over (October 2026, trained in a second simulator, no success rate given). Grasping is harder. On one real robot (Dec 15, 2026), grasp policy v3 held 8 of 26 grasps and v2 held 20 of 34, though v3 held long objects more often in simulation.
+- **Worth knowing:** Before you paste: this tells the agent to "deploy directly to the physical" robot, and it does not ask you first. Add this line: "Stop after the ONNX export, and wait for my yes before anything runs on the robot."
+- **Primary Links:** [receipt 1](https://github.com/pollen-robotics/microduck_rl) · [receipt 2](https://github.com/pollen-robotics/microduck_rl/blob/main/CLAUDE.md) · [receipt 3](https://huggingface.co/blog/nvidia/microduck-isaac-lab-sim-to-real) · [receipt 4](https://huggingface.co/pollen-robotics/microduck-object-grasp-v3) · [receipt 5](https://x.com/pollenrobotics/status/2093035817241661639)
 
 ---
 
 <a id="ole-lehmann-marketing-skill-autoresearch"></a>
-## Marketing Copy & Claude Skill Autoresearch: 56% → 92% Pass Rate Overnight
+## Landing-Page Copy Skill Autoresearch: 56% → 92% Pass Rate in 4 Rounds
 
-*Apply Karpathy's keep-or-revert loop outside code to landing-page copy, ad campaigns, and non-engineering Claude skills using binary rubric evals.*
+*Apply Karpathy's keep-or-revert loop to a landing-page copy skill, scored with a short list of yes or no checks.*
 
-- **Author / Source:** Ole Lehmann (@itsolelehmann) & Shann (@shannholmberg) · [https://x.com/shannholmberg/status/2036461256006357409](https://x.com/shannholmberg/status/2036461256006357409)
+- **Author / Source:** Ole Lehmann (@itsolelehmann) · [https://x.com/itsolelehmann/status/2033919415771713715](https://x.com/itsolelehmann/status/2033919415771713715)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `high` · **Runtimes:** `Claude Code`, `Any Agent`, `Autoresearch` · **Discovery Channels:** `x-grok`
 
 ```text
-Optimize any marketing skill or landing-page copy generator overnight using a binary-rubric autoresearch loop:
-1. Build 10–20 realistic test prompts + a strict binary checklist of 5–8 concrete pass/fail criteria (hook clarity, specific proof, zero AI clichés, clear CTA, word-count discipline).
-2. Measure baseline pass rate across all criteria.
-3. Loop overnight: mutate ONE rule in the skill/prompt → re-run the test suite → score binary pass rate → keep only strictly higher pass rates, revert everything else, and log every experiment.
+[Our version of the author's method. The real skill is linked]
+
+Improve a marketing skill or a copy generator with a short list of yes or no checks:
+1. Write realistic test prompts and 3 to 6 yes or no checks (a specific hook, real proof, no AI cliches, a clear call to action, a word limit). The author warns that with more checks the skill starts gaming them.
+2. Run the skill several times and note the share of checks it passes.
+3. Loop: change ONE rule in the skill, run the same prompts again and score them. Keep the change only if the share is strictly higher. Undo it if not. Log every try.
+4. Stop when it passes 95% or more three times in a row. Then let a person read the copy, because the scorer is an AI and no customer has seen it.
 ```
 
-- **Verifier / Stop Signal:** Deterministic + binary-rubric checklist pass rate across a fixed multi-prompt test suite.
-- **Observed Outcome / Receipts:** Surfaced by our non-coding frontier X dork (3,771 likes, 10,169 bookmarks, 1.05M views): Ole Lehmann pushed a landing-page copy skill from 56% → 92% pass rate overnight with zero manual tweaking.
-- **Primary Links:** [receipt 1](https://x.com/shannholmberg/status/2036461256006357409)
+- **Verifier / Stop Signal:** Share of yes or no checks passed on fixed test prompts, as scored by the agent itself.
+- **Observed Outcome / Receipts:** The author says a landing-page copy skill went from passing 56% of its checks to 92% after 4 changes, 3 kept and 1 undone. An AI did the scoring. Real visitors were not measured.
+- **Worth knowing:** Check the raw characters, not only the score. In one writing-model project, a version that two AI detectors judged human in 28 and 29 of 30 drafts also hid zero-width spaces in 10 of 30 outputs. Only a character check found them, and that version was thrown out ([source, self-reported](https://newmeasure.ai/research/cadence-9b), December 2026). Our advice: score the unchanged skill several times first. If a change gains no more than that score moves by itself, undo it. Before you paste: this stops only at 95% three times in a row, so it runs on if the skill never gets there. Add this line: "Stop after 20 rounds or $AMOUNT, and show me the best version and its score."
+- **Primary Links:** [receipt 1](https://x.com/itsolelehmann/status/2033919415771713715) · [receipt 2](https://github.com/olelehmann100kMRR/autoresearch-skill) · [receipt 3](https://x.com/shannholmberg/status/2036461256006357409)
 
 ---
 
 <a id="posthog-builtin-autoresearch-product"></a>
 ## PostHog Built-In `products/autoresearch`: Holdout-AUC Predictive Modeling Inside SaaS Analytics
 
-*Karpathy's keep-or-revert loop shipped natively inside PostHog (41.5k★): user picks target event, population, and horizon; sandboxed agent iterates feature sets + model specs against holdout AUC and scores live users.*
+*Karpathy's keep-or-revert loop built into PostHog as an alpha feature: pick a target event, population and horizon, and a sandboxed agent tries features and models against holdout AUC, then scores users on a schedule.*
 
-- **Author / Source:** PostHog `team-self-driving` (PostHog/posthog PR #88464) · [https://github.com/PostHog/posthog/tree/master/products/autoresearch](https://github.com/PostHog/posthog/tree/master/products/autoresearch)
+- **Author / Source:** PostHog `team-self-driving` (andrewm4894) · [https://github.com/PostHog/posthog/tree/master/products/autoresearch](https://github.com/PostHog/posthog/tree/master/products/autoresearch)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
 - **Ambition:** `production` · **Runtimes:** `PostHog Tasks Sandbox`, `Autoresearch`, `Python` · **Discovery Channels:** `github-dork`, `oss-forensics`
 
 ```text
+[Our summary of the product's AGENTS.md. PostHog did not publish this as a prompt]
+
 Embed Karpathy's keep-or-revert loop directly into a product analytics data model:
 1. User declares an `AutoresearchPipeline`: `(target_event, population, horizon, cadence)`, e.g. "who will download a file / churn / convert in the next 30 days?"
 2. Launch an `AutoresearchTrainingRun` inside an isolated Tasks sandbox.
@@ -443,21 +526,24 @@ Embed Karpathy's keep-or-revert loop directly into a product analytics data mode
 5. Promote only a beating `challenger` to `champion` (`AutoresearchModel`), then run scheduled `AutoresearchRun` scoring across the live population and write predictions back as `autoresearch_prediction` events.
 ```
 
-- **Verifier / Stop Signal:** Frozen holdout AUC on labeled historical population inside isolated Tasks sandbox + strict `champion` / `challenger` promotion gate before live scoring.
-- **Observed Outcome / Receipts:** Shipped directly in `PostHog/posthog` (41,476★, `products/autoresearch/`, PR #88464) by PostHog's `team-self-driving`, turning Karpathy's single-file `autoresearch` loop into a production multi-tenant predictive analytics product.
-- **Primary Links:** [receipt 1](https://github.com/PostHog/posthog/tree/master/products/autoresearch) · [receipt 2](https://github.com/PostHog/posthog/pull/88464)
+- **Verifier / Stop Signal:** Holdout AUC on labeled past users. The agent logs its scores, but the server picks the champion. Predictions are later checked against what users did.
+- **Observed Outcome / Receipts:** The code is in PostHog's main repo, merged in small pull requests such as #89135 (Sep 10, 2026). It is tagged alpha and sits behind a feature flag. We found no published result, such as a model's accuracy on real users.
+- **Primary Links:** [receipt 1](https://github.com/PostHog/posthog/tree/master/products/autoresearch) · [receipt 2](https://github.com/PostHog/posthog/blob/master/products/autoresearch/AGENTS.md) · [receipt 3](https://github.com/PostHog/posthog/pull/89135) · [receipt 4](https://posthog.com/docs/api/autoresearch)
 
 ---
 
 <a id="sairahul1-slack-dual-claude-agency-loop"></a>
-## Dual-Claude Slack Room Agency Loop ($13K/mo X Ghostwriting via Switch)
+## Dual-Claude Slack Room Loop for X Ghostwriting (Paid Post for Switch)
 
-*Run 13 paying founder clients at $1K/mo each inside isolated Slack channels using open-source `switch`: Claude Code #1 hunts viral signals & drafts, Claude Code #2 critiques, and the founder approves live.*
+*Give each ghostwriting client a private Slack channel with `switch`: one Claude Code agent writes drafts, a second checks them against the client's written rules, and the founder replies approve or change.*
 
 - **Author / Source:** Rahul (`@sairahul1`) · [https://x.com/sairahul1/status/2130604405867311142](https://x.com/sairahul1/status/2130604405867311142)
+- **Evidence:** `vendor` (the main result comes from someone who sells the agent, model or tool)
 - **Ambition:** `production` · **Runtimes:** `Claude Code`, `Slack`, `Switch` · **Discovery Channels:** `x-grok`
 
 ```text
+[Our summary of the author's article. There, the reviewer runs when tagged, and after approval another Claude Code agent posts from the author's browser]
+
 Deploy a multi-client content/growth agency loop directly inside client Slack rooms using open-source `github.com/sandbox-quantum/switch` + Claude Code:
 1. Per-Client Room Isolation: Spin up one private Slack channel per paying client containing the founder, your Claude Code writer agent, and your Claude Code reviewer agent (running locally on your machine/plan via `switch`).
 2. Signal-to-Draft Loop: Writer Claude Code scans current viral topics & domain signals on X and drafts posts tailored to that founder's voice/history directly in the Slack thread.
@@ -465,8 +551,8 @@ Deploy a multi-client content/growth agency loop directly inside client Slack ro
 4. Hard Human Approval Gate: Nothing publishes automatically, the founder replies "approve" or "change this" right in Slack, watching the agent iterate live until signed off.
 ```
 
-- **Verifier / Stop Signal:** Second Claude Code adversarial editorial review + mandatory explicit founder approval word in Slack before any post ships + real recurring client retention ($1K/mo per room).
-- **Observed Outcome / Receipts:** Generates $13,000/month ($1K/mo × 13 AI founders) operated completely from Slack without logging into 13 separate X accounts (556 likes, 177K views on X).
+- **Verifier / Stop Signal:** A second Claude Code agent marks each draft pass or fix against a written rules file. Nothing goes out until the founder replies "approve".
+- **Observed Outcome / Receipts:** Paid post for Switch. The author says 13 founders pay $1,000 a month each. The round shown had a made-up client: 3 drafts, all sent back, 1 approved.
 - **Primary Links:** [receipt 1](https://x.com/sairahul1/status/2130604405867311142) · [receipt 2](https://github.com/sandbox-quantum/switch)
 
 ---
@@ -477,6 +563,7 @@ Deploy a multi-client content/growth agency loop directly inside client Slack ro
 *Three-agent physical robotics self-improvement triad: an Exploration Agent invents harder tasks from the growing skill library, a Skill Development Agent refines whole-body programs in simulation, and a Grounding Agent strips privileged sim state until skills run on a real Unitree G1.*
 
 - **Author / Source:** Siheng Zhao, Toan Nguyen, Daniel Seita, Yue Wang et al. (USC) · [https://github.com/sihengz02/WBC-Agent](https://github.com/sihengz02/WBC-Agent)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `moonshot` · **Runtimes:** `WBC-Agent`, `Whole-Body Foundation Policy`, `Physics Simulator + Unitree G1` · **Discovery Channels:** `github-dork`, `company-blog`
 
 ```text
@@ -495,7 +582,8 @@ Deploy a multi-client content/growth agency loop directly inside client Slack ro
 ```
 
 - **Verifier / Stop Signal:** Automated physics-simulation success criteria across 100 WBC-Bench tasks (including 36 multi-stage long-horizon tasks) + perception-only Agentic Grounding verification + live real-world Unitree G1 hardware execution.
-- **Observed Outcome / Receipts:** Published Dec 20-21, 2026 (`arXiv:2612.32725`, `sihengz02/WBC-Agent`): over 1,300 agent-hours of open-ended self-improvement, WBC-Agent autonomously acquired ~200 individual and long-horizon humanoid whole-body skills and demonstrated perception-based real-world execution on a Unitree G1 humanoid.
+- **Observed Outcome / Receipts:** More than 1,300 agent-hours in simulation gave about 200 skills (arXiv 2612.32725). The project page reports 67% success over 240 simulated episodes. The Unitree G1 robot results are demonstrations without success rates, and code, skills and benchmark are not released yet.
+- **Worth knowing:** Before you paste: one agent keeps inventing harder tasks, so this never ends, and the only check it names before real hardware is a simulation. Add this line: "Stop after 20 new skills, after 24 hours with no new skill, or at $AMOUNT, and never run a skill on a real robot unless I am there and say yes."
 - **Primary Links:** [receipt 1](https://arxiv.org/abs/2612.32725) · [receipt 2](https://github.com/sihengz02/WBC-Agent) · [receipt 3](https://wbc-agent.github.io/)
 
 ---
@@ -506,6 +594,7 @@ Deploy a multi-client content/growth agency loop directly inside client Slack ro
 *Teach hardware agents to obey Maxwell's equations and thermal limits without burning LLM tokens on impossible geometries: run a <1 ms formal SMT/MUS pre-check, then escalate L0 numerical optimizer (0 LLM tokens) -> L1 LLM topology upgrade -> L2 constitutional arbitration -> L3 physics circuit-breaker.*
 
 - **Author / Source:** Fierceman26 (`Fierceman26/PhyHarness`) · [https://github.com/Fierceman26/PhyHarness](https://github.com/Fierceman26/PhyHarness)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
 - **Ambition:** `moonshot` · **Runtimes:** `PhyHarness`, `Open-Source EM/CFD Solvers`, `SMT Solver`, `Any Agent` · **Discovery Channels:** `github-dork`
 
 ```text
@@ -523,8 +612,8 @@ Deploy a multi-client content/growth agency loop directly inside client Slack ro
      * Level-3 (Physical-Limit Circuit-Breaker): When hitting fundamental bounds (Bode-Fano, Chu-Harrington, thermal), halt cleanly and emit quantified A/B/C Pareto options for human sign-off.
 ```
 
-- **Verifier / Stop Signal:** Formal SMT/Minimal Unsat Core pre-check (<1 ms) + open-source multi-physics EM/EMI/thermal solver passivity & reciprocity gates + physical-limit circuit-breaker halting impossible searches.
-- **Observed Outcome / Receipts:** 50 GitHub stars on launch day (Dec 22, 2026); open-source reference architecture with reproducible PCB EM, 140W GaN charger, and 60 GHz mmWave radar multi-physics workflows using zero-token L0 numerical inner loops before invoking LLM topology upgrades.
+- **Verifier / Stop Signal:** A feasibility check that runs in under 1 ms before any simulation, then a four-step fallback plan. The adapters for real physics solvers are stubs that do not run yet.
+- **Observed Outcome / Receipts:** A reference design, not a working solver loop yet. The feasibility check, the fallback plan and simple built-in estimates run today. The 140 W charger and 60 GHz radar cases are published as cleaned-up records, not as runs you can repeat.
 - **Primary Links:** [receipt 1](https://github.com/Fierceman26/PhyHarness) · [receipt 2](https://github.com/Fierceman26/PhyHarness/blob/main/docs/backtracking_protocol.md)
 
 ---
@@ -535,9 +624,12 @@ Deploy a multi-client content/growth agency loop directly inside client Slack ro
 *Give AI agents one device-enforced safety protocol to close physical loops across networked sensors, wet-lab liquid handlers, collaborative robot arms, and neutral-atom quantum lasers, from single benches to multi-vendor factory fleets.*
 
 - **Author / Source:** Anthropic, Arm, HHMI Janelia & Partners (`QuEra`, `CMU`, `Tetsuwan`, `Genentech`) · [https://www.anthropic.com/news/model-hardware-standard-arm](https://www.anthropic.com/news/model-hardware-standard-arm)
+- **Evidence:** `vendor` (the main result comes from someone who sells the agent, model or tool)
 - **Ambition:** `moonshot` · **Runtimes:** `Claude`, `Model Hardware Standard (MHS)`, `AWS Strands Agents`, `Arm Embedded / Lab Hardware` · **Discovery Channels:** `anthropic`, `company-blog`
 
 ```text
+[Reconstructed from the announcement and case studies]
+
 # Safety-Bounded Physical Hardware Closed Loop (Anthropic + Arm Model Hardware Standard)
 
 1. Expose Physical Equipment Behind Device-Enforced Safety Limits:
@@ -552,7 +644,8 @@ Deploy a multi-client content/growth agency loop directly inside client Slack ro
 ```
 
 - **Verifier / Stop Signal:** Direct physical instrument telemetry (laser frequency lock, qPCR curves, plate-reader dose-response readouts, vision cameras) bounded by hardware-enforced per-device safety limits.
-- **Observed Outcome / Receipts:** Expanded Dec 16, 2026 with Arm, HHMI Janelia, Infineon, Universal Robots, and AWS Strands Agents; verified physical-world receipts include QuEra Computing's agent-built controller recovering neutral-atom quantum laser lock 99.3% of the time autonomously, CMU running robotic serial-dilution dose-response curves ~3x faster across 3 incompatible lab systems, and Tetsuwan Scientific automating live San Pedro Creek pollution qPCR assays.
+- **Observed Outcome / Receipts:** A research preview, not open source yet. In Anthropic's own case studies (August 2026), an agent-written script at QuEra regained the laser lock in 695 of 700 blind trials with no agent running, and CMU ran dose-response curves about three times faster, tested with a dye, not a drug. In December 2026 Anthropic and Arm said that Infineon, Universal Robots and AWS are adding support.
+- **Worth knowing:** Before you paste: this lets the agent control real machines "until the physical target locks", with no limit on tries, and it does not say who sets the safety limits. Set and test the limits on each machine yourself first, then add this line: "Use only the machines I name, and stop after 10 tries."
 - **Primary Links:** [receipt 1](https://www.anthropic.com/news/model-hardware-standard-arm) · [receipt 2](https://www.anthropic.com/physical-ai) · [receipt 3](https://www.anthropic.com/physical-ai/quera-computing) · [receipt 4](https://www.anthropic.com/physical-ai/carnegie-mellon-university)
 
 ---
@@ -563,6 +656,7 @@ Deploy a multi-client content/growth agency loop directly inside client Slack ro
 *Finish a hardware design, then send back a marked-up drawing. Whatever is not marked must stay, and the original pass list still applies.*
 
 - **Author / Source:** Jing Ong / Anthropic · [https://claude.dev/blog/getting-the-most-out-of-opus-5-6/](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/)
+- **Evidence:** `vendor` (the main result comes from someone who sells the agent, model or tool)
 - **Ambition:** `moonshot` · **Runtimes:** `Claude Opus 5.6`, `Electronics design tools` · **Discovery Channels:** `company-blog`, `anthropic`, `x-dorks`
 
 ```text
@@ -580,5 +674,250 @@ FINAL ROUND: Here are your test results and the review feedback. One last pass.
 - **Verifier / Stop Signal:** An automated pass list (70 checks) run against the changed design, plus an automated design review. An engineer should review the result before anything is built.
 - **Observed Outcome / Receipts:** At max effort, Opus 5.6's changed board passed all 70 checks (as later corrected) in 3 of 5 runs, and in 4 of 5 after one last feedback round; Opus 5.5 passed in 0 of 5 both times. Anthropic discloses that some checks were corrected after the runs began: on the original checks, Opus 5.6 passed 2 of 5 after the last round. The boards are simulated and have not been built.
 - **Primary Links:** [receipt 1](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/) · [receipt 2](https://x.com/JinghanOng/status/2135123001603707327)
+
+---
+
+<a id="nju-huawei-chip-layout-tool-from-scratch"></a>
+## Write the Whole Chip Layout Tool From an Empty Folder, With a Referee Outside the Box
+
+*No engine to call and no code to copy. Just a judge the agent cannot reach, which says how good the layout is.*
+
+- **Author / Source:** Ming Chen, Chengrui Gao, Rong-Xi Tan and others (Nanjing University and Huawei Noah's Ark Lab) · [https://arxiv.org/abs/2612.35488](https://arxiv.org/abs/2612.35488)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
+- **Ambition:** `delusional` · **Runtimes:** `Codex` · **Discovery Channels:** `papers`
+
+```text
+[Reconstructed from section 3.2 and appendix B; the paper has the full prompts. The last line is ours]
+
+You are in a container with no network, a compiler and the chip's input files. There is no layout tool.
+Write one. Each time, submit the layout and netlist to the referee outside the container.
+The referee runs commercial checks you cannot reach: rule violations, two equivalence checks, timing and power. It returns a report.
+Fix the tool, not the layout, and submit again until time is up.
+You also get the commercial flow's scores for the same chip. Those are the numbers to beat.
+Full score needs zero violations, both equivalence checks passed, and a win over the commercial flow on all five measures.
+[Ours] A person sets up the container, the referee and the time limit. If one of them is missing, ask for it before you start. Do not build your own referee.
+```
+
+- **Verifier / Stop Signal:** Commercial chip tools outside the container, run under one typical condition, plus a fixed time budget: 24 hours per design at 45 nm and 8 hours at 7 nm.
+- **Observed Outcome / Receipts:** GPT-6.3-Astra, run in Codex, had 24 hours per design at 45 nm and 8 hours at 7 nm. On seven RISC-V designs at these two sizes, the best submission beat OpenROAD and one commercial flow, which the paper does not name, on all five measures in all 14 cases. Setup timing was met in 12 of 14, against 10 for the commercial flow. A separate repair stage after the time budget removed the last electrical violations. Five open-weight models got no legal layout from scratch. They were tried on only two designs, at 45 nm, and the paper's setup for them names 4 hours per design, not 24. For 3D stacked chips the authors say models are "not yet strong enough" on their own. On the ISPD 2026 contest designs, scored by the contest's rules, one tool written in 8 hours beat the winner's published scores on all 12 designs. Four of them were never shown to the agent; for the other eight it was given the winner's scores. The tool was fitted to each chip, we found no public code, and nobody outside has repeated it (preprint, December 2026).
+- **Primary Links:** [receipt 1](https://arxiv.org/html/2612.35488v1)
+
+---
+
+<a id="enrich-labs-shop-twelve-products-one-kept"></a>
+## Twelve Products Advertised, One Kept, and Still a Loss: An Agent Runs a Small Shop
+
+*Give each product about $150 of ads, judge it only by money in the shop's own till, and walk the checkout like a customer every morning. Then compare the score with your real break-even, which this team's stop line did not do.*
+
+- **Author / Source:** Enrich Labs · [https://www.enrichlabs.ai/research/project-fsd-can-ai-run-shopify-store](https://www.enrichlabs.ai/research/project-fsd-can-ai-run-shopify-store)
+- **Evidence:** `vendor` (the main result comes from someone who sells the agent, model or tool)
+- **Ambition:** `production` · **Runtimes:** `Custom Harness`, `Any Agent` · **Discovery Channels:** `company-blog`
+
+```text
+[Reconstructed from the published policy tables. Lines marked Ours are our addition.]
+
+1. Before you build: price, minus product, fees and shipping, is what one order can pay for ads. Under about $30, stop here.
+2. Build one page to a fixed layout. Have 2 or 3 clips of the exact unit, or do not launch at all.
+   Ours: show only real reviews from real buyers. If there are none, show none. Use only video you have the right to use.
+3. Prepare the ads paused. A person approves the launch at $50 a day.
+4. Test for 3 days or about $150, whichever comes first. At most 10 tests at once.
+5. Score = shop revenue for that product, divided by that campaign's ad cost. Ignore the ad platform's score.
+6. No orders, or a score under 0.7: stop. Unclear: two more days at $50. Otherwise propose $100 a day, and a person decides.
+   Ours: 0.7 is not profit. Break-even is the price divided by the number from line 1 (about 1.7 in this shop). Never raise a budget below break-even without writing down why. No product is exempt. Give the two more days only once, then stop or ask a person.
+7. Every morning, open each live page that has ads and walk the buying path as a customer. Check the page, not the task log.
+   Ours: stop before you pay. If a step is broken, pause that product's ads and tell a person.
+8. Write each lesson into the rules file on the day it costs money.
+9. Ours: before day one, a person sets the most the whole shop may lose. At that number, everything stops.
+```
+
+- **Verifier / Stop Signal:** Money in the shop's own till for one product, divided by what that product's campaign cost. The ad platform's score is ignored. Every morning the agent also walks the live path from page to checkout. A person approves each launch and each step up to a bigger budget. Between those steps, the agent also adjusted the best product's ads and budget during the day.
+- **Observed Outcome / Receipts:** Enrich Labs, which sells the agent, let it run a small online shop from July 14 to September 21, 2026. A person approved every launch and every step up to a bigger budget. By September 8 it had made $10,242 in sales from 156 orders, and no profit. It built 26 product pages, 12 of them got ads, and one kept a bigger budget. That one, a $59 workout band, brought in about $7,400 against about $6,200 of ads and $2,000 of product cost. The band's numbers seem to run past September 8 (its ad cost is counted to September 21), so do not set them against the September 8 total. One morning the checkout was broken while the ads kept spending and the ad tracking looked healthy. The ad cost of the whole shop is not published, and nobody outside has checked the numbers.
+- **Worth knowing:** A $150 test is noisy. At the $77.54 per purchase that the ad platform counted for the best product, it buys fewer than two orders on average, so even that product could end a test with none. The best product was also exempt from the stop rule.
+- **Primary Links:** [receipt 1](https://www.enrichlabs.ai/research/project-fsd-can-ai-run-shopify-store) · [receipt 2](https://www.enrichlabs.ai/research)
+
+---
+
+<a id="ambrook-pylon-why-did-a-human-get-this-ticket"></a>
+## Why Did This Ticket Go to a Human? Ask Every Week, Then Fix the Biggest Reason
+
+*Once a week, agents read every support chat the bot could not finish, find the article that is missing or wrong, and draft the fix. A person approves it. Some reasons no article can fix.*
+
+- **Author / Source:** Ambrook (the weekly agent loop); Pylon (the weekly count of reasons) · [https://ambrook.com/blog/inside-ambrook/from-inbox-to-pull-request](https://ambrook.com/blog/inside-ambrook/from-inbox-to-pull-request)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
+- **Ambition:** `everyday` · **Runtimes:** `Claude`, `Any Agent` · **Discovery Channels:** `company-blog`
+
+```text
+[Reconstructed from the two posts. Lines 7 to 9 are our addition.]
+
+1. Once a week, take every chat from the last 7 days that the bot handed over or did not fully solve. For each one ask: "Why did this one get handed to a human?"
+2. Count the reasons. Set aside those a bot should never win: bug reports, account changes, a customer who asks for a named person.
+3. Take the biggest reason that is left. If an article is missing, or two articles disagree, draft the fix from answers your team already gave. Remove all customer details.
+4. Test the bot with the new text on a new week of chats. Testing on the old ones is "memorizing the test".
+5. A person reviews every change before it goes live.
+6. If no article can fix the reason, give the bot an action. For a feature request: attach the ticket to that request and tell the customer it is logged. Never write an article that promises it.
+7. Report confirmed answers and silent customers as two numbers.
+8. Stop when two weeks bring no gain in confirmed answers, or when the biggest reason left is one a bot should not win.
+9. In step 4, use saved chats from that new week, so that no customer sees the new text. Step 5 also covers every new action and the words it sends to customers.
+```
+
+- **Verifier / Stop Signal:** Run the bot with the new articles on a fresh week of tickets, never on the tickets the articles came from. A person approves every article. Ours: read a sample of chats that closed in silence and count how many were really solved.
+- **Observed Outcome / Receipts:** Ambrook, a bookkeeping company with a four-person support team, says its bot (Fin, made by Intercom) went from solving about 20% of questions to 50% (June 2026). Part of that came from first removing contradictions between help articles, which they say improved the rate by 10%. It gives no ticket counts. Pylon, which sells a support bot, counted the reasons on its own queue for seven weeks in early 2026: tickets handed over for missing knowledge fell from about 100 a week to 26 in the best week, and the bot's rate settled at 40.9%. Most of Pylon's 'resolved' tickets are customers who stopped replying, and Intercom also counts a customer who simply leaves. Pylon's post calls 40.9% nearly double the start, but its later pages give a different starting point: one says an AI agent already resolved around half of the tickets at the start of 2026. Neither post gives a number for customer satisfaction.
+- **Worth knowing:** Do not trust the word "fixed" in a tracker. In a 43-day pilot at Amazon, all 92 gaps in the docs were marked as fixed, but only 7 had a commit that named the gap. When 35 old questions were answered again, 29 answers still reported a gap. The paper did not check that the gaps behind those 35 had been repaired, and its AI judges preferred the later answer in 71.4% of cases. Close a gap only when a commit names it ([paper](https://arxiv.org/abs/2611.23142), November 2026, revised in December).
+- **Primary Links:** [receipt 1](https://ambrook.com/blog/inside-ambrook/from-inbox-to-pull-request) · [receipt 2](https://www.usepylon.com/blog/categorize-what-your-ai-cant-do) · [receipt 3](https://www.usepylon.com/blog/how-b2b-support-teams-use-ai-agents) · [receipt 4](https://www.intercom.com/help/en/articles/8205718-fin-resolutions)
+
+---
+
+<a id="danonino80-book-ads-never-judge-the-last-two-days"></a>
+## Book Ads Every Three Days: Never Judge the Last Two Days, Never Outbid Yourself
+
+*An agent changes Amazon ad bids inside a rules file that it must read before every action. Sales reach the report about three days late, so its rule is to leave the newest two days out of every decision to cut a keyword.*
+
+- **Author / Source:** Danonino80 (Indie Hackers) · [https://www.indiehackers.com/post/8e75244e04](https://www.indiehackers.com/post/8e75244e04)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
+- **Ambition:** `everyday` · **Runtimes:** `Claude Code`, `Any Agent` · **Discovery Channels:** `forums`
+
+```text
+[Reconstructed from the post and the author's comments. Lines 7 and 8 are work the author was just starting. In line 9 the monthly replay is the author's plan, and switching the agent off is our addition. Line 10 is our addition.]
+
+1. Read the rules file before every single action: monthly cap, biggest bid change per run, most new campaigns in 72 hours. To change a rule, change the file, not the prompt.
+2. Every 3 days, pull the ad reports.
+3. Leave the last 2 days out of every decision to cut. Those sales may not have arrived yet.
+4. Score = royalties, including page reads, minus ad spend.
+5. Look at every live keyword before you create one. A copy may bid at most 80% of the original.
+6. Write every action to a log that is only added to. After a crash, read it and carry on from there.
+7. The agent may draft changes to the product page. A person approves them.
+8. Price tests: judge after 14 days against the old price. Go back if units fall more than 30% and the margin does not make up for it. At most 2 tests at once.
+9. Once a month, replay the month with fixed rules, such as "pause at 15 clicks/0 sales". If they do as well, keep the rules and switch the agent off.
+10. Only a person writes or changes the rules file, and a person approves each new price. If there is no file, or no monthly cap in it, stop and ask.
+```
+
+- **Verifier / Stop Signal:** Royalties, including page reads, minus ad spend. The ad console does not show page reads, so it can make a good campaign look bad. There is no comparison with simple fixed rules yet.
+- **Observed Outcome / Receipts:** One self-publisher with 10 books built this on Claude in May 2026. It ran every three days, and the author posted the numbers on July 6, 2026. In June the books earned about $680 in royalties and the ads cost about $757. The author puts the loss at $75. The author says it was worse before, when it also took about 6 hours a week, but gives no figure. An early version copied its best keywords into a new campaign with higher bids, outbid itself, and silenced the main campaign for two days. The author says it then reached about break-even and stopped improving, and blames the product page. Even with the two-day rule, they say it sometimes still judges too early. The author writes 'I don't have proof it beats a dumb rulebook yet' and promised a monthly test. We found no result of it by December 24, 2026.
+- **Primary Links:** [receipt 1](https://www.indiehackers.com/post/8e75244e04)
+
+---
+
+<a id="m4lkxx-what-each-check-misses-ten-films"></a>
+## What Each Check Misses: Ten AI-Coded Films and More Than 100 Logged Mistakes
+
+*Sheets of stills looked clean for three rounds while a mug sat inside the character's body. The maker noticed only by watching the film. Now a script tests every frame, and a person still judges taste.*
+
+- **Author / Source:** @m4lkxx · [https://x.com/m4lkxx/status/2116504147465757161](https://x.com/m4lkxx/status/2116504147465757161)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
+- **Ambition:** `everyday` · **Runtimes:** `Claude Opus 5.5`, `Three.js`, `Blender` · **Discovery Channels:** `x-grok`
+
+```text
+[Shortened from the article's checklist. Line 6 is what the maker did, in our words. It is not in the checklist. Line 8 is our wording of the author's advice. The stop rule in line 9 is our addition.]
+
+1. Real logos, texts and screens are files. Never draw a stand-in. List what is missing before you write any scene code.
+2. Write the beats with times. Each one names what must be visible. Frame 1 must work muted, at phone size.
+3. Any frame can be drawn from its time alone. Render 3 frames twice in a fresh page: the pixels must match.
+4. Make a sheet: a still at every beat, plus 3 frames around every transition.
+5. "Review these frames as a viewer would. List the defects." For each: the frame, what can be seen, whether it is observed, inferred or unknown, the likely cause, and the smallest fix. Render again only the frames that changed.
+6. Then watch the whole film. The sheet cannot see what happens between its frames. Watching can miss a mistake that lasts about a second, so do line 7 too.
+7. Measure: colour of the lit body against the brand value, contact on every frame for anything held or touching, the loop seam, and sound timing and loudness in the finished file.
+8. Every defect becomes a rule and a check that can fail, so the same kind does not cost you twice.
+9. Stop when two sheets in a row show nothing new and all measurements pass, or after 8 rounds of fixes, whichever comes first. Then ask a person to watch the final file. End with a short list of what still needs a human eye.
+```
+
+- **Verifier / Stop Signal:** Measurements on the render: the same frame rendered twice must match, colour against the brand value, contact on every frame, the loop seam, sound against picture, and a last check on the finished file. A person judges the first frame and whether the thing looks right.
+- **Observed Outcome / Receipts:** One maker went through their notes on ten short films coded with Opus 5.5 in Three.js and Blender: more than 100 logged defects in ten classes. A review sheet shows about 20 frames. In one film every sheet looked fine, the maker then saw the problem while watching, and a script found the mug inside the body on 373 of 420 frames. Nine of ten films missed the brand orange on the first measurement. A rocket film went from 12 defects to 6 to 5 and was then rendered. The article does not say if the last 5 were fixed. The defect log and the scripts are not in the article. The author offers the brief, the beats and the checks of every film as free PDFs on their Telegram, which we did not open. No time, cost or comparison is given (October 31, 2026).
+- **Worth knowing:** Test a face checker on pairs you know. At Luma, which sells an image agent, the old match score passed 277 of 281 pairs of the same person, but also 50 of 60 pairs of different people ([post](https://lumalabs.ai/news/how-luma-agents-keep-a-character-consistent), December 17, 2026). Luma says its old judge, an AI model that relied mainly on this score, caught people who looked clearly different but missed small differences between similar faces. Luma tested itself. It shows a chart of the scores, but not the faces.
+- **Primary Links:** [receipt 1](https://x.com/m4lkxx/status/2116504147465757161)
+
+---
+
+<a id="mollick-review-team-and-a-pile-nobody-fixes"></a>
+## Two AI Reviewers, a Fresh Grade, and a Pile That Nobody Fixes
+
+*Two reviewers with different jobs list what is wrong, the writer answers every point, and new graders judge the result. Grade a second pile twice with nothing fixed, to see how much of the gain is only the grader.*
+
+- **Author / Source:** Claude, overseen by Ethan Mollick (`emollick/onet-tasks`) · [https://github.com/emollick/onet-tasks/blob/main/factory/README.md](https://github.com/emollick/onet-tasks/blob/main/factory/README.md)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
+- **Ambition:** `frontier` · **Runtimes:** `Claude Opus 5.6`, `Any Agent` · **Discovery Channels:** `github-dork`
+
+```text
+[Shortened from the repository's own prompts (MIT licence). The pieces in quotes are word for word, and "..." marks a cut. The steps around them are our summary. Steps 6 and 7 are ours]
+
+1. Do the work once. Keep this first version.
+2. Start two fresh reviewers. They see the request, its files and the work, and no grade.
+   Both are told: "You look over a colleague's work before it goes out to the person who asked for it. ... You have learned that work can look finished and still be wrong, so you try it out instead of going by its looks."
+   Reviewer A, is it right: "Start from the request and inputs/ alone: reach the main answers on your own, with code where that helps, and only then open the work and see whether you agree. After that take the work piece by piece. Redo its arithmetic and follow its formulas to their sources."
+   Reviewer B, does it do its job: "Read it first as the person who asked for it, and then as each of the people who will have to act on it. ... If somebody acted on it tomorrow, what would go wrong?"
+   Both: "Say whether it has to be put right before the work goes out, or is small and could stay. Leave out what you would only have done differently. If there is nothing to put right, hand back an empty list, and the work goes out as it is."
+3. Hand the points to the agent that did the work: "Look into each point yourself before you act on it, because whoever checks work can be wrong too. Where a point is right, put it right everywhere it appears ... Where a point is wrong, leave the work as it is." For each point it writes yes, partly or no, and why.
+4. One round for everyday work, two for hard work.
+5. Fresh graders judge the new version. They are not told that there was an earlier one. Give the same graders a second pile: first versions that nobody touched. If that pile goes up as well, that part of the gain is only the grader.
+6. Step 3 did not work as written: in the long test the agent never turned a point down. So let a third agent check each point against the files before anybody acts on it. Nobody has tested this step.
+7. A person checks a small random sample. Stop at the fixed number of rounds. Do not wait for an empty list.
+```
+
+- **Verifier / Stop Signal:** Three graders and a check for mistakes. A piece passes only if at least two graders leave nothing to do and no mistake that matters was confirmed. A control pile is graded twice with nothing changed.
+- **Observed Outcome / Receipts:** Claude did 10,643 invented office tasks and graded them itself. On 5,310 hard ones, work that needs no fix rose from 11.4% to 33.1% after two rounds. Mistakes that matter fell from 2.73 to 1.37 per task. 164 first versions graded twice with nothing fixed went from 6.7% to 8.5%, which can be chance. Everyday work went from 52.0% to 69.8% after one round. On 50 tasks taken to ten rounds, the graders saw no gain after round two or three. No person checked the work or the grades.
+- **Worth knowing:** Judges from other companies were stricter: 45% against 54% on 837 everyday pieces, 7% against 12% on 835 hard ones. In the ten-round test, reviewers called 971 changes necessary and a checker found about one in five wrong, but the agent turned down none. On everyday work, one more look with no reviewers did as well as the team (63% against 64%, 100 tasks), so start with that. Cost is not published. [More rounds](https://github.com/emollick/onet-tasks/tree/main/fixing-mistakes/more-rounds). Published December 21, 2026.
+- **Primary Links:** [receipt 1](https://github.com/emollick/onet-tasks) · [receipt 2](https://github.com/emollick/onet-tasks/blob/main/factory/README.md) · [receipt 3](https://github.com/emollick/onet-tasks/blob/main/fixing-mistakes/code/loop_prompts.py) · [receipt 4](https://github.com/emollick/onet-tasks/tree/main/fixing-mistakes/more-rounds) · [receipt 5](https://www.oneusefulthing.org/p/machines-i-built-in-my-sleep)
+
+---
+
+<a id="ace-slides-complaint-is-the-next-instruction"></a>
+## The Judge's Complaint Is the Next Instruction: Slide Edits in Three Rounds at Most
+
+*One model edits the deck. A model from another company reads what changed, gives 0 to 5 and says in one sentence what is wrong. That sentence is the next instruction.*
+
+- **Author / Source:** JooYoung Jang, Taegyeong Lee, Jihyeon Park and Nojun Kwak (Miridih and Seoul National University) · [https://arxiv.org/abs/2608.24103](https://arxiv.org/abs/2608.24103)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
+- **Ambition:** `everyday` · **Runtimes:** `Claude Sonnet 4.6`, `GPT-5.5`, `Any Agent` · **Discovery Channels:** `papers`
+
+```text
+[Our summary of the paper. The words in quotes are from the authors' judge prompt. Ours: steps 1 and 7, two rules in step 4 (a judge from another company, and NOT JUDGED), and the last sentence of step 6]
+
+1. Keep the original deck. Save a copy after every round.
+2. The editor model changes the deck as the person asked, in one batch of edits.
+3. Make a list of what is different from the original: removed, added, modified. If an image or a drawing was added or changed, add pictures of the new slides.
+4. Give a judge model from another company the person's request, the list, the text and fonts of the original slides, and the pictures. Without the original it cannot tell a slide that was skipped from one that was already right. If you cannot reach such a model, do not score your own edit. Hand the deck over as NOT JUDGED. Do not give the judge a perfect answer to compare with. Tell it: "Accept different valid approaches." "Choose the lower score when uncertain." It gives a score and one sentence with the evidence:
+   "5: Every requested change exists and is exactly correct; nothing missing / misapplied; no extra edits."
+   "4: All requested changes exist and are mostly correct; only a tiny inaccuracy."
+   "3: Most requested changes exist but at least one is incomplete / incorrect / missing detail."
+   "2: Only some requested changes exist; notable misses."
+   "1: Requested changes largely not performed or substantially incorrect."
+   "0: Contradicts or ignores the instruction entirely."
+5. At 4 or 5, stop. Below 4, give the judge's sentence to the editor, word for word, as the next instruction. The editor goes on from the changed deck.
+6. Stop after three rounds in any case. Hand in the last version. If an earlier version had a higher score, hand in that one. Give its score and the judge's sentence with it.
+7. A person looks at the finished deck, also when it passed in round one.
+```
+
+- **Verifier / Stop Signal:** A judge model from another company scores what changed against the request, from 0 to 5. In the test, people who did not know the judge's scores also compared the decks.
+- **Observed Outcome / Receipts:** 53 editing tasks. Claude Sonnet 4.6 edited, GPT-5.5 judged. 35 passed in round one. Of the other 18, the judge scored 13 higher at the end, 2 the same and 3 lower. People who did not know the scores compared 17 of these decks before and after: 48% of the votes went to the corrected deck, 11% to the first one, 41% were a tie. Two other judges saw only about two thirds of the gain. We found no count of bad decks among the 35 that passed at once.
+- **Worth knowing:** Going back to an earlier version did little: the mean score went from 4.45 to 4.49. The same judge gave 35 unchanged decks 0.14 more on a second look, so this step is not proven. No person checked it. The judge agreed with most people in 78% of 50 cases without a tie, and people often disagreed with each other. The 26 people were lab members and colleagues from the industry, not experts. We found no test of whether a judge from another company is better. The paper also let GPT-5.5 judge its own edits, and those scored higher (4.74). On 9 new tasks the mean score was only 3.78. Miridih sells a design tool of its own (we saw that only in search results); the test ran on Figma Slides. The [94 tasks](https://huggingface.co/datasets/BloomBerry/figma-slide-benchmark) are public. We did not open the code. Published August 25, 2026.
+- **Primary Links:** [receipt 1](https://arxiv.org/abs/2608.24103) · [receipt 2](https://arxiv.org/html/2608.24103) · [receipt 3](https://huggingface.co/datasets/BloomBerry/figma-slide-benchmark)
+
+---
+
+<a id="mateev-imoto-books-leave-every-doubt-open"></a>
+## Leave Every Doubt Open: A Month of Books, and the Mistakes the Agent Did Not Flag
+
+*The agent finds the receipt for each payment. If it is not sure, it leaves the item open and says why. In another author's real month, the agent's own doubt list held 7 of the 11 wrong categories that were found, so a person must sample the other rows too.*
+
+- **Author / Source:** Benjamin Mateev (the four stages and the test month); Ken Imoto (one real month, counted) · [https://buttondown.com/benmateev/archive/a-month-of-invoices-in-one-command/](https://buttondown.com/benmateev/archive/a-month-of-invoices-in-one-command/)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
+- **Ambition:** `everyday` · **Runtimes:** `Claude Code`, `Any Agent` · **Discovery Channels:** `forums`
+
+```text
+[Our summary of two posts. The words in quotes are Benjamin Mateev's. Steps 1 to 5 follow Mateev, steps 6 and 7 follow Ken Imoto. Ours: testing before the first real month with a fresh agent that cannot see the answers, fixing until all is right without putting an answer in the instructions, the trained person in step 7, and step 8]
+
+1. Build a practice month and write down the right answers. Put traps in it: a payment in foreign currency, a refund that must be skipped, a private card on the same account, two invoices with the same amount, two receipts that do not exist. Run a fresh agent on it that cannot see the answers. Fix the instructions until every answer is right, but never put an answer from the practice month in them.
+2. Read in. Put every payment of the month in one list. Set refunds, card fees and private spending apart.
+3. Resolve. For each payment, look for the receipt in the inbox folder, the month's folder, the month before and the email. The rule: "If you are not certain a receipt matches a transaction, leave the item open and tell me why. Never attach a receipt you cannot defend."
+4. Assemble. Put the card statement first, then the receipts in the same order.
+5. Report. Everything still open goes in one file, each item with a reason. It rolls into next month.
+6. If the agent also proposes a category for each row, it gives a reason in one line and flags every row it is not sure about.
+7. A person reads every open or flagged row and a sample of the rows the agent was sure about. A trained person, such as your accountant, checks everything that touches tax.
+8. The month is done when every payment has a receipt or a written reason, and step 7 is finished. If the sample shows a mistake, check more rows and add that case to the practice month.
+```
+
+- **Verifier / Stop Signal:** A practice month with known answers tests the instructions. In a real month, a person reads every open or flagged row and samples the others. The agent's own doubt is not enough.
+- **Observed Outcome / Receipts:** Imoto, one real month (post of June 2026): 200 bank rows, 11 in a wrong category, no sums wrong. The agent had flagged 18 rows, and 7 of the 11 were among them. Imoto found the other 4 in a sample. The post does not give its size, so there may be more. Mateev, one made-up month (post of summer 2026): 100% of the checks passed with the written skill, 90% without it. The only failure Mateev names without the skill is a refund reported as a missing receipt. So the post does not show that the quoted rule stopped a wrong match. Mateev wrote both the skill and the checks, and does not say how many checks there were.
+- **Worth knowing:** This is not tax or bookkeeping advice. Rules differ by country, so a trained person must check the result. Imoto's 11 mistakes: 5 about what a purchase was for, 4 about local tax rules the agent had not been given, 2 payments that covered two things. Neither post shows its data or says that an accountant checked the result. Mateev's full skill is not in the post. Imoto had Claude Code build a script that can run again, and sells a book on Claude Code.
+- **Primary Links:** [receipt 1](https://buttondown.com/benmateev/archive/a-month-of-invoices-in-one-command/) · [receipt 2](https://dev.to/kenimo49/i-let-claude-code-run-a-month-of-my-business-books-it-reconciled-200-transactions-and-513d)
 
 ---
