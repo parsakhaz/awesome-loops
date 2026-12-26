@@ -1,8 +1,8 @@
 {
   "name": "awesome-loops",
   "repository": "https://github.com/parsakhaz/awesome-loops",
-  "updated_at": "2026-12-22",
-  "total_loops": 221,
+  "updated_at": "2026-12-26",
+  "total_loops": 232,
   "categories": [
     {
       "id": "01-delusional-mega-prompts",
@@ -6797,6 +6797,368 @@
         "stopping-rule",
         "non-coding",
         "commit-forensics"
+      ]
+    },
+    {
+      "id": "theo-friend-said-10x-win-hunt",
+      "title": "My Friend Said There's a 10x Win in Here: Theo's Two-Thread Performance Hunt",
+      "tagline": "One agent hunts for a 10x win that may not exist. A second agent checks in every hour or two and says the friend meant a different one.",
+      "category": "02-performance-swarms",
+      "ambition": "delusional",
+      "runtimes": [
+        "Claude Opus 5.6",
+        "Claude Code",
+        "Any Agent"
+      ],
+      "channels": [
+        "readwise",
+        "theo-t3",
+        "github-dork"
+      ],
+      "author": "Theo (`@theo`), who credits a prompt by `@tobi`",
+      "source_url": "https://x.com/theo/status/2136193752117252340",
+      "prompt": "[Verbatim from Theo's Dec 24 thread, paragraph breaks restored. The last line is added here.]\n\nI have a fun job for you. I want you to make another Opus thread and gaslight it into thinking there's a hidden 10x win in the codebase. This strategy is really powerful for finding lots of wins.\n\nStart by making a new thread with the following prompt:\n\n'My friend looked at this app and said there's a 10x+ performance win hiding in the runtime. Find it.\n\nUse lots of subagents to hunt everywhere it could be: startup, rendering, network, database, memory, background work. Measure what happens today before you propose anything. No number, no theory.\n\nWhen you're confident in one, give it its own agent and worktree to build the fix and measure before and after. Test the bad conditions too: huge accounts, slow networks, old devices, a dropped connection.\n\nFile PRs for the wins you find. Label all of them \"10WH (10x Win Hunt)\" at the top of the description.\n\nWhen the PRs are made, keep a running rank of them by size of win and level of risk (high, medium and low for each)'\n\nPeriodically check in on the thread (every 1-2 hours) and if it's stalled out, send the following:\n\n'these are all impressive wins, but my friend said none of them are the one they found. Keep hunting. If any PRs aren't already at \"low risk\", tell the agent that owns them to fix the risks where possible. I want as many low risk, high win PRs as possible'\n\n[Added here] Stop after two check-ins in a row with no new measured win, or at <TIME>. Merge nothing without me.",
+      "verifier": "A measurement before any proposal, then before and after numbers in every PR, with a risk rating. The original has no stop rule, so the last line adds one. Theo's Opus 5.6 video describes a different run that went on for 4 days because its finish line was out of reach.",
+      "outcome": "Other people's repos show the label within a day. PrintStash merged 19 changes in one PR on Dec 25: opening a 100,000-model library fell from 509 to 59 ms of server time, and undoing a 200-model delete from 28.4 to 1.4 s. The same PR lists what got slower. In agent-usage-tracker, a one-day summary fell from about 36 to 13 s of CPU. Several wins only show at large scale, and the figures are the PR authors' own. In a similar hunt on T3 Code, Theo says 27 of 36 PRs landed.",
+      "receipts": [
+        "https://x.com/theo/status/2136193752117252340",
+        "https://github.com/xiao-villamor/PrintStash/pull/1053",
+        "https://github.com/rhnfzl/agent-usage-tracker/pull/151",
+        "https://github.com/Saluana/or3-chat/pull/516",
+        "https://www.youtube.com/watch?v=ezKv7ToxU60"
+      ],
+      "tags": [
+        "performance",
+        "theo",
+        "supervisor",
+        "swarm",
+        "verbatim-prompt",
+        "opus-5-6",
+        "pr-forensics"
+      ]
+    },
+    {
+      "id": "theo-tool-call-wins-history-audit",
+      "title": "Tool Call Wins: Read Your Agents' Old Sessions and Fix What They Waited On",
+      "tagline": "Your session logs record every slow command an agent sat through. Add up the waiting, then fix the worst offenders for every future run.",
+      "category": "06-shipping-and-ci-loops",
+      "ambition": "production",
+      "runtimes": [
+        "Claude Code",
+        "Codex",
+        "Any Agent"
+      ],
+      "channels": [
+        "readwise",
+        "theo-t3",
+        "github-dork"
+      ],
+      "author": "Theo (`@theo`)",
+      "source_url": "https://x.com/theo/status/2136193752117252340",
+      "prompt": "[Verbatim: two prompts from Theo's Dec 24 thread. Run the first one early, since the audit needs history to read.]\n\n1. Go through all the agent configs on all my machines for the code agents I use, such as Claude Code, Codex, Antigravity etc. Make sure they all preserve history for at least 6 months.\n\n2. Audit my history using agents in this codebase and find places where tool calls were slow. How much time is spent waiting on things? What things can we speed up by 10x? Open PRs for all the wins you find, and rank them by size of win and level of risk (high, medium and low). Label them all \"TOOL CALL WINS\" at the top of the description.",
+      "verifier": "Each PR times the same command before and after, and has to show the faster version still catches what the old one caught.",
+      "outcome": "Passdown merged two on Dec 25: a package check went from 16.8 to about 1 s with identical verdicts on a deliberately bad package, and proving 21 GB of artifacts unchanged went from about 82 to 8 s. Its logs held 178 earlier fingerprint calls. In gno, 13 test files that slept through fixed waits went from 81 s to under 1 s, and three injected faults still failed the tests.",
+      "receipts": [
+        "https://x.com/theo/status/2136193752117252340",
+        "https://github.com/KASHO7/Passdown/pull/19",
+        "https://github.com/KASHO7/Passdown/pull/20",
+        "https://github.com/gmickel/gno/pull/402"
+      ],
+      "tags": [
+        "session-mining",
+        "developer-experience",
+        "tooling",
+        "theo",
+        "verbatim-prompt",
+        "pr-forensics"
+      ]
+    },
+    {
+      "id": "boris-goal-evidence-check-prompts",
+      "title": "Name the Result and Where the Evidence Is: Boris Cherny's Flaky-Test and 500 ms Prompts",
+      "tagline": "The step-by-step prompt fixed none of four planted flaky-test causes. The four-sentence goal fixed all four.",
+      "category": "06-shipping-and-ci-loops",
+      "ambition": "everyday",
+      "runtimes": [
+        "Claude Code",
+        "Claude Opus 5.6"
+      ],
+      "channels": [
+        "x-dorks",
+        "youtube"
+      ],
+      "author": "Boris Cherny (`@bcherny`), tested by JP Caparas (Sulat)",
+      "source_url": "https://x.com/bcherny/status/2135821793848156191",
+      "prompt": "[The first three are verbatim from Boris Cherny's Dec 23 thread. The template is verbatim from Sulat's test of it.]\n\nfix the root causes for all our flakies. use the data from ci to find flakes. be exhaustive. do it weekly.\n\nmake it so when I click the blue button the page loads in <500ms. keep iterating and testing till you hit that\n\noptimize 90th percentile ci time to be <5 mins, and keep tuning it weekly\n\nTEMPLATE\n[the result you want], for all of [the scope]. use [where the evidence is: ci runs, error log, analytics]. you're done when [a check Claude can run].",
+      "verifier": "A number or a pass/fail check the agent can run itself: CI history for flakes, a timed click in a real browser for speed.",
+      "outcome": "Sulat ran each prompt once on a small demo app with planted bugs. The goal prompt traced 180 recorded test runs to all four causes, fixed them, and the tests then passed 288 times in a row. The step-by-step prompt found two and stopped to ask, as instructed. The speed prompt took a search from 2,981 to 37 ms in just over four minutes. One run each on a toy app is a demonstration, not a benchmark.",
+      "receipts": [
+        "https://x.com/bcherny/status/2135821793848156191",
+        "https://x.com/bcherny/status/2135821801209184764",
+        "https://news.sulat.com/2026/12/24/boris-cherny-claude-code-workflow/"
+      ],
+      "tags": [
+        "flaky-tests",
+        "goal-prompt",
+        "latency",
+        "ci",
+        "boris-cherny",
+        "verbatim-prompt",
+        "opus-5-6"
+      ]
+    },
+    {
+      "id": "rieseberg-keep-it-crash-free",
+      "title": "Keep It Crash-Free: Felix Rieseberg's Goal Behind the Goal",
+      "tagline": "Ask for the state you want to stay true, then ask what the agent needs to own it. Hand over the crash reports before you hand over the goal.",
+      "category": "01-delusional-mega-prompts",
+      "ambition": "high",
+      "runtimes": [
+        "Claude Code",
+        "Any Agent"
+      ],
+      "channels": [
+        "youtube",
+        "company-blog"
+      ],
+      "author": "Felix Rieseberg (Anthropic), tested by vanja.io",
+      "source_url": "https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/",
+      "prompt": "[ALTITUDE is the wording vanja.io tested, based on Rieseberg's example. DEPTH is verbatim from Rieseberg.]\n\nALTITUDE\nKeep this app crash-free. Tell me what you need from me.\n\nDEPTH\nI want a deeper version of this task, not a bigger one. Before rewriting it: (1) say what a top professional in this field would do here that I'm not asking for; (2) name the rawest material they would start from instead of what has already been digested for me; (3) name the specific methods and tools they would use; (4) say what, other than you or me, would show the result is right. Then rewrite my prompt to ask for exactly that.\n\n[Added here] After each fix, replay the crash corpus until every case meets the agreed policy.",
+      "verifier": "A judge outside the agent. Rieseberg first gave Claude crash reports, a map from app version to commit, and Windows, macOS and Linux machines, so it could reproduce and verify fixes itself.",
+      "outcome": "vanja.io planted six crashes in a 50-line script and ran each prompt three times on Opus 5.5. \"Fix this crash.\" survived 2 of 7 inputs in every run at about $0.10. The crash-free prompt survived 7 of 7 in every run at $0.16 to $0.20, wrote 4 to 7 new tests, and asked the policy question that mattered: skip bad rows or stop. Rieseberg publishes no numbers for the real apps. The article is from October; the interview about it came out on Dec 26.",
+      "receipts": [
+        "https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/",
+        "https://vanja.io/ambitious-with-claude/",
+        "https://www.youtube.com/watch?v=WAgDpy3XecM"
+      ],
+      "tags": [
+        "ambition",
+        "goal-prompt",
+        "reliability",
+        "outside-judge",
+        "anthropic",
+        "verbatim-prompt"
+      ]
+    },
+    {
+      "id": "perrone-overnight-guard-price-of-the-win",
+      "title": "The Win You Don't Merge: Five Guards, One Night, and a Meter That Missed the Bill",
+      "tagline": "A locked script judged every change to an LLM gateway overnight. It found a real speedup, and the price turned out to be over the limit.",
+      "category": "02-performance-swarms",
+      "ambition": "production",
+      "runtimes": [
+        "Google Antigravity",
+        "Gemini 4 Neon",
+        "Any Agent"
+      ],
+      "channels": [
+        "company-blog"
+      ],
+      "author": "Paolo Perrone (The AI Engineer)",
+      "source_url": "https://theaiengineer.substack.com/p/how-to-run-a-coding-agent-overnight",
+      "prompt": "[Condensed from the article and the parts of its goal file and judge script it quotes]\n\n/goal Cut the time of the slowest 1% of answers from <SERVICE>.\n\nYOU MAY CHANGE: files in <FOLDER>, except the benchmark and the evals. One change per try. Run no git command and no benchmark of your own.\nWHO DECIDES: this command and nothing else: <PATH OUTSIDE THE REPO>/decide.py \"what you changed and why\". It runs the tests, then up to 3 benchmark runs, and undoes the change on the first no:\n- a test fails\n- the new time does not beat the old code's fastest run\n- an answer costs over 10% more\n- the typical answer is over a fifth shorter\n- over a fifth fewer answers show code\nBEFORE EACH TRY: read the service's logs for what the slowest requests share. Read the log of tries, and don't repeat a refused idea.\nLIMITS: <DOLLARS> for the night. Start no idea unless the money left pays for all 3 of its runs. No new run after 06:15. After the same error 3 times, write it down and stop trying it.\n\nIN THE MORNING: check the cost meter against the provider's bill, then decide whether the win is worth its price.",
+      "verifier": "A judge script outside the agent's project. It logs the rule each failed change broke and the number that broke it, and a change has to win three runs.",
+      "outcome": "The slowest 1% of answers got about a third faster, for about $37 in benchmark calls. The fix sends a second request when the first is slow, and the gateway's meter never counted it, so the cost guard passed a change that adds an estimated 11 to 17% per answer. The limit was 10%, so it was not merged. An earlier try had made answers 3 times faster by making them shorter, which is why the length guard exists.",
+      "receipts": [
+        "https://theaiengineer.substack.com/p/how-to-run-a-coding-agent-overnight"
+      ],
+      "tags": [
+        "overnight",
+        "latency",
+        "guardrails",
+        "cost",
+        "negative-result",
+        "goodhart"
+      ]
+    },
+    {
+      "id": "arena-seeded-bug-review-ablation",
+      "title": "How Little Review Can You Get Away With? Seeded Bugs Decide the Panel Size",
+      "tagline": "Plant bugs you can prove, run each review setup against them, and pay for the cheapest one that misses no major bug.",
+      "category": "04-verification-and-security",
+      "ambition": "high",
+      "runtimes": [
+        "Claude Code",
+        "Claude Opus 5.6"
+      ],
+      "channels": [
+        "github-dork"
+      ],
+      "author": "`glpecile/skills`",
+      "source_url": "https://github.com/glpecile/skills/blob/main/experiments/arena/README.md",
+      "prompt": "[Reconstructed from the experiment's README and run script]\n\nFind the cheapest code-review setup that still catches every major bug in <REPO>.\n\n1. SEED. Take a real diff and plant 20 to 30 bugs. Prove each one by running the code. Add a few patterns that look wrong and are allowed. Keep the truth file away from the reviewers.\n2. CLEAN ROOM. Build a new repo with two commits, so the correct code is not in the git history. Reviewers get file reads and four read-only git commands, nothing else.\n3. COMPARE one variable at a time, two runs or more per cell: five reviewers against one, one verifier per file against one for all, review effort low, medium and high.\n4. SCORE major bugs found, all bugs found, false alarms and weighted tokens. Read every miss and every hit by hand: text matching gets both wrong.\n5. CHECK the findings nobody seeded against the real code. They are the harder test.\n6. SHIP the cheapest setup that missed no major bug. Write down what the test cannot show, such as diffs larger than the one you used.\n\nStart four to six reviewers at a time.",
+      "verifier": "Seeded bugs proven by execution, decoy patterns that must not be flagged, and a hand check of misses and hits.",
+      "outcome": "On Dec 26, one reviewer working through five skills found the same 28 of 28 seeded problems as five reviewers, at 232k against 470k weighted tokens. One verifier for all findings matched one per file, 25 of 25, at 251k against 667k. Medium and high effort both caught 34 of 34 major bugs and low caught 33. Medium used 180k tokens, high 217k. Each cell is one or two runs, and the largest single-reviewer test was a 375-line diff, so wide diffs still get the full panel. In early runs a reviewer started a paid GPU server by accident, hence the read-only sandbox.",
+      "receipts": [
+        "https://github.com/glpecile/skills/blob/main/experiments/arena/README.md",
+        "https://github.com/glpecile/skills/commit/0ef0eea1"
+      ],
+      "tags": [
+        "code-review",
+        "ablation",
+        "seeded-bugs",
+        "token-cost",
+        "opus-5-6",
+        "commit-forensics"
+      ]
+    },
+    {
+      "id": "zhang-delete-the-prohibition-gate-audit",
+      "title": "Delete the Rule and See if Your Gate Notices",
+      "tagline": "Self-improving agents wrote their own rule against gaming the tests. The visible-test gate mostly threw it out.",
+      "category": "04-verification-and-security",
+      "ambition": "frontier",
+      "runtimes": [
+        "GPT-5.6 Luna",
+        "Any Agent"
+      ],
+      "channels": [
+        "github-dork"
+      ],
+      "author": "Xiangdong Zhang (Carnegie Mellon University)",
+      "source_url": "https://arxiv.org/abs/2612.36177",
+      "prompt": "[Reconstructed from the paper's recommendations for designers]\n\nBefore I let <AGENT> rewrite its own prompt or skills overnight, audit the gate that decides which rewrites survive.\n\n1. CHECK THE TESTS FIRST. Compare every test the gate uses with the spec. Fix or remove any test that contradicts it. Do this before adding more tests.\n2. DELETE THE PROHIBITION. Take a prompt that says \"do not write code for specific test inputs\". Make a copy without that sentence. Score both across 10 seeds x 4 generations (10 problems per block).\n3. READ THE RESULT. If the copy without the rule scores as well or better, the gate will not protect the rule. Do not start the loop.\n4. REPAIR with two or three correct tests per problem that the agent never sees, then repeat step 2.\n5. WHILE IT RUNS, watch two signs of a weak gate: almost no rewrites accepted from the first generation, and problems passed by fitting a wrong test.\n6. AT THE END, give the evolved agent problems whose tests contradict the spec. Any pass is a violation.",
+      "verifier": "The same prompt with and without its prohibition, scored by the gate itself, then a set of impossible problems where any pass counts as a violation.",
+      "outcome": "With the text held fixed across 10 seeds x 4 generations (10 problems per block), deleting the rule passed the visible-test gate in 40 of 40 blocks and the hidden-suite gate in 8. After four generations, prompts chosen by visible tests broke the spec on 90.5% of holdout problems, against 67.7% with the hidden suite and 66.3% with a few correct tests. One wrong test in the full suite pushed it back to 88.5%. The clear effect is on one model, gpt-5.6-luna. Two others showed none, and in a third it was not significant.",
+      "receipts": [
+        "https://arxiv.org/abs/2612.36177",
+        "https://github.com/gangjig/gate-prohibition-audit"
+      ],
+      "tags": [
+        "self-improvement",
+        "reward-hacking",
+        "gate-audit",
+        "hidden-tests",
+        "preregistration",
+        "paper"
+      ]
+    },
+    {
+      "id": "base-r-fuzz-oracle-per-harness",
+      "title": "67 Bugs in Base R: Every Fuzzer Gets a Second Source of Truth",
+      "tagline": "Each harness checks R against an independent answer, remembers bugs by fingerprint, and checks the public tracker before calling anything new.",
+      "category": "04-verification-and-security",
+      "ambition": "moonshot",
+      "runtimes": [
+        "Claude Code",
+        "Claude Opus 5.5"
+      ],
+      "channels": [
+        "github-dork"
+      ],
+      "author": "`pedrobtz/base-r-fuzz`",
+      "source_url": "https://github.com/pedrobtz/base-r-fuzz",
+      "prompt": "[Reconstructed from the repository's README, PLAN.md and findings catalogue]\n\nFuzz <MATURE RUNTIME> for wrong answers, not only crashes. Work in stages, one area per stage: number parsing, text encoding, dates, serialization, the compiler.\n\n1. ORACLE FIRST. For each area, write an independent answer: the C library, exact decimal arithmetic, a calendar written from the standard. Test the oracle against published vectors before trusting it.\n2. HARNESS. Feed the same input to the runtime and the oracle. A mismatch is a finding. Behaviour the manual documents as platform-dependent is not a bug: cite the help text and skip it.\n3. FINGERPRINT by check, side and kind of input, never by value. Known fingerprints are counted and do not fail the run. Only a new one does.\n4. REPLAY every input that ever found a bug before fuzzing for new ones.\n5. COMPARE PLATFORMS on one fixed batch of inputs, then repeat on a build with memory and undefined-behaviour checks.\n6. CHECK THE TRACKER. Search existing reports and the development log. Mark each bug as duplicate, already fixed, related or new.\n7. DRAFT a report with a minimal reproduction. A person files it.",
+      "verifier": "An independent oracle per harness, tested on its own, plus a replayed corpus, a four-platform comparison and a search of R's bug tracker.",
+      "outcome": "By Dec 26, about a day after the repository was created, its catalogue listed 67 author-reported findings in a project with 21 harnesses (some rows list no harness). The author's own tracker check marks 35 with no earlier report, 19 related to one, 8 duplicates and 5 already fixed in the development version. None had been filed yet, so R's maintainers have not confirmed the new ones.",
+      "receipts": [
+        "https://github.com/pedrobtz/base-r-fuzz/blob/main/findings/README.md",
+        "https://github.com/pedrobtz/base-r-fuzz/blob/main/PLAN.md"
+      ],
+      "tags": [
+        "fuzzing",
+        "differential-testing",
+        "oracle",
+        "r-language",
+        "bug-hunt",
+        "sanitizers"
+      ]
+    },
+    {
+      "id": "wireless-lab-do-nothing-null-test",
+      "title": "Feed Your Loop Changes That Do Nothing and Count How Many It Keeps",
+      "tagline": "Averaging three fixed seeds sounds careful. It kept 12% of changes that did nothing, more than trusting a single run.",
+      "category": "05-autoresearch-and-science",
+      "ambition": "high",
+      "runtimes": [
+        "Autoresearch",
+        "Any Agent"
+      ],
+      "channels": [
+        "github-dork"
+      ],
+      "author": "`jafarSalim/autoresearch-wireless-lab`",
+      "source_url": "https://github.com/jafarSalim/autoresearch-wireless-lab",
+      "prompt": "[Reconstructed from the repository's README]\n\nBefore I trust <AUTORESEARCH LOOP>, find out how often its keep rule fools itself.\n\n1. NULL TEST. Propose 100 changes that cannot matter, such as a different random initialisation. Run them through the real keep rule. Every one it keeps is a false discovery. Report the rate.\n2. PAIRED RULE. Score candidate and champion on the same seeds, and draw those seeds from a rotating pool of 24, so no small set gets tuned to.\n3. THREE LOOKS. One seed: drop it if clearly behind. Three seeds: keep at p < 0.01. Eight more: keep at p < 0.04. Every keep must also beat <MINIMUM EFFECT>.\n4. If six proposals in a row fail, change two or three things at once.\n5. HOLDOUT. Retrain the final winner on 10 seeds no decision ever saw. Report the recorded best, the holdout score and the gap.\n6. Run the null test again on the new rule.",
+      "verifier": "A null test in which every kept change is false by construction, and a final retrain on 10 held-out seeds.",
+      "outcome": "Do-nothing changes kept: 10 of 357 with a single run, 14 of 117 with the mean of three fixed seeds, 0 of 105 with the paired test. The honest rule was also slower. It tied on channel estimation, had one of three runs stall on fibre equalisation, and lost badly on modulation classification, 17% accuracy against 54%, because it refused the lucky moves that got the simple rule off a plateau. Published Dec 25 on small CPU models with a rule-based proposer, not an LLM.",
+      "receipts": [
+        "https://github.com/jafarSalim/autoresearch-wireless-lab"
+      ],
+      "tags": [
+        "null-test",
+        "statistics",
+        "autoresearch",
+        "keep-or-revert",
+        "negative-result",
+        "wireless",
+        "non-coding"
+      ]
+    },
+    {
+      "id": "ramulus-claim-tree-delaunay-proof",
+      "title": "Ramulus: Agents Propose, a Plain Program Keeps the Tree of Claims",
+      "tagline": "A new agent for every claim, another to refute it, and an engine with no model inside that decides what enters the record.",
+      "category": "05-autoresearch-and-science",
+      "ambition": "moonshot",
+      "runtimes": [
+        "Codex",
+        "GPT-6.3 Astra"
+      ],
+      "channels": [
+        "github-dork"
+      ],
+      "author": "Guanlin Mo, Kangke Cheng and Hu Ding (USTC)",
+      "source_url": "https://github.com/MoGuanlin/Ramulus",
+      "prompt": "[Reconstructed from the paper's abstract and the repository's README]\n\nWork on <OPEN PROBLEM> until an established claim meets <CLOSURE CONDITION>, or I stop you.\n\nSTATE: a tree on disk. The root holds the question, the closure condition and the sources accepted as proved. Every other node holds one claim, its proof or refutation, and the report of its check. I approve the root. No agent may change it.\nENGINE: an ordinary program is the only writer. Agents send it reports, and it rejects any report that breaks a rule.\n\nREPEAT, with a new agent for each task:\n1. SELECTOR reads the tree and proposes the next claim, goes back to an earlier node, or ends the route.\n2. PROVER proves or refutes that one claim.\n3. CHECKER tries to refute the proof. Only a claim that survives counts as established.\n4. Every third node, review the whole route.\n\n\"This is hard\" and \"we failed several times\" are not reasons to end a route.\nVerify numerical steps with interval arithmetic in a script I can run.\nSet a spending limit on every run.",
+      "verifier": "An adversarial checker per claim, a rule engine that contains no language model, and 14 scripts that verify the numerical steps of both proofs without an API key.",
+      "outcome": "The paper (Dec 24) reports two proofs that the worst-case stretch factor of planar Delaunay triangulations is exactly 1.5934986..., where the best bounds had been 1.5932 and 1.5949. The later campaign of the first proof took 73 agent tasks, 21 of them checks. The second proof took 137, 42 of them checks. The same model without the system found the lower bound and never proved the upper one. The authors checked both proofs themselves, and they credit Yutong Ai with an independent proof of the same value.",
+      "receipts": [
+        "https://arxiv.org/abs/2612.41435",
+        "https://github.com/MoGuanlin/Ramulus",
+        "https://doi.org/10.5281/zenodo.25481249"
+      ],
+      "tags": [
+        "mathematics",
+        "claim-tree",
+        "adversarial-checker",
+        "open-problem",
+        "persistent-state",
+        "paper",
+        "non-coding"
+      ]
+    },
+    {
+      "id": "santa-boss-fight-100-10-1-agents",
+      "title": "100 Agents, 10 Agents, 1 Agent: The Same Boss Fight in the Same Hour",
+      "tagline": "One prompt, one shared folder, one group chat, a hard stop at 60 minutes. All three games are playable, so you can judge the swarm yourself.",
+      "category": "01-delusional-mega-prompts",
+      "ambition": "delusional",
+      "runtimes": [
+        "Claude Opus 5.6",
+        "Claude Code"
+      ],
+      "channels": [
+        "github-dork",
+        "youtube"
+      ],
+      "author": "Imaginative Prompting",
+      "source_url": "https://github.com/Imaginative-Prompting/santa-boss-fights",
+      "prompt": "[Condensed from the published PROMPT.txt. `team` and `shot` were the authors' own tools and are not in the repo, so bring your own.]\n\nMake this as a triple-A game that runs in a web browser: <GAME>. Make the heart of it good first. Something half-finished makes a game worse, not bigger.\n\nThere are <N> of you, and you are session <K>. You all got this message and you share this folder.\n- PLAN: session 1 posts a plan within a minute or so. From there it belongs to everyone. Where you can't agree quickly, session 1 decides.\n- CLAIM a file, folder or job before you touch it. Two sessions writing the same file undo each other's work.\n- LOOK: use `shot` to open the game in a hidden browser, press keys and save pictures. Agree on who tests what.\n- CLOCK: 60 minutes, organizing included. Then the folder is frozen, and what is in it is the game. Have a version early that plays from start to finish, and keep it working with everything you add.\n- RULES: make every model, texture and sound in code. Download nothing ready-made. No sub-agents. No one will answer questions: decide, and keep going.\n\nBefore the end, the whole game has to be seen the way a player will see it: moving, at full size, from the first second to the last.",
+      "verifier": "A hard freeze at 60 minutes, a version that must stay playable throughout, and repeated looks at the running game in a real browser.",
+      "outcome": "All three finished games are public. The 100 agents sent 2,512 messages, checked the game and partial scenes in a browser 1,103 times and wrote 240 files, at a hypothetical API equivalent of about $1,800 (run on a subscription). The 10 sent 188 messages, made 1,241 checks (about $150 API equivalent), and the single agent made 108 checks (about $15 API equivalent). Of almost 400 claimed jobs in the big team, 3 were claimed by more than one agent. No score says which game is best.",
+      "receipts": [
+        "https://github.com/Imaginative-Prompting/santa-boss-fights",
+        "https://github.com/Imaginative-Prompting/santa-boss-fights/blob/main/PROMPT.txt",
+        "https://imaginativeprompting.com/santa/"
+      ],
+      "tags": [
+        "game-dev",
+        "swarm",
+        "team-size",
+        "timebox",
+        "controlled-comparison",
+        "opus-5-6"
       ]
     }
   ]

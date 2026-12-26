@@ -2,7 +2,7 @@
 
 > Adversarial review loops, formal TLA+ golden-path locks, 24/7 security scanners, autonomous red-teaming, and stabilitymaxxing.
 
-**37 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**40 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -43,6 +43,9 @@
 - [AHA (`Agent Hacks Agents`, ICLR 2027): Falsifier-Gated Autoresearch Red-Teaming & Vulnerability Concept Graph Loop](#aha-agent-hacks-agents-vcg-redteam-loop): Turn production-agent red-teaming into falsifiable autoresearch: require an explicit refutation test before every attack, accumulate reusable Vulnerability Concepts in a graph, freeze them for blind single-shot evals, and compile missing checks into runtime defenses.
 - [Plant Bugs First: The Attack-Only QA Agent That Measures Its Own Tests Before Trusting Green](#ox-sqlite-qa-plant-bugs-first-hunter): Before hunting real bugs, plant 129 fake ones and count how many your tests catch. Then compare a rewrite with the original across millions of cases, and never let the hunter fix anything.
 - [Sabotage-Gated Decompilation: Break Every Function on Purpose to Prove the Check Works (Gran Turismo PSP)](#gran-turismo-sabotage-gated-decompilation): Replace a game's machine code one function at a time with readable C++ that behaves identically, and accept a function only after the gate has been shown failing on a deliberately broken version.
+- [How Little Review Can You Get Away With? Seeded Bugs Decide the Panel Size](#arena-seeded-bug-review-ablation): Plant bugs you can prove, run each review setup against them, and pay for the cheapest one that misses no major bug.
+- [Delete the Rule and See if Your Gate Notices](#zhang-delete-the-prohibition-gate-audit): Self-improving agents wrote their own rule against gaming the tests. The visible-test gate mostly threw it out.
+- [67 Bugs in Base R: Every Fuzzer Gets a Second Source of Truth](#base-r-fuzz-oracle-per-harness): Each harness checks R against an independent answer, remembers bugs by fingerprint, and checks the public tracker before calling anything new.
 
 ---
 
@@ -905,5 +908,89 @@ AFTERWARDS: run a looser differential fuzz over functions already marked done, a
 - **Verifier / Stop Signal:** Same-input comparison of return values, memory and calls against the mechanically translated original, plus a required demonstration that the gate fails on sabotaged code.
 - **Observed Outcome / Receipts:** 22,843 of 35,954 functions (63.5%, or 88.4% of the bytes) replaced, with the game playable on PC. Sabotage exposed gates that were passing broken smart-pointer code. On Dec 22, 2026 a fuzz of functions already accepted found nine that differed on branches no test case had reached.
 - **Primary Links:** [receipt 1](https://github.com/amt911/gran-turismo-decomp/blob/main/docs/agents/decomp-workflow.md) · [receipt 2](https://github.com/amt911/gran-turismo-decomp/blob/main/docs/FINDINGS.md) · [receipt 3](https://github.com/amt911/gran-turismo-decomp/commit/e2734d3d3)
+
+---
+
+<a id="arena-seeded-bug-review-ablation"></a>
+## How Little Review Can You Get Away With? Seeded Bugs Decide the Panel Size
+
+*Plant bugs you can prove, run each review setup against them, and pay for the cheapest one that misses no major bug.*
+
+- **Author / Source:** `glpecile/skills` · [https://github.com/glpecile/skills/blob/main/experiments/arena/README.md](https://github.com/glpecile/skills/blob/main/experiments/arena/README.md)
+- **Ambition:** `high` · **Runtimes:** `Claude Code`, `Claude Opus 5.6` · **Discovery Channels:** `github-dork`
+
+```text
+[Reconstructed from the experiment's README and run script]
+
+Find the cheapest code-review setup that still catches every major bug in <REPO>.
+
+1. SEED. Take a real diff and plant 20 to 30 bugs. Prove each one by running the code. Add a few patterns that look wrong and are allowed. Keep the truth file away from the reviewers.
+2. CLEAN ROOM. Build a new repo with two commits, so the correct code is not in the git history. Reviewers get file reads and four read-only git commands, nothing else.
+3. COMPARE one variable at a time, two runs or more per cell: five reviewers against one, one verifier per file against one for all, review effort low, medium and high.
+4. SCORE major bugs found, all bugs found, false alarms and weighted tokens. Read every miss and every hit by hand: text matching gets both wrong.
+5. CHECK the findings nobody seeded against the real code. They are the harder test.
+6. SHIP the cheapest setup that missed no major bug. Write down what the test cannot show, such as diffs larger than the one you used.
+
+Start four to six reviewers at a time.
+```
+
+- **Verifier / Stop Signal:** Seeded bugs proven by execution, decoy patterns that must not be flagged, and a hand check of misses and hits.
+- **Observed Outcome / Receipts:** On Dec 26, one reviewer working through five skills found the same 28 of 28 seeded problems as five reviewers, at 232k against 470k weighted tokens. One verifier for all findings matched one per file, 25 of 25, at 251k against 667k. Medium and high effort both caught 34 of 34 major bugs and low caught 33. Medium used 180k tokens, high 217k. Each cell is one or two runs, and the largest single-reviewer test was a 375-line diff, so wide diffs still get the full panel. In early runs a reviewer started a paid GPU server by accident, hence the read-only sandbox.
+- **Primary Links:** [receipt 1](https://github.com/glpecile/skills/blob/main/experiments/arena/README.md) · [receipt 2](https://github.com/glpecile/skills/commit/0ef0eea1)
+
+---
+
+<a id="zhang-delete-the-prohibition-gate-audit"></a>
+## Delete the Rule and See if Your Gate Notices
+
+*Self-improving agents wrote their own rule against gaming the tests. The visible-test gate mostly threw it out.*
+
+- **Author / Source:** Xiangdong Zhang (Carnegie Mellon University) · [https://arxiv.org/abs/2612.36177](https://arxiv.org/abs/2612.36177)
+- **Ambition:** `frontier` · **Runtimes:** `GPT-5.6 Luna`, `Any Agent` · **Discovery Channels:** `github-dork`
+
+```text
+[Reconstructed from the paper's recommendations for designers]
+
+Before I let <AGENT> rewrite its own prompt or skills overnight, audit the gate that decides which rewrites survive.
+
+1. CHECK THE TESTS FIRST. Compare every test the gate uses with the spec. Fix or remove any test that contradicts it. Do this before adding more tests.
+2. DELETE THE PROHIBITION. Take a prompt that says "do not write code for specific test inputs". Make a copy without that sentence. Score both across 10 seeds x 4 generations (10 problems per block).
+3. READ THE RESULT. If the copy without the rule scores as well or better, the gate will not protect the rule. Do not start the loop.
+4. REPAIR with two or three correct tests per problem that the agent never sees, then repeat step 2.
+5. WHILE IT RUNS, watch two signs of a weak gate: almost no rewrites accepted from the first generation, and problems passed by fitting a wrong test.
+6. AT THE END, give the evolved agent problems whose tests contradict the spec. Any pass is a violation.
+```
+
+- **Verifier / Stop Signal:** The same prompt with and without its prohibition, scored by the gate itself, then a set of impossible problems where any pass counts as a violation.
+- **Observed Outcome / Receipts:** With the text held fixed across 10 seeds x 4 generations (10 problems per block), deleting the rule passed the visible-test gate in 40 of 40 blocks and the hidden-suite gate in 8. After four generations, prompts chosen by visible tests broke the spec on 90.5% of holdout problems, against 67.7% with the hidden suite and 66.3% with a few correct tests. One wrong test in the full suite pushed it back to 88.5%. The clear effect is on one model, gpt-5.6-luna. Two others showed none, and in a third it was not significant.
+- **Primary Links:** [receipt 1](https://arxiv.org/abs/2612.36177) · [receipt 2](https://github.com/gangjig/gate-prohibition-audit)
+
+---
+
+<a id="base-r-fuzz-oracle-per-harness"></a>
+## 67 Bugs in Base R: Every Fuzzer Gets a Second Source of Truth
+
+*Each harness checks R against an independent answer, remembers bugs by fingerprint, and checks the public tracker before calling anything new.*
+
+- **Author / Source:** `pedrobtz/base-r-fuzz` · [https://github.com/pedrobtz/base-r-fuzz](https://github.com/pedrobtz/base-r-fuzz)
+- **Ambition:** `moonshot` · **Runtimes:** `Claude Code`, `Claude Opus 5.5` · **Discovery Channels:** `github-dork`
+
+```text
+[Reconstructed from the repository's README, PLAN.md and findings catalogue]
+
+Fuzz <MATURE RUNTIME> for wrong answers, not only crashes. Work in stages, one area per stage: number parsing, text encoding, dates, serialization, the compiler.
+
+1. ORACLE FIRST. For each area, write an independent answer: the C library, exact decimal arithmetic, a calendar written from the standard. Test the oracle against published vectors before trusting it.
+2. HARNESS. Feed the same input to the runtime and the oracle. A mismatch is a finding. Behaviour the manual documents as platform-dependent is not a bug: cite the help text and skip it.
+3. FINGERPRINT by check, side and kind of input, never by value. Known fingerprints are counted and do not fail the run. Only a new one does.
+4. REPLAY every input that ever found a bug before fuzzing for new ones.
+5. COMPARE PLATFORMS on one fixed batch of inputs, then repeat on a build with memory and undefined-behaviour checks.
+6. CHECK THE TRACKER. Search existing reports and the development log. Mark each bug as duplicate, already fixed, related or new.
+7. DRAFT a report with a minimal reproduction. A person files it.
+```
+
+- **Verifier / Stop Signal:** An independent oracle per harness, tested on its own, plus a replayed corpus, a four-platform comparison and a search of R's bug tracker.
+- **Observed Outcome / Receipts:** By Dec 26, about a day after the repository was created, its catalogue listed 67 author-reported findings in a project with 21 harnesses (some rows list no harness). The author's own tracker check marks 35 with no earlier report, 19 related to one, 8 duplicates and 5 already fixed in the development version. None had been filed yet, so R's maintainers have not confirmed the new ones.
+- **Primary Links:** [receipt 1](https://github.com/pedrobtz/base-r-fuzz/blob/main/findings/README.md) · [receipt 2](https://github.com/pedrobtz/base-r-fuzz/blob/main/PLAN.md)
 
 ---

@@ -2,7 +2,7 @@
 
 > High-leverage, single-shot or multi-hour audit prompts that challenge every assumption, recover formal semantics, and push models to do things that feel impossible.
 
-**18 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**20 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -24,6 +24,8 @@
 - [Anthropic 100+ Opus 5.6 Manhattan Swarm (`bikearoundnyc.com`): Micro-Scoped Workers + Self-Built Robot Cyclist QA Loop](#anmoltukrel-100-agent-manhattan-robot-cyclist-swarm): Scale a 3D world-building swarm past 100 agents by giving each worker one hyper-narrow job (trees only, 670 bike docks only), having agents build an autonomous 'robot cyclist' tester that rides the map to find stuck spots, and dedicating a separate 2-agent squad strictly to 'make it faster'.
 - [Alex Albert's Reference-Study & Picky-Expert Fresh-Subagent Visual Critique Prompt (Opus 5.6 3D/Game Loop)](#alexalbert-opus-3d-reference-critic-loop): Verbatim multi-hour quality prompt from Anthropic's Head of Claude Relations: study real references first, disable early quitting ('as many hours as you need'), check consecutive frames for flicker, scrap weak parts, and force a fresh picky-expert subagent critique pass after 'done'.
 - [100 Rounds, and the Original Can Win: Champion-vs-Challenger Visual Polish](#voxyz-100-round-original-can-win): Give the model permission to lose. Up to 100 committed rounds, the best version stays until something beats it, and the loop stops when it starts going in circles.
+- [Keep It Crash-Free: Felix Rieseberg's Goal Behind the Goal](#rieseberg-keep-it-crash-free): Ask for the state you want to stay true, then ask what the agent needs to own it. Hand over the crash reports before you hand over the goal.
+- [100 Agents, 10 Agents, 1 Agent: The Same Boss Fight in the Same Hour](#santa-boss-fight-100-10-1-agents): One prompt, one shared folder, one group chat, a hard stop at 60 minutes. All three games are playable, so you can judge the swarm yourself.
 
 ---
 
@@ -525,5 +527,60 @@ Make visuals look better. Up to 100 rounds, commit each. Keep the best version u
 - **Verifier / Stop Signal:** Each round is compared with the current best and kept only if it wins. A commit per round makes every step reversible. Stops at 100 rounds or when changes repeat.
 - **Observed Outcome / Receipts:** Across 11 runs on the author's own site, 329 of 425 rounds were kept, so 96 challengers lost. The winner is chosen by the model's own judgment, so have a fresh subagent or a person pick between the first and last versions.
 - **Primary Links:** [receipt 1](https://x.com/Voxyz_ai/status/2135435204915323197)
+
+---
+
+<a id="rieseberg-keep-it-crash-free"></a>
+## Keep It Crash-Free: Felix Rieseberg's Goal Behind the Goal
+
+*Ask for the state you want to stay true, then ask what the agent needs to own it. Hand over the crash reports before you hand over the goal.*
+
+- **Author / Source:** Felix Rieseberg (Anthropic), tested by vanja.io · [https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/](https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/)
+- **Ambition:** `high` · **Runtimes:** `Claude Code`, `Any Agent` · **Discovery Channels:** `youtube`, `company-blog`
+
+```text
+[ALTITUDE is the wording vanja.io tested, based on Rieseberg's example. DEPTH is verbatim from Rieseberg.]
+
+ALTITUDE
+Keep this app crash-free. Tell me what you need from me.
+
+DEPTH
+I want a deeper version of this task, not a bigger one. Before rewriting it: (1) say what a top professional in this field would do here that I'm not asking for; (2) name the rawest material they would start from instead of what has already been digested for me; (3) name the specific methods and tools they would use; (4) say what, other than you or me, would show the result is right. Then rewrite my prompt to ask for exactly that.
+
+[Added here] After each fix, replay the crash corpus until every case meets the agreed policy.
+```
+
+- **Verifier / Stop Signal:** A judge outside the agent. Rieseberg first gave Claude crash reports, a map from app version to commit, and Windows, macOS and Linux machines, so it could reproduce and verify fixes itself.
+- **Observed Outcome / Receipts:** vanja.io planted six crashes in a 50-line script and ran each prompt three times on Opus 5.5. "Fix this crash." survived 2 of 7 inputs in every run at about $0.10. The crash-free prompt survived 7 of 7 in every run at $0.16 to $0.20, wrote 4 to 7 new tests, and asked the policy question that mattered: skip bad rows or stop. Rieseberg publishes no numbers for the real apps. The article is from October; the interview about it came out on Dec 26.
+- **Primary Links:** [receipt 1](https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/) · [receipt 2](https://vanja.io/ambitious-with-claude/) · [receipt 3](https://www.youtube.com/watch?v=WAgDpy3XecM)
+
+---
+
+<a id="santa-boss-fight-100-10-1-agents"></a>
+## 100 Agents, 10 Agents, 1 Agent: The Same Boss Fight in the Same Hour
+
+*One prompt, one shared folder, one group chat, a hard stop at 60 minutes. All three games are playable, so you can judge the swarm yourself.*
+
+- **Author / Source:** Imaginative Prompting · [https://github.com/Imaginative-Prompting/santa-boss-fights](https://github.com/Imaginative-Prompting/santa-boss-fights)
+- **Ambition:** `delusional` · **Runtimes:** `Claude Opus 5.6`, `Claude Code` · **Discovery Channels:** `github-dork`, `youtube`
+
+```text
+[Condensed from the published PROMPT.txt. `team` and `shot` were the authors' own tools and are not in the repo, so bring your own.]
+
+Make this as a triple-A game that runs in a web browser: <GAME>. Make the heart of it good first. Something half-finished makes a game worse, not bigger.
+
+There are <N> of you, and you are session <K>. You all got this message and you share this folder.
+- PLAN: session 1 posts a plan within a minute or so. From there it belongs to everyone. Where you can't agree quickly, session 1 decides.
+- CLAIM a file, folder or job before you touch it. Two sessions writing the same file undo each other's work.
+- LOOK: use `shot` to open the game in a hidden browser, press keys and save pictures. Agree on who tests what.
+- CLOCK: 60 minutes, organizing included. Then the folder is frozen, and what is in it is the game. Have a version early that plays from start to finish, and keep it working with everything you add.
+- RULES: make every model, texture and sound in code. Download nothing ready-made. No sub-agents. No one will answer questions: decide, and keep going.
+
+Before the end, the whole game has to be seen the way a player will see it: moving, at full size, from the first second to the last.
+```
+
+- **Verifier / Stop Signal:** A hard freeze at 60 minutes, a version that must stay playable throughout, and repeated looks at the running game in a real browser.
+- **Observed Outcome / Receipts:** All three finished games are public. The 100 agents sent 2,512 messages, checked the game and partial scenes in a browser 1,103 times and wrote 240 files, at a hypothetical API equivalent of about $1,800 (run on a subscription). The 10 sent 188 messages, made 1,241 checks (about $150 API equivalent), and the single agent made 108 checks (about $15 API equivalent). Of almost 400 claimed jobs in the big team, 3 were claimed by more than one agent. No score says which game is best.
+- **Primary Links:** [receipt 1](https://github.com/Imaginative-Prompting/santa-boss-fights) · [receipt 2](https://github.com/Imaginative-Prompting/santa-boss-fights/blob/main/PROMPT.txt) · [receipt 3](https://imaginativeprompting.com/santa/)
 
 ---

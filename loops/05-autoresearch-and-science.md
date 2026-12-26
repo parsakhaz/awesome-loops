@@ -2,7 +2,7 @@
 
 > Karpathy keep-or-revert loops, frontier physics & astronomy discovery prompts, multi-GPU lab swarms, and Lean math proving.
 
-**45 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**47 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -51,6 +51,8 @@
 - [Overnight Archive Discovery Swarm: 8 Readers, 6 Refuters, and Two Possibly Unpublished Findings by Morning](#jgsops-overnight-archive-discovery-swarm): Point a swarm at digitized manuscripts nobody has transcribed, collect candidate discoveries, then give a second swarm one job: destroy them. A student found two candidate historical discoveries in one night for 22% of a weekly limit.
 - [Give It a Score, Not Steps: The One-Hour Chess Engine That Invented Its Own Neural Network](#anthropic-score-not-steps-chess-engine): State the goal, the deadline and how it will be scored, then say nothing about method. The model built a basic engine, played it against itself, and trained a network nobody asked for.
 - [The Experiment That Refused to Run: Pre-Set Gates and a Publishable No (Flyjack Fly-Brain Model)](#flyjack-gated-experiment-refusal): Write the tests your experiment must pass to mean anything before you run it. When the gates fail, the loop's product is an explanation of why, and not a misleading result.
+- [Feed Your Loop Changes That Do Nothing and Count How Many It Keeps](#wireless-lab-do-nothing-null-test): Averaging three fixed seeds sounds careful. It kept 12% of changes that did nothing, more than trusting a single run.
+- [Ramulus: Agents Propose, a Plain Program Keeps the Tree of Claims](#ramulus-claim-tree-delaunay-proof): A new agent for every claim, another to refute it, and an engine with no model inside that decides what enters the record.
 
 ---
 
@@ -1068,5 +1070,65 @@ Claim only what the gates allow. A result about the model is not a result about 
 - **Verifier / Stop Signal:** Numeric gates committed before the experiment, enforced by the launch command, with fresh-seed confirmation and a stopping rule agreed in advance.
 - **Observed Outcome / Receipts:** On a 166,700-neuron fly connectome model, the vision gate failed: one cue activated 1 of 4,064 Kenyon cells and the other activated 1,464 in a runaway. The best repair passed 4 of 5 confirmation seeds where 5 were required, so it was rejected. The learning experiment was never run, and a draft report from Dec 21, 2026 explains the three blocking causes.
 - **Primary Links:** [receipt 1](https://github.com/hecatonheyrus/flyjack/blob/main/docs/REPORT.md) · [receipt 2](https://github.com/hecatonheyrus/flyjack/blob/main/docs/PROTOCOL.md)
+
+---
+
+<a id="wireless-lab-do-nothing-null-test"></a>
+## Feed Your Loop Changes That Do Nothing and Count How Many It Keeps
+
+*Averaging three fixed seeds sounds careful. It kept 12% of changes that did nothing, more than trusting a single run.*
+
+- **Author / Source:** `jafarSalim/autoresearch-wireless-lab` · [https://github.com/jafarSalim/autoresearch-wireless-lab](https://github.com/jafarSalim/autoresearch-wireless-lab)
+- **Ambition:** `high` · **Runtimes:** `Autoresearch`, `Any Agent` · **Discovery Channels:** `github-dork`
+
+```text
+[Reconstructed from the repository's README]
+
+Before I trust <AUTORESEARCH LOOP>, find out how often its keep rule fools itself.
+
+1. NULL TEST. Propose 100 changes that cannot matter, such as a different random initialisation. Run them through the real keep rule. Every one it keeps is a false discovery. Report the rate.
+2. PAIRED RULE. Score candidate and champion on the same seeds, and draw those seeds from a rotating pool of 24, so no small set gets tuned to.
+3. THREE LOOKS. One seed: drop it if clearly behind. Three seeds: keep at p < 0.01. Eight more: keep at p < 0.04. Every keep must also beat <MINIMUM EFFECT>.
+4. If six proposals in a row fail, change two or three things at once.
+5. HOLDOUT. Retrain the final winner on 10 seeds no decision ever saw. Report the recorded best, the holdout score and the gap.
+6. Run the null test again on the new rule.
+```
+
+- **Verifier / Stop Signal:** A null test in which every kept change is false by construction, and a final retrain on 10 held-out seeds.
+- **Observed Outcome / Receipts:** Do-nothing changes kept: 10 of 357 with a single run, 14 of 117 with the mean of three fixed seeds, 0 of 105 with the paired test. The honest rule was also slower. It tied on channel estimation, had one of three runs stall on fibre equalisation, and lost badly on modulation classification, 17% accuracy against 54%, because it refused the lucky moves that got the simple rule off a plateau. Published Dec 25 on small CPU models with a rule-based proposer, not an LLM.
+- **Primary Links:** [receipt 1](https://github.com/jafarSalim/autoresearch-wireless-lab)
+
+---
+
+<a id="ramulus-claim-tree-delaunay-proof"></a>
+## Ramulus: Agents Propose, a Plain Program Keeps the Tree of Claims
+
+*A new agent for every claim, another to refute it, and an engine with no model inside that decides what enters the record.*
+
+- **Author / Source:** Guanlin Mo, Kangke Cheng and Hu Ding (USTC) · [https://github.com/MoGuanlin/Ramulus](https://github.com/MoGuanlin/Ramulus)
+- **Ambition:** `moonshot` · **Runtimes:** `Codex`, `GPT-6.3 Astra` · **Discovery Channels:** `github-dork`
+
+```text
+[Reconstructed from the paper's abstract and the repository's README]
+
+Work on <OPEN PROBLEM> until an established claim meets <CLOSURE CONDITION>, or I stop you.
+
+STATE: a tree on disk. The root holds the question, the closure condition and the sources accepted as proved. Every other node holds one claim, its proof or refutation, and the report of its check. I approve the root. No agent may change it.
+ENGINE: an ordinary program is the only writer. Agents send it reports, and it rejects any report that breaks a rule.
+
+REPEAT, with a new agent for each task:
+1. SELECTOR reads the tree and proposes the next claim, goes back to an earlier node, or ends the route.
+2. PROVER proves or refutes that one claim.
+3. CHECKER tries to refute the proof. Only a claim that survives counts as established.
+4. Every third node, review the whole route.
+
+"This is hard" and "we failed several times" are not reasons to end a route.
+Verify numerical steps with interval arithmetic in a script I can run.
+Set a spending limit on every run.
+```
+
+- **Verifier / Stop Signal:** An adversarial checker per claim, a rule engine that contains no language model, and 14 scripts that verify the numerical steps of both proofs without an API key.
+- **Observed Outcome / Receipts:** The paper (Dec 24) reports two proofs that the worst-case stretch factor of planar Delaunay triangulations is exactly 1.5934986..., where the best bounds had been 1.5932 and 1.5949. The later campaign of the first proof took 73 agent tasks, 21 of them checks. The second proof took 137, 42 of them checks. The same model without the system found the lower bound and never proved the upper one. The authors checked both proofs themselves, and they credit Yutong Ai with an independent proof of the same value.
+- **Primary Links:** [receipt 1](https://arxiv.org/abs/2612.41435) · [receipt 2](https://github.com/MoGuanlin/Ramulus) · [receipt 3](https://doi.org/10.5281/zenodo.25481249)
 
 ---

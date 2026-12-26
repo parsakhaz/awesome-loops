@@ -2,7 +2,7 @@
 
 > Production-tested /goal, /loop, /schedule, Ralph, context-ablation, and unattended PR shipping/babysitting workflows.
 
-**44 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**46 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -50,6 +50,8 @@
 - [PostHog Self-Driving: Telemetry-Driven Scouts + Persistent Memory -> Prioritized Inbox -> Sandboxed PRs (6,000+ PRs Shipped)](#posthog-self-driving-product-scouts-pr-loop): Wire ~40 production telemetry streams (exceptions, session-replay dead clicks/stalls, support tickets, Linear) into scheduled narrow Scouts with multi-day memory that verify user impact before clustering evidence into a prioritized Inbox and opening sandboxed PRs.
 - [Tool-Result Token-Budget Countdown (`tokens remaining: X`): Long-Horizon Pacing Harness Injection (+16.8pp on ProgramBench)](#opus-5-6-token-budget-countdown-harness-loop): A one-line harness-level convergence primitive for long-running coding loops: append `tokens remaining: X` to every tool result so the model paces exploration, verification, and handoff ahead of context limits instead of crashing mid-refactor.
 - [Night Shift With a Taste File: 19 Reviewed Changes, One Moonshot, and a Thumbs-Up Page by Morning](#bogoch-night-shift-taste-memory): Wake up to one branch and one page of before and after screenshots. Your thumbs up or down is saved to a taste file, so the next night starts from what you liked.
+- [Tool Call Wins: Read Your Agents' Old Sessions and Fix What They Waited On](#theo-tool-call-wins-history-audit): Your session logs record every slow command an agent sat through. Add up the waiting, then fix the worst offenders for every future run.
+- [Name the Result and Where the Evidence Is: Boris Cherny's Flaky-Test and 500 ms Prompts](#boris-goal-evidence-check-prompts): The step-by-step prompt fixed none of four planted flaky-test causes. The four-sentence goal fixed all four.
 
 ---
 
@@ -1047,5 +1049,54 @@ Stop at the end time, when I say stop, or when the backlog is empty.
 - **Verifier / Stop Signal:** Tests and build on every change, a separate reviewing agent, a never-touch list, and the owner's thumbs up or down recorded for the next run.
 - **Observed Outcome / Receipts:** On Dec 22, 2026, 19 changes were ready between 02:28 and 03:30 with 0 failures and 139 of 139 tests passing. Review caught real faults before morning, including double-counted bills and wrong totals. The taste file, written after the owner responded, counts 20 changes and records a thumbs up for all of them and for the moonshot. Real Google sign-in and the real spreadsheet were not tested, and the report says so.
 - **Primary Links:** [receipt 1](https://github.com/bogoch/finance-app/blob/main/.night-shift/reports/2026-12-22.md) · [receipt 2](https://github.com/bogoch/finance-app/blob/main/.night-shift/taste.md) · [receipt 3](https://github.com/bogoch/finance-app/blob/main/.night-shift/state.md)
+
+---
+
+<a id="theo-tool-call-wins-history-audit"></a>
+## Tool Call Wins: Read Your Agents' Old Sessions and Fix What They Waited On
+
+*Your session logs record every slow command an agent sat through. Add up the waiting, then fix the worst offenders for every future run.*
+
+- **Author / Source:** Theo (`@theo`) · [https://x.com/theo/status/2136193752117252340](https://x.com/theo/status/2136193752117252340)
+- **Ambition:** `production` · **Runtimes:** `Claude Code`, `Codex`, `Any Agent` · **Discovery Channels:** `readwise`, `theo-t3`, `github-dork`
+
+```text
+[Verbatim: two prompts from Theo's Dec 24 thread. Run the first one early, since the audit needs history to read.]
+
+1. Go through all the agent configs on all my machines for the code agents I use, such as Claude Code, Codex, Antigravity etc. Make sure they all preserve history for at least 6 months.
+
+2. Audit my history using agents in this codebase and find places where tool calls were slow. How much time is spent waiting on things? What things can we speed up by 10x? Open PRs for all the wins you find, and rank them by size of win and level of risk (high, medium and low). Label them all "TOOL CALL WINS" at the top of the description.
+```
+
+- **Verifier / Stop Signal:** Each PR times the same command before and after, and has to show the faster version still catches what the old one caught.
+- **Observed Outcome / Receipts:** Passdown merged two on Dec 25: a package check went from 16.8 to about 1 s with identical verdicts on a deliberately bad package, and proving 21 GB of artifacts unchanged went from about 82 to 8 s. Its logs held 178 earlier fingerprint calls. In gno, 13 test files that slept through fixed waits went from 81 s to under 1 s, and three injected faults still failed the tests.
+- **Primary Links:** [receipt 1](https://x.com/theo/status/2136193752117252340) · [receipt 2](https://github.com/KASHO7/Passdown/pull/19) · [receipt 3](https://github.com/KASHO7/Passdown/pull/20) · [receipt 4](https://github.com/gmickel/gno/pull/402)
+
+---
+
+<a id="boris-goal-evidence-check-prompts"></a>
+## Name the Result and Where the Evidence Is: Boris Cherny's Flaky-Test and 500 ms Prompts
+
+*The step-by-step prompt fixed none of four planted flaky-test causes. The four-sentence goal fixed all four.*
+
+- **Author / Source:** Boris Cherny (`@bcherny`), tested by JP Caparas (Sulat) · [https://x.com/bcherny/status/2135821793848156191](https://x.com/bcherny/status/2135821793848156191)
+- **Ambition:** `everyday` · **Runtimes:** `Claude Code`, `Claude Opus 5.6` · **Discovery Channels:** `x-dorks`, `youtube`
+
+```text
+[The first three are verbatim from Boris Cherny's Dec 23 thread. The template is verbatim from Sulat's test of it.]
+
+fix the root causes for all our flakies. use the data from ci to find flakes. be exhaustive. do it weekly.
+
+make it so when I click the blue button the page loads in <500ms. keep iterating and testing till you hit that
+
+optimize 90th percentile ci time to be <5 mins, and keep tuning it weekly
+
+TEMPLATE
+[the result you want], for all of [the scope]. use [where the evidence is: ci runs, error log, analytics]. you're done when [a check Claude can run].
+```
+
+- **Verifier / Stop Signal:** A number or a pass/fail check the agent can run itself: CI history for flakes, a timed click in a real browser for speed.
+- **Observed Outcome / Receipts:** Sulat ran each prompt once on a small demo app with planted bugs. The goal prompt traced 180 recorded test runs to all four causes, fixed them, and the tests then passed 288 times in a row. The step-by-step prompt found two and stopped to ask, as instructed. The speed prompt took a search from 2,981 to 37 ms in just over four minutes. One run each on a toy app is a demonstration, not a benchmark.
+- **Primary Links:** [receipt 1](https://x.com/bcherny/status/2135821793848156191) · [receipt 2](https://x.com/bcherny/status/2135821801209184764) · [receipt 3](https://news.sulat.com/2026/12/24/boris-cherny-claude-code-workflow/)
 
 ---
