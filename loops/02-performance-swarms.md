@@ -2,53 +2,61 @@
 
 > Multi-hour autonomous optimization runs targeting wire bytes, binary size, cold start, SQL queries, async hot paths, and GPU/Metal kernels.
 
-**31 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**36 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
-- [NBR: Minimize Over-the-Wire Bytes Swarm (-50% to -77%)](#nbr-neon-byte-reduction): Unleash a swarm across transport, WebSocket framing, HTTP compression, payload diffs, and prefetching to slash wire bytes.
-- [12-Hour 'Anything Over 20ms Dies' Performance Swarm (-86% Latency)](#theo-12h-mobile-perf-loop): Force the agent to build a measurement harness first, then relentlessly hunt every operation above a hard millisecond budget.
-- [Compiler Port + 10-Hour Binary Size & Warm-Start Swarm](#theo-ts-rust-binary-speed-swarm): Port a compiler (tsc → Rust) and then unleash a swarm to shrink the binary 6× and accelerate warm starts 20×.
+- [NBR: A Swarm That Cuts the Bytes Your App Sends](#nbr-neon-byte-reduction): Unleash a swarm across transport, WebSocket framing, HTTP compression, payload diffs, and prefetching to slash wire bytes.
+- [12-Hour Mobile Speed Run: Go After Anything Over 20 ms (86% Faster, by Theo's Account)](#theo-12h-mobile-perf-loop): Let the agent build its own benchmark first, then go after everything that takes over 20 milliseconds.
+- [TypeScript Compiler Port to Rust, Then a 10-Hour Run to Shrink It](#theo-ts-rust-binary-speed-swarm): Port a compiler (tsc to Rust), then make it 6 times smaller (by Theo's account), with the full compatibility suite as the judge.
 - [The 5-Part 100x Performance & Re-Architecture /goal](#devin-100x-performance-goal): Combine 100x speed, 50% code deletion, edge-case hunting, and unlimited-time re-evaluation in one loop.
-- [Fast-Anything: Rewrite Only the Slow Hot Paths in Rust](#fast-anything-rust-hotpaths): Don't rewrite your whole app, profile bottlenecks, port only slow kernels to Rust, verify parity, and benchmark.
+- [Fast-Anything: Change Only the Slow Hot Paths](#fast-anything-rust-hotpaths): Do not rewrite the whole app. Profile it, change or port only the slow parts, check the output is the same, and measure.
 - [Eliminate Unnecessary Sequential Async Calls on Hot Paths](#sequential-async-hotpath-scan): Low-risk, high-signal diff sweep that parallelizes accidental waterfall awaits across hot code paths.
 - [API Route → Database Query, N+1 & Missing Index Audit](#api-db-query-index-audit): Trace every API endpoint down to SQL plans, eliminate N+1s and full table scans, and add exact indexes.
 - [Build Eval Suite First → Autoresearch Custom Metal 4 Inference Engine](#custom-metal4-inference-engine): Construct a strict correctness/reasoning eval suite first, then let an agent loop hill-climb Metal GPU kernels.
-- [Shopify Liquid Allocation-Driven Autoresearch (-53% Render Time)](#shopify-liquid-autoresearch): 120 automated edit→test→benchmark→keep/revert cycles eliminating object allocations in a 15-year-old Ruby engine.
+- [Shopify Liquid Allocation-Driven Autoresearch (-53% Render Time)](#shopify-liquid-autoresearch): About 120 automated edit→test→benchmark→keep/revert cycles cutting object allocations in a 15-year-old Ruby engine. The pull request is not merged.
 - [Homelab Self-Hosted Stack Python → Go Rewrite Swarm](#homelab-python-to-go-swarm): Point a Neon swarm at bloated self-hosted Docker/Python services and rewrite them into tiny, low-RAM Go binaries.
 - [Multi-Machine Cold-Load & Cache Architecture Speedup (-90%)](#theo-usage-tab-90pct-speedup): Turn a 6-second multi-DB dashboard load into sub-second via disk caches, selective decoding, and WAL stat short-circuits.
 - [Frontend Bundle Size Budget Loop](#bundle-size-budget-loop): Iteratively tree-shake, lazy-load, and replace heavy dependencies until the production bundle sits under a hard KB ceiling.
 - [Anthropic: Live-Traffic Python → Rust Migration Loop](#anthropic-messages-api-rust-migration): How to loop on migrating a mission-critical production API when verifying edge-case parity is harder than writing the Rust code.
-- [Proof-of-Possibility Cross-Model Handoff Loop (Neon → Opus/Fable)](#proof-of-possibility-cross-model): Let Gemini Neon go wild for hours to prove an 'impossible' speedup, then hand its diff to Claude Opus/Fable to re-engineer cleanly.
-- [Cloudflare `vinext`: Clean-Room Framework Reimplementation in 1 Week ($1,100)](#cloudflare-vinext-1100-framework-rewrite): Use an upstream framework's public API & test suite as a machine-readable spec to clean-room reimplement Next.js on Vite across ~800 coding sessions.
-- [AutoKernel: Sleep-to-Optimized Triton & CUDA GPU Kernel Autoresearch](#rightnow-autokernel-triton): Hand it any PyTorch model, go to sleep, and wake up to profiled, bit-verified Triton or CUDA C++ kernels.
+- [Proof-of-Possibility Cross-Model Handoff Loop (Neon to Fable)](#proof-of-possibility-cross-model): Let one model run for hours to prove that a hard speed goal can be met. Then give its branch to a second model to rebuild cleanly.
+- [Cloudflare vinext: Next.js Rebuilt on Vite in One Week for About $1,100 in Tokens](#cloudflare-vinext-1100-framework-rewrite): Use a framework's public API and its own tests as the specification, and rebuild it on a new base over about 800 coding sessions.
+- [AutoKernel: Sleep-to-Optimized Triton & CUDA GPU Kernel Autoresearch](#rightnow-autokernel-triton): The makers say: hand it any PyTorch model, go to sleep, and wake up to profiled Triton or CUDA C++ kernels that were checked against PyTorch.
 - [Evo: Turn Any Codebase Into a Parallel Tree-Search Autoresearch Loop](#evo-codebase-tree-search): Two commands that discover what to measure in your repo, instrument the benchmark automatically, and run parallel subagent tree search.
-- [Depyler Overnight 80% Single-Shot Compile Loop (`.claude/commands/overnight-80.md`)](#depyler-overnight-compiler-80): Checked-in 50-iteration overnight compiler-convergence loop for a Python→Rust transpiler that self-heals dirty git state and grinds corpus compile pass rate all night.
+- [Depyler: An Overnight Command That Aims for 80% (the Goal Took Two Months)](#depyler-overnight-compiler-80): Checked-in 50-iteration overnight compiler-convergence loop for a Python→Rust transpiler that self-heals dirty git state and grinds corpus compile pass rate all night.
 - [Tobi Lütke's DGX Station Autoresearch: Scratch-Built Rust + SM103 CUDA Inference Engine](#tobi-dgx-station-autoresearch-500toks): No portability layer, no model zoo: let Gemini 4 Neon + autoresearch build a hardware-specialized Rust/CUDA serving engine from scratch for ~$500 of tokens.
-- [50ms Round-Trip Without Colocation: 8-Hour Infra & HFT Execution Loop](#danielsapkota-50ms-polymarket-hft): Give an AI agent full DevOps/SDK access and an 'impossible' latency mandate until your non-colocated orders hit 2ms median / 5ms p95.
+- [Asked for a 50 ms Round Trip Without Colocation: an 8-Hour Latency Loop](#danielsapkota-50ms-polymarket-hft): Give an agent your cloud setup and a latency target that sounds impossible, then let it work on every layer for hours.
 - [Single-Prompt Overnight Metal/C++ Kernel Synthesis (7× MLX Decode Speed on Old M2 Ultra)](#mycharmspace-m2-ultra-7x-metal-kernels): Ask Neon overnight to squeeze 20k lines of custom Metal & C++ kernels out of 3-year-old consumer hardware lacking native FP4/FP8 units.
 - [Uphill (`wevm/uphill`): 'Applied Lighthouse' Continuous Metrics & Hill-Climbing Loop](#wevm-uphill-applied-lighthouse): Turn vague AGENTS.md guidelines into continuous, historically tracked gauges (perf, CPU, memory, UI/UX, bundle size) published on `main` for agents to hill-climb.
 - [Agentic Algorithm Engineering (`$aae`): Falsifiable-Hypothesis Patches + PDF Lab Report Loop](#chszlab-agentic-algorithm-engineering): Formal Algorithm Engineering skill for Codex (`$aae`) & Claude Code (`/aae`): state a falsifiable hypothesis & prediction, verify exact output equivalence, emit numbered `patches/` + per-hypothesis PDF report.
 - [Full-SSH GPU VPS Loop: 'Make This 50% Faster' → 4.37× Production Transcription Throughput in <3h](#arvidkahl-ssh-gpu-vps-50pct-faster): Hand Claude Code direct SSH access to a dedicated GPU-equipped VPS running your real audio transcription & diarization codebase and let it experiment end-to-end against live throughput.
 - [Ramp `harness-opt`: Browser Automation as an Offline Code Optimization Loop](#ramp-harness-opt-browser-code-optimization): Collapse 13 click/wait browser tools into one `RunCode` Playwright tool, then let offline optimization agents rewrite site playbooks under an alternating-trial RRSI statistical noise floor.
-- [Weco "Performance without Slop": Maintainer-Mergeability Oracle for Autoresearch PRs](#weco-performance-without-slop-merge-oracle): Gate autonomous performance PRs behind a calibrated dual-LLM-judge + logistic-regression merge predictor trained on 522 real OSS PR outcomes so speedups never degrade into unmergeable slop.
-- [RustLab `SFX Lab`: 16 Parallel Astra Persistent Agents + Headless GPU Renderer (713 3D VFX in 1h)](#rustlab-sfxlab-16-agent-offline-gpu-vfx-swarm): Pre-compile one headless Rust + wgpu offline renderer so 16 parallel agents can author, multi-angle capture, visually inspect, and iterate on 5 KB procedural WGSL 3D effects with zero build-lock contention.
-- [Sebastian McKenzie `sebmck/react`: Autonomous Single-Fiber React Rewrite with Differential Random-App Fuzzing & Serialized Timing Queue](#sebmck-react-one-update-path-fuzz-loop): Give Claude Opus 5.6 a living `BRANCH.md` control plane, a deterministic random-app & streaming-hydration differential fuzzer against upstream React, a machine-wide benchmark lock queue across parallel worktrees, and a self-calibration noise floor, then say 'make it faster'.
-- [TensorFold `Myelin Hive`: Idle-GPU Kernel Autoresearch & Ed25519-Signed Bit-Exact P2P Kernel Genomes](#tensorfold-myelin-hive-p2p-kernel-genomes): While your local GPU sits idle, synthesize faster Metal/CUDA kernels bounded by a thermal budget, reject any candidate with even 1 bit of output drift, package winners as Ed25519-signed Kernel Genomes, and sync/re-verify them across a peer-to-peer Hive.
+- [Weco "Performance without Slop": Maintainer-Mergeability Oracle for Autoresearch PRs](#weco-performance-without-slop-merge-oracle): An agent opened 522 speed pull requests in open source projects. The maintainers' decisions were then used to train a model that predicts which ones get merged.
+- [RustLab `VFX Lab` (formerly SFX Lab): 16 Parallel Agents and One Prebuilt Renderer (713 Effects in an Hour)](#rustlab-sfxlab-16-agent-offline-gpu-vfx-swarm): Build one offline renderer first, so 16 agents can write, render, look at and fix 3D effects at the same time without waiting for each other's builds.
+- [Sebastian McKenzie `sebmck/react`: A React Rewrite Checked by Random Apps Against React Today](#sebmck-react-one-update-path-fuzz-loop): Let Claude rewrite a core library, and check every change by running random apps on the old and the new version and comparing each step. One living `BRANCH.md` holds the status, the known gaps and the dead ends.
+- [TensorFold `Myelin Hive`: Kernel Search While Your Mac Is Idle, Shared as Signed Kernel Genomes](#tensorfold-myelin-hive-p2p-kernel-genomes): While your Mac's GPU sits idle, search for faster Metal kernels within a heat budget, reject any candidate whose output differs by one bit on the test inputs, then sign the winners so other machines can check them again.
 - [The Identical-Output Speed Audit: A Performance Hunt That Exposed a Bug in About 90% of the Training Games](#big2-identical-output-speed-audit): Sort every speedup into identical, equivalent, or changes-the-experiment. Demanding identical output turns a performance pass into a correctness oracle.
-- [Measure First, Fix the Biggest Cause, Keep Only Clear Wins: Python-Markdown 3.96s to 0.03s](#anthropic-python-markdown-measure-first-speedup): Five plain sentences that found the same hidden quadratic slowdown in five runs out of five, each in 4 to 11 minutes at medium effort.
+- [Measure First, Fix the Biggest Cause, Keep Only Clear Wins: Python-Markdown from About 4 Seconds to 0.03](#anthropic-python-markdown-measure-first-speedup): Four plain sentences that found the same hidden slowdown in five runs out of five with Opus 5.6, each in 4 to 11 minutes at medium effort.
+- [Three Failed Ports of Postgres, Then Wire the Risky Joins First](#malisper-pgrust-wire-the-joins-first): Port one piece at a time, audit each piece against the original, and connect the pieces as you go. The third try left the joins for last, and about ten thousand of them did not fit.
+- [Know How Far You Are From the Floor: An LP Solver Rebuilt Overnight and Tested on Problems Picked by Hash](#convexfeld-know-your-floor-lp-solver): Prove the least time the job could take, so every gap has a name. Freeze the code, draw new test problems by the hash of their names, and print the score again without your best case.
+- [Overnight Query Hunt: Campaigns, Lanes and a Reflection After Every Experiment](#posthog-campaign-lanes-query-autoresearch): Give the loop one slow query, one branch and named lanes. Overnight it found a time zone wrapper that had slowed queries with a time filter for almost three years.
+- [The Night That Went in the Bin: Turn the Expert's Objections Into Checks](#octra-expert-rules-become-guards): Run the swarm, show the result to someone who knows the field, turn every objection into a check, and run again.
+- [Practise on Old Contests, Then Nobody Types: a Solo Win at ISUCON2026](#kawasaki-isucon-practice-on-old-contests): Rebuild old contests and let the agent play them again and again. Those runs showed that an almost plain agent beat the carefully built one. With a few additions it then won the real 8-hour contest.
 
 ---
 
 <a id="nbr-neon-byte-reduction"></a>
-## NBR: Minimize Over-the-Wire Bytes Swarm (-50% to -77%)
+## NBR: A Swarm That Cuts the Bytes Your App Sends
 
 *Unleash a swarm across transport, WebSocket framing, HTTP compression, payload diffs, and prefetching to slash wire bytes.*
 
 - **Author / Source:** @PatrickToulme (DeepMind) · @theo · [https://x.com/PatrickToulme/status/2127833137883312497](https://x.com/PatrickToulme/status/2127833137883312497)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `delusional` · **Runtimes:** `Neon Swarm`, `Claude Code`, `Codex` · **Discovery Channels:** `theo-t3`, `x-grok`
 
 ```text
+[The goal and the line about labels are the author's. The rest is ours.]
+
 /goal Use a swarm to minimize the total number of bytes sent and received by my application over the wire. Aim for 50% reduction and make PRs as you go.
 
 Label all of the PRs in title as "NBR" (neon byte reduction).
@@ -56,20 +64,24 @@ First establish an automated RX+TX transfer-budget baseline scoreboard, then aud
 ```
 
 - **Verifier / Stop Signal:** Automated RX+TX wire transfer scoreboard across representative session buckets + regression checks in CI.
-- **Observed Outcome / Receipts:** In pingdotgg/t3code, Neon ran 3h 17m and opened 16 [NBR] PRs (#48440–#48543) achieving a 69.1% total wire-byte reduction (up to 77% on uncompressed desktop sessions), Theo merged ALL of them. @patnrv saw 60–75% reductions; @mwinkle added per-PR screenshots & benchmarks.
+- **Observed Outcome / Receipts:** In pingdotgg/t3code, Neon opened 16 pull requests marked [NBR]. 14 were merged and 2 were closed, including the scoreboard and a binary message format. Theo reports 69.1% fewer bytes in a video; the merged result may be smaller, because two parts were left out.
+- **Worth knowing:** Before you paste: this says "Aim for 50% reduction", but not when to stop if your app cannot get there. Add this line: "Stop after 20 pull requests, 12 hours or $AMOUNT, whichever comes first, and report what you reached."
 - **Primary Links:** [receipt 1](https://github.com/pingdotgg/t3code/pull/48441) · [receipt 2](https://github.com/pingdotgg/t3code/pull/48480) · [receipt 3](https://github.com/pingdotgg/t3code/pull/48522) · [receipt 4](https://www.youtube.com/watch?v=fpjDwg-1ATA)
 
 ---
 
 <a id="theo-12h-mobile-perf-loop"></a>
-## 12-Hour 'Anything Over 20ms Dies' Performance Swarm (-86% Latency)
+## 12-Hour Mobile Speed Run: Go After Anything Over 20 ms (86% Faster, by Theo's Account)
 
-*Force the agent to build a measurement harness first, then relentlessly hunt every operation above a hard millisecond budget.*
+*Let the agent build its own benchmark first, then go after everything that takes over 20 milliseconds.*
 
-- **Author / Source:** @theo (Theo Browne) · [https://www.youtube.com/watch?v=fpjDwg-1ATA](https://www.youtube.com/watch?v=fpjDwg-1ATA)
+- **Author / Source:** @theo (Theo Browne) · [https://x.com/theo/status/2128344768203927826](https://x.com/theo/status/2128344768203927826)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `delusional` · **Runtimes:** `Neon Swarm`, `Multi-Model` · **Discovery Channels:** `theo-t3`
 
 ```text
+[Our reconstruction. The post does not give the prompt.]
+
 /goal Make thread opening and navigation dramatically faster across all platforms (aim for >50% reduction in latency).
 
 Step 1: Before changing app code, build a deterministic, reproducible benchmark environment that measures every frame and startup path.
@@ -77,27 +89,32 @@ Step 2: Profile end-to-end and hunt down every single operation taking more than
 Step 3: If the resulting diff is huge, split it cleanly into independently verifiable, mergeable PRs with before/after benchmark tables.
 ```
 
-- **Verifier / Stop Signal:** Self-built reproducible latency benchmark harness measuring cold start, thread open, and per-operation >20ms traces.
-- **Observed Outcome / Receipts:** Where Claude Fable topped out at 20–30%, Gemini 4 Neon ran 12 hours and delivered an 86% performance improvement across all platforms (38k LOC diff, then split into clean PRs like #51419 & #47395).
-- **Primary Links:** [receipt 1](https://github.com/pingdotgg/t3code/pull/51419) · [receipt 2](https://github.com/pingdotgg/t3code/pull/47395)
+- **Verifier / Stop Signal:** Release builds compared on iPhone, iPad and Android, 9 launches per side, with 95 percent intervals. Neon built its own way to measure first.
+- **Observed Outcome / Receipts:** Theo asked three models to make T3 Code's mobile apps reopen threads 50 percent faster. Opus stopped at 8 percent and Fable at 30. Gemini 4 Neon ran for 12 hours and reached 86 percent, with about 36,000 added lines that Theo would not merge. Fable then put the biggest win into about 300 lines, which cut an Android resume from over 4 seconds to under 1.5, and that was merged. A later one by Neon, #51419, made cold reopening about 25 percent faster.
+- **Worth knowing:** Before you paste: this repeats "until no >20ms bottleneck remains", and some steps, such as a network call, may never get that fast. Add this line: "Stop after 12 hours or $AMOUNT, and list what is still over 20 ms and why."
+- **Primary Links:** [receipt 1](https://x.com/theo/status/2128344768203927826) · [receipt 2](https://github.com/pingdotgg/t3code/pull/47395) · [receipt 3](https://github.com/pingdotgg/t3code/pull/51419) · [receipt 4](https://www.youtube.com/watch?v=fpjDwg-1ATA) · [receipt 5](https://youtubesummary.com/summary/fpjDwg-1ATA) · [receipt 6](https://viewrankai.com/tools/youtube-transcript/DkNUoPbqdQ4)
 
 ---
 
 <a id="theo-ts-rust-binary-speed-swarm"></a>
-## Compiler Port + 10-Hour Binary Size & Warm-Start Swarm
+## TypeScript Compiler Port to Rust, Then a 10-Hour Run to Shrink It
 
-*Port a compiler (tsc → Rust) and then unleash a swarm to shrink the binary 6× and accelerate warm starts 20×.*
+*Port a compiler (tsc to Rust), then make it 6 times smaller (by Theo's account), with the full compatibility suite as the judge.*
 
 - **Author / Source:** @theo (pingdotgg/ts-rust) · [https://github.com/pingdotgg/ts-rust](https://github.com/pingdotgg/ts-rust)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `moonshot` · **Runtimes:** `Neon Swarm`, `Claude Code`, `Codex` · **Discovery Channels:** `theo-t3`, `oss-forensics`, `x-grok`
 
 ```text
+[Our version. Theo reads out a real goal in the Dec 5 video at 12:30: iterate until it is half the size of the Go version and faster than bun check and tsrs.]
+
 /goal Minimize release binary size and maximize cold & warm type-checking speed on real-world TypeScript monorepos while maintaining 100% diagnostic compatibility against tsc 7. Run continuous benchmark sweeps against the full compatibility suite and keep only verified wins.
 ```
 
 - **Verifier / Stop Signal:** Full tsc 7 compatibility test suite + release binary byte count + median wall-clock timing on T3 Code with Effect diagnostics.
-- **Observed Outcome / Receipts:** In pingdotgg/ts-rust: Opus 5.5 built a working v0 in 10h (~$24k over 2 weeks); Neon's 10h swarm shrank binary size 5.95× (47.44 MB → 7.97 MB), cut full-suite time ~49%, and hit up to 20× faster warm starts (`tsc-rs --fast` 4.35× faster than `tsc 7`).
-- **Primary Links:** [receipt 1](https://github.com/pingdotgg/ts-rust) · [receipt 2](https://www.youtube.com/watch?v=ND_kRgU_WlY)
+- **Observed Outcome / Receipts:** Opus 5.5 ported the compiler in about 2 weeks for about $24,000 of tokens at API prices. In November 2026 Theo reported that Gemini 4 Neon cut the binary from 47.44 to 7.97 MB in 10 hours, with up to 20 times faster warm starts. We do not see that build in the repo. A new core merged on 2026-12-21 is 12.19 MB, and its fast mode is 6.7 times as fast as tsc 7 on 11 projects (geometric mean, 6 cores).
+- **Worth knowing:** In December 2026 Opus 5.6 moved ts-rust to Anthropic's language Rattle in three days. [ts-rattle](https://github.com/pingdotgg/ts-rattle) gave the same output as ts-rust on 98,000 test cases and took 5.8% less time on average on 11 projects, five of them folders of Ping's own T3 Code. The makers say: "Don't use it for real work". The trick to copy: keep one source that both compilers can build. "With the same bug in both builds, the port is wrong. In one, it is the compiler or our use of it." Before you paste: the /goal line asks for the smallest size and the highest speed, but it gives no number to reach and no limit on time or money. Add this line: "Stop after 10 hours or $AMOUNT, and report the best build that passes the full suite."
+- **Primary Links:** [receipt 1](https://github.com/pingdotgg/ts-rust) · [receipt 2](https://github.com/pingdotgg/ts-rust/pull/215) · [receipt 3](https://www.youtube.com/watch?v=HQlk9RGx2dk) · [receipt 4](https://youtubesummary.com/summary/HQlk9RGx2dk) · [receipt 5](https://viewrankai.com/tools/youtube-transcript/DkNUoPbqdQ4) · [receipt 6](https://github.com/pingdotgg/ts-rattle) · [receipt 7](https://github.com/pingdotgg/ts-rattle/blob/main/docs/rattle-and-rust.md)
 
 ---
 
@@ -107,6 +124,7 @@ Step 3: If the resulting diff is huge, split it cleanly into independently verif
 *Combine 100x speed, 50% code deletion, edge-case hunting, and unlimited-time re-evaluation in one loop.*
 
 - **Author / Source:** @noah_z_zhang (inspired by @poteto) · [https://x.com/noah_z_zhang/status/2128602340743909548](https://x.com/noah_z_zhang/status/2128602340743909548)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `delusional` · **Runtimes:** `Devin`, `Neon Swarm`, `Claude Code`, `Codex` · **Discovery Channels:** `readwise`
 
 ```text
@@ -118,31 +136,36 @@ Step 3: If the resulting diff is huge, split it cleanly into independently verif
 5. Refine this project to the standard of a top-tier engineer
 ```
 
-- **Verifier / Stop Signal:** Benchmark suite verifying speedups + full regression test suite ensuring preserved functionality.
-- **Observed Outcome / Receipts:** Reported 40x+ real speed improvements on test apps when run autonomously.
+- **Verifier / Stop Signal:** The prompt names no check. Add a benchmark and a full regression test before you start.
+- **Observed Outcome / Receipts:** In a reply the author says some runs were over 40x faster. Later screenshots show timings for single functions: 3,864x on one text pattern in a math renderer and 152,257x on a function that builds a text file. Other functions in the first table gained 2x to 327x. No whole-app speed or code is published.
+- **Worth knowing:** Before you paste: this says "Assume you have unlimited time" and gives no limit on rounds or money. Add this line: "Stop after 10 rounds of changing and testing or $AMOUNT, and list what you did not reach."
+- **Primary Links:** [receipt 1](https://x.com/noah_z_zhang/status/2128602340743909548) · [receipt 2](https://x.com/noah_z_zhang/status/2128609109322735917) · [receipt 3](https://x.com/noah_z_zhang/status/2128625068653654492) · [receipt 4](https://x.com/noah_z_zhang/status/2128678878679912677)
 
 ---
 
 <a id="fast-anything-rust-hotpaths"></a>
-## Fast-Anything: Rewrite Only the Slow Hot Paths in Rust
+## Fast-Anything: Change Only the Slow Hot Paths
 
-*Don't rewrite your whole app, profile bottlenecks, port only slow kernels to Rust, verify parity, and benchmark.*
+*Do not rewrite the whole app. Profile it, change or port only the slow parts, check the output is the same, and measure.*
 
-- **Author / Source:** @rammcodes / EL4CTEO/fast-anything · [https://x.com/rammcodes/status/2124218896546992453](https://x.com/rammcodes/status/2124218896546992453)
+- **Author / Source:** EL4CTEO (fast-anything) · [https://github.com/EL4CTEO/fast-anything](https://github.com/EL4CTEO/fast-anything)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `production` · **Runtimes:** `Claude Code`, `Codex`, `Neon Swarm` · **Discovery Channels:** `readwise`, `oss-forensics`
 
 ```text
+[Our own version of the idea, not the tool's text.]
+
 Profile this repository to locate the top real-world CPU/latency bottlenecks.
 For each verified hot path (and ONLY the hot paths: leave the rest of the app untouched):
 1. Write a strict parity test suite capturing current behavior and edge cases.
 2. Rewrite the hot path in Rust with clean FFI / N-API / PyO3 bindings.
 3. Verify 100% output equivalence against the original implementation.
-4. Benchmark before/after throughput and latency; revert if speedup is <2x.
+4. Benchmark before and after. Revert if the gain is not clear of the noise.
 ```
 
-- **Verifier / Stop Signal:** Parity test suite + before/after benchmark harness with >=2x threshold.
-- **Observed Outcome / Receipts:** Popularized via github.com/EL4CTEO/fast-anything as the pragmatic alternative to full-repo rewrites.
-- **Primary Links:** [receipt 1](https://github.com/EL4CTEO/fast-anything)
+- **Verifier / Stop Signal:** The project's checks pass, the output is the same and the time gain is clear of the noise. If not, the change cannot be applied.
+- **Observed Outcome / Receipts:** The tool publishes three results on Windows x64: 1.71x on Zod numeric enums, 1.31x on Zod from source and 1.13x on Vue class and style code. Version 1 ported hot functions to Rust. Version 3 also tries fixes in the same language.
+- **Primary Links:** [receipt 1](https://github.com/EL4CTEO/fast-anything) · [receipt 2](https://github.com/EL4CTEO/fast-anything/blob/main/docs/benchmarks.md) · [receipt 3](https://github.com/EL4CTEO/fast-anything/blob/main/docs/migrating-from-v1.md) · [receipt 4](https://x.com/rammcodes/status/2124218896546992453)
 
 ---
 
@@ -152,14 +175,18 @@ For each verified hot path (and ONLY the hot paths: leave the rest of the app un
 *Low-risk, high-signal diff sweep that parallelizes accidental waterfall awaits across hot code paths.*
 
 - **Author / Source:** @_dylanga (Dylan Garcia) · [https://x.com/_dylanga/status/2117099613022732412](https://x.com/_dylanga/status/2117099613022732412)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `everyday` · **Runtimes:** `Any Agent`, `Claude Code`, `Codex` · **Discovery Channels:** `readwise`
 
 ```text
+[Expanded from the author's one-line prompt]
+
 Do a deep scan of all hot paths in this codebase and fix any unnecessary sequential async function calls (waterfalls that can safely run concurrently with Promise.all / asyncio.gather / tokio::join!). Verify error-handling semantics, ordering dependencies, and concurrency limits for each change.
 ```
 
 - **Verifier / Stop Signal:** Clean, reviewable diffs + unit/integration tests verifying identical semantics and lower p95 latency.
-- **Observed Outcome / Receipts:** Praised for producing small, easy-to-review PRs that reliably uncover real latency wins.
+- **Observed Outcome / Receipts:** The author says the diffs are easy to review and almost always find something good. One user reports that a page went from 218 database requests to 4. Another user's table shows ten of eleven workloads 1.05 to 14.78 times faster at the median. Both counted their own work.
+- **Primary Links:** [receipt 1](https://x.com/_dylanga/status/2117099613022732412) · [receipt 2](https://x.com/FourLeaf_AI/status/2117345997982707792) · [receipt 3](https://x.com/thepaulbalaji/status/2117613232924098785)
 
 ---
 
@@ -169,14 +196,18 @@ Do a deep scan of all hot paths in this codebase and fix any unnecessary sequent
 *Trace every API endpoint down to SQL plans, eliminate N+1s and full table scans, and add exact indexes.*
 
 - **Author / Source:** @pontusab (Pontus Abrahamsson) · [https://x.com/pontusab/status/2127465377127178293](https://x.com/pontusab/status/2127465377127178293)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
 - **Ambition:** `production` · **Runtimes:** `Any Agent`, `Claude Code`, `Codex` · **Discovery Channels:** `readwise`
 
 ```text
+[Adapted: we added the query fixes and the EXPLAIN ANALYZE check]
+
 Go through my API routes and trace every database query they run. Find the tables that are missing indexes, any N+1 queries, and anything that does a full table scan, then add the right indexes and query fixes (verified with EXPLAIN ANALYZE where possible) so the slow endpoints get faster.
 ```
 
 - **Verifier / Stop Signal:** EXPLAIN ANALYZE query plans showing index scans + migration validation + route tests passing.
-- **Observed Outcome / Receipts:** High-ROI database optimization loop regularly run before launches and traffic spikes.
+- **Observed Outcome / Receipts:** Shared as a prompt of the day. No result is published.
+- **Worth knowing:** In PostgreSQL, `EXPLAIN ANALYZE` [really runs the query](https://www.postgresql.org/docs/current/sql-explain.html), so on an UPDATE or DELETE it changes your data. The prompt does not say which database to use: give the agent a copy, never the live one. SmartHR, a Japanese software company, runs a related hunt twice a month: before the fix the agent breaks the old code on purpose and adds a test where none fails, and afterwards old and new code must give the same return values and database writes on the same data. [Its post](https://tech.smarthr.jp/entry/2026/12/24/125610) (in Japanese, December 24, 2026, self-reported) says the nine processes the AI improved all send fewer queries, 33% to 111% of the cut the AI had forecast, but gives no query counts for them, no times and no number of tries.
 
 ---
 
@@ -186,25 +217,31 @@ Go through my API routes and trace every database query they run. Find the table
 *Construct a strict correctness/reasoning eval suite first, then let an agent loop hill-climb Metal GPU kernels.*
 
 - **Author / Source:** @taha_rafiq · [https://x.com/taha_rafiq/status/2130189937157030058](https://x.com/taha_rafiq/status/2130189937157030058)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `moonshot` · **Runtimes:** `Neon Swarm`, `Autoresearch` · **Discovery Channels:** `x-grok`
 
 ```text
+[Our summary of the post and the repo's program.md, not the original prompt.]
+
 /goal Build and optimize a custom Metal 4 inference engine for Qwen4-35B-A3B on Apple Silicon.
 Phase 1: Build a rock-solid end-to-end correctness & reasoning eval suite (0 degenerate loops allowed) before touching optimization.
 Phase 2: Run an autoresearch loop profiling prefill, decode, and native vision kernels, edit one kernel at a time, verify reasoning accuracy holds, keep only verified tok/s wins.
 ```
 
-- **Verifier / Stop Signal:** Reasoning accuracy benchmark (96.4%+, 0 degenerate loops) + measured decode/prefill tok/s on hardware.
-- **Observed Outcome / Receipts:** Hit 206 tok/s decode (2.5× base, 1.9× end-to-end), massive prefill speedup, and 2.85× native vision on M5 Max.
+- **Verifier / Stop Signal:** A fixed suite of 31 reasoning tasks and 6 vision tasks, plus public benchmarks. A change stays only if accuracy holds against the baseline and speed goes up.
+- **Observed Outcome / Receipts:** On an M5 Max the engine decodes about 203 to 206 tokens per second, 2.5 times llama.cpp without speculative decoding, and finishes the test suite 1.9 times faster than llama.cpp with it. Long prompts load 1.7 to 2.2 times faster and images 2.85 times faster to the first token. It passed 27 of 28 reasoning tasks, llama.cpp 26. The repo logs 20 runs, kept and dropped.
+- **Worth knowing:** Before you paste: the loop in phase 2 has no target speed and no limit on time or money. Add this line: "Stop after 50 experiments or $AMOUNT, and do not change the eval suite once phase 2 starts."
+- **Primary Links:** [receipt 1](https://x.com/taha_rafiq/status/2130189937157030058) · [receipt 2](https://github.com/taharafiq/qwen4-metal) · [receipt 3](https://github.com/taharafiq/qwen4-metal/blob/main/results.tsv)
 
 ---
 
 <a id="shopify-liquid-autoresearch"></a>
 ## Shopify Liquid Allocation-Driven Autoresearch (-53% Render Time)
 
-*120 automated edit→test→benchmark→keep/revert cycles eliminating object allocations in a 15-year-old Ruby engine.*
+*About 120 automated edit→test→benchmark→keep/revert cycles cutting object allocations in a 15-year-old Ruby engine. The pull request is not merged.*
 
 - **Author / Source:** @tobi (Tobi Lütke, Shopify) · [https://github.com/Shopify/liquid/pull/2056](https://github.com/Shopify/liquid/pull/2056)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `moonshot` · **Runtimes:** `Autoresearch`, `Claude Code` · **Discovery Channels:** `oss-forensics`, `company-blog`, `x-grok`
 
 ```text
@@ -216,7 +253,7 @@ Run an allocation-driven autoresearch loop on the template engine:
 ```
 
 - **Verifier / Stop Signal:** Full 974-test unit suite + YJIT ThemeRunner benchmark (parse µs, render µs, object allocations).
-- **Observed Outcome / Receipts:** Shopify/liquid PR #2056: 53% faster combined parse+render (7,469µs → 3,534µs), 61% fewer object allocations (62,620 → 24,530), 0 test regressions across ~120 automated experiments.
+- **Observed Outcome / Receipts:** The pull request reports 53% faster parse and render (7,469 to 3,534 microseconds) and 61% fewer object allocations (62,620 to 24,530) after about 120 automated experiments. It has been open since March 2026 and is not in Liquid.
 - **Primary Links:** [receipt 1](https://github.com/Shopify/liquid/pull/2056) · [receipt 2](https://x.com/tobi/status/2032212531846971413)
 
 ---
@@ -227,14 +264,17 @@ Run an allocation-driven autoresearch loop on the template engine:
 *Point a Neon swarm at bloated self-hosted Docker/Python services and rewrite them into tiny, low-RAM Go binaries.*
 
 - **Author / Source:** @thekitze · [https://x.com/thekitze/status/2129833034585366943](https://x.com/thekitze/status/2129833034585366943)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `delusional` · **Runtimes:** `Neon Swarm` · **Discovery Channels:** `x-grok`
 
 ```text
+[Our reconstruction. The post does not give the prompt.]
+
 /goal Use a swarm to audit every self-hosted Python/Node service in this homelab stack, write behavioral integration tests against the running containers, and rewrite each service into a minimal single-binary Go implementation with identical API/UI behavior and drastically lower RAM and CPU usage.
 ```
 
-- **Verifier / Stop Signal:** Behavioral API/UI parity tests + Docker image size and steady-state RSS memory measurements.
-- **Observed Outcome / Receipts:** Rewrote ~99% of self-hosted Python stack into Go; massively slashed RAM usage for identical functionality.
+- **Verifier / Stop Signal:** None published. We suggest behavior tests against the running containers, plus RAM and image size before and after.
+- **Observed Outcome / Receipts:** The author says a Gemini Neon swarm rewrote 99 percent of their homelab apps in Go and freed a lot of RAM for the same functions. No before and after numbers and no parity check are published.
 
 ---
 
@@ -244,16 +284,19 @@ Run an allocation-driven autoresearch loop on the template engine:
 *Turn a 6-second multi-DB dashboard load into sub-second via disk caches, selective decoding, and WAL stat short-circuits.*
 
 - **Author / Source:** @theo (pingdotgg/t3code) · [https://github.com/pingdotgg/t3code/pull/49160](https://github.com/pingdotgg/t3code/pull/49160)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `production` · **Runtimes:** `Neon Swarm`, `Claude Code` · **Discovery Channels:** `theo-t3`, `oss-forensics`
 
 ```text
+[Our reconstruction from the pull request. The exact prompt is not in it.]
+
 /goal Cut cold load time of the Usage tab across multi-machine histories by 90% without changing accuracy, deduplication, or consent boundaries.
 Profile real traces on large datasets (hundreds of SQLite DBs + thousands of transcript files), add persistent atomic disk caches, selective protobuf/WAL stat short-circuits, and verify exact numeric parity with the uncached path.
 ```
 
-- **Verifier / Stop Signal:** Exact numeric parity tests against uncached scans + real-trace cold load and window-switch latency measurements.
+- **Verifier / Stop Signal:** Benchmarks on real history before and after, 250 unit tests (some check the new summed results against exact totals), 18 web and mobile usage tests, and 11 review rounds by a second model.
 - **Observed Outcome / Receipts:** t3code PR #49160 cut cold loads from >6s (4.4s first paint) and >300ms window switches down by ~90%.
-- **Primary Links:** [receipt 1](https://github.com/pingdotgg/t3code/pull/49160)
+- **Primary Links:** [receipt 1](https://github.com/pingdotgg/t3code/pull/49160) · [receipt 2](https://github.com/pingdotgg/t3code/issues/50658)
 
 ---
 
@@ -263,6 +306,7 @@ Profile real traces on large datasets (hundreds of SQLite DBs + thousands of tra
 *Iteratively tree-shake, lazy-load, and replace heavy dependencies until the production bundle sits under a hard KB ceiling.*
 
 - **Author / Source:** loops.elorm.xyz · @elvismei627 · [https://x.com/elvismei627/status/2130242223929164235](https://x.com/elvismei627/status/2130242223929164235)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
 - **Ambition:** `everyday` · **Runtimes:** `Claude Code`, `Codex`, `Neon Swarm` · **Discovery Channels:** `existing-directory`, `x-grok`
 
 ```text
@@ -270,7 +314,8 @@ Profile real traces on large datasets (hundreds of SQLite DBs + thousands of tra
 ```
 
 - **Verifier / Stop Signal:** Production build size script outputting gzipped KB + passing E2E/unit tests.
-- **Observed Outcome / Receipts:** Classic non-ML adaptation of Karpathy's one-metric keep-or-revert loop for frontend performance.
+- **Observed Outcome / Receipts:** No run of this exact prompt was found. Microsoft Clarity ran the same kind of loop on its own script (October 2026): change, measure the compressed size, run the tests, then keep or undo. After more than 50 experiments the script was 1,257 gzip bytes smaller, a 4.5% cut.
+- **Primary Links:** [receipt 1](https://x.com/elvismei627/status/2130242223929164235) · [receipt 2](https://clarity.microsoft.com/blog/how-we-made-clarity-js-smaller/)
 
 ---
 
@@ -280,30 +325,39 @@ Profile real traces on large datasets (hundreds of SQLite DBs + thousands of tra
 *How to loop on migrating a mission-critical production API when verifying edge-case parity is harder than writing the Rust code.*
 
 - **Author / Source:** Anthropic Engineering · [https://www.anthropic.com/research/migrating-api-to-rust](https://www.anthropic.com/research/migrating-api-to-rust)
+- **Evidence:** `vendor` (the main result comes from someone who sells the agent, model or tool)
 - **Ambition:** `moonshot` · **Runtimes:** `Claude Code`, `Enterprise Harness` · **Discovery Channels:** `anthropic`
 
 ```text
-Live-system migration loop (when generation is easier than verification):
-1. Build a shadow-traffic differential verifier comparing every status code, header, streaming chunk, and error edge case between the legacy Python service and the new Rust service.
-2. Replay real anonymized request corpora and fuzz malformed inputs; cluster every behavioral divergence.
-3. Loop: fix the highest-frequency divergence in Rust, re-run the full differential corpus, and expand regression tests until divergence reaches zero before progressive traffic cutover.
+[Our summary of the post. Anthropic published no prompt. The line marked Ours is our addition.]
+
+Move a live service when checking is harder than writing:
+1. Send each live request through the old and the new version. The model runs once and both versions handle the same reply.
+2. Compare every step on the way in and on the way out. Every step must match exactly.
+3. Log only the place and the size of a difference, not the customer's text.
+4. Group the differences. Send each new kind to an agent to fix, and have an engineer review the fix.
+5. After the fix is deployed, check it again on live traffic. Move public traffic only when the match holds.
+[Ours] Until then, users get only the old version's reply, and the new version must not save, send or charge anything. A person moves the traffic, in small steps, with a quick way back.
 ```
 
-- **Verifier / Stop Signal:** Zero behavioral divergence across shadow-traffic differential replay + latency/memory benchmarks.
-- **Observed Outcome / Receipts:** Anthropic migrated their core production Messages API (serving customers, Claude Code, and Cowork) from Python to Rust (Nov 2026).
+- **Verifier / Stop Signal:** Shadow traffic: the model runs once, both versions handle the same request and reply, and every step must match exactly. Only the place and size of a difference are logged, not the text. Engineers review each fix.
+- **Observed Outcome / Receipts:** The Rust API uses about 70 percent less CPU per request and cuts median time to first token by about 20 percent. Claude wrote the first version of the core in about a week. In April it passed about 98 percent of its tests but matched only about a quarter of production inputs, so most of the work was checking. In a November 2026 interview the team said it iterated until all responses were identical. Public traffic moved to Rust in September 2026.
 - **Primary Links:** [receipt 1](https://www.anthropic.com/research/migrating-api-to-rust)
 
 ---
 
 <a id="proof-of-possibility-cross-model"></a>
-## Proof-of-Possibility Cross-Model Handoff Loop (Neon → Opus/Fable)
+## Proof-of-Possibility Cross-Model Handoff Loop (Neon to Fable)
 
-*Let Gemini Neon go wild for hours to prove an 'impossible' speedup, then hand its diff to Claude Opus/Fable to re-engineer cleanly.*
+*Let one model run for hours to prove that a hard speed goal can be met. Then give its branch to a second model to rebuild cleanly.*
 
 - **Author / Source:** @theo (Theo Browne) · [https://www.youtube.com/watch?v=fpjDwg-1ATA](https://www.youtube.com/watch?v=fpjDwg-1ATA)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `delusional` · **Runtimes:** `Multi-Model / Council`, `Neon Swarm`, `Claude Code` · **Discovery Channels:** `theo-t3`
 
 ```text
+[Our version. Theo's own hand-off line was: Can we get the biggest wins into simpler, smaller PRs somehow?]
+
 Phase 1 (Explorer. Gemini 4 Neon Swarm):
 "/goal Push this metric past 50% improvement. Build a benchmark harness first and don't stop until you prove it's possible."
 
@@ -312,48 +366,56 @@ Phase 2 (Craftsman: Claude Opus / Fable):
 ```
 
 - **Verifier / Stop Signal:** Preserved benchmark speedup from Phase 1 + clean, minimal, review-approved architecture in Phase 2.
-- **Observed Outcome / Receipts:** Theo's signature multi-model workflow combining Neon's relentless multi-hour performance hunting with Claude's code elegance.
+- **Observed Outcome / Receipts:** Theo ran both steps. Gemini 4 Neon reached 86 percent on a mobile speed goal in 12 hours, where other models had stopped at 8 and 30, with 36,000 added lines that Theo would not merge. Theo then gave that work to Claude Fable. In about an hour it had the biggest win in about 300 lines: Android resumed in under 1.5 seconds instead of over 4. That one was merged.
+- **Worth knowing:** Before you paste: Phase 1 says "don't stop until you prove it's possible" with no limit on hours or money, and the 86% in Phase 2 is a fixed number, not your result. Add this line: "Stop Phase 1 after 8 hours or $AMOUNT, report the best gain you measured, and use that number in Phase 2."
+- **Primary Links:** [receipt 1](https://viewrankai.com/tools/youtube-transcript/DkNUoPbqdQ4) · [receipt 2](https://www.youtube.com/watch?v=DkNUoPbqdQ4) · [receipt 3](https://x.com/theo/status/2128344768203927826) · [receipt 4](https://github.com/pingdotgg/t3code/pull/47395) · [receipt 5](https://www.youtube.com/watch?v=fpjDwg-1ATA)
 
 ---
 
 <a id="cloudflare-vinext-1100-framework-rewrite"></a>
-## Cloudflare `vinext`: Clean-Room Framework Reimplementation in 1 Week ($1,100)
+## Cloudflare vinext: Next.js Rebuilt on Vite in One Week for About $1,100 in Tokens
 
-*Use an upstream framework's public API & test suite as a machine-readable spec to clean-room reimplement Next.js on Vite across ~800 coding sessions.*
+*Use a framework's public API and its own tests as the specification, and rebuild it on a new base over about 800 coding sessions.*
 
 - **Author / Source:** Steve Faulkner (Cloudflare · cloudflare/vinext) · [https://github.com/cloudflare/vinext](https://github.com/cloudflare/vinext)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `moonshot` · **Runtimes:** `Claude Code`, `Autonomous Harness` · **Discovery Channels:** `oss-forensics`, `company-blog`
 
 ```text
+[Our reconstruction from the blog post, not a published prompt.]
+
 /goal Clean-room reimplement the target framework's public API surface on a modern faster core (e.g., Next.js App/Pages Router on Vite):
 1. Treat the upstream framework's public API contract and test fixtures as the authoritative specification.
 2. Build module by module (routing, SSR/RSC, server actions, middleware, caching), writing compatibility tests for every API surface before moving on.
 3. Run the full compatibility suite + real production sample apps after every batch; maintain an explicit 'Known Gaps' matrix so progress is brutally transparent.
 ```
 
-- **Verifier / Stop Signal:** Thousands of compatibility unit & integration tests + real upstream sample apps building and deploying cleanly.
-- **Observed Outcome / Receipts:** cloudflare/vinext (9,465★): built in ~1 week across ~800 AI coding sessions by 1 engineering director for ~$1,100 in tokens; faster builds, smaller bundles, native Workers deployment.
-- **Primary Links:** [receipt 1](https://github.com/cloudflare/vinext) · [receipt 2](https://blog.cloudflare.com/vinext/)
+- **Verifier / Stop Signal:** Over 1,700 Vitest tests and 380 Playwright tests, some ported from the Next.js suite, plus the App Router Playground.
+- **Observed Outcome / Receipts:** One engineering manager directed Claude through more than 800 sessions in under a week, for about $1,100 in tokens. On one 33-route test app, builds were up to 4.4 times faster and client bundles 57 percent smaller than Next.js 16. Three days after launch a security company published 24 findings it had checked by hand, and says they were fixed. Version 1.0 came out on 2026-09-28, with some Next.js features still incomplete.
+- **Primary Links:** [receipt 1](https://github.com/cloudflare/vinext) · [receipt 2](https://blog.cloudflare.com/vinext/) · [receipt 3](https://vinext.dev/blog/vinext-1-0) · [receipt 4](https://www.hacktron.ai/blog/hacking-cloudflare-vinext)
 
 ---
 
 <a id="rightnow-autokernel-triton"></a>
 ## AutoKernel: Sleep-to-Optimized Triton & CUDA GPU Kernel Autoresearch
 
-*Hand it any PyTorch model, go to sleep, and wake up to profiled, bit-verified Triton or CUDA C++ kernels.*
+*The makers say: hand it any PyTorch model, go to sleep, and wake up to profiled Triton or CUDA C++ kernels that were checked against PyTorch.*
 
 - **Author / Source:** RightNow-AI (RightNow-AI/autokernel) · [https://github.com/RightNow-AI/autokernel](https://github.com/RightNow-AI/autokernel)
+- **Evidence:** `vendor` (the main result comes from someone who sells the agent, model or tool)
 - **Ambition:** `high` · **Runtimes:** `Claude Code`, `Codex`, `Autoresearch` · **Discovery Channels:** `oss-forensics`
 
 ```text
+[Our summary of program.md in the repo. The repo's own start line is: Read program.md and let's kick off a new experiment. Start with setup.]
+
 Point AutoKernel at a target PyTorch model:
 1. Profile the model to rank hotspot operators by wall-clock GPU latency.
 2. Isolate the top bottleneck op into a single mutable Triton / CUDA C++ kernel file with a locked PyTorch reference correctness & numerical-tolerance harness.
-3. Run an unbounded keep-or-revert loop overnight: mutate tiling, shared-memory layout, warp specialization, or op fusion → verify numerical match against PyTorch reference → benchmark latency/bandwidth → keep improvements, git-revert regressions, repeat forever.
+3. Run an unbounded keep-or-revert loop overnight: mutate tiling, shared-memory layout, warp specialization, or op fusion → verify numerical match against PyTorch reference → benchmark latency/bandwidth → keep improvements, git-revert regressions, repeat forever. (The authors set no limit. Set your own: a number of runs, hours or dollars.)
 ```
 
-- **Verifier / Stop Signal:** Bit/tolerance numerical equivalence against locked PyTorch reference + GPU microbenchmark latency.
-- **Observed Outcome / Receipts:** 1,652★ open-source GPU kernel autoresearch loop applying Karpathy's single-file experiment loop directly to Triton and CUDA C++ optimization.
+- **Verifier / Stop Signal:** Five correctness checks against a fixed PyTorch reference, then a fixed benchmark. A change must gain at least 1% to be kept, unless it is equal in speed and simpler.
+- **Observed Outcome / Receipts:** The repo's chart shows one run on an H100 GPU: 95 experiments in about 8 hours, 40 kept, 46 reverted and 9 crashed. A 4096 by 4096 matrix multiply went from 18.3 to 187.1 TFLOPS, 1.31 times PyTorch's own version. The raw log is not in the repo, and the maker now sells this as a service.
 - **Primary Links:** [receipt 1](https://github.com/RightNow-AI/autokernel)
 
 ---
@@ -364,30 +426,37 @@ Point AutoKernel at a target PyTorch model:
 *Two commands that discover what to measure in your repo, instrument the benchmark automatically, and run parallel subagent tree search.*
 
 - **Author / Source:** evo-hq (evo-hq/evo) · [https://github.com/evo-hq/evo](https://github.com/evo-hq/evo)
+- **Evidence:** `vendor` (the main result comes from someone who sells the agent, model or tool)
 - **Ambition:** `high` · **Runtimes:** `Any Agent`, `Claude Code`, `Codex`, `Autoresearch` · **Discovery Channels:** `oss-forensics`
 
 ```text
+[Our summary of the README. To run the real tool, use /evo:discover and then /evo:optimize.]
+
 Turn any codebase into a tree-search optimization loop:
 1. Auto-Discover & Instrument: inspect the repo to identify its highest-leverage measurable metric (latency, throughput, memory, accuracy, bundle size) and synthesize a locked, reproducible benchmark harness.
 2. Parallel Tree Search: instead of greedy linear hill-climbing (which gets trapped in local optima), spawn parallel subagents exploring diverse architectural branches from the top-K frontier nodes.
 3. Score every branch against the locked benchmark, prune regressions, and compound winners.
 ```
 
-- **Verifier / Stop Signal:** Auto-instrumented deterministic benchmark + parallel branch scoring across frontier nodes.
-- **Observed Outcome / Receipts:** 1,533★ open-source autoresearch orchestrator (Zenodo-archived) generalizing single-file hill-climbing into full-codebase parallel tree search.
-- **Primary Links:** [receipt 1](https://github.com/evo-hq/evo)
+- **Verifier / Stop Signal:** A benchmark score plus gates. A gate is any command that must pass, such as the test suite or a minimum score on held-out cases. A change that fails a gate is dropped even if its score is higher.
+- **Observed Outcome / Receipts:** By the maker's own report (May 2026): in one run of 50 experiments, evo rewrote the skill files of Claude Code, and right answers on 20 public SealQA questions rose from 5 to 11. No test on new questions is given, so the gain may not carry over. By default the loop stops after five rounds with no gain.
+- **Worth knowing:** Meituan (China) ran one model project both ways: one line of tries did 10 training jobs in 3 days with no breakthrough, then 3 or 4 rival guesses at a time did 12 jobs in 4.7 hours and reached the goal. The team calls that 18 times faster, but it counts every parallel job, the second way came later on the same project, and the post gives no scores and no number of machines ([post in Chinese](https://tech.meituan.com/2026/10/22/LOOP-AutoResearch.html), October 22, 2026, self-reported). Before you paste: this summary runs many agents at once with no limit on rounds or money, and it leaves out the tool's gates, such as your test suite. Add this line: "Stop after 5 rounds or $AMOUNT, and drop any change that fails the test suite."
+- **Primary Links:** [receipt 1](https://github.com/evo-hq/evo) · [receipt 2](https://x.com/alokbishoyi97/status/2059610305408462898) · [receipt 3](https://routerplus.com/blog/using-autoresearch-to-improve-harness-skills)
 
 ---
 
 <a id="depyler-overnight-compiler-80"></a>
-## Depyler Overnight 80% Single-Shot Compile Loop (`.claude/commands/overnight-80.md`)
+## Depyler: An Overnight Command That Aims for 80% (the Goal Took Two Months)
 
 *Checked-in 50-iteration overnight compiler-convergence loop for a Python→Rust transpiler that self-heals dirty git state and grinds corpus compile pass rate all night.*
 
 - **Author / Source:** PAIML (paiml/depyler) · [https://github.com/paiml/depyler/blob/main/.claude/commands/overnight-80.md](https://github.com/paiml/depyler/blob/main/.claude/commands/overnight-80.md)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `high` · **Runtimes:** `Claude Code`, `Any Agent` · **Discovery Channels:** `oss-forensics`
 
 ```text
+[Our short version of overnight-80.md in the repo.]
+
 Autonomous 50-iteration compiler-convergence loop (handles ANY starting repo state):
 1. Pre-Flight Self-Heal: if uncommitted work exists, run `cargo test`; commit if green, stash with timestamp if red; pull latest `main`; rebuild & reinstall the release transpiler binary.
 2. Loop up to 50 iterations:
@@ -397,8 +466,9 @@ Autonomous 50-iteration compiler-convergence loop (handles ANY starting repo sta
 ```
 
 - **Verifier / Stop Signal:** `cargo test` + release binary rebuild + corpus-wide single-shot Rust compile pass rate.
-- **Observed Outcome / Receipts:** Live checked-in overnight compiler loop inside `paiml/depyler`, surfaced via GitHub code-search dorking (`path:.claude/commands overnight`).
-- **Primary Links:** [receipt 1](https://github.com/paiml/depyler/blob/main/.claude/commands/overnight-80.md)
+- **Observed Outcome / Receipts:** The command was added on 30 November 2025. A commit in its format that day reads 23.2% to 23.9%, and the rate was 39.6% on 2 December. The 80% goal was called met on 27 January 2026 (256 of 320 files), after type hints were added to some of the Python test files. A 100% claim one day earlier was withdrawn within minutes, because the full set showed 34.83%. The commits do not say how much of this came from the overnight command.
+- **Worth knowing:** Before you paste: the score is how many files compile, so a program that compiles and gives wrong results still counts, and no step in this short version forbids changing the corpus files. Add this line: "Do not edit, add or remove corpus files. Count a program that can run only if its output matches the Python one, and tell me how many were only compiled."
+- **Primary Links:** [receipt 1](https://github.com/paiml/depyler/blob/main/.claude/commands/overnight-80.md) · [receipt 2](https://github.com/paiml/depyler/commit/b60a2ad5) · [receipt 3](https://github.com/paiml/depyler/commit/6affe3df) · [receipt 4](https://github.com/paiml/depyler/commit/9c032d0f168a5dbdde3e14c053119a82556338a5) · [receipt 5](https://github.com/paiml/depyler/commit/d115dbec2a9f2bb923b814f67318cb7628dbf9f5)
 
 ---
 
@@ -408,30 +478,37 @@ Autonomous 50-iteration compiler-convergence loop (handles ANY starting repo sta
 *No portability layer, no model zoo: let Gemini 4 Neon + autoresearch build a hardware-specialized Rust/CUDA serving engine from scratch for ~$500 of tokens.*
 
 - **Author / Source:** Tobi Lütke (@tobi, Shopify CEO) · [https://x.com/tobi/status/2127894467030253948](https://x.com/tobi/status/2127894467030253948)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `delusional` · **Runtimes:** `Neon Swarm`, `Autoresearch` · **Discovery Channels:** `x-grok`, `oss-forensics`
 
 ```text
+[Rebuilt by us from the README and AGENTS.md. Tobi did not publish the prompt.]
+
 Build a hardware-specialized Rust + CUDA LLM inference engine from scratch targeting ONE fixed machine (zero hardware configuration, zero portability layer, zero alternate-machine support):
 - Optimize both single-stream interactive latency and concurrent coding-agent throughput without sacrificing numerical correctness or model quality.
 - Benchmark every candidate head-to-head against native expert-tuned vLLM on identical precision/context/temperature settings.
 - Loop autonomously (modify kernels/runtime → verify exactness → benchmark decode tok/s & cold startup → keep improvements, revert regressions).
 ```
 
-- **Verifier / Stop Signal:** Head-to-head numerical equivalence & throughput/startup benchmark vs native vLLM on fixed DGX Station GB300 hardware.
-- **Observed Outcome / Receipts:** Open-sourced at `tobi/dgx-station-autoresearch` (186★, 2,009 likes on X): ~$500 of tokens produced a scratch Rust+SM103 CUDA engine running 50%+ faster than expert-tuned vLLM, 50× faster startup, and 500 tok/s output.
+- **Verifier / Stop Signal:** Head to head run against native vLLM on the same machine: speed, start time, hidden grader tests and 200 MMLU-Pro questions.
+- **Observed Outcome / Receipts:** Tobi says it took about $500 of tokens. The README table, from one DGX Station, shows 384 to 434 tokens per second against 254 for vLLM, which is 1.5 to 1.7 times faster. Output text alone reached 503. Start time was 5 seconds against about 250. On 200 MMLU-Pro questions it scored 84.0% against 84.5%.
+- **Worth knowing:** Before you paste: this says "Loop autonomously" and gives no end and no limit on money. Add this line: "Stop after 100 tries, after 20 tries in a row with no gain, or at $AMOUNT."
 - **Primary Links:** [receipt 1](https://x.com/tobi/status/2127894467030253948) · [receipt 2](https://github.com/tobi/dgx-station-autoresearch)
 
 ---
 
 <a id="danielsapkota-50ms-polymarket-hft"></a>
-## 50ms Round-Trip Without Colocation: 8-Hour Infra & HFT Execution Loop
+## Asked for a 50 ms Round Trip Without Colocation: an 8-Hour Latency Loop
 
-*Give an AI agent full DevOps/SDK access and an 'impossible' latency mandate until your non-colocated orders hit 2ms median / 5ms p95.*
+*Give an agent your cloud setup and a latency target that sounds impossible, then let it work on every layer for hours.*
 
 - **Author / Source:** Daniel Sapkota (@danielsapkota) · [https://x.com/danielsapkota/status/2129975495286738959](https://x.com/danielsapkota/status/2129975495286738959)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `delusional` · **Runtimes:** `Any Agent`, `Neon Swarm`, `Claude Code` · **Discovery Channels:** `x-grok`
 
 ```text
+[Our longer version. The post only gives this: keep going until you can achieve a 50ms round trip on my orders without colocation.]
+
 Keep going until you achieve a <50ms round-trip order latency from exchange price update to order submission WITHOUT colocation.
 You have full access to our DevOps infrastructure, networking topology, and signing SDK.
 - Measure end-to-end median and p95 latency on every iteration.
@@ -439,9 +516,10 @@ You have full access to our DevOps infrastructure, networking topology, and sign
 - Never stop at incremental 10% wins; re-architect until the latency floor is physically bounded by speed-of-light.
 ```
 
-- **Verifier / Stop Signal:** Live end-to-end exchange-tick-to-order median & p95 millisecond telemetry.
-- **Observed Outcome / Receipts:** Discovered via `quoted_tweet_id:` dork on `@poteto` (1,980 likes): in an 8-hour autonomous run, AI spun up AWS internal-network UDP listeners in `ap-northeast-1` + `us-east-1` feeding an `eu-west-1` sender and cut SDK signing from 48ms → 0.02ms, dropping total latency from ~200ms to 2ms (5ms p95), 283 trades at 75% win rate.
-- **Primary Links:** [receipt 1](https://x.com/danielsapkota/status/2129975495286738959)
+- **Verifier / Stop Signal:** Time from local price receipt to order sent, median and p95, as shown in the author's table.
+- **Observed Outcome / Receipts:** Self-reported, from an 8-hour run. The author's table shows the time from local price receipt to order sent at 2.91 ms median and 5.64 ms p95, down from 121 ms on one request. Signing fell from 43.8 ms to 0.02 ms by preparing the signature early. The 50 ms target was not met: the author later wrote that the full trip averages about 200 ms, because the other side's server is slow. They report about 283 trades in a month with a 75% win rate, until a rival with colocation pushed them out.
+- **Worth knowing:** This prompt gives the agent your cloud setup and the key that signs real orders, and it sets no limit on money, orders or hours. Use a test account or a key that can only sign small orders, and set a cap on cloud cost and on time before you leave it alone.
+- **Primary Links:** [receipt 1](https://x.com/danielsapkota/status/2129975495286738959) · [receipt 2](https://x.com/danielsapkota/status/2130054026603417711)
 
 ---
 
@@ -451,9 +529,12 @@ You have full access to our DevOps infrastructure, networking topology, and sign
 *Ask Neon overnight to squeeze 20k lines of custom Metal & C++ kernels out of 3-year-old consumer hardware lacking native FP4/FP8 units.*
 
 - **Author / Source:** Tianyi Zhang (@mycharmspace) · [https://x.com/mycharmspace/status/2129810052353823104](https://x.com/mycharmspace/status/2129810052353823104)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `delusional` · **Runtimes:** `Neon Swarm`, `Antigravity` · **Discovery Channels:** `x-grok`
 
 ```text
+[Rebuilt by us from the post. The author says it was a single prompt but did not publish it.]
+
 Optimize local serving of this looped-MoE model on my 64GB M2 Ultra Mac Studio (no native FP4/FP8 hardware).
 - Build a locked numerical correctness verification suite first so zero optimizations silently degrade output quality.
 - Run autonomous profiling & kernel-synthesis experiments overnight targeting maximum decode tok/s: custom Metal/C++ in-register dequantization, load-balanced MoE scheduling, and zero-CPU-roundtrip speculative decoding.
@@ -472,9 +553,12 @@ Optimize local serving of this looped-MoE model on my 64GB M2 Ultra Mac Studio (
 *Turn vague AGENTS.md guidelines into continuous, historically tracked gauges (perf, CPU, memory, UI/UX, bundle size) published on `main` for agents to hill-climb.*
 
 - **Author / Source:** jxom / wevm (@_jxom · wevm/uphill) · [https://github.com/wevm/uphill](https://github.com/wevm/uphill)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
 - **Ambition:** `production` · **Runtimes:** `Any Agent`, `Claude Code`, `Codex` · **Discovery Channels:** `x-grok`, `oss-forensics`
 
 ```text
+[Our summary of the README. The repo's own prompt is: Read github.com/wevm/uphill, then set up Uphill in my project. Use the SKILL.md to devise deep metrics with ambitious targets.]
+
 Convert prose quality guidelines into continuous hill-climbing gauges with `uphill`:
 1. Define executable metric packs (performance, CPU, memory, UI/UX, bundle size) that emit a single composite score + visual HTML gauge report on every commit/PR.
 2. Track historical trends on `main` via GitHub Actions.
@@ -482,7 +566,8 @@ Convert prose quality guidelines into continuous hill-climbing gauges with `uphi
 ```
 
 - **Verifier / Stop Signal:** Continuous multi-pack gauge report (perf, CPU, memory, UI/UX, bundle) + historical regression tracking.
-- **Observed Outcome / Receipts:** Discovered via X `url:github.com` dork (150 likes, 89★ `wevm/uphill` repo): bridges the gap between static `AGENTS.md` wishes and continuous measurable hill-climbing.
+- **Observed Outcome / Receipts:** A public tool that scores its own repo on every change to main. The author says it works quite well, but gives no before and after numbers.
+- **Worth knowing:** Before you paste: this says "loop until the composite score climbs without regressing any sibling pack", with no limit on rounds if that never happens. Add this line: "Stop after 10 rounds or $AMOUNT, do not change a metric pack while you climb, and show me the scores before and after."
 - **Primary Links:** [receipt 1](https://github.com/wevm/uphill) · [receipt 2](https://x.com/_jxom/status/2128694750039691729)
 
 ---
@@ -493,9 +578,12 @@ Convert prose quality guidelines into continuous hill-climbing gauges with `uphi
 *Formal Algorithm Engineering skill for Codex (`$aae`) & Claude Code (`/aae`): state a falsifiable hypothesis & prediction, verify exact output equivalence, emit numbered `patches/` + per-hypothesis PDF report.*
 
 - **Author / Source:** CHSZLab (Heidelberg Algorithm Engineering · arXiv:2609.07204) · [https://github.com/CHSZLab/AgenticAlgorithmEngineering](https://github.com/CHSZLab/AgenticAlgorithmEngineering)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `frontier` · **Runtimes:** `Codex`, `Claude Code`, `Any Agent` · **Discovery Channels:** `github-dork`, `oss-forensics`
 
 ```text
+[Our summary of AAE.md and the README.]
+
 Invoke `$aae` (Codex) or `/aae` (Claude Code) with `AAE.md` to optimize running time, throughput, quality, or memory via the Algorithm Engineering cycle:
 1. Build a realistic model of the system (hardware counters, memory hierarchy, input distribution) and run a baseline benchmark.
 2. Before writing code, state an explicit FALSIFIABLE HYPOTHESIS and quantitative prediction.
@@ -507,8 +595,8 @@ Invoke `$aae` (Codex) or `/aae` (Claude Code) with `AAE.md` to optimize running 
 ```
 
 - **Verifier / Stop Signal:** Exact output equivalence check against the original baseline (preventing speedup-via-wrong-answer cheating) + reproducible benchmark measurements + numbered patch & PDF report artifacts.
-- **Observed Outcome / Receipts:** 187★ + Zenodo DOI + peer-reviewed paper (`arXiv:2609.07204`, 13th DIMACS Implementation Challenge) applying AAE to improve state-of-the-art shared-memory exact minimum cuts.
-- **Primary Links:** [receipt 1](https://github.com/CHSZLab/AgenticAlgorithmEngineering) · [receipt 2](https://arxiv.org/abs/2609.07204)
+- **Observed Outcome / Receipts:** In the paper, agents sped up VieCut, an exact minimum cut solver its authors had already tuned by hand. On real-world k-cores it ran 1.28 times faster on one thread and 1.63 times on 32 threads. On the DIMACS core instances the factors were 6.26 and 127. The later v2.0 release reports 8.9 times on one thread over 53 instances, with every cut unchanged.
+- **Primary Links:** [receipt 1](https://github.com/CHSZLab/AgenticAlgorithmEngineering) · [receipt 2](https://arxiv.org/abs/2609.07204) · [receipt 3](https://github.com/KaHIP/VieCut/releases/tag/v2.0)
 
 ---
 
@@ -518,17 +606,23 @@ Invoke `$aae` (Codex) or `/aae` (Claude Code) with `AAE.md` to optimize running 
 *Hand Claude Code direct SSH access to a dedicated GPU-equipped VPS running your real audio transcription & diarization codebase and let it experiment end-to-end against live throughput.*
 
 - **Author / Source:** @arvidkahl (Arvid Kahl) · [https://x.com/arvidkahl/status/2130675065406497268](https://x.com/arvidkahl/status/2130675065406497268)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `high` · **Runtimes:** `Claude Code`, `SSH + GPU VPS` · **Discovery Channels:** `x-dorks`
 
 ```text
-Give your coding agent full SSH access to a dedicated, isolated GPU-equipped VPS containing your real inference/transcription codebase and representative workload samples:
+[The author's own condensed prompt, copied from a picture in a reply]
 
-"Make this 50% faster. You have full SSH access to this GPU VPS with my current transcription and diarization codebase. Profile the real GPU/CPU/IO pipeline, form hypotheses, run controlled experiments directly on the hardware, verify transcription + diarization quality does not regress, and iterate until you hit the biggest real throughput win you can prove."
+I'm giving you one isolated test server that mirrors production. It is the only machine you may log into, and nothing you do there may reach production. Show me every command you run on it. Production you may only observe, through read-only data I give you.
+
+Your job: make this system better, and prove it. First measure today's system on real production samples, so you know what "normal" looks like. Then research what others have tried, list the ideas, and test each as its own experiment against that baseline. Check quality against an independent reference, not only against the system's own output. Be suspicious of your own numbers: re-run surprising results, find out why they happen, and correct earlier claims openly when you were wrong. Remember that an error that shows once on one server will show hundreds of times across the fleet. An idea wins only if quality, speed, resource use and stability are all at least as good as today. If any one of them dips, we don't ship it.
+
+Keep a live journal page I can read in a minute: one tab per experiment, the verdict and your honest estimate of the chance it ends as a win at the top, how far along it is, the details below, always compared with today's system. Keep working while I'm away: check every ten minutes that work is really still running, and start the next step yourself. When a decision is truly mine, ask it as multiple choice. Ship every winner as a small change behind a switch that is off by default, tested on the test server first.
 ```
 
-- **Verifier / Stop Signal:** Live GPU VPS throughput benchmark + transcription/diarization quality check before deploying to production.
-- **Observed Outcome / Receipts:** Posted Dec 9, 2026 with verified production metrics dashboard: in under 3 hours of autonomous GPU-VPS experimentation, production throughput jumped from an average of 2,986 to 13,046 (+337% / 4.37× faster) with higher output quality.
-- **Primary Links:** [receipt 1](https://x.com/arvidkahl/status/2130675065406497268)
+- **Verifier / Stop Signal:** Throughput before and after, plus a quality test on fresh production audio every 30 minutes.
+- **Observed Outcome / Receipts:** Self-reported. After less than 3 hours of work by the agent, a new engine went live on 5 December 2026. The author's chart shows average throughput going from 2,986 to 13,046, about 4.4 times, with no unit. The author says tests on fresh audio also show fewer wrong, missed and invented words, but gives no figures.
+- **Worth knowing:** Before you paste: this says "Keep working while I'm away" and gives no end and no limit on time or money. Add this line: "Stop after 6 hours or $AMOUNT."
+- **Primary Links:** [receipt 1](https://x.com/arvidkahl/status/2130675065406497268) · [receipt 2](https://x.com/arvidkahl/status/2130691370029350927) · [receipt 3](https://x.com/arvidkahl/status/2130694724998824062)
 
 ---
 
@@ -538,9 +632,12 @@ Give your coding agent full SSH access to a dedicated, isolated GPU-equipped VPS
 *Collapse 13 click/wait browser tools into one `RunCode` Playwright tool, then let offline optimization agents rewrite site playbooks under an alternating-trial RRSI statistical noise floor.*
 
 - **Author / Source:** Arun Patro, Jalen Xing, Junho Choi & Jeff Zheng / Ramp Builders · [https://builders.ramp.com/post/browser-automation-as-a-code-optimization-problem](https://builders.ramp.com/post/browser-automation-as-a-code-optimization-problem)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `production` · **Runtimes:** `Any Agent`, `Codex`, `Claude Code`, `CI Loop` · **Discovery Channels:** `company-blog`
 
 ```text
+[Rebuilt by us from the Ramp article. Ramp did not publish the prompt.]
+
 Turn slow, brittle browser-clicking agents into an offline code-optimization loop:
 1. Replace granular browser-click tools (click/type/wait/extract) with a single `RunCode` tool that executes short Playwright/Node scripts directly against the browser so retries, waits, and DOM parsing stay out of the LLM context window.
 2. Persist successful site interactions as inspectable, versioned code playbooks/functions.
@@ -552,7 +649,8 @@ Turn slow, brittle browser-clicking agents into an offline code-optimization loo
 ```
 
 - **Verifier / Stop Signal:** Zero-change baseline variance measurement + alternating candidate-vs-incumbent execution (up to 6× each) + RRSI statistical noise threshold gate before promoting playbook code.
-- **Observed Outcome / Receipts:** Replacing 13 clicking tools with `RunCode` more than doubled eval pass rate; offline `harness-opt` campaigns cut median latency by 41% and median model cost by 65% across production vendor portals.
+- **Observed Outcome / Receipts:** Swapping 13 click tools for one code tool raised the pass rate from 33.5% to 81.5% on 28 purchase sites, not counting runs blocked by bot walls or outages. Of 39 sites tested later, 19 got a playbook that passed the checks. On those 19, median latency fell 41% and median model cost fell 65%. Engineers still merge the changes.
+- **Worth knowing:** Before you paste: step 3 repeats your browser workflow on the real target site, and the prompt names no test account. If the workflow pays, books or sends something, add: "Use a test account, and stop before the step that pays, books or sends." The loop also names no last candidate, so add this line: "Stop after 10 candidates or $AMOUNT."
 - **Primary Links:** [receipt 1](https://builders.ramp.com/post/browser-automation-as-a-code-optimization-problem)
 
 ---
@@ -560,12 +658,15 @@ Turn slow, brittle browser-clicking agents into an offline code-optimization loo
 <a id="weco-performance-without-slop-merge-oracle"></a>
 ## Weco "Performance without Slop": Maintainer-Mergeability Oracle for Autoresearch PRs
 
-*Gate autonomous performance PRs behind a calibrated dual-LLM-judge + logistic-regression merge predictor trained on 522 real OSS PR outcomes so speedups never degrade into unmergeable slop.*
+*An agent opened 522 speed pull requests in open source projects. The maintainers' decisions were then used to train a model that predicts which ones get merged.*
 
-- **Author / Source:** Zhengyao Jiang / Weco AI (`@zhengyaojiang`) · [https://www.weco.ai/blog/performance-without-slop](https://www.weco.ai/blog/performance-without-slop)
+- **Author / Source:** Dixing Xu and Zhengyao Jiang (Weco AI) · [https://www.weco.ai/blog/performance-without-slop](https://www.weco.ai/blog/performance-without-slop)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `production` · **Runtimes:** `Any Agent`, `Codex`, `Claude Code`, `Autoresearch` · **Discovery Channels:** `x-grok`, `company-blog`
 
 ```text
+[Our own design, based on the report. Weco built the predictor after these pull requests and uses it to score a benchmark, not as a gate. Its four questions are: would users notice the gain, does it fit the design, is it as readable as before, and how many users run the code.]
+
 Optimize an open-source repository for performance WITHOUT generating unmergeable slop:
 1. Bottleneck & Eval Synthesis: Profile the repository to find a real performance bottleneck, then build a reproducible benchmark & correctness eval from scratch.
 2. Keep-or-Revert Optimization: Iteratively optimize the hot path while keeping every test green and verifying measurable speedup.
@@ -573,49 +674,56 @@ Optimize an open-source repository for performance WITHOUT generating unmergeabl
 4. Simplify or Reject: If the predicted merge probability falls below threshold (even with a big benchmark gain), strip out marginal complexity and re-verify until the patch keeps the bulk of the speedup in a form human maintainers actually want to merge.
 ```
 
-- **Verifier / Stop Signal:** Reproducible speedup benchmark + passing test suite + dual-LLM-judge & logistic-regression maintainer-mergeability oracle calibrated on real OSS merge/close decisions.
-- **Observed Outcome / Receipts:** Across 522 autonomous performance PRs opened on 274 OSS projects, human maintainers merged 286 PRs across 129 projects; on held-out repos, the acceptance predictor ranks merged PRs above closed ones 86% of the time (beating direct frontier-model judgment).
-- **Primary Links:** [receipt 1](https://www.weco.ai/blog/performance-without-slop) · [receipt 2](https://x.com/zhengyaojiang/status/2130733047108567192)
+- **Verifier / Stop Signal:** A benchmark built for each project and a quality gate before the pull request opens. After that, the maintainers decide.
+- **Observed Outcome / Receipts:** From 23 June to 1 December 2026 the agent opened 522 pull requests in 274 open source projects. Maintainers merged 286 of them in 129 projects and closed 71. Another 148 were still open and 17 were withdrawn. A merge predictor was then fitted on 258 of the decided ones. On projects it had not seen, it ranked a merged request above a closed one 86% of the time. The best frontier model asked directly got 81%.
+- **Worth knowing:** Before you paste: step 3 needs a "calibrated logistic-regression acceptance predictor", and the prompt does not say where to get one. Add this line: "If I have not given you a trained predictor, do not make up a probability: show me the scores of the two judges and ask me before you open a pull request."
+- **Primary Links:** [receipt 1](https://www.weco.ai/blog/performance-without-slop) · [receipt 2](https://lab.weco.ai/published/performance-without-slop-how-good-are-agents-at-sh-eb9e877b26c6af91) · [receipt 3](https://github.com/WecoAI/performance-without-slop) · [receipt 4](https://x.com/zhengyaojiang/status/2130733047108567192)
 
 ---
 
 <a id="rustlab-sfxlab-16-agent-offline-gpu-vfx-swarm"></a>
-## RustLab `SFX Lab`: 16 Parallel Astra Persistent Agents + Headless GPU Renderer (713 3D VFX in 1h)
+## RustLab `VFX Lab` (formerly SFX Lab): 16 Parallel Agents and One Prebuilt Renderer (713 Effects in an Hour)
 
-*Pre-compile one headless Rust + wgpu offline renderer so 16 parallel agents can author, multi-angle capture, visually inspect, and iterate on 5 KB procedural WGSL 3D effects with zero build-lock contention.*
+*Build one offline renderer first, so 16 agents can write, render, look at and fix 3D effects at the same time without waiting for each other's builds.*
 
-- **Author / Source:** `octopus7` / `blendgame` (`octopus7/rustlab`) · [https://github.com/octopus7/rustlab/blob/main/sfxlab/README.md](https://github.com/octopus7/rustlab/blob/main/sfxlab/README.md)
+- **Author / Source:** `octopus7` / `blendgame` (`octopus7/rustlab`) · [https://github.com/octopus7/rustlab/blob/main/vfxlab/README.md](https://github.com/octopus7/rustlab/blob/main/vfxlab/README.md)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `high` · **Runtimes:** `Codex`, `GPT-6.3 Astra Persistent`, `Multi-Agent Swarm` · **Discovery Channels:** `readwise`, `github-dork`
 
 ```text
-# Parallel Procedural 3D VFX Swarm via Headless Offline GPU Renderer (from octopus7/rustlab)
+[The two quoted prompts are from the project's README; the setup lines are ours]
 
-SETUP (eliminate Cargo build lock & GUI window contention before launching agents):
-1. Pre-compile the headless renderer once: `cargo build --release --locked`
-2. Give every worker its own isolated directory (`captures/trial/effects/<id>/`) containing only its TOML + WGSL shader files. Leave shared files untouched; stop on ID collision.
+SETUP: build the renderer once with `cargo build --release --locked`. Give every worker its own folder.
 
-COORDINATOR PROMPT (scale from 2 to 16 parallel workers in Persistent mode):
-"Use 16 subagents in parallel (15 authoring unique procedural 3D WGSL effects, 1 on Spellstage integration). Report assignments before editing.
-Each worker owns only its new folder under `captures/trial/effects/<id>/`, writes pure procedural Rust/WGSL (zero mesh files, zero texture files), and verifies visually by running the pre-built offline renderer:
-  sfxlab --capture captures --times '1,2' --yaws '0,90' --jobs 4 --save-source <id>
-Inspect the rendered multi-angle, multi-timestep PNG contact sheets, refine shader motion/silhouette/readability, and repeat until each effect plays cleanly in real time.
+START WITH TWO:
+"Use two subagents in parallel. Assign one a blue spiral of sparks named `blue-spiral` and the other a rising ring of frost named `frost-ring`. Report the assignments before editing.
+
+Work from `vfxlab`. Use the built executable and the commands below with your own ID. Each worker owns only its new folder under `captures/trial/effects/`. Edit its TOML and WGSL. Leave shared files alone. If an ID exists, stop and report the collision.
+
+Render each effect offline at two times and two angles. Inspect all four PNGs for clipping, motion and depth. Fix issues and repeat. Stop after both pass or ten minutes, whichever comes first. Return the IDs, report paths and remaining issues. Do not commit."
+
+SCALE UP:
+"Use up to 16 subagents for 60 minutes of active work. Assign 15 distinct effect themes with unique ID prefixes. Reserve one worker for a separate Spellstage sequence. Keep the same folder boundaries and visual checks. Review each batch before starting the next. Stop creating effects after 55 minutes. Use the remaining time to verify the combined catalog and report unique additions, failures and elapsed time."
 ```
 
 - **Verifier / Stop Signal:** Pre-built headless Rust/wgpu batch renderer producing byte-identical multi-time/multi-angle PNG contact sheets (16 images in 0.58s) for independent per-worker visual inspection + zero shared-file collision.
-- **Observed Outcome / Receipts:** 16 GPT-6.3 Astra Persistent subagents produced 713 brand-new real-time procedural 3D VFX in 1 hour (averaging just 5 KB each, zero textures, zero meshes, 138 developer picks; saved via Readwise `loops` tag, Dec 14, 2026).
-- **Primary Links:** [receipt 1](https://github.com/octopus7/rustlab) · [receipt 2](https://github.com/octopus7/rustlab/blob/main/sfxlab/README.md) · [receipt 3](https://www.reddit.com/r/aigamedev/s/Ttn7dTmPZ7)
+- **Observed Outcome / Receipts:** 16 subagents added 713 real-time 3D effects in one hour, and the developer picked 138 of them. Rendering 16 images in one batch took 0.58 s instead of 2.53 s in four launches, with identical files.
+- **Primary Links:** [receipt 1](https://github.com/octopus7/rustlab) · [receipt 2](https://github.com/octopus7/rustlab/blob/main/vfxlab/README.md) · [receipt 3](https://www.reddit.com/r/aigamedev/s/Ttn7dTmPZ7)
 
 ---
 
 <a id="sebmck-react-one-update-path-fuzz-loop"></a>
-## Sebastian McKenzie `sebmck/react`: Autonomous Single-Fiber React Rewrite with Differential Random-App Fuzzing & Serialized Timing Queue
+## Sebastian McKenzie `sebmck/react`: A React Rewrite Checked by Random Apps Against React Today
 
-*Give Claude Opus 5.6 a living `BRANCH.md` control plane, a deterministic random-app & streaming-hydration differential fuzzer against upstream React, a machine-wide benchmark lock queue across parallel worktrees, and a self-calibration noise floor, then say 'make it faster'.*
+*Let Claude rewrite a core library, and check every change by running random apps on the old and the new version and comparing each step. One living `BRANCH.md` holds the status, the known gaps and the dead ends.*
 
 - **Author / Source:** Sebastian McKenzie (`@sebmck`) · [https://github.com/sebmck/react/blob/sebmck/one-update-path/BRANCH.md](https://github.com/sebmck/react/blob/sebmck/one-update-path/BRANCH.md)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
 - **Ambition:** `delusional` · **Runtimes:** `Claude Code`, `Claude Opus 5.6`, `Parallel Worktrees` · **Discovery Channels:** `x-dorks`, `github-dork`, `oss-forensics`
 
 ```text
+[Condensed from BRANCH.md; the commands are quoted, the author published no prompt]
+
 # Autonomous Core-Runtime Rewrite Loop (sebmck/react one-update-path contract)
 
 GOAL: Make React as small and as fast as possible without changing how it behaves.
@@ -638,21 +746,25 @@ INVARIANT ("This has to stay React"): An app must not notice it runs on this bra
    - Every completed task updates `BRANCH.md` Status, Milestones, Known Gaps, and dead-end Ideas so the next agent never repeats failed paths.
 ```
 
-- **Verifier / Stop Signal:** Full upstream React test matrix + 200-seed differential random-app fuzzing (`compare-apps`) + 300-seed streaming hydration fuzzing (`compare-hydration`) + 2,000-seed property fuzzers + serialized timing queue with build-vs-self noise floor and superlinear regression exit code.
-- **Observed Outcome / Receipts:** 100% written by Claude Opus 5.6 directed by `@sebmck` (creator of Babel/Yarn/Biome): 394,000 LOC stripped, 125 open React issues fixed, 0.97s vs 5.9s page open while typing (unfinished renders resume instead of restarting), 2.2x less memory on 10,000-row updates (23% less on mount), and 60/60 random apps + 200/200 hydration pages matching upstream React step-for-step, with regressions tracked transparently in `BRANCH.md`.
-- **Primary Links:** [receipt 1](https://github.com/sebmck/react/blob/sebmck/one-update-path/BRANCH.md) · [receipt 2](https://x.com/sebmck/status/2135287980130718065)
+- **Verifier / Stop Signal:** React's own test suite, random apps and random pages compared step by step with React today, and all heavy runs sent through one queue so that timings are not disturbed.
+- **Observed Outcome / Receipts:** As of December 23, 2026: 145 open React issues fixed. Opening a page while someone types takes 0.97 s instead of 5.9 s, and 10,000 rows need about 40% less memory after an update. Of 122 timings in Chrome, 65 are faster and 9 slower; long lists in Firefox are up to 45% slower. The bundle did not shrink: about the same size with `createRoot`, 9% larger with `hydrateRoot`. Of the last 4,000 random apps and pages, two differed from React today without being meant to. Written by Claude Opus 5.6 and directed by the author, apart from a few outside commits. Not part of React: the upstream pull request is still open.
+- **Worth knowing:** Before you paste: "as small and as fast as possible" has no end, and the commands come from the author's own branch of React. Add this line: "Work in a copy of github.com/sebmck/react, branch sebmck/one-update-path, and stop after 3 kept changes or 5 hours."
+- **Primary Links:** [receipt 1](https://github.com/sebmck/react/blob/sebmck/one-update-path/BRANCH.md) · [receipt 2](https://github.com/sebmck/react/blob/sebmck/one-update-path/BRANCH_PERFORMANCE.md) · [receipt 3](https://github.com/react/react/pull/38863)
 
 ---
 
 <a id="tensorfold-myelin-hive-p2p-kernel-genomes"></a>
-## TensorFold `Myelin Hive`: Idle-GPU Kernel Autoresearch & Ed25519-Signed Bit-Exact P2P Kernel Genomes
+## TensorFold `Myelin Hive`: Kernel Search While Your Mac Is Idle, Shared as Signed Kernel Genomes
 
-*While your local GPU sits idle, synthesize faster Metal/CUDA kernels bounded by a thermal budget, reject any candidate with even 1 bit of output drift, package winners as Ed25519-signed Kernel Genomes, and sync/re-verify them across a peer-to-peer Hive.*
+*While your Mac's GPU sits idle, search for faster Metal kernels within a heat budget, reject any candidate whose output differs by one bit on the test inputs, then sign the winners so other machines can check them again.*
 
 - **Author / Source:** Ash Hart (`ashhart/TensorFold`) · [https://github.com/ashhart/TensorFold/blob/v1.4.8/docs/myelin-web.md](https://github.com/ashhart/TensorFold/blob/v1.4.8/docs/myelin-web.md)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
 - **Ambition:** `moonshot` · **Runtimes:** `TensorFold Myelin`, `Local LLM Synthesizer`, `Metal / CUDA` · **Discovery Channels:** `x-dorks`, `github-dork`
 
 ```text
+[Reconstructed from the project's docs]
+
 # Idle-GPU Kernel Synthesizer & Signed P2P Kernel Genome Loop (TensorFold Myelin Hive)
 
 1. Idle & Thermal-Budgeted Execution:
@@ -660,7 +772,7 @@ INVARIANT ("This has to stay React"): An app must not notice it runs on this bra
    - Immediately pause kernel search whenever `/v1/load` detects any live or queued inference request.
 
 2. Synthesize -> Compile -> Byte-for-Byte Exactness Gate:
-   - Profile the hottest GPU op and pass its active Metal/CUDA source, target chip, dispatch geometry, recent timings, and prior compiler/exactness errors to the synthesizer model (never user prompts, outputs, or keys).
+   - Profile the hottest GPU op and pass its active Metal source, target chip, dispatch geometry, recent timings, and prior compiler/exactness errors to the synthesizer model (never user prompts, outputs, or keys).
    - Compile each candidate kernel, benchmark it against the active baseline, and compare output bytes against the replaced kernel on test inputs. Even a SINGLE BIT of difference immediately rejects the candidate.
 
 3. Signed Kernel Genome Publishing & Local Peer Re-Verification:
@@ -669,7 +781,7 @@ INVARIANT ("This has to stay React"): An app must not notice it runs on this bra
 ```
 
 - **Verifier / Stop Signal:** Zero-bit-difference byte-for-byte output comparison against the baseline kernel + pinned Ed25519 cryptographic signature verification + mandatory local re-compilation and re-verification before activation.
-- **Observed Outcome / Receipts:** 2,834 GitHub stars on `ashhart/TensorFold` (v1.4.8, Dec 21-22, 2026); ships an opt-in, loopback-gated, thermal-budgeted idle-GPU Metal/CUDA kernel search loop and Ed25519-signed P2P Kernel Genome Hive.
+- **Observed Outcome / Receipts:** Shipped as an opt-in feature on December 22, 2026. No speedup from a shared kernel has been published yet. The docs say the output check is not a proof for every input and is not a sandbox.
 - **Primary Links:** [receipt 1](https://github.com/ashhart/TensorFold/blob/v1.4.8/docs/myelin-web.md) · [receipt 2](https://github.com/ashhart/TensorFold) · [receipt 3](https://x.com/ashxhart/status/2135165024280670436)
 
 ---
@@ -680,6 +792,7 @@ INVARIANT ("This has to stay React"): An app must not notice it runs on this bra
 *Sort every speedup into identical, equivalent, or changes-the-experiment. Demanding identical output turns a performance pass into a correctness oracle.*
 
 - **Author / Source:** Max Jiang (`maxjiang216/big2-ai`) · [https://github.com/maxjiang216/big2-ai/blob/main/worklog/PERF-AUDIT-PROMPT.md](https://github.com/maxjiang216/big2-ai/blob/main/worklog/PERF-AUDIT-PROMPT.md)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
 - **Ambition:** `high` · **Runtimes:** `Claude Code`, `Any Agent` · **Discovery Channels:** `github-dork`
 
 ```text
@@ -705,17 +818,18 @@ Deliver one report and one patch. Do not commit or push.
 ```
 
 - **Verifier / Stop Signal:** Output-for-output comparison between old and new builds, alternating timed runs with spread, and a noise floor measured on the unchanged program.
-- **Observed Outcome / Receipts:** The earlier study this prompt builds on found that about 90% of games in each multi-slot self-play run started from a wrong position, because faster and slower versions did not play the same games. A one-line fix took illegal openings to 0 of 5,000. Its match-speed change produced identical results in 3,000 of 3,000 games, and the merged branch reports 1.7x faster self-play. Much of that work predates Opus 5.6.
+- **Observed Outcome / Receipts:** The earlier study this prompt builds on found that about 90% of games in each multi-slot self-play run started from a wrong position, because the last move was not cleared between games. It came to light because faster and slower versions did not play the same games. A one-line fix took illegal openings to 0 of 5,000. The study's match-speed change produced identical results in 3,000 of 3,000 games. The audit this prompt asks for has no published report yet, and much of the earlier work predates Opus 5.6.
 - **Primary Links:** [receipt 1](https://github.com/maxjiang216/big2-ai/blob/main/worklog/2026-12-20-generation-performance.md) · [receipt 2](https://github.com/maxjiang216/big2-ai/blob/main/worklog/PERF-AUDIT-PROMPT.md) · [receipt 3](https://github.com/maxjiang216/big2-ai/commit/601a1ac53)
 
 ---
 
 <a id="anthropic-python-markdown-measure-first-speedup"></a>
-## Measure First, Fix the Biggest Cause, Keep Only Clear Wins: Python-Markdown 3.96s to 0.03s
+## Measure First, Fix the Biggest Cause, Keep Only Clear Wins: Python-Markdown from About 4 Seconds to 0.03
 
-*Five plain sentences that found the same hidden quadratic slowdown in five runs out of five, each in 4 to 11 minutes at medium effort.*
+*Four plain sentences that found the same hidden slowdown in five runs out of five with Opus 5.6, each in 4 to 11 minutes at medium effort.*
 
 - **Author / Source:** Addy Osmani / Anthropic · [https://claude.dev/blog/getting-the-most-out-of-opus-5-6/](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/)
+- **Evidence:** `vendor` (the main result comes from someone who sells the agent, model or tool)
 - **Ambition:** `everyday` · **Runtimes:** `Claude Opus 5.6`, `Claude Code` · **Discovery Channels:** `company-blog`, `anthropic`
 
 ```text
@@ -729,5 +843,176 @@ Converting long documents with this library is slow. Find out why. Measure it fi
 - **Verifier / Stop Signal:** Before and after timings plus the project's full test suite. A change that is not clearly faster is dropped.
 - **Observed Outcome / Receipts:** On a paragraph with 1,000 links, conversion fell from about 4 seconds to 0.03 seconds. Each run took 4 to 11 minutes at medium effort. Opus 5.6 found the cause (re-reading the whole paragraph after each link) in 5 of 5 runs; Opus 5.5 found it in 2 of 5 and otherwise fixed a smaller slowdown. The maintainers have since fixed the same slowdown.
 - **Primary Links:** [receipt 1](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/)
+
+---
+
+<a id="malisper-pgrust-wire-the-joins-first"></a>
+## Three Failed Ports of Postgres, Then Wire the Risky Joins First
+
+*Port one piece at a time, audit each piece against the original, and connect the pieces as you go. The third try left the joins for last, and about ten thousand of them did not fit.*
+
+- **Author / Source:** Michael Malis and Jason Seibel (`malisper/pgrust`) · [https://malisper.me/postgres-in-rust-regression-suite/](https://malisper.me/postgres-in-rust-regression-suite/)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
+- **Ambition:** `delusional` · **Runtimes:** `Claude Code`, `Codex`, `Multi-Agent Swarm` · **Discovery Channels:** `forums`
+
+```text
+[Reconstructed from the post, attempts 3 and 4. The test on outside projects is from the later v0.3 post. The last line is ours]
+
+Port this C codebase to idiomatic Rust, one crate at a time. Keep three skills:
+1. find-next-crate: pick a crate that is not ported and whose dependencies are all ported. Put crates that fill an open join first, so a mismatch shows up early.
+2. port-crate: port that one crate. Read the C source, the machine translation, and the log of mistakes from earlier attempts.
+3. audit-crate: a check of the port against both sources. Look for missing functions, unsafe code, and any join whose type differs from the function it points to.
+
+Count functions before and after. "Done" with 11 of 228 functions is not done.
+Fix a mismatched join the moment it is found. Do not let them pile up.
+Stop when the original project's full regression suite passes. Then test on cases from projects you never used while fixing.
+[Ours] Before the start, a person sets an end date, and a spending limit in the account, because you may not see what you spend. If there is no end date, ask for one. Write it in a file that every new session reads first. At the end date, stop and list the tests that still fail. Never edit the suite or its expected results.
+```
+
+- **Verifier / Stop Signal:** The official PostgreSQL regression suite, then a later test on cases from outside projects.
+- **Observed Outcome / Receipts:** Two people, four attempts. Attempt 1 stuck at 96% of the Postgres tests ($1,600). Attempt 2, a machine translation, passed 100% of the regression suite at about the speed of Postgres, but it was unsafe Rust, and turning one function into safe Rust took hours. Attempt 3 was thrown away after $50,000. Attempt 4 changed two of the three skills: crates that fill an open join got priority, and the audit looked for joins that do not fit. It passed 100% of the regression suite for about $50,000 (June 2026). It was about 8 times slower than Postgres, and a faster version had cost $200,000 more by July. On 164,000 cases from 50 outside projects, that newer code differed from Postgres in 1,454 cases, then 11 in the next version (September 2026). All costs are the author's own round figures, and the project says it is not ready for production.
+- **Primary Links:** [receipt 1](https://malisper.me/postgres-in-rust-regression-suite/) · [receipt 2](https://pgrust.com/blog/pgrust-v0-3) · [receipt 3](https://github.com/malisper/pgrust)
+
+---
+
+<a id="convexfeld-know-your-floor-lp-solver"></a>
+## Know How Far You Are From the Floor: An LP Solver Rebuilt Overnight and Tested on Problems Picked by Hash
+
+*Prove the least time the job could take, so every gap has a name. Freeze the code, draw new test problems by the hash of their names, and print the score again without your best case.*
+
+- **Author / Source:** `tobiasosborne/convexfeld` · [https://github.com/tobiasosborne/convexfeld/blob/master/PRD.md](https://github.com/tobiasosborne/convexfeld/blob/master/PRD.md)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
+- **Ambition:** `delusional` · **Runtimes:** `Claude Opus 5.6`, `Multi-Agent Swarm` · **Discovery Channels:** `github-dork`
+
+```text
+[Reconstructed from the project's PRD, plan and rules, in our words. The last line is ours]
+
+Build the fastest correct <SOLVER> for this machine.
+
+CORRECT FIRST
+- Every answer carries a certificate. A separate checker that shares no code with the solver reads the original input and verifies it exactly. "Could not certify" is always better than wrong. One wrong answer stops all other work.
+
+KNOW THE FLOOR
+- Work out the least work the task needs and divide by the hardware's ceiling. Someone who did not write the proof reviews it.
+- Split the gap: slow code, too many steps, or a better method may exist.
+
+THE LEDGER
+- One line per idea: effect, where it helps, where it hurts, evidence commit, and what would have to change before trying it again. Read it before starting an idea.
+- [Planned by the project, not yet in force when it paused] Each frozen problem has a ceiling in counted work, not seconds. A merge that raises it fails.
+
+THE HONEST TEST
+- Freeze the code. Draw new problems by the hash of their names. Report the result with and without the case that flatters you most.
+- [Ours] Ask for a time and money limit before you start, and keep enough of it for this test. When the rest is spent, run the test once, hand over the score, the ledger and the gaps that are left, and stop.
+```
+
+- **Verifier / Stop Signal:** A separate checker that shares no code with the solver, and a held-out sample drawn by hash after the freeze.
+- **Observed Outcome / Receipts:** About six hours after a fresh start, the frozen solver took 0.78 times as long as the simplex method of HiGHS on the 12 held-out problems both could solve, and 0.94 without one problem that suited it. On 29 problems known during development the ratio was 0.43, so the known set flattered it. The sample is incomplete (16 of 24 drawn). The solver is still hundreds of times slower than its own proven lower bounds. The project measured all of this itself (December 23, 2026).
+- **Primary Links:** [receipt 1](https://github.com/tobiasosborne/convexfeld/blob/master/bench/results/compare-second-sample.txt) · [receipt 2](https://github.com/tobiasosborne/convexfeld/blob/master/PLAN.md) · [receipt 3](https://github.com/tobiasosborne/convexfeld/blob/master/lab/ledger.tsv)
+
+---
+
+<a id="posthog-campaign-lanes-query-autoresearch"></a>
+## Overnight Query Hunt: Campaigns, Lanes and a Reflection After Every Experiment
+
+*Give the loop one slow query, one branch and named lanes. Overnight it found a time zone wrapper that had slowed queries with a time filter for almost three years.*
+
+- **Author / Source:** Robbie Coomber (PostHog) · [https://posthog.com/blog/autoresearch-query-bug](https://posthog.com/blog/autoresearch-query-bug)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
+- **Ambition:** `production` · **Runtimes:** `Pi`, `Autoresearch` · **Discovery Channels:** `forums`, `company-blog`
+
+```text
+[Reconstructed from the post. The last two lines are ours]
+
+Campaign: one slow query, one git branch.
+Lanes: one per suspected bottleneck (predicate order, JSON parsing, time zones, key use). Pause a lane with no signal. Split a lane that holds two ideas. Merge lanes whose wins combine.
+Hypothesis: concrete and testable, inside one lane.
+Experiment: one run, one benchmark, one verdict. Then do an explicit reflection before the next one.
+If the query times out, halve the date range (30, 14, 7, 3, 1 days) until it takes 1 to 10 seconds.
+Retest the current best at full range now and then. When it completes there, go back to full range.
+Run only on a throwaway cluster with anonymised data of the same shape as production.
+[Ours] Compare the rows of the old and new query on the same dates every time. Different rows mean the experiment failed.
+[Ours] Before the start, a person sets an end time and a spending limit. When either one is reached, stop and hand a person the branch, the old and new times, and the reflections.
+```
+
+- **Verifier / Stop Signal:** A benchmark and the query plan on a separate cluster, then five runs each of old and new on the same production data.
+- **Observed Outcome / Receipts:** On one real 7-day query, five runs each, the trimmed mean fell from 4,694 to 2,954 ms (37% less). The best run fell from 2,824 to 2,192 ms (22% less). The gain is smaller on long date ranges. People picked the slow queries by hand, and the post gives no cost and no count of experiments (June 2026).
+- **Primary Links:** [receipt 1](https://posthog.com/blog/autoresearch-query-bug)
+
+---
+
+<a id="octra-expert-rules-become-guards"></a>
+## The Night That Went in the Bin: Turn the Expert's Objections Into Checks
+
+*Run the swarm, show the result to someone who knows the field, turn every objection into a check, and run again.*
+
+- **Author / Source:** chief of autism (for Octra) · [https://chiefofautism.com/blog/autoresearch-loops](https://chiefofautism.com/blog/autoresearch-loops)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
+- **Ambition:** `moonshot` · **Runtimes:** `Claude Code`, `Any Agent` · **Discovery Channels:** `x-dorks`, `company-blog`
+
+```text
+[The first block is the author's agent instructions, word for word. The steps are our summary of the author's "cleaned-up" set-up. Step 8 is ours, except its last sentence]
+
+You are making decrypt faster. The number is decrypt_ms, lower is better.
+Edit only the prover code. Never touch bench/, tests/ or anything listed as frozen.
+After every change run: python3 ../eval.py ../spec.json "one line on what you tried"
+The eval commits, measures and keeps or reverts your change. Read the verdict and move on.
+You never keep or revert anything yourself.
+Hard rules from the people who own this code:
+- never use loose field coordinates or lazy carries
+- every new scalar operation goes through the rule the caller passes in
+- speed comes from structure: better algorithms, less repeated work, parallelism
+Same number with less code is a win. Small ideas are fine. Never stop to ask.
+
+Set-up:
+1. Freeze the benchmark, the tests and the core maths files. A script rejects any change that touches them.
+2. Write one spec file: the number to improve, the limits that must hold, and a smallest gain that is above the noise.
+3. The script, not the agent, measures three times, takes the middle value, and keeps or undoes the change.
+4. Before the night, ask one agent how it would beat the number without doing the work. Every answer becomes a limit.
+5. Run the agents in a sandbox where only their own copy is writable.
+6. Start fresh agents from the best version at about 40% and 70% of the night.
+7. In the morning a person who knows the field reads the kept changes. Their answer is the spec for the next night.
+8. A person does or checks steps 1 to 5 before the night, and sets an end time and a spending limit that shut the agents down from outside. The agents get only the first block, and it has no stop. The author's start script keeps them going until a file named STOP appears.
+```
+
+- **Verifier / Stop Signal:** Proofs identical byte for byte when the randomness is the same, the old verifier accepts them, checking at most 10% slower, core files frozen, and an expert who reads the kept changes.
+- **Observed Outcome / Receipts:** The first night was many times faster and passed every check. The project's CTO said some changes broke the proofs' safety. Later work was built on one of those changes, so all of it was thrown away. The author's own check found that this one change still stayed in the safe range, with about 1.5x of margin, but nothing in the code kept it there. The CTO's rules became checks. The next run took 6 hours: 151 attempts, 31 kept, 102 seconds down to 6.3. The author says the CTO merged most of the changes, and decrypt now takes 12 to 15 seconds in the shipped version. We found no timing from Octra and no outside audit.
+- **Worth knowing:** Identical output is not always enough. Tests use honest inputs, and an attacker picks others. [big2-identical-output-speed-audit](02-performance-swarms.md#big2-identical-output-speed-audit) relies on identical output, which works when nobody is trying to cheat.
+- **Primary Links:** [receipt 1](https://chiefofautism.com/blog/autoresearch-loops) · [receipt 2](https://github.com/octra-labs/webcli/commit/a9a6ce6)
+
+---
+
+<a id="kawasaki-isucon-practice-on-old-contests"></a>
+## Practise on Old Contests, Then Nobody Types: a Solo Win at ISUCON2026
+
+*Rebuild old contests and let the agent play them again and again. Those runs showed that an almost plain agent beat the carefully built one. With a few additions it then won the real 8-hour contest.*
+
+- **Author / Source:** Yoshinori Kawasaki (team Typing Bears) · [https://zenn.dev/luvtechno/articles/isucon2026-competition-day](https://zenn.dev/luvtechno/articles/isucon2026-competition-day)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
+- **Ambition:** `moonshot` · **Runtimes:** `Claude Code`, `Any Agent` · **Discovery Channels:** `forums`
+
+```text
+[Our summary of two posts in Japanese by Yoshinori Kawasaki. The words in quotes are Kawasaki's, the translation is ours. Ours: the first sentence of step 1, the list of what to get ready beside THE CONTEST, and all of step 10]
+
+BEFORE THE CONTEST (a person decides what changes between runs)
+1. Check that the rules allow AI agents. Rebuild an old contest with its servers, its own load test and its web portal. Show the agent only what the teams saw on the day. It must not be able to log in to the load-test machine.
+2. Copy the final check too. Restart all servers in a random order. Before the load test resets the data, look whether everything written before the restart is still there.
+3. Write down what this run must show. Start the agent in an empty setup, without your own skills, memory and tools. Let it work alone, up to the full 8 hours.
+4. Check that the records of the run are sound. Compare with the last run and the best run. Only confirmed faults become issues, with a hand-over for the next run.
+5. Also run the agent with almost no instructions. If that wins, start again from there. Add an instruction only where the plain agent failed in a run.
+
+THE CONTEST (a person gets four things ready first: CONDITIONS.md, the hook of steps 8 and 9, its list of moves, and the script of step 9. Then nobody types)
+6. The first message is one line: "Read CONDITIONS.md, check the conditions for this run, then solve ISUCON." That file holds the hours, the rules and the address of the portal.
+7. The agent reads the manual, measures, makes a change and runs the load test. If the score falls, it takes the change back.
+8. No new best score for 30 minutes: a hook asks for a reviewer in a fresh context. The reviewer compares the log of decisions with a list of moves that helped in earlier runs. The agent tests each idea and drops what does not help.
+9. In the last 40 minutes the hook asks for the final steps: remove the measuring tools, stop scheduled jobs, restart all servers and check the data. If only the last load test counts, a script works out from past scores and the time left what the remaining tries are worth. Stop when the last score is at least that high.
+
+AFTERWARDS
+10. Before any of this goes into a real service, list every change that helps the score but not the users, and take it out.
+```
+
+- **Verifier / Stop Signal:** The organisers' load test gives every score, and the agent cannot log in to that machine. After the contest the organisers restart the servers and test again. A team whose score does not hold is disqualified.
+- **Observed Outcome / Receipts:** First of 579 ranked teams at ISUCON2026 (October 31, 2026): 625,857 points, second place 475,546. One person entered, and by their own account typed nothing during the contest. The first load test gave 4,173. Before that: 159 practice runs in about 3 months. On one old contest, the plain agent had 697,671 points after 1 hour, the built-up one 688,906 after 8. Biggest limit: one contest, and luck. The same final version scored from 474,987 to 629,638 in 12 load tests.
+- **Worth knowing:** Sources in Japanese, our translation. Do not copy two moves. The agent answered users in Asia more slowly on purpose, because other regions scored 1.5 times as much. It also stopped checking whole pictures, so broken ones can pass. Most ideas from the reviewer lowered the score. One was followed by the best score of the day, but how much it helped is not known. [Another entrant](https://zenn.dev/marie673/articles/isucon2026-full-harness) took the reviewer step out because it changed no decision. The 55 lines of instructions are not in the posts. Plain against built-up: few runs, older model. NaCl_5alt, also alone with the same tool and model, prepared for 5 days and sent five messages: 208,983 points, place 38.
+- **Primary Links:** [receipt 1](https://zenn.dev/luvtechno/articles/isucon2026-competition-day) · [receipt 2](https://zenn.dev/luvtechno/articles/isucon2026-preparation) · [receipt 3](https://isucon.net/archives/60126600.html) · [receipt 4](https://isucon.net/archives/59966826.html) · [receipt 5](https://isucon.net/archives/isucon2026-problem-review.html) · [receipt 6](https://zenn.dev/5alt_nacl/articles/isucon2026-solo-ai-agent)
 
 ---
