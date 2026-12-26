@@ -21,23 +21,33 @@ Use OS-neutral Pane paths so this prompt works identically on Windows and macOS:
 
 ---
 
-## Step 2: Execute a Time-Windowed OSINT Hunt (Follow `meta/loop-hunter.md`)
+## Step 2: Execute a Deep, Browser-First OSINT Hunt (Depth Over Speed; Follow `meta/loop-hunter.md`)
 
-Default look-back window: **last 4 days** (`since:<YYYY-MM-DD>`), widened to **7 days** only if a channel yields fewer than 2 strong candidates. Record the exact window used in `ledger.json` and `meta/discovery-ledger.tsv`.
+**Runtime is not a bottleneck.** Take 2 to 6 hours across multiple deep passes rather than stopping after a quick skim. Default look-back window: **last 7 days** (or since `lastRunAt`, whichever is wider), widened to **14 days** on any channel that yields fewer than 3 strong net-new candidates. Record the exact window and every query/yield in `ledger.json` and `meta/discovery-ledger.tsv`.
 
-Hunt across all five channels in priority order (skip anything already in `catalog.json`, `meta/discovery-ledger.tsv`, or `ledger.json`: **match by meaning, not just wording**):
+Hunt across all six channels to genuine saturation (do not stop a channel until 3 consecutive refined queries/pivots return only duplicates or hype; skip anything already in `catalog.json`, `meta/discovery-ledger.tsv`, or `ledger.json`, **matching by meaning, not just wording**):
 
-1. **Personal Readwise (`loops` tag):**
-   - Run your Readwise Reader v3 fetch (`/api/v3/list/?tag=loops&updatedAfter=<last_run_iso>&withHtmlContent=true`) inside `runpane secrets exec --project awesome-loops -- ...` (for example, `runpane secrets exec --project awesome-loops --only READWISE_API_KEY -- python fetch_readwise.py`). Pane injects `READWISE_API_KEY` into the child process environment without printing or exposing it. Never echo, log, or commit the token.
-2. **X / Twitter Advanced Dorks (via Pane's signed-in browser):**
-   - Open one Pane browser tab (`runpane browser open`), run time-sliced dorks (`since:<YYYY-MM-DD> min_faves:40 -filter:replies`) covering outcome signatures (`"ran for" OR "while I slept" OR "overnight"`), GitHub drops (`url:github.com`), prompt drops, `filter:images` screenshot-only prompts (vision-read promising images), and non-coding frontiers.
-   - Always fetch original status URLs for verbatim prompts; **always close the Pane browser tab** (`runpane browser close`) when finished.
-3. **GitHub Global Code, Gist & Repo Dorks (`gh search code` / `gh search repos`):**
-   - Search recently active/pushed repos & checked-in loop files (`filename:program.md "keep or revert"`, `path:.claude/commands overnight`, `path:.agents/skills loop`, `autoresearch`, `ralph loop`, `dark factory`, hardware/quant/security/science loops).
-4. **YouTube Recent Uploads, Descriptions, Top Comments & Up-Next Graph:**
-   - Check recent videos from high-signal practitioner & lab channels (Theo t3.gg, Matt Pocock, IndyDevDan, AI Engineer, Latent Space, Anthropic, OpenAI, Simon Willison) and mine descriptions/top comments/linked repos.
-5. **Google Dorks (HN, Reddit, Substack, Company Engineering Blogs):**
-   - Check recent Show HN threads, `r/ClaudeAI` / `r/codex` / `r/LocalLLaMA`, and AI lab engineering blogs (Anthropic, OpenAI, Stripe, Cursor, Ramp, Cloudflare, Shopify, LangChain) for newly published production harnesses.
+1. **Personal Readwise (`loops` and `loop` tags):**
+   - Run your Readwise Reader v3 fetch (`/api/v3/list/?tag=loops&updatedAfter=<last_run_iso>&withHtmlContent=true` and `tag=loop`) inside `runpane secrets exec --project awesome-loops -- ...` (for example, `runpane secrets exec --project awesome-loops --only READWISE_API_KEY -- python fetch_readwise.py`). Pane injects `READWISE_API_KEY` into the child process environment without printing or exposing it. Never echo, log, or commit the token.
+2. **Signed-In Pane Browser Sweep: X Advanced Dorks + Everyday Prompt Threads + 3-Wave Grok + Screenshot Vision + QT/Reply Graphs:**
+   - Open a Pane browser tab (`runpane browser open`) using the already signed-in X and Grok session. Never skip the browser or settle for shallow web search snippets.
+   - **Everyday practitioner phrasing dorks** (high recall for real workflows people share casually):
+     - `("useful prompts I've been using" OR "prompts I've been using" OR "prompts I keep using" OR "my favorite prompts") ("claude" OR "codex" OR "neon" OR "cursor" OR "agent") since:<YYYY-MM-DD> min_faves:20 -filter:replies`
+     - `("useful loops I've been using" OR "loops I've been using" OR "loops I run" OR "scheduled agents" OR "skills I actually use") since:<YYYY-MM-DD> min_faves:15 -filter:replies`
+     - `("here are the prompts" OR "here are the loops" OR "prompts that actually work" OR "steal my prompt") ("claude code" OR "codex" OR "neon" OR "agent") since:<YYYY-MM-DD> min_faves:25 -filter:replies`
+   - **Outcome, GitHub, and screenshot-only dorks:** Run the outcome (`"ran for" OR "while I slept" OR "overnight" OR "what I run every night"`), GitHub drop (`url:github.com`), `filter:images` (open and vision-read terminal/Notes prompt screenshots!), and Spanish/Japanese/Chinese translations from `meta/loop-hunter.md`.
+   - **3-Wave Escalating Grok Sweep in Browser:** Wave 1 broad recent loops & practitioner prompt lists; Wave 2 explicitly exclude every author/loop already in `catalog.json` + Wave 1; Wave 3 taste-seeded deep-tail + negative results / failed runs.
+   - **Reply, Quote-Tweet & Seed Builder Watchlist Walk:** Open every candidate's original status URL to capture verbatim prompts and read the author's own replies for missing cost/failure numbers. Check recent posts from key seed builders (`@theo`, `@bcherny`, `@poteto`, `@steveruizok`, `@PatrickToulme`, `@karpathy`, `@steipete`, `@tobi`, `@mattpocockuk`, `@alexalbert__`, `@brian_lovin`, `@simonw`, `@mitchellh`, `@hvnsen`, `@gabriel1`).
+   - **Always close every Pane browser tab** (`runpane browser close`) when finished.
+3. **YouTube Browser Up-Next Graph (2 Hops), Descriptions, Top Comments & Transcripts:**
+   - Check recent uploads from practitioner and lab channels (Theo t3.gg, Matt Pocock, IndyDevDan, AI Engineer, Latent Space, Anthropic, OpenAI, Simon Willison), mine descriptions and top comments for linked repos/gists/prompts, and walk 1 to 2 hops of the Up-Next sidebar in the browser to uncover smaller practitioner channels.
+4. **GitHub Global Code, Gist, Commit-Trailer & PR-Label Forensics (`gh search` / `gh api`):**
+   - Search recently active repos and checked-in loop files (`filename:program.md "keep or revert"`, `filename:GOAL.md`, `path:.claude/commands`, `path:.agents/skills`, `site:gist.github.com`).
+   - Run **commit-trailer forensics** (`gh api -X GET search/commits -f q='"Claude Opus 5.6" "differential fuzz" committer-date:>=<YYYY-MM-DD>'`, swapping in `"GPT-6.3 Astra"`, `"Gemini 4 Neon"`, `"mutation testing"`, `"negative result"`, `"night shift"`, `"byte-identical"`, waiting ~9 seconds between searches and avoiding `OR`) and **PR-label forensics** whenever a viral prompt names a campaign tag.
+5. **HN, Reddit, Substacks, arXiv & Company Engineering Sitemaps:**
+   - Check recent Show HN threads, `r/ClaudeAI` / `r/codex` / `r/LocalLLaMA`, `arxiv.org` agent/verification preprints, and AI lab engineering sitemaps (Anthropic, OpenAI, Stripe, Cursor, Ramp, Cloudflare, Shopify, LangChain, PostHog) for newly published production harnesses and candid failure post-mortems.
+6. **Non-Coding Hard-Oracle Frontiers & 3-Way Snowballing:**
+   - Deliberately check security/CTF, quant backtesting, hardware/RTL/PCB, science/bio/Lean 4, growth/SEO/revenue oracles, and 24/7 personal ops. Snowball every hit 3 ways: (a) author's other posts/repos, (b) every cited repo/paper/PR, (c) replies and comments reacting to it.
 
 ---
 
@@ -49,7 +59,7 @@ Keep a candidate ONLY if it clears **all four** criteria from `meta/loop-hunter.
 3. **Primary real-world receipts** (exact tweet/PR/repo/video/blog URL + observed metric or outcome).
 4. **Genuine novelty** by meaning against `catalog.json` and `ledger.json`.
 
-Before drafting catalog entries for surviving candidates, run a **cross-vendor receipt audit** using a different model family than the hunter (for example, open a fresh reviewer tab in the same Pane via `runpane panels create` running GPT-6.3 Astra or Gemini 4 Neon if Claude ran the hunt, or Claude Opus 5.6 / GPT-6.3 Astra if Gemini ran the hunt):
+Before drafting catalog entries for surviving candidates, assign an honest **`evidence` grade** (`measured`, `reported`, `vendor`, or `recipe`, matching `scripts/build_catalog.py`), and run a **cross-vendor receipt audit** using a different model family than the hunter (for example, open a fresh reviewer tab in the same Pane via `runpane panels create` running GPT-6.3 Astra or Gemini 4 Neon if Claude ran the hunt, or Boundless `glm-5.3` / GPT-6.3 Astra if Gemini ran the hunt):
 - Have the second model family verify every primary URL, metric, and novelty claim against the raw sources and `catalog.json` so same-model blind spots and inflated claims do not ship. Drop or fix any entry whose receipt fails verification.
 - If no independent reviewer is available, report a blocker before opening a PR.
 

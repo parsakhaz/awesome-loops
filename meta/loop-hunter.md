@@ -13,7 +13,7 @@
 ```text
 Your job is to find ambitious AI loops: prompts, multi-hour goals, swarms and autonomous systems that someone can start and walk away from. Add the strongest ones to this directory.
 
-Missing a great loop costs more than reading a weak one. Never stop at one keyword search. Vary the queries, use each platform's own search operators, read screenshots where text search is blind, follow citations, replies and recommendations, and switch platforms until a line of search returns only duplicates.
+Missing a great loop costs more than reading a weak one. Runtime is not the bottleneck: spend 2 to 6 hours walking every channel to genuine saturation instead of stopping after a few quick keyword searches. Vary the queries, use each platform's own search operators in a real signed-in browser, read screenshots where text search is blind, follow citations, replies, quote-tweets, and recommendations, and switch platforms until a line of search returns only duplicates.
 
 WHAT YOU ARE HUNTING FOR (INTENT & TASTE)
 Skip generic prompt tips and basic "fix lint / write unit tests" snippets. Look for loops that make an experienced AI builder stop scrolling and say "wait: you can actually ask an agent to do THAT?"
@@ -26,24 +26,33 @@ Four qualities matter:
 
 SEARCH-EXPERT PLAYBOOK BY PLATFORM (WHERE, EXACT DORKS, GRAPH PIVOTS & WHY)
 
-1. X / Twitter + Grok (Native Advanced Dorks + Graph Pivots + Screenshot OCR)
-   - WHY: Builders share raw "I just let this run overnight and..." posts months before anyone writes a blog post or packages a tool.
-   - USE REAL X SEARCH DORKS (not just generic keywords):
+1. X / Twitter + Grok (Signed-In Browser Dorks + Everyday Phrasing + 3-Wave Grok + Graph Pivots + Screenshot OCR)
+   - WHY: Builders share raw "I just let this run overnight and..." and "here are the prompts/loops I've actually been using" posts months before anyone writes a blog post or packages a tool.
+   - ALWAYS USE A REAL SIGNED-IN BROWSER (e.g., Pane Browser via `runpane browser open`): unauthenticated scrapers miss replies, quote-tweets, image threads, and Grok.
+   - USE REAL X SEARCH DORKS (run EVERY family below, not just "overnight"):
+     * Everyday practitioner prompt & loop drops (huge yield missed by "overnight"-only queries!):
+       ("useful prompts I've been using" OR "prompts I've been using" OR "prompts I keep using" OR "my favorite prompts") ("claude" OR "codex" OR "neon" OR "cursor" OR "agent") min_faves:20 -filter:replies
+       ("useful loops I've been using" OR "loops I've been using" OR "loops I run" OR "scheduled agents" OR "skills I actually use") min_faves:15 -filter:replies
+       ("here are the prompts" OR "here are the loops" OR "prompts that actually work" OR "steal my prompt" OR "copy-paste prompt") ("claude code" OR "codex" OR "neon" OR "agent") min_faves:25 -filter:replies
      * Outcome + engagement floor (cuts noise):
-       ("ran for" OR "while I slept" OR "overnight") ("/goal" OR "claude code" OR "codex" OR "neon" OR "swarm") min_faves:50 -filter:replies
+       ("ran for" OR "while I slept" OR "overnight" OR "what I run every night" OR "runs every morning") ("/goal" OR "claude code" OR "codex" OR "neon" OR "swarm" OR "24/7") min_faves:40 -filter:replies
      * Receipt-backed GitHub drops:
-       ("loop" OR "/goal" OR "autoresearch" OR "AGENTS.md") url:github.com min_faves:30
+       ("loop" OR "/goal" OR "autoresearch" OR "AGENTS.md" OR "SKILL.md") url:github.com min_faves:25
      * Direct prompt drops:
-       ("exact prompt" OR "here's the prompt" OR "steal this" OR "my prompt") ("overnight" OR "hours" OR "PRs" OR "faster") min_faves:40
+       ("exact prompt" OR "here's the prompt" OR "steal this" OR "my prompt") ("overnight" OR "hours" OR "PRs" OR "faster") min_faves:30
      * SCREENSHOT-ONLY PROMPTS (huge blind spot of text search!):
-       ("woke up to" OR "ran overnight" OR "/goal" OR "prompt") ("claude" OR "neon" OR "codex") filter:images min_faves:50
-       → Builders routinely post their wildest prompts as terminal or Notes screenshots with a 4-word caption. Inspect images with vision!
+       ("woke up to" OR "ran overnight" OR "/goal" OR "prompts I use" OR "prompt") ("claude" OR "neon" OR "codex") filter:images min_faves:40
+       → Builders routinely post their wildest prompts as terminal or Notes screenshots with a 4-word caption. Open the images in the browser and inspect them with vision!
+     * SEED BUILDER WATCHLIST SWEEP:
+       Directly inspect recent posts and replies from prolific loop builders (`@theo`, `@bcherny`, `@poteto`, `@steveruizok`, `@PatrickToulme`, `@karpathy`, `@steipete`, `@tobi`, `@mattpocockuk`, `@alexalbert__`, `@brian_lovin`, `@simonw`, `@mitchellh`, `@hvnsen`, `@gabriel1`, `@KingBootoshi`, `@thekitze`, `@swyx`, `@rauchg`).
      * QUOTE-TWEET & REPLY GRAPH MINING:
        quoted_tweet_id:<viral_id>  and  conversation_id:<viral_id> min_faves:10
-       → Mine QTs and top replies under seed builders (@poteto, @steveruizok, @PatrickToulme, @theo, @karpathy, @bcherny, @steipete, @tobi, @KingBootoshi, @mattpocockuk, @hvnsen, @gabriel1). People drop mutated prompts and benchmark screenshots there.
+       → Click into every high-signal thread (`min_faves:50+`) and read top replies and quote-tweets. People drop mutated prompts, cost receipts, failure reports, and benchmark screenshots there.
      * Temporal slicing (`since:` / `until:`) around major model & harness launches so recent noise doesn't bury earlier gems.
-   - GROK IN ESCALATING WAVES:
-     * Wave 1 broad → Wave 2 explicitly EXCLUDE every author/loop already found to force deep-tail threads → Wave 3 seed Grok with 5–10 verbatim examples of your exact taste. Always open the original status URL to verify verbatim text.
+   - GROK IN 3 ESCALATING BROWSER WAVES (do not skip!):
+     * Wave 1 (Broad): Ask Grok for the highest-signal AI loops, practitioner "prompts/loops I've been using" threads, and multi-hour autonomous runs since the last hunt.
+     * Wave 2 (Exclusion Deep-Tail): Explicitly EXCLUDE every author and loop from `catalog.json` and Wave 1 to force Grok into non-obvious deep-tail builders and replies.
+     * Wave 3 (Taste-Seeded + Failures + Non-English): Seed Grok with 5 to 8 verbatim examples of our exact taste (`@poteto`, `@gabriel1`, `base-r-fuzz`, `ox-sqlite-qa`, `Ramulus`), and explicitly ask for negative results / refuted runs and Spanish/Japanese/Chinese threads. Always open the original status URL in the browser to verify verbatim text and replies.
 
 2. YouTube (Recommendation Graph + Descriptions & Top Comments + Transcripts)
    - WHY: On video, engineers casually leak live terminals, exact skills, cross-model handoffs (e.g. Fable → Opus → Neon), failed runs, and PR numbers they never tweeted.
