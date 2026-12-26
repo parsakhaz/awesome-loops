@@ -58,7 +58,7 @@ Published openly at [`github.com/t3dotgg/tstack`](https://github.com/t3dotgg/tst
 
 | Skill | Trigger | Loop Mechanics |
 |---|---|---|
-| [`sol-loop`](https://github.com/t3dotgg/tstack/blob/main/skills/sol-loop/SKILL.md) | `"sol loop"` | Dispatches GPT-6.1 Sol to adversarially review a diff in **3 rounds default** (up to 5 for security/auth/concurrency), keeping a strict ledger and stopping early once only nits remain. |
+| [`sol-loop`](https://github.com/t3dotgg/tstack/blob/main/skills/sol-loop/SKILL.md) | `"sol loop"` | Adversarial diff-review loop running **3 rounds default** (up to 5 for security/auth/concurrency) with a strict issue ledger and early exit once only nits remain. Originally dispatched GPT-6.1 Sol; as of late Dec 2026 Theo pairs an **Opus 5.6 builder with a GPT-6.3 Astra reviewer** in the same cross-vendor loop. |
 | [`council`](https://github.com/t3dotgg/tstack/blob/main/skills/council/SKILL.md) | `"council"` | Spawns **3 flagship models from 3 different providers** (Claude Opus + GPT Sol + Gemini Pro/Muse) in parallel at high reasoning effort for architecture or visual UI critique until consensus. |
 | [`full-send`](https://github.com/t3dotgg/tstack/blob/main/skills/full-send/SKILL.md) | `"full send"` | Explicit unattended autonomy contract: own task from current state through proof, review, rebase (`--force-with-lease`), CI, and **merge** once gates pass. |
 | [`full-stop`](https://github.com/t3dotgg/tstack/blob/main/skills/full-stop/SKILL.md) | `"full stop"` | Identical unattended end-to-end execution and testing authority as `full-send`, **except never merge**, stops with a green, merge-ready PR waiting for the human. |
@@ -75,6 +75,16 @@ One of the sharpest insights from Theo's Neon video (`fpjDwg-1ATA`):
 1. **Let Gemini 4 Neon run wild for hours** to shatter a performance ceiling that Claude Opus/Fable claimed wasn't reachable (e.g., 86% mobile speedup vs 20–30%).
 2. **Use Neon's diff as an undeniable proof of possibility**, then hand it to Claude Opus/Fable:
    > *"Look: you said >30% wasn't possible. Here is benchmarked proof that 86% is possible. Study how it achieved this and re-implement it cleanly, safely, and idiomatically."*
+
+---
+
+## 5. Dec 21, 2026 Update: Early-Access Opus 5.6 Findings
+
+In his December 21 early-access breakdown, Theo pushed Opus 5.6 across real codebases and updated two core daily habits:
+
+- **Benchmarks & campaigns:** Drove [`pingdotgg/ts-rust`](https://github.com/pingdotgg/ts-rust) to **4.5x faster** and **4x smaller** than prior baselines, ran systems ports across **Rattle** and **V8**, shipped a **27-PR performance swarm** on [`pingdotgg/t3code`](https://github.com/pingdotgg/t3code), and sustained a **4-day autonomous WebGPU / Unreal Engine 5.9 loop** on Slopwater.
+- **Cross-vendor builder/reviewer split:** Standardized on **Opus 5.6** for implementation paired with **GPT-6.3 Astra** for fast adversarial diff review (updating his `sol-loop` habit).
+- **Lean `CLAUDE.md` files:** Pruned oversized `CLAUDE.md` rules because Opus 5.6 follows instructions aggressively enough that stale rules and eager skill pre-loading cause severe over-checking and token waste.
 
 ---
 

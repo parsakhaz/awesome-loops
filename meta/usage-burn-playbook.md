@@ -1,19 +1,19 @@
 # Usage Burn Playbook: What to Run When Limits Are Doubled and a Reset Is Expiring
 
-> For anyone holding more AI usage than they can spend by hand. Written December 22, 2026, for the Claude Opus 5.6 launch. The dates expire; the order of work does not.
+> For anyone holding more AI usage than they can spend by hand. Written December 22, 2026, for the Claude Opus 5.6 launch (clock updated December 26, 2026). The dates expire; the order of work does not.
 
 [← Back to README](../README.md) · [Loop Hunter](loop-hunter.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## The Clock
 
-| What | When it ends | What it does |
-|---|---|---|
-| One free reset | **December 24, 2026, 11:59pm PT** | Clears your five-hour and weekly usage. You claim it in Settings > Usage. Unused resets expire. |
-| Doubled limits | **January 3, 2027, 4pm PT** | Usage counts half as much toward the five-hour and weekly limits, on eligible paid plans. |
+| What | Status | Window | What it does |
+|---|---|---|---|
+| One free reset | **Passed** | Ended **December 24, 2026, 11:59pm PT** | Cleared five-hour and weekly usage when claimed in Settings > Usage. Unused resets have expired. |
+| Doubled limits | **Live** | Through **January 3, 2027, 4pm PT** | Usage counts half as much toward five-hour and weekly limits on eligible paid plans. |
 
 Source: [Holiday 2026 usage promotion](https://support.claude.com/en/articles/19096155) (Claude Help Center). Your normal weekly reset time does not move, and the offer does not cover the API or usage credits. Check your own eligibility there.
 
-**The order that wastes least:** spend the weekly bar down first, claim the reset before the deadline, then start again on a fresh bar. In the list below, run 1 to 7 before the reset and save 8 to 10 for after it. Claiming at 15% used throws away most of its value.
+**Using the remaining window:** the December 24 reset has passed, while doubled limits remain live through January 3, 2027. Work down the list in order: run 1 to 3 first so overnight jobs inherit clean instructions, run 4 to 7 for verified overnight gains, and use 8 to 10 on spare capacity. (On future reset promos, burn down the weekly bar first, claim the reset before its deadline, then run again on a fresh bar; claiming at 15% used wastes most of the reset.)
 
 ## Choose Effort Before You Choose a Loop
 
@@ -31,6 +31,10 @@ Source: [Holiday 2026 usage promotion](https://support.claude.com/en/articles/19
 - **Save max for one job that matters.** It fixed about 6 more bugs than xhigh, for about 6 times the cost and 9 times the wait.
 - Low, medium and high are nearly tied here, so use low or medium for routine work.
 - 17 of the 105 bugs have never been fixed by any model. More effort does not replace a better check.
+
+## Model Routing & Anti-Over-Checking
+
+Start Opus 5.6 at `medium`, step up to `xhigh` for bug hunts and hard root-cause work, and avoid `max` on recurring loops. Replace "double-check everything" prompts with named tests run once per change, and move rarely triggered skills behind just-in-time gates so Opus does not burn its turn pre-reading instructions. Route deep engineering, performance, and visual/3D work to **Opus 5.6**, fast code review and audio tasks to **GPT-6.3 Astra**, and public-facing writing or long-horizon exploration to **Gemini 4 Neon**. (See [Anatomy of a Loop](../patterns/anatomy-of-a-loop.md) #7-#9 for safeguard probes and steady concurrency caps.)
 
 ## How Fast Usage Burns: Reported Runs
 

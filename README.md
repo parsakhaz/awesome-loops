@@ -67,26 +67,20 @@ New to the directory? These five loops consistently deliver the highest ROI on r
 
 ---
 
-## Self-Updating via `loop-hunter` & Pane Loops
+## Self-Updating via `loop-hunter` & Pane Session Triggers
 
 This repository doesn't just catalog loops. **It runs its own recurring discovery loop** to stay fresh:
 
 1. **The OSINT Meta-Loop ([`meta/loop-hunter.md`](meta/loop-hunter.md)):** A model-agnostic, search-expert hunting strategy covering X advanced dorks (`min_faves:`, `url:github.com`, `quoted_tweet_id:`, `filter:images` screenshot OCR), YouTube "Up Next" graphs + description/comment/transcript mining, GitHub global code & PR forensics (`filename:program.md`, `path:.claude/commands`, `path:.agents/skills`), Google HN/Reddit/Substack dorks, and non-coding frontiers (silicon/ASIC, quant, robotics, security/CVE, science).
-2. **The Scheduled 3-Day Pane Loop ([`meta/pane-loop-prompt.md`](meta/pane-loop-prompt.md)):** Runs every 3 days at 9:00 AM (`0 9 */3 * *`) inside a fresh isolated git worktree via [Pane](https://runpane.com), hunting only what's new since the last tick in [`meta/discovery-ledger.tsv`](meta/discovery-ledger.tsv), opening a validated PR when genuine breakthroughs qualify, and pinging Approvals with a self-contained HTML run summary (staying quiet when nothing clears the taste bar).
+2. **The Scheduled 3-Day Pane Trigger ([`meta/pane-loop-prompt.md`](meta/pane-loop-prompt.md)):** Runs at 9:00 AM local time on the 1st, 4th, 7th, and every 3rd day of the month (`0 9 */3 * *`) inside a fresh isolated git worktree via [Pane](https://runpane.com), hunting only what's new since the last tick in [`meta/discovery-ledger.tsv`](meta/discovery-ledger.tsv), opening a validated PR when genuine breakthroughs qualify, and pinging Approvals with a self-contained HTML run summary (staying quiet when nothing clears the taste bar).
 
-Want to run the same self-updating loop on your own fork with Pane?
+Want to run the same self-updating loop on your own fork with Pane? Pane now runs recurring loops as **Session triggers** (replacing the removed `runpane loops create` command). Paste this single line in POSIX shells or PowerShell:
 
-```bash
-runpane loops create \
-  --repo /path/to/awesome-loops \
-  --name awesome-loops-hunter \
-  --cron "0 9 */3 * *" \
-  --worktree-name "loop-awesome-loops" \
-  --tool-command 'agy --dangerously-skip-permissions --model gemini-4-neon-high -i "Read and follow meta/pane-loop-prompt.md for today'\''s scheduled 3-day awesome-loops OSINT hunt."' \
-  --yes --json
+```sh
+runpane sessions add-trigger --session "<id|name>" --name awesome-loops-hunter --cron "0 9 */3 * *" --message "Start a fresh Pane worktree from origin/main and follow meta/pane-loop-prompt.md for this hunt."
 ```
 
-*(Works equally well with `--agent claude`, `--agent codex`, or `--agent cursor` + `--prompt-file meta/pane-loop-prompt.md`.)*
+*(Inspect active triggers with `runpane sessions get --session "<id|name>"`. Works with any agent attached to the Session: Claude, Codex, Cursor, or Antigravity.)*
 
 ---
 
@@ -114,7 +108,7 @@ A growing frontier where sensory verification beats vibes:
 Production loops with hard receipts from **Shopify** (90-Day Rust Storefront Factory ~20k PRs / 80B req/day, Liquid PR `#2056`, and Tobi Lütke's 500 tok/s DGX Station Rust/CUDA inference engine), **Ramp** (Inspect ~75% of merged PRs + `harness-opt` browser code optimization), **OpenAI** (Harness Engineering, 1M LOC), **Stripe** (Minions, Blueprints & Gru, 1,300+ PRs/week), **Cursor** (FastRender 3M LOC hierarchical swarm + Cloud Agents), **Spotify** (Honk fleet migrations), **Cloudflare** (`vinext` + `security-audit-skill` v2), **Weco** ("Performance without Slop" merge oracle), **Defuse** (`fourfold` Zcash Orchard audit), **AutoResearch-Factory** (`Agon`, `AutoSR`, `AgonAlpha`), **StrongDM** (Dark Factory), **LangChain**, **Airbnb**, **Google/DeepMind** (AlphaEvolve & `Harness²`), **NVIDIA Labs** (`nanolize`), **Vercel Labs**, **Block** (`goose`), and **OpenClaw**.
 
 ### 5. [Anatomy of a Loop & Failure Modes](patterns/anatomy-of-a-loop.md)
-The 7 canonical architectures, the **6 fatal failure modes** with real cautionary receipts (OpenClaw $1.3M bill, GPUMode reward hacking, Replit prod DB wipe, `nx` `s1ngularity`, guest-mentality timidity, and self-approval / unstoppable `/goal` loops), and a pre-flight checklist before walking away.
+The 7 canonical architectures, the **9 fatal failure modes** with real cautionary receipts (OpenClaw $1.3M bill, GPUMode reward hacking, Replit prod DB wipe, `nx` `s1ngularity`, guest-mentality timidity, self-approval / unstoppable `/goal` loops, over-checking & eager context tax, same-model judge blindness, and silent safeguard downgrades / concurrency cliffs), and a pre-flight checklist before walking away.
 
 ---
 
