@@ -546,6 +546,8 @@ Keep this app crash-free. Tell me what you need from me.
 
 DEPTH
 I want a deeper version of this task, not a bigger one. Before rewriting it: (1) say what a top professional in this field would do here that I'm not asking for; (2) name the rawest material they would start from instead of what has already been digested for me; (3) name the specific methods and tools they would use; (4) say what, other than you or me, would show the result is right. Then rewrite my prompt to ask for exactly that.
+
+[Added here] After each fix, replay the crash corpus until every case meets the agreed policy.
 ```
 
 - **Verifier / Stop Signal:** A judge outside the agent. Rieseberg first gave Claude crash reports, a map from app version to commit, and Windows, macOS and Linux machines, so it could reproduce and verify fixes itself.
@@ -578,7 +580,7 @@ Before the end, the whole game has to be seen the way a player will see it: movi
 ```
 
 - **Verifier / Stop Signal:** A hard freeze at 60 minutes, a version that must stay playable throughout, and repeated looks at the running game in a real browser.
-- **Observed Outcome / Receipts:** All three finished games are public. The 100 agents sent 2,512 messages, checked the game in a browser 1,103 times and wrote 240 files, at about $1,800 in API prices. The 10 sent 188 messages, made 1,241 checks and cost about $150. The single agent made 108 checks and cost about $15. Of almost 400 claimed jobs in the big team, 3 were claimed by more than one agent. No score says which game is best.
+- **Observed Outcome / Receipts:** All three finished games are public. The 100 agents sent 2,512 messages, checked the game and partial scenes in a browser 1,103 times and wrote 240 files, at a hypothetical API equivalent of about $1,800 (run on a subscription). The 10 sent 188 messages, made 1,241 checks (about $150 API equivalent), and the single agent made 108 checks (about $15 API equivalent). Of almost 400 claimed jobs in the big team, 3 were claimed by more than one agent. No score says which game is best.
 - **Primary Links:** [receipt 1](https://github.com/Imaginative-Prompting/santa-boss-fights) · [receipt 2](https://github.com/Imaginative-Prompting/santa-boss-fights/blob/main/PROMPT.txt) · [receipt 3](https://imaginativeprompting.com/santa/)
 
 ---

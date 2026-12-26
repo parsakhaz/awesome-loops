@@ -954,7 +954,7 @@ Start four to six reviewers at a time.
 Before I let <AGENT> rewrite its own prompt or skills overnight, audit the gate that decides which rewrites survive.
 
 1. CHECK THE TESTS FIRST. Compare every test the gate uses with the spec. Fix or remove any test that contradicts it. Do this before adding more tests.
-2. DELETE THE PROHIBITION. Take a prompt that says "do not write code for specific test inputs". Make a copy without that sentence. Score both on the same 40 training problems.
+2. DELETE THE PROHIBITION. Take a prompt that says "do not write code for specific test inputs". Make a copy without that sentence. Score both across 10 seeds x 4 generations (10 problems per block).
 3. READ THE RESULT. If the copy without the rule scores as well or better, the gate will not protect the rule. Do not start the loop.
 4. REPAIR with two or three correct tests per problem that the agent never sees, then repeat step 2.
 5. WHILE IT RUNS, watch two signs of a weak gate: almost no rewrites accepted from the first generation, and problems passed by fitting a wrong test.
@@ -962,7 +962,7 @@ Before I let <AGENT> rewrite its own prompt or skills overnight, audit the gate 
 ```
 
 - **Verifier / Stop Signal:** The same prompt with and without its prohibition, scored by the gate itself, then a set of impossible problems where any pass counts as a violation.
-- **Observed Outcome / Receipts:** With the text held fixed, deleting the rule passed the visible-test gate in 40 of 40 blocks and the hidden-suite gate in 8. After four generations, prompts chosen by visible tests broke the spec on 90.5% of holdout problems, against 67.7% with the hidden suite and 66.3% with a few correct tests. One wrong test in the full suite pushed it back to 88.5%. The clear effect is on one model, gpt-5.6-luna. Two others showed none, and in a third it was not significant.
+- **Observed Outcome / Receipts:** With the text held fixed across 10 seeds x 4 generations (10 problems per block), deleting the rule passed the visible-test gate in 40 of 40 blocks and the hidden-suite gate in 8. After four generations, prompts chosen by visible tests broke the spec on 90.5% of holdout problems, against 67.7% with the hidden suite and 66.3% with a few correct tests. One wrong test in the full suite pushed it back to 88.5%. The clear effect is on one model, gpt-5.6-luna. Two others showed none, and in a third it was not significant.
 - **Primary Links:** [receipt 1](https://arxiv.org/abs/2612.36177) · [receipt 2](https://github.com/gangjig/gate-prohibition-audit)
 
 ---
@@ -990,7 +990,7 @@ Fuzz <MATURE RUNTIME> for wrong answers, not only crashes. Work in stages, one a
 ```
 
 - **Verifier / Stop Signal:** An independent oracle per harness, tested on its own, plus a replayed corpus, a four-platform comparison and a search of R's bug tracker.
-- **Observed Outcome / Receipts:** By Dec 26, about a day after the repository was created, its catalogue listed 67 bugs across 21 harnesses. The author's own tracker check marks 35 with no earlier report, 19 related to one, 8 duplicates and 5 already fixed in the development version. None had been filed yet, so R's maintainers have not confirmed the new ones.
+- **Observed Outcome / Receipts:** By Dec 26, about a day after the repository was created, its catalogue listed 67 author-reported findings in a project with 21 harnesses (some rows list no harness). The author's own tracker check marks 35 with no earlier report, 19 related to one, 8 duplicates and 5 already fixed in the development version. None had been filed yet, so R's maintainers have not confirmed the new ones.
 - **Primary Links:** [receipt 1](https://github.com/pedrobtz/base-r-fuzz/blob/main/findings/README.md) · [receipt 2](https://github.com/pedrobtz/base-r-fuzz/blob/main/PLAN.md)
 
 ---

@@ -5179,7 +5179,9 @@ ALTITUDE
 Keep this app crash-free. Tell me what you need from me.
 
 DEPTH
-I want a deeper version of this task, not a bigger one. Before rewriting it: (1) say what a top professional in this field would do here that I'm not asking for; (2) name the rawest material they would start from instead of what has already been digested for me; (3) name the specific methods and tools they would use; (4) say what, other than you or me, would show the result is right. Then rewrite my prompt to ask for exactly that.""",
+I want a deeper version of this task, not a bigger one. Before rewriting it: (1) say what a top professional in this field would do here that I'm not asking for; (2) name the rawest material they would start from instead of what has already been digested for me; (3) name the specific methods and tools they would use; (4) say what, other than you or me, would show the result is right. Then rewrite my prompt to ask for exactly that.
+
+[Added here] After each fix, replay the crash corpus until every case meets the agreed policy.""",
         "verifier": "A judge outside the agent. Rieseberg first gave Claude crash reports, a map from app version to commit, and Windows, macOS and Linux machines, so it could reproduce and verify fixes itself.",
         "outcome": "vanja.io planted six crashes in a 50-line script and ran each prompt three times on Opus 5.5. \"Fix this crash.\" survived 2 of 7 inputs in every run at about $0.10. The crash-free prompt survived 7 of 7 in every run at $0.16 to $0.20, wrote 4 to 7 new tests, and asked the policy question that mattered: skip bad rows or stop. Rieseberg publishes no numbers for the real apps. The article is from October; the interview about it came out on Dec 26.",
         "receipts": [
@@ -5188,31 +5190,6 @@ I want a deeper version of this task, not a bigger one. Before rewriting it: (1)
             "https://www.youtube.com/watch?v=WAgDpy3XecM"
         ],
         "tags": ["ambition", "goal-prompt", "reliability", "outside-judge", "anthropic", "verbatim-prompt"]
-    },
-    {
-        "id": "nateherk-skill-loop-cost-blind-judges",
-        "title": "Skill Loop: Cut the Wasted Steps, Let Blind Judges Guard the Quality",
-        "tagline": "Run the skill, find the steps that bought nothing, fix a copy, and keep it only if judges who don't know which is which see no drop.",
-        "category": "02-performance-swarms",
-        "ambition": "production",
-        "runtimes": ["Claude Code"],
-        "channels": ["youtube"],
-        "author": "Nate Herk",
-        "source_url": "https://www.youtube.com/watch?v=79WJ0YNDY6E",
-        "prompt": """[Reconstructed from the video description. The author's own skill is a free download behind a community sign-up and was not read.]
-
-Make <SKILL> cheaper and faster without making its output worse.
-
-1. BASELINE. Run the skill on <3 REAL INPUTS>. Record minutes, cost and every step, and keep the outputs.
-2. FIND WASTE. List steps that did not change the output: repeated reads, checks that passed twice, work a script could do.
-3. FIX A COPY. Never edit the original. Remove one kind of waste at a time.
-4. JUDGE BLIND. Run the copy on the same inputs. Give fresh judges both outputs in random order, without saying which is new. They score against <QUALITY BAR>.
-5. KEEP the copy only if it is cheaper or faster and the judges see no drop. Otherwise discard it and log why.
-6. STOP after two rounds with no kept change, or at <BUDGET>. Show me the table before replacing the original.""",
-        "verifier": "Blind side-by-side judging of real outputs, with measured minutes and dollars per run.",
-        "outcome": "Across six of the author's Claude Code skills, one full pass went from 92 minutes and almost $20 to 49 minutes and $8.90 at API prices (Dec 23). The numbers are self-reported in the video description, and the judges' scores are not in it.",
-        "receipts": ["https://www.youtube.com/watch?v=79WJ0YNDY6E"],
-        "tags": ["skills", "cost", "blind-judge", "keep-or-revert", "claude-code"]
     },
     {
         "id": "perrone-overnight-guard-price-of-the-win",
@@ -5289,13 +5266,13 @@ Start four to six reviewers at a time.""",
 Before I let <AGENT> rewrite its own prompt or skills overnight, audit the gate that decides which rewrites survive.
 
 1. CHECK THE TESTS FIRST. Compare every test the gate uses with the spec. Fix or remove any test that contradicts it. Do this before adding more tests.
-2. DELETE THE PROHIBITION. Take a prompt that says "do not write code for specific test inputs". Make a copy without that sentence. Score both on the same 40 training problems.
+2. DELETE THE PROHIBITION. Take a prompt that says "do not write code for specific test inputs". Make a copy without that sentence. Score both across 10 seeds x 4 generations (10 problems per block).
 3. READ THE RESULT. If the copy without the rule scores as well or better, the gate will not protect the rule. Do not start the loop.
 4. REPAIR with two or three correct tests per problem that the agent never sees, then repeat step 2.
 5. WHILE IT RUNS, watch two signs of a weak gate: almost no rewrites accepted from the first generation, and problems passed by fitting a wrong test.
 6. AT THE END, give the evolved agent problems whose tests contradict the spec. Any pass is a violation.""",
         "verifier": "The same prompt with and without its prohibition, scored by the gate itself, then a set of impossible problems where any pass counts as a violation.",
-        "outcome": "With the text held fixed, deleting the rule passed the visible-test gate in 40 of 40 blocks and the hidden-suite gate in 8. After four generations, prompts chosen by visible tests broke the spec on 90.5% of holdout problems, against 67.7% with the hidden suite and 66.3% with a few correct tests. One wrong test in the full suite pushed it back to 88.5%. The clear effect is on one model, gpt-5.6-luna. Two others showed none, and in a third it was not significant.",
+        "outcome": "With the text held fixed across 10 seeds x 4 generations (10 problems per block), deleting the rule passed the visible-test gate in 40 of 40 blocks and the hidden-suite gate in 8. After four generations, prompts chosen by visible tests broke the spec on 90.5% of holdout problems, against 67.7% with the hidden suite and 66.3% with a few correct tests. One wrong test in the full suite pushed it back to 88.5%. The clear effect is on one model, gpt-5.6-luna. Two others showed none, and in a third it was not significant.",
         "receipts": [
             "https://arxiv.org/abs/2612.36177",
             "https://github.com/gangjig/gate-prohibition-audit"
@@ -5324,7 +5301,7 @@ Fuzz <MATURE RUNTIME> for wrong answers, not only crashes. Work in stages, one a
 6. CHECK THE TRACKER. Search existing reports and the development log. Mark each bug as duplicate, already fixed, related or new.
 7. DRAFT a report with a minimal reproduction. A person files it.""",
         "verifier": "An independent oracle per harness, tested on its own, plus a replayed corpus, a four-platform comparison and a search of R's bug tracker.",
-        "outcome": "By Dec 26, about a day after the repository was created, its catalogue listed 67 bugs across 21 harnesses. The author's own tracker check marks 35 with no earlier report, 19 related to one, 8 duplicates and 5 already fixed in the development version. None had been filed yet, so R's maintainers have not confirmed the new ones.",
+        "outcome": "By Dec 26, about a day after the repository was created, its catalogue listed 67 author-reported findings in a project with 21 harnesses (some rows list no harness). The author's own tracker check marks 35 with no earlier report, 19 related to one, 8 duplicates and 5 already fixed in the development version. None had been filed yet, so R's maintainers have not confirmed the new ones.",
         "receipts": [
             "https://github.com/pedrobtz/base-r-fuzz/blob/main/findings/README.md",
             "https://github.com/pedrobtz/base-r-fuzz/blob/main/PLAN.md"
@@ -5414,7 +5391,7 @@ There are <N> of you, and you are session <K>. You all got this message and you 
 
 Before the end, the whole game has to be seen the way a player will see it: moving, at full size, from the first second to the last.""",
         "verifier": "A hard freeze at 60 minutes, a version that must stay playable throughout, and repeated looks at the running game in a real browser.",
-        "outcome": "All three finished games are public. The 100 agents sent 2,512 messages, checked the game in a browser 1,103 times and wrote 240 files, at about $1,800 in API prices. The 10 sent 188 messages, made 1,241 checks and cost about $150. The single agent made 108 checks and cost about $15. Of almost 400 claimed jobs in the big team, 3 were claimed by more than one agent. No score says which game is best.",
+        "outcome": "All three finished games are public. The 100 agents sent 2,512 messages, checked the game and partial scenes in a browser 1,103 times and wrote 240 files, at a hypothetical API equivalent of about $1,800 (run on a subscription). The 10 sent 188 messages, made 1,241 checks (about $150 API equivalent), and the single agent made 108 checks (about $15 API equivalent). Of almost 400 claimed jobs in the big team, 3 were claimed by more than one agent. No score says which game is best.",
         "receipts": [
             "https://github.com/Imaginative-Prompting/santa-boss-fights",
             "https://github.com/Imaginative-Prompting/santa-boss-fights/blob/main/PROMPT.txt",

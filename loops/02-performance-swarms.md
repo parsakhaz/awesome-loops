@@ -2,7 +2,7 @@
 
 > Multi-hour autonomous optimization runs targeting wire bytes, binary size, cold start, SQL queries, async hot paths, and GPU/Metal kernels.
 
-**34 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**33 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -38,7 +38,6 @@
 - [The Identical-Output Speed Audit: A Performance Hunt That Exposed a Bug in About 90% of the Training Games](#big2-identical-output-speed-audit): Sort every speedup into identical, equivalent, or changes-the-experiment. Demanding identical output turns a performance pass into a correctness oracle.
 - [Measure First, Fix the Biggest Cause, Keep Only Clear Wins: Python-Markdown 3.96s to 0.03s](#anthropic-python-markdown-measure-first-speedup): Five plain sentences that found the same hidden quadratic slowdown in five runs out of five, each in 4 to 11 minutes at medium effort.
 - [My Friend Said There's a 10x Win in Here: Theo's Two-Thread Performance Hunt](#theo-friend-said-10x-win-hunt): One agent hunts for a 10x win that may not exist. A second agent checks in every hour or two and says the friend meant a different one.
-- [Skill Loop: Cut the Wasted Steps, Let Blind Judges Guard the Quality](#nateherk-skill-loop-cost-blind-judges): Run the skill, find the steps that bought nothing, fix a copy, and keep it only if judges who don't know which is which see no drop.
 - [The Win You Don't Merge: Five Guards, One Night, and a Meter That Missed the Bill](#perrone-overnight-guard-price-of-the-win): A locked script judged every change to an LLM gateway overnight. It found a real speedup, and the price turned out to be over the limit.
 
 ---
@@ -770,33 +769,6 @@ Periodically check in on the thread (every 1-2 hours) and if it's stalled out, s
 - **Verifier / Stop Signal:** A measurement before any proposal, then before and after numbers in every PR, with a risk rating. The original has no stop rule, so the last line adds one. Theo's Opus 5.6 video describes a different run that went on for 4 days because its finish line was out of reach.
 - **Observed Outcome / Receipts:** Other people's repos show the label within a day. PrintStash merged 19 changes in one PR on Dec 25: opening a 100,000-model library fell from 509 to 59 ms of server time, and undoing a 200-model delete from 28.4 to 1.4 s. The same PR lists what got slower. In agent-usage-tracker, a one-day summary fell from about 36 to 13 s of CPU. Several wins only show at large scale, and the figures are the PR authors' own. In a similar hunt on T3 Code, Theo says 27 of 36 PRs landed.
 - **Primary Links:** [receipt 1](https://x.com/theo/status/2136193752117252340) · [receipt 2](https://github.com/xiao-villamor/PrintStash/pull/1053) · [receipt 3](https://github.com/rhnfzl/agent-usage-tracker/pull/151) · [receipt 4](https://github.com/Saluana/or3-chat/pull/516) · [receipt 5](https://www.youtube.com/watch?v=ezKv7ToxU60)
-
----
-
-<a id="nateherk-skill-loop-cost-blind-judges"></a>
-## Skill Loop: Cut the Wasted Steps, Let Blind Judges Guard the Quality
-
-*Run the skill, find the steps that bought nothing, fix a copy, and keep it only if judges who don't know which is which see no drop.*
-
-- **Author / Source:** Nate Herk · [https://www.youtube.com/watch?v=79WJ0YNDY6E](https://www.youtube.com/watch?v=79WJ0YNDY6E)
-- **Ambition:** `production` · **Runtimes:** `Claude Code` · **Discovery Channels:** `youtube`
-
-```text
-[Reconstructed from the video description. The author's own skill is a free download behind a community sign-up and was not read.]
-
-Make <SKILL> cheaper and faster without making its output worse.
-
-1. BASELINE. Run the skill on <3 REAL INPUTS>. Record minutes, cost and every step, and keep the outputs.
-2. FIND WASTE. List steps that did not change the output: repeated reads, checks that passed twice, work a script could do.
-3. FIX A COPY. Never edit the original. Remove one kind of waste at a time.
-4. JUDGE BLIND. Run the copy on the same inputs. Give fresh judges both outputs in random order, without saying which is new. They score against <QUALITY BAR>.
-5. KEEP the copy only if it is cheaper or faster and the judges see no drop. Otherwise discard it and log why.
-6. STOP after two rounds with no kept change, or at <BUDGET>. Show me the table before replacing the original.
-```
-
-- **Verifier / Stop Signal:** Blind side-by-side judging of real outputs, with measured minutes and dollars per run.
-- **Observed Outcome / Receipts:** Across six of the author's Claude Code skills, one full pass went from 92 minutes and almost $20 to 49 minutes and $8.90 at API prices (Dec 23). The numbers are self-reported in the video description, and the judges' scores are not in it.
-- **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=79WJ0YNDY6E)
 
 ---
 
