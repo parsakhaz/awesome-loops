@@ -80,26 +80,20 @@ New to the directory? These five are easy to understand and useful on most codeb
 
 ---
 
-## Self-Updating via `loop-hunter` & Pane Loops
+## Self-Updating via `loop-hunter` & Pane Session Triggers
 
 This repository doesn't just catalog loops. **It runs its own recurring discovery loop** to stay fresh:
 
 1. **The OSINT Meta-Loop ([`meta/loop-hunter.md`](meta/loop-hunter.md)):** A model-agnostic, search-expert hunting strategy covering X advanced dorks (`min_faves:`, `url:github.com`, `quoted_tweet_id:`, `filter:images` screenshot OCR), YouTube "Up Next" graphs + description/comment/transcript mining, GitHub global code & PR forensics (`filename:program.md`, `path:.claude/commands`, `path:.agents/skills`), Google HN/Reddit/Substack dorks, and non-coding frontiers (silicon/ASIC, quant, robotics, security/CVE, science).
-2. **The Scheduled 3-Day Pane Loop ([`meta/pane-loop-prompt.md`](meta/pane-loop-prompt.md)):** Runs every 3 days at 9:00 AM (`0 9 */3 * *`) inside a fresh isolated git worktree via [Pane](https://runpane.com), hunting only what's new since the last tick in [`meta/discovery-ledger.tsv`](meta/discovery-ledger.tsv), opening a validated PR when genuine breakthroughs qualify, and pinging Approvals with a self-contained HTML run summary (staying quiet when nothing clears the taste bar).
+2. **The Scheduled 3-Day Pane Trigger ([`meta/pane-loop-prompt.md`](meta/pane-loop-prompt.md)):** Runs at 9:00 AM local time on the 1st, 4th, 7th, and every 3rd day of the month (`0 9 */3 * *`) inside a fresh isolated git worktree via [Pane](https://runpane.com), hunting only what's new since the last tick in [`meta/discovery-ledger.tsv`](meta/discovery-ledger.tsv), opening a validated PR when genuine breakthroughs qualify, and pinging Approvals with a self-contained HTML run summary (staying quiet when nothing clears the taste bar).
 
-This is the author's own setup. To use it on your own fork, first change the file paths, the secret name and the repo name in [the prompt](meta/pane-loop-prompt.md). The command skips all permission prompts, so run it in a sandbox:
+Want to run the same self-updating loop on your own fork with Pane? Pane now runs recurring loops as **Session triggers** (replacing the removed `runpane loops create` command). First change the file paths, secret name, and repo name in [the prompt](meta/pane-loop-prompt.md), and run unattended loops inside a sandbox:
 
-```bash
-runpane loops create \
-  --repo /path/to/awesome-loops \
-  --name awesome-loops-hunter \
-  --cron "0 9 */3 * *" \
-  --worktree-name "loop-awesome-loops" \
-  --tool-command 'agy --dangerously-skip-permissions --model gemini-4-neon-high -i "Read and follow meta/pane-loop-prompt.md for today'\''s scheduled 3-day awesome-loops OSINT hunt."' \
-  --yes --json
+```sh
+runpane sessions add-trigger --session "<id|name>" --name awesome-loops-hunter --cron "0 9 */3 * *" --message "Start a fresh Pane worktree from origin/main and follow meta/pane-loop-prompt.md for this hunt."
 ```
 
-*(You can also use `--agent claude`, `--agent codex` or `--agent cursor` with `--prompt-file meta/pane-loop-prompt.md`.)*
+*(Inspect active triggers with `runpane sessions get --session "<id|name>"`. Works with any agent attached to the Session: Claude, Codex, Cursor, or Antigravity.)*
 
 ---
 
@@ -127,7 +121,7 @@ A growing frontier where sensory verification beats vibes:
 Loops from companies and large projects (the numbers are their own): **Shopify** ([90-Day Rust Storefront Factory](loops/06-shipping-and-ci-loops.md#shopify-90day-rust-storefront-factory): ~20k PRs, 80B requests on Black Friday; Liquid PR `#2056`, open and not merged; and Tobi Lütke's [Rust/CUDA inference engine](loops/02-performance-swarms.md#tobi-dgx-station-autoresearch-500toks) for one DGX Station, 384 to 434 tok/s), **Ramp** (Inspect, 74% of merged PRs in October 2026, + [`harness-opt`](loops/02-performance-swarms.md#ramp-harness-opt-browser-code-optimization) browser code optimization), **OpenAI** (Harness Engineering, an internal beta of about 1M lines), **Stripe** (Minions, Blueprints & Gru, 1,300 PRs merged a week in February 2026, about 9,000 opened a week by November), **Cursor** (FastRender, 1M+ lines in about a week by Cursor's count, disputed by outsiders, plus Cloud Agents), **Spotify** (Honk fleet migrations), **Cloudflare** (`vinext` + [`security-audit-skill`](loops/04-verification-and-security.md#cloudflare-security-audit-skill-v2) v2), **Weco** (["Performance without Slop"](loops/02-performance-swarms.md#weco-performance-without-slop-merge-oracle) merge oracle), **Defuse** ([`fourfold`](loops/04-verification-and-security.md#defuse-fourfold-property-security-audit); an earlier version found the Zcash Orchard bug), **AutoResearch-Factory** ([`Agon`](loops/05-autoresearch-and-science.md#agon-prompt-economy-research-loop), `AutoSR`, `AgonAlpha`), **StrongDM** (Software Factory), **LangChain**, **Airbnb**, **Google/DeepMind** ([AlphaEvolve](loops/05-autoresearch-and-science.md#alphaevolve-openevolve-shinkaevolve) & [`Harness²`](loops/05-autoresearch-and-science.md#google-research-harness2-recursive)), **NVIDIA Labs** (`nanolize`), **Vercel Labs**, **Block** (`goose`), and **OpenClaw**.
 
 ### 5. [Anatomy of a Loop & Failure Modes](patterns/anatomy-of-a-loop.md)
-The 7 canonical architectures, the **6 fatal failure modes** with real examples (GPUMode reward hacking, Replit prod DB wipe, `nx` `s1ngularity`, guest-mentality timidity, and self-approval / unstoppable `/goal` loops), and a pre-flight checklist before walking away.
+The 7 canonical architectures, the **9 fatal failure modes** with real cautionary receipts (runaway review loops & OpenClaw $1.3M bill, GPUMode reward hacking, Replit prod DB wipe, `nx` `s1ngularity`, guest-mentality timidity, self-approval / unstoppable `/goal` loops, over-checking & eager context tax, same-model judge blindness, and silent safeguard downgrades / concurrency cliffs), and a pre-flight checklist before walking away.
 
 ---
 
