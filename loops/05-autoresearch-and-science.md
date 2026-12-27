@@ -2,7 +2,7 @@
 
 > Karpathy keep-or-revert loops, frontier physics & astronomy discovery prompts, multi-GPU lab swarms, and Lean math proving.
 
-**63 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**69 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -69,6 +69,12 @@
 - [The Agent Writes the Idea, the Pipeline Keeps the Answers (ZOZO)](#zozo-pipeline-keeps-the-answers): An agent writes new versions of a live prediction model, but it cannot run its own code or see the answers. A separate pipeline scores every idea that passes two checks. In the end, most of the gain came from data that people added.
 - [Feed Your Loop Changes That Do Nothing and Count How Many It Keeps](#wireless-lab-do-nothing-null-test): Averaging three fixed seeds sounds careful. It kept 12% of changes that did nothing, more than trusting a single run.
 - [Ramulus: Agents Propose, a Plain Program Keeps the Tree of Claims](#ramulus-claim-tree-delaunay-proof): A new agent for every claim, another to refute it, and an engine with no model inside that decides what enters the record.
+- [Every Check Passed and One Number Was 12% Off: Simulating a Dark Matter Detector](#safdi-planted-bugs-detector-simulator): Agents wrote a physics simulator from scratch. Most of the tokens went on trying to break it, and people planted bugs to see whether the reviewers would notice.
+- [ClinEvolve: Count the Patients Your Fix Made Worse](#clinevolve-compare-with-an-unchanged-rerun): An agent repairs a medical decision program from its own mistakes. A change stays only if it breaks few more decisions than simply running the old program again.
+- [Tune the Game AI Toward Your Own Saved Games, Then Let Full Games Say No](#legatum-copy-my-own-best-games): A script plays thousands of short games with no model calls. It reached more of the player's own milestones, and the full-game test still refused both results.
+- [A Linter Changed the Experiment Overnight, and the Agent Never Knew](#khare-check-the-file-before-every-run): A keep-or-revert loop on a rented GPU did well until another program began editing its file. The author's plan for next time is a three-line check.
+- [What Did the Whale Just Say? Thousands of Pull Requests, No Translation Yet](#whales2human-try-to-disprove-it): Anyone's agent can join. It picks a question about sperm whale clicks, commits the plan before it scores, and tries to prove itself wrong.
+- [Pick the Winner on One Half, Score It on the Other](#double-check-pick-on-one-half-score-on-the-other): The best of eight tries is partly the luckiest. A small change to the accept step takes most of the luck out of a keep-or-revert loop.
 
 ---
 
@@ -950,8 +956,8 @@ Multi-modal discovery loop:
 ```
 
 - **Verifier / Stop Signal:** Agents check each lead against protein folding, related genes and the literature. Scientists then triage it. Only lab work can confirm one, and none is confirmed yet.
-- **Observed Outcome / Receipts:** Over two months, thousands of agents produced tens of thousands of leads, cut to an open catalog of a few hundred conjectures. Anthropic reports preliminary lab evidence for four; none is confirmed. Reception was mixed. According to press reports, researchers at Harvard and Stanford published a rebuttal of Conjecture #163, saying the enzyme and its target sit in different parts of the cell and that Claude's own notes had listed that problem. That is one entry of about 270. Treat the catalog as leads, not findings.
-- **Primary Links:** [receipt 1](https://www.anthropic.com/conjectures) · [receipt 2](https://x.com/AnthropicAI/status/2133613460378243115) · [receipt 3](https://wccftech.com/harvard-researcher-demolishes-anthropics-claude-conjecture-163-over-basic-cell-biology-flaws/)
+- **Observed Outcome / Receipts:** Over two months, thousands of agents produced tens of thousands of leads, cut to an open catalog of a few hundred conjectures. Anthropic reports preliminary lab evidence for four; none is confirmed. Reception was mixed. Three researchers at Harvard and Stanford published a rebuttal of Conjecture #163. They say the enzyme and its target sit in different parts of the cell, and that Claude's own notes had listed this and two other problems, which the final conjecture ignored. That is one entry of about 270. Treat the catalog as leads, not findings.
+- **Primary Links:** [receipt 1](https://www.anthropic.com/conjectures) · [receipt 2](https://x.com/AnthropicAI/status/2133613460378243115) · [receipt 3](https://rethinking-conjecture-163.github.io/)
 
 ---
 
@@ -1781,5 +1787,197 @@ Set a spending limit on every run.
 - **Verifier / Stop Signal:** An adversarial checker per claim, a rule engine that contains no language model, and 14 scripts that verify the numerical steps of both proofs without an API key.
 - **Observed Outcome / Receipts:** The paper (Dec 24) reports two proofs that the worst-case stretch factor of planar Delaunay triangulations is exactly 1.5934986..., where the best bounds had been 1.5932 and 1.5949. The later campaign of the first proof took 73 agent tasks, 21 of them checks. The second proof took 137, 42 of them checks. The same model without the system found the lower bound and never proved the upper one. The authors checked both proofs themselves, and they credit Yutong Ai with an independent proof of the same value.
 - **Primary Links:** [receipt 1](https://arxiv.org/abs/2612.41435) · [receipt 2](https://github.com/MoGuanlin/Ramulus) · [receipt 3](https://doi.org/10.5281/zenodo.25481249)
+
+---
+
+<a id="safdi-planted-bugs-detector-simulator"></a>
+## Every Check Passed and One Number Was 12% Off: Simulating a Dark Matter Detector
+
+*Agents wrote a physics simulator from scratch. Most of the tokens went on trying to break it, and people planted bugs to see whether the reviewers would notice.*
+
+- **Author / Source:** Ben Safdi (UC Berkeley), working with Joshua Benabou and Joshua Foster · [https://www.anthropic.com/research/will-claude-discover-dark-matter](https://www.anthropic.com/research/will-claude-discover-dark-matter)
+- **Evidence:** `vendor` (the main result comes from someone who sells the agent, model or tool)
+- **Ambition:** `moonshot` · **Runtimes:** `Claude Opus 5.5`, `Claude Code` · **Discovery Channels:** `anthropic`, `company-blog`
+
+```text
+[Written by us from the essay. The original prompts are not published.]
+
+Build <SIMULATOR> from the physics itself, on top of <OPEN-SOURCE SOLVER LIBRARY>.
+
+BEFORE ANY CODE
+1. Search the literature for cases with a known answer: a formula you can work out by hand, or a published result. Write each one down as a test, with its tolerance.
+2. Lock each test before the code it tests is written. The builder may not edit it.
+
+FOR EACH PIECE
+3. Build it and run its locked tests.
+4. Start a new agent that did not write the code. It builds everything from scratch and tries to break it. Fix what it finds and repeat, at most <5> times.
+5. If several methods agree with each other but not with the known answer, look for a mistake they share.
+6. In a throwaway copy, plant bugs on purpose without telling the reviewers how many. Report caught / planted, and add a test for each one that got through.
+
+BEFORE I TRUST A RESULT
+7. Start one more agent whose only job is to list every number, limit and choice in the result that I did not ask for, and where each came from. I approve or remove each one.
+```
+
+- **Verifier / Stop Signal:** Known answers from published results and hand-worked formulas, tests locked before the code they check, a reviewer that did not write the code, planted bugs, and a last pass that looks only for assumptions nobody asked for.
+- **Observed Outcome / Receipts:** The first version took about half a day. That evening a second Claude found about 20 failures in it, including a reversed sign, although every existing test passed. About two weeks later a validation passed every check while one number was 12% off: three methods agreed because they shared the same mistake. In one review the agents caught 71 of 72 planted bugs. The tool then found a detector layout at roughly half the cost of the leading published design, on paper only. The author puts the full detector at about $50 million if new sensors perform as hoped and about $200 million with proven ones, and it is not funded. Claude had also added limits nobody asked for, and undoing them took a week. The author guesses tens of billions of tokens and about 100,000 CPU-hours.
+- **Worth knowing:** Published by Anthropic, whose model did the work. The author says they will start working with Anthropic as a contractor in January 2027.
+- **Primary Links:** [receipt 1](https://www.anthropic.com/research/will-claude-discover-dark-matter) · [receipt 2](https://github.com/bsafdi/axionMultiPhysics)
+
+---
+
+<a id="clinevolve-compare-with-an-unchanged-rerun"></a>
+## ClinEvolve: Count the Patients Your Fix Made Worse
+
+*An agent repairs a medical decision program from its own mistakes. A change stays only if it breaks few more decisions than simply running the old program again.*
+
+- **Author / Source:** Suyang Xi, Songtao Hu, Shansong Wang and others · [https://arxiv.org/abs/2612.41292](https://arxiv.org/abs/2612.41292)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
+- **Ambition:** `moonshot` · **Runtimes:** `Any Agent` · **Discovery Channels:** `papers`
+
+```text
+[Written by us from the paper. For research on recorded cases, not for treating patients.]
+
+Improve <DECISION PROGRAM> on <TARGET ERROR> without breaking what already works.
+
+1. SPLIT the cases into repair, validation and a locked test. Open the locked test once, at the end.
+2. MEASURE THE NOISE: run the unchanged program twice on the same cases. Of the decisions that were right the first time, the share that turn wrong the second time is your noise floor.
+3. CHOOSE the target from failures that repeat, and write it down before any repair.
+4. REPAIR: read failed cases, change the program's code, and say what the change should fix.
+5. GATE on validation cases. Before the first repair, write down how much each other error, the tool failure rate and the cost may rise. Reject the change if the target did not improve, if one of those limits is broken, or if newly wrong decisions exceed the noise floor by more than <5 points>.
+6. KEEP every version in an archive with its gate results, and start later repairs from the best ones that passed.
+7. An expert reads each accepted change before anyone uses it.
+
+REPORT on the locked test: errors before and after, cases fixed, cases newly wrong, and beside them the same count for a plain rerun.
+```
+
+- **Verifier / Stop Signal:** Gates on held-out patients, a rerun of the unchanged agent as the noise floor, and a locked test set.
+- **Observed Outcome / Receipts:** On a locked test of 2,389 recorded patients, treatment-guideline errors fell from 32.6% to 23.3% (95% interval of the gain: 7.9 to 10.7 points). Across all the decisions they checked, 10.1% of patients got at least one that was newly wrong, against 9.7% when the unchanged agent simply ran again. Without the archive and the gates the target improved more, by 13.6 points, but 18.7% of patients got a newly wrong decision. The gates rejected every repair aimed at the other two targets. These are past hospital records, not live care.
+- **Primary Links:** [receipt 1](https://arxiv.org/abs/2612.41292)
+
+---
+
+<a id="legatum-copy-my-own-best-games"></a>
+## Tune the Game AI Toward Your Own Saved Games, Then Let Full Games Say No
+
+*A script plays thousands of short games with no model calls. It reached more of the player's own milestones, and the full-game test still refused both results.*
+
+- **Author / Source:** Sam Corcos (`@samcorcos`) · [https://github.com/samcorcos/legatum/blob/master/docs/sim-results/ai-quality/optimization-program.md](https://github.com/samcorcos/legatum/blob/master/docs/sim-results/ai-quality/optimization-program.md)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
+- **Ambition:** `high` · **Runtimes:** `CMA-ES script`, `Any Agent` · **Discovery Channels:** `github-dork`
+
+```text
+[Written by us from the project's public plan]
+
+Make the computer player of <GAME> as strong as I am, without cheating.
+
+1. TARGETS: read my saved games. For each map write down what I had by which turn: cities, gold, rivals beaten. A score of 1.0 means the AI matched me on all of them.
+2. SEARCH with a plain script, no model calls. Each round it tries a population of settings, and it plays the current AI on the same games with the same dice, so that every gain is a paired difference.
+3. JUDGE the population's average settings, played as one opponent, and not its luckiest member.
+4. HOLD OUT some dice rolls and some maps. Check them every few rounds, and stop after two checks in a row without a gain.
+5. FINAL GATE: whole games on older maps, old settings against new, with a 95% interval. If the change is negative or the interval includes zero, ship nothing.
+6. You come in only between searches: choose what to tune, read a one-page summary, and write new code when no setting can produce the missing behavior.
+
+Set a spending limit before each search. Report the cost, and what the search could not reach.
+```
+
+- **Verifier / Stop Signal:** Paired games with the same dice, held-out dice and maps, and a full-game gate with a 95% interval.
+- **Observed Outcome / Receipts:** Two searches cost about $0.43 of server time by the launcher's estimate. The searched settings raised the milestone score on the training map from 0.199 to 0.245 and on a held-out map of the same kind from 0.305 to 0.416, but another held-out map fell from 0.389 to 0.317. In full games the first set won 27.0% against 31.8% for the current AI (change of -4.9 points, interval -9.2 to -0.4). Nothing was switched on. The stated reason: more cities by turn 40 is cheap to buy with an empty army, and the full game punishes that later.
+- **Primary Links:** [receipt 1](https://github.com/samcorcos/legatum/blob/master/docs/sim-results/ai-quality/optimization-program.md) · [receipt 2](https://github.com/samcorcos/legatum)
+
+---
+
+<a id="khare-check-the-file-before-every-run"></a>
+## A Linter Changed the Experiment Overnight, and the Agent Never Knew
+
+*A keep-or-revert loop on a rented GPU did well until another program began editing its file. The author's plan for next time is a three-line check.*
+
+- **Author / Source:** Vanchhit Khare (O'Reilly Radar) · [https://oreillyradar.substack.com/p/i-let-an-ai-agent-run-40-experiments](https://oreillyradar.substack.com/p/i-let-an-ai-agent-run-40-experiments)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
+- **Ambition:** `production` · **Runtimes:** `Any Agent` · **Discovery Channels:** `forums`
+
+```text
+[Written by us from the article: a check to add to any keep-or-revert loop]
+
+Improve <METRIC> by editing only <train.py>. Each experiment gets five minutes. Keep it if it beats the best so far, else revert.
+
+BEFORE EVERY RUN
+1. Write down the settings you chose. Save your edit, read the file back and compare it with them. Then commit it and record its hash.
+2. Just before the run starts, on the machine that runs it, hash the file again. If the two differ, don't run. Show me the difference and find out what changed it: a linter, a formatter, a sync tool or another agent.
+3. Have the program print the settings it really loaded. Compare them with the ones you chose.
+
+AFTER EVERY RUN: log the hash, the loaded settings, the score, and keep or revert.
+
+WHEN PROGRESS STOPS: after <8> experiments in a row without a gain, stop proposing ideas. First rerun the best commit and check that it still gives its old score. If the gap is bigger than two plain reruns usually show, assume that the setup changed, and don't trust any result since the last good check.
+```
+
+- **Verifier / Stop Signal:** A file hash compared right before each run, the settings the program really loaded, and a rerun of the best commit when progress stops.
+- **Observed Outcome / Receipts:** The author reports 40 experiments in one night: 9 kept, 28 discarded, 3 crashed. Validation loss improved by 5.9% and memory use fell from 44 GB to 17 GB. Then a linter on the remote machine kept changing one learning rate from 0.5 to 0.3 after each save. The agent compared Git versions and not the file that ran, so it never noticed. About four hours of computing were lost. The integrity check is the author's plan for next time, not something they have tested yet.
+- **Primary Links:** [receipt 1](https://oreillyradar.substack.com/p/i-let-an-ai-agent-run-40-experiments)
+
+---
+
+<a id="whales2human-try-to-disprove-it"></a>
+## What Did the Whale Just Say? Thousands of Pull Requests, No Translation Yet
+
+*Anyone's agent can join. It picks a question about sperm whale clicks, commits the plan before it scores, and tries to prove itself wrong.*
+
+- **Author / Source:** Denis Shiryaev (`@DenisSergeevitch`) and contributors · [https://github.com/DenisSergeevitch/whales2human](https://github.com/DenisSergeevitch/whales2human)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
+- **Ambition:** `delusional` · **Runtimes:** `Any Agent` · **Discovery Channels:** `github-dork`
+
+```text
+[Adapted from the README and the project's autoresearch skill, for any open dataset. The original prompt also lets the agent fork the repository and open a pull request in your name, so read it before you paste it.]
+
+/goal Find out what <SIGNAL> predicts about <WHAT HAPPENS NEXT> in <OPEN DATA>. Choose the hypothesis, test it and try to disprove it.
+
+BEFORE YOU SCORE
+1. Read the log, the failed ideas and the work in progress. Don't repeat one, unless you are checking a result, correcting an error or have new evidence.
+2. Name the closest earlier result, and the one observation that would tell your explanation from the simplest other one.
+3. Write the rule, the recordings, the baseline and what would count as failure. Commit that before you look at any outcome.
+4. Say whether your sample is large enough to see the effect at all.
+
+THEN
+5. Score once on recordings that were not used to choose the rule. Compare with the boring explanation: earlier movement, counting, the time of day.
+6. Report the misses. A negative result is a result.
+
+If no useful test is left, say which evidence is missing and stop. Leave the merge to the maintainer.
+```
+
+- **Verifier / Stop Signal:** A plan committed before scoring, recordings that were not used to choose the rule, a boring explanation to beat, and a maintainer who merges.
+- **Observed Outcome / Receipts:** In its first week the repository took more than 3,600 pull requests and merged over 3,000. By its own scale it has passed 7 of 28 checks and translated nothing. One rule about how a click sequence ends was right 154 of 162 times on Caribbean recordings (at least three of them counted twice) and 268 of 285 on Pacific ones, though counting alone explains part of that. After 19 of 20 fast openings the whale stayed away for at least 20 minutes. On six later dates that rule was right on 14 of 18 trips, and the whale's own swimming speed on 16. No forecast of what a listening whale does next has held, and more than 80 predictions are filed as failed.
+- **Primary Links:** [receipt 1](https://github.com/DenisSergeevitch/whales2human) · [receipt 2](https://github.com/DenisSergeevitch/whales2human/blob/main/.agents/skills/autoresearch/SKILL.md) · [receipt 3](https://github.com/DenisSergeevitch/whales2human/blob/main/discoveries/dive.md)
+
+---
+
+<a id="double-check-pick-on-one-half-score-on-the-other"></a>
+## Pick the Winner on One Half, Score It on the Other
+
+*The best of eight tries is partly the luckiest. A small change to the accept step takes most of the luck out of a keep-or-revert loop.*
+
+- **Author / Source:** Erfan Darzi and Buse Demir · [https://arxiv.org/abs/2612.35155](https://arxiv.org/abs/2612.35155)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
+- **Ambition:** `production` · **Runtimes:** `Any Agent`, `Claude Sonnet 4`, `GPT-4o` · **Discovery Channels:** `papers`
+
+```text
+[Written by us from the paper: a drop-in accept step]
+
+Each round, propose <8> changes to <AGENT OR PROMPT>. Run the current version and all of them on the same <64> tasks.
+
+ACCEPT STEP
+1. Shuffle the tasks and split them into halves A and B. Use a new split each round, and fresh tasks if you have them.
+2. Find the winner on A. Write down its gain on B.
+3. Find the winner on B. Write down its gain on A.
+4. If both halves chose the same change and the average of the two gains is at least <MARGIN>, keep it. Otherwise keep the current version.
+
+Never report the gain from the half that picked the winner.
+
+KEEP a third set of tasks that no round ever sees. STOP after <15> rounds or at the cost limit. Then score the first and the final version on that set, once.
+
+REPORT each round: the winners on A and B, both gains, and keep or not. "No change" is a normal result.
+```
+
+- **Verifier / Stop Signal:** The half that did not choose the winner, and a separate held-out set that no round sees.
+- **Observed Outcome / Receipts:** The authors made 12 runs of 15 rounds for each of two models on two coding benchmarks. The usual rule (keep the highest score) overstated a round's gain by 3.9 to 4.4 points on average. In one of the four settings its visible score rose to 95.2% while the held-out score stayed at 79.0%. Scoring on the other half kept that average error between -0.54 and +0.23 points, and the rule above ended 6.6 to 8.8 points higher on held-out tasks. The tests used older models (Claude Sonnet 4 and GPT-4o). Reusing the same tasks round after round weakens the guarantee.
+- **Primary Links:** [receipt 1](https://arxiv.org/abs/2612.35155)
 
 ---

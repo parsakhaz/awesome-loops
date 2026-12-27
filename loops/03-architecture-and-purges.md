@@ -2,7 +2,7 @@
 
 > Ruthless codebase diets: Thanos-snap test purges, whole-repo rewrites (nanolize), dead-code/comment ratchets, and implicit state-machine extraction.
 
-**23 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**25 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -29,6 +29,8 @@
 - [The Expired-Rule Canary: Plant Outdated Instructions and Count How Often Your Agent Obeys Them](#nazik-expired-rule-canary-audit): Agents treat notes as evidence and CLAUDE.md as orders, including orders that stopped being true. Date every rule, plant a few expired ones, and measure obedience before and after.
 - [Delete the Dead Flag, but Ask Production What It Was Set To First](#doordash-ask-production-before-deleting-a-flag): Read the live rollout value, get one human yes, then let one agent per flag remove the code.
 - [Turn Old Mistakes Into a Test, Then Delete Text: T3 Code's Tools](#t3code-mistakes-become-a-test-then-cut-text): Turn past mistakes into a test. Cut the text, run the test, and put back any line whose loss breaks a case.
+- [Porting a 110,000-Line Fortran Simulation, Accepted Only When Every Bit Matches](#kyoto-fortran-to-cpp-same-bits): People gave instructions and never read the code. The agent's own small test passed. A bigger one broke after 25 steps.
+- [Sixty Agents, One Actuarial Spreadsheet, Built Backwards From the Answers](#ifoa-sixty-agents-spreadsheet-to-python): Rebuild an Excel model in Python starting with its outputs, so that every stage can be checked against the original on its own.
 
 ---
 
@@ -587,5 +589,74 @@ THE TEST
 - **Observed Outcome / Receipts:** On 85 cases from real mistakes, Sonnet went from 66 to 84 while tool descriptions shrank by 63%. Text no case covered was cut harder. Users found a bug the test missed: a new line stopped agents starting two helpers on one model. It was fixed in days. All the team's numbers.
 - **Worth knowing:** Rules grow. One builder's rules went from about 1,200 to about 4,000 words, and a size check at commit now stops that ([post in Spanish](https://www.webreactiva.com/blog/loop-infinito-agentes-ia-experiencia), December 2026). Its effect was not measured.
 - **Primary Links:** [receipt 1](https://github.com/pingdotgg/t3code/pull/24850) · [receipt 2](https://github.com/pingdotgg/t3code/pull/24635) · [receipt 3](https://github.com/pingdotgg/t3code/pull/25423) · [receipt 4](https://github.com/pingdotgg/t3code/issues/24967)
+
+---
+
+<a id="kyoto-fortran-to-cpp-same-bits"></a>
+## Porting a 110,000-Line Fortran Simulation, Accepted Only When Every Bit Matches
+
+*People gave instructions and never read the code. The agent's own small test passed. A bigger one broke after 25 steps.*
+
+- **Author / Source:** Kengo Suzuki, Takeshi Iwashita, Kenya Kitada and Ryoichi Kurose · [https://arxiv.org/abs/2612.30539](https://arxiv.org/abs/2612.30539)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
+- **Ambition:** `moonshot` · **Runtimes:** `OpenCode`, `DeepSeek` · **Discovery Channels:** `papers`
+
+```text
+[Written by us from the paper. The original instructions were in Japanese and are described, not published in full.]
+
+Port <SIMULATION CODE> from <OLD LANGUAGE> to <NEW LANGUAGE>.
+
+DONE means that both programs write exactly the same bits for every output I list, on every test below. "Close enough" is a failure.
+
+1. Find the part of the source that the program really runs, and list what you leave out.
+2. Port it in pieces. Keep the order of floating-point operations. Split very large routines into functions of about 100 lines.
+3. After each piece, run old and new on a small case and compare the bits.
+4. When the small case matches, you are not done. Repeat with a larger grid, a different number of processes and far more time steps than you chose yourself.
+5. If the bits differ, find the first step and the first variable that differ, and fix the cause. Don't add a tolerance.
+6. Compare both programs on the same machine with one fixed set of compilers. Write down the options for each language.
+
+REPORT each test: grid, processes, steps, which outputs were compared, and same or different. A person runs a separate set on another machine.
+```
+
+- **Verifier / Stop Signal:** Bit-for-bit equality with the original program, on larger cases than the agent chose, then a separate check on another kind of machine.
+- **Observed Outcome / Receipts:** The port took 18 active days, 865 recorded human instructions and about 7.2 billion tokens, 7.0 billion of them cached. The agent chose a small case with 20 time steps, passed it and reported that it was finished. On a larger grid with more processes, the results differed after 25 steps. After more rounds, a separate check on ARM machines matched bit for bit in runs of more than 10,000 steps, for the outputs they tested. On x86 it matched only after the C++ called Fortran's own matrix routine. They ported only the routines that their setup reaches, and no person reviewed the code itself.
+- **Primary Links:** [receipt 1](https://arxiv.org/abs/2612.30539)
+
+---
+
+<a id="ifoa-sixty-agents-spreadsheet-to-python"></a>
+## Sixty Agents, One Actuarial Spreadsheet, Built Backwards From the Answers
+
+*Rebuild an Excel model in Python starting with its outputs, so that every stage can be checked against the original on its own.*
+
+- **Author / Source:** Aniketh Pittea (IFoA GenAI working party) · [https://ifoagenai.substack.com/p/we-asked-an-agent-swarm-to-migrate](https://ifoagenai.substack.com/p/we-asked-an-agent-swarm-to-migrate)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
+- **Ambition:** `frontier` · **Runtimes:** `Any Agent` · **Discovery Channels:** `forums`
+
+```text
+[Written by us from the article. The original instructions are not published.]
+
+Rebuild <SPREADSHEET MODEL> in Python. You have the workbook, its documents and <8> runs that I made, each changing one assumption.
+
+ROLES
+- ORCHESTRATOR: plans the stages, writes each agent's brief to a file, and keeps the run log and the list of decisions.
+- BUILDERS: created for each stage. Each ends by writing what it found, what it chose and what it is unsure of.
+- TEST WRITER: works from the specification and my runs, and never sees the code.
+- REVIEWER: can read everything and change nothing.
+
+STAGES
+0. Read the whole model and write a specification. No code yet.
+1. Rebuild the inputs.
+2. Rebuild the outputs, fed with the spreadsheet's own intermediate values.
+3. Work backwards through the calculation, checking each part against the original.
+4. Rebuild the fitting step last.
+5. Run everything end to end against all <8> runs.
+
+Where the documents and the spreadsheet's code disagree, follow the code and log it. A stage closes only when its review passed or I signed off the open points. Write results to files, so that a stopped run can continue. Work on a copy, and an actuary reviews the result before anyone uses it.
+```
+
+- **Verifier / Stop Signal:** Eight baseline runs from the original spreadsheet, a test writer who never saw the code, and a reviewer who could not change it.
+- **Observed Outcome / Receipts:** The authors report that 60 agents rebuilt a mortality model with about 10,000 lines of VBA and matched all eight baseline runs within agreed tolerances. It took about five days and five hours by the clock, including waiting, usage limits and eight human decisions. More than a dozen agent runs were stopped by the provider's safety filter for reasons they could not find, and one test logged about 21.5 hours while the machine was asleep. No actuary has reviewed the code yet, and token use was not recorded.
+- **Primary Links:** [receipt 1](https://ifoagenai.substack.com/p/we-asked-an-agent-swarm-to-migrate)
 
 ---
