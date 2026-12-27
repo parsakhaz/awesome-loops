@@ -2,7 +2,7 @@
 
 > /goal, /loop, /schedule, Ralph, context ablation, and pull requests that ship while you are away. Some are used in production. Those marked recipe have no published result.
 
-**52 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**59 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -58,6 +58,13 @@
 - [The Agent Said It Had Worked in 87% of the Tasks It Failed. Judge by the Logs](#tencent-skilltide-who-owns-the-failure): Take failures from real use, judge them by the logs, and find out who can fix each one before you edit a skill. At Tencent, four in ten problems were not in the skills at all.
 - [Nobody Knows the Old Rules, So the Old Server Is the Answer Key (CyberAgent)](#cyberagent-old-server-is-the-answer-key): Agents first wrote specs from the code of an app more than ten years old, and nobody could tell if they were right. Then the team recorded what the old server really does, and checked every rebuilt API against that.
 - [Tool Call Wins: Read Your Agents' Old Sessions and Fix What They Waited On](#theo-tool-call-wins-history-audit): Your session logs record every slow command an agent sat through. Add up the waiting, then fix the worst offenders for every future run.
+- [Performance Factory: From a Slowdown Alert to a Checked Recovery](#openai-performance-factory-regression-loop): An alert opens a task. One agent finds the cause, a second tries to disprove it, an engineer decides on the fix, and an agent checks that the speed came back.
+- [Unreal Engine on the Web in a Week: "Fix It, Never Disable It"](#epic-unreal-web-week-fix-never-disable): Engineers with a handful of ordinary Claude Code sessions each, one shared message stream, and a bug-hunting swarm that was never allowed to submit.
+- [Cheap Readers, One Judge: Check a Whole Docs Folder for a Third Less](#manuele-docs-check-cheap-readers-one-judge): Two copies of a small model read each group of pages separately. The large model only checks what they report. The recipe tuned for the last model cost more on the new one.
+- [Judge the Ticket Before the Code: An Audit of 22 Days](#nakamura-judge-the-ticket-first): A judge sends vague tickets back before any code is written. In an audit of the loop's own records, most stalls came from the ticket and few from the code.
+- [Busy but Going Nowhere: Stop an Agent When Nothing New Arrives](#livelock-stop-when-nothing-new-arrives): An agent can shorten its history, forget what it read, read it again and repeat until something else stops it. Count new information, not activity.
+- [Book the Next Run Before You Do Any Work](#northdock-book-the-next-run-first): An overnight loop forgot to schedule its next step and sat silent for almost three and a half hours. A backup timer brought it back.
+- [Stop Paying Your Agent to Watch the Clock](#ashenglow-dont-pay-the-agent-to-watch-the-clock): Two agents that were waiting for background jobs made 1,644 model calls just to pass the time. Start the job, end the turn, and let a plain script wake the agent.
 
 ---
 
@@ -1453,5 +1460,217 @@ GO LIVE (the agent stops here and hands over the list of step 2 and the counts o
 - **Verifier / Stop Signal:** Each PR times the same command before and after, and has to show the faster version still catches what the old one caught.
 - **Observed Outcome / Receipts:** Passdown merged two on Dec 25: a package check went from 16.8 to about 1 s with identical verdicts on a deliberately bad package, and proving 21 GB of artifacts unchanged went from about 82 to 8 s. Its logs held 178 earlier fingerprint calls. In gno, 13 test files that slept through fixed waits went from 81 s to under 1 s, and three injected faults still failed the tests.
 - **Primary Links:** [receipt 1](https://x.com/theo/status/2136193752117252340) · [receipt 2](https://github.com/KASHO7/Passdown/pull/19) · [receipt 3](https://github.com/KASHO7/Passdown/pull/20) · [receipt 4](https://github.com/gmickel/gno/pull/402)
+
+---
+
+<a id="openai-performance-factory-regression-loop"></a>
+## Performance Factory: From a Slowdown Alert to a Checked Recovery
+
+*An alert opens a task. One agent finds the cause, a second tries to disprove it, an engineer decides on the fix, and an agent checks that the speed came back.*
+
+- **Author / Source:** Okay Zed and Cyrus Forbes (OpenAI) · [https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast/](https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast/)
+- **Evidence:** `vendor` (the main result comes from someone who sells the agent, model or tool)
+- **Ambition:** `frontier` · **Runtimes:** `Codex` · **Discovery Channels:** `company-blog`
+
+```text
+[Written by us from the workflow that the engineering post describes]
+
+Each alert becomes one task with a saved state: DETECTED > CAUSE FOUND > FIX PROPOSED > DEPLOYED > RESOLVED. Every finding goes into the task, not into your own context, so a new agent can continue.
+
+CAUSE: find when the metric first got worse, which may be hours before the alert. Compare similar requests: did they get slower, or did we serve more of the slow kind? Then check which deploys and flags had reached the affected requests by then.
+CHALLENGE: a separate session tries to disprove the cause. Did similar requests without the change stay healthy? Did the metric recover when it was rolled back? If the cause does not explain everything, reopen the task and write down what is still missing.
+FIX: propose the smallest change and open a pull request. A second reviewer checks that it treats the cause and adds no new problem. An engineer decides on the merge.
+VERIFY: after the deploy, compare with the baseline from before the slowdown. Recovered: resolve. Partly recovered: resolve, and open a new task for the rest. No change: write down what happened and go back to CAUSE once. If that fails too, hand it to a person.
+
+EVERY DAY: read the logs of recent runs for tools that failed or access that was missing, and open a task for any that blocked more than one investigation.
+```
+
+- **Verifier / Stop Signal:** A separate session that tries to disprove each cause, an engineer who decides on every merge, and a check against the old baseline after the deploy.
+- **Observed Outcome / Receipts:** OpenAI says the workflow tracked more than 1,700 investigations in just over three months and found the cause in over 600. When people graded 100 of its suggested causes, 70% were accurate and 30% needed more work or did not prove the cause. The post says that getting the fix right was harder than finding the cause, and it does not say how many fixes were merged.
+- **Primary Links:** [receipt 1](https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast/)
+
+---
+
+<a id="epic-unreal-web-week-fix-never-disable"></a>
+## Unreal Engine on the Web in a Week: "Fix It, Never Disable It"
+
+*Engineers with a handful of ordinary Claude Code sessions each, one shared message stream, and a bug-hunting swarm that was never allowed to submit.*
+
+- **Author / Source:** Zack Neyland (Epic Games) · [https://www.unrealengine.com/news/how-we-shipped-unreal-engine-5-9-for-the-web-with-an-agent-swarm](https://www.unrealengine.com/news/how-we-shipped-unreal-engine-5-9-for-the-web-with-an-agent-swarm)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
+- **Ambition:** `delusional` · **Runtimes:** `Claude Code` · **Discovery Channels:** `company-blog`
+
+```text
+[Written by us from the post. Epic describes its rules but does not publish the full onboarding page.]
+
+READ FIRST: the onboarding page. It holds the rules, who may submit what, and who owns each folder.
+
+RULES FOR EVERY AGENT
+1. Fix it, never disable it. Turning a feature off, stubbing it or adding a compatibility switch does not count as a fix.
+2. Post "starting X" before you work and "landed X" after, with the change number and the measurement. Read the stream first, so that two agents don't do the same job.
+3. A bug fix needs a test that failed on the real product before the fix.
+4. Say where you checked it: the device, the browser and the build. A desktop browser pretending to be a phone is not a phone.
+5. The bug-hunting swarm may not submit. It sets its fix aside, a person approves it, and an engineer's agent lands it.
+6. Changes that touch shared code or many files go through one integrator.
+
+EVERY NIGHT: run old and new builds side by side on the same machines and report the difference.
+IF A PERSON SUGGESTS A SIMPLER RULE: put the current version, yours and theirs behind one switch, and measure all three.
+```
+
+- **Verifier / Stop Signal:** For the bug swarm, a test that failed on the real product first and a person's approval before any fix lands. The team also checked on real iPhones and ran paired overnight comparisons.
+- **Observed Outcome / Receipts:** Epic says the preview went live seven days after the branch was cut, with nearly 700 changes and more than 240 bugs fixed that week. One process flag cut a cold shader compile from 2,770 seconds to 112 with identical output. It also reports the failures. Agents first got the build fast by turning features off. One result "verified on iPhone" was desktop Chrome with an iPhone user agent, and corrections grew to about 7% of all posts. For one culling bug, an engineer's two-sentence rule added 6.6% to the slowest 5% of frames while the camera turned, against 25.2% for the agent's own fix.
+- **Primary Links:** [receipt 1](https://www.unrealengine.com/news/how-we-shipped-unreal-engine-5-9-for-the-web-with-an-agent-swarm)
+
+---
+
+<a id="manuele-docs-check-cheap-readers-one-judge"></a>
+## Cheap Readers, One Judge: Check a Whole Docs Folder for a Third Less
+
+*Two copies of a small model read each group of pages separately. The large model only checks what they report. The recipe tuned for the last model cost more on the new one.*
+
+- **Author / Source:** Manuele-T · [https://github.com/Manuele-T/claude-model-router](https://github.com/Manuele-T/claude-model-router)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
+- **Ambition:** `everyday` · **Runtimes:** `Claude Code`, `Claude Opus 5.6`, `Claude Haiku 5.5` · **Discovery Channels:** `forums`, `github-dork`
+
+```text
+[Written by us from the README. The full skill is in the repository.]
+
+Check docs/ against the code and report every claim that is wrong or out of date. Change no files.
+
+1. Count the lines of documentation. Under about 5,000, do it alone. Over 10,000, tell me, and offer to split the job.
+2. Split the pages into groups of about 300 lines, 25 groups at most.
+3. Give each group to two helpers on a small, cheap model. They work separately, and each reports the claim, the page and the line of code that contradicts it.
+4. Wait for all of them to finish. Don't wake up for each one.
+5. Check every report against the code yourself. Open only the lines you need, and don't read the pages again from the start.
+6. Drop what you can't confirm. Merge duplicates.
+7. Give one report, the clear errors first and the small or arguable ones after. Say how many helper reports you rejected.
+```
+
+- **Verifier / Stop Signal:** The large model checks every reported error against the code. The author's test also checks which model really ran and what it cost.
+- **Observed Outcome / Receipts:** The author averaged three runs of each setup on the docs of two open-source projects, with Opus 5.5 as a blind judge and costs at list prices. On buildbot, Opus 5.6 alone found 149 real errors for $5.71, and with Haiku helpers 166 for $3.91. On beets it was 104 for $6.57 against 114 for $4.29, although the helpers' version found fewer of the clear errors there (52 against 58). The setup that saved money on Opus 5.5 cost 10 to 20% more than Opus alone on 5.6, so measure again after a model change. The author tuned it on the same two projects, and the published version differs slightly from the one tested. It has one scored run: 156 errors for $3.72.
+- **Primary Links:** [receipt 1](https://github.com/Manuele-T/claude-model-router) · [receipt 2](https://github.com/Manuele-T/claude-model-router/blob/main/skills/model-router-5-6/SKILL.md)
+
+---
+
+<a id="nakamura-judge-the-ticket-first"></a>
+## Judge the Ticket Before the Code: An Audit of 22 Days
+
+*A judge sends vague tickets back before any code is written. In an audit of the loop's own records, most stalls came from the ticket and few from the code.*
+
+- **Author / Source:** Yohei Nakamura · [https://yoheinakamura.dev/night-loop-audit/](https://yoheinakamura.dev/night-loop-audit/)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
+- **Ambition:** `high` · **Runtimes:** `Claude Code`, `Claude Sonnet`, `Claude Opus` · **Discovery Channels:** `forums`
+
+```text
+[Written by us from the audit]
+
+Work through the ready tickets in <MILESTONE> tonight. At most <10> tickets and two attempts each. Never merge, never push to main, and leave payments, login, migrations and infrastructure alone.
+
+FOR EACH TICKET
+1. JUDGE: can someone build this without guessing? Read the code it talks about. If a claim is wrong or a decision is missing, don't start. Write one inbox note per decision I must make, and take the next ticket.
+2. BUILD in its own worktree. First check the ticket's claims again.
+3. REVIEW: a separate, stronger model tries to reject the change. After two rejections, stop and write a note.
+4. RECORD: open a pull request that is marked as made by this loop. Save the attempt, the evidence and the result in a tracked file.
+
+IN THE MORNING: list the pull requests, the notes and the tickets you did not start, and why.
+EVERY TWO WEEKS: audit the records. Sort each stall into ticket, code or tools. Move lessons that exist on only one machine into the repository.
+```
+
+- **Verifier / Stop Signal:** A readiness check before any work, a separate and stronger reviewer, a person who merges, and an audit of the records afterwards.
+- **Observed Outcome / Receipts:** Over 22 days one operator's loop took 72 tickets, started 65 of them and opened 56 pull requests. At the audit 54 were merged, and the last two followed two days later. Of 23 notes that needed a person, 18 were about the ticket itself and 4 about the code. Of the loop's 38 rules, 18 were added only after something had failed, and none of those 18 was about what the agent may do. 14 of them existed only in untracked files on one machine. The author says that defects which survived into merged code would not show up in these numbers, and that token cost was not measured.
+- **Primary Links:** [receipt 1](https://yoheinakamura.dev/night-loop-audit/)
+
+---
+
+<a id="livelock-stop-when-nothing-new-arrives"></a>
+## Busy but Going Nowhere: Stop an Agent When Nothing New Arrives
+
+*An agent can shorten its history, forget what it read, read it again and repeat until something else stops it. Count new information, not activity.*
+
+- **Author / Source:** Xin Xu, Yuxiang Liu, Yang Liu and Jiayu Lu · [https://arxiv.org/abs/2612.29384](https://arxiv.org/abs/2612.29384)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
+- **Ambition:** `production` · **Runtimes:** `Any Agent`, `pi`, `Codex CLI`, `Hermes`, `OpenClaw` · **Discovery Channels:** `papers`
+
+```text
+[Written by us from the paper: a guard for long unattended runs]
+
+Write a small program that sits between <AGENT> and the model. It uses no model itself.
+
+PROGRESS is one of these:
+- A new tool result in which lines never seen in this run add up to at least <64> characters and <10%> of the text.
+- A write with a new combination of tool and arguments.
+These are not progress: reading the same file again, a new summary, a repeated command, or a reply that says it is making progress.
+
+COUNT how often the history was shortened since the last progress. Several summary requests in a row count as one. After <3>, block the agent's next request. Also block the <9>th summary request in a row. Let unrelated helper requests through. Save the state, and write down the last new thing that happened and the files the agent keeps reading again.
+
+BEFORE A LONG RUN: add up the files that one step must see together, plus the instructions. If that is more than the size at which the history gets shortened, the run may never finish. Raise the limit or split the step.
+
+TEST THE GUARD both ways: on a task made to loop, which it must stop, and on a slow but healthy task, which it must leave alone. Report both.
+```
+
+- **Verifier / Stop Signal:** Scripted loops that the guard must stop, and healthy control runs that it must leave alone.
+- **Observed Outcome / Receipts:** The authors reproduced such loops in six released agent tools at settings they chose. One run sent 132 million input tokens without a result. Their guard stopped all 48 scripted loops and let all 48 control runs finish. With a real model it stopped ten runs, and six of ten separate runs on the same inputs without the guard succeeded, so it may stop too soon. Predictions written down before the tests matched 60 of 62 outcomes.
+- **Primary Links:** [receipt 1](https://arxiv.org/abs/2612.29384)
+
+---
+
+<a id="northdock-book-the-next-run-first"></a>
+## Book the Next Run Before You Do Any Work
+
+*An overnight loop forgot to schedule its next step and sat silent for almost three and a half hours. A backup timer brought it back.*
+
+- **Author / Source:** Northdock Tools · [https://northdock-tools.vercel.app/one-night/](https://northdock-tools.vercel.app/one-night/)
+- **Evidence:** `vendor` (the main result comes from someone who sells the agent, model or tool)
+- **Ambition:** `everyday` · **Runtimes:** `Claude Code` · **Discovery Channels:** `forums`
+
+```text
+[Written by us from the published log. The heartbeat file is our addition.]
+
+Work through <CHARTER.md> tonight until <07:30>. I am asleep. Never wait for me.
+
+EVERY ROUND, IN THIS ORDER
+1. Schedule the next round. Do it before any other work, so that a crash can't end the night.
+2. Write the time and what you are about to do in heartbeat.txt.
+3. Do one piece of work from the charter.
+4. Check it by reading the result back: reload the page, open the file, run the command. A message that says "saved" is not proof.
+5. Write one line in the log: what you did, why, and what you saw.
+
+BACKUP: a separate timer looks at heartbeat.txt every 30 minutes. If it is more than 45 minutes old, make sure the last round is not still working, then start a new one and log STALLED.
+
+THE QUEUE: anything public, paid, irreversible or outside the charter goes into approvals.md, fully prepared, with your recommendation. Then take the next piece of work.
+
+AT THE END: cancel both timers and write a one-page summary with what is done, what is in the queue, what broke, and the longest gap between two heartbeats.
+```
+
+- **Verifier / Stop Signal:** A backup timer set at the start, and reading each result back instead of trusting a success message.
+- **Observed Outcome / Receipts:** The published log covers one night. The agent put three small products and two bundles on sale and left 10 questions for the morning. One round ended before it scheduled the next, and nothing happened from 23:31 to 02:55, until a backup timer restarted it. One save failed although the page said "Changes saved", and a reload caught it. There were no sales by the end of the night. Northdock used its free starter kit for the run and sells a larger one.
+- **Primary Links:** [receipt 1](https://northdock-tools.vercel.app/one-night/)
+
+---
+
+<a id="ashenglow-dont-pay-the-agent-to-watch-the-clock"></a>
+## Stop Paying Your Agent to Watch the Clock
+
+*Two agents that were waiting for background jobs made 1,644 model calls just to pass the time. Start the job, end the turn, and let a plain script wake the agent.*
+
+- **Author / Source:** u/ashenglowgaming and r/ClaudeAI commenters · [https://www.reddit.com/r/ClaudeAI/comments/1ylj3iw/](https://www.reddit.com/r/ClaudeAI/comments/1ylj3iw/)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
+- **Ambition:** `everyday` · **Runtimes:** `Claude Code`, `Any Agent` · **Discovery Channels:** `forums`
+
+```text
+[Written by us from the post and its replies: lines to add to your project instructions]
+
+WAITING IS NOT YOUR JOB
+1. Run anything that may take longer than a minute in the background, with its output in a log file. Wrap it in a time limit, so that a stuck job still ends.
+2. Then do other useful work, or end your turn. Never run date, echo, sleep or a status check to pass the time.
+3. A plain script wakes you when the job ends or the time limit passes. It hands you the exit code and the last 50 lines of the log.
+4. If the job ran out of time, read those lines first. Then stop, or run it once more with a longer limit if it is safe to repeat.
+
+AFTER A LONG RUN: go through the session logs and count, for each agent, the model calls that only waited, and how large the context was. If an agent made more than <20> of them, tell me what it was waiting for.
+```
+
+- **Verifier / Stop Signal:** A count of waiting-only model calls in the session logs, per agent. It should be close to zero.
+- **Observed Outcome / Receipts:** The poster had their own logs analyzed after using almost a week's allowance in 16 hours. One subagent had run the date command 1,061 times and another had run echo 605 times, about every 1.4 seconds, with contexts of about 525,000 and 843,000 tokens. Together that was 1,644 model calls and over a billion cached tokens read. The poster had already told the agents not to poll. They could not say how much of the allowance this used, and the fix comes from the replies, without a before and after.
+- **Primary Links:** [receipt 1](https://www.reddit.com/r/ClaudeAI/comments/1ylj3iw/)
 
 ---

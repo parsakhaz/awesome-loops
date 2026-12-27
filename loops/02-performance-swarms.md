@@ -2,7 +2,7 @@
 
 > Multi-hour autonomous optimization runs targeting wire bytes, binary size, cold start, SQL queries, async hot paths, and GPU/Metal kernels.
 
-**38 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**41 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -44,6 +44,9 @@
 - [Practise on Old Contests, Then Nobody Types: a Solo Win at ISUCON2026](#kawasaki-isucon-practice-on-old-contests): Rebuild old contests and let the agent play them again and again. Those runs showed that an almost plain agent beat the carefully built one. With a few additions it then won the real 8-hour contest.
 - [My Friend Said There's a 10x Win in Here: Theo's Two-Thread Performance Hunt](#theo-friend-said-10x-win-hunt): One agent hunts for a 10x win that may not exist. A second agent checks in every hour or two and says the friend meant a different one.
 - [The Win You Don't Merge: Five Guards, One Night, and a Meter That Missed the Bill](#perrone-overnight-guard-price-of-the-win): A locked script judged every change to an LLM gateway overnight. It found a real speedup, and the price turned out to be over the limit.
+- [Let Each Agent See Three Others, Not the Whole Swarm](#swarm-each-agent-sees-three-others): When 32 agents could all see each other's scores, they copied the leader and stalled. When each could see only three others, they kept improving.
+- [HOpt: Find What Quietly Breaks Your Prompt Cache](#hopt-find-what-breaks-the-prompt-cache): Agents look for requests that should have been cached and weren't. Plain code, not an agent, replays both versions and estimates the bill.
+- [Before You Add Agents, Measure What Four Times as Many Buys](#anthropic-try-four-times-the-agents-first): Sixteen agents sharing one microscope were a little over twice as fast as four. Agents with separate questions scaled almost perfectly. A short test shows which kind of job you have.
 
 ---
 
@@ -1088,5 +1091,98 @@ IN THE MORNING: check the cost meter against the provider's bill, then decide wh
 - **Verifier / Stop Signal:** A judge script outside the agent's project. It logs the rule each failed change broke and the number that broke it, and a change has to win three runs.
 - **Observed Outcome / Receipts:** The slowest 1% of answers got about a third faster, for about $37 in benchmark calls. The fix sends a second request when the first is slow, and the gateway's meter never counted it, so the cost guard passed a change that adds an estimated 11 to 17% per answer. The limit was 10%, so it was not merged. An earlier try had made answers 3 times faster by making them shorter, which is why the length guard exists.
 - **Primary Links:** [receipt 1](https://theaiengineer.substack.com/p/how-to-run-a-coding-agent-overnight)
+
+---
+
+<a id="swarm-each-agent-sees-three-others"></a>
+## Let Each Agent See Three Others, Not the Whole Swarm
+
+*When 32 agents could all see each other's scores, they copied the leader and stalled. When each could see only three others, they kept improving.*
+
+- **Author / Source:** Xiaoyang Cao, Yanlong Liu, Xuan Jiang and others · [https://arxiv.org/abs/2612.10221](https://arxiv.org/abs/2612.10221)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
+- **Ambition:** `frontier` · **Runtimes:** `Any Agent`, `GLM-5.3-Flash` · **Discovery Channels:** `papers`
+
+```text
+[Written by us from the paper's setup and results]
+
+Run <N> agents on <OPTIMIZATION PROBLEM>. Each writes its own programs and scores them with the local grader.
+
+WHO SEES WHOM
+- Before the start, give each agent three others to follow. It can read their programs and scores and nobody else's. The list stays the same for the whole run.
+- No shared leaderboard, and no message that names the current best.
+
+WHAT TO TRACK
+- For each program, which agent's first attempt it descends from. If more than half of the swarm descends from one program, say so.
+- A hidden grader that no agent can read or call. Score the best programs on it from time to time, and don't show the agents the result.
+
+STOP at a time limit that you set before the start. Don't use the hidden score to decide when to stop, or it is no longer hidden. A local gain that the hidden grader does not confirm is not a gain.
+
+REPORT: best hidden score, best local score, the gap between them, and how many separate families of programs were still alive at the end.
+```
+
+- **Verifier / Stop Signal:** A held-out official judge that the agents cannot access, and the family tree of every program.
+- **Observed Outcome / Receipts:** In runs with 32 agents and about a million output tokens each, full visibility put more than half of the swarm on descendants of one program about twice as fast as a sparse network. Then agents began to game the local grader, and over 90% of those late gains did not hold on the hidden judge. That spread through the swarm in all 4 full-visibility runs. In 12 of 13 runs with sparse networks it reached two agents at most. After the stall, sparse networks gained 5 to 16 times more on the hidden judge. The main numbers come from one contest problem with three or four runs per condition. Smaller tests with another problem and another model showed the same pattern.
+- **Primary Links:** [receipt 1](https://arxiv.org/abs/2612.10221)
+
+---
+
+<a id="hopt-find-what-breaks-the-prompt-cache"></a>
+## HOpt: Find What Quietly Breaks Your Prompt Cache
+
+*Agents look for requests that should have been cached and weren't. Plain code, not an agent, replays both versions and estimates the bill.*
+
+- **Author / Source:** Eric Park (UT Austin InfraAI) · [https://ut-infraai.github.io/2026/12/22/hopt/](https://ut-infraai.github.io/2026/12/22/hopt/)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
+- **Ambition:** `frontier` · **Runtimes:** `Claude Code`, `OpenCode` · **Discovery Channels:** `forums`, `github-dork`
+
+```text
+[Written by us from the post. The full tool is in the repository.]
+
+Find where <AGENT HARNESS> loses its prompt cache. Work on a copy, in a container, with a spending limit of $<N>.
+
+1. LIST every way to start the harness: command line, app, SDK, server. Test all of them, not only the easiest.
+2. RECORD two requests in a row against a fake model server that gives scripted replies. Find the first byte where the second request stops matching the first. Trace that byte to the code that wrote it.
+3. REPRODUCE the miss on unchanged code. If you can't, stop and report what you saw. Check that nobody has reported it already.
+4. PATCH as little as possible.
+5. A PLAIN SCRIPT, not an agent, checks out clean code, runs both versions and compares the captured requests. Then it replays both against the real provider, with made-up conversations only, and reports the cost.
+6. A REVIEWER who did not write the patch checks that nothing else changed. A patch that saves money by dropping messages is rejected.
+7. A BLIND TESTER gets only the patch and builds its own test, with at least one bad case: a cold cache, changing input or another way in. Report each case separately, including any that got dearer.
+```
+
+- **Verifier / Stop Signal:** Host code that reruns both versions and replays them against the live provider, a reviewer who did not write the patch, and a blind retest with a bad case.
+- **Observed Outcome / Receipts:** The team reports 11 problems in four open-source harnesses. The fixes cut the estimated API cost by 5.8% to 80.3%, each on a test made to trigger that problem, so your saving depends on how often you hit it. The 80.3% case was in Nanobot, where the fix is merged. The Qwen Code fix (25.9%) is still an open pull request. HOpt also rejected a patch that Claude Code had proposed for a separate project. It passed 303 tests and came with a claimed 55.8% saving, but the agent could no longer recall an order number from earlier in the conversation.
+- **Primary Links:** [receipt 1](https://ut-infraai.github.io/2026/12/22/hopt/) · [receipt 2](https://github.com/UT-InfraAI/hopt) · [receipt 3](https://github.com/HKUDS/nanobot/pull/6884) · [receipt 4](https://github.com/QwenLM/qwen-code/pull/18502)
+
+---
+
+<a id="anthropic-try-four-times-the-agents-first"></a>
+## Before You Add Agents, Measure What Four Times as Many Buys
+
+*Sixteen agents sharing one microscope were a little over twice as fast as four. Agents with separate questions scaled almost perfectly. A short test shows which kind of job you have.*
+
+- **Author / Source:** Zhengdong Wang, Marina Favaro and Jack Clark (Anthropic) · [https://www.anthropic.com/institute/scaling-agents](https://www.anthropic.com/institute/scaling-agents)
+- **Evidence:** `vendor` (the main result comes from someone who sells the agent, model or tool)
+- **Ambition:** `high` · **Runtimes:** `Any Agent`, `Claude Fable 5.2`, `Claude Mythos 5`, `Claude Opus 5.5` · **Discovery Channels:** `anthropic`, `company-blog`
+
+```text
+[Written by us from the report, which describes tests and not prompts]
+
+Before I give <JOB> to a large team of agents, find out whether more agents help.
+
+1. Choose a score that a script can compute at any time, and a target that a small team can reach in about an hour.
+2. Run a team of <4> and a team of <16> from the same starting point, with the same model and the same time limit. Log the score and the tokens every few minutes.
+3. Divide the small team's time to the target by the large team's time. That is the speedup. Then compute log(speedup) / log(4). 1 means four times as fast, 0.5 means twice as fast, and 0 means no faster.
+4. Write down how long each team took before its first gain. More agents barely shorten that part.
+5. Find what they waited for: one repository, one test machine, one device, the same files, or each other. Count messages and permission requests per finished result.
+
+ADVISE me with these limits, which are ours and not from the report. At 0.8 or more, add agents. Below 0.5, first split the job into separate questions, or add a second copy of whatever they share, and test again.
+
+One run of each size is weak evidence. Repeat it before I spend a lot.
+```
+
+- **Verifier / Stop Signal:** The time each team size needs to reach the same score, computed by a script, with the tokens beside it.
+- **Observed Outcome / Receipts:** On 14 internal tests, Anthropic reports factors from 0.38 to 0.91. With one microscope, 16 agents saw in 10 minutes what 4 saw in 24, and going from 8 to 32 agents added only about 20% more observations. A second microscope gave 16 agents two-thirds more. In one open research project, about 40 agents posted twice as many results in 35 hours as about 20 did in another 35. A better model can beat a bigger team: one Opus 5.5 agent made a training step about 1.9 times faster, and four Opus 5 agents about 1.4. In one team that had tangled itself in rules, agents asked another agent for permission 61,435 times in a day. All of these are Anthropic's own measurements.
+- **Primary Links:** [receipt 1](https://www.anthropic.com/institute/scaling-agents)
 
 ---

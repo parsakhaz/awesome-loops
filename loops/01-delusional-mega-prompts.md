@@ -2,7 +2,7 @@
 
 > High-leverage, single-shot or multi-hour audit prompts that challenge every assumption, recover formal semantics, and push models to do things that feel impossible.
 
-**20 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**21 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -26,6 +26,7 @@
 - [100 Rounds, and the Original Can Win: Champion-vs-Challenger Visual Polish](#voxyz-100-round-original-can-win): Give the model permission to lose. Up to 100 committed rounds, the best version stays until something beats it, and the loop stops when it starts going in circles.
 - [Keep It Crash-Free: Felix Rieseberg's Goal Behind the Goal](#rieseberg-keep-it-crash-free): Ask for the state you want to stay true, then ask what the agent needs to own it. Hand over the crash reports before you hand over the goal.
 - [100 Agents, 10 Agents, 1 Agent: The Same Boss Fight in the Same Hour](#santa-boss-fight-100-10-1-agents): One prompt, one shared folder, one group chat, a hard stop at 60 minutes. All three games are playable, so you can judge the swarm yourself.
+- [Big-Budget Looks for a Five-Year-Old Laptop, and You May Not Soften the Test](#webfpv-never-soften-the-test): Ten hard budgets, a builder, a reviewer who tries to break it, and one rule above all: if a bar is hard, the answer is better code.
 
 ---
 
@@ -637,5 +638,40 @@ Before the end, the whole game has to be seen the way a player will see it: movi
 - **Verifier / Stop Signal:** A hard freeze at 60 minutes, a version that must stay playable throughout, and repeated looks at the running game in a real browser.
 - **Observed Outcome / Receipts:** All three finished games are public. The 100 agents sent 2,512 messages, checked the game and partial scenes in a browser 1,103 times and wrote 240 files, at a hypothetical API equivalent of about $1,800 (run on a subscription). The 10 sent 188 messages, made 1,241 checks (about $150 API equivalent), and the single agent made 108 checks (about $15 API equivalent). Of almost 400 claimed jobs in the big team, 3 were claimed by more than one agent. No score says which game is best.
 - **Primary Links:** [receipt 1](https://github.com/Imaginative-Prompting/santa-boss-fights) · [receipt 2](https://github.com/Imaginative-Prompting/santa-boss-fights/blob/main/PROMPT.txt) · [receipt 3](https://imaginativeprompting.com/santa/)
+
+---
+
+<a id="webfpv-never-soften-the-test"></a>
+## Big-Budget Looks for a Five-Year-Old Laptop, and You May Not Soften the Test
+
+*Ten hard budgets, a builder, a reviewer who tries to break it, and one rule above all: if a bar is hard, the answer is better code.*
+
+- **Author / Source:** `@Mathew-Harvey` on GitHub · [https://github.com/Mathew-Harvey/WebFPVSimulator/blob/main/prompts/lowspec-aaa-loop.md](https://github.com/Mathew-Harvey/WebFPVSimulator/blob/main/prompts/lowspec-aaa-loop.md)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
+- **Ambition:** `delusional` · **Runtimes:** `Any Agent` · **Discovery Channels:** `github-dork`
+
+```text
+[Condensed and adapted from the public prompt. The original is much longer and has ten budgets.]
+
+Make a stranger believe that <GAME> is a commercial product, on a five-year-old laptop with no separate graphics card. Anything that looks good only on a fast machine has failed. So has anything cheap that looks like a demo.
+
+THE FIRST RULE: you may not change a threshold, budget, test or reference to make a check pass. You may not rename a failure "known limitation" or move it to "future work". If you are convinced that a limit is wrong, write the argument into .loop/threshold-disputes.md, mark the item BLOCKED, keep every other limit, and go on. I decide.
+THE SECOND RULE: don't write down a number you did not measure.
+
+BUDGETS at 1920 x 1080, in the WORST view: at most <400> draw calls and <1.2M> triangles per frame, <120 MB> of render targets, a playable first frame within <1.8 s>, and no new objects in the render loop.
+If you can't measure frame rate honestly on this machine, say so, and measure the things that decide it.
+
+EVERY ROUND
+1. BUILD one improvement.
+2. MEASURE every budget in every view and log the whole table, failures included.
+3. BREAK: a separate reviewer measures again with its own method, looks at full-size pictures, and tries to prove the table wrong.
+4. Correct the log when the reviewer is right, and leave the wrong number visible.
+
+STOP after two rounds in a row in which the reviewer passes everything, or when all that is left is BLOCKED.
+```
+
+- **Verifier / Stop Signal:** Ten numeric budgets that only the owner may change, a reviewer that measures again on its own, and a public log that keeps the corrections.
+- **Observed Outcome / Receipts:** The first full measurement failed on worst-view draw calls (693 against 400) and render-target memory (291 MB against 120), among others. The project's own counter had said 116 MB. The next round published 109.8 MB. A reviewer then showed that the real figure was 131.7, still over the limit, and the round after got it to 115.1. A later log entry shows 214 draw calls and 69.8 MB, but 1.93 million triangles against a limit of 1.2 million. The laptop is the target, not the test machine: the log says it claims no frame rate.
+- **Primary Links:** [receipt 1](https://github.com/Mathew-Harvey/WebFPVSimulator/blob/main/prompts/lowspec-aaa-loop.md) · [receipt 2](https://github.com/Mathew-Harvey/WebFPVSimulator/blob/main/PROGRESS.md)
 
 ---
