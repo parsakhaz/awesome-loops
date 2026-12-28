@@ -69,6 +69,19 @@ Do NOT stop after "it compiles and looks cool." Keep looping until every phase's
 
 ---
 
+## Afterlight visual QA gate
+
+Use this [optional recipe](../loops/04-verification-and-security.md#afterlight-visual-qa-gate) for a scene with doors. The proposed limits below were not measured in the Crossfall run. Freeze one manifest before the baseline. Only the owner can change budgets or approve new reference images.
+
+| Check | Record for each target and view | Pass condition |
+|---|---|---|
+| Fixed-exposure captures | Build ID, seed, tick, camera pose and FOV, viewport, pixel ratio, quality tier, lighting, exposure, white balance, tone mapping, color space, browser, OS and GPU backend | Disable automatic exposure and adaptive resolution. Wait for assets and shaders. Save each image and crop with its manifest. Compare only matching settings across builds. |
+| Doorway seams | World-unit scale, paired jamb, header and floor edges, sample positions and poses, maximum transformed gap | Require at most `10um` (10 micrometers). Inject an `11um` gap into a copy, confirm failure at that seam, restore it and confirm a pass. Inspect crops from both sides for light leaks. Only calibrated geometry can establish the gap. |
+| GPU budgets | Lock numeric limits per device, browser and resolution for first playable frame, p95, p99 and maximum frame time, GPU milliseconds, compile hitch, draw calls, triangles and peak memory in MiB | Every required view must meet every limit. Keep the worst view and each failed attempt. Reject missing limits or changed thresholds. |
+| Physical Safari cold compile | On each target Mac or iOS device, record hardware, OS, Safari version, GPU, fresh profile, cache reset, first playable frame and longest compile hitch | Time the first load before warming shaders. Require a verified cache reset to claim a cold compile. Otherwise label the result `fresh launch`. Keep automated WebKit correctness runs in a separate row. |
+
+Stop after one baseline and one retest or 30 minutes. Record missing hardware, inadequate precision and unmeasured checks as `not_run`. Leave the gate open until an independent reviewer reproduces all required passes.
+
 ## Why This Loop Converges (8 Mechanisms)
 
 1. **Mandatory 1-Hour YouTube Gameplay Study Before Line 1:** Forcing at least an hour of watching raw longplays, speedruns, movement breakdowns, and clean-audio clips (with timestamped notes in `study-notes/`) stops the agent from rushing into generic boilerplate and anchors FOV, lighting, HUD rhythm, jump hang-time, TTK, and sound immediacy in reality, while staying strictly a feel/atmosphere study with 100% original assets.

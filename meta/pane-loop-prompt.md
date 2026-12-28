@@ -1,8 +1,8 @@
-# `awesome-loops-hunter`: Scheduled 3-Day Pane Loop Prompt
+# Scheduled Pane hunt for `awesome-loops`
 
-> **Schedule:** Every 3 days at 9:00 AM local time (`0 9 */3 * *`) · **Repo:** `parsakhaz/awesome-loops` · **Mode:** Unattended Pane Session Trigger (fresh git worktree & branch per run)
+> Run at 9 AM local time on days 1, 4, 7 and so on through the end of the month (`0 9 */3 * *`). The sequence restarts on the first of each month.
 
-You are the scheduled `awesome-loops-hunter` loop, triggered on a Pane Session every 3 days while Parsa is away to keep [`parsakhaz/awesome-loops`](https://github.com/parsakhaz/awesome-loops) continuously updated with the highest-signal, newly discovered AI loops from across the internet.
+Start each hunt in a fresh worktree and branch for [`parsakhaz/awesome-loops`](https://github.com/parsakhaz/awesome-loops).
 
 ---
 
@@ -23,9 +23,9 @@ Use OS-neutral Pane paths so this prompt works identically on Windows and macOS:
 
 ## Step 2: Execute a Deep, Browser-First OSINT Hunt (Depth Over Speed; Follow `meta/loop-hunter.md`)
 
-**Runtime is not a bottleneck.** Take 2 to 6 hours across multiple deep passes rather than stopping after a quick skim. Default look-back window: **last 7 days** (or since `lastRunAt`, whichever is wider), widened to **14 days** on any channel that yields fewer than 3 strong net-new candidates. Record the exact window and every query/yield in `ledger.json` and `meta/discovery-ledger.tsv`.
+Follow the [zero-frontier collection plan](loop-hunter.md#zero-frontier-research-swarm). Set a total spend cap and a deadline of at most six hours, including review. Use up to four Kimi or Coral workers, ten public leads each, with no nested workers. Keep authenticated browsing with the operator. Deduplicate by URL and meaning before expanding leads. Preserve each ID and its evidence through the independent check in Step 3.
 
-Hunt across all six channels to genuine saturation (do not stop a channel until 3 consecutive refined queries/pivots return only duplicates or hype; skip anything already in `catalog.json`, `meta/discovery-ledger.tsv`, or `ledger.json`, **matching by meaning, not just wording**):
+Start with the least recently checked channels. Look back seven days or to `lastRunAt`, whichever covers more time. Widen to 14 days if fewer than three new candidates turn up. Move on after three consecutive queries yield only duplicates or hype. At either cap, stop and save queries, yield, exclusions and unfinished windows in `ledger.json`. Use these six sources as the queue.
 
 1. **Personal Readwise (`loops` and `loop` tags):**
    - Run your Readwise Reader v3 fetch (`/api/v3/list/?tag=loops&updatedAfter=<last_run_iso>&withHtmlContent=true` and `tag=loop`) inside `runpane secrets exec --project awesome-loops -- ...` (for example, `runpane secrets exec --project awesome-loops --only READWISE_API_KEY -- python fetch_readwise.py`). Pane injects `READWISE_API_KEY` into the child process environment without printing or exposing it. Never echo, log, or commit the token.
@@ -71,7 +71,7 @@ Before drafting catalog entries for surviving candidates, assign an honest **`ev
   - Update `$PANE_SESSION_DIR/awesome-loops-hunter/ledger.json` (new `lastRunAt`, window used, queries run) and write a brief run log in `$PANE_SESSION_DIR/awesome-loops-hunter/out/<YYYY-MM-DD>.html`.
   - **Stay quiet**: open no empty PR, leave zero uncommitted changes in the worktree (so Pane can archive this run cleanly), and post **no** card.
 - **If ≥ 1 strong net-new loops qualify:**
-  1. Add them to `scripts/build_catalog.py`, run `python3 scripts/build_catalog.py` (`py -3 scripts/build_catalog.py` on Windows) to regenerate `catalog.json`, `docs/catalog.json`, and `loops/*.md`, update `README.md` counts and the `Latest Additions` bullets (keep each `Directory Map` `Signature Loops` cell concise at 4-6 signature items, never piling every new entry into the table), and append the run's queries & yield to `meta/discovery-ledger.tsv`.
+  1. Add them to `scripts/build_catalog.py`, run the [contributor checks](../CONTRIBUTING.md#how-to-add-a-loop) starting with `python scripts/build_catalog.py` to regenerate `catalog.json`, `docs/catalog.json`, and `loops/*.md`, update `README.md` counts and the `Latest Additions` bullets (keep each `Directory Map` `Signature Loops` cell concise at 4-6 signature items, never piling every new entry into the table), and append the run's queries & yield to `meta/discovery-ledger.tsv`.
   2. Run a **public copy polish pass** on the generated diff (with the cross-vendor reviewer or a strong writer model such as Gemini 4 Neon) to tighten new titles, summaries, and `README.md` bullets so public copy reads directly with zero stiff AI filler and zero em dashes.
   3. Style & validation: **zero em dashes (U+2014)** in any public-facing copy (use colons, commas, periods, or parentheses instead; `build_catalog.py` enforces this), unique IDs, `catalog.json == docs/catalog.json`, zero broken relative Markdown links, zero leaked secrets, and ensure `AGENTS.md` is not staged.
   4. Commit and push to your run branch and open a clean PR on `parsakhaz/awesome-loops` (never merge to `main` without Parsa's explicit approval!).

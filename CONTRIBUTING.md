@@ -1,33 +1,35 @@
 # Contributing to `awesome-loops`
 
-We welcome pull requests adding genuinely high-leverage, battle-tested AI loops, especially **ambitious, kick-off-and-walk-away `/goal` swarms, delusional mega-prompts, autoresearch loops, and real production/OSS receipts**.
+Submit a prompt someone else can run, the check that ends it and the original source.
 
 ## What Belongs Here
 
 Every loop entry in [`catalog.json`](catalog.json) should have:
 
-1. **A runnable, copy-paste prompt or contract** (exact wording where public, not vague summaries).
-2. **A concrete verifier or stop signal**: how the agent (or an external harness/judge) proves completion without vibes.
+1. **A runnable prompt or contract.** Mark any edits or reconstruction in brackets.
+2. **A verifier or stop signal.** Say who checks the result and when the agent stops. Include a time or cost limit for unattended work.
 3. **A link to the first source**: a GitHub PR, X thread, engineering blog post or paper. Give the outcome. If there is none, say so and use the grade `recipe`.
 
 4. **An evidence grade** (`evidence`), so readers know how far to trust the outcome:
 
    | Grade | Use it when |
    |---|---|
-   | `measured` | The method and the numbers are public and you opened them: a repo, pull request, paper or table. If you know that outsiders cannot get the data, use `reported`. |
-   | `reported` | The people who ran it say so in public, but outsiders cannot check the data. |
-   | `vendor` | Outsiders cannot check the main result, and it is told by people who sell the agent, model or tool that did the work or gets the credit, or who are paid by its seller. Selling only the product that the agent worked on does not count: that is `reported`. |
+   | `measured` | The method and numbers are public. Raw data is optional. Link the repo, pull request, paper or table you checked. |
+   | `reported` | The people who ran it describe a result without publishing the method or the numbers needed to check it. |
+   | `vendor` | Only the seller of the agent, model or tool, or someone the seller paid, supports the main claim. |
    | `recipe` | The prompt or method is real and public, but nobody has published a result. |
 
-   Likes, views and stars are not outcomes. If there is no result, say so in the outcome text. If you change someone's prompt, label it, for example `[Adapted: we added the last sentence]`.
+   Use `recipe` when there is no result. For seller claims, use `vendor` until an independent source supports the result. Otherwise use `measured` when the method and numbers are public and `reported` when either is missing. A team selling the product it worked on counts as a user of the tool.
 
-Skip generic one-liners like `"fix lint"` unless they demonstrate a distinctive verification, multi-agent, or swarm mechanism.
+For a familiar task like fixing lint, explain what the loop does differently.
 
 ## How to Add a Loop
 
 1. Add your entry to `LOOPS` inside [`scripts/build_catalog.py`](scripts/build_catalog.py).
 2. Run the generator to update `catalog.json`, `docs/catalog.json`, and `loops/*.md`:
    ```bash
-   python3 scripts/build_catalog.py
+   python scripts/build_catalog.py
+   python -c "import json, pathlib; print(json.loads(pathlib.Path('catalog.json').read_bytes())['total_loops'])"
+   git diff --no-index --exit-code catalog.json docs/catalog.json
    ```
-3. Verify the JSON validates cleanly and open a Pull Request with your receipt link in the description.
+3. Update the README badge, total and category count. Check the generated prompt and links, then open a pull request with the original source.

@@ -1,6 +1,6 @@
-# Methodology: How We Discovered, Reverse-Engineered & Verified These Loops
+# How we find and check loops
 
-This repository was built deliberately from **primary sources and verifiable receipts**, not a recycled link dump. Below is the exact multi-channel discovery and verification pipeline used to assemble `parsakhaz/awesome-loops`.
+We trace each prompt to its source, check what the author ran and record what a reader can verify. These six channels describe the initial search. The [discovery ledger](meta/discovery-ledger.tsv) records later queries and gaps.
 
 [← Back to README](README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
@@ -10,7 +10,7 @@ This repository was built deliberately from **primary sources and verifiable rec
 
 ### 1. Personal Readwise Seed Baseline (`loops` & `loop` tags)
 - Queried both Readwise v2 highlights and Readwise Reader v3 documents tagged `loops` / `loop` using an encrypted local secret lease (zero credentials ever written to disk or committed).
-- Extracted **29 saved primary X threads/posts** verbatim: establishing the core taste bar: high-leverage "delusional" mega-prompts (`@poteto`, `@steveruizok`, `@gabriel1`, `@daniellockyer`, `@mattpocockuk`, `@brian_lovin`, `@alexalbert__`, `@anthonyriera`, `@infinterenders`, `@trevin`, `@_dylanga`), autonomous tools (`NVlabs/nanolize`, `vercel-labs/deepsec`, `EL4CTEO/fast-anything`, `Illyism/seo-skills`), and landmark scientific prompts (Anthropic's Dwarf Planet discovery).
+- Started with **29 saved X posts and threads** about coding prompts, autonomous tools and scientific research.
 
 ### 2. Three Creative Grok + Live X Browser Sweeps (258+ X Sources)
 - Used an authenticated browser session on X + Grok to run **three progressively deeper sweeps**:
@@ -33,11 +33,11 @@ This repository was built deliberately from **primary sources and verifiable rec
   - [`openclaw/openclaw`](https://github.com/openclaw/openclaw) (`AGENTS.md`, `custodian-skills/`)
 
 ### 5. Company Engineering Blog & Sitemap Crawl (Anthropic + Industry Leaders)
-- Pulled Anthropic's full sitemap (`anthropic.com/sitemap.xml`, 518 URLs) and fetched primary research & engineering posts directly: ensuring we captured not just the well-known harness posts, but also late-2026 breakthroughs (*Dwarf Planet*, *Nine Loops*, *Black Hole Physics*, *BootLoops / Claude-Shaped Science*, *Diode Electronics PCB*, *16-Claude C Compiler*, *Dreaming Agent Memory*, *Messages API → Rust*, *Multi-Agent PR Review*, *Mozilla Firefox Security*, *Project Glasswing*, *Auto Mode*, *Managed Agents*).
+- Checked 518 URLs in Anthropic’s sitemap for [research and engineering posts](companies/anthropic.md), including reports on scientific discovery, long-running agents and code review.
 - Cross-referenced production loop blogs from **OpenAI** (Harness Engineering), **Stripe** (Minions & Gru), **Cursor** (FastRender & Cloud Agents), **Ramp** (Inspect), **Spotify** (Honk), **Shopify**, **Google/DeepMind**, **Cloudflare**, **Augment**, and **Factory**.
 
 ### 6. Audit & Synthesis of Existing Awesome-Loops Directories
-- Audited and extracted structured data from 8 existing directories so we build *beyond* them instead of duplicating them:
+- Compared entries against these directories to find duplicates and trace prompts to their authors.
   - [`serenakeyitan/awesome-agent-loops`](https://github.com/serenakeyitan/awesome-agent-loops)
   - [`loops.elorm.xyz/loops`](https://loops.elorm.xyz/loops) (42 loops parsed)
   - [`webfuse-com/awesome-autoresearch`](https://github.com/webfuse-com/awesome-autoresearch)
@@ -50,13 +50,13 @@ This repository was built deliberately from **primary sources and verifiable rec
 
 ## Documentation & Quality Standard
 
-Every entry in `catalog.json` and `loops/*.md` is normalized to the same high-signal schema:
+We record five things for each entry.
 
-1. **Verbatim or faithful runnable prompt/contract**: ready to copy-paste straight into Gemini 4 Neon / Antigravity, Claude Code, Codex, or any coding agent.
-2. **Explicit Verifier / Stop Signal**: how the loop proves "done" without self-grading vibes.
-3. **Observed Outcome & Primary Receipts**: real PR numbers, measured speedups/reductions, or published engineering numbers, linked directly to primary sources.
+1. A runnable prompt, with any edits marked.
+2. The check that ends the run, or a warning if the source gave no limit.
+3. A link to the original source and the outcome, if one was published.
 4. **Evidence Grade**: `measured`, `reported`, `vendor` or `recipe`, defined in [CONTRIBUTING.md](CONTRIBUTING.md). Added on December 24, 2026, when we reopened the sources of older entries and found that some outcomes described popularity, or a hope, instead of a result.
    Many sources are posts on X. On December 24, 2026 we read them through a public copy service, not on X itself. Open the link to confirm the wording.
 5. **Structured Metadata**: `category`, `ambition` tier (`delusional`, `moonshot`, `frontier`, `high`, `production`, `everyday`), `runtimes`, `channels`, and `tags` powering both the Markdown directory and the interactive GitHub Pages site (`docs/index.html`).
 
-All generated files (`catalog.json`, `docs/catalog.json`, and `loops/01-*.md` through `loops/07-*.md`) are validated and built deterministically via [`scripts/build_catalog.py`](scripts/build_catalog.py).
+[The generator](scripts/build_catalog.py) validates the entries and builds both JSON files and the seven Markdown lists. [Contributor checks](CONTRIBUTING.md#how-to-add-a-loop) cover rebuilding and comparing them. The [scheduled hunt](meta/pane-loop-prompt.md) runs at 9 AM local time on days 1, 4, 7 and so on, starting over each month (`0 9 */3 * *`).

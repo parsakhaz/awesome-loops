@@ -2,7 +2,7 @@
 
 > Multi-hour autonomous optimization runs targeting wire bytes, binary size, cold start, SQL queries, async hot paths, and GPU/Metal kernels.
 
-**41 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**42 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -14,7 +14,7 @@
 - [Eliminate Unnecessary Sequential Async Calls on Hot Paths](#sequential-async-hotpath-scan): Low-risk, high-signal diff sweep that parallelizes accidental waterfall awaits across hot code paths.
 - [API Route → Database Query, N+1 & Missing Index Audit](#api-db-query-index-audit): Trace every API endpoint down to SQL plans, eliminate N+1s and full table scans, and add exact indexes.
 - [Build Eval Suite First → Autoresearch Custom Metal 4 Inference Engine](#custom-metal4-inference-engine): Construct a strict correctness/reasoning eval suite first, then let an agent loop hill-climb Metal GPU kernels.
-- [Shopify Liquid Allocation-Driven Autoresearch (-53% Render Time)](#shopify-liquid-autoresearch): About 120 automated edit→test→benchmark→keep/revert cycles cutting object allocations in a 15-year-old Ruby engine. The pull request is not merged.
+- [Shopify Liquid Allocation-Driven Autoresearch (-53% Combined Parse+Render Time)](#shopify-liquid-autoresearch): About 120 automated edit→test→benchmark→keep/revert cycles cutting object allocations in a 15-year-old Ruby engine. The pull request is not merged.
 - [Homelab Self-Hosted Stack Python → Go Rewrite Swarm](#homelab-python-to-go-swarm): Point a Neon swarm at bloated self-hosted Docker/Python services and rewrite them into tiny, low-RAM Go binaries.
 - [Multi-Machine Cold-Load & Cache Architecture Speedup (-90%)](#theo-usage-tab-90pct-speedup): Turn a 6-second multi-DB dashboard load into sub-second via disk caches, selective decoding, and WAL stat short-circuits.
 - [Frontend Bundle Size Budget Loop](#bundle-size-budget-loop): Iteratively tree-shake, lazy-load, and replace heavy dependencies until the production bundle sits under a hard KB ceiling.
@@ -47,6 +47,7 @@
 - [Let Each Agent See Three Others, Not the Whole Swarm](#swarm-each-agent-sees-three-others): When 32 agents could all see each other's scores, they copied the leader and stalled. When each could see only three others, they kept improving.
 - [HOpt: Find What Quietly Breaks Your Prompt Cache](#hopt-find-what-breaks-the-prompt-cache): Agents look for requests that should have been cached and weren't. Plain code, not an agent, replays both versions and estimates the bill.
 - [Before You Add Agents, Measure What Four Times as Many Buys](#anthropic-try-four-times-the-agents-first): Sixteen agents sharing one microscope were a little over twice as fast as four. Agents with separate questions scaled almost perfectly. A short test shows which kind of job you have.
+- [Zero-Frontier Research Swarm](#zero-frontier-research-swarm): Split a review across 12 to 16 open-model tracks. Keep a trail from every conclusion back to the exact line and every rejection back to its reason.
 
 ---
 
@@ -170,6 +171,7 @@ For each verified hot path (and ONLY the hot paths: leave the rest of the app un
 
 - **Verifier / Stop Signal:** The project's checks pass, the output is the same and the time gain is clear of the noise. If not, the change cannot be applied.
 - **Observed Outcome / Receipts:** The tool publishes three results on Windows x64: 1.71x on Zod numeric enums, 1.31x on Zod from source and 1.13x on Vue class and style code. Version 1 ported hot functions to Rust. Version 3 also tries fixes in the same language.
+- **Worth knowing:** Port one hot path on a branch. Stop after two benchmark rounds or $20 total. Keep the original if outputs differ or the speedup falls within measurement noise.
 - **Primary Links:** [receipt 1](https://github.com/EL4CTEO/fast-anything) · [receipt 2](https://github.com/EL4CTEO/fast-anything/blob/main/docs/benchmarks.md) · [receipt 3](https://github.com/EL4CTEO/fast-anything/blob/main/docs/migrating-from-v1.md) · [receipt 4](https://x.com/rammcodes/status/2124218896546992453)
 
 ---
@@ -191,6 +193,7 @@ Do a deep scan of all hot paths in this codebase and fix any unnecessary sequent
 
 - **Verifier / Stop Signal:** Clean, reviewable diffs + unit/integration tests verifying identical semantics and lower p95 latency.
 - **Observed Outcome / Receipts:** The author says the diffs are easy to review and almost always find something good. One user reports that a page went from 218 database requests to 4. Another user's table shows ten of eleven workloads 1.05 to 14.78 times faster at the median. Both counted their own work.
+- **Worth knowing:** Use a branch and change one independent pair per round. Stop at two rounds or $10 total, or immediately if ordering, errors or rate limits change.
 - **Primary Links:** [receipt 1](https://x.com/_dylanga/status/2117099613022732412) · [receipt 2](https://x.com/FourLeaf_AI/status/2117345997982707792) · [receipt 3](https://x.com/thepaulbalaji/status/2117613232924098785)
 
 ---
@@ -241,7 +244,7 @@ Phase 2: Run an autoresearch loop profiling prefill, decode, and native vision k
 ---
 
 <a id="shopify-liquid-autoresearch"></a>
-## Shopify Liquid Allocation-Driven Autoresearch (-53% Render Time)
+## Shopify Liquid Allocation-Driven Autoresearch (-53% Combined Parse+Render Time)
 
 *About 120 automated edit→test→benchmark→keep/revert cycles cutting object allocations in a 15-year-old Ruby engine. The pull request is not merged.*
 
@@ -258,7 +261,7 @@ Run an allocation-driven autoresearch loop on the template engine:
 ```
 
 - **Verifier / Stop Signal:** Full 974-test unit suite + YJIT ThemeRunner benchmark (parse µs, render µs, object allocations).
-- **Observed Outcome / Receipts:** The pull request reports 53% faster parse and render (7,469 to 3,534 microseconds) and 61% fewer object allocations (62,620 to 24,530) after about 120 automated experiments. It has been open since March 2026 and is not in Liquid.
+- **Observed Outcome / Receipts:** The pull request reports 53% less combined parse and render time (7,469 to 3,534 microseconds) and 61% fewer object allocations (62,620 to 24,530) after about 120 automated experiments. It has been open since March 2026 and is not in Liquid.
 - **Primary Links:** [receipt 1](https://github.com/Shopify/liquid/pull/2056) · [receipt 2](https://x.com/tobi/status/2032212531846971413)
 
 ---
@@ -1184,5 +1187,33 @@ One run of each size is weak evidence. Repeat it before I spend a lot.
 - **Verifier / Stop Signal:** The time each team size needs to reach the same score, computed by a script, with the tokens beside it.
 - **Observed Outcome / Receipts:** On 14 internal tests, Anthropic reports factors from 0.38 to 0.91. With one microscope, 16 agents saw in 10 minutes what 4 saw in 24, and going from 8 to 32 agents added only about 20% more observations. A second microscope gave 16 agents two-thirds more. In one open research project, about 40 agents posted twice as many results in 35 hours as about 20 did in another 35. A better model can beat a bigger team: one Opus 5.5 agent made a training step about 1.9 times faster, and four Opus 5 agents about 1.4. In one team that had tangled itself in rules, agents asked another agent for permission 61,435 times in a day. All of these are Anthropic's own measurements.
 - **Primary Links:** [receipt 1](https://www.anthropic.com/institute/scaling-agents)
+
+---
+
+<a id="zero-frontier-research-swarm"></a>
+## Zero-Frontier Research Swarm
+
+*Split a review across 12 to 16 open-model tracks. Keep a trail from every conclusion back to the exact line and every rejection back to its reason.*
+
+- **Author / Source:** parsakhaz/awesome-loops · [https://github.com/parsakhaz/awesome-loops/blob/main/meta/loop-hunter.md#zero-frontier-research-swarm](https://github.com/parsakhaz/awesome-loops/blob/main/meta/loop-hunter.md#zero-frontier-research-swarm)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
+- **Ambition:** `high` · **Runtimes:** `Kimi`, `DeepSeek`, `Any Agent` · **Discovery Channels:** `meta`
+
+```text
+[Our recipe for a read-only review]
+
+Pin <REVISION> and split <QUESTION> into 12 to 16 parallel tracks. Give each a disjoint set of input files and its own scratch report. Use open models such as Kimi or DeepSeek for all collection. Assign one track to look for counterexamples in the tests.
+
+Each track gets one pass. Give every finding an ID, a claim, an exact file:line reference, a short excerpt and any conflicting evidence. Keep an Exclusion Ledger of rejected leads, unread files and failed checks with reasons.
+
+Merge once. Keep the original reports. Map every ID to a conclusion, an unresolved disagreement or an exclusion. Preserve all citations when combining duplicates. If a frontier model is approved, use it only for this synthesis. Have a fresh reader check each retained claim against the pinned files.
+
+Stop at 30 minutes or <TOTAL_COST>, whichever comes first. Report missing tracks and unverified claims. Never infer agreement from silence.
+```
+
+- **Verifier / Stop Signal:** Every finding ID appears in the final index. A reader can reopen each cited line at the pinned revision and see why the claim survived or was excluded.
+- **Observed Outcome / Receipts:** No published result for this recipe. The track count and time limit are suggested starting points.
+- **Worth knowing:** Set the total cap before launch, including any final review. Use only files approved for the selected providers. Workers can write only their own scratch reports.
+- **Primary Links:** [receipt 1](https://github.com/parsakhaz/awesome-loops/blob/main/meta/pane-loop-prompt.md)
 
 ---

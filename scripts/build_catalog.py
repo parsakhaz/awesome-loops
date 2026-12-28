@@ -3,13 +3,17 @@
 Builds catalog.json, docs/catalog.json, and categorized loops/*.md files
 for parsakhaz/awesome-loops from verified, primary-sourced loop definitions.
 """
+import html
 import json
 import os
+import re
 import sys
+import tempfile
+from collections import Counter
+from urllib.parse import urlsplit
+
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
-import re
-from collections import Counter
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -371,6 +375,7 @@ This codebase is yours: what it's for and how it's built are your call, and you'
         "source_url": "https://x.com/alexalbert__/status/2119884951550386671",
         "prompt": """Read this entire project and find everything that's broken, inconsistent, inefficient, or no longer needed. Fix what you're sure about and list the rest for me to review.""",
         "verifier": "Test suite passes on auto-fixed items; remaining items presented as a prioritized review list.",
+        "note": "Use a fresh branch. Limit edits to one approved folder and one pass or $10, whichever comes first. List other findings for review.",
         "outcome": "The author runs it on all their projects with each new model and gives no result. Users do. One run took 13 minutes and 213,700 tokens. It added 3,791 lines, removed none and wrote two Markdown files. Two others say one run used 20% and about 40% of their weekly limit. None says how many findings were right.",
         "receipts": ["https://x.com/alexalbert__/status/2119884951550386671", "https://x.com/jtdownes1/status/2120362578429759909", "https://x.com/ryan_ntk/status/2119894924216967614", "https://x.com/gm_mertd/status/2119965123674538094"],
         "tags": ["audit", "new-model", "cleanup", "anthropic", "one-liner"]
@@ -392,6 +397,7 @@ What can be simplified now that unnecessary pieces are gone?
 Then make the changes. Prefer deleting over simplifying, simplifying over optimizing, and optimizing over automating.
 This product is being used by thousands of customers, do not cut any corners.""",
         "verifier": "All production invariants & tests hold while net LOC and architectural complexity drop.",
+        "note": "Work on a branch. Try one deletion at a time for up to three rounds or $10 total. Restore the last change if behavior changes.",
         "outcome": "The author says it always suggests deleting a lot, and gives no numbers. One blogger ran an earlier wording on five files: three were left alone and about 128 lines could go. In another repo, a prompt mixing this rule with another one led to a merged cleanup of 136 old files, 23.5 MB.",
         "receipts": ["https://x.com/anthonyriera/status/2119870644514893997", "https://x.com/anthonyriera/status/2119913842436423984", "https://samuellawrentz.com/blog/interrogate-what-you-built-before-calling-it-done/", "https://github.com/Singularityszn/pubmax/pull/3387"],
         "tags": ["simplification", "deletion", "architecture", "audit"]
@@ -418,6 +424,7 @@ This product is being used by thousands of customers, do not cut any corners."""
 3. Verification pass:
 "Prove to me this works by diffing the behavior between main and this feature branch." """,
         "verifier": "Behavioral diff between main and feature branch + passing human/agent grill.",
+        "note": "Save the working draft on a branch. Try one rewrite on a second branch with a $10 cap. Keep the draft unless both pass the same checks.",
         "outcome": "Tips that Boris Cherny shared from the Claude Code team, with no result of their own. In October 2026 a user tested the first prompt after an agent said it was done: 0 of 6 runs improved, and one broke a passing test. The third, \"prove to me this works\", caught the agent's own bugs in 3 of 3 runs and fixed a hidden test in one of them. A small test.",
         "receipts": ["https://x.com/bcherny/status/2017742752566632544", "https://x.com/bcherny/status/2017742741636321619", "https://x.com/Prayag12B/status/2111467943313969589", "https://x.com/SergeForge/status/2113281740521263232"],
         "tags": ["elegance", "second-pass", "behavioral-diff", "grill-me", "claude-code"]
@@ -564,6 +571,7 @@ For each verified hot path (and ONLY the hot paths: leave the rest of the app un
 3. Verify 100% output equivalence against the original implementation.
 4. Benchmark before and after. Revert if the gain is not clear of the noise.""",
         "verifier": "The project's checks pass, the output is the same and the time gain is clear of the noise. If not, the change cannot be applied.",
+        "note": "Port one hot path on a branch. Stop after two benchmark rounds or $20 total. Keep the original if outputs differ or the speedup falls within measurement noise.",
         "outcome": "The tool publishes three results on Windows x64: 1.71x on Zod numeric enums, 1.31x on Zod from source and 1.13x on Vue class and style code. Version 1 ported hot functions to Rust. Version 3 also tries fixes in the same language.",
         "receipts": ["https://github.com/EL4CTEO/fast-anything", "https://github.com/EL4CTEO/fast-anything/blob/main/docs/benchmarks.md", "https://github.com/EL4CTEO/fast-anything/blob/main/docs/migrating-from-v1.md", "https://x.com/rammcodes/status/2124218896546992453"],
         "tags": ["rust", "hot-paths", "profiling", "benchmarking", "ffi"]
@@ -583,6 +591,7 @@ For each verified hot path (and ONLY the hot paths: leave the rest of the app un
 
 Do a deep scan of all hot paths in this codebase and fix any unnecessary sequential async function calls (waterfalls that can safely run concurrently with Promise.all / asyncio.gather / tokio::join!). Verify error-handling semantics, ordering dependencies, and concurrency limits for each change.""",
         "verifier": "Clean, reviewable diffs + unit/integration tests verifying identical semantics and lower p95 latency.",
+        "note": "Use a branch and change one independent pair per round. Stop at two rounds or $10 total, or immediately if ordering, errors or rate limits change.",
         "outcome": "The author says the diffs are easy to review and almost always find something good. One user reports that a page went from 218 database requests to 4. Another user's table shows ten of eleven workloads 1.05 to 14.78 times faster at the median. Both counted their own work.",
         "receipts": ["https://x.com/_dylanga/status/2117099613022732412", "https://x.com/FourLeaf_AI/status/2117345997982707792", "https://x.com/thepaulbalaji/status/2117613232924098785"],
         "tags": ["async", "waterfalls", "hot-paths", "latency", "quick-win"]
@@ -630,7 +639,7 @@ Phase 2: Run an autoresearch loop profiling prefill, decode, and native vision k
     },
     {
         "id": "shopify-liquid-autoresearch",
-        "title": "Shopify Liquid Allocation-Driven Autoresearch (-53% Render Time)",
+        "title": "Shopify Liquid Allocation-Driven Autoresearch (-53% Combined Parse+Render Time)",
         "tagline": "About 120 automated edit→test→benchmark→keep/revert cycles cutting object allocations in a 15-year-old Ruby engine. The pull request is not merged.",
         "category": "02-performance-swarms",
         "ambition": "moonshot",
@@ -645,7 +654,7 @@ Phase 2: Run an autoresearch loop profiling prefill, decode, and native vision k
 3. Make one focused optimization, run the full 974-test unit suite, then benchmark (best of 3 runs, GC disabled after warmup).
 4. Keep the commit ONLY if all tests pass AND the primary metric improves; otherwise revert immediately. Repeat for 100+ experiments.""",
         "verifier": "Full 974-test unit suite + YJIT ThemeRunner benchmark (parse µs, render µs, object allocations).",
-        "outcome": "The pull request reports 53% faster parse and render (7,469 to 3,534 microseconds) and 61% fewer object allocations (62,620 to 24,530) after about 120 automated experiments. It has been open since March 2026 and is not in Liquid.",
+        "outcome": "The pull request reports 53% less combined parse and render time (7,469 to 3,534 microseconds) and 61% fewer object allocations (62,620 to 24,530) after about 120 automated experiments. It has been open since March 2026 and is not in Liquid.",
         "receipts": [
             "https://github.com/Shopify/liquid/pull/2056",
             "https://x.com/tobi/status/2032212531846971413"
@@ -8336,25 +8345,104 @@ REVIEW (a person)
             ],
             "evidence": "vendor"
     },
+    {
+        "id": "zero-frontier-research-swarm",
+        "title": "Zero-Frontier Research Swarm",
+        "tagline": "Split a review across 12 to 16 open-model tracks. Keep a trail from every conclusion back to the exact line and every rejection back to its reason.",
+        "category": "02-performance-swarms",
+        "ambition": "high",
+        "evidence": "recipe",
+        "runtimes": ["Kimi", "DeepSeek", "Any Agent"],
+        "channels": ["meta"],
+        "author": "parsakhaz/awesome-loops",
+        "source_url": "https://github.com/parsakhaz/awesome-loops/blob/main/meta/loop-hunter.md#zero-frontier-research-swarm",
+        "prompt": """[Our recipe for a read-only review]
+
+Pin <REVISION> and split <QUESTION> into 12 to 16 parallel tracks. Give each a disjoint set of input files and its own scratch report. Use open models such as Kimi or DeepSeek for all collection. Assign one track to look for counterexamples in the tests.
+
+Each track gets one pass. Give every finding an ID, a claim, an exact file:line reference, a short excerpt and any conflicting evidence. Keep an Exclusion Ledger of rejected leads, unread files and failed checks with reasons.
+
+Merge once. Keep the original reports. Map every ID to a conclusion, an unresolved disagreement or an exclusion. Preserve all citations when combining duplicates. If a frontier model is approved, use it only for this synthesis. Have a fresh reader check each retained claim against the pinned files.
+
+Stop at 30 minutes or <TOTAL_COST>, whichever comes first. Report missing tracks and unverified claims. Never infer agreement from silence.""",
+        "verifier": "Every finding ID appears in the final index. A reader can reopen each cited line at the pinned revision and see why the claim survived or was excluded.",
+        "outcome": "No published result for this recipe. The track count and time limit are suggested starting points.",
+        "note": "Set the total cap before launch, including any final review. Use only files approved for the selected providers. Workers can write only their own scratch reports.",
+        "receipts": ["https://github.com/parsakhaz/awesome-loops/blob/main/meta/pane-loop-prompt.md"],
+        "tags": ["research", "swarm", "exclusion-ledger", "kimi", "deepseek"]
+    },
+    {
+        "id": "afterlight-visual-qa-gate",
+        "title": "Afterlight Visual and GPU QA Gate",
+        "tagline": "Check a doorway for light leaks, measure the gap in world units and prove the check catches a gap just over the limit.",
+        "category": "04-verification-and-security",
+        "ambition": "high",
+        "evidence": "recipe",
+        "runtimes": ["Any Agent"],
+        "channels": ["meta"],
+        "author": "parsakhaz/awesome-loops",
+        "source_url": "https://github.com/parsakhaz/awesome-loops/blob/main/meta/faithful-game-recreation-loop.md#afterlight-visual-qa-gate",
+        "prompt": """[Our proposed check for a 3D scene]
+
+Freeze <MANIFEST> before testing. For each view lock the seed, tick, camera, resolution, exposure, tone mapping and device. Save the reference, candidate and doorway crops after assets load. Reject mismatched capture settings.
+
+Measure the largest gap between registered doorway edges in world space. Fail above 10um. Inject an 11um gap into a disposable copy and require the check to fail at that seam. Restore and rerun.
+
+For each target, compare p95 and p99 frame times, GPU time, draw calls and peak memory to the numeric limits in the frozen manifest. Keep every failing view.
+
+Measure physical Safari before warming shaders, separately from WebKit automation. Log the device, browser, cache reset, first playable frame and worst compile hitch. Claim a cold compile only after a verified cache reset. Otherwise report a fresh launch and mark cold compilation not_run.
+
+Stop after one baseline and one retest or 30 minutes, whichever comes first. Report each failed or missing check.""",
+        "verifier": "Every required view matches its manifest and budgets, the injected gap fails, and the restored doorway passes. Missing physical Safari evidence leaves the gate open.",
+        "outcome": "No published run of this combined gate. The 10um limit is a proposed tolerance.",
+        "note": "Use a disposable scene copy and a dedicated test profile. Keep reference images, thresholds and personal browser data read-only.",
+        "tags": ["visual-qa", "gpu", "safari", "geometry", "mutation-testing"]
+    },
 ]
 
+
+def write_atomic(path, text):
+    # Keep the temporary file on the destination filesystem and close it before replacing on Windows.
+    with tempfile.TemporaryDirectory(dir=os.path.dirname(path)) as tmp:
+        staged = os.path.join(tmp, os.path.basename(path))
+        with open(staged, "w", encoding="utf-8", newline="\n") as f:
+            f.write(text)
+        os.replace(staged, path)
+
+
 def main():
-    # Validate uniqueness & required fields
-    ids = [l["id"] for l in LOOPS]
-    assert len(ids) == len(set(ids)), f"Duplicate IDs: {[k for k, v in Counter(ids).items() if v > 1]}"
+    home = {}
     cat_ids = {c[0] for c in CATEGORIES}
-    for l in LOOPS:
-        assert l["category"] in cat_ids, f"Unknown category {l['category']} on {l['id']}"
-        for req in ("id", "title", "tagline", "category", "ambition", "runtimes", "channels", "author", "source_url", "prompt", "verifier", "outcome", "tags"):
-            assert l.get(req), f"Missing {req} on {l['id']}"
-        assert l.get("evidence") in (None, *EVIDENCE), f"Unknown evidence grade on {l['id']}"
-        for field in ("title", "tagline", "author", "prompt", "verifier", "outcome", "note"):
-            assert "\u2014" not in str(l.get(field, "")), f"Em dash found in {l['id']}.{field}; use colons, commas, periods, or parentheses instead"
+    for loop in LOOPS:
+        slug = loop.get("id")
+        if not isinstance(slug, str) or not re.fullmatch(r"[a-z0-9-]+", slug):
+            raise ValueError(f"Invalid loop id: {slug!r}")
+        if slug in home:
+            raise ValueError(f"Duplicate id: {slug}")
+        for field in ("title", "tagline", "category", "ambition", "author", "source_url", "prompt", "verifier", "outcome", "evidence"):
+            if not isinstance(loop.get(field), str) or not loop[field].strip():
+                raise ValueError(f"Missing or invalid {field} on {slug}")
+        if loop["category"] not in cat_ids or loop["evidence"] not in EVIDENCE:
+            raise ValueError(f"Invalid category or evidence on {slug}")
+        home[slug] = loop["category"]
+        for field in ("tags", "runtimes", "channels", "receipts"):
+            values = loop.get(field, [])
+            if not isinstance(values, list) or (field != "receipts" and not values):
+                raise ValueError(f"Invalid {field} on {slug}")
+        if "note" in loop and not isinstance(loop["note"], str):
+            raise ValueError(f"Invalid note on {slug}")
+        for field, value in loop.items():
+            for item in value if isinstance(value, list) else [value]:
+                if not isinstance(item, str) or not item.strip() or "\u2014" in item:
+                    raise ValueError(f"Invalid text in {slug}.{field}")
+        for url in [loop["source_url"], *loop.get("receipts", [])]:
+            if not re.match(r"https?://", url, re.I) or re.search(r"\s", url) or not urlsplit(url).hostname:
+                raise ValueError(f"Invalid URL on {slug}: {url!r}")
 
     catalog = {
         "name": "awesome-loops",
         "repository": "https://github.com/parsakhaz/awesome-loops",
-        "updated_at": "2026-12-26",
+        "updated_at": "2026-12-28",
         "total_loops": len(LOOPS),
         "categories": [
             {"id": cid, "title": ctitle, "description": cdesc}
@@ -8366,10 +8454,9 @@ def main():
     os.makedirs(os.path.join(REPO_ROOT, "loops"), exist_ok=True)
     os.makedirs(os.path.join(REPO_ROOT, "docs"), exist_ok=True)
 
+    content = json.dumps(catalog, indent=2, ensure_ascii=False) + "\n"
     for rel in ("catalog.json", "docs/catalog.json"):
-        with open(os.path.join(REPO_ROOT, rel), "w", encoding="utf-8") as f:
-            json.dump(catalog, f, indent=2, ensure_ascii=False)
-            f.write("\n")
+        write_atomic(os.path.join(REPO_ROOT, rel), content)
 
     # Generate loops/01-*.md .. 07-*.md
     by_cat = {cid: [] for cid, _, _ in CATEGORIES}
@@ -8389,14 +8476,14 @@ def main():
             "",
         ]
         for it in items:
-            anchor = it["id"]
+            anchor = html.escape(it["id"])
             lines.append(f"- [{it['title']}](#{anchor}): {it['tagline']}")
         lines.append("")
         lines.append("---")
         lines.append("")
 
         for it in items:
-            lines.append(f"<a id=\"{it['id']}\"></a>")
+            lines.append(f'<a id="{html.escape(it["id"])}"></a>')
             lines.append(f"## {it['title']}")
             lines.append("")
             lines.append(f"*{it['tagline']}*")
@@ -8404,11 +8491,11 @@ def main():
             runtimes = ", ".join(f"`{r}`" for r in it["runtimes"])
             channels = ", ".join(f"`{c}`" for c in it["channels"])
             lines.append(f"- **Author / Source:** {it['author']} · [{it['source_url']}]({it['source_url']})")
-            if it.get("evidence"):
-                lines.append(f"- **Evidence:** `{it['evidence']}` ({EVIDENCE[it['evidence']]})")
+            lines.append(f"- **Evidence:** `{it['evidence']}` ({EVIDENCE[it['evidence']]})")
             lines.append(f"- **Ambition:** `{it['ambition']}` · **Runtimes:** {runtimes} · **Discovery Channels:** {channels}")
             lines.append("")
-            fence = "````" if "```" in it["prompt"] else "```"
+            longest = max(map(len, re.findall(r"`+", it["prompt"])), default=0)
+            fence = "`" * max(3, longest + 1)
             lines.append(fence + "text")
             lines.append(it["prompt"].strip())
             lines.append(fence)
@@ -8416,7 +8503,6 @@ def main():
             lines.append(f"- **Verifier / Stop Signal:** {it['verifier']}")
             lines.append(f"- **Observed Outcome / Receipts:** {it['outcome']}")
             if it.get("note"):
-                home = {l["id"]: l["category"] for l in LOOPS}
                 note = re.sub(r"`([a-z0-9-]+)`", lambda m: f"[{m[1]}]({home[m[1]]}.md#{m[1]})" if m[1] in home else m[0], it["note"])
                 lines.append(f"- **Worth knowing:** {note}")
             if it.get("receipts"):
@@ -8427,13 +8513,12 @@ def main():
             lines.append("")
 
         out_md = os.path.join(REPO_ROOT, "loops", f"{cid}.md")
-        with open(out_md, "w", encoding="utf-8") as f:
-            f.write("\n".join(lines).rstrip() + "\n")
+        write_atomic(out_md, "\n".join(lines).rstrip() + "\n")
 
     print(f"Built catalog.json ({len(LOOPS)} loops across {len(CATEGORIES)} categories) and generated loops/*.md")
     by_ch = Counter(ch for l in LOOPS for ch in l["channels"])
     print("Channel breakdown:", dict(by_ch))
-    print("Evidence:", dict(Counter(l.get("evidence", "not graded") for l in LOOPS)))
+    print("Evidence:", dict(Counter(l["evidence"] for l in LOOPS)))
 
 if __name__ == "__main__":
     main()

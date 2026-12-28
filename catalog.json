@@ -1,8 +1,8 @@
 {
   "name": "awesome-loops",
   "repository": "https://github.com/parsakhaz/awesome-loops",
-  "updated_at": "2026-12-26",
-  "total_loops": 311,
+  "updated_at": "2026-12-28",
+  "total_loops": 313,
   "categories": [
     {
       "id": "01-delusional-mega-prompts",
@@ -376,6 +376,7 @@
       "source_url": "https://x.com/alexalbert__/status/2119884951550386671",
       "prompt": "Read this entire project and find everything that's broken, inconsistent, inefficient, or no longer needed. Fix what you're sure about and list the rest for me to review.",
       "verifier": "Test suite passes on auto-fixed items; remaining items presented as a prioritized review list.",
+      "note": "Use a fresh branch. Limit edits to one approved folder and one pass or $10, whichever comes first. List other findings for review.",
       "outcome": "The author runs it on all their projects with each new model and gives no result. Users do. One run took 13 minutes and 213,700 tokens. It added 3,791 lines, removed none and wrote two Markdown files. Two others say one run used 20% and about 40% of their weekly limit. None says how many findings were right.",
       "receipts": [
         "https://x.com/alexalbert__/status/2119884951550386671",
@@ -410,6 +411,7 @@
       "source_url": "https://x.com/anthonyriera/status/2119870644514893997",
       "prompt": "I want you to audit our codebase, is anything here unnecessary, overly complicated in our current setup, or based on weak assumptions? Challenge them.\nWhat can be deleted entirely?\nWhat can be simplified now that unnecessary pieces are gone?\nThen make the changes. Prefer deleting over simplifying, simplifying over optimizing, and optimizing over automating.\nThis product is being used by thousands of customers, do not cut any corners.",
       "verifier": "All production invariants & tests hold while net LOC and architectural complexity drop.",
+      "note": "Work on a branch. Try one deletion at a time for up to three rounds or $10 total. Restore the last change if behavior changes.",
       "outcome": "The author says it always suggests deleting a lot, and gives no numbers. One blogger ran an earlier wording on five files: three were left alone and about 128 lines could go. In another repo, a prompt mixing this rule with another one led to a merged cleanup of 136 old files, 23.5 MB.",
       "receipts": [
         "https://x.com/anthonyriera/status/2119870644514893997",
@@ -442,6 +444,7 @@
       "source_url": "https://x.com/bcherny/status/2017742752566632544",
       "prompt": "[Prompts 1 and 2 are Boris Cherny's words. Prompt 3 is a retelling of the same tip by @Prayag12B.]\n\n1. After a messy first working draft:\n\"Knowing everything you know now, scrap this and implement the elegant solution.\"\n\n2. Before opening a PR:\n\"Grill me on these changes and don't make a PR until I pass your test.\"\n\n3. Verification pass:\n\"Prove to me this works by diffing the behavior between main and this feature branch.\" ",
       "verifier": "Behavioral diff between main and feature branch + passing human/agent grill.",
+      "note": "Save the working draft on a branch. Try one rewrite on a second branch with a $10 cap. Keep the draft unless both pass the same checks.",
       "outcome": "Tips that Boris Cherny shared from the Claude Code team, with no result of their own. In October 2026 a user tested the first prompt after an agent said it was done: 0 of 6 runs improved, and one broke a passing test. The third, \"prove to me this works\", caught the agent's own bugs in 3 of 3 runs and fixed a hidden test in one of them. A small test.",
       "receipts": [
         "https://x.com/bcherny/status/2017742752566632544",
@@ -661,6 +664,7 @@
       "source_url": "https://github.com/EL4CTEO/fast-anything",
       "prompt": "[Our own version of the idea, not the tool's text.]\n\nProfile this repository to locate the top real-world CPU/latency bottlenecks.\nFor each verified hot path (and ONLY the hot paths: leave the rest of the app untouched):\n1. Write a strict parity test suite capturing current behavior and edge cases.\n2. Rewrite the hot path in Rust with clean FFI / N-API / PyO3 bindings.\n3. Verify 100% output equivalence against the original implementation.\n4. Benchmark before and after. Revert if the gain is not clear of the noise.",
       "verifier": "The project's checks pass, the output is the same and the time gain is clear of the noise. If not, the change cannot be applied.",
+      "note": "Port one hot path on a branch. Stop after two benchmark rounds or $20 total. Keep the original if outputs differ or the speedup falls within measurement noise.",
       "outcome": "The tool publishes three results on Windows x64: 1.71x on Zod numeric enums, 1.31x on Zod from source and 1.13x on Vue class and style code. Version 1 ported hot functions to Rust. Version 3 also tries fixes in the same language.",
       "receipts": [
         "https://github.com/EL4CTEO/fast-anything",
@@ -695,6 +699,7 @@
       "source_url": "https://x.com/_dylanga/status/2117099613022732412",
       "prompt": "[Expanded from the author's one-line prompt]\n\nDo a deep scan of all hot paths in this codebase and fix any unnecessary sequential async function calls (waterfalls that can safely run concurrently with Promise.all / asyncio.gather / tokio::join!). Verify error-handling semantics, ordering dependencies, and concurrency limits for each change.",
       "verifier": "Clean, reviewable diffs + unit/integration tests verifying identical semantics and lower p95 latency.",
+      "note": "Use a branch and change one independent pair per round. Stop at two rounds or $10 total, or immediately if ordering, errors or rate limits change.",
       "outcome": "The author says the diffs are easy to review and almost always find something good. One user reports that a page went from 218 database requests to 4. Another user's table shows ten of eleven workloads 1.05 to 14.78 times faster at the median. Both counted their own work.",
       "receipts": [
         "https://x.com/_dylanga/status/2117099613022732412",
@@ -774,7 +779,7 @@
     },
     {
       "id": "shopify-liquid-autoresearch",
-      "title": "Shopify Liquid Allocation-Driven Autoresearch (-53% Render Time)",
+      "title": "Shopify Liquid Allocation-Driven Autoresearch (-53% Combined Parse+Render Time)",
       "tagline": "About 120 automated edit→test→benchmark→keep/revert cycles cutting object allocations in a 15-year-old Ruby engine. The pull request is not merged.",
       "category": "02-performance-swarms",
       "ambition": "moonshot",
@@ -792,7 +797,7 @@
       "source_url": "https://github.com/Shopify/liquid/pull/2056",
       "prompt": "Run an allocation-driven autoresearch loop on the template engine:\n1. Establish a fixed benchmark (`performance/bench_quick.rb`) measuring combined parse+render microseconds and object allocations.\n2. Profile where objects are allocated in hot paths.\n3. Make one focused optimization, run the full 974-test unit suite, then benchmark (best of 3 runs, GC disabled after warmup).\n4. Keep the commit ONLY if all tests pass AND the primary metric improves; otherwise revert immediately. Repeat for 100+ experiments.",
       "verifier": "Full 974-test unit suite + YJIT ThemeRunner benchmark (parse µs, render µs, object allocations).",
-      "outcome": "The pull request reports 53% faster parse and render (7,469 to 3,534 microseconds) and 61% fewer object allocations (62,620 to 24,530) after about 120 automated experiments. It has been open since March 2026 and is not in Liquid.",
+      "outcome": "The pull request reports 53% less combined parse and render time (7,469 to 3,534 microseconds) and 61% fewer object allocations (62,620 to 24,530) after about 120 automated experiments. It has been open since March 2026 and is not in Liquid.",
       "receipts": [
         "https://github.com/Shopify/liquid/pull/2056",
         "https://x.com/tobi/status/2032212531846971413"
@@ -10385,6 +10390,65 @@
         "paper"
       ],
       "evidence": "vendor"
+    },
+    {
+      "id": "zero-frontier-research-swarm",
+      "title": "Zero-Frontier Research Swarm",
+      "tagline": "Split a review across 12 to 16 open-model tracks. Keep a trail from every conclusion back to the exact line and every rejection back to its reason.",
+      "category": "02-performance-swarms",
+      "ambition": "high",
+      "evidence": "recipe",
+      "runtimes": [
+        "Kimi",
+        "DeepSeek",
+        "Any Agent"
+      ],
+      "channels": [
+        "meta"
+      ],
+      "author": "parsakhaz/awesome-loops",
+      "source_url": "https://github.com/parsakhaz/awesome-loops/blob/main/meta/loop-hunter.md#zero-frontier-research-swarm",
+      "prompt": "[Our recipe for a read-only review]\n\nPin <REVISION> and split <QUESTION> into 12 to 16 parallel tracks. Give each a disjoint set of input files and its own scratch report. Use open models such as Kimi or DeepSeek for all collection. Assign one track to look for counterexamples in the tests.\n\nEach track gets one pass. Give every finding an ID, a claim, an exact file:line reference, a short excerpt and any conflicting evidence. Keep an Exclusion Ledger of rejected leads, unread files and failed checks with reasons.\n\nMerge once. Keep the original reports. Map every ID to a conclusion, an unresolved disagreement or an exclusion. Preserve all citations when combining duplicates. If a frontier model is approved, use it only for this synthesis. Have a fresh reader check each retained claim against the pinned files.\n\nStop at 30 minutes or <TOTAL_COST>, whichever comes first. Report missing tracks and unverified claims. Never infer agreement from silence.",
+      "verifier": "Every finding ID appears in the final index. A reader can reopen each cited line at the pinned revision and see why the claim survived or was excluded.",
+      "outcome": "No published result for this recipe. The track count and time limit are suggested starting points.",
+      "note": "Set the total cap before launch, including any final review. Use only files approved for the selected providers. Workers can write only their own scratch reports.",
+      "receipts": [
+        "https://github.com/parsakhaz/awesome-loops/blob/main/meta/pane-loop-prompt.md"
+      ],
+      "tags": [
+        "research",
+        "swarm",
+        "exclusion-ledger",
+        "kimi",
+        "deepseek"
+      ]
+    },
+    {
+      "id": "afterlight-visual-qa-gate",
+      "title": "Afterlight Visual and GPU QA Gate",
+      "tagline": "Check a doorway for light leaks, measure the gap in world units and prove the check catches a gap just over the limit.",
+      "category": "04-verification-and-security",
+      "ambition": "high",
+      "evidence": "recipe",
+      "runtimes": [
+        "Any Agent"
+      ],
+      "channels": [
+        "meta"
+      ],
+      "author": "parsakhaz/awesome-loops",
+      "source_url": "https://github.com/parsakhaz/awesome-loops/blob/main/meta/faithful-game-recreation-loop.md#afterlight-visual-qa-gate",
+      "prompt": "[Our proposed check for a 3D scene]\n\nFreeze <MANIFEST> before testing. For each view lock the seed, tick, camera, resolution, exposure, tone mapping and device. Save the reference, candidate and doorway crops after assets load. Reject mismatched capture settings.\n\nMeasure the largest gap between registered doorway edges in world space. Fail above 10um. Inject an 11um gap into a disposable copy and require the check to fail at that seam. Restore and rerun.\n\nFor each target, compare p95 and p99 frame times, GPU time, draw calls and peak memory to the numeric limits in the frozen manifest. Keep every failing view.\n\nMeasure physical Safari before warming shaders, separately from WebKit automation. Log the device, browser, cache reset, first playable frame and worst compile hitch. Claim a cold compile only after a verified cache reset. Otherwise report a fresh launch and mark cold compilation not_run.\n\nStop after one baseline and one retest or 30 minutes, whichever comes first. Report each failed or missing check.",
+      "verifier": "Every required view matches its manifest and budgets, the injected gap fails, and the restored doorway passes. Missing physical Safari evidence leaves the gate open.",
+      "outcome": "No published run of this combined gate. The 10um limit is a proposed tolerance.",
+      "note": "Use a disposable scene copy and a dedicated test profile. Keep reference images, thresholds and personal browser data read-only.",
+      "tags": [
+        "visual-qa",
+        "gpu",
+        "safari",
+        "geometry",
+        "mutation-testing"
+      ]
     }
   ]
 }

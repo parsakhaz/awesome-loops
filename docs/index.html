@@ -7,6 +7,7 @@
 <meta name="description" content="Curated, receipt-backed directory of ambitious AI loops: Gemini 4 Neon swarms, Claude Code /goal & /loop, Codex, Ralph, Karpathy autoresearch, delusional mega-prompts, and real company/OSS receipts." />
 <style>
   :root {
+    color-scheme: dark;
     --bg: #080a0f;
     --bg-elev: #0f131c;
     --bg-card: #121724;
@@ -15,7 +16,7 @@
     --border-hover: #354363;
     --text: #ebf0fa;
     --muted: #93a0b8;
-    --dim: #65738e;
+    --dim: #8795ae;
     --accent: #7c9cff;
     --accent-2: #4ee1b3;
     --delusional: #f472b6;
@@ -65,6 +66,7 @@
 
   /* Controls */
   .controls {
+    min-width: 0; margin: 0; border: 0;
     position: sticky; top: 0; z-index: 20;
     background: rgba(8, 10, 15, 0.88);
     backdrop-filter: blur(12px);
@@ -73,7 +75,7 @@
     margin-bottom: 20px;
   }
   .search-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-  .search-wrap { position: relative; flex: 1; min-width: 240px; }
+  .search-wrap { position: relative; flex: 1; min-width: min(100%, 240px); }
   .search-wrap input {
     width: 100%; padding: 11px 42px 11px 14px;
     background: var(--bg-elev); color: var(--text);
@@ -87,6 +89,7 @@
     padding: 2px 6px; border-radius: 5px; font-family: ui-monospace, monospace;
   }
   select.filter-select {
+    max-width: min(100%, 200px);
     padding: 10px 12px; background: var(--bg-elev); color: var(--text);
     border: 1px solid var(--border); border-radius: 10px; font-size: 13.5px; outline: none;
   }
@@ -105,7 +108,7 @@
     cursor: pointer; transition: all .12s ease;
   }
   .chip:hover { color: var(--text); border-color: var(--border-hover); }
-  .chip.active { background: rgba(124,156,255,0.16); color: #fff; border-color: var(--accent); }
+  .chip[aria-pressed="true"] { background: rgba(124,156,255,0.16); color: #fff; border-color: var(--accent); }
   .result-meta {
     display: flex; justify-content: space-between; align-items: center;
     margin: 0 0 14px; font-size: 13px; color: var(--muted);
@@ -115,6 +118,7 @@
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 16px; }
   @media (max-width: 440px) { .grid { grid-template-columns: 1fr; } }
   .card {
+    min-width: 0; overflow-wrap: anywhere;
     background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px;
     padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 11px;
     transition: border-color .15s ease, transform .15s ease;
@@ -168,6 +172,7 @@
   @media (max-width: 640px) {
     .controls { position: static; }
     .btn-sm { padding: 8px 12px; }
+    .prompt-actions, .result-meta { flex-wrap: wrap; gap: 6px; }
   }
 
   .detail-block { font-size: 12.8px; color: var(--muted); display: flex; flex-direction: column; gap: 5px; }
@@ -184,6 +189,7 @@
     background: #171e2f; color: #b8c7e4; border: 1px solid #24304a;
   }
   .links { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .load-error { color: var(--warn); display: flex; align-items: center; gap: 12px; }
   .empty { text-align: center; padding: 60px 20px; color: var(--muted); grid-column: 1 / -1; }
   footer {
     margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border);
@@ -218,10 +224,10 @@
     <div class="stats-bar" id="statsBar">Loading catalog…</div>
   </header>
 
-  <div class="controls">
+  <fieldset class="controls" disabled aria-label="Filter loops">
     <div class="search-row">
       <div class="search-wrap">
-        <input id="q" type="search" placeholder="Search prompts, authors, outcomes, tags (e.g. NBR, Thanos, dwarf planet, TLA+, Stripe)…" autocomplete="off" />
+        <input id="q" type="search" aria-label="Search loops" placeholder="Search loops, tags, authors…" autocomplete="off" />
         <span class="kbd">/</span>
       </div>
       <select id="ambitionSelect" class="filter-select" aria-label="Filter by ambition">
@@ -262,11 +268,11 @@
       <button class="btn-reset" id="resetBtn" type="button">Reset</button>
     </div>
     <div class="chips" id="catChips"></div>
-  </div>
+  </fieldset>
 
   <div class="result-meta">
-    <span id="countLabel"></span>
-    <span>Click <strong>Copy</strong> to take the prompt. A first line in [brackets] says what we changed</span>
+    <span id="countLabel" aria-live="polite"></span>
+    <span>Choose <strong>Copy prompt</strong> to copy the full text. Brackets mark edits.</span>
   </div>
 
   <main class="grid" id="grid"></main>
@@ -280,7 +286,7 @@
 <script>
 const state = {
   data: null,
-  q: "",
+  terms: [],
   category: "",
   ambition: "",
   evidence: "",
@@ -313,38 +319,73 @@ function esc(s) {
     .replaceAll('"', "&quot;");
 }
 
-// Notes hold plain text, `ids` and [label](https://...) links. Escape first, then turn those two into HTML.
-function mdLinks(s) {
-  return esc(s)
-    .replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
-    .replace(/`([a-z0-9-]+)`/g, '<a href="#$1">$1</a>');
+function safeUrl(u) {
+  if (typeof u !== "string" || !/^https?:\/\/[^\s]+$/i.test(u)) return "";
+  try {
+    return new URL(u).href;
+  } catch {
+    return "";
+  }
 }
 
-async function copyText(text, btn) {
+function externalLink(url, label) {
+  const href = safeUrl(url);
+  return href ? `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(label)}</a>` : "";
+}
+
+// Match links and loop IDs together so a label or URL never becomes more markup.
+function mdLinks(s) {
+  return esc(s).replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|`#?([a-z0-9-]+)`/gi,
+    (token, label, url, id) => {
+      if (url) return `<a href="${url}" target="_blank" rel="noopener">${label}</a>`;
+      return state.byId.has(id) ? `<a href="#${id}">${id}</a>` : token;
+    });
+}
+
+async function copyText(text) {
   try {
     await navigator.clipboard.writeText(text);
-    const orig = btn.textContent;
-    btn.textContent = "Copied!";
-    btn.classList.add("copied");
-    setTimeout(() => { btn.textContent = orig; btn.classList.remove("copied"); }, 1500);
+    return true;
   } catch {
-    btn.textContent = "Copy failed";
+    const focus = document.activeElement;
+    const field = document.createElement("textarea");
+    field.value = text;
+    field.readOnly = true;
+    field.style.cssText = "position:fixed;top:0;opacity:0";
+    document.body.append(field);
+    try {
+      field.select();
+      return document.execCommand("copy");
+    } catch {
+      return false;
+    } finally {
+      field.remove();
+      focus?.focus({ preventScroll: true });
+    }
   }
+}
+
+function updateChips() {
+  document.querySelectorAll(".chip").forEach(btn => {
+    btn.setAttribute("aria-pressed", btn.dataset.cat === state.category);
+  });
 }
 
 function renderChips() {
   const host = document.getElementById("catChips");
-  const counts = {};
-  for (const l of state.data.loops) counts[l.category] = (counts[l.category] || 0) + 1;
+  const counts = new Map();
+  for (const l of state.data.loops) counts.set(l.category, (counts.get(l.category) || 0) + 1);
   host.innerHTML = `<span class="chip-label">Category</span>` +
-    `<button class="chip ${state.category === "" ? "active" : ""}" data-cat="">All (${state.data.loops.length})</button>` +
+    `<button class="chip" data-cat="">All (${state.data.loops.length})</button>` +
     state.data.categories.map(c =>
-      `<button class="chip ${state.category === c.id ? "active" : ""}" data-cat="${esc(c.id)}">${esc(CAT_SHORT[c.id] || c.title)} (${counts[c.id] || 0})</button>`
+      `<button class="chip" data-cat="${esc(c.id)}">${esc(CAT_SHORT[c.id] || c.title)} (${counts.get(c.id) || 0})</button>`
     ).join("");
+  updateChips();
   host.querySelectorAll(".chip").forEach(btn => {
     btn.addEventListener("click", () => {
       state.category = btn.dataset.cat;
-      renderChips();
+      updateChips();
+      btn.focus({ preventScroll: true });
       renderGrid();
     });
   });
@@ -367,17 +408,15 @@ function matches(l) {
   if (state.evidence && l.evidence !== state.evidence) return false;
   if (state.channel && !(l.channels || []).includes(state.channel)) return false;
   if (state.runtime && !(l.runtimes || []).includes(state.runtime)) return false;
-  if (state.q) {
-    const hay = [l.title, l.tagline, l.prompt, l.author, l.outcome, l.note, l.verifier, ...(l.tags || []), ...(l.runtimes || [])].join(" ").toLowerCase();
-    for (const tok of state.q.toLowerCase().split(/\s+/).filter(Boolean)) {
-      if (!hay.includes(tok)) return false;
-    }
-  }
-  return true;
+  return state.terms.every(term => l.search.includes(term));
 }
 
 function renderGrid() {
   const items = state.data.loops.filter(matches);
+  if (state.terms.length) {
+    for (const l of items) l.score = state.terms.filter(term => l.primary.includes(term)).length;
+    items.sort((a, b) => b.score - a.score);
+  }
   document.getElementById("countLabel").textContent = `Showing ${items.length} of ${state.data.loops.length} loops`;
   const grid = document.getElementById("grid");
   if (!items.length) {
@@ -386,9 +425,7 @@ function renderGrid() {
   }
   grid.innerHTML = items.map(l => {
     const isLong = l.prompt.length > 360 || l.prompt.split("\n").length > 6;
-    const receipts = (l.receipts || []).map((u, idx) =>
-      `<a href="${esc(u)}" target="_blank" rel="noopener">Receipt ${idx + 1}</a>`
-    ).join("");
+    const receipts = (l.receipts || []).map((u, idx) => externalLink(u, `Receipt ${idx + 1}`)).join("");
     return `
       <article class="card" id="${esc(l.id)}">
         <div class="card-top">
@@ -404,8 +441,8 @@ function renderGrid() {
           <div class="prompt-actions">
             <span class="prompt-lbl">Prompt / Contract</span>
             <div class="btn-row">
-              ${isLong ? `<button class="btn-sm toggle-btn" type="button">Expand</button>` : ""}
-              <button class="btn-sm copy-btn" type="button" data-id="${esc(l.id)}">Copy</button>
+              ${isLong ? `<button class="btn-sm toggle-btn" type="button" aria-expanded="false">Expand</button>` : ""}
+              <button class="btn-sm copy-btn" type="button" data-id="${esc(l.id)}" aria-live="polite">Copy prompt</button>
             </div>
           </div>
           <pre>${esc(l.prompt)}</pre>
@@ -419,7 +456,7 @@ function renderGrid() {
           <div class="runtimes">${l.runtimes.slice(0, 3).map(r => `<span class="rt">${esc(r)}</span>`).join("")}</div>
           <div class="links">
             <span>${esc(l.author)}</span>
-            <a href="${esc(l.source_url)}" target="_blank" rel="noopener">Source ↗</a>
+            ${externalLink(l.source_url, "Source ↗")}
             ${receipts}
           </div>
         </div>
@@ -427,71 +464,124 @@ function renderGrid() {
     `;
   }).join("");
 
-  const byId = Object.fromEntries(items.map(l => [l.id, l]));
   grid.querySelectorAll(".copy-btn").forEach(btn => {
-    btn.addEventListener("click", () => copyText(byId[btn.dataset.id].prompt, btn));
+    const defaultLabel = btn.textContent;
+    let timer, attempt = 0;
+    btn.addEventListener("click", async () => {
+      const current = ++attempt;
+      clearTimeout(timer);
+      const copied = await copyText(state.byId.get(btn.dataset.id).prompt);
+      if (current !== attempt) return;
+      btn.textContent = copied ? "Copied!" : "Copy failed";
+      btn.classList.toggle("copied", copied);
+      timer = setTimeout(() => {
+        btn.textContent = defaultLabel;
+        btn.classList.remove("copied");
+      }, 1500);
+    });
   });
   grid.querySelectorAll(".toggle-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       const box = btn.closest(".prompt-box");
       const expanded = box.classList.toggle("expanded");
+      btn.setAttribute("aria-expanded", expanded);
       btn.textContent = expanded ? "Collapse" : "Expand";
     });
   });
 }
 
+const controls = document.querySelector(".controls");
+const search = document.getElementById("q");
+let searchTimer;
+
 async function boot() {
-  const resp = await fetch("./catalog.json");
-  state.data = await resp.json();
-  const delCount = state.data.loops.filter(l => l.ambition === "delusional" || l.ambition === "moonshot").length;
-  document.getElementById("statsBar").innerHTML =
-    `<span><strong>${state.data.total_loops}</strong> curated loops</span>` +
-    `<span><strong>${delCount}</strong> delusional &amp; moonshot loops</span>` +
-    `<span><strong>${state.data.categories.length}</strong> categories</span>` +
-    `<span>Updated <strong>${esc(state.data.updated_at)}</strong></span>`;
-  populateRuntimes();
-  renderChips();
-  renderGrid();
+  const stats = document.getElementById("statsBar");
+  stats.textContent = "Loading catalog…";
+  try {
+    const resp = await fetch("./catalog.json");
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    const data = await resp.json();
+    for (const l of data.loops) {
+      l.primary = [l.id, l.title, ...l.tags].join(" ").toLowerCase();
+      l.search = [l.primary, l.tagline, l.prompt, l.author, l.outcome, l.note, l.verifier, ...l.runtimes].join(" ").toLowerCase();
+    }
+    state.data = data;
+    state.byId = new Map(data.loops.map(l => [l.id, l]));
+    const delCount = data.loops.filter(l => l.ambition === "delusional" || l.ambition === "moonshot").length;
+    stats.innerHTML =
+      `<span><strong>${data.loops.length}</strong> curated loops</span>` +
+      `<span><strong>${delCount}</strong> delusional &amp; moonshot loops</span>` +
+      `<span><strong>${data.categories.length}</strong> categories</span>` +
+      `<span>Updated <strong>${esc(data.updated_at)}</strong></span>`;
+    renderChips();
+    renderGrid();
+    populateRuntimes();
+  } catch (err) {
+    console.error(err);
+    state.data = null;
+    stats.innerHTML = `<div class="load-error" role="alert">Could not load the catalog. <button class="btn-reset" type="button">Retry</button></div>`;
+    stats.querySelector("button").addEventListener("click", boot);
+    return;
+  }
+  controls.disabled = false;
+  jump();
 }
 
-document.getElementById("q").addEventListener("input", e => { state.q = e.target.value; renderGrid(); });
+search.addEventListener("input", () => {
+  clearTimeout(searchTimer);
+  state.terms = search.value.toLowerCase().split(/\s+/).filter(Boolean);
+  searchTimer = setTimeout(renderGrid, 120);
+});
 document.getElementById("ambitionSelect").addEventListener("change", e => { state.ambition = e.target.value; renderGrid(); });
 document.getElementById("evidenceSelect").addEventListener("change", e => { state.evidence = e.target.value; renderGrid(); });
 document.getElementById("channelSelect").addEventListener("change", e => { state.channel = e.target.value; renderGrid(); });
 document.getElementById("runtimeSelect").addEventListener("change", e => { state.runtime = e.target.value; renderGrid(); });
 document.getElementById("resetBtn").addEventListener("click", () => {
-  state.q = ""; state.category = ""; state.ambition = ""; state.evidence = ""; state.channel = ""; state.runtime = "";
+  clearTimeout(searchTimer);
+  state.terms = []; state.category = ""; state.ambition = ""; state.evidence = ""; state.channel = ""; state.runtime = "";
   document.getElementById("q").value = "";
   document.getElementById("ambitionSelect").value = "";
   document.getElementById("evidenceSelect").value = "";
   document.getElementById("channelSelect").value = "";
   document.getElementById("runtimeSelect").value = "";
-  renderChips();
+  updateChips();
   renderGrid();
 });
 document.addEventListener("keydown", e => {
-  if (e.key === "/" && document.activeElement.tagName !== "INPUT") {
-    e.preventDefault();
-    document.getElementById("q").focus();
-  }
+  const active = document.activeElement;
+  if (controls.disabled || e.key !== "/" || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey ||
+      active.matches("input, textarea, select") || active.isContentEditable) return;
+  e.preventDefault();
+  search.focus();
 });
 
-// Cards are drawn after the page loads, and a filter can hide the target of a link.
+// A filter can hide the target, even when the hash has not changed.
 function jump() {
-  const id = location.hash.slice(1);
-  if (!id || !state.data.loops.some(l => l.id === id)) return;
+  let id;
+  try {
+    id = decodeURIComponent(location.hash.slice(1));
+  } catch {
+    return;
+  }
+  if (!id || !state.data || !state.byId.has(id)) return;
   if (!document.getElementById(id)) document.getElementById("resetBtn").click();
   const card = document.getElementById(id);
+  if (!card) return;
   // The filter bar stays on screen, so stop below it.
   const bar = document.querySelector(".controls");
   card.style.scrollMarginTop = (getComputedStyle(bar).position === "sticky" ? bar.offsetHeight : 0) + 12 + "px";
   card.scrollIntoView({ behavior: "instant" });
 }
-window.addEventListener("hashchange", () => { if (state.data) jump(); });
-
-boot().then(jump).catch(err => {
-  document.getElementById("grid").innerHTML = `<div class="empty">Failed to load catalog.json: ${esc(err)}</div>`;
+window.addEventListener("hashchange", jump);
+document.getElementById("grid").addEventListener("click", e => {
+  const link = e.target.closest('a[href^="#"]');
+  if (link && link.hash === location.hash && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) {
+    e.preventDefault();
+    jump();
+  }
 });
+
+boot();
 </script>
 </body>
 </html>

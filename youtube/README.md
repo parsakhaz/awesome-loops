@@ -1,6 +1,6 @@
 # YouTube Transcript Scour: Curated Index of Loop Talks & Builder Walkthroughs
 
-> Scoured **160 unique YouTube videos** across 16 targeted queries (AI Engineer Summit, Latent Space, Y Combinator, Pragmatic Engineer, Lex Fridman, Claude Official, OpenAI DevDay 2026, Theo `t3.gg`, Matt Pocock, IndyDevDan, Geoffrey Huntley, Nick Saraev, Chris Koerner, Wes Roth, Greg Isenberg, and more): downloading and mining full transcripts to extract concrete, receipt-backed loops.
+> Scoured **160 unique YouTube videos** across 16 searches. The table links the talks to the prompts, checks and results the speakers described.
 
 [← Back to README](../README.md) · [Meta-Loop (`loop-hunter`)](../meta/loop-hunter.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
@@ -30,3 +30,10 @@
 | [*This Meta-Harness Changes Everything*](https://www.youtube.com/watch?v=141biWM1mlE) | Stanford IRIS Lab (Prompt Engineering) | 18k | **Meta-Harness**: 10M-token raw-trace filesystem outer loop bridging a 6× performance gap on identical model weights |
 | [*Exo: Harnesses See Own Code & Logs*](https://www.youtube.com/watch?v=5lFD-34dhqE) | Alex Krentsel (UC Berkeley · Latent Space) | 17k | OS-split recursive self-improving harness (protected mechanism kernel + evolvable policy layer) |
 | [*FastRender with Wilson Lin*](https://www.youtube.com/watch?v=bKrAcTf2pL4) | Simon Willison & Wilson Lin (Cursor) | 11k | Up to 2,000 parallel agents building a Rust browser engine via planner-worker trees |
+
+## What carries across talks
+
+- **Set a budget first.** Karpathy limits each experiment. Huntley prices the time a loop spends running.
+- **Give parallel workers clear boundaries.** Steinberger split work by module. Lin used planners to divide a browser engine into tasks.
+- **Keep the evidence between runs.** IndyDevDan logs transcripts with hooks. Pocock uses past sessions to improve the next one.
+- **Check what shipped.** Theo’s fastest mobile prototype and the [smaller fix that merged](../theo/README.md) were different changes. A demo can give you a target for a second pass.
