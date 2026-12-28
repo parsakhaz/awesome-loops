@@ -374,6 +374,7 @@ Read this entire project and find everything that's broken, inconsistent, ineffi
 
 - **Verifier / Stop Signal:** Test suite passes on auto-fixed items; remaining items presented as a prioritized review list.
 - **Observed Outcome / Receipts:** The author runs it on all their projects with each new model and gives no result. Users do. One run took 13 minutes and 213,700 tokens. It added 3,791 lines, removed none and wrote two Markdown files. Two others say one run used 20% and about 40% of their weekly limit. None says how many findings were right.
+- **Worth knowing:** Use a fresh branch. Limit edits to one approved folder and one pass or $10, whichever comes first. List other findings for review.
 - **Primary Links:** [receipt 1](https://x.com/alexalbert__/status/2119884951550386671) · [receipt 2](https://x.com/jtdownes1/status/2120362578429759909) · [receipt 3](https://x.com/ryan_ntk/status/2119894924216967614) · [receipt 4](https://x.com/gm_mertd/status/2119965123674538094)
 
 ---
@@ -397,6 +398,7 @@ This product is being used by thousands of customers, do not cut any corners.
 
 - **Verifier / Stop Signal:** All production invariants & tests hold while net LOC and architectural complexity drop.
 - **Observed Outcome / Receipts:** The author says it always suggests deleting a lot, and gives no numbers. One blogger ran an earlier wording on five files: three were left alone and about 128 lines could go. In another repo, a prompt mixing this rule with another one led to a merged cleanup of 136 old files, 23.5 MB.
+- **Worth knowing:** Work on a branch. Try one deletion at a time for up to three rounds or $10 total. Restore the last change if behavior changes.
 - **Primary Links:** [receipt 1](https://x.com/anthonyriera/status/2119870644514893997) · [receipt 2](https://x.com/anthonyriera/status/2119913842436423984) · [receipt 3](https://samuellawrentz.com/blog/interrogate-what-you-built-before-calling-it-done/) · [receipt 4](https://github.com/Singularityszn/pubmax/pull/3387)
 
 ---
@@ -425,6 +427,7 @@ This product is being used by thousands of customers, do not cut any corners.
 
 - **Verifier / Stop Signal:** Behavioral diff between main and feature branch + passing human/agent grill.
 - **Observed Outcome / Receipts:** Tips that Boris Cherny shared from the Claude Code team, with no result of their own. In October 2026 a user tested the first prompt after an agent said it was done: 0 of 6 runs improved, and one broke a passing test. The third, "prove to me this works", caught the agent's own bugs in 3 of 3 runs and fixed a hidden test in one of them. A small test.
+- **Worth knowing:** Save the working draft on a branch. Try one rewrite on a second branch with a $10 cap. Keep the draft unless both pass the same checks.
 - **Primary Links:** [receipt 1](https://x.com/bcherny/status/2017742752566632544) · [receipt 2](https://x.com/bcherny/status/2017742741636321619) · [receipt 3](https://x.com/Prayag12B/status/2111467943313969589) · [receipt 4](https://x.com/SergeForge/status/2113281740521263232)
 
 ---

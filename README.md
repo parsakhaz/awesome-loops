@@ -8,11 +8,11 @@ A loop keeps an agent working until a check passes or a limit stops it. New here
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 [![Interactive Site](https://img.shields.io/badge/Interactive_Directory-GitHub_Pages-4ee1b3?style=flat-square)](https://parsakhaz.github.io/awesome-loops/)
-[![Loops](https://img.shields.io/badge/Curated_Loops-311-7c9cff?style=flat-square)](catalog.json)
-[![Auto-Updated](https://img.shields.io/badge/Pane_Loop-Every_3_Days-f5b963?style=flat-square)](meta/pane-loop-prompt.md)
+[![Loops](https://img.shields.io/badge/Curated_Loops-313-7c9cff?style=flat-square)](catalog.json)
+[![Auto-Updated](https://img.shields.io/badge/Pane_Loop-Month_days_1%2C_4%2C_7...-f5b963?style=flat-square)](meta/pane-loop-prompt.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-9aa6be?style=flat-square)](LICENSE)
 
-[**Browse Interactive Site →**](https://parsakhaz.github.io/awesome-loops/) · [**Meta-Loop (`loop-hunter`)**](meta/loop-hunter.md) · [**3-Day Pane Loop**](meta/pane-loop-prompt.md) · [**Usage Burn Playbook**](meta/usage-burn-playbook.md) · [**YouTube Scour (160 Videos)**](youtube/README.md) · [**Theo & T3 Loops**](theo/README.md) · [**Anthropic Loops**](companies/anthropic.md) · [**Industry & OSS Forensics**](companies/industry-and-oss.md) · [**Find a Loop by Job**](patterns/find-by-job.md) · [**Loop Anatomy**](patterns/anatomy-of-a-loop.md) · [**Green, Then What?**](patterns/green-then-what.md) · [**One or Many?**](patterns/one-agent-or-many.md) · [**Review Rounds**](patterns/review-rounds.md) · [**Switched Off**](patterns/switched-off.md) · [**Research and Wiki Loops**](patterns/research-and-wiki-loops.md) · [**Methodology**](METHODOLOGY.md)
+[**Browse Interactive Site →**](https://parsakhaz.github.io/awesome-loops/) · [**Meta-Loop (`loop-hunter`)**](meta/loop-hunter.md) · [**Pane Schedule**](meta/pane-loop-prompt.md) · [**Usage Burn Playbook**](meta/usage-burn-playbook.md) · [**YouTube Scour (160 Videos)**](youtube/README.md) · [**Theo & T3 Loops**](theo/README.md) · [**Anthropic Loops**](companies/anthropic.md) · [**Industry & OSS Forensics**](companies/industry-and-oss.md) · [**Find a Loop by Job**](patterns/find-by-job.md) · [**Loop Anatomy**](patterns/anatomy-of-a-loop.md) · [**Green, Then What?**](patterns/green-then-what.md) · [**One or Many?**](patterns/one-agent-or-many.md) · [**Review Rounds**](patterns/review-rounds.md) · [**Switched Off**](patterns/switched-off.md) · [**Research and Wiki Loops**](patterns/research-and-wiki-loops.md) · [**Methodology**](METHODOLOGY.md)
 
 </div>
 
@@ -26,7 +26,7 @@ A loop keeps an agent working until a check passes or a limit stops it. New here
 
 ## Why This Directory Exists
 
-Most loop lists collect basic lint or test cron snippets. **`awesome-loops`** collects **ambitious loops with a public source**. Every entry has a **prompt to copy**, a **stop signal** (or a note that it has none), and a link to where it came from. We shortened or rebuilt many prompts, and a first line in [brackets] says so. Not every loop has a proven result, so each one has a grade: `measured` (public method and numbers), `reported` (the people who ran it say so), `vendor` (only the seller says so) or `recipe` (no published result).
+Every entry has a **prompt to copy**, a **stop signal** (or a note that it has none), and a link to its source. A first line in [brackets] flags a shortened or rebuilt prompt. The [evidence grade](CONTRIBUTING.md#what-belongs-here) tells you what you can check. `measured` means the method and numbers are public. Raw data is optional. `reported` means the people who ran it describe the result, `vendor` means the seller makes the claim and `recipe` means there is no published result.
 
 Every loop lives in [`catalog.json`](catalog.json), renders into categorized Markdown under [`loops/`](loops/), and is searchable with 1-click copy on the [**interactive GitHub Pages directory**](https://parsakhaz.github.io/awesome-loops/).
 
@@ -42,7 +42,7 @@ New to the directory? These five are easy to understand and useful on most codeb
 4. [**Weekly Codebase Gardener & Loud Rules**](loops/03-architecture-and-purges.md#paarangat-weekly-codebase-gardener): Read the repo and any new PRs, list dead code and repeated AI mistakes, and fix only what you approve. Every fix becomes a rule, preferably one that fails loudly. From the second week it checks only new PRs.
 5. [**The Crossfall Loop / 1000× Game Gauntlet**](loops/01-delusional-mega-prompts.md#crossfall-faithful-game-recreation-loop): Combine gameplay footage study, physical/DSP audio oracles, and a blind visual judge to turn rough prototypes into polished games.
 
-**Want proof first?** These five are graded `measured`, and their numbers include what went wrong.
+**Want measured examples instead?** The following five are graded `measured`. The last column shows what went wrong.
 
 | Loop | What it did | What to watch |
 |---|---|---|
@@ -55,6 +55,8 @@ New to the directory? These five are easy to understand and useful on most codeb
 ---
 
 ## Latest Additions (Dec 2026)
+
+- **Two recipes from Dec 28.** [Split a research review across open models](loops/02-performance-swarms.md#zero-frontier-research-swarm) and trace every conclusion to a line of evidence. [Test a 3D doorway](loops/04-verification-and-security.md#afterlight-visual-qa-gate) with a gap just large enough to trip the check. Neither recipe has a published result.
 
 - **Everyday Prompts and Honest Failures (Dec 26 Hunt):** Added 29 loops from GitHub, papers, YouTube, Reddit, Substack and company blogs. GPT-6.3 Astra reopened the sources and tried to get each loop rejected, and two were dropped. X was not searched this time.
   - To use today: [ask your agent to break a rule and see if it does](loops/04-verification-and-security.md#calobrisi-ask-your-agent-to-break-a-rule), [stop paying it to watch the clock](loops/06-shipping-and-ci-loops.md#ashenglow-dont-pay-the-agent-to-watch-the-clock), [keep a list of everything you said no to](loops/07-growth-ops-and-personal.md#ramza-keep-a-list-of-what-you-said-no-to) and [check a docs folder for a third less](loops/06-shipping-and-ci-loops.md#manuele-docs-check-cheap-readers-one-judge).
@@ -70,14 +72,14 @@ New to the directory? These five are easy to understand and useful on most codeb
 
 ---
 
-## Directory Map (311 Curated Loops)
+## Directory Map (313 Curated Loops)
 
 | Category | Count | Signature Loops |
 |---|---:|---|
 | [**01 · Delusional & God-Tier Mega-Prompts**](loops/01-delusional-mega-prompts.md) | 21 | [`loop-hunter`](meta/loop-hunter.md), The Crossfall Loop, 1000× Game Gauntlet, 100+ Opus Manhattan Swarm, Alex Albert 3D Critic, `@gabriel1` Master Prompt |
-| [**02 · Performance & Optimization Swarms**](loops/02-performance-swarms.md) | 41 | [Find out why it is slow, then fix the biggest cause](loops/02-performance-swarms.md#anthropic-python-markdown-measure-first-speedup), [Find slow database queries](loops/02-performance-swarms.md#api-db-query-index-audit), `[NBR]` Wire-Byte Reduction, `sebmck/react` Fuzz Rewrite, TensorFold `Myelin Hive`, Ramp `harness-opt`, Weco Merge Oracle, `pgrust`, PostHog Query Lanes, Shopify Liquid `#2056` |
+| [**02 · Performance & Optimization Swarms**](loops/02-performance-swarms.md) | 42 | [Find out why it is slow, then fix the biggest cause](loops/02-performance-swarms.md#anthropic-python-markdown-measure-first-speedup), [Find slow database queries](loops/02-performance-swarms.md#api-db-query-index-audit), `[NBR]` Wire-Byte Reduction, `sebmck/react` Fuzz Rewrite, TensorFold `Myelin Hive`, Ramp `harness-opt`, Weco Merge Oracle, `pgrust`, PostHog Query Lanes, Shopify Liquid `#2056` |
 | [**03 · Architecture, Simplification & Codebase Purges**](loops/03-architecture-and-purges.md) | 25 | Implicit State Machines + TLA+, Theo Thanos Snap (-424k LOC), Weekly Codebase Gardener, Microsoft `Freehand`, Anthropic `harness-audit`, Comment Ratchet-Delete |
-| [**04 · Verification, Formal Methods & Security Loops**](loops/04-verification-and-security.md) | 57 | [Test every feature, fix it, test again](loops/04-verification-and-security.md#tomosman-canonical-user-story-qa-loop), Anthropic `Rattle` + `AnTT`, Capy Swarms, AHA Falsifier Red-Team, Antinuous Monitor, Anomaly `tear`, `defuse/fourfold`, The Standard Is the To-Do List, Figma Missed-Bug Evals |
+| [**04 · Verification, Formal Methods & Security Loops**](loops/04-verification-and-security.md) | 58 | [Test every feature, fix it, test again](loops/04-verification-and-security.md#tomosman-canonical-user-story-qa-loop), Anthropic `Rattle` + `AnTT`, Capy Swarms, AHA Falsifier Red-Team, Antinuous Monitor, Anomaly `tear`, `defuse/fourfold`, The Standard Is the To-Do List, Figma Missed-Bug Evals |
 | [**05 · Autoresearch & Scientific Discovery Loops**](loops/05-autoresearch-and-science.md) | 69 | [Research one topic from many sources, with a checker](patterns/research-and-wiki-loops.md#loop-2-the-research-swarm-with-a-hostile-checker) (on its own page), Karpathy `autoresearch`, Anthropic `Claude Conjectures`, OpenAI `GPT-Ada` 48h Poker, HF `SmolSwarm`, Periodic Forgetting Resets, Stanford Meta-Harness, The Wiki That Proofreads Its Own Sources |
 | [**06 · Shipping, CI & Daily Engineering Loops**](loops/06-shipping-and-ci-loops.md) | 59 | Shopify 90-Day Rust Factory, Anthropic Cloud Routines, PostHog Self-Driving, Stripe Minions, Token-Budget Countdown, Ralph Wiggum, Eon Flaky-Test Repair |
 | [**07 · Growth, Ops, Hardware & Wild Moonshots**](loops/07-growth-ops-and-personal.md) | 39 | [Improve how an app looks](loops/07-growth-ops-and-personal.md#theo-ui-council-hillclimb), [Ads for a small online shop](loops/07-growth-ops-and-personal.md#enrich-labs-shop-twelve-products-one-kept), [Match a month of invoices to payments](loops/07-growth-ops-and-personal.md#mateev-imoto-books-leave-every-doubt-open), Anthropic + Arm `MHS` Physical AI, USC `WBC-Agent` Humanoid, `PhyHarness` RF/Power SMT, OpenROAD Ibex RISC-V ASIC, PostHog `products/autoresearch`, Diode PCB |
@@ -86,10 +88,10 @@ New to the directory? These five are easy to understand and useful on most codeb
 
 ## Self-Updating via `loop-hunter` & Pane Session Triggers
 
-This repository doesn't just catalog loops. **It runs its own recurring discovery loop** to stay fresh:
+The discovery loop has two parts.
 
 1. **The OSINT Meta-Loop ([`meta/loop-hunter.md`](meta/loop-hunter.md)):** A model-agnostic, search-expert hunting strategy covering X advanced dorks (`min_faves:`, `url:github.com`, `quoted_tweet_id:`, `filter:images` screenshot OCR), YouTube "Up Next" graphs + description/comment/transcript mining, GitHub global code & PR forensics (`filename:program.md`, `path:.claude/commands`, `path:.agents/skills`), Google HN/Reddit/Substack dorks, and non-coding frontiers (silicon/ASIC, quant, robotics, security/CVE, science).
-2. **The Scheduled 3-Day Pane Trigger ([`meta/pane-loop-prompt.md`](meta/pane-loop-prompt.md)):** Runs at 9:00 AM local time on the 1st, 4th, 7th, and every 3rd day of the month (`0 9 */3 * *`) inside a fresh isolated git worktree via [Pane](https://runpane.com), hunting only what's new since the last tick in [`meta/discovery-ledger.tsv`](meta/discovery-ledger.tsv), opening a validated PR when genuine breakthroughs qualify, and pinging Approvals with a self-contained HTML run summary (staying quiet when nothing clears the taste bar).
+2. [**Pane schedule**](meta/pane-loop-prompt.md). At 9 AM local time on days 1, 4, 7 and so on through the end of each month (`0 9 */3 * *`), [Pane](https://runpane.com) starts a fresh worktree. The schedule restarts on day 1, so two runs can fall on consecutive days. The hunter checks the [ledger](meta/discovery-ledger.tsv) for duplicates and opens a PR only when new loops qualify.
 
 Want to run the same self-updating loop on your own fork with Pane? Pane now runs recurring loops as **Session triggers** (replacing the removed `runpane loops create` command). First change the file paths, secret name, and repo name in [the prompt](meta/pane-loop-prompt.md), and run unattended loops inside a sandbox:
 
@@ -113,7 +115,9 @@ Worked backwards directly from **`pingdotgg/t3code`** (43,000+ PRs), **`pingdotg
 ### 2. [Anthropic's Landmark Loops & Research](companies/anthropic.md)
 Full index across Anthropic's 2025–2026 research & engineering canon:
 - **Frontier Science:** *New Dwarf Planet Hidden in Public Data* (a candidate, Dec 2026), *Yes, Claude Can Do Nine Loops*, *Black Hole Open Problems*, *Claude-Shaped Science (BootLoops)*, *Diode Computers Electronics PCB*.
-- **Long-Running Engineering & Production Scale:** *Cloud Routines + Stepping Out of the Loop*, *16 Parallel Claudes Building a 100k-LOC C Compiler*, *Effective Harnesses for Long-Running Agents*, *Planner/Generator/Evaluator*, *Agent Memory ("Dreaming")*, *Migrating Messages API to Rust*, *How the Claude Code Team Does Code Review* (bug hunters, a vote and a security check that blocks), *Mozilla Firefox Security* & *Project Glasswing* (10,000+ high or critical vulnerabilities, found by about 50 partners), *Auto Mode*, *Managed Agents*, and the *Fable 5.2 Ownership Prompt Finding* (under 10% to about 75% of runs merged duplicated code, at 70 to 80% more output tokens).
+- **Long-running engineering.** Cloud routines, a C compiler built by 16 parallel agents, agent memory, the Messages API migration to Rust, Claude Code review, Auto Mode and Managed Agents.
+- **Firefox and Project Glasswing.** Of 5,279 flaws reported in open source, [1,424 had been patched by December 5, 2026](https://red.anthropic.com/2026/cvd/). Partners found at least 10,000 more in their own software.
+- **[Fable 5.2 ownership prompts](loops/01-delusional-mega-prompts.md#anthropic-ownership-unlock).** With the first wording, duplicate code was merged in about 50% of runs, up from under 10%, at about 1.5 times the output tokens. The replacement reached about 75% with 70 to 80% more output tokens. Anthropic gave no percentage for fixes to related bugs.
 
 ### 3. Game-Dev & Creative Oracle Loops
 A growing frontier where sensory verification beats vibes:

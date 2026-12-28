@@ -2,7 +2,7 @@
 
 > Adversarial review loops, formal TLA+ golden-path locks, 24/7 security scanners, autonomous red-teaming, and stabilitymaxxing.
 
-**57 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**58 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -63,6 +63,7 @@
 - [Simulated Travelers Against the Live Agent, and a Judge That Is Often Wrong](#expedia-simulated-travelers-every-day): One model invents travelers, a second plays them against the deployed product, and a judge from another vendor reads the record. Every finding is then checked again.
 - [Ask Your Agent to Break a Rule and See if It Does](#calobrisi-ask-your-agent-to-break-a-rule): The same two models kept a written rule in 160 of 160 runs in one coding tool and in 58 of 160 in another. Try yours on a rule that is harmless to break.
 - [Eighteen Lines a Person Can Read, 13,000 They Don't Have To: Test the Spec by Breaking It](#google-hadwiger-break-the-spec-not-just-the-proof): AI wrote a long formal proof of an open geometry problem. The part worth copying is the short statement it was checked against, and the tests that tried to show the statement itself was wrong.
+- [Afterlight Visual and GPU QA Gate](#afterlight-visual-qa-gate): Check a doorway for light leaks, measure the gap in world units and prove the check catches a gap just over the limit.
 
 ---
 
@@ -1640,5 +1641,34 @@ REPORT: the spec, every way you tried to break it and what happened, the scan, a
 - **Verifier / Stop Signal:** The Lean kernel, a separate tool that compares the proof with the locked statement, a scan for known cheats, and three mathematicians who checked the argument.
 - **Observed Outcome / Receipts:** The paper proves that eight smaller copies are enough to cover any convex body in three dimensions. The authors say a Google harness on Gemini 4 found the proof with little human steering, and a second one wrote the formal version: 13,725 lines in version 2, with no unproved steps. The statement is 18 lines. Machine checks, including 20 tests that change the statement, show that it matches two other standard wordings, that seven copies are not enough for a cube, and that it fails when either of two of its conditions is dropped. The files are public, so anyone can rebuild the check. The paper is a preprint, and it does not describe the harness that found the proof.
 - **Primary Links:** [receipt 1](https://arxiv.org/abs/2611.32334) · [receipt 2](https://arxiv.org/html/2611.32334v1) · [receipt 3](https://arxiv.org/src/2611.32334v3/anc/README.txt)
+
+---
+
+<a id="afterlight-visual-qa-gate"></a>
+## Afterlight Visual and GPU QA Gate
+
+*Check a doorway for light leaks, measure the gap in world units and prove the check catches a gap just over the limit.*
+
+- **Author / Source:** parsakhaz/awesome-loops · [https://github.com/parsakhaz/awesome-loops/blob/main/meta/faithful-game-recreation-loop.md#afterlight-visual-qa-gate](https://github.com/parsakhaz/awesome-loops/blob/main/meta/faithful-game-recreation-loop.md#afterlight-visual-qa-gate)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
+- **Ambition:** `high` · **Runtimes:** `Any Agent` · **Discovery Channels:** `meta`
+
+```text
+[Our proposed check for a 3D scene]
+
+Freeze <MANIFEST> before testing. For each view lock the seed, tick, camera, resolution, exposure, tone mapping and device. Save the reference, candidate and doorway crops after assets load. Reject mismatched capture settings.
+
+Measure the largest gap between registered doorway edges in world space. Fail above 10um. Inject an 11um gap into a disposable copy and require the check to fail at that seam. Restore and rerun.
+
+For each target, compare p95 and p99 frame times, GPU time, draw calls and peak memory to the numeric limits in the frozen manifest. Keep every failing view.
+
+Measure physical Safari before warming shaders, separately from WebKit automation. Log the device, browser, cache reset, first playable frame and worst compile hitch. Claim a cold compile only after a verified cache reset. Otherwise report a fresh launch and mark cold compilation not_run.
+
+Stop after one baseline and one retest or 30 minutes, whichever comes first. Report each failed or missing check.
+```
+
+- **Verifier / Stop Signal:** Every required view matches its manifest and budgets, the injected gap fails, and the restored doorway passes. Missing physical Safari evidence leaves the gate open.
+- **Observed Outcome / Receipts:** No published run of this combined gate. The 10um limit is a proposed tolerance.
+- **Worth knowing:** Use a disposable scene copy and a dedicated test profile. Keep reference images, thresholds and personal browser data read-only.
 
 ---
