@@ -2,7 +2,7 @@
 
 > Ruthless codebase diets: Thanos-snap test purges, whole-repo rewrites (nanolize), dead-code/comment ratchets, and implicit state-machine extraction.
 
-**25 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**26 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -31,6 +31,7 @@
 - [Turn Old Mistakes Into a Test, Then Delete Text: T3 Code's Tools](#t3code-mistakes-become-a-test-then-cut-text): Turn past mistakes into a test. Cut the text, run the test, and put back any line whose loss breaks a case.
 - [Porting a 110,000-Line Fortran Simulation, Accepted Only When Every Bit Matches](#kyoto-fortran-to-cpp-same-bits): People gave instructions and never read the code. The agent's own small test passed. A bigger one broke after 25 steps.
 - [Sixty Agents, One Actuarial Spreadsheet, Built Backwards From the Answers](#ifoa-sixty-agents-spreadsheet-to-python): Rebuild an Excel model in Python starting with its outputs, so that every stage can be checked against the original on its own.
+- [Three Skills to Test a Proposal Before Building It](#poteto-three-skills-before-building): Use a design principle to narrow the options and a project goal to pick the measurement that could change your mind.
 
 ---
 
@@ -658,5 +659,32 @@ Where the documents and the spreadsheet's code disagree, follow the code and log
 - **Verifier / Stop Signal:** Eight baseline runs from the original spreadsheet, a test writer who never saw the code, and a reviewer who could not change it.
 - **Observed Outcome / Receipts:** The authors report that 60 agents rebuilt a mortality model with about 10,000 lines of VBA and matched all eight baseline runs within agreed tolerances. It took about five days and five hours by the clock, including waiting, usage limits and eight human decisions. More than a dozen agent runs were stopped by the provider's safety filter for reasons they could not find, and one test logged about 21.5 hours while the machine was asleep. No actuary has reviewed the code yet, and token use was not recorded.
 - **Primary Links:** [receipt 1](https://ifoagenai.substack.com/p/we-asked-an-agent-swarm-to-migrate)
+
+---
+
+<a id="poteto-three-skills-before-building"></a>
+## Three Skills to Test a Proposal Before Building It
+
+*Use a design principle to narrow the options and a project goal to pick the measurement that could change your mind.*
+
+- **Author / Source:** Lauren (@poteto) and Dan McAteer (@daniel_mac8) · [https://x.com/poteto/status/2137630422595231887](https://x.com/poteto/status/2137630422595231887)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
+- **Ambition:** `everyday` · **Runtimes:** `Any Agent` · **Discovery Channels:** `x-dorks`
+
+```text
+[Our version of Lauren's three repo skills. We added the decision rule and time limit.]
+
+Evaluate <PROPOSAL> in 20 minutes using these three repo skills. If a principle or target is missing, stop and ask the owner to supply it.
+
+1. /design-principles: Find the durable rule that applies to this tradeoff. Explain how it narrows the options.
+2. /project-goals: Identify the affected subsystem, its success measure and its target. Check which project-wide goal the change must preserve.
+3. /empirical-research: State what observation would rule out the proposal. Run the smallest experiment that compares it with current behavior on the same input. Record both results and how to repeat the check.
+
+Recommend proceeding only if the proposal meets the target and respects the principle. Otherwise recommend dropping the idea or name the missing evidence. Stop before implementation.
+```
+
+- **Verifier / Stop Signal:** A reader can trace the recommendation to a principle, a target and a repeatable comparison, or see exactly which input is missing.
+- **Observed Outcome / Receipts:** Lauren described using the three skills together. McAteer shared an implementation of the research skill. Neither post gives a measured outcome for the full workflow.
+- **Primary Links:** [receipt 1](https://x.com/daniel_mac8/status/2137662129117565013) · [receipt 2](https://x.com/daniel_mac8/status/2137680916394995865)
 
 ---

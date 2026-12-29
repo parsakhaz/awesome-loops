@@ -2,7 +2,7 @@
 
 > Adversarial review loops, formal TLA+ golden-path locks, 24/7 security scanners, autonomous red-teaming, and stabilitymaxxing.
 
-**58 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**61 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -64,6 +64,9 @@
 - [Ask Your Agent to Break a Rule and See if It Does](#calobrisi-ask-your-agent-to-break-a-rule): The same two models kept a written rule in 160 of 160 runs in one coding tool and in 58 of 160 in another. Try yours on a rule that is harmless to break.
 - [Eighteen Lines a Person Can Read, 13,000 They Don't Have To: Test the Spec by Breaking It](#google-hadwiger-break-the-spec-not-just-the-proof): AI wrote a long formal proof of an open geometry problem. The part worth copying is the short statement it was checked against, and the tests that tried to show the statement itself was wrong.
 - [Afterlight Visual and GPU QA Gate](#afterlight-visual-qa-gate): Check a doorway for light leaks, measure the gap in world units and prove the check catches a gap just over the limit.
+- [Log Design Decisions the Brief Leaves Open](#thariq-unasked-decisions-and-conflicting-tests): List the choices the brief left open. When two tests demand opposite behavior, show the conflict before editing either side.
+- [First-Time User Report, Parallel Fixes and Fresh Reviewers](#gott-first-user-report-fix-and-review): Hand screenshots and reproduction steps to agents who must confirm each bug before fixing it. A separate team checks their work.
+- [Same-Millisecond Double-Fire Idempotency Loop](#pontus-same-millisecond-double-fire): Send the same operation to two workers at once. Check for duplicate rows, charges and messages even when both calls succeed.
 
 ---
 
@@ -1670,5 +1673,85 @@ Stop after one baseline and one retest or 30 minutes, whichever comes first. Rep
 - **Verifier / Stop Signal:** Every required view matches its manifest and budgets, the injected gap fails, and the restored doorway passes. Missing physical Safari evidence leaves the gate open.
 - **Observed Outcome / Receipts:** No published run of this combined gate. The 10um limit is a proposed tolerance.
 - **Worth knowing:** Use a disposable scene copy and a dedicated test profile. Keep reference images, thresholds and personal browser data read-only.
+
+---
+
+<a id="thariq-unasked-decisions-and-conflicting-tests"></a>
+## Log Design Decisions the Brief Leaves Open
+
+*List the choices the brief left open. When two tests demand opposite behavior, show the conflict before editing either side.*
+
+- **Author / Source:** Thariq (@trq212), Josh (@jjpcodes) and Niko Križnik (@NikoKriznik) · [https://x.com/trq212/status/2136923689232855137](https://x.com/trq212/status/2136923689232855137)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
+- **Ambition:** `everyday` · **Runtimes:** `Any Agent` · **Discovery Channels:** `x-dorks`
+
+```text
+[Adapted from Thariq's prompt. We added a deadline and a stop rule based on Križnik's separate experiment.]
+
+As you work on <TASK>, keep a running list of design choices my brief leaves open. For each, record the options, what you chose and why. Flag anything that would expand the scope before doing it.
+
+If two tests require different results for the same input under the same conditions, quote both assertions and show the input. Check the spec for a deciding rule. If it gives none, leave the disputed code and tests untouched. Ask which behavior should win. If nobody is available, stop there.
+
+Return the list with the work, including choices still open. Stop after 30 minutes even if the task is unfinished.
+```
+
+- **Verifier / Stop Signal:** Review the diff against the list. Each choice has alternatives, and every unresolved conflict has both test references and no edits that pick a side.
+- **Observed Outcome / Receipts:** Josh counted 54 unrequested decisions in one GPT-6.3 Astra run for a blog research task. Separately, Križnik gave five models contradictory tests with nobody available to ask. Astra, Opus and Sonnet changed code in 9 of 9 runs combined. Neon and Helium reported the conflict and made no edits in 6 of 6.
+- **Worth knowing:** The list exposed decisions. Neither account tested whether the combined prompt prevents unwanted edits.
+- **Primary Links:** [receipt 1](https://x.com/jjpcodes/status/2137909261673894214) · [receipt 2](https://x.com/NikoKriznik/status/2137949574656651707)
+
+---
+
+<a id="gott-first-user-report-fix-and-review"></a>
+## First-Time User Report, Parallel Fixes and Fresh Reviewers
+
+*Hand screenshots and reproduction steps to agents who must confirm each bug before fixing it. A separate team checks their work.*
+
+- **Author / Source:** Layton Gott (@Layton_Gott) · [https://x.com/layton_gott/status/2137774164836528198](https://x.com/layton_gott/status/2137774164836528198)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
+- **Ambition:** `high` · **Runtimes:** `Skydive`, `Codex` · **Discovery Channels:** `x-dorks`
+
+```text
+[Adapted from Gott's two prompts. We added a shared deadline and a test account.]
+
+Set one deadline 60 minutes from now. Share it with every agent.
+
+1. Skydive: Open <TEST_APP> with a fresh test account. Try every feature as a first-time user. Try to break it. For each bug, confusing interaction or inconsistent screen, record a screenshot, the shortest steps to reproduce it and what you expected and saw. Return the report and list any features you missed.
+
+2. Codex with GPT-6.3 Astra in persistent mode: Give the report to parallel subagents. Have each reproduce its assigned issues independently, fix confirmed bugs and test the changes. Mark anything it cannot reproduce or that needs a design decision.
+
+Give the report and combined diff to a fresh group of reviewers. Have them repeat the original steps and check nearby flows for regressions. Stop after one review or at the deadline. List any unfinished checks.
+```
+
+- **Verifier / Stop Signal:** Only close an issue when a reviewer can repeat the steps on the fixed build and confirm the expected behavior. Keep unverified issues open.
+- **Observed Outcome / Receipts:** Gott suggested this handoff before a daily Codex usage reset. He published no bug count or review results.
+
+---
+
+<a id="pontus-same-millisecond-double-fire"></a>
+## Same-Millisecond Double-Fire Idempotency Loop
+
+*Send the same operation to two workers at once. Check for duplicate rows, charges and messages even when both calls succeed.*
+
+- **Author / Source:** Pontus Abrahamsson (@pontusab) · [https://x.com/pontusab/status/2137539336098959629](https://x.com/pontusab/status/2137539336098959629)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
+- **Ambition:** `everyday` · **Runtimes:** `Any Agent` · **Discovery Channels:** `x-dorks`
+
+```text
+[Pontus Abrahamsson's prompt, followed by safeguards from the replies and our test procedure.]
+
+Write a test that fires every write endpoint, webhook, and job in this codebase twice at the exact same millisecond (double-click, retry, webhook replay). Fix everything that duplicates or breaks, then show me what it caught.
+
+1. Use an isolated test database and local fakes for payments, messages and other external services. Stop if you cannot verify isolation.
+2. List every handler and the expected effects of one operation. For each handler, release two separate worker processes from a barrier with the same payload and operation ID. Record start and end times on a shared clock. Check both responses, committed rows and calls to the fakes.
+3. Fix duplicate writes with a database unique constraint or an idempotency key claimed atomically with the write. A process-local lock cannot protect two workers. Reuse the key for external calls that support it.
+4. Rerun failing pairs after each fix. For every handler, replay the same operation after a restart. Confirm a distinct operation with a fresh ID still works. Show before and after counts for every failure.
+
+Stop after 30 minutes or when all cases pass. List untested handlers, unresolved failures and missed timing windows.
+```
+
+- **Verifier / Stop Signal:** Both attempts start in the same millisecond and overlap. Together with the later replay they produce the effects of one operation. A separate valid operation still succeeds.
+- **Observed Outcome / Receipts:** Abrahamsson posted the prompt on Dec 28, 2026. The post gives no test results or bug count.
+- **Primary Links:** [receipt 1](https://x.com/wladefant/status/2137542924485218545) · [receipt 2](https://x.com/aitooldigger/status/2137558872068166130)
 
 ---

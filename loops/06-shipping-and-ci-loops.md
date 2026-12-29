@@ -2,7 +2,7 @@
 
 > /goal, /loop, /schedule, Ralph, context ablation, and pull requests that ship while you are away. Some are used in production. Those marked recipe have no published result.
 
-**59 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**60 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -65,6 +65,7 @@
 - [Busy but Going Nowhere: Stop an Agent When Nothing New Arrives](#livelock-stop-when-nothing-new-arrives): An agent can shorten its history, forget what it read, read it again and repeat until something else stops it. Count new information, not activity.
 - [Book the Next Run Before You Do Any Work](#northdock-book-the-next-run-first): An overnight loop forgot to schedule its next step and sat silent for almost three and a half hours. A backup timer brought it back.
 - [Stop Paying Your Agent to Watch the Clock](#ashenglow-dont-pay-the-agent-to-watch-the-clock): Two agents that were waiting for background jobs made 1,644 model calls just to pass the time. Start the job, end the turn, and let a plain script wake the agent.
+- [Turn Slow Commands in Claude Code Logs into Project Rules](#saraiya-slow-commands-from-session-logs): Find the tiny edit that triggered a full rebuild and test run. Have the agent write a rule that would have saved the repeat work.
 
 ---
 
@@ -1672,5 +1673,31 @@ AFTER A LONG RUN: go through the session logs and count, for each agent, the mod
 - **Verifier / Stop Signal:** A count of waiting-only model calls in the session logs, per agent. It should be close to zero.
 - **Observed Outcome / Receipts:** The poster had their own logs analyzed after using almost a week's allowance in 16 hours. One subagent had run the date command 1,061 times and another had run echo 605 times, about every 1.4 seconds, with contexts of about 525,000 and 843,000 tokens. Together that was 1,644 model calls and over a billion cached tokens read. The poster had already told the agents not to poll. They could not say how much of the allowance this used, and the fix comes from the replies, without a before and after.
 - **Primary Links:** [receipt 1](https://www.reddit.com/r/ClaudeAI/comments/1ylj3iw/)
+
+---
+
+<a id="saraiya-slow-commands-from-session-logs"></a>
+## Turn Slow Commands in Claude Code Logs into Project Rules
+
+*Find the tiny edit that triggered a full rebuild and test run. Have the agent write a rule that would have saved the repeat work.*
+
+- **Author / Source:** Het Saraiya (@hetsaraiya) · [https://x.com/hetsaraiya/status/2137598590281519409](https://x.com/hetsaraiya/status/2137598590281519409)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
+- **Ambition:** `everyday` · **Runtimes:** `Claude Code` · **Discovery Channels:** `x-dorks`
+
+```text
+[Adapted from Saraiya's audit and rules. The time limit is ours.]
+
+Spend up to 20 minutes reading local Claude Code logs for <PROJECT>. Keep the logs private. Count each request that changed files once.
+
+1. Group requests by model and effort. Show counts and average elapsed time. Separate writing, tests, browser checks and other commands where the timestamps allow. Count overlapping waits once.
+2. Rank commands by time spent waiting. For the worst repeats, show what changed between runs. Look for a single foreground command that edits files, builds, starts a server and runs the whole suite again.
+3. Draft a ## Slow commands section for CLAUDE.md. Tie each rule to a trace and name the check it preserves. Stop with the draft and flag any gaps in the logs.
+```
+
+- **Verifier / Stop Signal:** Replay the proposed rules on paper against the slowest request. Identify which runs would disappear and where each required check would still run.
+- **Observed Outcome / Receipts:** Saraiya compared 757 requests that changed files on his Mac. Opus 5.5 averaged 6m 46s (717 requests) and 5.6 averaged 12m 23s (40). He says 5.6 wrote nearly twice as fast and finished slightly sooner when both ran at high effort. The audit traced about six hours to 156 slow commands. One session ran the same 66 checks four times in a row. Claude wrote 11 rules. The thread gives no follow-up timings.
+- **Worth knowing:** Run affected tests during edits and the full suite once at the end. Prove a bug once on the old build. Run jobs longer than a minute in the background, cap parallel browser jobs at three or four and wait for a condition instead of sleeping.
+- **Primary Links:** [receipt 1](https://x.com/hetsaraiya/status/2137598600716947751) · [receipt 2](https://x.com/hetsaraiya/status/2137598604017856970) · [receipt 3](https://x.com/hetsaraiya/status/2137598606798676431)
 
 ---
