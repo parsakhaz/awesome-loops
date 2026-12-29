@@ -8534,6 +8534,35 @@ Give the report and combined diff to a fresh group of reviewers. Have them repea
         "outcome": "Gott suggested this handoff before a daily Codex usage reset. He published no bug count or review results.",
         "tags": ["exploratory-testing", "skydive", "codex", "subagents", "review"]
     },
+    {
+        "id": "pontus-same-millisecond-double-fire",
+        "title": "Same-Millisecond Double-Fire Idempotency Loop",
+        "tagline": "Send the same operation to two workers at once. Check for duplicate rows, charges and messages even when both calls succeed.",
+        "category": "04-verification-and-security",
+        "ambition": "everyday",
+        "evidence": "recipe",
+        "runtimes": ["Any Agent"],
+        "channels": ["x-dorks"],
+        "author": "Pontus Abrahamsson (@pontusab)",
+        "source_url": "https://x.com/pontusab/status/2137539336098959629",
+        "prompt": """[Pontus Abrahamsson's prompt, followed by safeguards from the replies and our test procedure.]
+
+Write a test that fires every write endpoint, webhook, and job in this codebase twice at the exact same millisecond (double-click, retry, webhook replay). Fix everything that duplicates or breaks, then show me what it caught.
+
+1. Use an isolated test database and local fakes for payments, messages and other external services. Stop if you cannot verify isolation.
+2. List every handler and the expected effects of one operation. For each handler, release two separate worker processes from a barrier with the same payload and operation ID. Record start and end times on a shared clock. Check both responses, committed rows and calls to the fakes.
+3. Fix duplicate writes with a database unique constraint or an idempotency key claimed atomically with the write. A process-local lock cannot protect two workers. Reuse the key for external calls that support it.
+4. Rerun failing pairs after each fix. For every handler, replay the same operation after a restart. Confirm a distinct operation with a fresh ID still works. Show before and after counts for every failure.
+
+Stop after 30 minutes or when all cases pass. List untested handlers, unresolved failures and missed timing windows.""",
+        "verifier": "Both attempts start in the same millisecond and overlap. Together with the later replay they produce the effects of one operation. A separate valid operation still succeeds.",
+        "outcome": "Abrahamsson posted the prompt on Dec 28, 2026. The post gives no test results or bug count.",
+        "receipts": [
+            "https://x.com/wladefant/status/2137542924485218545",
+            "https://x.com/aitooldigger/status/2137558872068166130"
+        ],
+        "tags": ["idempotency", "concurrency", "webhooks", "retries", "double-click"]
+    },
 ]
 
 

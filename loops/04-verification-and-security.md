@@ -2,7 +2,7 @@
 
 > Adversarial review loops, formal TLA+ golden-path locks, 24/7 security scanners, autonomous red-teaming, and stabilitymaxxing.
 
-**60 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**61 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -66,6 +66,7 @@
 - [Afterlight Visual and GPU QA Gate](#afterlight-visual-qa-gate): Check a doorway for light leaks, measure the gap in world units and prove the check catches a gap just over the limit.
 - [Log Design Decisions the Brief Leaves Open](#thariq-unasked-decisions-and-conflicting-tests): List the choices the brief left open. When two tests demand opposite behavior, show the conflict before editing either side.
 - [First-Time User Report, Parallel Fixes and Fresh Reviewers](#gott-first-user-report-fix-and-review): Hand screenshots and reproduction steps to agents who must confirm each bug before fixing it. A separate team checks their work.
+- [Same-Millisecond Double-Fire Idempotency Loop](#pontus-same-millisecond-double-fire): Send the same operation to two workers at once. Check for duplicate rows, charges and messages even when both calls succeed.
 
 ---
 
@@ -1724,5 +1725,33 @@ Give the report and combined diff to a fresh group of reviewers. Have them repea
 
 - **Verifier / Stop Signal:** Only close an issue when a reviewer can repeat the steps on the fixed build and confirm the expected behavior. Keep unverified issues open.
 - **Observed Outcome / Receipts:** Gott suggested this handoff before a daily Codex usage reset. He published no bug count or review results.
+
+---
+
+<a id="pontus-same-millisecond-double-fire"></a>
+## Same-Millisecond Double-Fire Idempotency Loop
+
+*Send the same operation to two workers at once. Check for duplicate rows, charges and messages even when both calls succeed.*
+
+- **Author / Source:** Pontus Abrahamsson (@pontusab) · [https://x.com/pontusab/status/2137539336098959629](https://x.com/pontusab/status/2137539336098959629)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
+- **Ambition:** `everyday` · **Runtimes:** `Any Agent` · **Discovery Channels:** `x-dorks`
+
+```text
+[Pontus Abrahamsson's prompt, followed by safeguards from the replies and our test procedure.]
+
+Write a test that fires every write endpoint, webhook, and job in this codebase twice at the exact same millisecond (double-click, retry, webhook replay). Fix everything that duplicates or breaks, then show me what it caught.
+
+1. Use an isolated test database and local fakes for payments, messages and other external services. Stop if you cannot verify isolation.
+2. List every handler and the expected effects of one operation. For each handler, release two separate worker processes from a barrier with the same payload and operation ID. Record start and end times on a shared clock. Check both responses, committed rows and calls to the fakes.
+3. Fix duplicate writes with a database unique constraint or an idempotency key claimed atomically with the write. A process-local lock cannot protect two workers. Reuse the key for external calls that support it.
+4. Rerun failing pairs after each fix. For every handler, replay the same operation after a restart. Confirm a distinct operation with a fresh ID still works. Show before and after counts for every failure.
+
+Stop after 30 minutes or when all cases pass. List untested handlers, unresolved failures and missed timing windows.
+```
+
+- **Verifier / Stop Signal:** Both attempts start in the same millisecond and overlap. Together with the later replay they produce the effects of one operation. A separate valid operation still succeeds.
+- **Observed Outcome / Receipts:** Abrahamsson posted the prompt on Dec 28, 2026. The post gives no test results or bug count.
+- **Primary Links:** [receipt 1](https://x.com/wladefant/status/2137542924485218545) · [receipt 2](https://x.com/aitooldigger/status/2137558872068166130)
 
 ---
