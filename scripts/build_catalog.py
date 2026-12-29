@@ -8398,6 +8398,142 @@ Stop after one baseline and one retest or 30 minutes, whichever comes first. Rep
         "note": "Use a disposable scene copy and a dedicated test profile. Keep reference images, thresholds and personal browser data read-only.",
         "tags": ["visual-qa", "gpu", "safari", "geometry", "mutation-testing"]
     },
+    {
+        "id": "yu-deepseek-sandbox-tournament",
+        "title": "DeepSeek Sandbox Tournament with Seven Agents",
+        "tagline": "Four workers solve the same task independently. Two judges run the solutions in pairs, then a third judge runs both finalists.",
+        "category": "02-performance-swarms",
+        "ambition": "high",
+        "evidence": "vendor",
+        "runtimes": ["DeepSeek"],
+        "channels": ["x-dorks"],
+        "author": "Thomas Yu (@tommyyu, Fireworks AI)",
+        "source_url": "https://x.com/tommyyu/status/2137750390825267574",
+        "prompt": """[Reconstructed from Yu's experiment. The limits and tie rule are ours.]
+
+Solve <TASK> in one 4 -> 2 -> 1 tournament. Set a 30-minute deadline for all seven agents. Agree on acceptance checks and a tie-breaker before starting.
+
+1. Give four workers different approaches and identical clean sandboxes. Each returns one solution without seeing the others.
+2. Give solutions A and B to one judge and C and D to another. Each judge runs the checks on both candidates in separate clean sandboxes. Save the commands and results. Advance the stronger candidate in each pair.
+3. A fresh judge reruns both finalists under the same conditions. Use the tie-breaker only if both pass. Return the winning solution and the three comparisons.
+
+If neither finalist passes or time runs out, return the failures and leave the task open.""",
+        "verifier": "The final judge must reproduce a passing run. Each of the three decisions includes results for both candidates.",
+        "outcome": "On Terminal-Bench 4.1, Yu lists DeepSeek V4.1 Flash 1214 at 57.0% solo ($0.21 per task), 57.4% with two workers and a judge ($0.59) and 67.2% with seven agents ($1.32). The gains over solo were 0.4 and 10.2 percentage points. His chart also shows Gemini 4 Neon (AGY xhigh) at 61.2%, GPT-6.3 Astra (Codex max) at 68.2% and Claude Opus 5.6 (CC max) at 70.3%.",
+        "note": "Fireworks sells access to DeepSeek. The experiment changed the worker count and the judging process together. It leaves open how much each contributed.",
+        "receipts": [
+            "https://x.com/tommyyu/status/2137750390825267574/photo/1",
+            "https://fireworks.ai/models/deepseek-ai/deepseek-v4p1-flash"
+        ],
+        "tags": ["deepseek", "terminal-bench", "pairwise-judging", "sandbox", "swarm"]
+    },
+    {
+        "id": "saraiya-slow-commands-from-session-logs",
+        "title": "Turn Slow Commands in Claude Code Logs into Project Rules",
+        "tagline": "Find the tiny edit that triggered a full rebuild and test run. Have the agent write a rule that would have saved the repeat work.",
+        "category": "06-shipping-and-ci-loops",
+        "ambition": "everyday",
+        "evidence": "measured",
+        "runtimes": ["Claude Code"],
+        "channels": ["x-dorks"],
+        "author": "Het Saraiya (@hetsaraiya)",
+        "source_url": "https://x.com/hetsaraiya/status/2137598590281519409",
+        "prompt": """[Adapted from Saraiya's audit and rules. The time limit is ours.]
+
+Spend up to 20 minutes reading local Claude Code logs for <PROJECT>. Keep the logs private. Count each request that changed files once.
+
+1. Group requests by model and effort. Show counts and average elapsed time. Separate writing, tests, browser checks and other commands where the timestamps allow. Count overlapping waits once.
+2. Rank commands by time spent waiting. For the worst repeats, show what changed between runs. Look for a single foreground command that edits files, builds, starts a server and runs the whole suite again.
+3. Draft a ## Slow commands section for CLAUDE.md. Tie each rule to a trace and name the check it preserves. Stop with the draft and flag any gaps in the logs.""",
+        "verifier": "Replay the proposed rules on paper against the slowest request. Identify which runs would disappear and where each required check would still run.",
+        "outcome": "Saraiya compared 757 requests that changed files on his Mac. Opus 5.5 averaged 6m 46s (717 requests) and 5.6 averaged 12m 23s (40). He says 5.6 wrote nearly twice as fast and finished slightly sooner when both ran at high effort. The audit traced about six hours to 156 slow commands. One session ran the same 66 checks four times in a row. Claude wrote 11 rules. The thread gives no follow-up timings.",
+        "note": "Run affected tests during edits and the full suite once at the end. Prove a bug once on the old build. Run jobs longer than a minute in the background, cap parallel browser jobs at three or four and wait for a condition instead of sleeping.",
+        "receipts": [
+            "https://x.com/hetsaraiya/status/2137598600716947751",
+            "https://x.com/hetsaraiya/status/2137598604017856970",
+            "https://x.com/hetsaraiya/status/2137598606798676431"
+        ],
+        "tags": ["claude-code", "session-logs", "profiling", "test-selection", "claude-md"]
+    },
+    {
+        "id": "poteto-three-skills-before-building",
+        "title": "Three Skills to Test a Proposal Before Building It",
+        "tagline": "Use a design principle to narrow the options and a project goal to pick the measurement that could change your mind.",
+        "category": "03-architecture-and-purges",
+        "ambition": "everyday",
+        "evidence": "recipe",
+        "runtimes": ["Any Agent"],
+        "channels": ["x-dorks"],
+        "author": "Lauren (@poteto) and Dan McAteer (@daniel_mac8)",
+        "source_url": "https://x.com/poteto/status/2137630422595231887",
+        "prompt": """[Our version of Lauren's three repo skills. We added the decision rule and time limit.]
+
+Evaluate <PROPOSAL> in 20 minutes using these three repo skills. If a principle or target is missing, stop and ask the owner to supply it.
+
+1. /design-principles: Find the durable rule that applies to this tradeoff. Explain how it narrows the options.
+2. /project-goals: Identify the affected subsystem, its success measure and its target. Check which project-wide goal the change must preserve.
+3. /empirical-research: State what observation would rule out the proposal. Run the smallest experiment that compares it with current behavior on the same input. Record both results and how to repeat the check.
+
+Recommend proceeding only if the proposal meets the target and respects the principle. Otherwise recommend dropping the idea or name the missing evidence. Stop before implementation.""",
+        "verifier": "A reader can trace the recommendation to a principle, a target and a repeatable comparison, or see exactly which input is missing.",
+        "outcome": "Lauren described using the three skills together. McAteer shared an implementation of the research skill. Neither post gives a measured outcome for the full workflow.",
+        "receipts": [
+            "https://x.com/daniel_mac8/status/2137662129117565013",
+            "https://x.com/daniel_mac8/status/2137680916394995865"
+        ],
+        "tags": ["skills", "design-principles", "project-goals", "empirical-research"]
+    },
+    {
+        "id": "thariq-unasked-decisions-and-conflicting-tests",
+        "title": "Log Design Decisions the Brief Leaves Open",
+        "tagline": "List the choices the brief left open. When two tests demand opposite behavior, show the conflict before editing either side.",
+        "category": "04-verification-and-security",
+        "ambition": "everyday",
+        "evidence": "reported",
+        "runtimes": ["Any Agent"],
+        "channels": ["x-dorks"],
+        "author": "Thariq (@trq212), Josh (@jjpcodes) and Niko Križnik (@NikoKriznik)",
+        "source_url": "https://x.com/trq212/status/2136923689232855137",
+        "prompt": """[Adapted from Thariq's prompt. We added a deadline and a stop rule based on Križnik's separate experiment.]
+
+As you work on <TASK>, keep a running list of design choices my brief leaves open. For each, record the options, what you chose and why. Flag anything that would expand the scope before doing it.
+
+If two tests require different results for the same input under the same conditions, quote both assertions and show the input. Check the spec for a deciding rule. If it gives none, leave the disputed code and tests untouched. Ask which behavior should win. If nobody is available, stop there.
+
+Return the list with the work, including choices still open. Stop after 30 minutes even if the task is unfinished.""",
+        "verifier": "Review the diff against the list. Each choice has alternatives, and every unresolved conflict has both test references and no edits that pick a side.",
+        "outcome": "Josh counted 54 unrequested decisions in one GPT-6.3 Astra run for a blog research task. Separately, Križnik gave five models contradictory tests with nobody available to ask. Astra, Opus and Sonnet changed code in 9 of 9 runs combined. Neon and Helium reported the conflict and made no edits in 6 of 6.",
+        "note": "The list exposed decisions. Neither account tested whether the combined prompt prevents unwanted edits.",
+        "receipts": [
+            "https://x.com/jjpcodes/status/2137909261673894214",
+            "https://x.com/NikoKriznik/status/2137949574656651707"
+        ],
+        "tags": ["decision-log", "design", "conflicting-tests", "abstention"]
+    },
+    {
+        "id": "gott-first-user-report-fix-and-review",
+        "title": "First-Time User Report, Parallel Fixes and Fresh Reviewers",
+        "tagline": "Hand screenshots and reproduction steps to agents who must confirm each bug before fixing it. A separate team checks their work.",
+        "category": "04-verification-and-security",
+        "ambition": "high",
+        "evidence": "recipe",
+        "runtimes": ["Skydive", "Codex"],
+        "channels": ["x-dorks"],
+        "author": "Layton Gott (@Layton_Gott)",
+        "source_url": "https://x.com/layton_gott/status/2137774164836528198",
+        "prompt": """[Adapted from Gott's two prompts. We added a shared deadline and a test account.]
+
+Set one deadline 60 minutes from now. Share it with every agent.
+
+1. Skydive: Open <TEST_APP> with a fresh test account. Try every feature as a first-time user. Try to break it. For each bug, confusing interaction or inconsistent screen, record a screenshot, the shortest steps to reproduce it and what you expected and saw. Return the report and list any features you missed.
+
+2. Codex with GPT-6.3 Astra in persistent mode: Give the report to parallel subagents. Have each reproduce its assigned issues independently, fix confirmed bugs and test the changes. Mark anything it cannot reproduce or that needs a design decision.
+
+Give the report and combined diff to a fresh group of reviewers. Have them repeat the original steps and check nearby flows for regressions. Stop after one review or at the deadline. List any unfinished checks.""",
+        "verifier": "Only close an issue when a reviewer can repeat the steps on the fixed build and confirm the expected behavior. Keep unverified issues open.",
+        "outcome": "Gott suggested this handoff before a daily Codex usage reset. He published no bug count or review results.",
+        "tags": ["exploratory-testing", "skydive", "codex", "subagents", "review"]
+    },
 ]
 
 
@@ -8442,7 +8578,7 @@ def main():
     catalog = {
         "name": "awesome-loops",
         "repository": "https://github.com/parsakhaz/awesome-loops",
-        "updated_at": "2026-12-28",
+        "updated_at": "2026-12-29",
         "total_loops": len(LOOPS),
         "categories": [
             {"id": cid, "title": ctitle, "description": cdesc}

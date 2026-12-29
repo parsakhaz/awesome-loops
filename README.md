@@ -8,7 +8,7 @@ A loop keeps an agent working until a check passes or a limit stops it. New here
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 [![Interactive Site](https://img.shields.io/badge/Interactive_Directory-GitHub_Pages-4ee1b3?style=flat-square)](https://parsakhaz.github.io/awesome-loops/)
-[![Loops](https://img.shields.io/badge/Curated_Loops-313-7c9cff?style=flat-square)](catalog.json)
+[![Loops](https://img.shields.io/badge/Curated_Loops-318-7c9cff?style=flat-square)](catalog.json)
 [![Auto-Updated](https://img.shields.io/badge/Pane_Loop-Month_days_1%2C_4%2C_7...-f5b963?style=flat-square)](meta/pane-loop-prompt.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-9aa6be?style=flat-square)](LICENSE)
 
@@ -56,6 +56,8 @@ New to the directory? These five are easy to understand and useful on most codeb
 
 ## Latest Additions (Dec 2026)
 
+- **Five practitioner loops from Dec 28 and 29.** [Run four solutions head to head](loops/02-performance-swarms.md#yu-deepseek-sandbox-tournament), [turn slow commands into project rules](loops/06-shipping-and-ci-loops.md#saraiya-slow-commands-from-session-logs) or [surface choices the brief left open](loops/04-verification-and-security.md#thariq-unasked-decisions-and-conflicting-tests). Two recipes show how to [test an idea against project goals](loops/03-architecture-and-purges.md#poteto-three-skills-before-building) and [hand a first-time user's bug report to fixers and reviewers](loops/04-verification-and-security.md#gott-first-user-report-fix-and-review).
+
 - **Two recipes from Dec 28.** [Split a research review across open models](loops/02-performance-swarms.md#zero-frontier-research-swarm) and trace every conclusion to a line of evidence. [Test a 3D doorway](loops/04-verification-and-security.md#afterlight-visual-qa-gate) with a gap just large enough to trip the check. Neither recipe has a published result.
 
 - **Everyday Prompts and Honest Failures (Dec 26 Hunt):** Added 29 loops from GitHub, papers, YouTube, Reddit, Substack and company blogs. GPT-6.3 Astra reopened the sources and tried to get each loop rejected, and two were dropped. X was not searched this time.
@@ -72,17 +74,17 @@ New to the directory? These five are easy to understand and useful on most codeb
 
 ---
 
-## Directory Map (313 Curated Loops)
+## Directory Map (318 Curated Loops)
 
 | Category | Count | Signature Loops |
 |---|---:|---|
 | [**01 · Delusional & God-Tier Mega-Prompts**](loops/01-delusional-mega-prompts.md) | 21 | [`loop-hunter`](meta/loop-hunter.md), The Crossfall Loop, 1000× Game Gauntlet, 100+ Opus Manhattan Swarm, Alex Albert 3D Critic, `@gabriel1` Master Prompt |
-| [**02 · Performance & Optimization Swarms**](loops/02-performance-swarms.md) | 42 | [Find out why it is slow, then fix the biggest cause](loops/02-performance-swarms.md#anthropic-python-markdown-measure-first-speedup), [Find slow database queries](loops/02-performance-swarms.md#api-db-query-index-audit), `[NBR]` Wire-Byte Reduction, `sebmck/react` Fuzz Rewrite, TensorFold `Myelin Hive`, Ramp `harness-opt`, Weco Merge Oracle, `pgrust`, PostHog Query Lanes, Shopify Liquid `#2056` |
-| [**03 · Architecture, Simplification & Codebase Purges**](loops/03-architecture-and-purges.md) | 25 | Implicit State Machines + TLA+, Theo Thanos Snap (-424k LOC), Weekly Codebase Gardener, Microsoft `Freehand`, Anthropic `harness-audit`, Comment Ratchet-Delete |
-| [**04 · Verification, Formal Methods & Security Loops**](loops/04-verification-and-security.md) | 58 | [Test every feature, fix it, test again](loops/04-verification-and-security.md#tomosman-canonical-user-story-qa-loop), Anthropic `Rattle` + `AnTT`, Capy Swarms, AHA Falsifier Red-Team, Antinuous Monitor, Anomaly `tear`, `defuse/fourfold`, The Standard Is the To-Do List, Figma Missed-Bug Evals |
-| [**05 · Autoresearch & Scientific Discovery Loops**](loops/05-autoresearch-and-science.md) | 69 | [Research one topic from many sources, with a checker](patterns/research-and-wiki-loops.md#loop-2-the-research-swarm-with-a-hostile-checker) (on its own page), Karpathy `autoresearch`, Anthropic `Claude Conjectures`, OpenAI `GPT-Ada` 48h Poker, HF `SmolSwarm`, Periodic Forgetting Resets, Stanford Meta-Harness, The Wiki That Proofreads Its Own Sources |
-| [**06 · Shipping, CI & Daily Engineering Loops**](loops/06-shipping-and-ci-loops.md) | 59 | Shopify 90-Day Rust Factory, Anthropic Cloud Routines, PostHog Self-Driving, Stripe Minions, Token-Budget Countdown, Ralph Wiggum, Eon Flaky-Test Repair |
-| [**07 · Growth, Ops, Hardware & Wild Moonshots**](loops/07-growth-ops-and-personal.md) | 39 | [Improve how an app looks](loops/07-growth-ops-and-personal.md#theo-ui-council-hillclimb), [Ads for a small online shop](loops/07-growth-ops-and-personal.md#enrich-labs-shop-twelve-products-one-kept), [Match a month of invoices to payments](loops/07-growth-ops-and-personal.md#mateev-imoto-books-leave-every-doubt-open), Anthropic + Arm `MHS` Physical AI, USC `WBC-Agent` Humanoid, `PhyHarness` RF/Power SMT, OpenROAD Ibex RISC-V ASIC, PostHog `products/autoresearch`, Diode PCB |
+| [**02 · Performance & Optimization Swarms**](loops/02-performance-swarms.md) | 43 | [Profile the biggest slowdown](loops/02-performance-swarms.md#anthropic-python-markdown-measure-first-speedup), [Find slow queries](loops/02-performance-swarms.md#api-db-query-index-audit), DeepSeek Sandbox Tournament, `sebmck/react` Fuzz Rewrite, Ramp `harness-opt` |
+| [**03 · Architecture, Simplification & Codebase Purges**](loops/03-architecture-and-purges.md) | 26 | Three Skills Before Building, Implicit State Machines + TLA+, Theo Thanos Snap, Weekly Codebase Gardener, Anthropic `harness-audit` |
+| [**04 · Verification, Formal Methods & Security Loops**](loops/04-verification-and-security.md) | 60 | [Test every feature](loops/04-verification-and-security.md#tomosman-canonical-user-story-qa-loop), First-Time User Report, Unasked Design Decisions, Anthropic `Rattle` + `AnTT`, Figma Missed-Bug Evals |
+| [**05 · Autoresearch & Scientific Discovery Loops**](loops/05-autoresearch-and-science.md) | 69 | [Research with a checker](patterns/research-and-wiki-loops.md#loop-2-the-research-swarm-with-a-hostile-checker), Karpathy `autoresearch`, Anthropic `Claude Conjectures`, OpenAI `GPT-Ada` 48h Poker, HF `SmolSwarm` |
+| [**06 · Shipping, CI & Daily Engineering Loops**](loops/06-shipping-and-ci-loops.md) | 60 | Slow Commands in Claude Code, Shopify 90-Day Rust Factory, Stripe Minions, Ralph Wiggum, Eon Flaky-Test Repair |
+| [**07 · Growth, Ops, Hardware & Wild Moonshots**](loops/07-growth-ops-and-personal.md) | 39 | [Improve an app's look](loops/07-growth-ops-and-personal.md#theo-ui-council-hillclimb), [Small shop ads](loops/07-growth-ops-and-personal.md#enrich-labs-shop-twelve-products-one-kept), [Match invoices to payments](loops/07-growth-ops-and-personal.md#mateev-imoto-books-leave-every-doubt-open), USC `WBC-Agent` Humanoid, Diode PCB |
 
 ---
 

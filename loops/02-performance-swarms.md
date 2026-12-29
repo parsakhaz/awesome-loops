@@ -2,7 +2,7 @@
 
 > Multi-hour autonomous optimization runs targeting wire bytes, binary size, cold start, SQL queries, async hot paths, and GPU/Metal kernels.
 
-**42 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**43 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -48,6 +48,7 @@
 - [HOpt: Find What Quietly Breaks Your Prompt Cache](#hopt-find-what-breaks-the-prompt-cache): Agents look for requests that should have been cached and weren't. Plain code, not an agent, replays both versions and estimates the bill.
 - [Before You Add Agents, Measure What Four Times as Many Buys](#anthropic-try-four-times-the-agents-first): Sixteen agents sharing one microscope were a little over twice as fast as four. Agents with separate questions scaled almost perfectly. A short test shows which kind of job you have.
 - [Zero-Frontier Research Swarm](#zero-frontier-research-swarm): Split a review across 12 to 16 open-model tracks. Keep a trail from every conclusion back to the exact line and every rejection back to its reason.
+- [DeepSeek Sandbox Tournament with Seven Agents](#yu-deepseek-sandbox-tournament): Four workers solve the same task independently. Two judges run the solutions in pairs, then a third judge runs both finalists.
 
 ---
 
@@ -1215,5 +1216,33 @@ Stop at 30 minutes or <TOTAL_COST>, whichever comes first. Report missing tracks
 - **Observed Outcome / Receipts:** No published result for this recipe. The track count and time limit are suggested starting points.
 - **Worth knowing:** Set the total cap before launch, including any final review. Use only files approved for the selected providers. Workers can write only their own scratch reports.
 - **Primary Links:** [receipt 1](https://github.com/parsakhaz/awesome-loops/blob/main/meta/pane-loop-prompt.md)
+
+---
+
+<a id="yu-deepseek-sandbox-tournament"></a>
+## DeepSeek Sandbox Tournament with Seven Agents
+
+*Four workers solve the same task independently. Two judges run the solutions in pairs, then a third judge runs both finalists.*
+
+- **Author / Source:** Thomas Yu (@tommyyu, Fireworks AI) · [https://x.com/tommyyu/status/2137750390825267574](https://x.com/tommyyu/status/2137750390825267574)
+- **Evidence:** `vendor` (the main result comes from someone who sells the agent, model or tool)
+- **Ambition:** `high` · **Runtimes:** `DeepSeek` · **Discovery Channels:** `x-dorks`
+
+```text
+[Reconstructed from Yu's experiment. The limits and tie rule are ours.]
+
+Solve <TASK> in one 4 -> 2 -> 1 tournament. Set a 30-minute deadline for all seven agents. Agree on acceptance checks and a tie-breaker before starting.
+
+1. Give four workers different approaches and identical clean sandboxes. Each returns one solution without seeing the others.
+2. Give solutions A and B to one judge and C and D to another. Each judge runs the checks on both candidates in separate clean sandboxes. Save the commands and results. Advance the stronger candidate in each pair.
+3. A fresh judge reruns both finalists under the same conditions. Use the tie-breaker only if both pass. Return the winning solution and the three comparisons.
+
+If neither finalist passes or time runs out, return the failures and leave the task open.
+```
+
+- **Verifier / Stop Signal:** The final judge must reproduce a passing run. Each of the three decisions includes results for both candidates.
+- **Observed Outcome / Receipts:** On Terminal-Bench 4.1, Yu lists DeepSeek V4.1 Flash 1214 at 57.0% solo ($0.21 per task), 57.4% with two workers and a judge ($0.59) and 67.2% with seven agents ($1.32). The gains over solo were 0.4 and 10.2 percentage points. His chart also shows Gemini 4 Neon (AGY xhigh) at 61.2%, GPT-6.3 Astra (Codex max) at 68.2% and Claude Opus 5.6 (CC max) at 70.3%.
+- **Worth knowing:** Fireworks sells access to DeepSeek. The experiment changed the worker count and the judging process together. It leaves open how much each contributed.
+- **Primary Links:** [receipt 1](https://x.com/tommyyu/status/2137750390825267574/photo/1) · [receipt 2](https://fireworks.ai/models/deepseek-ai/deepseek-v4p1-flash)
 
 ---
