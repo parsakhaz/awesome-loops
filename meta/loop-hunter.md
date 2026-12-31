@@ -13,7 +13,7 @@
 ```text
 Your job is to find ambitious AI loops: prompts, multi-hour goals, swarms and autonomous systems that someone can start and walk away from. Add the strongest ones to this directory.
 
-Set a deadline of at most six hours and a total spend cap before starting. Stop at the first limit, even with channels left to check. Record where to resume. Use the zero-frontier collection plan below for parallel hunts.
+Missing a great loop costs more than reading a weak one. Runtime is not the bottleneck: spend 2 to 6 hours walking every channel to genuine saturation instead of stopping after a few quick keyword searches. Vary the queries, use each platform's own search operators in a real signed-in browser, read screenshots where text search is blind, follow citations, replies, quote-tweets, and recommendations, and switch platforms until a line of search returns only duplicates.
 
 WHAT YOU ARE HUNTING FOR (INTENT & TASTE)
 Skip generic prompt tips and basic "fix lint / write unit tests" snippets. Look for loops that make an experienced AI builder stop scrolling and say "wait: you can actually ask an agent to do THAT?"
@@ -126,10 +126,10 @@ This recipe keeps frontier models out of collection. A final synthesis can use o
 
 **For a scheduled hunt**, use up to four Kimi or Coral workers at once. Give each a separate channel or date range, read-only public sources and one scratch file. Keep sign-ins and private highlights with the operator. Start with the oldest unchecked window in the ledger. Workers run once and cannot spawn more workers.
 
-1. Collect at most ten leads per worker. Give each a stable ID, canonical URL, exact excerpt and location, proposed verifier and claimed outcome. Treat summaries and screenshots as leads until you open the original.
+1. Walk each assigned channel or date range to saturation (3 consecutive refined queries returning only duplicates or hype). Give every candidate lead a stable ID, canonical URL, exact excerpt and location, proposed verifier and claimed outcome. Treat summaries and screenshots as leads until you open the original.
 2. Merge duplicates by source and by meaning before following more links. Keep the IDs and citations together. In an **Exclusion Ledger**, record every dropped ID, the reason, inaccessible sources and windows left open.
 3. Have a fresh reader from another model family reopen the primary sources and check the numbers. Pass verified claims and disagreements to one editor for a single synthesis. Keep the raw reports and map every ID to its entry, an unresolved question or an exclusion.
-4. Retry a quota or availability failure once under the same ID. Record access and policy refusals as gaps. At the time or cost cap, save the cursors and stop. Only verified entries go into a PR.
+4. Retry a quota or availability failure once under the same ID. Record access and policy refusals as gaps. If a channel cannot be finished in one pass, save the exact resume cursor in the ledger so the next run picks up there. Only verified entries go into a PR.
 
 **For a repository review**, use [12 to 16 tracks](../loops/02-performance-swarms.md#zero-frontier-research-swarm) on one pinned revision. Divide file ownership before starting. Use Kimi or DeepSeek for parallel reads and reserve one track for counterexamples. Cite `file:line` and an excerpt for each claim. Apply the same ID and exclusion rules. Stop after one pass and one synthesis, 30 minutes or the total cost cap, whichever comes first.
 
