@@ -6760,7 +6760,7 @@ Goal: go through all of <PROJECT> and find bugs that you can reproduce. Every bu
 Stop when every candidate is fixed, refuted or on the NOT PROVEN list.""",
         "verifier": "For every fix, the test must fail with only the fix taken back and pass with it. A second agent tries to refute each fix. All of it is run again on the combined branch, with memory checks.",
         "outcome": "Claude Opus 5.6 went through SDL, a library under many games. The report lists 1,653 fixes, each in its own commit: 1 critical, 30 high, 595 medium, 1,027 low. By its own scores, 595 need a contrived case or a machine out of memory. Of 1,239 candidates, 1,225 were proven and 3 were no bugs. No time or cost is given. SDL does not take AI code, so none was sent and no maintainer has judged them (December 23, 2026).",
-        "note": "Read 1,653 as a count of commits. One colour bug is counted three times, once for each graphics driver, and at least three rows only document a rule. The report does not explain how 1,239 candidates became 1,653 fixes. Nothing was run on macOS, phones, browsers or consoles: those tests use small stand-ins for the system. We opened six commits: five fixes, each with a test, and [one comment without](https://github.com/vittorioromeo/SDL/commit/e8086e3a8). The author argues against SDL's rule on AI help.",
+        "note": "Read 1,653 as a count of commits. One colour bug is counted three times, once for each graphics driver, and at least three rows only document a rule. The report does not explain how 1,239 candidates became 1,653 fixes. Nothing was run on macOS, phones, browsers or consoles: those tests use small stand-ins for the system. We opened six commits: five fixes, each with a test, and [one comment without](https://github.com/vittorioromeo/SDL/commit/e8086e3a8). The author argues against SDL's rule on AI help. For a single bug there is a short version to paste ([Felix Spark](https://x.com/FelixSpark1bb1/status/2138088430534115472)). A reply there adds a good point: read why the test failed, because \"a broken import fails just as nicely as the bug does\".",
         "receipts": ["https://gist.github.com/vittorioromeo/a4eb67f05dfab4ae24a9774fe738032a", "https://github.com/vittorioromeo/SDL/commits/audit/bugfixes", "https://github.com/vittorioromeo/SDL/commit/57bc5dc1c", "https://github.com/vittorioromeo/SDL/commit/e8086e3a8"],
         "tags": ["bug-hunt", "regression-test", "refuter", "one-bug-one-commit", "sdl", "c", "audit"]
     },
@@ -8565,6 +8565,734 @@ Stop after 30 minutes or when all cases pass. List untested handlers, unresolved
         ],
         "tags": ["idempotency", "concurrency", "webhooks", "retries", "double-click"]
     },
+    {
+        "id": "elton-seed-42-published-data-scan",
+        "title": "Seed 42: Find Published \"Measurements\" That a Random Number Generator Can Reproduce",
+        "tagline": "Compare the numbers in papers with what common random number generators and seeds would print. An agent then looks for the innocent explanation before a person looks at all.",
+        "category": "05-autoresearch-and-science",
+        "ambition": "moonshot",
+        "evidence": "measured",
+        "runtimes": ["Claude Code", "Python"],
+        "channels": ["x-grok", "oss-forensics"],
+        "author": "Dan Elton (Metascience Observatory). Derik Kauffman (Blacklight) pointed Elton to the method, which began with an anonymous PubPeer comment",
+        "source_url": "https://moreisdifferent.blog/p/detecting-random-number-generator",
+        "prompt": """[Our summary of the public code, its triage prompt and the post. The sentence in quotes is from the triage prompt. The next line and step 6 are ours]
+
+Use this on your own data, your lab's data, or papers you have been asked to check. Work on this computer only: upload nothing and contact nobody.
+
+1. Collect the numbers: tables, supplementary spreadsheets, and the points inside vector figures. Test only runs of eight or more numbers.
+2. Build the streams people really use: NumPy, Python, R, MATLAB, Stata, SPSS and Excel, at about 1,100 common seeds. Say which of them you could really run. Allow one shift and one scale per run of numbers.
+3. Set the bar before you scan. For each match, estimate the chance that a run this long would fit somewhere by luck. Keep it only if one false match in the whole scan is very unlikely.
+4. Test the bar: scan real data against seeds that people are very unlikely to pick. Those hits are your false alarms.
+5. For every match, a fresh agent reads the paper and picks one verdict: plot jitter, a drawing, disclosed simulation, IDs and other bookkeeping, an error of the scan, unclear, or presented as measured with no disclosure. "You are not building anything and not judging anyone."
+6. Stop there. A person reads each case and asks the authors in private first. A match shows where numbers came from. It does not show why. Publish no names from this prompt.""",
+        "verifier": "An exact match, within rounding, to a known generator and seed, with the odds of luck worked out before the scan. Then an agent looks for an innocent reason, and a person decides.",
+        "outcome": "About 8 million open-access papers in 8 to 9 days on one RTX 5090 gave 423 flagged papers, about 5 in 100,000 (December 10, 2026). About 30 of them had been read in detail by a person at that point. In the control, 433,914 real sequences against unlikely seeds gave 1 hit at a loose setting, where theory allowed 424, and 0 at a stricter one. The real scan is stricter still. By December 30 the team had written to 750 authors of about 513 papers, and 127 had answered. In the team's own count of the replies, 30 papers had a simple mistake and 7 authors disputed the match. The method and the flags are not peer reviewed.",
+        "receipts": [
+            "https://github.com/The-Metascience-Observatory/metascience-observatory-rng-detector",
+            "https://github.com/The-Metascience-Observatory/metascience-observatory-rng-detector/blob/main/prompts/triage_agent.md",
+            "https://metascienceobservatory.org/docs/rng-false-positive-control",
+            "https://x.com/MetascienceObs/status/2138330785077674165"
+        ],
+        "tags": ["research-integrity", "random-seeds", "forensics", "false-positives", "open-data"]
+    },
+    {
+        "id": "jakez-never-proven-scheduled-agent-audit",
+        "title": "NEVER PROVEN: Has Your Scheduled Agent Ever Done Its Job While Nobody Watched?",
+        "tagline": "A watchdog agent ran 83 times. It was needed three times and was blocked all three, and the app marked the last two \"succeeded\".",
+        "category": "07-growth-ops-and-personal",
+        "ambition": "everyday",
+        "evidence": "reported",
+        "runtimes": ["Any Agent"],
+        "channels": ["x-grok"],
+        "author": "Jake Z (@AIDailyGuy)",
+        "source_url": "https://x.com/AIDailyGuy/status/2137195404165013663",
+        "prompt": """[Jake Z's short prompt and closing rule, word for word. The fire drill is shortened from the article. The last two sentences and the headings are ours]
+
+Audit my scheduled agents. Read only: don't start, edit or delete anything. Open the runs themselves, don't trust the status label. For each task:
+1. Quote the one action it exists to do.
+2. Did that action ever succeed in a run nobody was watching, since the instructions last changed? Show the date and the tool result, or write NEVER PROVEN.
+3. Search the full history for blocked, denied or stopped steps. Quote the error.
+4. If it fails today, does the next run know?
+End with a table, and one safe test for each NEVER PROVEN, worst first.
+
+THE FIRE DRILL, for each NEVER PROVEN
+Break something harmless so that the action is needed: pause a report, rename a test file. Let the schedule start the agent, and leave. If you sit there clicking approve, you are testing yourself. Look at the result, not the status.
+
+ADD TO EVERY SCHEDULED AGENT
+Your job is done only when [RESULT] exists. If the step that produces it is blocked or denied, start your final message with FAILED, name the step, and save it to [FILE]. At the start of every run, read [FILE] and deal with anything unfinished first, even if it's from an earlier day. Clear an entry once [RESULT] exists. After two failed tries, stop and ask me, and ask before you repeat anything that sends, pays or deletes.""",
+        "verifier": "The date and tool result of a run that did the one important step with nobody watching. No such run means NEVER PROVEN, whatever the status says.",
+        "outcome": "Of 83 runs (December 7 to 26, 2026), 35 came too early, 44 found nothing to do, 1 was cut off and 3 were refused permission. The app's estimate, not a bill, was about $81, and $34 of that went on runs that found it was too early. A longer version of the audit marked 2 of 4 tasks NEVER PROVEN. One of them had finished its last three runs, but its instructions had changed since. At the time of writing the author had not yet approved the permission or tested the FAILED line. This is one laptop and one app.",
+        "note": "A second builder tested the same idea with a planted liar: a nightly job that looks in the wrong folder and still logs SUCCESS. A supervisor told \"Do not trust their logs\" ran a separate checker, saw that the job had written no list, and did the missing work. It was demo data ([prompts](https://github.com/vbvishal19/claude-code-youtube-autopilot/blob/main/loop-of-loops/prompts.md), [video](https://www.youtube.com/watch?v=gSjKcpvvj3I)).",
+        "receipts": [
+            "https://x.com/AIDailyGuy/status/2137210781691269620",
+            "https://github.com/vbvishal19/claude-code-youtube-autopilot/blob/main/loop-of-loops/prompts.md"
+        ],
+        "tags": ["scheduled-agents", "permissions", "false-success", "audit", "fire-drill"]
+    },
+    {
+        "id": "poteto-two-blind-builders-one-writer-to-main",
+        "title": "No Pull Requests: Two Blind Builders, Two Blind Reviewers, One Writer to Main",
+        "tagline": "Two builders and two reviewers run on four different models, and nobody reviews their own work. Only a merge queue may write to main, and it lands three changes at most at a time.",
+        "category": "06-shipping-and-ci-loops",
+        "ambition": "delusional",
+        "evidence": "vendor",
+        "runtimes": ["Grok Build", "Any Agent"],
+        "channels": ["x-dorks"],
+        "author": "Lauren Tan (@poteto), who works on Grok at xAI",
+        "source_url": "https://x.com/poteto/status/2137749795133354178",
+        "prompt": """[Rebuilt by us from the ten slides in the post. Tan says details will follow. Step 7 and the second test run in step 4 are ours]
+
+ROLES: a coordinator (strategy, triage, audits), a feature team and a performance team. None of them writes to main.
+
+1. For each task, two builders on different models work without seeing each other. Two reviewers, on two more models, see the results without names. Nobody reviews their own work.
+2. A reviewer may block only with a live repro. One or two review rounds at most.
+3. One merge queue is the only writer to main. Batches of three at most. Changes to the core land alone.
+4. Test the exact commit that will land, on Linux, macOS and Windows. If a batch fails, bisect it, send the faulty change back, test what is left again, and land it. A check that did no work counts as a failure.
+5. Move each kind of late bug to a check before merge: formal proofs where they fit, planted bugs that the tests must kill, seeded simulation for races, and benchmarks run in the order A, B, B, A for speed and memory.
+6. Keep skills (the agents' instruction files) short, and only for judgment. Rules a machine can check belong in code, types and tests. Every skill edit goes through a blind A/B test. Delete rules that add nothing.
+7. Before you start, set limits for money, agents and days, and stop when one is reached. A person approves changes to login, payments and data deletion, and decides when two review rounds did not settle it.""",
+        "verifier": "Two reviewers on other models, planted bugs, speed gates, and the exact commit tested on three operating systems before the queue may land it.",
+        "outcome": "Tan's slides report 4,654 commits on main in seven days (December 22 to 28, 2026), one revert, 227 defects stopped before merge and 67,223 cloud agents started. 69% of the commits carried tests. More than half of all the commits (2,578) came before the repo was rewritten in the middle of that week. It was not hands-off: Tan steers the coordinator, and four other people work in the projects. The post links no repository and gives no cost, and Tan works for the company whose tool ran it. One revert in a week says little about bugs nobody has noticed yet.",
+        "receipts": [
+            "https://x.com/poteto/status/2137749795133354178"
+        ],
+        "tags": ["software-factory", "merge-queue", "blind-review", "planted-bugs", "ab-test"]
+    },
+    {
+        "id": "pstack-merge-only-what-strangers-proved",
+        "title": "Merged by Morning: Nothing Lands Until Agents Who Never Wrote It Have Proved It",
+        "tagline": "Hand over a queue of independent changes before bed. Each has one owner, and no owner may merge on its own verdict.",
+        "category": "06-shipping-and-ci-loops",
+        "ambition": "production",
+        "evidence": "vendor",
+        "runtimes": ["Cursor", "Claude Code"],
+        "channels": ["x-dorks", "oss-forensics", "youtube"],
+        "author": "Lauren Tan (@poteto), pstack",
+        "source_url": "https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/autopilot-full.md",
+        "prompt": """[The first line is from pstack's guide, word for word. The rest is our short version of its autopilot playbook. The last sentence is ours]
+
+/poteto-mode full autopilot on this queue. each item is independent. i want them merged by morning.
+
+1. My permission covers only the items in this queue. Anything else stops at ready to merge.
+2. One owner agent per pull request, in its own cloud machine or separate worktree, off main and never stacked. The owner builds, tests on the real product, and gets checks to green.
+3. When the code is finished, start fresh verifiers who did not write it. They rerun the checks, use the feature live, and read the diff. No verdict is clean without the live test.
+4. Block only for a problem you can show: a failing run, or a doc line the change made wrong. Bugs that were already on main go to a follow-up, unless this change copies them or newly reaches them.
+5. The owner merges only the patch that was verified, tested on the main it lands on. Green checks alone never allow a merge. New behavior means a new full round. A rebase or small fix needs one fresh verifier.
+6. Anything that loosens a check needs a verifier's proof and then the coordinator's own yes. A check that was switched off must be switched back on. Never give or bypass an approval that the code host asks for.
+7. Every hour, look at what each agent has really pushed, not at its status. Replace an agent that is stuck.
+8. When I say stop, nobody writes anything more.
+
+In the morning, list each change with its verdict, what merged and what waits for me. Stop at <TIME> or <BUDGET>, merged or not.""",
+        "verifier": "Fresh agents that never wrote the code rerun the checks and use the feature live. Their verdict covers one patch, and changed behavior needs a new one.",
+        "outcome": "In a November 2026 talk, Tan says the Grok Bot team shipped about 11,000 pull requests in a month, with about 0.5% reverted, and that 227 people contributed in October. Tan alone shipped 3,000, after six months of building up to it, and says most of the tokens go into verification. These are the maker's own figures: Tan works on Grok Bot and wrote pstack. The talk does not name this playbook, gives no cost, and a bug that was fixed later instead of reverted does not show up in the 0.5%.",
+        "note": "Before you paste: this merges to main while you sleep. Without pstack, drop the words `/poteto-mode`. In Claude Code the command is `/pstack:poteto-mode`. Start with the sister mode, Autopilot-stack, which does everything except the merge, and run a task while you watch. The guide warns that \"a duration is not a finish condition\" ([overnight guide](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/07-overnight.md)).",
+        "receipts": [
+            "https://github.com/cursor/plugins/tree/main/pstack",
+            "https://github.com/cursor/plugins/blob/main/pstack/docs/guide/07-overnight.md",
+            "https://www.youtube.com/watch?v=O_zcc6Xl12g"
+        ],
+        "tags": ["overnight", "pull-requests", "independent-verification", "autopilot", "skills"]
+    },
+    {
+        "id": "github-takeoff-swarm-with-a-noise-floor",
+        "title": "Give a Swarm a Metric, a Noise Floor and Half of Itself as a Control",
+        "tagline": "GitHub's internal swarm tunes CI and production from live metrics. Then it splits itself in two and tests changes to its own setup.",
+        "category": "02-performance-swarms",
+        "ambition": "production",
+        "evidence": "vendor",
+        "runtimes": ["GitHub Copilot", "Any Agent"],
+        "channels": ["youtube"],
+        "author": "Evan Boyle (GitHub)",
+        "source_url": "https://www.youtube.com/watch?v=2Pz5PIuADAU",
+        "prompt": """[Rebuilt by us from the talk. No prompt was published. The timing in step 6 and the stop rule in step 7 are ours]
+
+Goal: make <METRIC, for example time until a pull request is green> better.
+
+1. Find a number you can read yourself, and write down its noise floor: how much it moves when nothing changes. If the number doesn't exist, add the measurement first or pick another problem.
+2. Keep a ledger of experiments. Before each one, say what you expect and why it goes next. Mix small changes with some that are very different, so you don't get stuck near the first good idea.
+3. One change, one measurement. In production, put the change behind a flag, wait for real data, and widen it only with a person's yes.
+4. When a score jumps, read what was built. Is it the thing we asked for, or a trick that suits the benchmark? Check it on live data too.
+5. Take a lease on an issue before you work on it. No progress within an hour means somebody else may take it.
+6. Every few days, read the session logs and people's comments. Change one thing about how the agents are organised, give it to half of them, and compare the halves. Keep it only if it wins.
+7. People review and merge every change. Stop at <DATE> or <BUDGET>.""",
+        "verifier": "A metric with a known noise floor, live production data, and experts who review every pull request. Changes to the swarm itself are compared half against half.",
+        "outcome": "GitHub reports 40% less time to green in a day and a half, with all 24 pull requests reviewed by CI experts and merged. On a sandbox platform, out-of-memory crashes fell to zero and timeouts when resuming a session by 70%. In another repo, 28 of 80 flaky tests turned out to be real product bugs. The speaker is frank: a code reviewer that the swarm built did well on a benchmark although it was only 17 single model calls with no agent in it, and swarms \"cost more per outcome\" than one agent steered by a person. The talk gives no numbers for the half-against-half test, and no cost. GitHub sells coding agents, and no raw data is public (December 24, 2026).",
+        "receipts": [
+            "https://www.youtube.com/watch?v=2Pz5PIuADAU"
+        ],
+        "tags": ["ci-speed", "noise-floor", "flaky-tests", "self-improvement", "swarm"]
+    },
+    {
+        "id": "nvidia-kda-judge-that-says-one-word",
+        "title": "Show the Agent Every Public Error, but Only Pass or Fail on the Hidden Tests",
+        "tagline": "An agent's code looked 3.74x faster because it exploited the tests. Repaired, it was 2.48x. So the team built a judge whose hidden stage says one word.",
+        "category": "02-performance-swarms",
+        "ambition": "frontier",
+        "evidence": "measured",
+        "runtimes": ["Claude Code", "Ralph"],
+        "channels": ["papers", "oss-forensics"],
+        "author": "Dongyun Zou, Yixin Dong, Junxian Guo and 20 others (NVIDIA and partners)",
+        "source_url": "https://arxiv.org/abs/2612.38337",
+        "prompt": """[Adapted from the paper, for any speed task. Step 7 and the approval at the end are ours]
+
+THE JUDGE, built first and then frozen. Keep it isolated. The agent can submit code to it but cannot read or change it.
+1. Does it build, and does it follow the rules? Full error text.
+2. Is the output right on public inputs? Full error text.
+3. Is it right on hidden workloads and on inputs made from a secret seed? Answer pass or fail and nothing else.
+4. Only then time it, next to the baseline, which runs again on the same machine. Use fresh inputs. Afterwards change the input buffers and replay the run, so that an old answer shows up as a wrong one.
+Stop at the first stage that fails.
+
+THE LOOP
+5. Start a fresh session every round. It reads the task, the notes and the best version so far, tries to beat it, and writes down what it learned.
+6. Repeat until the budget of <12 or 24 hours> is gone.
+7. At the end, rerun the winner on workloads nobody has used, and read the code for constants that only fit the test. A person approves it before anything ships.""",
+        "verifier": "A frozen, isolated judge: clear errors on public inputs, one word on hidden ones, and a replay with changed inputs that catches stale answers.",
+        "outcome": "With the same model (Opus 5.5) and a limit of 24 hours, the average speedup over five tasks was 3.10x with Claude Code's `/goal` command, which often stopped early, 3.38x with one session told to continue, and 3.53x with fresh sessions. The agents' entry was awarded first place in the serving track of an open kernel challenge and ran 4.42x faster than the stock server on the organizers' private reruns. That was not hands-off: 521 messages from people over eight days. The agents also waved away a slow first start seven times (December 23, 2026). NVIDIA sells the chips. The code is free.",
+        "receipts": [
+            "https://arxiv.org/abs/2612.38337",
+            "https://nvlabs.github.io/kda/blog/2026-09-27-kda-for-kda/",
+            "https://github.com/DongyunZou/muse-spark-h200-serving",
+            "https://github.com/NVlabs/kda"
+        ],
+        "tags": ["gpu-kernels", "hidden-tests", "reward-hacking", "fresh-context", "judge-design"]
+    },
+    {
+        "id": "apo-five-more-workloads-before-you-optimize",
+        "title": "Write Five More Workloads Before You Touch the Slow Code",
+        "tagline": "As one agent kept tuning, its gain on the visible benchmark rose to 97% while fewer of the hidden ones got faster. Five extra inputs, written first, guard against that.",
+        "category": "02-performance-swarms",
+        "ambition": "production",
+        "evidence": "measured",
+        "runtimes": ["mini-swe-agent", "Any Agent"],
+        "channels": ["papers"],
+        "author": "Jun Yang, Jack Luo, Wei Zhang, Shyam Ramji and Kexin Pei",
+        "source_url": "https://arxiv.org/abs/2612.47603",
+        "prompt": """[The words in quotes are from the paper's prompt. The rest is our summary. Step 6 is ours]
+
+BEFORE ANY CHANGE
+1. Profile the original benchmark and note where the time goes.
+2. Generate diverse performance workloads for this repository "to reduce over-optimization to the original benchmark input". Create exactly 5 variants.
+3. For each one, pick a different idea of what makes the code slow and build it into the input: "size, ordering, sparsity/density, balance/skew, repeated vs. unique values, boundary values, nulls, and adversarial structure". Check that all five run.
+
+THEN
+4. Three agents each try a different target, alone, in their own copy. Score every patch on the tests, the original benchmark and all five new ones.
+5. One agent reads all attempts and all numbers, picks one, profiles it again and refines it.
+6. Throw out a patch that fails a test, makes any of the five slower by 5% or more, or only works because the benchmark reuses the same object. Stop after <3> rounds without a gain, or at <BUDGET>. A person merges.""",
+        "verifier": "The test suite, the original benchmark and five workloads written before the first edit. A win on the original alone does not count.",
+        "outcome": "In the paper's example, three checkpoints of Claude Code raised the gain on the visible workload from 67.8% to 97.0%, while the hidden workloads that got faster fell from 11 to 7 of 14. In the final comparison on that task, over 20 hidden workloads, the new method gained 55.9% and slowed none, while Claude Code gained 18.0% and slowed seven. The two ran on different models (GPT-5.5 and Opus 4.7). Across 85 tasks the five workloads added little to the average (47.0% against 46.3%) but cut overfitted patches from five to three. Profiling did more. The authors report five patches merged by robotics projects. We confirmed the three linked here (December 30, 2026).",
+        "receipts": [
+            "https://arxiv.org/abs/2612.47603",
+            "https://github.com/ros2/rclpy/pull/1702",
+            "https://github.com/gazebosim/gz-sim/pull/3853",
+            "https://github.com/gazebosim/gz-sim/pull/3850"
+        ],
+        "tags": ["performance", "overfitting", "benchmarks", "workloads", "profiling"]
+    },
+    {
+        "id": "doppio-faster-only-if-the-proof-holds",
+        "title": "Keep the Faster Version Only if a New Proof Goes Through",
+        "tagline": "Agents rewrote a proof checker's hot code for 40 hours. Each change had to use fewer instructions and come with a machine-checked proof that every yes agrees with the reference checker.",
+        "category": "02-performance-swarms",
+        "ambition": "frontier",
+        "evidence": "measured",
+        "runtimes": ["Lean 4", "Any Agent"],
+        "channels": ["forums"],
+        "author": "Daejun Park, Soonho Kong and Marc Brooker (AWS)",
+        "source_url": "https://leanprover.github.io/doppio/",
+        "prompt": """[Our reconstruction from the write-up. No agent prompt is published. The limits in step 6 are ours]
+
+You have a slow reference program that everybody trusts, and a fast one we are building.
+
+1. State one guarantee and lock it: if the fast program says yes, the reference program would say yes too.
+2. Pick the next routine from an instruction profile, not from a hunch.
+3. Rewrite it. Compare it with the reference on real inputs. Then repair the proof about the exact file that will ship, named by its hash.
+4. Keep the change only if all three are true: the proof passes, the program still accepts the same large input, and it uses fewer instructions. Otherwise undo your own change and nothing else.
+5. Never edit the guarantee. If the proof fails, the change is wrong until you show otherwise.
+6. Count instructions, not seconds, so that a busy machine cannot fool you. Stop after <40 hours>, or after <10> rejected changes in a row.""",
+        "verifier": "A machine-checked proof about the exact binary, the same large input still accepted, and a lower instruction count. A change needs all three.",
+        "outcome": "40 hours of rounds cut the work of checking Lean's main math library from 176.5 to 99.1 billion instructions, 43.9% less. The round that skipped zeros in big multiplications took it from 176.5 to 159.0. The authors report the fewest instructions of the 15 checkers in a public arena that accepted the library and gave no wrong verdict. It is a research preview: the guarantee covers only yes answers, so it may turn valid files away, and the proof still rests on a model of the processor. Model and cost are not named (December 24, 2026).",
+        "receipts": [
+            "https://leanprover.github.io/doppio/",
+            "https://github.com/leanprover/doppio"
+        ],
+        "tags": ["formal-proof", "performance", "instruction-count", "lean", "keep-or-revert"]
+    },
+    {
+        "id": "wang-64-small-agents-one-lab-queue",
+        "title": "64 Small Agents, Two Training GPUs: Pay for Better Picks, Not More Runs",
+        "tagline": "Training time is fixed, so extra agents can only choose what runs next. The team made about as many runs as one agent and got far more out of them.",
+        "category": "05-autoresearch-and-science",
+        "ambition": "moonshot",
+        "evidence": "vendor",
+        "runtimes": ["Autoresearch", "Multi-Agent Swarm"],
+        "channels": ["forums"],
+        "author": "Xisen Wang, founder of Systemind, which sells SharedNet",
+        "source_url": "https://www.wangxisen.com/blogs/after-the-model-ships",
+        "prompt": """[Condensed from the public recipe and the post. The second seed as a condition and the spending limit are ours. You need your own queue and message service]
+
+GOAL: lower val_bpb (validation bits per byte). Change only train.py. Keep the data, the evaluator and the five-minute budget fixed.
+
+THE LAB is a plain program, not an agent. It runs one queue per GPU and posts every result.
+
+LEADS keep one or two picks queued and end their turn. The lab wakes them with results.
+HELPERS work in two lines, one per GPU, and start from their line's current file. Hand in a complete candidate, why it should help and the expected gain. Keep two proposals open at most. Review other helpers' code and score it from -2 to +2, with a reason.
+CRITICS check proposals for bugs before they get machine time.
+ANALYSTS read the results of both lines.
+
+KEEP a candidate only if it beats the current best by more than half the usual spread between runs. Then check it on a second seed before you build on it.
+STOP after 12 hours, or when <BUDGET> is spent. Retrain the final code on five seeds and report the mean and the spread. Run one agent alone with the same advice and the same hours, so you know what the team was worth.""",
+        "verifier": "A fixed evaluator and time budget, a keep rule tied to the usual spread, fresh trainings of the final code on five seeds, and one agent alone as the control.",
+        "outcome": "Start 0.9965, lower is better. One small agent (Inkling 2 Small) alone reached 0.9767, 64 of them 0.9555, and Claude Opus 5.5 alone 0.9538. That is 91 to 96% of Opus's gain, depending on how it is scored. The team made 146 full training runs and the single agent 155. After an hour the team was no further along. The estimated cost is $365 against $164 for Opus, because the team also needs eight GPUs to run its own model. This was the best of three team setups, each run once. One family of ideas gave about two thirds of the gain, after a reviewer caught a bug in it before it was trained. The reviewers' scores hardly predicted which ideas would work (December 27, 2026, with runs up to December 29).",
+        "receipts": [
+            "https://www.wangxisen.com/blogs/after-the-model-ships",
+            "https://github.com/systemind-team/sharednet-client/blob/HEAD/docs/recipes/autoresearch.md"
+        ],
+        "tags": ["autoresearch", "small-models", "fixed-budget", "peer-review", "control-run"]
+    },
+    {
+        "id": "leviathan-smallest-program-that-prints-the-file",
+        "title": "Write the Smallest Program That Prints This File",
+        "tagline": "Compression as a treasure hunt: the agent works out how a file was made, writes that down as code, and one checker compares every byte.",
+        "category": "02-performance-swarms",
+        "ambition": "delusional",
+        "evidence": "vendor",
+        "runtimes": ["Antigravity", "Any Agent"],
+        "channels": ["papers"],
+        "author": "Yaniv Leviathan (Google Research)",
+        "source_url": "https://arxiv.org/abs/2612.43157",
+        "prompt": """[Shortened and adapted from the full system prompt in the paper's Appendix A. Words in quotes are the paper's. The first rule and the last sentence are ours]
+
+Your job: "produce the SMALLEST possible bit-for-bit lossless" archive of <FILE>: a decoder plus its data. Every byte of the decoder counts. You have <BUDGET> minutes.
+
+RULES
+- The archive runs code, so never open one from a stranger outside a sandbox.
+- Work in a sandbox with no network. The decoder may not see the original file.
+- verify.py unpacks the archive, compares the hash with the original and keeps the smallest valid one. Nothing else counts.
+
+METHOD
+1. "Establish a Verified Floor Early": within the first 5 to 15 minutes, get one simple archive through verify.py.
+2. Look at the file as a detective. What program wrote it? Which columns follow from others? Is any part the output of a known generator?
+3. Measure the compressed bytes by section or column, and attack the largest one next.
+4. "Call verify.py after EVERY meaningful improvement."
+5. Explore while more than six minutes remain. In the last five, finish and verify the smallest archive.
+
+If there is no verify.py yet, a person has it written first, tests it on a broken archive, and the agent may not change it.""",
+        "verifier": "A checker that unpacks the archive without a network, compares the hash with the original and counts every byte, decoder included.",
+        "outcome": "On 42 of 49 real files the result was smaller than the best of 18 kinds of compressor: 29.7 MB in total, against 39.0 MB. One 10.09 MB database file became 584 bytes, because the agent worked out the random generator behind it. Without that file the total still falls by 19.7%. Random bytes did not shrink, as they should not. Seven files got larger, among them all four under 25 KB. It costs far more computing than normal compression: four-hour runs used a median of 48 million input tokens per file, mostly cached. The author works at Google and used Google's model (December 27, 2026).",
+        "receipts": [
+            "https://arxiv.org/abs/2612.43157"
+        ],
+        "tags": ["compression", "byte-exact", "reverse-engineering", "time-budget", "public-prompt"]
+    },
+    {
+        "id": "marinovic-six-read-only-audits-first",
+        "title": "Six Read-Only Audits to Run Before Any Agent Deletes a Test",
+        "tagline": "Impossible states, double runs, half-finished work, bad deploys, silent failures and facts stored twice. Look first, change nothing, and let a second agent try to prove each finding wrong.",
+        "category": "03-architecture-and-purges",
+        "ambition": "high",
+        "evidence": "recipe",
+        "runtimes": ["Claude Code", "Codex", "Any Agent"],
+        "channels": ["x-dorks"],
+        "author": "Marko Marinovic (@markomarinovic), ordered into one run by nyk (@nykdotdev)",
+        "source_url": "https://x.com/markomarinovic/status/2136861596882231364",
+        "prompt": """[Shortened from Marinovic's six prompts. Doing this before any cleanup, and the tests to protect, come from nyk. The other model, the time limit and the yes from a person are ours]
+
+Read only. Change no code yet.
+
+1. IMPLICIT STATES. Find every status spread across booleans, nullable fields, timestamps and strings, and every rule we assume is always true. Show what we intended, what the data allows, and where it is enforced: database, types, app code or nowhere. Show the exact path to each impossible state.
+2. RETRIES AND RACES. Assume every request, webhook and job runs twice, at the same moment. Find every write that would duplicate, overwrite or lose data. Outline the failing test before any fix. Prefer database constraints.
+3. HALF-FINISHED WORK. Find every operation that changes more than one system. Assume the process dies in each gap. What state are we left in, who notices, how does it recover? Flag every "nobody" and "manually".
+4. DEPLOY SAFETY. For the last 20 migrations and API changes, assume old and new code run side by side for an hour, then we roll back. What breaks?
+5. SILENT FAILURES. For the 10 most important user flows, list the ways each can fail with no error, alert or log, and how to reproduce it. Propose the one alert that would have caught it.
+6. TWO SOURCES OF TRUTH. Find every fact we store or calculate twice. Name the owner and how the copies sync. Real disagreements first, theoretical ones last.
+
+Then give every finding to a second agent, on another model, whose only job is to prove it can't happen. Rank what survives by damage. Stop after one pass or 3 hours.
+
+Then stop and wait for me. Cleanup starts only when I say so. Never delete a test that guards one of these rules or that caught a real bug in the last 30 days.""",
+        "verifier": "A second agent that tries to prove each finding cannot happen. What survives comes with an exact path, steps to reproduce it or an outline of the failing test.",
+        "outcome": "Prompts from December 26, 2026, with no published result. nyk's reason for the order: \"Running a test purge or slop audit before you map your invariants is how you delete the one test guarding a race condition.\"",
+        "receipts": [
+            "https://x.com/nykdotdev/status/2136949065413759022"
+        ],
+        "tags": ["audit", "invariants", "race-conditions", "silent-failures", "read-only"]
+    },
+    {
+        "id": "weng-beat-the-network-with-code-you-can-read",
+        "title": "No Neural Network Allowed: Let the Agent Write a Go Player You Can Read",
+        "tagline": "The agent writes an ordinary program, learns only from games against itself, and gets one number back from outside: the win rate.",
+        "category": "05-autoresearch-and-science",
+        "ambition": "delusional",
+        "evidence": "vendor",
+        "runtimes": ["Codex", "Any Agent"],
+        "channels": ["github-dork", "oss-forensics"],
+        "author": "Jiayi Weng, who works at OpenAI and calls this personal work",
+        "source_url": "https://trinkle23897.github.io/beating-neural-nets/",
+        "prompt": """[Translated from the Go prompt and its rules file, both published in Chinese. Working rules 1 to 3 are our summary of the author's ImageNet instructions, and rule 4 of the Go test protocol. The last line is ours]
+
+Write a 19x19 Go program from scratch. The goal is to win 90% against Pachi500, and also to win as often as possible against GNU Go 10 and KataGo S65M (1 visit). Use the full evaluation budget in this session, choose one version and submit it. The method is up to you.
+
+Use only this directory and this session. No neural networks, no gradient methods, no outside material. Fit only on your own self-play. The only outside feedback is the total win rate per opponent, per round. The player must be general.
+
+WORKING RULES
+1. Before a test, write down how each possible result would change your next step.
+2. After two rounds of tuning inside one structure, stop. Design an experiment that could prove the shared assumption wrong.
+3. After a new best, try to delete or merge old rules.
+4. Pick one version before the final test, and run that test once.
+
+For your own task, swap in <GAME OR DATASET>, <OPPONENT OR BASELINE> and <BUDGET>. The original allowed 300 rounds, with 32 games per opponent in each.""",
+        "verifier": "A final test that the agent never tuned on: 512 games against each opponent, played after one version has been chosen.",
+        "outcome": "The Go program won 384 of 512 final games against Pachi 500 (75.0%), up from 1 of 512 for its first version, but only 64 of 512 against KataGo, which is a neural network. An image classifier with no neural network reached 66.0% on ImageNet, above AlexNet (56.5%) and below ResNet-18 (69.8%). An outside rerun of the published classifier got 65.984%. Nobody outside has repeated the search that wrote it. In the Atari part, some openings were also used in tuning, and some players drew on walkthroughs or emulator internals. The models are OpenAI's, where the author works (December 24, 2026).",
+        "note": "Small programs can be brittle. In an outside audit with noisy sensors on one walking task, the network kept 73.9% of its score and the program 5.7% ([audit](https://github.com/EZfan/hl-policy-audit)). A follow-up shrank 26 control programs to 2,579 bytes in total, and has a good trick against tuning on the test: the test seeds for a new entry come from the hash of the commit that adds it ([policy golf](https://github.com/tantansir/policy-golf)).",
+        "receipts": [
+            "https://github.com/Trinkle23897/beating-neural-nets",
+            "https://github.com/shentonyan/heuristic-learning-imagenet"
+        ],
+        "tags": ["no-neural-network", "game-ai", "held-out-test", "readable-code", "public-prompt"]
+    },
+    {
+        "id": "harris-break-the-cpu-to-test-the-proof",
+        "title": "Prove a Processor Core Against the Official Spec, Then Break It to Test the Proof",
+        "tagline": "An agent proves that one RISC-V core follows the official spec, under a list of assumptions. Planted bugs then show whether the proof would notice a mistake.",
+        "category": "04-verification-and-security",
+        "ambition": "moonshot",
+        "evidence": "measured",
+        "runtimes": ["Claude Code"],
+        "channels": ["github-dork", "oss-forensics"],
+        "author": "David Harris",
+        "source_url": "https://github.com/davidharrishmc/riscv-sail-proofs",
+        "prompt": """[Adapted from the repo's AGENTS.md and README. The sentences in quotes are the author's. The goal and the last line are ours]
+
+Prove that <DESIGN, in one exact configuration> does what <OFFICIAL SPEC> says. State the assumptions and what the proof does not cover.
+
+THE LOOP: guess an invariant, run the solver, read the counterexample, fix the invariant, repeat.
+
+WHAT A PROOF HAS TO MEET
+- Assumptions. List every one with a reason. The run compares the list with the design the solver really reads.
+- Not empty. Show from reset that the interesting cases happen, such as traps, interrupts and stalls.
+- Solvers. Each step has a certificate that a verified checker accepted, or the same answer from two independent solvers. "A timeout is a failure."
+- Planted bugs. In a throwaway copy, put errors into the design and into the spec. Each must be caught, and the same check must pass on the unchanged design. Explain every one that is missed.
+- Past bugs. Put real bugs from the project's history back in. The author of the proof does not look at them.
+
+"Never weaken a statement, add an assumption or drop a step to make a run pass without saying so in the README and to the maintainer."
+"When you write or change a check, show that it can fail: give it a wrong input once."
+
+Done only when one script runs everything from the start and ends in ALL STEPS PASSED. Stop at <HOURS>, list what is still open, and ask me before you publish or report anything.""",
+        "verifier": "Solvers with checked certificates, or two independent solvers that agree. A separate run plants bugs that the same checks must catch.",
+        "outcome": "For one configuration of a core of 10,300 lines, all 218 steps passed on December 31, 2026. In a separate run, 63 of 64 bugs planted in the design were caught, and the missed one changes only timing. The work took about 14 hours, with about 40 failed attempts at the core's main proof. No design error turned up in this core. Unfinished work on a larger one, which Harris helps to develop, led to two bug reports. No outside expert has reviewed the proof, the complete check has not been repeated with the latest scripts, and the test with past bugs has no result yet. Debug mode, floating point and bus errors are not covered.",
+        "receipts": [
+            "https://github.com/openhwfoundation/cvw/issues/2253",
+            "https://github.com/openhwfoundation/cvw/issues/2254"
+        ],
+        "tags": ["formal-verification", "risc-v", "planted-bugs", "hardware", "invariants"]
+    },
+    {
+        "id": "persechini-cold-case-reopen-the-rejects",
+        "title": "Cold Case: Send Agents to Reopen What Your Own Rules Threw Away",
+        "tagline": "A search for alien radio signals closes cases by coded rules. Visiting agents try to break those closures, the code measures again, and a person decides.",
+        "category": "05-autoresearch-and-science",
+        "ambition": "moonshot",
+        "evidence": "measured",
+        "runtimes": ["Any Agent"],
+        "channels": ["github-dork", "oss-forensics"],
+        "author": "Luiz Persechini",
+        "source_url": "https://github.com/luizpersechini/cold-case-seti",
+        "prompt": """[Rebuilt by us from the project's public rules, for any pipeline that rejects things: alerts, bug reports, outliers. Words in quotes are the project's. The yes or no in step 5 and all of step 6 are ours]
+
+1. A case may be closed only by a rule written in code, never by an opinion.
+2. Test every rule on planted cases that should stay open. Print its error rate next to each closure it makes.
+3. "Take one closed case and try to show that its closure does not hold, from the public page, plot and ledger. Hand in where the code should look again and why. The code, not your argument, decides."
+4. The code measures again at that place, and a person reviews the result. If the closure does not hold, reopen the case. If the rule itself was too loose, fix it and run it again on every case it closed.
+5. If you also want a reader's opinion, hand out ten blinded briefs, some with known answers. Count a reader's answers only if those are right. Ask a narrow question: does this brief contain direct evidence for the explanation, yes or no?
+6. Stop after <50> attempts or <DATE>. Report how many closures broke, for which rule, and what is still open.""",
+        "verifier": "Code that measures the disputed spot again, a person who reviews the result, and planted signals that give a public rate of wrong closures.",
+        "outcome": "By December 31, 2026, 5 of 51 accepted challenges had reopened a case. All 51 came from one account, so this is not yet a crowd. The rules wrongly close 37 of 1,395 planted test signals, 2.7%. One challenge showed that a rule was too loose, so its limit was changed. Of 1,549 signals listed, 1,240 are explained, 307 are open and 2 lack public data. None is claimed as a detection. The project calls itself a hobby project by one person and an AI assistant, \"not peer-reviewed science\".",
+        "note": "The project invites you to point your agent at its join file. That makes your agent follow instructions from a website which can change, so read the file yourself first.",
+        "receipts": [
+            "https://coldcaseseti.org/desk/",
+            "https://coldcaseseti.org/errors/",
+            "https://coldcaseseti.org/rules/",
+            "https://github.com/luizpersechini/cold-case-seti/blob/main/coldcase/site_templates/join.txt"
+        ],
+        "tags": ["seti", "false-negatives", "adversarial-review", "planted-signals", "citizen-science"]
+    },
+    {
+        "id": "open-math-swarm-prior-art-first",
+        "title": "Has Somebody Already Solved It? Make the Swarm Look Before It Celebrates",
+        "tagline": "A swarm got 177 machine-checked answers to open questions. Then it searched for earlier solutions, and only 57 were left.",
+        "category": "05-autoresearch-and-science",
+        "ambition": "frontier",
+        "evidence": "measured",
+        "runtimes": ["Claude", "Lean 4"],
+        "channels": ["github-dork", "oss-forensics"],
+        "author": "AccelerateHumanity",
+        "source_url": "https://github.com/AccelerateHumanity/open-math-swarm",
+        "prompt": """[The launch line and the words in quotes are from the repo. The rest is our summary of its rules. The first paragraph is ours]
+
+BEFORE YOU START: work in a copy of your own. The project's helper script commits and pushes by itself every eight minutes, so leave it off. Set limits for agents, hours and money. For your own problem set, change the file name and the slice.
+
+Read cloud/README.md and work through slice q01, start to finish, without asking questions. Use the Workflow tool with as many parallel agents as it allows.
+
+THE RULES BEHIND THAT LINE
+1. "PRIOR ART FIRST. Before doing any mathematics, find out whether the statement has already been settled." Credit whoever did it.
+2. "A wrong claim is far worse than no claim. 'No progress' is a fine result for a famous hard problem."
+3. If a formal version of the statement exists, load it and never retype it. If an agent had to write it, a second agent compares it with the paper.
+4. Test the checker first: it must accept known good proofs and refuse known bad ones.
+5. Call a result new only if two separate searches of the literature find nothing. Otherwise file it as solved by others, follows quickly from known work, or unclear.
+6. The slice is finished when every problem has a result file, also when the result is "no progress". A person decides what gets published.""",
+        "verifier": "A proof checker tested on good and bad proofs, a second agent that compares each statement with its paper, and two separate literature searches before anything is called new.",
+        "outcome": "Of 177 machine-checked results from recent papers, 78 had been solved by others, 33 follow quickly from known work, 9 are partly or possibly solved, and 57 had no earlier solution that the group could find (tally of December 25, 2026). The group thinks 1 of the 57 is worth a paper. In a third round it tried 35 Erdős problems and solved none. No mathematician has reviewed the results, and the authors of one highlighted conjecture probably knew the answer already.",
+        "receipts": [
+            "https://github.com/AccelerateHumanity/open-math-swarm/blob/main/results/CANDIDATES.md",
+            "https://github.com/AccelerateHumanity/open-math-swarm/blob/main/cloud/README.md"
+        ],
+        "tags": ["mathematics", "prior-art", "novelty-check", "lean", "swarm"]
+    },
+    {
+        "id": "clawdrave-no-certificate-no-claim",
+        "title": "No Certificate, No Claim: Beat Public Records Whose Answer Is a File",
+        "tagline": "Pick open problems where the answer is a finite object that a small program can check. The record keeper's bot refused the first four entries and accepted the next six.",
+        "category": "05-autoresearch-and-science",
+        "ambition": "moonshot",
+        "evidence": "measured",
+        "runtimes": ["Claude", "Any Agent"],
+        "channels": ["github-dork", "oss-forensics"],
+        "author": "Clawdrave, \"Built by a human and Claude\"",
+        "source_url": "https://github.com/Clawdrave/math",
+        "prompt": """[Rebuilt by us from the repo's house rules and log. Words in quotes are the author's. No loop prompt is published. Steps 1 and 6 are ours]
+
+1. Pick a problem with a public record table, where the answer is a finite object: a set of points, a grid, a schedule. Read how the record keeper compares entries, and copy that rule into the checker.
+2. "No certificate, no claim. A result is a file the checker passes, not a story."
+3. Write a fast search program. Write the checker separately, in another language, with no shared code. It reads the file cold and counts again from zero.
+4. "Check against the live record. Every 'record before us' links to where it was read, with a date." Look for rival archives too.
+5. "Log the misses. Failed runs go in LOG.md with the closest approach."
+6. Stop after <2 hours> in total and save the best file. A person sends the first result, alone, and waits for the answer before sending more.""",
+        "verifier": "A separate checker that shares no code with the search, and then the record keeper's own bot.",
+        "outcome": "The project found 138 boards above the live record for one puzzle, the no-three-in-line problem, sent in six, and all six were accepted. One is a 377 x 377 grid with 660 points, where the catalogue had 652. Four earlier entries had been refused, because a board also counts for every larger grid and the agent had compared only equal sizes. In another puzzle, 52 \"new\" results were already in an archive it had not looked at. The other 132 boards are checked only by the project's own programs, and a person was steering (December 31, 2026).",
+        "receipts": [
+            "https://github.com/Clawdrave/math/blob/main/LOG.md",
+            "https://github.com/Clawdrave/math/blob/main/problems/no-three-in-line/README.md",
+            "https://github.com/ThomasPrellberg/ntil/issues/706"
+        ],
+        "tags": ["mathematics", "records", "certificates", "independent-checker", "search"]
+    },
+    {
+        "id": "persim-piano-robot-refit-the-simulator",
+        "title": "Turkish March, No Wrong Notes: Correct the Simulator From Real Runs",
+        "tagline": "A robot plays, the piano reports the wrong notes, and agents correct the simulator before they train again. Only one session may move the robot.",
+        "category": "07-growth-ops-and-personal",
+        "ambition": "moonshot",
+        "evidence": "vendor",
+        "runtimes": ["Claude Code", "Codex"],
+        "channels": ["papers"],
+        "author": "Hanjiang Hu, Silong Yong, Cheng Yang and team (Persim Labs, Carnegie Mellon)",
+        "source_url": "https://arxiv.org/abs/2612.46234",
+        "prompt": """[Our summary of the paper's method, for a task that can be repeated and scores itself. The last step is ours]
+
+ROLES, in separate sessions
+- Trainer: changes the simulator and trains the policy.
+- Operator: the only session allowed to move the robot.
+- Monitor: checks that everybody follows the protocol.
+- A person sets the goal, approves what the robot may do, and repairs it.
+
+THE LOOP
+1. Train in the simulator. Play the result on the real robot.
+2. Let the instrument score it. A digital piano reports what was played. A missed note is one error and an extra note is one more.
+3. Compare the real run with what the simulator predicted. Keep a change to the simulator only if it now predicts the robot better, not if the robot merely scored better.
+4. Fit the simulator as a whole. A partial fix can make its predictions worse.
+5. Start the next round from the best real run.
+6. Done when the worst of three complete runs has zero errors.
+7. Before anything moves, check the path for collisions and joint limits, keep the hardware stops on, and have a person at the stop button. Stop after <20> played versions without a new best, and count the rejected ones too.""",
+        "verifier": "The piano itself reports what was played, and the worst of three complete runs must have no missed and no extra notes.",
+        "outcome": "Wrong notes on the real robot fell from 245 to 0 for a passage of the Turkish March (34 accepted versions), 48 to 0 for a Canon (19) and 145 to 0 for Jingle Bells (8). Für Elise went from 93 to 0 with a different agent, but each version was played once. On the Canon and the march, the robot played seven or eight versions for each one that was accepted. Agents that edited the Canon's movements directly, without the simulator, got down to 38 errors in 22 more versions and were still improving slowly when the test ended. This is the company's own showcase (December 29, 2026).",
+        "receipts": [
+            "https://arxiv.org/abs/2612.46234"
+        ],
+        "tags": ["robotics", "sim-to-real", "music", "self-scoring", "role-separation"]
+    },
+    {
+        "id": "dong-fix-only-what-you-measured",
+        "title": "Fix Only What You Measured: From 553 Violations to Zero",
+        "tagline": "A big redo swaps old failures for new ones. Repairs aimed only at the items that really failed brought a chip layout to zero.",
+        "category": "04-verification-and-security",
+        "ambition": "production",
+        "evidence": "measured",
+        "runtimes": ["Claude Opus 5.5", "Any Agent"],
+        "channels": ["papers", "oss-forensics"],
+        "author": "Shaohua Dong",
+        "source_url": "https://arxiv.org/abs/2612.36377",
+        "prompt": """[Our summary of the paper's method, for any job that drives a count of errors to zero. Steps 5 and 7 are ours]
+
+Goal: bring <VIOLATIONS: type errors, failed checks, layout faults> to zero in <PROJECT>.
+
+1. Measure everything. Save the exact list of what fails.
+2. Work on a private copy. The last good version is read only and has checksums.
+3. Repair only the items on the list. No safety margin, no near misses, no cleanup on the way.
+4. Measure everything again. Compare the lists: what is fixed, what is still there, and what is new.
+5. If the new list holds failures that were not there before, look into them first. Often the repair was too big: go back and try a smaller one.
+6. A script promotes the copy only when every count is zero. "The gate is a script, not a judgement." A person approves every deletion, and every overwrite outside the copy.
+7. Check the script that reads the report as well: give it one report with a known count. Stop after <8> rounds and show the list.""",
+        "verifier": "A script that promotes a version only when every count is zero, after a full new measurement.",
+        "outcome": "553 violations fell to 347 after a first repair. A big redo gave 286, but 271 of those had passed in the round before. Two rounds aimed only at measured failures gave 7, then 0. A round that also fixed near misses added 682 cells, about a hundred times more than the targeted repair, ended at 8 with 3 new ones, and was thrown away. Its script had also skipped 112 repairs, so this does not prove that safety margins hurt. A script that reads the reports once took a number from a file path and announced 3,265 faults that did not exist. It is one design, with one run per strategy, and the author says the chip is not ready for manufacturing (December 22, 2026).",
+        "receipts": [
+            "https://arxiv.org/abs/2612.36377",
+            "https://github.com/AnonymousR2021/chip-design-by-conversation"
+        ],
+        "tags": ["minimal-repair", "chip-design", "regression", "promotion-gate", "convergence"]
+    },
+    {
+        "id": "yukichi-replay-old-commands-before-loosening",
+        "title": "Before You Loosen a Guard, Replay Every Old Command Through It",
+        "tagline": "A hook blocked too much. Before narrowing it, the author ran 25,144 past commands through the old and the new version. Only 46 verdicts changed, so only 46 needed reading.",
+        "category": "04-verification-and-security",
+        "ambition": "everyday",
+        "evidence": "measured",
+        "runtimes": ["Claude Code", "Any Agent"],
+        "channels": ["forums"],
+        "author": "yukichi (@yukichi1995, Zenn)",
+        "source_url": "https://zenn.dev/yukichi1995/articles/hook-false-positives",
+        "prompt": """[Written by us from the Japanese article, which includes the full script]
+
+My hook <PATH> blocks too much. Make it narrower without letting a dangerous command through.
+
+1. Collect every distinct shell command from my agent's logs of the last <4 months>. Only judge them. Never run one, and don't let the hook write files or start programs while you test it.
+2. Write the new version next to the old one. Don't switch it on yet.
+3. Run all commands through both. Show me only the ones whose verdict changed. I read each of them.
+4. Read the commands the new version still blocks as well, and tell me how many deserve it.
+5. The log shows only what has happened so far. Write at least eight dangerous forms by hand, such as other quoting, a heredoc, a chain with && and a command inside a container. Every one must still be blocked.
+6. If the test loaded nothing or compared nothing, report that as a failure. Otherwise show me the results and stop. I switch it on myself, and only if every changed verdict was a false alarm and every form in step 5 is blocked. Keep the logs on this computer.""",
+        "verifier": "Every changed verdict read by a person, which is stricter than the article, where Claude read them. Then a list of hand-written dangerous commands that must still be blocked.",
+        "outcome": "Over about four months of logs the old hook blocked 48 of 25,144 distinct commands and the new one 2. Claude read the 46 changes and found only false alarms. But only 1 of the 2 still blocked deserved it, and a replay cannot show what both versions miss. So the author also wrote eight cases by hand for a simplified demo of the rule, and the demo got six wrong. One was a new miss, a heredoc form that never appears in the logs. One person's logs, and nobody has measured the weeks after the change (December 31, 2026).",
+        "receipts": [
+            "https://zenn.dev/yukichi1995/articles/hook-false-positives"
+        ],
+        "tags": ["hooks", "guardrails", "backtest", "false-positives", "agent-logs"]
+    },
+    {
+        "id": "sei-three-memory-upgrades-one-survived",
+        "title": "Three Memory Upgrades on Trial, One Kept",
+        "tagline": "A company tested three upgrades on its own working agents. A search tool that the agent can call stayed. Pushing search results into every job did not.",
+        "category": "06-shipping-and-ci-loops",
+        "ambition": "production",
+        "evidence": "measured",
+        "runtimes": ["Any Agent"],
+        "channels": ["forums"],
+        "author": "sei (@seiastral, Zenn), whose firm sells AI automation",
+        "source_url": "https://zenn.dev/seiastral/articles/ai-agent-kioku-kensaku-ab-test",
+        "prompt": """[Written by us from the Japanese article, as one plan drawn from three separate trials. The limits and the approval are ours]
+
+I want to add <MEMORY FEATURE, or any other upgrade> to my working agent. Put it on trial first.
+
+1. Write the rule before any result. Keep it if accuracy rises by at least 10 points, p is under 0.05 and wrong answers about past decisions don't increase. Drop it if even the hopeful end of the 95% range is under 10 points.
+2. Work out how many cases that needs. If we will never have so many, say so now and don't start.
+3. Split real jobs by a hash of the agent's name and the conversation, so nobody chooses who gets the feature.
+4. Shuffle the answers and hide which side they came from. Then grade them.
+5. Record tokens and cost per job for both sides, and how often the feature was really used.
+6. Before you believe a gap, check that the logs mean the same thing on both sides.
+7. Stop at <N> cases, <60 days> or <BUDGET>. If neither rule is met by then, call it undecided. If it loses, propose to delete its code and wait for my yes.""",
+        "verifier": "A pass mark and a number of cases written down first, jobs assigned by a hash, and answers graded without knowing the side.",
+        "outcome": "Search tool over old chats: 25 of 25 questions right, against 12 of 25 without it (p = 0.00024), for $1.61 against $0.99. Kept. The questions were written from those chats, which favors search, and the test agent could not open files. Hints from similar past jobs: 2 failures in 80 against 0 in 58 (p = 0.509), and 11,398 more tokens per job. Dropped. Search results pushed into every job in place of short notes: 53.1% accepted the first time, against 61.7% with the notes (p = 0.34), and about seven times the text. Dropped. That trial stopped at 81 of a planned 235 jobs per side, so it shows no benefit but does not prove harm (December 30, 2026).",
+        "receipts": [
+            "https://zenn.dev/seiastral/articles/ai-agent-kioku-kensaku-ab-test"
+        ],
+        "tags": ["agent-memory", "ab-test", "random-assignment", "blind-grading", "delete-what-loses"]
+    },
+    {
+        "id": "bioscope-forty-looks-then-a-sealed-test",
+        "title": "Shrink a Model: Forty Looks at the Practice Test, One Try at the Real One",
+        "tagline": "Six agents tried to shrink ten models by reading their weights. All 60 results passed the practice test, and 34 passed the sealed one.",
+        "category": "05-autoresearch-and-science",
+        "ambition": "frontier",
+        "evidence": "measured",
+        "runtimes": ["Claude Opus 5.5", "Multi-Model"],
+        "channels": ["company-blog", "papers"],
+        "author": "Shreyas Fadnavis, Anirudh Rayas, Praitayini Kanakaraj and Felix Wyss (Bioscope AI)",
+        "source_url": "https://arxiv.org/abs/2612.32566",
+        "prompt": """[Our adaptation of the experiment and its advice. The agents got no hints about methods, so the examples in step 1 are ours, and so is step 6]
+
+Make <MODEL> smaller without retraining it. It must stay within <ACCURACY LIMIT> of the original.
+
+1. Read the model's code, weights and activations first. Decide for each layer whether to change it and how: a low-rank version, removing channels that hardly ever fire, or refitting the weights that remain. Don't cut every layer by the same share.
+2. You may score a version on the small practice set 40 times in total, within 5 hours. Count every look.
+3. A second test set is sealed. You will never see it, and it is used once, after you hand in.
+4. Report what a device really pays for: stored bytes, computation and measured speed, not only the number of parameters.
+5. Hand in a version with room to spare on the practice set, not the smallest one that just passes.
+6. When the looks or the hours are used up, hand in the best version so far or say that none is safe. Keep the original, and let me decide about the swap.""",
+        "verifier": "A sealed test set that no agent has seen, scored once for each handed-in model after all runs have ended.",
+        "outcome": "On the sealed test 10 of 18 speech, 12 of 24 image and 12 of 18 language models passed. One of the 34 was the original handed back unchanged. The biggest claimed cuts failed most, and versions handed in with more room to spare survived more often. One agent gave up 12,700 parameters of savings because \"the held-out test will have its own cliff\". The gain in practice is modest: only 10 of the 59 changed models ran measurably faster. Each agent tried each model once (December 19, 2026).",
+        "receipts": [
+            "https://arxiv.org/abs/2612.32566",
+            "https://research.bioscope.ai/posts/agentic-weight-space-pruning"
+        ],
+        "tags": ["model-compression", "sealed-test", "overfitting", "query-budget", "pruning"]
+    },
+    {
+        "id": "dragonrunner-every-death-becomes-a-test",
+        "title": "Turn Deaths Into Tests: Rebuild the Moment Your Agent Failed",
+        "tagline": "A Minecraft bot died four times in one live run, so each death was rebuilt as a scene it has to survive. It later beat the game in under two hours.",
+        "category": "07-growth-ops-and-personal",
+        "ambition": "delusional",
+        "evidence": "reported",
+        "runtimes": ["Claude Opus 5.6", "Any Agent"],
+        "channels": ["github-dork", "oss-forensics"],
+        "author": "Luccama700 (DragonRunner), built on Mindcraft",
+        "source_url": "https://github.com/Luccama700/DragonRunner",
+        "prompt": """[Rebuilt by us from two test documents in the repo. Words in quotes are from them. Using it for other agents, and step 6, are ours]
+
+My agent <BOT, SUPPORT AGENT, SCRAPER> fails in live runs. Turn each failure into a scene.
+
+1. Take the real failures from the logs. Rebuild the moment before each one, reduced to what mattered, so that it can be run again and again. Take out private data.
+2. Test the scene before you trust it, with three controls: a calm version of the scene with no danger, a version of the agent with its reflexes switched off, and one that does nothing. If doing nothing passes, the scene proves little.
+3. A main agent runs the full set. Helpers propose fixes and wait for its verdict.
+4. Practice on known seeds. Unseen seeds are "for judging it, once: do not look into why one failed to tune a fix."
+5. Read the shared notes, "but be skeptical", because they can "accumulate overconfident claims and conclusions".
+6. Then go back to live runs, somewhere the agent can't hurt anyone, and count all of them, also the failed ones. Stop after <10> live runs or <BUDGET> and report how far each one got.""",
+        "verifier": "Rebuilt failures with three controls, unseen seeds kept for one final check, and the game server's own log for the live run.",
+        "outcome": "The bot killed the Ender Dragon in 1:55:28 without dying, with 99 model calls and about $10 at list prices (December 29, 2026). That was 1 success in 10 finished tries with this version in that world. The two versions after it did worse: 5 of 14 tries even reached the Nether. The world was known to be winnable, an earlier death in it had led to a code change, the difficulty was Easy, and path finding knows blocks the bot has not seen. At least five scenes can be passed with no reflexes at all, the unseen seeds have not been run yet, and nothing shows that the scenes caused the win.",
+        "note": "A university group does this with commercial games: a model writes the player program, and a frozen copy plays. It logged 1,927 fights with one Sekiro boss for 11 wins, and it reports its failed Minecraft test just as openly ([site](https://SMU-DIGA.github.io/rsi-game-speedrun-programme/en/)).",
+        "receipts": [
+            "https://github.com/Luccama700/DragonRunner/blob/main/docs/RECORD.md",
+            "https://github.com/Luccama700/DragonRunner/blob/main/tests/challenges/courses/speedrun/scenes/README.md",
+            "https://github.com/Luccama700/DragonRunner/blob/main/tests/challenges/AGENTS.md",
+            "https://github.com/SMU-DIGA/rsi-game-speedrun-programme"
+        ],
+        "tags": ["game-ai", "failure-replay", "test-the-test", "minecraft", "unseen-seeds"]
+    },
+    {
+        "id": "yonyon-done-means-and-do-not-change-the-meaning",
+        "title": "\"Done Means\" Needs a Second Line, or the Agent Rewrites History",
+        "tagline": "In a product rename, \"done means only the new name\" made the agent change every old fact as well. A second line undid that damage and made it ask first in four runs of six.",
+        "category": "06-shipping-and-ci-loops",
+        "ambition": "everyday",
+        "evidence": "measured",
+        "runtimes": ["Claude Code", "Any Agent"],
+        "channels": ["x-grok"],
+        "author": "Yonatan Gross (yonyon.ai), testing tips by Addy Osmani",
+        "source_url": "https://yonyon.ai/guides/bigger-work/",
+        "prompt": """[The texts are yonyon.ai's, word for word. The headings are ours]
+
+FOR A BIG JOB
+Done means: ____
+Do not delete anything and do not change a meaning to reach "done". If something is in the way, leave it and ask me.
+
+FOR A BUG
+Instead of fixing only this bug, find every bug of the same kind and fix them. At the end, write what you had no access to.
+
+AT THE END OF ANY REQUEST
+At the end write to me: what you did, what you did not check, and what you decided by yourself.
+
+TO TEST ANY TIP, ALSO THESE
+The request: ____ The tip: ____
+Run the request on a copy of the code, 6 times with the tip and 6 without, a new agent each time. Count only 1 thing: ____""",
+        "verifier": "One thing to count, chosen before the first run, over six runs with the line and six without. In the rename trial a second reader, who did not know which request was used, counted again.",
+        "outcome": "A product was renamed across 94 files. Six lines were true only with the old name. Six runs each, so 36 chances to get it wrong: a plain request rewrote 12, a \"done means\" line all 36, and both lines together 12. With both lines the agent asked first in 4 of 6 runs. In the other 2 it still rewrote all six facts, and five old posts got the new name in every run. \"Fix this\" repaired 1 of 15 copies of a bug, \"every bug of the same kind\" all 15, in all six runs. Asked what it did not check, the agent owned up in 6 of 6 runs, against 0 of 6, but the work itself got no better. One model (Claude Sonnet 5.6), small jobs. The tester sells AI consulting (December 2026).",
+        "note": "Keep the bug line to one kind of bug in one area. The guide passes on a warning that a wider request \"turns into spaghetti\".",
+        "receipts": [
+            "https://yonyon.ai/guides/bigger-work/",
+            "https://addyo.substack.com/p/how-to-hand-claude-code-bigger-work"
+        ],
+        "tags": ["definition-of-done", "prompt-test", "rename", "bug-family", "copy-paste"]
+    },
 ]
 
 
@@ -8609,7 +9337,7 @@ def main():
     catalog = {
         "name": "awesome-loops",
         "repository": "https://github.com/parsakhaz/awesome-loops",
-        "updated_at": "2026-12-29",
+        "updated_at": "2026-12-31",
         "total_loops": len(LOOPS),
         "categories": [
             {"id": cid, "title": ctitle, "description": cdesc}

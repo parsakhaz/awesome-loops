@@ -2,7 +2,7 @@
 
 > Ruthless codebase diets: Thanos-snap test purges, whole-repo rewrites (nanolize), dead-code/comment ratchets, and implicit state-machine extraction.
 
-**26 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**27 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -32,6 +32,7 @@
 - [Porting a 110,000-Line Fortran Simulation, Accepted Only When Every Bit Matches](#kyoto-fortran-to-cpp-same-bits): People gave instructions and never read the code. The agent's own small test passed. A bigger one broke after 25 steps.
 - [Sixty Agents, One Actuarial Spreadsheet, Built Backwards From the Answers](#ifoa-sixty-agents-spreadsheet-to-python): Rebuild an Excel model in Python starting with its outputs, so that every stage can be checked against the original on its own.
 - [Three Skills to Test a Proposal Before Building It](#poteto-three-skills-before-building): Use a design principle to narrow the options and a project goal to pick the measurement that could change your mind.
+- [Six Read-Only Audits to Run Before Any Agent Deletes a Test](#marinovic-six-read-only-audits-first): Impossible states, double runs, half-finished work, bad deploys, silent failures and facts stored twice. Look first, change nothing, and let a second agent try to prove each finding wrong.
 
 ---
 
@@ -686,5 +687,37 @@ Recommend proceeding only if the proposal meets the target and respects the prin
 - **Verifier / Stop Signal:** A reader can trace the recommendation to a principle, a target and a repeatable comparison, or see exactly which input is missing.
 - **Observed Outcome / Receipts:** Lauren described using the three skills together. McAteer shared an implementation of the research skill. Neither post gives a measured outcome for the full workflow.
 - **Primary Links:** [receipt 1](https://x.com/daniel_mac8/status/2137662129117565013) · [receipt 2](https://x.com/daniel_mac8/status/2137680916394995865)
+
+---
+
+<a id="marinovic-six-read-only-audits-first"></a>
+## Six Read-Only Audits to Run Before Any Agent Deletes a Test
+
+*Impossible states, double runs, half-finished work, bad deploys, silent failures and facts stored twice. Look first, change nothing, and let a second agent try to prove each finding wrong.*
+
+- **Author / Source:** Marko Marinovic (@markomarinovic), ordered into one run by nyk (@nykdotdev) · [https://x.com/markomarinovic/status/2136861596882231364](https://x.com/markomarinovic/status/2136861596882231364)
+- **Evidence:** `recipe` (a real public prompt or method with no published result)
+- **Ambition:** `high` · **Runtimes:** `Claude Code`, `Codex`, `Any Agent` · **Discovery Channels:** `x-dorks`
+
+```text
+[Shortened from Marinovic's six prompts. Doing this before any cleanup, and the tests to protect, come from nyk. The other model, the time limit and the yes from a person are ours]
+
+Read only. Change no code yet.
+
+1. IMPLICIT STATES. Find every status spread across booleans, nullable fields, timestamps and strings, and every rule we assume is always true. Show what we intended, what the data allows, and where it is enforced: database, types, app code or nowhere. Show the exact path to each impossible state.
+2. RETRIES AND RACES. Assume every request, webhook and job runs twice, at the same moment. Find every write that would duplicate, overwrite or lose data. Outline the failing test before any fix. Prefer database constraints.
+3. HALF-FINISHED WORK. Find every operation that changes more than one system. Assume the process dies in each gap. What state are we left in, who notices, how does it recover? Flag every "nobody" and "manually".
+4. DEPLOY SAFETY. For the last 20 migrations and API changes, assume old and new code run side by side for an hour, then we roll back. What breaks?
+5. SILENT FAILURES. For the 10 most important user flows, list the ways each can fail with no error, alert or log, and how to reproduce it. Propose the one alert that would have caught it.
+6. TWO SOURCES OF TRUTH. Find every fact we store or calculate twice. Name the owner and how the copies sync. Real disagreements first, theoretical ones last.
+
+Then give every finding to a second agent, on another model, whose only job is to prove it can't happen. Rank what survives by damage. Stop after one pass or 3 hours.
+
+Then stop and wait for me. Cleanup starts only when I say so. Never delete a test that guards one of these rules or that caught a real bug in the last 30 days.
+```
+
+- **Verifier / Stop Signal:** A second agent that tries to prove each finding cannot happen. What survives comes with an exact path, steps to reproduce it or an outline of the failing test.
+- **Observed Outcome / Receipts:** Prompts from December 26, 2026, with no published result. nyk's reason for the order: "Running a test purge or slop audit before you map your invariants is how you delete the one test guarding a race condition."
+- **Primary Links:** [receipt 1](https://x.com/nykdotdev/status/2136949065413759022)
 
 ---

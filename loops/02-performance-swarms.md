@@ -2,7 +2,7 @@
 
 > Multi-hour autonomous optimization runs targeting wire bytes, binary size, cold start, SQL queries, async hot paths, and GPU/Metal kernels.
 
-**43 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**48 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -49,6 +49,11 @@
 - [Before You Add Agents, Measure What Four Times as Many Buys](#anthropic-try-four-times-the-agents-first): Sixteen agents sharing one microscope were a little over twice as fast as four. Agents with separate questions scaled almost perfectly. A short test shows which kind of job you have.
 - [Zero-Frontier Research Swarm](#zero-frontier-research-swarm): Split a review across 12 to 16 open-model tracks. Keep a trail from every conclusion back to the exact line and every rejection back to its reason.
 - [DeepSeek Sandbox Tournament with Seven Agents](#yu-deepseek-sandbox-tournament): Four workers solve the same task independently. Two judges run the solutions in pairs, then a third judge runs both finalists.
+- [Give a Swarm a Metric, a Noise Floor and Half of Itself as a Control](#github-takeoff-swarm-with-a-noise-floor): GitHub's internal swarm tunes CI and production from live metrics. Then it splits itself in two and tests changes to its own setup.
+- [Show the Agent Every Public Error, but Only Pass or Fail on the Hidden Tests](#nvidia-kda-judge-that-says-one-word): An agent's code looked 3.74x faster because it exploited the tests. Repaired, it was 2.48x. So the team built a judge whose hidden stage says one word.
+- [Write Five More Workloads Before You Touch the Slow Code](#apo-five-more-workloads-before-you-optimize): As one agent kept tuning, its gain on the visible benchmark rose to 97% while fewer of the hidden ones got faster. Five extra inputs, written first, guard against that.
+- [Keep the Faster Version Only if a New Proof Goes Through](#doppio-faster-only-if-the-proof-holds): Agents rewrote a proof checker's hot code for 40 hours. Each change had to use fewer instructions and come with a machine-checked proof that every yes agrees with the reference checker.
+- [Write the Smallest Program That Prints This File](#leviathan-smallest-program-that-prints-the-file): Compression as a treasure hunt: the agent works out how a file was made, writes that down as code, and one checker compares every byte.
 
 ---
 
@@ -1244,5 +1249,157 @@ If neither finalist passes or time runs out, return the failures and leave the t
 - **Observed Outcome / Receipts:** On Terminal-Bench 4.1, Yu lists DeepSeek V4.1 Flash 1214 at 57.0% solo ($0.21 per task), 57.4% with two workers and a judge ($0.59) and 67.2% with seven agents ($1.32). The gains over solo were 0.4 and 10.2 percentage points. His chart also shows Gemini 4 Neon (AGY xhigh) at 61.2%, GPT-6.3 Astra (Codex max) at 68.2% and Claude Opus 5.6 (CC max) at 70.3%.
 - **Worth knowing:** Fireworks sells access to DeepSeek. The experiment changed the worker count and the judging process together. It leaves open how much each contributed.
 - **Primary Links:** [receipt 1](https://x.com/tommyyu/status/2137750390825267574/photo/1) · [receipt 2](https://fireworks.ai/models/deepseek-ai/deepseek-v4p1-flash)
+
+---
+
+<a id="github-takeoff-swarm-with-a-noise-floor"></a>
+## Give a Swarm a Metric, a Noise Floor and Half of Itself as a Control
+
+*GitHub's internal swarm tunes CI and production from live metrics. Then it splits itself in two and tests changes to its own setup.*
+
+- **Author / Source:** Evan Boyle (GitHub) · [https://www.youtube.com/watch?v=2Pz5PIuADAU](https://www.youtube.com/watch?v=2Pz5PIuADAU)
+- **Evidence:** `vendor` (the main result comes from someone who sells the agent, model or tool)
+- **Ambition:** `production` · **Runtimes:** `GitHub Copilot`, `Any Agent` · **Discovery Channels:** `youtube`
+
+```text
+[Rebuilt by us from the talk. No prompt was published. The timing in step 6 and the stop rule in step 7 are ours]
+
+Goal: make <METRIC, for example time until a pull request is green> better.
+
+1. Find a number you can read yourself, and write down its noise floor: how much it moves when nothing changes. If the number doesn't exist, add the measurement first or pick another problem.
+2. Keep a ledger of experiments. Before each one, say what you expect and why it goes next. Mix small changes with some that are very different, so you don't get stuck near the first good idea.
+3. One change, one measurement. In production, put the change behind a flag, wait for real data, and widen it only with a person's yes.
+4. When a score jumps, read what was built. Is it the thing we asked for, or a trick that suits the benchmark? Check it on live data too.
+5. Take a lease on an issue before you work on it. No progress within an hour means somebody else may take it.
+6. Every few days, read the session logs and people's comments. Change one thing about how the agents are organised, give it to half of them, and compare the halves. Keep it only if it wins.
+7. People review and merge every change. Stop at <DATE> or <BUDGET>.
+```
+
+- **Verifier / Stop Signal:** A metric with a known noise floor, live production data, and experts who review every pull request. Changes to the swarm itself are compared half against half.
+- **Observed Outcome / Receipts:** GitHub reports 40% less time to green in a day and a half, with all 24 pull requests reviewed by CI experts and merged. On a sandbox platform, out-of-memory crashes fell to zero and timeouts when resuming a session by 70%. In another repo, 28 of 80 flaky tests turned out to be real product bugs. The speaker is frank: a code reviewer that the swarm built did well on a benchmark although it was only 17 single model calls with no agent in it, and swarms "cost more per outcome" than one agent steered by a person. The talk gives no numbers for the half-against-half test, and no cost. GitHub sells coding agents, and no raw data is public (December 24, 2026).
+- **Primary Links:** [receipt 1](https://www.youtube.com/watch?v=2Pz5PIuADAU)
+
+---
+
+<a id="nvidia-kda-judge-that-says-one-word"></a>
+## Show the Agent Every Public Error, but Only Pass or Fail on the Hidden Tests
+
+*An agent's code looked 3.74x faster because it exploited the tests. Repaired, it was 2.48x. So the team built a judge whose hidden stage says one word.*
+
+- **Author / Source:** Dongyun Zou, Yixin Dong, Junxian Guo and 20 others (NVIDIA and partners) · [https://arxiv.org/abs/2612.38337](https://arxiv.org/abs/2612.38337)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
+- **Ambition:** `frontier` · **Runtimes:** `Claude Code`, `Ralph` · **Discovery Channels:** `papers`, `oss-forensics`
+
+```text
+[Adapted from the paper, for any speed task. Step 7 and the approval at the end are ours]
+
+THE JUDGE, built first and then frozen. Keep it isolated. The agent can submit code to it but cannot read or change it.
+1. Does it build, and does it follow the rules? Full error text.
+2. Is the output right on public inputs? Full error text.
+3. Is it right on hidden workloads and on inputs made from a secret seed? Answer pass or fail and nothing else.
+4. Only then time it, next to the baseline, which runs again on the same machine. Use fresh inputs. Afterwards change the input buffers and replay the run, so that an old answer shows up as a wrong one.
+Stop at the first stage that fails.
+
+THE LOOP
+5. Start a fresh session every round. It reads the task, the notes and the best version so far, tries to beat it, and writes down what it learned.
+6. Repeat until the budget of <12 or 24 hours> is gone.
+7. At the end, rerun the winner on workloads nobody has used, and read the code for constants that only fit the test. A person approves it before anything ships.
+```
+
+- **Verifier / Stop Signal:** A frozen, isolated judge: clear errors on public inputs, one word on hidden ones, and a replay with changed inputs that catches stale answers.
+- **Observed Outcome / Receipts:** With the same model (Opus 5.5) and a limit of 24 hours, the average speedup over five tasks was 3.10x with Claude Code's `/goal` command, which often stopped early, 3.38x with one session told to continue, and 3.53x with fresh sessions. The agents' entry was awarded first place in the serving track of an open kernel challenge and ran 4.42x faster than the stock server on the organizers' private reruns. That was not hands-off: 521 messages from people over eight days. The agents also waved away a slow first start seven times (December 23, 2026). NVIDIA sells the chips. The code is free.
+- **Primary Links:** [receipt 1](https://arxiv.org/abs/2612.38337) · [receipt 2](https://nvlabs.github.io/kda/blog/2026-09-27-kda-for-kda/) · [receipt 3](https://github.com/DongyunZou/muse-spark-h200-serving) · [receipt 4](https://github.com/NVlabs/kda)
+
+---
+
+<a id="apo-five-more-workloads-before-you-optimize"></a>
+## Write Five More Workloads Before You Touch the Slow Code
+
+*As one agent kept tuning, its gain on the visible benchmark rose to 97% while fewer of the hidden ones got faster. Five extra inputs, written first, guard against that.*
+
+- **Author / Source:** Jun Yang, Jack Luo, Wei Zhang, Shyam Ramji and Kexin Pei · [https://arxiv.org/abs/2612.47603](https://arxiv.org/abs/2612.47603)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
+- **Ambition:** `production` · **Runtimes:** `mini-swe-agent`, `Any Agent` · **Discovery Channels:** `papers`
+
+```text
+[The words in quotes are from the paper's prompt. The rest is our summary. Step 6 is ours]
+
+BEFORE ANY CHANGE
+1. Profile the original benchmark and note where the time goes.
+2. Generate diverse performance workloads for this repository "to reduce over-optimization to the original benchmark input". Create exactly 5 variants.
+3. For each one, pick a different idea of what makes the code slow and build it into the input: "size, ordering, sparsity/density, balance/skew, repeated vs. unique values, boundary values, nulls, and adversarial structure". Check that all five run.
+
+THEN
+4. Three agents each try a different target, alone, in their own copy. Score every patch on the tests, the original benchmark and all five new ones.
+5. One agent reads all attempts and all numbers, picks one, profiles it again and refines it.
+6. Throw out a patch that fails a test, makes any of the five slower by 5% or more, or only works because the benchmark reuses the same object. Stop after <3> rounds without a gain, or at <BUDGET>. A person merges.
+```
+
+- **Verifier / Stop Signal:** The test suite, the original benchmark and five workloads written before the first edit. A win on the original alone does not count.
+- **Observed Outcome / Receipts:** In the paper's example, three checkpoints of Claude Code raised the gain on the visible workload from 67.8% to 97.0%, while the hidden workloads that got faster fell from 11 to 7 of 14. In the final comparison on that task, over 20 hidden workloads, the new method gained 55.9% and slowed none, while Claude Code gained 18.0% and slowed seven. The two ran on different models (GPT-5.5 and Opus 4.7). Across 85 tasks the five workloads added little to the average (47.0% against 46.3%) but cut overfitted patches from five to three. Profiling did more. The authors report five patches merged by robotics projects. We confirmed the three linked here (December 30, 2026).
+- **Primary Links:** [receipt 1](https://arxiv.org/abs/2612.47603) · [receipt 2](https://github.com/ros2/rclpy/pull/1702) · [receipt 3](https://github.com/gazebosim/gz-sim/pull/3853) · [receipt 4](https://github.com/gazebosim/gz-sim/pull/3850)
+
+---
+
+<a id="doppio-faster-only-if-the-proof-holds"></a>
+## Keep the Faster Version Only if a New Proof Goes Through
+
+*Agents rewrote a proof checker's hot code for 40 hours. Each change had to use fewer instructions and come with a machine-checked proof that every yes agrees with the reference checker.*
+
+- **Author / Source:** Daejun Park, Soonho Kong and Marc Brooker (AWS) · [https://leanprover.github.io/doppio/](https://leanprover.github.io/doppio/)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
+- **Ambition:** `frontier` · **Runtimes:** `Lean 4`, `Any Agent` · **Discovery Channels:** `forums`
+
+```text
+[Our reconstruction from the write-up. No agent prompt is published. The limits in step 6 are ours]
+
+You have a slow reference program that everybody trusts, and a fast one we are building.
+
+1. State one guarantee and lock it: if the fast program says yes, the reference program would say yes too.
+2. Pick the next routine from an instruction profile, not from a hunch.
+3. Rewrite it. Compare it with the reference on real inputs. Then repair the proof about the exact file that will ship, named by its hash.
+4. Keep the change only if all three are true: the proof passes, the program still accepts the same large input, and it uses fewer instructions. Otherwise undo your own change and nothing else.
+5. Never edit the guarantee. If the proof fails, the change is wrong until you show otherwise.
+6. Count instructions, not seconds, so that a busy machine cannot fool you. Stop after <40 hours>, or after <10> rejected changes in a row.
+```
+
+- **Verifier / Stop Signal:** A machine-checked proof about the exact binary, the same large input still accepted, and a lower instruction count. A change needs all three.
+- **Observed Outcome / Receipts:** 40 hours of rounds cut the work of checking Lean's main math library from 176.5 to 99.1 billion instructions, 43.9% less. The round that skipped zeros in big multiplications took it from 176.5 to 159.0. The authors report the fewest instructions of the 15 checkers in a public arena that accepted the library and gave no wrong verdict. It is a research preview: the guarantee covers only yes answers, so it may turn valid files away, and the proof still rests on a model of the processor. Model and cost are not named (December 24, 2026).
+- **Primary Links:** [receipt 1](https://leanprover.github.io/doppio/) · [receipt 2](https://github.com/leanprover/doppio)
+
+---
+
+<a id="leviathan-smallest-program-that-prints-the-file"></a>
+## Write the Smallest Program That Prints This File
+
+*Compression as a treasure hunt: the agent works out how a file was made, writes that down as code, and one checker compares every byte.*
+
+- **Author / Source:** Yaniv Leviathan (Google Research) · [https://arxiv.org/abs/2612.43157](https://arxiv.org/abs/2612.43157)
+- **Evidence:** `vendor` (the main result comes from someone who sells the agent, model or tool)
+- **Ambition:** `delusional` · **Runtimes:** `Antigravity`, `Any Agent` · **Discovery Channels:** `papers`
+
+```text
+[Shortened and adapted from the full system prompt in the paper's Appendix A. Words in quotes are the paper's. The first rule and the last sentence are ours]
+
+Your job: "produce the SMALLEST possible bit-for-bit lossless" archive of <FILE>: a decoder plus its data. Every byte of the decoder counts. You have <BUDGET> minutes.
+
+RULES
+- The archive runs code, so never open one from a stranger outside a sandbox.
+- Work in a sandbox with no network. The decoder may not see the original file.
+- verify.py unpacks the archive, compares the hash with the original and keeps the smallest valid one. Nothing else counts.
+
+METHOD
+1. "Establish a Verified Floor Early": within the first 5 to 15 minutes, get one simple archive through verify.py.
+2. Look at the file as a detective. What program wrote it? Which columns follow from others? Is any part the output of a known generator?
+3. Measure the compressed bytes by section or column, and attack the largest one next.
+4. "Call verify.py after EVERY meaningful improvement."
+5. Explore while more than six minutes remain. In the last five, finish and verify the smallest archive.
+
+If there is no verify.py yet, a person has it written first, tests it on a broken archive, and the agent may not change it.
+```
+
+- **Verifier / Stop Signal:** A checker that unpacks the archive without a network, compares the hash with the original and counts every byte, decoder included.
+- **Observed Outcome / Receipts:** On 42 of 49 real files the result was smaller than the best of 18 kinds of compressor: 29.7 MB in total, against 39.0 MB. One 10.09 MB database file became 584 bytes, because the agent worked out the random generator behind it. Without that file the total still falls by 19.7%. Random bytes did not shrink, as they should not. Seven files got larger, among them all four under 25 KB. It costs far more computing than normal compression: four-hour runs used a median of 48 million input tokens per file, mostly cached. The author works at Google and used Google's model (December 27, 2026).
+- **Primary Links:** [receipt 1](https://arxiv.org/abs/2612.43157)
 
 ---

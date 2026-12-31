@@ -2,7 +2,7 @@
 
 > Adversarial review loops, formal TLA+ golden-path locks, 24/7 security scanners, autonomous red-teaming, and stabilitymaxxing.
 
-**61 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**64 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -67,6 +67,9 @@
 - [Log Design Decisions the Brief Leaves Open](#thariq-unasked-decisions-and-conflicting-tests): List the choices the brief left open. When two tests demand opposite behavior, show the conflict before editing either side.
 - [First-Time User Report, Parallel Fixes and Fresh Reviewers](#gott-first-user-report-fix-and-review): Hand screenshots and reproduction steps to agents who must confirm each bug before fixing it. A separate team checks their work.
 - [Same-Millisecond Double-Fire Idempotency Loop](#pontus-same-millisecond-double-fire): Send the same operation to two workers at once. Check for duplicate rows, charges and messages even when both calls succeed.
+- [Prove a Processor Core Against the Official Spec, Then Break It to Test the Proof](#harris-break-the-cpu-to-test-the-proof): An agent proves that one RISC-V core follows the official spec, under a list of assumptions. Planted bugs then show whether the proof would notice a mistake.
+- [Fix Only What You Measured: From 553 Violations to Zero](#dong-fix-only-what-you-measured): A big redo swaps old failures for new ones. Repairs aimed only at the items that really failed brought a chip layout to zero.
+- [Before You Loosen a Guard, Replay Every Old Command Through It](#yukichi-replay-old-commands-before-loosening): A hook blocked too much. Before narrowing it, the author ran 25,144 past commands through the old and the new version. Only 46 verdicts changed, so only 46 needed reading.
 
 ---
 
@@ -1332,7 +1335,7 @@ Stop when every candidate is fixed, refuted or on the NOT PROVEN list.
 
 - **Verifier / Stop Signal:** For every fix, the test must fail with only the fix taken back and pass with it. A second agent tries to refute each fix. All of it is run again on the combined branch, with memory checks.
 - **Observed Outcome / Receipts:** Claude Opus 5.6 went through SDL, a library under many games. The report lists 1,653 fixes, each in its own commit: 1 critical, 30 high, 595 medium, 1,027 low. By its own scores, 595 need a contrived case or a machine out of memory. Of 1,239 candidates, 1,225 were proven and 3 were no bugs. No time or cost is given. SDL does not take AI code, so none was sent and no maintainer has judged them (December 23, 2026).
-- **Worth knowing:** Read 1,653 as a count of commits. One colour bug is counted three times, once for each graphics driver, and at least three rows only document a rule. The report does not explain how 1,239 candidates became 1,653 fixes. Nothing was run on macOS, phones, browsers or consoles: those tests use small stand-ins for the system. We opened six commits: five fixes, each with a test, and [one comment without](https://github.com/vittorioromeo/SDL/commit/e8086e3a8). The author argues against SDL's rule on AI help.
+- **Worth knowing:** Read 1,653 as a count of commits. One colour bug is counted three times, once for each graphics driver, and at least three rows only document a rule. The report does not explain how 1,239 candidates became 1,653 fixes. Nothing was run on macOS, phones, browsers or consoles: those tests use small stand-ins for the system. We opened six commits: five fixes, each with a test, and [one comment without](https://github.com/vittorioromeo/SDL/commit/e8086e3a8). The author argues against SDL's rule on AI help. For a single bug there is a short version to paste ([Felix Spark](https://x.com/FelixSpark1bb1/status/2138088430534115472)). A reply there adds a good point: read why the test failed, because "a broken import fails just as nicely as the bug does".
 - **Primary Links:** [receipt 1](https://gist.github.com/vittorioromeo/a4eb67f05dfab4ae24a9774fe738032a) · [receipt 2](https://github.com/vittorioromeo/SDL/commits/audit/bugfixes) · [receipt 3](https://github.com/vittorioromeo/SDL/commit/57bc5dc1c) · [receipt 4](https://github.com/vittorioromeo/SDL/commit/e8086e3a8)
 
 ---
@@ -1755,5 +1758,97 @@ Stop after 30 minutes or when all cases pass. List untested handlers, unresolved
 - **Verifier / Stop Signal:** Both attempts start in the same millisecond and overlap. Together with the later replay they produce the effects of one operation. A separate valid operation still succeeds.
 - **Observed Outcome / Receipts:** Abrahamsson posted the prompt on Dec 28, 2026. The post gives no test results or bug count.
 - **Primary Links:** [receipt 1](https://x.com/wladefant/status/2137542924485218545) · [receipt 2](https://x.com/aitooldigger/status/2137558872068166130)
+
+---
+
+<a id="harris-break-the-cpu-to-test-the-proof"></a>
+## Prove a Processor Core Against the Official Spec, Then Break It to Test the Proof
+
+*An agent proves that one RISC-V core follows the official spec, under a list of assumptions. Planted bugs then show whether the proof would notice a mistake.*
+
+- **Author / Source:** David Harris · [https://github.com/davidharrishmc/riscv-sail-proofs](https://github.com/davidharrishmc/riscv-sail-proofs)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
+- **Ambition:** `moonshot` · **Runtimes:** `Claude Code` · **Discovery Channels:** `github-dork`, `oss-forensics`
+
+```text
+[Adapted from the repo's AGENTS.md and README. The sentences in quotes are the author's. The goal and the last line are ours]
+
+Prove that <DESIGN, in one exact configuration> does what <OFFICIAL SPEC> says. State the assumptions and what the proof does not cover.
+
+THE LOOP: guess an invariant, run the solver, read the counterexample, fix the invariant, repeat.
+
+WHAT A PROOF HAS TO MEET
+- Assumptions. List every one with a reason. The run compares the list with the design the solver really reads.
+- Not empty. Show from reset that the interesting cases happen, such as traps, interrupts and stalls.
+- Solvers. Each step has a certificate that a verified checker accepted, or the same answer from two independent solvers. "A timeout is a failure."
+- Planted bugs. In a throwaway copy, put errors into the design and into the spec. Each must be caught, and the same check must pass on the unchanged design. Explain every one that is missed.
+- Past bugs. Put real bugs from the project's history back in. The author of the proof does not look at them.
+
+"Never weaken a statement, add an assumption or drop a step to make a run pass without saying so in the README and to the maintainer."
+"When you write or change a check, show that it can fail: give it a wrong input once."
+
+Done only when one script runs everything from the start and ends in ALL STEPS PASSED. Stop at <HOURS>, list what is still open, and ask me before you publish or report anything.
+```
+
+- **Verifier / Stop Signal:** Solvers with checked certificates, or two independent solvers that agree. A separate run plants bugs that the same checks must catch.
+- **Observed Outcome / Receipts:** For one configuration of a core of 10,300 lines, all 218 steps passed on December 31, 2026. In a separate run, 63 of 64 bugs planted in the design were caught, and the missed one changes only timing. The work took about 14 hours, with about 40 failed attempts at the core's main proof. No design error turned up in this core. Unfinished work on a larger one, which Harris helps to develop, led to two bug reports. No outside expert has reviewed the proof, the complete check has not been repeated with the latest scripts, and the test with past bugs has no result yet. Debug mode, floating point and bus errors are not covered.
+- **Primary Links:** [receipt 1](https://github.com/openhwfoundation/cvw/issues/2253) · [receipt 2](https://github.com/openhwfoundation/cvw/issues/2254)
+
+---
+
+<a id="dong-fix-only-what-you-measured"></a>
+## Fix Only What You Measured: From 553 Violations to Zero
+
+*A big redo swaps old failures for new ones. Repairs aimed only at the items that really failed brought a chip layout to zero.*
+
+- **Author / Source:** Shaohua Dong · [https://arxiv.org/abs/2612.36377](https://arxiv.org/abs/2612.36377)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
+- **Ambition:** `production` · **Runtimes:** `Claude Opus 5.5`, `Any Agent` · **Discovery Channels:** `papers`, `oss-forensics`
+
+```text
+[Our summary of the paper's method, for any job that drives a count of errors to zero. Steps 5 and 7 are ours]
+
+Goal: bring <VIOLATIONS: type errors, failed checks, layout faults> to zero in <PROJECT>.
+
+1. Measure everything. Save the exact list of what fails.
+2. Work on a private copy. The last good version is read only and has checksums.
+3. Repair only the items on the list. No safety margin, no near misses, no cleanup on the way.
+4. Measure everything again. Compare the lists: what is fixed, what is still there, and what is new.
+5. If the new list holds failures that were not there before, look into them first. Often the repair was too big: go back and try a smaller one.
+6. A script promotes the copy only when every count is zero. "The gate is a script, not a judgement." A person approves every deletion, and every overwrite outside the copy.
+7. Check the script that reads the report as well: give it one report with a known count. Stop after <8> rounds and show the list.
+```
+
+- **Verifier / Stop Signal:** A script that promotes a version only when every count is zero, after a full new measurement.
+- **Observed Outcome / Receipts:** 553 violations fell to 347 after a first repair. A big redo gave 286, but 271 of those had passed in the round before. Two rounds aimed only at measured failures gave 7, then 0. A round that also fixed near misses added 682 cells, about a hundred times more than the targeted repair, ended at 8 with 3 new ones, and was thrown away. Its script had also skipped 112 repairs, so this does not prove that safety margins hurt. A script that reads the reports once took a number from a file path and announced 3,265 faults that did not exist. It is one design, with one run per strategy, and the author says the chip is not ready for manufacturing (December 22, 2026).
+- **Primary Links:** [receipt 1](https://arxiv.org/abs/2612.36377) · [receipt 2](https://github.com/AnonymousR2021/chip-design-by-conversation)
+
+---
+
+<a id="yukichi-replay-old-commands-before-loosening"></a>
+## Before You Loosen a Guard, Replay Every Old Command Through It
+
+*A hook blocked too much. Before narrowing it, the author ran 25,144 past commands through the old and the new version. Only 46 verdicts changed, so only 46 needed reading.*
+
+- **Author / Source:** yukichi (@yukichi1995, Zenn) · [https://zenn.dev/yukichi1995/articles/hook-false-positives](https://zenn.dev/yukichi1995/articles/hook-false-positives)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
+- **Ambition:** `everyday` · **Runtimes:** `Claude Code`, `Any Agent` · **Discovery Channels:** `forums`
+
+```text
+[Written by us from the Japanese article, which includes the full script]
+
+My hook <PATH> blocks too much. Make it narrower without letting a dangerous command through.
+
+1. Collect every distinct shell command from my agent's logs of the last <4 months>. Only judge them. Never run one, and don't let the hook write files or start programs while you test it.
+2. Write the new version next to the old one. Don't switch it on yet.
+3. Run all commands through both. Show me only the ones whose verdict changed. I read each of them.
+4. Read the commands the new version still blocks as well, and tell me how many deserve it.
+5. The log shows only what has happened so far. Write at least eight dangerous forms by hand, such as other quoting, a heredoc, a chain with && and a command inside a container. Every one must still be blocked.
+6. If the test loaded nothing or compared nothing, report that as a failure. Otherwise show me the results and stop. I switch it on myself, and only if every changed verdict was a false alarm and every form in step 5 is blocked. Keep the logs on this computer.
+```
+
+- **Verifier / Stop Signal:** Every changed verdict read by a person, which is stricter than the article, where Claude read them. Then a list of hand-written dangerous commands that must still be blocked.
+- **Observed Outcome / Receipts:** Over about four months of logs the old hook blocked 48 of 25,144 distinct commands and the new one 2. Claude read the 46 changes and found only false alarms. But only 1 of the 2 still blocked deserved it, and a replay cannot show what both versions miss. So the author also wrote eight cases by hand for a simplified demo of the rule, and the demo got six wrong. One was a new miss, a heredoc form that never appears in the logs. One person's logs, and nobody has measured the weeks after the change (December 31, 2026).
+- **Primary Links:** [receipt 1](https://zenn.dev/yukichi1995/articles/hook-false-positives)
 
 ---

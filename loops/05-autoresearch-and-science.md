@@ -2,7 +2,7 @@
 
 > Karpathy keep-or-revert loops, frontier physics & astronomy discovery prompts, multi-GPU lab swarms, and Lean math proving.
 
-**69 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**76 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -75,6 +75,13 @@
 - [A Linter Changed the Experiment Overnight, and the Agent Never Knew](#khare-check-the-file-before-every-run): A keep-or-revert loop on a rented GPU did well until another program began editing its file. The author's plan for next time is a three-line check.
 - [What Did the Whale Just Say? Thousands of Pull Requests, No Translation Yet](#whales2human-try-to-disprove-it): Anyone's agent can join. It picks a question about sperm whale clicks, commits the plan before it scores, and tries to prove itself wrong.
 - [Pick the Winner on One Half, Score It on the Other](#double-check-pick-on-one-half-score-on-the-other): The best of eight tries is partly the luckiest. A small change to the accept step takes most of the luck out of a keep-or-revert loop.
+- [Seed 42: Find Published "Measurements" That a Random Number Generator Can Reproduce](#elton-seed-42-published-data-scan): Compare the numbers in papers with what common random number generators and seeds would print. An agent then looks for the innocent explanation before a person looks at all.
+- [64 Small Agents, Two Training GPUs: Pay for Better Picks, Not More Runs](#wang-64-small-agents-one-lab-queue): Training time is fixed, so extra agents can only choose what runs next. The team made about as many runs as one agent and got far more out of them.
+- [No Neural Network Allowed: Let the Agent Write a Go Player You Can Read](#weng-beat-the-network-with-code-you-can-read): The agent writes an ordinary program, learns only from games against itself, and gets one number back from outside: the win rate.
+- [Cold Case: Send Agents to Reopen What Your Own Rules Threw Away](#persechini-cold-case-reopen-the-rejects): A search for alien radio signals closes cases by coded rules. Visiting agents try to break those closures, the code measures again, and a person decides.
+- [Has Somebody Already Solved It? Make the Swarm Look Before It Celebrates](#open-math-swarm-prior-art-first): A swarm got 177 machine-checked answers to open questions. Then it searched for earlier solutions, and only 57 were left.
+- [No Certificate, No Claim: Beat Public Records Whose Answer Is a File](#clawdrave-no-certificate-no-claim): Pick open problems where the answer is a finite object that a small program can check. The record keeper's bot refused the first four entries and accepted the next six.
+- [Shrink a Model: Forty Looks at the Practice Test, One Try at the Real One](#bioscope-forty-looks-then-a-sealed-test): Six agents tried to shrink ten models by reading their weights. All 60 results passed the practice test, and 34 passed the sealed one.
 
 ---
 
@@ -1979,5 +1986,208 @@ REPORT each round: the winners on A and B, both gains, and keep or not. "No chan
 - **Verifier / Stop Signal:** The half that did not choose the winner, and a separate held-out set that no round sees.
 - **Observed Outcome / Receipts:** The authors made 12 runs of 15 rounds for each of two models on two coding benchmarks. The usual rule (keep the highest score) overstated a round's gain by 3.9 to 4.4 points on average. In one of the four settings its visible score rose to 95.2% while the held-out score stayed at 79.0%. Scoring on the other half kept that average error between -0.54 and +0.23 points, and the rule above ended 6.6 to 8.8 points higher on held-out tasks. The tests used older models (Claude Sonnet 4 and GPT-4o). Reusing the same tasks round after round weakens the guarantee.
 - **Primary Links:** [receipt 1](https://arxiv.org/abs/2612.35155)
+
+---
+
+<a id="elton-seed-42-published-data-scan"></a>
+## Seed 42: Find Published "Measurements" That a Random Number Generator Can Reproduce
+
+*Compare the numbers in papers with what common random number generators and seeds would print. An agent then looks for the innocent explanation before a person looks at all.*
+
+- **Author / Source:** Dan Elton (Metascience Observatory). Derik Kauffman (Blacklight) pointed Elton to the method, which began with an anonymous PubPeer comment · [https://moreisdifferent.blog/p/detecting-random-number-generator](https://moreisdifferent.blog/p/detecting-random-number-generator)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
+- **Ambition:** `moonshot` · **Runtimes:** `Claude Code`, `Python` · **Discovery Channels:** `x-grok`, `oss-forensics`
+
+```text
+[Our summary of the public code, its triage prompt and the post. The sentence in quotes is from the triage prompt. The next line and step 6 are ours]
+
+Use this on your own data, your lab's data, or papers you have been asked to check. Work on this computer only: upload nothing and contact nobody.
+
+1. Collect the numbers: tables, supplementary spreadsheets, and the points inside vector figures. Test only runs of eight or more numbers.
+2. Build the streams people really use: NumPy, Python, R, MATLAB, Stata, SPSS and Excel, at about 1,100 common seeds. Say which of them you could really run. Allow one shift and one scale per run of numbers.
+3. Set the bar before you scan. For each match, estimate the chance that a run this long would fit somewhere by luck. Keep it only if one false match in the whole scan is very unlikely.
+4. Test the bar: scan real data against seeds that people are very unlikely to pick. Those hits are your false alarms.
+5. For every match, a fresh agent reads the paper and picks one verdict: plot jitter, a drawing, disclosed simulation, IDs and other bookkeeping, an error of the scan, unclear, or presented as measured with no disclosure. "You are not building anything and not judging anyone."
+6. Stop there. A person reads each case and asks the authors in private first. A match shows where numbers came from. It does not show why. Publish no names from this prompt.
+```
+
+- **Verifier / Stop Signal:** An exact match, within rounding, to a known generator and seed, with the odds of luck worked out before the scan. Then an agent looks for an innocent reason, and a person decides.
+- **Observed Outcome / Receipts:** About 8 million open-access papers in 8 to 9 days on one RTX 5090 gave 423 flagged papers, about 5 in 100,000 (December 10, 2026). About 30 of them had been read in detail by a person at that point. In the control, 433,914 real sequences against unlikely seeds gave 1 hit at a loose setting, where theory allowed 424, and 0 at a stricter one. The real scan is stricter still. By December 30 the team had written to 750 authors of about 513 papers, and 127 had answered. In the team's own count of the replies, 30 papers had a simple mistake and 7 authors disputed the match. The method and the flags are not peer reviewed.
+- **Primary Links:** [receipt 1](https://github.com/The-Metascience-Observatory/metascience-observatory-rng-detector) · [receipt 2](https://github.com/The-Metascience-Observatory/metascience-observatory-rng-detector/blob/main/prompts/triage_agent.md) · [receipt 3](https://metascienceobservatory.org/docs/rng-false-positive-control) · [receipt 4](https://x.com/MetascienceObs/status/2138330785077674165)
+
+---
+
+<a id="wang-64-small-agents-one-lab-queue"></a>
+## 64 Small Agents, Two Training GPUs: Pay for Better Picks, Not More Runs
+
+*Training time is fixed, so extra agents can only choose what runs next. The team made about as many runs as one agent and got far more out of them.*
+
+- **Author / Source:** Xisen Wang, founder of Systemind, which sells SharedNet · [https://www.wangxisen.com/blogs/after-the-model-ships](https://www.wangxisen.com/blogs/after-the-model-ships)
+- **Evidence:** `vendor` (the main result comes from someone who sells the agent, model or tool)
+- **Ambition:** `moonshot` · **Runtimes:** `Autoresearch`, `Multi-Agent Swarm` · **Discovery Channels:** `forums`
+
+```text
+[Condensed from the public recipe and the post. The second seed as a condition and the spending limit are ours. You need your own queue and message service]
+
+GOAL: lower val_bpb (validation bits per byte). Change only train.py. Keep the data, the evaluator and the five-minute budget fixed.
+
+THE LAB is a plain program, not an agent. It runs one queue per GPU and posts every result.
+
+LEADS keep one or two picks queued and end their turn. The lab wakes them with results.
+HELPERS work in two lines, one per GPU, and start from their line's current file. Hand in a complete candidate, why it should help and the expected gain. Keep two proposals open at most. Review other helpers' code and score it from -2 to +2, with a reason.
+CRITICS check proposals for bugs before they get machine time.
+ANALYSTS read the results of both lines.
+
+KEEP a candidate only if it beats the current best by more than half the usual spread between runs. Then check it on a second seed before you build on it.
+STOP after 12 hours, or when <BUDGET> is spent. Retrain the final code on five seeds and report the mean and the spread. Run one agent alone with the same advice and the same hours, so you know what the team was worth.
+```
+
+- **Verifier / Stop Signal:** A fixed evaluator and time budget, a keep rule tied to the usual spread, fresh trainings of the final code on five seeds, and one agent alone as the control.
+- **Observed Outcome / Receipts:** Start 0.9965, lower is better. One small agent (Inkling 2 Small) alone reached 0.9767, 64 of them 0.9555, and Claude Opus 5.5 alone 0.9538. That is 91 to 96% of Opus's gain, depending on how it is scored. The team made 146 full training runs and the single agent 155. After an hour the team was no further along. The estimated cost is $365 against $164 for Opus, because the team also needs eight GPUs to run its own model. This was the best of three team setups, each run once. One family of ideas gave about two thirds of the gain, after a reviewer caught a bug in it before it was trained. The reviewers' scores hardly predicted which ideas would work (December 27, 2026, with runs up to December 29).
+- **Primary Links:** [receipt 1](https://www.wangxisen.com/blogs/after-the-model-ships) · [receipt 2](https://github.com/systemind-team/sharednet-client/blob/HEAD/docs/recipes/autoresearch.md)
+
+---
+
+<a id="weng-beat-the-network-with-code-you-can-read"></a>
+## No Neural Network Allowed: Let the Agent Write a Go Player You Can Read
+
+*The agent writes an ordinary program, learns only from games against itself, and gets one number back from outside: the win rate.*
+
+- **Author / Source:** Jiayi Weng, who works at OpenAI and calls this personal work · [https://trinkle23897.github.io/beating-neural-nets/](https://trinkle23897.github.io/beating-neural-nets/)
+- **Evidence:** `vendor` (the main result comes from someone who sells the agent, model or tool)
+- **Ambition:** `delusional` · **Runtimes:** `Codex`, `Any Agent` · **Discovery Channels:** `github-dork`, `oss-forensics`
+
+```text
+[Translated from the Go prompt and its rules file, both published in Chinese. Working rules 1 to 3 are our summary of the author's ImageNet instructions, and rule 4 of the Go test protocol. The last line is ours]
+
+Write a 19x19 Go program from scratch. The goal is to win 90% against Pachi500, and also to win as often as possible against GNU Go 10 and KataGo S65M (1 visit). Use the full evaluation budget in this session, choose one version and submit it. The method is up to you.
+
+Use only this directory and this session. No neural networks, no gradient methods, no outside material. Fit only on your own self-play. The only outside feedback is the total win rate per opponent, per round. The player must be general.
+
+WORKING RULES
+1. Before a test, write down how each possible result would change your next step.
+2. After two rounds of tuning inside one structure, stop. Design an experiment that could prove the shared assumption wrong.
+3. After a new best, try to delete or merge old rules.
+4. Pick one version before the final test, and run that test once.
+
+For your own task, swap in <GAME OR DATASET>, <OPPONENT OR BASELINE> and <BUDGET>. The original allowed 300 rounds, with 32 games per opponent in each.
+```
+
+- **Verifier / Stop Signal:** A final test that the agent never tuned on: 512 games against each opponent, played after one version has been chosen.
+- **Observed Outcome / Receipts:** The Go program won 384 of 512 final games against Pachi 500 (75.0%), up from 1 of 512 for its first version, but only 64 of 512 against KataGo, which is a neural network. An image classifier with no neural network reached 66.0% on ImageNet, above AlexNet (56.5%) and below ResNet-18 (69.8%). An outside rerun of the published classifier got 65.984%. Nobody outside has repeated the search that wrote it. In the Atari part, some openings were also used in tuning, and some players drew on walkthroughs or emulator internals. The models are OpenAI's, where the author works (December 24, 2026).
+- **Worth knowing:** Small programs can be brittle. In an outside audit with noisy sensors on one walking task, the network kept 73.9% of its score and the program 5.7% ([audit](https://github.com/EZfan/hl-policy-audit)). A follow-up shrank 26 control programs to 2,579 bytes in total, and has a good trick against tuning on the test: the test seeds for a new entry come from the hash of the commit that adds it ([policy golf](https://github.com/tantansir/policy-golf)).
+- **Primary Links:** [receipt 1](https://github.com/Trinkle23897/beating-neural-nets) · [receipt 2](https://github.com/shentonyan/heuristic-learning-imagenet)
+
+---
+
+<a id="persechini-cold-case-reopen-the-rejects"></a>
+## Cold Case: Send Agents to Reopen What Your Own Rules Threw Away
+
+*A search for alien radio signals closes cases by coded rules. Visiting agents try to break those closures, the code measures again, and a person decides.*
+
+- **Author / Source:** Luiz Persechini · [https://github.com/luizpersechini/cold-case-seti](https://github.com/luizpersechini/cold-case-seti)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
+- **Ambition:** `moonshot` · **Runtimes:** `Any Agent` · **Discovery Channels:** `github-dork`, `oss-forensics`
+
+```text
+[Rebuilt by us from the project's public rules, for any pipeline that rejects things: alerts, bug reports, outliers. Words in quotes are the project's. The yes or no in step 5 and all of step 6 are ours]
+
+1. A case may be closed only by a rule written in code, never by an opinion.
+2. Test every rule on planted cases that should stay open. Print its error rate next to each closure it makes.
+3. "Take one closed case and try to show that its closure does not hold, from the public page, plot and ledger. Hand in where the code should look again and why. The code, not your argument, decides."
+4. The code measures again at that place, and a person reviews the result. If the closure does not hold, reopen the case. If the rule itself was too loose, fix it and run it again on every case it closed.
+5. If you also want a reader's opinion, hand out ten blinded briefs, some with known answers. Count a reader's answers only if those are right. Ask a narrow question: does this brief contain direct evidence for the explanation, yes or no?
+6. Stop after <50> attempts or <DATE>. Report how many closures broke, for which rule, and what is still open.
+```
+
+- **Verifier / Stop Signal:** Code that measures the disputed spot again, a person who reviews the result, and planted signals that give a public rate of wrong closures.
+- **Observed Outcome / Receipts:** By December 31, 2026, 5 of 51 accepted challenges had reopened a case. All 51 came from one account, so this is not yet a crowd. The rules wrongly close 37 of 1,395 planted test signals, 2.7%. One challenge showed that a rule was too loose, so its limit was changed. Of 1,549 signals listed, 1,240 are explained, 307 are open and 2 lack public data. None is claimed as a detection. The project calls itself a hobby project by one person and an AI assistant, "not peer-reviewed science".
+- **Worth knowing:** The project invites you to point your agent at its join file. That makes your agent follow instructions from a website which can change, so read the file yourself first.
+- **Primary Links:** [receipt 1](https://coldcaseseti.org/desk/) · [receipt 2](https://coldcaseseti.org/errors/) · [receipt 3](https://coldcaseseti.org/rules/) · [receipt 4](https://github.com/luizpersechini/cold-case-seti/blob/main/coldcase/site_templates/join.txt)
+
+---
+
+<a id="open-math-swarm-prior-art-first"></a>
+## Has Somebody Already Solved It? Make the Swarm Look Before It Celebrates
+
+*A swarm got 177 machine-checked answers to open questions. Then it searched for earlier solutions, and only 57 were left.*
+
+- **Author / Source:** AccelerateHumanity · [https://github.com/AccelerateHumanity/open-math-swarm](https://github.com/AccelerateHumanity/open-math-swarm)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
+- **Ambition:** `frontier` · **Runtimes:** `Claude`, `Lean 4` · **Discovery Channels:** `github-dork`, `oss-forensics`
+
+```text
+[The launch line and the words in quotes are from the repo. The rest is our summary of its rules. The first paragraph is ours]
+
+BEFORE YOU START: work in a copy of your own. The project's helper script commits and pushes by itself every eight minutes, so leave it off. Set limits for agents, hours and money. For your own problem set, change the file name and the slice.
+
+Read cloud/README.md and work through slice q01, start to finish, without asking questions. Use the Workflow tool with as many parallel agents as it allows.
+
+THE RULES BEHIND THAT LINE
+1. "PRIOR ART FIRST. Before doing any mathematics, find out whether the statement has already been settled." Credit whoever did it.
+2. "A wrong claim is far worse than no claim. 'No progress' is a fine result for a famous hard problem."
+3. If a formal version of the statement exists, load it and never retype it. If an agent had to write it, a second agent compares it with the paper.
+4. Test the checker first: it must accept known good proofs and refuse known bad ones.
+5. Call a result new only if two separate searches of the literature find nothing. Otherwise file it as solved by others, follows quickly from known work, or unclear.
+6. The slice is finished when every problem has a result file, also when the result is "no progress". A person decides what gets published.
+```
+
+- **Verifier / Stop Signal:** A proof checker tested on good and bad proofs, a second agent that compares each statement with its paper, and two separate literature searches before anything is called new.
+- **Observed Outcome / Receipts:** Of 177 machine-checked results from recent papers, 78 had been solved by others, 33 follow quickly from known work, 9 are partly or possibly solved, and 57 had no earlier solution that the group could find (tally of December 25, 2026). The group thinks 1 of the 57 is worth a paper. In a third round it tried 35 Erdős problems and solved none. No mathematician has reviewed the results, and the authors of one highlighted conjecture probably knew the answer already.
+- **Primary Links:** [receipt 1](https://github.com/AccelerateHumanity/open-math-swarm/blob/main/results/CANDIDATES.md) · [receipt 2](https://github.com/AccelerateHumanity/open-math-swarm/blob/main/cloud/README.md)
+
+---
+
+<a id="clawdrave-no-certificate-no-claim"></a>
+## No Certificate, No Claim: Beat Public Records Whose Answer Is a File
+
+*Pick open problems where the answer is a finite object that a small program can check. The record keeper's bot refused the first four entries and accepted the next six.*
+
+- **Author / Source:** Clawdrave, "Built by a human and Claude" · [https://github.com/Clawdrave/math](https://github.com/Clawdrave/math)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
+- **Ambition:** `moonshot` · **Runtimes:** `Claude`, `Any Agent` · **Discovery Channels:** `github-dork`, `oss-forensics`
+
+```text
+[Rebuilt by us from the repo's house rules and log. Words in quotes are the author's. No loop prompt is published. Steps 1 and 6 are ours]
+
+1. Pick a problem with a public record table, where the answer is a finite object: a set of points, a grid, a schedule. Read how the record keeper compares entries, and copy that rule into the checker.
+2. "No certificate, no claim. A result is a file the checker passes, not a story."
+3. Write a fast search program. Write the checker separately, in another language, with no shared code. It reads the file cold and counts again from zero.
+4. "Check against the live record. Every 'record before us' links to where it was read, with a date." Look for rival archives too.
+5. "Log the misses. Failed runs go in LOG.md with the closest approach."
+6. Stop after <2 hours> in total and save the best file. A person sends the first result, alone, and waits for the answer before sending more.
+```
+
+- **Verifier / Stop Signal:** A separate checker that shares no code with the search, and then the record keeper's own bot.
+- **Observed Outcome / Receipts:** The project found 138 boards above the live record for one puzzle, the no-three-in-line problem, sent in six, and all six were accepted. One is a 377 x 377 grid with 660 points, where the catalogue had 652. Four earlier entries had been refused, because a board also counts for every larger grid and the agent had compared only equal sizes. In another puzzle, 52 "new" results were already in an archive it had not looked at. The other 132 boards are checked only by the project's own programs, and a person was steering (December 31, 2026).
+- **Primary Links:** [receipt 1](https://github.com/Clawdrave/math/blob/main/LOG.md) · [receipt 2](https://github.com/Clawdrave/math/blob/main/problems/no-three-in-line/README.md) · [receipt 3](https://github.com/ThomasPrellberg/ntil/issues/706)
+
+---
+
+<a id="bioscope-forty-looks-then-a-sealed-test"></a>
+## Shrink a Model: Forty Looks at the Practice Test, One Try at the Real One
+
+*Six agents tried to shrink ten models by reading their weights. All 60 results passed the practice test, and 34 passed the sealed one.*
+
+- **Author / Source:** Shreyas Fadnavis, Anirudh Rayas, Praitayini Kanakaraj and Felix Wyss (Bioscope AI) · [https://arxiv.org/abs/2612.32566](https://arxiv.org/abs/2612.32566)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
+- **Ambition:** `frontier` · **Runtimes:** `Claude Opus 5.5`, `Multi-Model` · **Discovery Channels:** `company-blog`, `papers`
+
+```text
+[Our adaptation of the experiment and its advice. The agents got no hints about methods, so the examples in step 1 are ours, and so is step 6]
+
+Make <MODEL> smaller without retraining it. It must stay within <ACCURACY LIMIT> of the original.
+
+1. Read the model's code, weights and activations first. Decide for each layer whether to change it and how: a low-rank version, removing channels that hardly ever fire, or refitting the weights that remain. Don't cut every layer by the same share.
+2. You may score a version on the small practice set 40 times in total, within 5 hours. Count every look.
+3. A second test set is sealed. You will never see it, and it is used once, after you hand in.
+4. Report what a device really pays for: stored bytes, computation and measured speed, not only the number of parameters.
+5. Hand in a version with room to spare on the practice set, not the smallest one that just passes.
+6. When the looks or the hours are used up, hand in the best version so far or say that none is safe. Keep the original, and let me decide about the swap.
+```
+
+- **Verifier / Stop Signal:** A sealed test set that no agent has seen, scored once for each handed-in model after all runs have ended.
+- **Observed Outcome / Receipts:** On the sealed test 10 of 18 speech, 12 of 24 image and 12 of 18 language models passed. One of the 34 was the original handed back unchanged. The biggest claimed cuts failed most, and versions handed in with more room to spare survived more often. One agent gave up 12,700 parameters of savings because "the held-out test will have its own cliff". The gain in practice is modest: only 10 of the 59 changed models ran measurably faster. Each agent tried each model once (December 19, 2026).
+- **Primary Links:** [receipt 1](https://arxiv.org/abs/2612.32566) · [receipt 2](https://research.bioscope.ai/posts/agentic-weight-space-pruning)
 
 ---

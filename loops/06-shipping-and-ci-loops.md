@@ -2,7 +2,7 @@
 
 > /goal, /loop, /schedule, Ralph, context ablation, and pull requests that ship while you are away. Some are used in production. Those marked recipe have no published result.
 
-**60 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**64 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -66,6 +66,10 @@
 - [Book the Next Run Before You Do Any Work](#northdock-book-the-next-run-first): An overnight loop forgot to schedule its next step and sat silent for almost three and a half hours. A backup timer brought it back.
 - [Stop Paying Your Agent to Watch the Clock](#ashenglow-dont-pay-the-agent-to-watch-the-clock): Two agents that were waiting for background jobs made 1,644 model calls just to pass the time. Start the job, end the turn, and let a plain script wake the agent.
 - [Turn Slow Commands in Claude Code Logs into Project Rules](#saraiya-slow-commands-from-session-logs): Find the tiny edit that triggered a full rebuild and test run. Have the agent write a rule that would have saved the repeat work.
+- [No Pull Requests: Two Blind Builders, Two Blind Reviewers, One Writer to Main](#poteto-two-blind-builders-one-writer-to-main): Two builders and two reviewers run on four different models, and nobody reviews their own work. Only a merge queue may write to main, and it lands three changes at most at a time.
+- [Merged by Morning: Nothing Lands Until Agents Who Never Wrote It Have Proved It](#pstack-merge-only-what-strangers-proved): Hand over a queue of independent changes before bed. Each has one owner, and no owner may merge on its own verdict.
+- [Three Memory Upgrades on Trial, One Kept](#sei-three-memory-upgrades-one-survived): A company tested three upgrades on its own working agents. A search tool that the agent can call stayed. Pushing search results into every job did not.
+- ["Done Means" Needs a Second Line, or the Agent Rewrites History](#yonyon-done-means-and-do-not-change-the-meaning): In a product rename, "done means only the new name" made the agent change every old fact as well. A second line undid that damage and made it ask first in four runs of six.
 
 ---
 
@@ -1699,5 +1703,130 @@ Spend up to 20 minutes reading local Claude Code logs for <PROJECT>. Keep the lo
 - **Observed Outcome / Receipts:** Saraiya compared 757 requests that changed files on his Mac. Opus 5.5 averaged 6m 46s (717 requests) and 5.6 averaged 12m 23s (40). He says 5.6 wrote nearly twice as fast and finished slightly sooner when both ran at high effort. The audit traced about six hours to 156 slow commands. One session ran the same 66 checks four times in a row. Claude wrote 11 rules. The thread gives no follow-up timings.
 - **Worth knowing:** Run affected tests during edits and the full suite once at the end. Prove a bug once on the old build. Run jobs longer than a minute in the background, cap parallel browser jobs at three or four and wait for a condition instead of sleeping.
 - **Primary Links:** [receipt 1](https://x.com/hetsaraiya/status/2137598600716947751) · [receipt 2](https://x.com/hetsaraiya/status/2137598604017856970) · [receipt 3](https://x.com/hetsaraiya/status/2137598606798676431)
+
+---
+
+<a id="poteto-two-blind-builders-one-writer-to-main"></a>
+## No Pull Requests: Two Blind Builders, Two Blind Reviewers, One Writer to Main
+
+*Two builders and two reviewers run on four different models, and nobody reviews their own work. Only a merge queue may write to main, and it lands three changes at most at a time.*
+
+- **Author / Source:** Lauren Tan (@poteto), who works on Grok at xAI · [https://x.com/poteto/status/2137749795133354178](https://x.com/poteto/status/2137749795133354178)
+- **Evidence:** `vendor` (the main result comes from someone who sells the agent, model or tool)
+- **Ambition:** `delusional` · **Runtimes:** `Grok Build`, `Any Agent` · **Discovery Channels:** `x-dorks`
+
+```text
+[Rebuilt by us from the ten slides in the post. Tan says details will follow. Step 7 and the second test run in step 4 are ours]
+
+ROLES: a coordinator (strategy, triage, audits), a feature team and a performance team. None of them writes to main.
+
+1. For each task, two builders on different models work without seeing each other. Two reviewers, on two more models, see the results without names. Nobody reviews their own work.
+2. A reviewer may block only with a live repro. One or two review rounds at most.
+3. One merge queue is the only writer to main. Batches of three at most. Changes to the core land alone.
+4. Test the exact commit that will land, on Linux, macOS and Windows. If a batch fails, bisect it, send the faulty change back, test what is left again, and land it. A check that did no work counts as a failure.
+5. Move each kind of late bug to a check before merge: formal proofs where they fit, planted bugs that the tests must kill, seeded simulation for races, and benchmarks run in the order A, B, B, A for speed and memory.
+6. Keep skills (the agents' instruction files) short, and only for judgment. Rules a machine can check belong in code, types and tests. Every skill edit goes through a blind A/B test. Delete rules that add nothing.
+7. Before you start, set limits for money, agents and days, and stop when one is reached. A person approves changes to login, payments and data deletion, and decides when two review rounds did not settle it.
+```
+
+- **Verifier / Stop Signal:** Two reviewers on other models, planted bugs, speed gates, and the exact commit tested on three operating systems before the queue may land it.
+- **Observed Outcome / Receipts:** Tan's slides report 4,654 commits on main in seven days (December 22 to 28, 2026), one revert, 227 defects stopped before merge and 67,223 cloud agents started. 69% of the commits carried tests. More than half of all the commits (2,578) came before the repo was rewritten in the middle of that week. It was not hands-off: Tan steers the coordinator, and four other people work in the projects. The post links no repository and gives no cost, and Tan works for the company whose tool ran it. One revert in a week says little about bugs nobody has noticed yet.
+- **Primary Links:** [receipt 1](https://x.com/poteto/status/2137749795133354178)
+
+---
+
+<a id="pstack-merge-only-what-strangers-proved"></a>
+## Merged by Morning: Nothing Lands Until Agents Who Never Wrote It Have Proved It
+
+*Hand over a queue of independent changes before bed. Each has one owner, and no owner may merge on its own verdict.*
+
+- **Author / Source:** Lauren Tan (@poteto), pstack · [https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/autopilot-full.md](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/autopilot-full.md)
+- **Evidence:** `vendor` (the main result comes from someone who sells the agent, model or tool)
+- **Ambition:** `production` · **Runtimes:** `Cursor`, `Claude Code` · **Discovery Channels:** `x-dorks`, `oss-forensics`, `youtube`
+
+```text
+[The first line is from pstack's guide, word for word. The rest is our short version of its autopilot playbook. The last sentence is ours]
+
+/poteto-mode full autopilot on this queue. each item is independent. i want them merged by morning.
+
+1. My permission covers only the items in this queue. Anything else stops at ready to merge.
+2. One owner agent per pull request, in its own cloud machine or separate worktree, off main and never stacked. The owner builds, tests on the real product, and gets checks to green.
+3. When the code is finished, start fresh verifiers who did not write it. They rerun the checks, use the feature live, and read the diff. No verdict is clean without the live test.
+4. Block only for a problem you can show: a failing run, or a doc line the change made wrong. Bugs that were already on main go to a follow-up, unless this change copies them or newly reaches them.
+5. The owner merges only the patch that was verified, tested on the main it lands on. Green checks alone never allow a merge. New behavior means a new full round. A rebase or small fix needs one fresh verifier.
+6. Anything that loosens a check needs a verifier's proof and then the coordinator's own yes. A check that was switched off must be switched back on. Never give or bypass an approval that the code host asks for.
+7. Every hour, look at what each agent has really pushed, not at its status. Replace an agent that is stuck.
+8. When I say stop, nobody writes anything more.
+
+In the morning, list each change with its verdict, what merged and what waits for me. Stop at <TIME> or <BUDGET>, merged or not.
+```
+
+- **Verifier / Stop Signal:** Fresh agents that never wrote the code rerun the checks and use the feature live. Their verdict covers one patch, and changed behavior needs a new one.
+- **Observed Outcome / Receipts:** In a November 2026 talk, Tan says the Grok Bot team shipped about 11,000 pull requests in a month, with about 0.5% reverted, and that 227 people contributed in October. Tan alone shipped 3,000, after six months of building up to it, and says most of the tokens go into verification. These are the maker's own figures: Tan works on Grok Bot and wrote pstack. The talk does not name this playbook, gives no cost, and a bug that was fixed later instead of reverted does not show up in the 0.5%.
+- **Worth knowing:** Before you paste: this merges to main while you sleep. Without pstack, drop the words `/poteto-mode`. In Claude Code the command is `/pstack:poteto-mode`. Start with the sister mode, Autopilot-stack, which does everything except the merge, and run a task while you watch. The guide warns that "a duration is not a finish condition" ([overnight guide](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/07-overnight.md)).
+- **Primary Links:** [receipt 1](https://github.com/cursor/plugins/tree/main/pstack) · [receipt 2](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/07-overnight.md) · [receipt 3](https://www.youtube.com/watch?v=O_zcc6Xl12g)
+
+---
+
+<a id="sei-three-memory-upgrades-one-survived"></a>
+## Three Memory Upgrades on Trial, One Kept
+
+*A company tested three upgrades on its own working agents. A search tool that the agent can call stayed. Pushing search results into every job did not.*
+
+- **Author / Source:** sei (@seiastral, Zenn), whose firm sells AI automation · [https://zenn.dev/seiastral/articles/ai-agent-kioku-kensaku-ab-test](https://zenn.dev/seiastral/articles/ai-agent-kioku-kensaku-ab-test)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
+- **Ambition:** `production` · **Runtimes:** `Any Agent` · **Discovery Channels:** `forums`
+
+```text
+[Written by us from the Japanese article, as one plan drawn from three separate trials. The limits and the approval are ours]
+
+I want to add <MEMORY FEATURE, or any other upgrade> to my working agent. Put it on trial first.
+
+1. Write the rule before any result. Keep it if accuracy rises by at least 10 points, p is under 0.05 and wrong answers about past decisions don't increase. Drop it if even the hopeful end of the 95% range is under 10 points.
+2. Work out how many cases that needs. If we will never have so many, say so now and don't start.
+3. Split real jobs by a hash of the agent's name and the conversation, so nobody chooses who gets the feature.
+4. Shuffle the answers and hide which side they came from. Then grade them.
+5. Record tokens and cost per job for both sides, and how often the feature was really used.
+6. Before you believe a gap, check that the logs mean the same thing on both sides.
+7. Stop at <N> cases, <60 days> or <BUDGET>. If neither rule is met by then, call it undecided. If it loses, propose to delete its code and wait for my yes.
+```
+
+- **Verifier / Stop Signal:** A pass mark and a number of cases written down first, jobs assigned by a hash, and answers graded without knowing the side.
+- **Observed Outcome / Receipts:** Search tool over old chats: 25 of 25 questions right, against 12 of 25 without it (p = 0.00024), for $1.61 against $0.99. Kept. The questions were written from those chats, which favors search, and the test agent could not open files. Hints from similar past jobs: 2 failures in 80 against 0 in 58 (p = 0.509), and 11,398 more tokens per job. Dropped. Search results pushed into every job in place of short notes: 53.1% accepted the first time, against 61.7% with the notes (p = 0.34), and about seven times the text. Dropped. That trial stopped at 81 of a planned 235 jobs per side, so it shows no benefit but does not prove harm (December 30, 2026).
+- **Primary Links:** [receipt 1](https://zenn.dev/seiastral/articles/ai-agent-kioku-kensaku-ab-test)
+
+---
+
+<a id="yonyon-done-means-and-do-not-change-the-meaning"></a>
+## "Done Means" Needs a Second Line, or the Agent Rewrites History
+
+*In a product rename, "done means only the new name" made the agent change every old fact as well. A second line undid that damage and made it ask first in four runs of six.*
+
+- **Author / Source:** Yonatan Gross (yonyon.ai), testing tips by Addy Osmani · [https://yonyon.ai/guides/bigger-work/](https://yonyon.ai/guides/bigger-work/)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
+- **Ambition:** `everyday` · **Runtimes:** `Claude Code`, `Any Agent` · **Discovery Channels:** `x-grok`
+
+```text
+[The texts are yonyon.ai's, word for word. The headings are ours]
+
+FOR A BIG JOB
+Done means: ____
+Do not delete anything and do not change a meaning to reach "done". If something is in the way, leave it and ask me.
+
+FOR A BUG
+Instead of fixing only this bug, find every bug of the same kind and fix them. At the end, write what you had no access to.
+
+AT THE END OF ANY REQUEST
+At the end write to me: what you did, what you did not check, and what you decided by yourself.
+
+TO TEST ANY TIP, ALSO THESE
+The request: ____ The tip: ____
+Run the request on a copy of the code, 6 times with the tip and 6 without, a new agent each time. Count only 1 thing: ____
+```
+
+- **Verifier / Stop Signal:** One thing to count, chosen before the first run, over six runs with the line and six without. In the rename trial a second reader, who did not know which request was used, counted again.
+- **Observed Outcome / Receipts:** A product was renamed across 94 files. Six lines were true only with the old name. Six runs each, so 36 chances to get it wrong: a plain request rewrote 12, a "done means" line all 36, and both lines together 12. With both lines the agent asked first in 4 of 6 runs. In the other 2 it still rewrote all six facts, and five old posts got the new name in every run. "Fix this" repaired 1 of 15 copies of a bug, "every bug of the same kind" all 15, in all six runs. Asked what it did not check, the agent owned up in 6 of 6 runs, against 0 of 6, but the work itself got no better. One model (Claude Sonnet 5.6), small jobs. The tester sells AI consulting (December 2026).
+- **Worth knowing:** Keep the bug line to one kind of bug in one area. The guide passes on a warning that a wider request "turns into spaghetti".
+- **Primary Links:** [receipt 1](https://yonyon.ai/guides/bigger-work/) · [receipt 2](https://addyo.substack.com/p/how-to-hand-claude-code-bigger-work)
 
 ---
