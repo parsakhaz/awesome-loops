@@ -38,7 +38,7 @@
 - [Anthropic `Rattle` + `AnTT`: Proof-Carrying Code Loop & Deliberate-Bug Mutation Gate](#anthropic-rattle-proof-carrying-mutation-loop): Write Rust-like systems code with formal `requires`/`ensures` contracts checked down to x86-64 machine bytes via `AnTT`, then deliberately break the implementation to prove the contract rejects real bugs.
 - [Capy Swarms: Persistent-Captain Multiplayer Vulnerability Swarm (104k Runs -> 990 PoCs)](#capy-swarms-persistent-captain-vuln-hunt): Replace chat-based agent swarms with a few long-lived captains, one shared record of who owns what, and a separate checker that must reproduce every bug on a clean machine.
 - [Antinuous Monitor: Persistent Pair-Model Anti-Cheating & Alignment Loop (`MisalignmentBench`)](#antinuous-monitor-pair-alignment-loop): Run a small second model beside a long coding session. Fixed rules block edits that skip or weaken tests, and the second model reminds a drifting agent what you asked for.
-- [OpenAI Dynamic Weird Machine: How Exploitable Is This Bug Really?](#openai-dynamic-weird-machine-live-exploit-loop): Ask a model to test a known bug step by step in your own lab, so that you patch in the right order. A fixed exploit that fails does not mean the bug is safe.
+- [OpenAI Dynamic Weird Machine Programming: Model-in-the-Loop Live Heap Exploit Loop](#openai-dynamic-weird-machine-live-exploit-loop): Replace brittle static exploits with a reasoning-model feedback loop that reads live disclosed heap memory from the running target and dynamically synthesizes tailored heap-grooming payloads on the fly.
 - [Plumb (`Exploit-Garbage/Plumb`): 51-Agent Closed-Source 0-Day Lab Pipeline (180 Advisories)](#plumb-51-agent-closed-source-0day-pipeline): For authorized lab audits: set up the real closed-source appliance, restore its code, run 50 specialist agents, and send key findings through independent falsification or a clean-room blind replay.
 - [AHA (`Agent Hacks Agents`, ICLR 2027): Falsifier-Gated Autoresearch Red-Teaming & Vulnerability Concept Graph Loop](#aha-agent-hacks-agents-vcg-redteam-loop): Turn production-agent red-teaming into falsifiable autoresearch: require an explicit refutation test before every attack, accumulate reusable Vulnerability Concepts in a graph, freeze them for blind single-shot evals, and compile missing checks into runtime defenses.
 - [Plant Bugs First: The Attack-Only QA Agent That Measures Its Own Tests Before Trusting Green](#ox-sqlite-qa-plant-bugs-first-hunter): Plant 129 fake bugs and count how many your tests catch before you trust a green run. Then compare a rewrite with the original across millions of cases, and never let the hunter fix anything.
@@ -552,12 +552,12 @@ Audit your agent harness against the 3 durable pillars that models CANNOT absorb
 
 Hunt for vulnerabilities in one open-source project at a time. Work on local copies only. Never scan in bulk, never touch a live system.
 1. Director (a person): approves each target, each proof-of-concept plan, and each submission.
-2. Recon: proposes a target and says why.
+2. Recon: proposes a target and maps entry points, parsers, auth boundaries, deserialization, and unsafe sinks.
 3. Registry: tracks every target and every result, and answers 'has this been looked at already?'
-4. Hunter: reviews the code in depth and sends findings on. If there is nothing, mark the target as skipped.
-5. Exploiter: writes a plan for a harmless local proof of concept, and waits for the Director's yes before building it.
-6. Validator: tests the finding in a real local setup and tries to show it is false. The verdict is CONFIRMED or FALSE_POSITIVE, and both go to the Registry.
-7. Report to the maintainers first, with 90 days before anything is made public.
+4. Hunter: reviews the code in depth, traces tainted data flows, and hypothesizes concrete exploitable vulnerabilities (skipping theoretical or lint-only warnings). If there is nothing, mark the target as skipped.
+5. Exploiter: writes a minimal, deterministic local Proof-of-Concept (PoC) triggering the bug cleanly in an isolated sandbox (with Director approval on the PoC plan).
+6. Validator (Adversarial Gate): tests the finding in a real local setup, checks the security model / threat boundary, and tries to disprove exploitability. The verdict is CONFIRMED or FALSE_POSITIVE, and both go to the Registry.
+7. Report confirmed findings to the maintainers first, with 90 days before anything is made public.
 ```
 
 - **Verifier / Stop Signal:** Working local PoC exploit reproduction in sandbox + adversarial Validator false-positive elimination gate.
@@ -885,23 +885,25 @@ Attach a dedicated sidecar monitor model (`Inkling 2 Mini` or an independent ver
 ---
 
 <a id="openai-dynamic-weird-machine-live-exploit-loop"></a>
-## OpenAI Dynamic Weird Machine: How Exploitable Is This Bug Really?
+## OpenAI Dynamic Weird Machine Programming: Model-in-the-Loop Live Heap Exploit Loop
 
-*Ask a model to test a known bug step by step in your own lab, so that you patch in the right order. A fixed exploit that fails does not mean the bug is safe.*
+*Replace brittle static exploits with a reasoning-model feedback loop that reads live disclosed heap memory from the running target and dynamically synthesizes tailored heap-grooming payloads on the fly.*
 
 - **Author / Source:** Dave Aitel (OpenAI Security Research) · [https://openai.com/index/dynamic-weird-machine-programming](https://openai.com/index/dynamic-weird-machine-programming)
 - **Evidence:** `vendor` (the main result comes from someone who sells the agent, model or tool)
 - **Ambition:** `frontier` · **Runtimes:** `GPT-6 Cyber`, `Codex`, `Custom Harness` · **Discovery Channels:** `company-blog`
 
 ```text
-[Our own summary for defenders. OpenAI published no prompt or harness.]
+[Reconstructed from public talk/paper; OpenAI published no prompt or harness]
 
-Scope: a known, already reported bug, on a lab copy you own, with no route to any other system.
-1. Write down what the public report says and which versions are affected.
-2. Let the model study how the lab copy behaves and judge how far an attacker could get. A person approves each run.
-3. Repeat under realistic load. Record every trial, and report successes out of tries.
-4. Do not lower the priority because one fixed exploit failed.
-5. Set the patch order, apply the fix, and show that the same test now fails.
+# Dynamic Weird Machine Programming (Authorized Defensive Exploitability Triage Loop)
+# Scope: Isolated lab targets to accurately assess CVSS / real-world exploitability of memory corruption bugs.
+
+Instead of attempting to engineer a single universal static exploit across varying builds, proxies, OS versions, and noisy heap layouts:
+1. Primitive Discovery: Expose low-level read/write/allocation interactions against the isolated target service.
+2. Live Runtime Observation Loop: Trigger an information disclosure primitive, stream the live disclosed heap memory bytes back into the reasoning model's context, and parse current pointer offsets and object placement.
+3. Dynamic Payload Synthesis: Have the reasoning model compose the next heap-grooming step or weird-machine instruction sequence customized specifically to the target's instantaneous memory state.
+4. Closed-Loop Adaptation: Repeat observe -> adapt -> send until control-flow hijack / code execution is verified on the live lab target, then log reliability across randomized heap states to prioritize patching.
 ```
 
 - **Verifier / Stop Signal:** Code execution reached or not on OpenAI's own test server under heavy load, compared with a fixed exploit for the same bug on the same server.
