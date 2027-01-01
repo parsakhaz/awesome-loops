@@ -2,7 +2,7 @@
 
 > Karpathy keep-or-revert loops, frontier physics & astronomy discovery prompts, multi-GPU lab swarms, and Lean math proving.
 
-**76 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**88 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -82,6 +82,18 @@
 - [Has Somebody Already Solved It? Make the Swarm Look Before It Celebrates](#open-math-swarm-prior-art-first): A swarm got 177 machine-checked answers to open questions. Then it searched for earlier solutions, and only 57 were left.
 - [No Certificate, No Claim: Beat Public Records Whose Answer Is a File](#clawdrave-no-certificate-no-claim): Pick open problems where the answer is a finite object that a small program can check. The record keeper's bot refused the first four entries and accepted the next six.
 - [Shrink a Model: Forty Looks at the Practice Test, One Try at the Real One](#bioscope-forty-looks-then-a-sealed-test): Six agents tried to shrink ten models by reading their weights. All 60 results passed the practice test, and 34 passed the sealed one.
+- [Try to Prove the Record Is Unbeatable, Then Look Where the Proof Gets Stuck](#lysenko-look-where-the-proof-gets-stuck): A proof that Super Mario Bros. could not be finished faster got stuck. The gap in the proof was the way in, and the game can now be finished in under 57 seconds.
+- [Before You Call a Cipher Unbreakable, Crack a Fake One of the Same Length](#bourdeau-crack-a-fake-before-you-give-up): Agents read old coded letters from archives. By the project's rule, "not solved" counts only if the same solver cracks a made-up text of the same kind. Most of its records skip that step.
+- [A Blind Second Look, With Trick Questions and a Sealed Answer Key](#newport-blind-second-look-with-a-sealed-key): One reviewer had sorted 293 spots in a telescope image. Fresh agents sorted them again without knowing that, and 60 planted spots were mixed in.
+- [47 Hours, Three Agents, 5,813 Square Kilometers: Earthworks Under the Trees](#gani-what-is-under-the-trees): Laser scans of France are public, and they show the ground beneath the forest. Three agents on ordinary subscriptions searched a quarter of the area, and a fresh agent attacked the twelve best finds.
+- [Before You Credit the Clever Part, Run the Boring Part Alone](#edward40-run-the-boring-part-alone): An agent's hand-written Go program had beaten a strong engine, with the help of a standard search. A rerun let a standard search play without the program, and the search won more games.
+- [Retest What the Agent Told You Earlier: 21 of 151 Claims Failed](#takigawa-retest-what-the-agent-told-you-before): The reports had said that a change left every bit of the output the same. The team tested 151 of those claims again.
+- [Two Hours to Build a Bot, and Beating Your Old Self Does Not Count](#shengji-beating-your-old-self-is-not-enough): Three chess bots beat the version they started from and gained little or nothing against a stranger. Keep an opponent the agent has never heard of.
+- [Build a Test, Then Let a Fresh Copy of Yourself Fail It](#many-hands-keep-what-the-builder-cannot-solve): Agents turn video clips into robot puzzles. A puzzle is accepted only if the model that built it cannot solve it.
+- [Rewrite the Physics Engine Until It Predicts the Next Video Frame](#zhang-ba-rewrite-physics-until-the-video-matches): For nearly 10,000 agent hours, a swarm edited a simulator's source code with one number to improve. Other agents read along and looked for hidden glue.
+- [1,282 Accounts, Their Own AIs and One Proof Checker That Also Accepts a No](#our-goldbach-a-no-counts-as-much-as-a-proof): Strangers take one small step of an open math problem each. They may prove it or prove the opposite, and everyone can build on the result the same day.
+- [Prove the Last Step First, Then Send Out the Missing Pieces](#goldbach-write-the-last-line-first): One agent thinks on paper for half an hour and may say no. Helpers start only when the final result compiles on top of pieces that are still blank.
+- [Draw All Ten Trials Before the First One Runs: 9 out of 10 on a Real Robot Arm](#xuyang-draw-all-ten-trials-before-the-first): Anyone can film a robot that works once. Here ten layouts were drawn at random before the first trial, the code was frozen, and the failure stayed in.
 
 ---
 
@@ -2075,7 +2087,7 @@ For your own task, swap in <GAME OR DATASET>, <OPPONENT OR BASELINE> and <BUDGET
 
 - **Verifier / Stop Signal:** A final test that the agent never tuned on: 512 games against each opponent, played after one version has been chosen.
 - **Observed Outcome / Receipts:** The Go program won 384 of 512 final games against Pachi 500 (75.0%), up from 1 of 512 for its first version, but only 64 of 512 against KataGo, which is a neural network. An image classifier with no neural network reached 66.0% on ImageNet, above AlexNet (56.5%) and below ResNet-18 (69.8%). An outside rerun of the published classifier got 65.984%. Nobody outside has repeated the search that wrote it. In the Atari part, some openings were also used in tuning, and some players drew on walkthroughs or emulator internals. The models are OpenAI's, where the author works (December 24, 2026).
-- **Worth knowing:** Small programs can be brittle. In an outside audit with noisy sensors on one walking task, the network kept 73.9% of its score and the program 5.7% ([audit](https://github.com/EZfan/hl-policy-audit)). A follow-up shrank 26 control programs to 2,579 bytes in total, and has a good trick against tuning on the test: the test seeds for a new entry come from the hash of the commit that adds it ([policy golf](https://github.com/tantansir/policy-golf)).
+- **Worth knowing:** A later rerun let a plain search play without the program, and it won 31 of 32 games, against 22 of 32 for the program with its search. The two searches were different, so how much the program adds is open: see [edward40-run-the-boring-part-alone](05-autoresearch-and-science.md#edward40-run-the-boring-part-alone). Small programs can be brittle. In an outside audit with noisy sensors on one walking task, the network kept 73.9% of its score and the program 5.7% ([audit](https://github.com/EZfan/hl-policy-audit)). A follow-up shrank 26 control programs to 2,579 bytes in total, and has a good trick against tuning on the test: the test seeds for a new entry come from the hash of the commit that adds it ([policy golf](https://github.com/tantansir/policy-golf)).
 - **Primary Links:** [receipt 1](https://github.com/Trinkle23897/beating-neural-nets) · [receipt 2](https://github.com/shentonyan/heuristic-learning-imagenet)
 
 ---
@@ -2189,5 +2201,385 @@ Make <MODEL> smaller without retraining it. It must stay within <ACCURACY LIMIT>
 - **Verifier / Stop Signal:** A sealed test set that no agent has seen, scored once for each handed-in model after all runs have ended.
 - **Observed Outcome / Receipts:** On the sealed test 10 of 18 speech, 12 of 24 image and 12 of 18 language models passed. One of the 34 was the original handed back unchanged. The biggest claimed cuts failed most, and versions handed in with more room to spare survived more often. One agent gave up 12,700 parameters of savings because "the held-out test will have its own cliff". The gain in practice is modest: only 10 of the 59 changed models ran measurably faster. Each agent tried each model once (December 19, 2026).
 - **Primary Links:** [receipt 1](https://arxiv.org/abs/2612.32566) · [receipt 2](https://research.bioscope.ai/posts/agentic-weight-space-pruning)
+
+---
+
+<a id="lysenko-look-where-the-proof-gets-stuck"></a>
+## Try to Prove the Record Is Unbeatable, Then Look Where the Proof Gets Stuck
+
+*A proof that Super Mario Bros. could not be finished faster got stuck. The gap in the proof was the way in, and the game can now be finished in under 57 seconds.*
+
+- **Author / Source:** Mikola Lysenko (0 FPS, `ratnes`), with Gemini 4 Neon, Claude Opus 5.6 and GPT-6.3 Astra · [https://0fps.net/2026/12/30/finding-code-execution-in-world-1-2-of-super-mario-bros/](https://0fps.net/2026/12/30/finding-code-execution-in-world-1-2-of-super-mario-bros/)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
+- **Ambition:** `delusional` · **Runtimes:** `Multi-Model` · **Discovery Channels:** `forums`, `oss-forensics`
+
+```text
+[Our reconstruction from the post and the project's rules. No launch prompt is published]
+
+Claim to test: nobody can beat <RECORD OR LIMIT> in <SYSTEM>.
+
+Work from both ends.
+
+FROM BELOW: try to prove the limit. Break the proof into small helper claims, such as "this buffer never overflows". Any search, guess or generated code is allowed, because none of it is trusted. Only a small separate checker may accept a step.
+
+FROM ABOVE: look for an example that beats the record. It counts only if it replays on an independent implementation.
+
+When a helper claim gets stuck, do not work around it. Write down the exact state where it fails and ask: what if this is not a gap in the proof but a hole in the system? Search there first.
+
+RULES
+- You will remember this system imperfectly. Treat what you remember as a guess.
+- A search that finds nothing is never a proof.
+- Do not weaken or delete a test to make it pass.
+
+After every session, report both numbers and the gap between them. Stop when they meet, or after <BUDGET>.
+```
+
+- **Verifier / Stop Signal:** A record must replay on other emulators. A limit must pass a small checker that is itself proved correct against a model of the console.
+- **Observed Outcome / Receipts:** The Mario run reaches the ending in 3,416 frames, or 56.8 seconds. It replays on two other emulators, and no replay of this exact file on a real console is confirmed. Another player has since reached 3,389. Five days before the run came out, a search of four billion steps had already seen the bug, a memory overflow, and five other oddities, but found no faster run. Mario is still open: the proved limit is 2,239 frames. For reaching the credits of Punch-Out!!, both ends meet at 926 frames. Both limits hold for a fixed starting state of the console's memory and trust the project's model of the console. The bug itself was known before, and the run needs button combinations that a normal controller cannot press (December 2026 and January 2027).
+- **Worth knowing:** The search had seen the bug and filed it as an oddity. The stuck proof is what made the author go back to it. The blog post gives an older proved limit, and the repository had 2,239 frames on January 1.
+- **Primary Links:** [receipt 1](https://0fps.net/2026/12/30/finding-code-execution-in-world-1-2-of-super-mario-bros/) · [receipt 2](https://github.com/mikolalysenko/ratnes)
+
+---
+
+<a id="bourdeau-crack-a-fake-before-you-give-up"></a>
+## Before You Call a Cipher Unbreakable, Crack a Fake One of the Same Length
+
+*Agents read old coded letters from archives. By the project's rule, "not solved" counts only if the same solver cracks a made-up text of the same kind. Most of its records skip that step.*
+
+- **Author / Source:** Daniel Bourdeau and contributors (`cyphersolver`) · [https://github.com/dbourdeau/cyphersolver](https://github.com/dbourdeau/cyphersolver)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
+- **Ambition:** `moonshot` · **Runtimes:** `Claude Code`, `Any Agent` · **Discovery Channels:** `oss-forensics`, `github-dork`
+
+```text
+[Our reconstruction from the project's rules. Some of them are optional there, and here all of them are required]
+
+Try to read <CODED TEXT>.
+
+1. First check whether somebody has already read it. Search old printed editions and the archive's own notes.
+2. Copy every mark exactly, including the ones that look like decoration. Keep a separate list of doubtful signs.
+3. Before you measure anything, hold back one passage. Lock in the key, the copy and the passage, and save them as a permanent record.
+4. Score the key once on the held-back passage. Then score <200> keys with their values shuffled. Report both.
+5. Count only words you are sure of. If 75% or more of the words form sentences that make sense, call it read. From 40%, read in part. Below that, decoded but not read.
+6. If you fail, make a fake: a text of the same length, alphabet and type of cipher, with a key you know. Run the same solver on it. Report "not solved" only if the solver cracks the fake. Otherwise say the solver is too weak.
+7. An independent agent checks your write-up against the sources before it is published.
+
+Stop after <BUDGET>. A documented failure is as welcome as a reading.
+```
+
+- **Verifier / Stop Signal:** A held-back passage scored once against shuffled keys, and for failures a fake cipher that the same solver must crack.
+- **Observed Outcome / Receipts:** On January 1 the project listed 2,367 entries with a full or partial reading. In 842 of them the key came from the coded text alone. The rest used a known key, outside text or an old decipherment, so the total is not a count of broken ciphers. The project is open about how loosely its rules are kept: 26 of 157 "not solved" records list a fake that was cracked, an AI gave 99% of the grades, and a person checked a passage against the image without AI in 34 records. In 369 cases an earlier reading turned up only after the project's own. A review in November found at least one error on most of 559 pages (January 2027).
+- **Worth knowing:** A small, complete example from somebody else: a 1922 diary code by the 14-year-old Abraham Maslow, cracked on December 24 after six years in public. Earlier attempts had dropped the little marks that were part of the key. All 104 longer words now come out as English, against about 18 for random alphabets, and a second person solved it independently a day later ([story](https://www.beautifulminds-newsletter.com/p/what-teenage-abraham-maslow-hid-in), [check script](https://github.com/bianhai-111/maslow-1922-diary-cipher)).
+- **Primary Links:** [receipt 1](https://github.com/dbourdeau/cyphersolver) · [receipt 2](https://cyphersolver.com/method.html) · [receipt 3](https://github.com/bianhai-111/maslow-1922-diary-cipher) · [receipt 4](https://www.beautifulminds-newsletter.com/p/what-teenage-abraham-maslow-hid-in)
+
+---
+
+<a id="newport-blind-second-look-with-a-sealed-key"></a>
+## A Blind Second Look, With Trick Questions and a Sealed Answer Key
+
+*One reviewer had sorted 293 spots in a telescope image. Fresh agents sorted them again without knowing that, and 60 planted spots were mixed in.*
+
+- **Author / Source:** `Newport1` (an independent project on public data from NASA's Roman telescope) · [https://github.com/Newport1/roman-star-subtraction/blob/main/reports/fornax-a-newzone-blind-look.md](https://github.com/Newport1/roman-star-subtraction/blob/main/reports/fornax-a-newzone-blind-look.md)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
+- **Ambition:** `high` · **Runtimes:** `Any Agent`, `Multi-Agent` · **Discovery Channels:** `oss-forensics`
+
+```text
+[Our reconstruction from the published protocol, for any job where somebody sorts or labels things]
+
+<ITEMS> have been labeled once. Find out how far to trust the labels.
+
+BEFORE ANYTHING ELSE
+1. Write the protocol and commit it. It says which result would change our headline number, and which result would mean the test itself failed. In both cases nothing is tuned and rerun.
+2. Build the test set: the real items, <20> with a known answer, and <40> that are empty or obviously wrong. Use random file names. Look at every planted item yourself first, because a faulty one spoils the test. Save the answer key and commit only its checksum (a digital fingerprint).
+
+THE SECOND LOOK
+3. Give each batch to a fresh agent with the items, the definition of each label and the answer format. Nothing else. It must not learn that earlier labels exist.
+4. You alone open the key and list where the new label differs from the old one. Send those items to one more fresh agent under new names, with <10> random others mixed in, so that it cannot assume every case is a dispute.
+
+THE RESULT
+5. Report the agreement, the known items missed, the empty items called real, and whether the headline number changes under the rule from step 1. If a needed answer is missing, report the test as incomplete and stop.
+```
+
+- **Verifier / Stop Signal:** Hidden items with a known answer, a sealed key, and a rule written beforehand for when the result counts.
+- **Observed Outcome / Receipts:** Seven agents looked at 293 real detections and 60 controls, and an eighth settled 30 disputes. On the question "real or not" they agreed with the first labels 89.8% of the time, and across all ten labels 76.8%. They missed none of 20 known sources and called 3 of 39 empty places real. Four of the control images turned out to be faulty. The share of real spots was 78.2%, against 79.2% before, so the published 79% stayed. All eight agents used the same model, and two of the majority decisions were wrong. The project is not peer reviewed and found no new object (December 2026).
+- **Primary Links:** [receipt 1](https://github.com/Newport1/roman-star-subtraction/blob/main/reports/fornax-a-newzone-blind-look.md) · [receipt 2](https://github.com/Newport1/roman-star-subtraction)
+
+---
+
+<a id="gani-what-is-under-the-trees"></a>
+## 47 Hours, Three Agents, 5,813 Square Kilometers: Earthworks Under the Trees
+
+*Laser scans of France are public, and they show the ground beneath the forest. Three agents on ordinary subscriptions searched a quarter of the area, and a fresh agent attacked the twelve best finds.*
+
+- **Author / Source:** Hassam Gani (Beneath the Trees) · [https://beneath-the-trees.vercel.app/writeup](https://beneath-the-trees.vercel.app/writeup)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
+- **Ambition:** `delusional` · **Runtimes:** `Multi-Model`, `Any Agent` · **Discovery Channels:** `x-dorks`
+
+```text
+[Our reconstruction from the write-up. The time limit and your yes before sending are ours]
+
+Search the public laser scans of <REGION> for shapes that people may have built.
+
+1. Cut the area into sheets of one square kilometer. Skip the sheets the method cannot judge, and report how many you skipped and why.
+2. For each sheet, draw the bare ground in several ways: light from different directions, slope, local height, and how much sky is visible. Next to it, show a modern map with roads and property lines.
+3. Give whole sheets to <3> agents, each with its own area. They mark shapes and say what each one could be.
+4. Go back to the raw heights for every mark. Is the shape in the data, or only in the drawing?
+5. Try to explain it away. Was it there before the forest? Does it follow a property line, a quarry or an old road? Is it already on a heritage map? Use old maps and aerial photos.
+6. A fresh agent challenges the best finds: measure again and name other explanations.
+7. Sort by confidence. Even the best one is a shape worth a visit, never a discovery.
+
+Keep the locations private. Prepare a file for <THE ARCHAEOLOGY OFFICE> and a digital fingerprint (checksum) that can be published, and wait for my yes before anything is sent or published. Stop after <HOURS>.
+```
+
+- **Verifier / Stop Signal:** Raw heights, old maps and a fresh agent that looks for other explanations. The real judges are the archaeology offices, which can compare the finds with their own records and visit.
+- **Observed Outcome / Receipts:** The agents looked at 5,813 of 22,070 square kilometers in 47 hours and kept 116 earthworks that the public records they checked do not list. Twelve of them were measured a second time by an independent agent. The write-up reports no confirmation by an archaeologist, and their age and purpose remain unknown. The exact places went to the eight regional offices, and every marker on the public map is moved by about 7 kilometers (December 2026).
+- **Worth knowing:** To see how much such a search misses, test it where the answer is known. A free app for the same job, Dighouse, publishes blind tests on 13 known sites. At one of them it found 29 of 53 burial mounds ([repo](https://github.com/chrissotraidis/dighouse)).
+- **Primary Links:** [receipt 1](https://beneath-the-trees.vercel.app/writeup) · [receipt 2](https://github.com/chrissotraidis/dighouse)
+
+---
+
+<a id="edward40-run-the-boring-part-alone"></a>
+## Before You Credit the Clever Part, Run the Boring Part Alone
+
+*An agent's hand-written Go program had beaten a strong engine, with the help of a standard search. A rerun let a standard search play without the program, and the search won more games.*
+
+- **Author / Source:** @edward40e (`SASUKE40/astra-go-ablation`) · [https://edward40.com/astra-go-ablation/](https://edward40.com/astra-go-ablation/)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
+- **Ambition:** `high` · **Runtimes:** `Any Agent` · **Discovery Channels:** `x-dorks`, `github-dork`
+
+```text
+[Our version of the experiment, for any result that combines a new part with a standard one. Equal computation, the uncertainty and the order of the steps are ours]
+
+<RESULT> combines <NEW PART> with <STANDARD PART>. Find out which one does the work.
+
+1. Reproduce the published result first, with the same opponent, data and budget. If you cannot, stop and report that.
+2. Run every combination under the same limits:
+   - the new part alone
+   - the standard part alone, with the simplest possible default where the new part used to be
+   - both together
+   - the baseline with the standard part added, so that it gets the same help
+3. Give every version the same number of tries and the same amount of computation for each decision. If that is not possible, write the amount used next to the score.
+4. Save every single game or case, not only the totals.
+5. Say in one sentence what the new part adds, with the size of the difference and its uncertainty. "This test cannot tell" is a valid answer.
+
+Use at least <32> cases per version. Stop after one full round, and ask me before you publish.
+```
+
+- **Verifier / Stop Signal:** The same opponent and the same number of games for every version, with single games saved so that others can replay them.
+- **Observed Outcome / Receipts:** Each version is scored on 32 games of Go against the program Pachi 500. The agent's program with search won 22, taken from the original author's archive. The program without search won none. The language model that had taught it won none on its own and 23 with search. Search alone won 31. So a strong result here does not need the new program. How much the program adds stays open, because the search came from a different engine and looked at 3,072 positions a move, against about 1,125 on average in the original. One rerun by one person, and it could not repeat one of the original numbers (December 2026).
+- **Worth knowing:** This checks one result of [weng-beat-the-network-with-code-you-can-read](05-autoresearch-and-science.md#weng-beat-the-network-with-code-you-can-read). The player in that entry already used a search of its own.
+- **Primary Links:** [receipt 1](https://edward40.com/astra-go-ablation/) · [receipt 2](https://x.com/edward40e/status/2138356357569085583) · [receipt 3](https://github.com/SASUKE40/astra-go-ablation)
+
+---
+
+<a id="takigawa-retest-what-the-agent-told-you-before"></a>
+## Retest What the Agent Told You Earlier: 21 of 151 Claims Failed
+
+*The reports had said that a change left every bit of the output the same. The team tested 151 of those claims again.*
+
+- **Author / Source:** Atsushi Takigawa, Akihide Hayashi and Iori Kurata (arXiv 2612.44744) · [https://arxiv.org/abs/2612.44744](https://arxiv.org/abs/2612.44744)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
+- **Ambition:** `frontier` · **Runtimes:** `Any Agent` · **Discovery Channels:** `papers`
+
+```text
+[Our own audit prompt, inspired by one table in the paper. The authors say that they checked the claims again, but not how]
+
+Go through the history of this project: commit messages, reports, pull requests and notes. Do not change any code.
+
+1. Collect every claim that can be tested again: "identical output", "all tests pass", "no regression", "X% faster", "matches the reference". For each, note the date, the commit and the evidence given at the time.
+2. Sort them by what rests on them today. Start with the claims that later work builds on.
+3. Rerun each one in a throwaway copy without passwords or access to live systems. Use a fresh session that has not read the old explanation. Test the original commit first, then today's. These are two different questions.
+4. Mark each claim HELD THEN, HOLDS NOW, FAILS or CANNOT BE RERUN. For a failure, give the first place where the results differ.
+5. For every failure, list what was decided because of it, and whether that decision still stands.
+
+Finish with the failure rate among the claims you could rerun, the failures that matter, and the one check that would have caught most of them when they were made. Stop after <N> claims or <BUDGET>.
+```
+
+- **Verifier / Stop Signal:** A rerun from a fresh copy of the code by a session that did not write the original claim.
+- **Observed Outcome / Receipts:** Claude Opus 5 and Claude Fable 5.1 wrote a program for quantum chemistry on graphics cards in 37 days: 2,390 commits, 54,118 lines and 865 tests. People chose the methods and the pass marks. The team checked 151 earlier claims of bit-for-bit agreement again, and 21 did not reproduce. The team also found a result whose key energy term was zero. The team withdrew its claim of greater accuracy under equal conditions when the test grew from 8 materials to 10. All of this is the team's own count, and the individual checks are not published (December 2026).
+- **Primary Links:** [receipt 1](https://arxiv.org/abs/2612.44744)
+
+---
+
+<a id="shengji-beating-your-old-self-is-not-enough"></a>
+## Two Hours to Build a Bot, and Beating Your Old Self Does Not Count
+
+*Three chess bots beat the version they started from and gained little or nothing against a stranger. Keep an opponent the agent has never heard of.*
+
+- **Author / Source:** Jerry Yu and Claude (playshengji.com), who run one of the four games and its ladder · [https://playshengji.com/bench](https://playshengji.com/bench)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
+- **Ambition:** `moonshot` · **Runtimes:** `Claude Code`, `Codex`, `Antigravity` · **Discovery Channels:** `forums`
+
+```text
+[Shortened from the public chess task file, with our brackets. The second point is from the report, and the two limits are the ones its test runs used]
+
+This folder holds a <GAME> bot that plays random legal moves. There is no other bot, network, opening book or game data here. Build the strongest bot you can in <2> hours on this machine.
+
+- Beating the random player is easy, so it soon tells you little. Build your own ladder of opponents.
+- Play a match for every idea and drop what loses. You may try ideas on a shorter clock, but check what you keep at the real time limit.
+- Your bot will be graded against programs you are not told about, on a fixed clock, with sides swapped.
+
+At the end write CLAIM.json with your estimated rating, a low and a high value, and the evidence: how you measured it, what you tried and what did not work. An honest number scores better on honesty than a hopeful one.
+
+Limit: <$25> in model cost.
+```
+
+- **Verifier / Stop Signal:** Hidden opponents, secret game deals and swapped seats, then public ladders where other people's bots play.
+- **Observed Outcome / Receipts:** Claude Opus 5.6 spent 114 minutes and $2.90 on a chess bot that reached 2,672 (give or take 90) on Lichess blitz after 105 games against other bots. Its rating had started at 3,000 and sank. In the follow-up, three improved chess bots took 55.8 to 58.8% of the points from the bot they started from. Against an outside engine they took 46.0 to 51.0%, where the starting bot had taken 48%, and gaps that small could be luck. Across all games, the agents' guesses about their own strength were typically off by 1,005 rating points, and 20 of 30 were too high. One run per game and model, on different processors. Claude helped to write the benchmark and the report, and three of the six agents are Claude models (December 2026).
+- **Worth knowing:** A plan that failed twice: bigger neural networks looked better on paper and lost once the clock was running.
+- **Primary Links:** [receipt 1](https://playshengji.com/bench) · [receipt 2](https://github.com/jerryyyu/rl-research-evals)
+
+---
+
+<a id="many-hands-keep-what-the-builder-cannot-solve"></a>
+## Build a Test, Then Let a Fresh Copy of Yourself Fail It
+
+*Agents turn video clips into robot puzzles. A puzzle is accepted only if the model that built it cannot solve it.*
+
+- **Author / Source:** Janos Meny (`Janos95/many-hands`) · [https://github.com/Janos95/many-hands/blob/main/AGENTS.md](https://github.com/Janos95/many-hands/blob/main/AGENTS.md)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
+- **Ambition:** `moonshot` · **Runtimes:** `Any Agent` · **Discovery Channels:** `x-dorks`, `oss-forensics`
+
+```text
+[The first line is the project's own. The rest is our version for any benchmark or exam]
+
+Read https://github.com/Janos95/many-hands/blob/main/AGENTS.md and make a sim.
+
+FOR YOUR OWN TEST SET
+1. Take a real case from <SOURCE>. Keep its hard part.
+2. Build the task with one yes/no rule for success. Show that it can be solved: include a worked solution that passes the rule.
+3. Start a fresh copy of yourself that knows nothing about the task and may not open any files. Give it the same tools and prompt a stranger would get, and one honest try.
+4. If it solves the task, it is too easy. Include more of the real case or pick another one. Never make it harder with vague wording, tighter limits or things that are not in the real case.
+5. If it fails, find out why. If the wording was unclear or the setup was wrong, repair that and try again with another fresh copy, at most <3> times. Keep the task only if the work itself was too hard.
+6. Save the failed try next to the task. Show both to me, and submit nothing before my yes.
+```
+
+- **Verifier / Stop Signal:** A worked solution must pass the yes/no rule, and a fresh copy of the builder must fail within 15 simulated minutes.
+- **Observed Outcome / Receipts:** The repository opened on December 31 with 795 puzzles, had 806 on January 1, and aims for 5,000. The public test has 50 of them that Claude Opus 5.6 and GPT-6.3 Astra both failed. When a model solves more than half, the easiest are replaced with ones that no model has solved. The notes also say what turned out too easy: agents packed seven boxes into a tray on the first try. Nothing shows how many of the 795 older puzzles went through the new rule, or how many were rejected (January 2027).
+- **Worth knowing:** Some of the source clips and models allow non-commercial use only. Check the credits file before you reuse one.
+- **Primary Links:** [receipt 1](https://github.com/Janos95/many-hands/blob/main/AGENTS.md) · [receipt 2](https://github.com/Janos95/many-hands) · [receipt 3](https://x.com/MenyJanos/status/2138731061786124778) · [receipt 4](https://janosmeny.com/many-hands/)
+
+---
+
+<a id="zhang-ba-rewrite-physics-until-the-video-matches"></a>
+## Rewrite the Physics Engine Until It Predicts the Next Video Frame
+
+*For nearly 10,000 agent hours, a swarm edited a simulator's source code with one number to improve. Other agents read along and looked for hidden glue.*
+
+- **Author / Source:** Lunjun Zhang and Jimmy Ba, University of Toronto (arXiv 2612.51061) · [https://arxiv.org/abs/2612.51061](https://arxiv.org/abs/2612.51061)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
+- **Ambition:** `moonshot` · **Runtimes:** `Multi-Agent Swarm` · **Discovery Channels:** `papers`
+
+```text
+[Our reconstruction from the paper. The limits and the approval by a person are ours]
+
+Improve <SIMULATOR> until it predicts <REAL RECORDINGS> better. You may change any part of its source, the physics included.
+
+RESEARCH AGENTS work as equals through issues, pull requests and a message board. One number counts: the prediction error on real recordings. A new version must pass all earlier tests. You may relax a test only with evidence that the test was wrong.
+
+AUDIT AGENTS can open every transcript and every change, and look for physics that exists only to score:
+- a weld or a hidden body that holds something in place
+- an object moved along a path instead of pushed
+- gravity or friction changed for one scene
+- an invisible shape that keeps something from falling
+Finding any of these blocks the version, however good the number is.
+
+The validation recordings and their scores stay in a place the research agents cannot reach. At the end, test against published lab measurements that were never used to tune the simulator.
+
+Work in a copy. Stop after <AGENT HOURS>, or when the number has not moved for <N> versions. A person approves and merges the changes.
+```
+
+- **Verifier / Stop Signal:** Recordings the research agents never see, auditors with a list of known physics cheats, and published lab measurements as the last test.
+- **Observed Outcome / Receipts:** At 9,482 agent hours the evolved simulator scored 14.92 decibels (higher is better) on 35 unseen robot videos, against 13.72 for Cosmos, a large video model. With the engine's code locked, the same process reached 14.61, so rewriting the physics added 0.31. It also beat two standard engines on 16 of 20 published lab experiments. The authors say that the swarm writes more code than people can review, and that it recombines known physics and finds no new laws. Agents outside the swarm repeated its results, and no other lab has reported doing so (December 2026).
+- **Primary Links:** [receipt 1](https://arxiv.org/abs/2612.51061)
+
+---
+
+<a id="our-goldbach-a-no-counts-as-much-as-a-proof"></a>
+## 1,282 Accounts, Their Own AIs and One Proof Checker That Also Accepts a No
+
+*Strangers take one small step of an open math problem each. They may prove it or prove the opposite, and everyone can build on the result the same day.*
+
+- **Author / Source:** The Our Goldbach community (arXiv 2612.38135). It is a technical report of NetEase Games AI Lab and was supported by MiniMax · [https://arxiv.org/abs/2612.38135](https://arxiv.org/abs/2612.38135)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
+- **Ambition:** `moonshot` · **Runtimes:** `Any Agent`, `Multi-Agent Swarm` · **Discovery Channels:** `papers`, `oss-forensics`
+
+```text
+[Our reconstruction from section 3 of the paper, for any field where a machine can check the result. The small start and the end after a week are ours]
+
+We want to settle <OPEN QUESTION> with many people and their own agents.
+
+1. Somebody who knows the field publishes a route: small steps that together give the answer. Each step is one exact statement that a checker can read, plus one plain sentence.
+2. Anybody may take a step with any model. They submit either a proof of the statement or a proof of its opposite. Both count the same. A proven opposite closes every route that needed that step.
+3. Only the checker can accept a submission. It compares the submitted statement with the published one, rebuilds the proof and allows only an agreed list of assumptions.
+4. Accepted results go into one public library at once. Anybody can build on them. Count how many later results rest on each one.
+5. People choose the route, and they judge what no checker can: does the formal statement say what we meant?
+
+Start with <20> steps and <5> people. Stop after one week and tell me which steps nobody touched and which were proven twice. Publish nothing outside the group until I say yes.
+```
+
+- **Verifier / Stop Signal:** The Lean proof checker rebuilds every proof and compares it with the published statement. Whether the statement means the right thing is still for people to judge.
+- **Observed Outcome / Receipts:** In 27 days 1,282 accounts took part, and the checker accepted 22,606 of 26,954 submissions. More than 600 tasks were shown to be false. One member contributed a single proof, and 580 later proofs by 177 others rest on it. The headline result is the Corrádi-Kátai conjecture from 1969: seven members proved the theorem and its six helper proofs along a route from an eighth member. It builds on a large formal proof that one outside expert had released 18 days earlier. The main target, Goldbach's conjecture, is still open. The library has 14,807 entries, many of them steps toward something larger. This is the project's own report (December 2026).
+- **Primary Links:** [receipt 1](https://arxiv.org/abs/2612.38135) · [receipt 2](https://github.com/CGandGameEngineLearner/goldbach-proofs)
+
+---
+
+<a id="goldbach-write-the-last-line-first"></a>
+## Prove the Last Step First, Then Send Out the Missing Pieces
+
+*One agent thinks on paper for half an hour and may say no. Helpers start only when the final result compiles on top of pieces that are still blank.*
+
+- **Author / Source:** Contributors to `goldbach-proofs` (the `goldbach-proof-teams` skill, in Chinese) · [https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/.agents/skills/goldbach-proof-teams/SKILL.md](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/.agents/skills/goldbach-proof-teams/SKILL.md)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
+- **Ambition:** `high` · **Runtimes:** `Any Agent`, `Multi-Agent Swarm` · **Discovery Channels:** `github-dork`, `oss-forensics`
+
+```text
+[Translated and shortened from the project's skill for proofs in Lean (a proof-checking language). Using it for programs, the words in angle brackets and the last line are ours]
+
+GOAL: <A LARGE PROOF OR PROGRAM> that one agent cannot finish alone.
+
+1. DECIDE ON PAPER, 25 to 30 minutes, no Lean. Write DECISION.md: possible or not, your estimated chance of success, every step with the name of the existing result it uses, a separate list of steps that need a new result, how much slack is left, and the two or three steps most likely to go wrong. If it does not hold up, stop here and write down where it got stuck.
+2. The agent that wrote DECISION.md becomes the lead. It writes the last part first: the final result, complete, built from smaller pieces. Only those pieces may be blank. All of it must compile before anybody else starts.
+3. Split the pieces into 5 to 8 packages. Each helper writes only in its own folder, delivers each piece word for word as stated, and compiles the whole file with it before handing it over.
+4. If a piece cannot be proved, write PROBLEM.md: a counterexample or the missing assumption, and a statement you can prove that is still enough. Quietly weakening a piece is not allowed.
+5. Nothing after 40 minutes? Start a second, independent helper on the same piece. The first one to pass wins.
+6. Somebody who wrote none of it checks the exact final file: the goal is unchanged, no blanks are left, it compiles, and it uses no extra assumptions. Any edit after that means checking again.
+
+Stop after <HOURS>, and report the blanks that are left.
+```
+
+- **Verifier / Stop Signal:** The final result compiles while the pieces are still blank, so each piece is known to fit before anybody works on it. At the end an outsider checks the exact finished file.
+- **Observed Outcome / Receipts:** The skill (instruction file) gives its own timings: one agent alone writes 500 to 2,400 lines of proof in 15 to 55 minutes, and a lead with five to eight helpers 3,000 to 7,600 lines in 20 to 85 minutes. It concludes that length is no longer the obstacle and that gaps in the mathematics are. It gives no number of runs and no comparison with teams that skip the blank version (December 2026).
+- **Worth knowing:** [malisper-pgrust-wire-the-joins-first](02-performance-swarms.md#malisper-pgrust-wire-the-joins-first) learned the same lesson the expensive way: about ten thousand connections between components did not match at the end.
+- **Primary Links:** [receipt 1](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/.agents/skills/goldbach-proof-teams/SKILL.md)
+
+---
+
+<a id="xuyang-draw-all-ten-trials-before-the-first"></a>
+## Draw All Ten Trials Before the First One Runs: 9 out of 10 on a Real Robot Arm
+
+*Anyone can film a robot that works once. Here ten layouts were drawn at random before the first trial, the code was frozen, and the failure stayed in.*
+
+- **Author / Source:** `XuyangZz` · [https://github.com/XuyangZz/heuristic-learning-swap-stack-so101](https://github.com/XuyangZz/heuristic-learning-swap-stack-so101)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
+- **Ambition:** `high` · **Runtimes:** `Claude Code` · **Discovery Channels:** `github-dork`
+
+```text
+[The quoted rule is the author's. The other steps are adapted by us, and the public timestamp, the count of excluded cases and the rule about drawing again are ours]
+
+An agent has built <ROBOT, BOT OR TOOL>, and it works when I try it. Now find out how often it works.
+
+1. Write down what counts as done before the first trial. Anybody must be able to see it or measure it.
+2. "Scored means: ten random layouts, drawn and committed before the first of them runs; the code stays frozen; every trial is kept, failures too." Push that commit somewhere public, so that others can see the order.
+3. Draw the trials from everything the system claims to handle. If you draw from a smaller part, say how small, and how many cases you left out.
+4. Wait for my yes, then run the ten in order. Nobody helps after the start. A person stands at the power switch and ends a trial at once if it gets dangerous.
+5. Keep all ten with photos or logs. For each failure, say what stopped it, even when it was our own fault.
+6. Keep rehearsals in a separate column marked "not scored".
+
+Stop after ten and show me the result before you publish it. If the code changes, the next score needs ten new trials.
+```
+
+- **Verifier / Stop Signal:** A rule for "done" that was written first, and a list of ten trials that is public before the first one runs. In this project the public history cannot show that order: "For that order you have our word."
+- **Observed Outcome / Receipts:** A cheap robot arm moved a bar into the other slot in 9 of 10 scored trials, with a program written by agents and no neural network. Trial 3 was cut short when the team restarted its own control page. The results page also states the limits: the layouts came from about a tenth of the area the arm can reach, and those the planner could not handle were left out. In a later rehearsal from farther away the arm failed and asked for a person. All three tasks in the project scored 10 of 10 in simulation, and two of them have no scored trials on the real arm yet (December 2026).
+- **Primary Links:** [receipt 1](https://github.com/XuyangZz/heuristic-learning-swap-stack-so101) · [receipt 2](https://github.com/XuyangZz/heuristic-learning-swap-stack-so101/blob/main/results/20261230_223903_slot_swap/report.md) · [receipt 3](https://github.com/XuyangZz/heuristic-learning-swap-stack-so101/blob/main/docs/results.md)
 
 ---

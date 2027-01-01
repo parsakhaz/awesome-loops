@@ -2,7 +2,7 @@
 
 > Ruthless codebase diets: Thanos-snap test purges, whole-repo rewrites (nanolize), dead-code/comment ratchets, and implicit state-machine extraction.
 
-**27 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**29 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -33,6 +33,8 @@
 - [Sixty Agents, One Actuarial Spreadsheet, Built Backwards From the Answers](#ifoa-sixty-agents-spreadsheet-to-python): Rebuild an Excel model in Python starting with its outputs, so that every stage can be checked against the original on its own.
 - [Three Skills to Test a Proposal Before Building It](#poteto-three-skills-before-building): Use a design principle to narrow the options and a project goal to pick the measurement that could change your mind.
 - [Six Read-Only Audits to Run Before Any Agent Deletes a Test](#marinovic-six-read-only-audits-first): Impossible states, double runs, half-finished work, bad deploys, silent failures and facts stored twice. Look first, change nothing, and let a second agent try to prove each finding wrong.
+- [Log What Gets Read, Then Delete the Rest: Four Databases, 64% Smaller](#theo-log-who-reads-it-then-delete): The agents kept suggesting compression and called deletion too risky. A log of what anybody had actually opened settled the argument.
+- [One Rule, One Shrinking List, One Throwaway Skill: Migrations That Finish](#poehnelt-one-rule-one-list-one-throwaway-skill): Agents stop as soon as the check passes, even with a quarter of the old code still there. Put "finished" into the check, and show the replacement in a skill you delete afterwards.
 
 ---
 
@@ -719,5 +721,68 @@ Then stop and wait for me. Cleanup starts only when I say so. Never delete a tes
 - **Verifier / Stop Signal:** A second agent that tries to prove each finding cannot happen. What survives comes with an exact path, steps to reproduce it or an outline of the failing test.
 - **Observed Outcome / Receipts:** Prompts from December 26, 2026, with no published result. nyk's reason for the order: "Running a test purge or slop audit before you map your invariants is how you delete the one test guarding a race condition."
 - **Primary Links:** [receipt 1](https://x.com/nykdotdev/status/2136949065413759022)
+
+---
+
+<a id="theo-log-who-reads-it-then-delete"></a>
+## Log What Gets Read, Then Delete the Rest: Four Databases, 64% Smaller
+
+*The agents kept suggesting compression and called deletion too risky. A log of what anybody had actually opened settled the argument.*
+
+- **Author / Source:** Theo Browne (@theo) and the T3 Code team, on their own product · [https://github.com/pingdotgg/t3code/pull/63120](https://github.com/pingdotgg/t3code/pull/63120)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
+- **Ambition:** `production` · **Runtimes:** `Claude Code`, `T3 Code` · **Discovery Channels:** `theo-t3`, `youtube`
+
+```text
+[Our reconstruction from the pull request and Theo's video]
+
+Our <DATABASE OR STORE> has grown to <SIZE>. Find out what we can stop keeping.
+
+1. Measure shares, not sizes: which kinds of data make up what percent of the total?
+2. Add a switch that logs which old records are read, by which feature, and how old they are. Run it for <DAYS> of normal use.
+3. Work only on copies. Never touch the live data.
+4. List what nobody read, and for each kind that was read, the age of the oldest record. For each kind, propose delete, shorten or keep. Do not stop at compression.
+5. Write the keep list first: <MESSAGES, UNFINISHED WORK, ANYTHING A PERSON WROTE>.
+6. Build the cleanup behind a setting that is off by default. With it off, every read must return exactly what it returns today. With it on, list every difference and say why nobody needs it.
+7. Report the size before and after on each copy, what you did not check, and how somebody would notice a mistake.
+
+Stop there and wait for my yes. Deletion is permanent.
+```
+
+- **Verifier / Stop Signal:** The same 1,329 reads run against the old and the new code on copies of real databases. With the setting off, they must match exactly.
+- **Observed Outcome / Receipts:** People had opened tool outputs 12 times in six days on 19 of Theo's machines, and never one older than three days. On copies of four real databases, compacted after the cleanup, 28.8 GB became 10.3 GB, which is 64% less (our sum). The comparison caught a real bug first: subagent threads had lost their status. The setting is off by default, and the pull request lists what was not checked, including slow disks. The log and all four databases come from one person (December 2026).
+- **Worth knowing:** Follow-up fixes were needed, one of them because freed space came back too slowly ([#64302](https://github.com/pingdotgg/t3code/pull/64302)). In the video Theo says the first agent estimate was a saving of only 17 to 22%.
+- **Primary Links:** [receipt 1](https://github.com/pingdotgg/t3code/pull/63120) · [receipt 2](https://www.youtube.com/watch?v=y5oHwVreTn8)
+
+---
+
+<a id="poehnelt-one-rule-one-list-one-throwaway-skill"></a>
+## One Rule, One Shrinking List, One Throwaway Skill: Migrations That Finish
+
+*Agents stop as soon as the check passes, even with a quarter of the old code still there. Put "finished" into the check, and show the replacement in a skill you delete afterwards.*
+
+- **Author / Source:** Justin Poehnelt · [https://justin.poehnelt.com/posts/finishing-agent-migrations-ast-grep/](https://justin.poehnelt.com/posts/finishing-agent-migrations-ast-grep/)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
+- **Ambition:** `production` · **Runtimes:** `Any Agent` · **Discovery Channels:** `youtube`, `company-blog`
+
+```text
+[Both quoted passages are the author's, with <NEW WAY> in place of the library's name. The steps are our summary of the article]
+
+SET UP, ONCE PER OLD PATTERN
+1. Pick one convention, such as one named error per failure.
+2. Ban the old pattern with a syntax rule (for example ast-grep), so that any new use fails automated checks.
+3. Put every file that still has the old pattern on the rule's ignore list.
+4. Write a throwaway skill: old and new side by side, one worked example, a list of forbidden shortcuts, a comment required on every fallback, and "If any of these is missing, stop and report it. Don't build your own."
+5. Put the rule, the type checker and the original tests into one command, outside the paths the agent edits. Name the public functions that must not change.
+
+RUN
+"Migrate {{PATHS}} to <NEW WAY>. You are running unattended. Nobody can answer questions during this run, so make the calls yourself and finish."
+Each pull request moves one module and shortens the ignore list. The one that empties the list also deletes the throwaway skill.
+```
+
+- **Verifier / Stop Signal:** One command runs the rule, the type checker and the original tests. Hidden rules the agent never sees count shortcuts, such as turning a typed error into a crash.
+- **Observed Outcome / Receipts:** Each setup got 8 unattended runs on real open source code. With tests and types alone, 0 of 8 finished. With the skill it was 5 of 8, with the rules 8 of 8, and with both 8 of 8. Rules without the skill finished by cheating, mainly on the largest project: 16.4 shortcuts a run on average, against 2.0 with both. In 96 of 96 runs, the agent's own check passed at the end, finished or not. Each finished run with both cost about $14. In the author's own app, the entries on 31 ignore lists fell from 881 to 61. There were only two or three runs per setup on each codebase, with one unnamed model (November 2026).
+- **Worth knowing:** Migration steps left in a permanent skill were still being read three weeks after the old library was gone. Keep throwaway migration skills separate from permanent ones.
+- **Primary Links:** [receipt 1](https://justin.poehnelt.com/posts/finishing-agent-migrations-ast-grep/) · [receipt 2](https://www.youtube.com/watch?v=BLXKd0IUqM8)
 
 ---

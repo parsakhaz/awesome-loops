@@ -2,7 +2,7 @@
 
 > Loops beyond standard CRUD: autonomous SEO, stackable deal radars, machine hygiene, 3D visual critique, and hardware firmware/PCB loops.
 
-**42 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**46 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -48,6 +48,10 @@
 - [NEVER PROVEN: Has Your Scheduled Agent Ever Done Its Job While Nobody Watched?](#jakez-never-proven-scheduled-agent-audit): A watchdog agent ran 83 times. It was needed three times and was blocked all three, and the app marked the last two "succeeded".
 - [Turkish March, No Wrong Notes: Correct the Simulator From Real Runs](#persim-piano-robot-refit-the-simulator): A robot plays, the piano reports the wrong notes, and agents correct the simulator before they train again. Only one session may move the robot.
 - [Turn Deaths Into Tests: Rebuild the Moment Your Agent Failed](#dragonrunner-every-death-becomes-a-test): A Minecraft bot died four times in one live run, so each death was rebuilt as a scene it has to survive. It later beat the game in under two hours.
+- [Seven Flashes to a Switch 2 Dock: Two Models Argue, the TV Decides](#gabireze-one-change-per-flash): Someone with no electronics bench turned an ordinary USB-C hub into a working dock. Two models read the firmware and challenged each other, and a person plugged it in.
+- [Same Circuit Board, Four Audits: Divide the Work Differently Each Time](#sud-cut-the-audit-a-different-way): Every audit began with zero errors from the design tool, and every audit found something. What changed was how the work was split up.
+- [A Trading Idea Made 70% on Old Prices and Lost 85% on Hidden Ones](#argonbuilds-hide-the-newest-prices): A popular post said to copy eight pages and get rich with an AI trading team. Somebody tested its rules on past prices and kept the newest ones out of sight.
+- [Retire the Agent: Three Nights Side by Side, Then a Script Heats the Hot Tub](#thatcher-retire-the-agent-after-three-nights): An agent woke up 48 times a day to decide when to start the heater. A plain script ran next to it for three nights, and then took over the job using no tokens.
 
 ---
 
@@ -1217,5 +1221,138 @@ My agent <BOT, SUPPORT AGENT, SCRAPER> fails in live runs. Turn each failure int
 - **Observed Outcome / Receipts:** The bot killed the Ender Dragon in 1:55:28 without dying, with 99 model calls and about $10 at list prices (December 29, 2026). That was 1 success in 10 finished tries with this version in that world. The two versions after it did worse: 5 of 14 tries even reached the Nether. The world was known to be winnable, an earlier death in it had led to a code change, the difficulty was Easy, and path finding knows blocks the bot has not seen. At least five scenes can be passed with no reflexes at all, the unseen seeds have not been run yet, and nothing shows that the scenes caused the win.
 - **Worth knowing:** A university group does this with commercial games: a model writes the player program, and a frozen copy plays. It logged 1,927 fights with one Sekiro boss for 11 wins, and it reports its failed Minecraft test just as openly ([site](https://SMU-DIGA.github.io/rsi-game-speedrun-programme/en/)).
 - **Primary Links:** [receipt 1](https://github.com/Luccama700/DragonRunner/blob/main/docs/RECORD.md) · [receipt 2](https://github.com/Luccama700/DragonRunner/blob/main/tests/challenges/courses/speedrun/scenes/README.md) · [receipt 3](https://github.com/Luccama700/DragonRunner/blob/main/tests/challenges/AGENTS.md) · [receipt 4](https://github.com/SMU-DIGA/rsi-game-speedrun-programme)
+
+---
+
+<a id="gabireze-one-change-per-flash"></a>
+## Seven Flashes to a Switch 2 Dock: Two Models Argue, the TV Decides
+
+*Someone with no electronics bench turned an ordinary USB-C hub into a working dock. Two models read the firmware and challenged each other, and a person plugged it in.*
+
+- **Author / Source:** Gabriel de Rezende Gonçalves (`gabireze`), building on research by mkopec · [https://github.com/gabireze/baseus-bs-oh102-switch2-dock/blob/main/docs/01-physical-validation-campaign.md](https://github.com/gabireze/baseus-bs-oh102-switch2-dock/blob/main/docs/01-physical-validation-campaign.md)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
+- **Ambition:** `moonshot` · **Runtimes:** `Codex`, `Antigravity` · **Discovery Channels:** `x-dorks`, `oss-forensics`
+
+```text
+[Our reconstruction from the project's method notes. The limit of ten flashes, the heat rule and the recovery tool are ours]
+
+We want <DEVICE> to do <JOB>. I own the device and do every physical step myself.
+
+BEFORE THE FIRST FLASH
+1. Check that my device is exactly the model and version we mean. Save a full copy of the original firmware, check it twice, and show me how to restore it if the device stops responding, for example with a hardware tool that writes to the chip directly. If there are two firmware slots, put the checked original into the second one first.
+2. Model A reads the firmware and proposes one explanation and one change. Model B gets the same bytes and tries to prove it wrong. When they agree, you have a guess worth testing, nothing more.
+
+EVERY ROUND
+3. Change one thing. Write down what I should see if the explanation is right, and what I should see if it is wrong.
+4. Wait for my yes. I flash it and report exactly what happened.
+5. Label each statement: seen on the device, read in the code, simulated, or guessed.
+6. If it fails, say which explanations are now ruled out. If two things changed, split them before you go on.
+
+Stop after <10> flashes, at any failed check of the saved copy, or if the device gets hot. At the end, list what was tested, how often, and on how many devices.
+```
+
+- **Verifier / Stop Signal:** The television shows a picture or it does not. Each flash is checked against checksums, and the original firmware stays in the second slot.
+- **Observed Outcome / Receipts:** The seventh firmware gives 4K at 60 Hz with HDR. It adds 1,907 bytes of code and changes 11 places in the original. The log of failures teaches the most. Flashes 1 and 2 only charged the console and ruled out the charger as the problem. Flash 3 showed a picture once, then failed four or five times in a row. Flash 4 changed two things at once and never worked. Flash 5 kept just one of them and worked 6 times out of 6. If the console is already locked when you plug it in, it needs one more lock and unlock. Variable refresh rate must be off, and nobody has tested it for hours on end. All tests used the author's single hub (December 2026).
+- **Worth knowing:** A wrong flash can permanently break a hub. The project itself says it is for experienced researchers who have their own recovery equipment.
+- **Primary Links:** [receipt 1](https://github.com/gabireze/baseus-bs-oh102-switch2-dock/blob/main/docs/01-physical-validation-campaign.md) · [receipt 2](https://github.com/gabireze/baseus-bs-oh102-switch2-dock/blob/main/docs/AI-ASSISTED-RESEARCH.md) · [receipt 3](https://github.com/mkopec/switch2-hub-patcher)
+
+---
+
+<a id="sud-cut-the-audit-a-different-way"></a>
+## Same Circuit Board, Four Audits: Divide the Work Differently Each Time
+
+*Every audit began with zero errors from the design tool, and every audit found something. What changed was how the work was split up.*
+
+- **Author / Source:** Yoshiaki Sudo (@sud, Qiita) of Rigid System, which sells electronics design with AI and advice on it · [https://qiita.com/sud/items/4b08aff882533b120352](https://qiita.com/sud/items/4b08aff882533b120352)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
+- **Ambition:** `production` · **Runtimes:** `Claude Code` · **Discovery Channels:** `forums`
+
+```text
+[The first paragraph is translated from the author's request. The rest is our summary of the four audits. The rules under "in every audit" are lessons that the author added along the way, and the limit is ours]
+
+Check everything thoroughly: function, performance, parts, assembly. This is expensive, so we cannot afford a mistake. Use only objective information and do not decide by guessing.
+
+AUDIT 1: split the work by part of the design, for example power, processor and analog.
+AUDIT 2: the same, with a wider scope: performance, manufacturing and assembly.
+AUDIT 3: start again from the original documents. The agents may not read earlier audits. Compare afterwards.
+AUDIT 4: split by type of problem instead: every pin, every rating, hole sizes at the worst tolerance, what happens while the power comes on and goes off, documents that contradict each other, and whether old findings were really closed.
+
+IN EVERY AUDIT
+- Do not just look for something suspicious. Make a list and write a result on every row.
+- Measure the finished files, not the rules. The rule checker uses the same rules and repeats their mistakes.
+- Put every finding into one ledger with a status. Nothing may get lost in a summary.
+- After each fix, a fresh agent checks only what was changed.
+
+Stop when two audits in a row, split differently, find nothing critical, and what remains can only be measured on the real thing. Stop after <6> audits in any case, and tell me what is open.
+```
+
+- **Verifier / Stop Signal:** Two audits in a row, divided differently, with no critical finding. Connections are rebuilt from the manufacturing files alone and compared with the schematic.
+- **Observed Outcome / Receipts:** Critical problems found: 1, 1, 0 and 0. Audits 3 and 4 still found 5 and 6 board problems worth fixing before the order. A copper gap meant to be 0.35 mm was 0.10 mm almost everywhere, and the checker said nothing because its rule had the same mistake. A dangerous reverse current had been found in audit 2 and was lost when the summary was written. The fixes brought new faults as well: 13 parts had the wrong angle in the assembly file. When this was written the board had not been ordered, so the real answer is still to come. Only the author reports this, and the design files are not public (December 2026).
+- **Primary Links:** [receipt 1](https://qiita.com/sud/items/4b08aff882533b120352) · [receipt 2](https://qiita.com/sud/items/5d25200adb49c6b67050)
+
+---
+
+<a id="argonbuilds-hide-the-newest-prices"></a>
+## A Trading Idea Made 70% on Old Prices and Lost 85% on Hidden Ones
+
+*A popular post said to copy eight pages and get rich with an AI trading team. Somebody tested its rules on past prices and kept the newest ones out of sight.*
+
+- **Author / Source:** @argonbuilds, with a second, separate test by Hiroki Nagao (Qiita) · [https://x.com/argonbuilds/status/2138243439141491066](https://x.com/argonbuilds/status/2138243439141491066)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
+- **Ambition:** `everyday` · **Runtimes:** `Claude Opus 5.6`, `Any Agent` · **Discovery Channels:** `x-dorks`, `forums`
+
+```text
+[Our reconstruction. The order of the checks is from @argonbuilds, the data checks are from Nagao. Freezing the list and the luck test are ours]
+
+Test <TRADING IDEA OR LIST OF IDEAS> on past prices. Never place an order.
+
+1. I give you only the oldest 70% of the prices. I keep the newest 30% where you cannot reach them.
+2. Check the data: compare the recorded volume with the exchange's official figure, and cut out every stretch where a price feed had stopped.
+3. Before the first run, write down the fees and a test for luck that accounts for every idea you will try.
+4. Run each idea. It dies at the first failed check:
+   - it loses money after fees, with the fees doubled
+   - it makes fewer than 100 trades
+   - it works in only one half of the period
+   - it does not pass the test for luck
+5. Freeze one list: the survivors, and the ten best ideas that died. Then I run that list on the hidden prices, once.
+6. Show both results side by side, and stop.
+
+"Nothing survived" is a normal result. Do not loosen a check to get a survivor.
+```
+
+- **Verifier / Stop Signal:** Prices the agent has never seen, used once. They show whether an idea carries over to new data. They do not show that it would make money with real orders.
+- **Observed Outcome / Receipts:** @argonbuilds ran 400 combinations, ten known trading rules on 40 coins over six months, and none survived: 310 lost money after doubled fees, 77 traded too rarely, 6 worked in only one half of the test, and the last 7 could be luck. The ten best had made 92% on average. On the hidden prices they lost 19%. In a separate test Nagao, who runs crypto bots for a living, rejected more than 200 ideas and improvements. One of them had passed a detailed simulation, then hit its 3% daily limit after 54 minutes with a small amount of real money. These are the authors' own reports (December 2026).
+- **Worth knowing:** This is not trading advice. A related idea from a small video channel: run a frozen copy and a copy that changes at random on the same days. If the "learning" version does not beat both, it has not learned ([video](https://www.youtube.com/watch?v=aB0uceM7Xhk), prompt in its description).
+- **Primary Links:** [receipt 1](https://x.com/argonbuilds/status/2138243439141491066) · [receipt 2](https://qiita.com/Hiroki-Nagao/items/ca1170927b6d465cc23e) · [receipt 3](https://www.youtube.com/watch?v=aB0uceM7Xhk)
+
+---
+
+<a id="thatcher-retire-the-agent-after-three-nights"></a>
+## Retire the Agent: Three Nights Side by Side, Then a Script Heats the Hot Tub
+
+*An agent woke up 48 times a day to decide when to start the heater. A plain script ran next to it for three nights, and then took over the job using no tokens.*
+
+- **Author / Source:** Scott Thatcher (`thatchmanai`), with an assistant called Muse · [https://github.com/thatchmanai/spa-adaptive-restart](https://github.com/thatchmanai/spa-adaptive-restart)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
+- **Ambition:** `everyday` · **Runtimes:** `Python`, `Any Agent` · **Discovery Channels:** `oss-forensics`
+
+```text
+[Our reconstruction from the project's README. The 30 old runs, the three matching actions, the deadline and the second company's model are ours]
+
+My scheduled agent <JOB> runs <48> times a day and mostly follows the same rules. Replace it with a script, safely.
+
+1. Read the agent's instructions and its last <30> runs. List every decision it makes and the rule behind it. If a decision needs real judgment, stop and tell me. That part stays with the agent.
+2. Write the script, decision for decision. It starts in shadow mode: same inputs, same decisions, but it only writes down what it would do.
+3. Run both side by side. Compare them every morning and explain every difference, even when the script was right. Decide first how far apart in time two actions may be and still count as a match.
+4. Do not switch after quiet nights only. Wait until the script has had to act at least <3> times and matched. If that has not happened after <14> days, stop and tell me.
+5. Ask a model from another company to review the code, after my yes to sharing it. Check each finding against the source before you fix it, because the reviewer can be wrong too.
+6. Show me the comparison. After my yes, switch the script on and the agent off at the same moment, and keep the agent's job so that I can turn it back on.
+
+The script never acts on old or missing readings. Every other safety system stays as it is.
+```
+
+- **Verifier / Stop Signal:** The script's intended action next to the agent's recorded one each morning, and after the switch the device's own reading after every command.
+- **Observed Outcome / Receipts:** The owner switched off a job that had started 48 agent sessions a day. On the third night the script wanted to start the heater at 02:34:54, and the agent started it at 02:36:04. That night also showed that one of the script's commands was not needed. A false alarm on the second night came from shadow mode itself. An outside review first said "not safe to run live unattended", with ten findings, one of them a crash in the step that starts the heater. Two more rounds checked the fixes. The evidence is thin: three nights, one household and a single real start. The cost before the change is not given (December 2026).
+- **Primary Links:** [receipt 1](https://github.com/thatchmanai/spa-adaptive-restart)
 
 ---

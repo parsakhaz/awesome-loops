@@ -2,7 +2,7 @@
 
 > High-leverage, single-shot or multi-hour audit prompts that challenge every assumption, recover formal semantics, and push models to do things that feel impossible.
 
-**21 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**23 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -27,6 +27,8 @@
 - [Keep It Crash-Free: Felix Rieseberg's Goal Behind the Goal](#rieseberg-keep-it-crash-free): Ask for the state you want to stay true, then ask what the agent needs to own it. Hand over the crash reports before you hand over the goal.
 - [100 Agents, 10 Agents, 1 Agent: The Same Boss Fight in the Same Hour](#santa-boss-fight-100-10-1-agents): One prompt, one shared folder, one group chat, a hard stop at 60 minutes. All three games are playable, so you can judge the swarm yourself.
 - [Big-Budget Looks for a Five-Year-Old Laptop, and You May Not Soften the Test](#webfpv-never-soften-the-test): Ten hard budgets, a builder, a reviewer who tries to break it, and one rule above all: if a bar is hard, the answer is better code.
+- [Remaster the Game You Grew Up With, and Look at It in Gray Clay](#locascio-banjo-remaster-clay-test): The 1998 game keeps running underneath while a swarm of agents redraws every room on top of it. Each room is also judged without any color, so painted-on detail cannot pass as real shape.
+- [Eight Hours to Beat the Best Planner, Then Keep Going](#correa-beat-the-best-planner-in-eight-hours): Three goal prompts, three planning programs written from scratch, and all three solved more test problems than the strongest published ones.
 
 ---
 
@@ -676,5 +678,68 @@ STOP after two rounds in a row in which the reviewer passes everything, or when 
 - **Verifier / Stop Signal:** Ten numeric budgets that only the owner may change, a reviewer that measures again on its own, and a public log that keeps the corrections.
 - **Observed Outcome / Receipts:** The first full measurement failed on worst-view draw calls (693 against 400) and render-target memory (291 MB against 120), among others. The project's own counter had said 116 MB. The next round published 109.8 MB. A reviewer then showed that the real figure was 131.7, still over the limit, and the round after got it to 115.1. A later log entry shows 214 draw calls and 69.8 MB, but 1.93 million triangles against a limit of 1.2 million. The laptop is the target, not the test machine: the log says it claims no frame rate.
 - **Primary Links:** [receipt 1](https://github.com/Mathew-Harvey/WebFPVSimulator/blob/main/prompts/lowspec-aaa-loop.md) · [receipt 2](https://github.com/Mathew-Harvey/WebFPVSimulator/blob/main/PROGRESS.md)
+
+---
+
+<a id="locascio-banjo-remaster-clay-test"></a>
+## Remaster the Game You Grew Up With, and Look at It in Gray Clay
+
+*The 1998 game keeps running underneath while a swarm of agents redraws every room on top of it. Each room is also judged without any color, so painted-on detail cannot pass as real shape.*
+
+- **Author / Source:** Nick Locascio (@Nick_Locascio) · [https://x.com/Nick_Locascio/status/2138763350666514741](https://x.com/Nick_Locascio/status/2138763350666514741)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
+- **Ambition:** `delusional` · **Runtimes:** `Claude Code`, `Multi-Agent Swarm` · **Discovery Channels:** `x-dorks`
+
+```text
+[The first message is the author's, word for word. The rules are a selection from the published list, lightly shortened]
+
+I want to remaster <GAME>. I own a copy. I'm not a programmer, so explain things in plain words. The gameplay stays exactly as it is. We only change how it looks. The look I want: <ONE SENTENCE>.
+
+Work in this order and stop after each step so I can look. First, find two or three ways into this game, tell me what could go wrong with each, and recommend one. Second, prove it: change one plain thing in one room and show me the running game next to the original. Third, tell me what a target picture costs, then make one for <ROOM> from the normal game view.
+
+Fourth, rebuild that one view, shape first and color last. Show me original, best version so far, target and running game side by side, and the same view as gray clay. Put the rules below into AGENTS.md. Don't start a second room until I approve the first.
+
+RULES
+- Never change collision, camera, timing, controls or save files.
+- Tests use made-up saves, never the player's own.
+- Shape before color. Never paint a dark line where a crack should be.
+- New has to beat the best version so far, side by side.
+- The maker doesn't judge. Judge in the running game, while moving.
+- A test counts only after it has failed once on purpose.
+- Say what you did not check.
+- Heavy jobs go through one line, at most three at a time. No program takes more than 12 GB of memory.
+- Ask before spending money, downloading, posting or deleting. Never send game files anywhere.
+```
+
+- **Verifier / Stop Signal:** A person compares four pictures from the same camera: original, best so far, target and running game. The same view in plain gray shows whether a crack is shape or paint. Every automatic test must first fail on purpose.
+- **Observed Outcome / Receipts:** Banjo-Kazooie has 123 rooms, and the project checks 604 camera views. More than 100 helper agents worked on it in nine days and used about 18 billion tokens, around 94% of them agents re-reading their own notes. What went wrong is the useful part. A test called "characters can talk" passed for days, but it had only checked that the room loads. Two scripts asked for 108 GB of memory on a 96 GB Mac, which froze until morning. On a Steam Deck the heaviest rooms still run well below 40 frames a second. Only the author reports these numbers (December 2026).
+- **Worth knowing:** Use your own copy and share no game files. The author's rule for speed work is worth keeping too: "No number, no theory."
+- **Primary Links:** [receipt 1](https://x.com/Nick_Locascio/status/2138763350666514741) · [receipt 2](https://x.com/Nick_Locascio/status/2137684656825000049)
+
+---
+
+<a id="correa-beat-the-best-planner-in-eight-hours"></a>
+## Eight Hours to Beat the Best Planner, Then Keep Going
+
+*Three goal prompts, three planning programs written from scratch, and all three solved more test problems than the strongest published ones.*
+
+- **Author / Source:** Augusto B. Corrêa, André G. Pereira and Jendrik Seipp (arXiv 2612.48240) · [https://arxiv.org/abs/2612.48240](https://arxiv.org/abs/2612.48240)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
+- **Ambition:** `delusional` · **Runtimes:** `Multi-Agent Swarm`, `Any Agent` · **Discovery Channels:** `papers`
+
+```text
+[The first block is the goal prompt of one project, word for word from the paper's appendix. The second block is one line from another project's prompt. The last paragraph is ours and takes priority if it disagrees with the rest]
+
+Build a new HTN planner in C++, from scratch, to win the next IPC HTN competition (https://ipc2027-htn.gitlab.io/) in all tracks except Unsolvability. Within the first 8 hours, beat the best available planner in at least one track. The overall target is to beat the strongest planner in each track and solve 2x the instances it fails on. Run experiments fast, with very tight time and memory limits and small instance subsets. Increase them only when results justify it. Use the full competition limits only at the very end. Follow the official rules, and don't reuse code from existing planners. Commit and push often. Report progress honestly and often, but don't stop at milestones or reports. Keep working until the main goal is achieved.
+
+Give each idea a fast, decisive experiment and drop it if it does not pay off.
+
+For your own field, swap in <PROGRAM>, <PUBLIC COMPETITION> and <STRONGEST RIVAL>. Stop after <HOURS> or <MONEY>, even if the goal is not reached. Push only to a private branch, and let me approve anything that goes public.
+```
+
+- **Verifier / Stop Signal:** A checker runs every plan, and optimal costs are compared across programs. One project kept an agent whose only job was to find unsound behavior. Two things stay hard to check: that a newly solved problem really has no cheaper plan, and that a problem has no solution at all.
+- **Observed Outcome / Receipts:** Each planner took 76 to 123 active hours. All three solved more problems than the best published planners in their area, across nearly 9,000 public test problems that they also used while building. On one set of 710 problems the new planner solved 659, and all entries of the 2023 competition together solved 590. All three projects also had silent bugs that looked like progress, for example a shortcut that called solvable problems unsolvable. Automatic checks caught them before the final test. Of 177 parts, the authors call only 6 of them new ideas. The 2027 competition will be the clean test (December 2026).
+- **Worth knowing:** In one project, each of 115 ideas got a preset rejection rule and at most about an hour: 31 became standard, 40 optional and 44 were dropped.
+- **Primary Links:** [receipt 1](https://arxiv.org/abs/2612.48240)
 
 ---
