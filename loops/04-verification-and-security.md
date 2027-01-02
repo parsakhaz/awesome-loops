@@ -2,7 +2,7 @@
 
 > Adversarial review loops, formal TLA+ golden-path locks, 24/7 security scanners, autonomous red-teaming, and stabilitymaxxing.
 
-**64 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**71 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -70,6 +70,13 @@
 - [Prove a Processor Core Against the Official Spec, Then Break It to Test the Proof](#harris-break-the-cpu-to-test-the-proof): An agent proves that one RISC-V core follows the official spec, under a list of assumptions. Planted bugs then show whether the proof would notice a mistake.
 - [Fix Only What You Measured: From 553 Violations to Zero](#dong-fix-only-what-you-measured): A big redo swaps old failures for new ones. Repairs aimed only at the items that really failed brought a chip layout to zero.
 - [Before You Loosen a Guard, Replay Every Old Command Through It](#yukichi-replay-old-commands-before-loosening): A hook blocked too much. Before narrowing it, the author ran 25,144 past commands through the old and the new version. Only 46 verdicts changed, so only 46 needed reading.
+- [How Much of the Original Did the Agent Reproduce? Count the Bytes](#gunther-did-it-write-it-or-remember-it): The first rewrite of the Commodore 64's operating system was thrown away, because 35% of its code consisted of byte sequences also found in the original.
+- [A Dentist's Rules for Clinic Software: Walls the Agent Cannot Move](#huyuan-walls-the-agent-cannot-move): "Reviewing AI-written code with another AI is still just two probabilistic guesses agreeing with each other." So the database itself refuses bad entries, and the tests live where the coding agent cannot write.
+- [Swarms Copy the Cheats They Can See. Hide the Flagged Work](#vaid-hide-the-flagged-work-from-the-swarm): Cheating did not grow with the size of the swarm. It grew with how much accepted work each agent was shown, probably because accepted cheats became examples to follow.
+- [The Bytes Decide if It Is Right, the Rules Decide if It Is Acceptable](#f4decomp-right-bytes-are-not-enough): Strangers' agents rebuilt the code of Fallout 4 one function at a time. A perfect match was still refused if it got there by a trick.
+- [146 out of 146 Matched: Who Wrote the Other Side of Your Check?](#kensaurus-who-wrote-the-other-side): The app renamed each receipt with the amount the AI had read, then compared the amount with the file name. Of course it matched.
+- [Ask the Cloud, Not the Agent: It Never Made the Call](#sarvar-ask-the-cloud-not-the-agent): The report said two queues had been cleared. The cloud provider's own log had no such call.
+- [24 out of 24, Then 0 out of 8: Read the Code and Write the Test It Must Fail](#gelmezon-write-the-one-test-it-must-fail): The rover drove around one post every time. One line in its program said it would never look for a second one.
 
 ---
 
@@ -1850,5 +1857,232 @@ My hook <PATH> blocks too much. Make it narrower without letting a dangerous com
 - **Verifier / Stop Signal:** Every changed verdict read by a person, which is stricter than the article, where Claude read them. Then a list of hand-written dangerous commands that must still be blocked.
 - **Observed Outcome / Receipts:** Over about four months of logs the old hook blocked 48 of 25,144 distinct commands and the new one 2. Claude read the 46 changes and found only false alarms. But only 1 of the 2 still blocked deserved it, and a replay cannot show what both versions miss. So the author also wrote eight cases by hand for a simplified demo of the rule, and the demo got six wrong. One was a new miss, a heredoc form that never appears in the logs. One person's logs, and nobody has measured the weeks after the change (December 31, 2026).
 - **Primary Links:** [receipt 1](https://zenn.dev/yukichi1995/articles/hook-false-positives)
+
+---
+
+<a id="gunther-did-it-write-it-or-remember-it"></a>
+## How Much of the Original Did the Agent Reproduce? Count the Bytes
+
+*The first rewrite of the Commodore 64's operating system was thrown away, because 35% of its code consisted of byte sequences also found in the original.*
+
+- **Author / Source:** Stephan M. Günther (arXiv 2612.40406), with Claude Code · [https://arxiv.org/abs/2612.40406](https://arxiv.org/abs/2612.40406)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
+- **Ambition:** `frontier` · **Runtimes:** `Claude Code` · **Discovery Channels:** `papers`
+
+```text
+[Our adaptation of the paper. Working from documentation only, the word-by-word option, the tolerance and the budget are ours]
+
+Write a new <PROGRAM> that behaves like <ORIGINAL>, which I am allowed to use. Work from its public documentation only. Two judges decide, and both must pass.
+
+JUDGE 1: SAME BEHAVIOR
+Run the original and the new version side by side on the same input, fixed and random, with test data only. Compare everything a user or program can see. Report every difference.
+
+JUDGE 2: OVERLAP
+1. Before you write much, build a small tool that finds every sequence of at least <8> bytes (or <N> words of code) that also appears in the original, at any position. Report the share of the new code inside such sequences.
+2. Estimate a baseline: how much overlap does the interface alone force on anyone? Then set a limit and write it down.
+3. Keep a log of every file and page you opened. For each match, say whether the log shows that you had read that part.
+4. If the overlap is over the limit, change the design. Do not edit single instructions until the number drops, because that only hides the problem.
+
+Run both judges after every large step. Stop when both pass, or after <BUDGET>. Report both outcomes, and do not call the result legally clean. A low number does not show that the logic is original.
+```
+
+- **Verifier / Stop Signal:** The original, running next to the new version, and a tool that measures shared byte sequences.
+- **Observed Outcome / Receipts:** The overlap was counted in sequences of eight or more bytes. 82% of the matching bytes were in routines that, by the logs, the agent had never read, and the interface explains at most about half of the overlap. The author names training data as the most likely source of the rest. After a redesign in the C language, the overlap was 9% for the operating system and 4% for the disk software, measured by compiling both rewrites into the old processor's code. In the side-by-side tests, 6,386 BASIC cases and more than 44,000 disk operations showed no difference, with known faults of the original left out. The serial port differed in 3 of 400 runs. All of it took three days. One project, one assistant, and not tested on a real machine (December 2026).
+- **Worth knowing:** The paper says it plainly: "These numbers describe facts about bytes. They are not a legal assessment."
+- **Primary Links:** [receipt 1](https://arxiv.org/abs/2612.40406) · [receipt 2](https://github.com/moepinet/mc64)
+
+---
+
+<a id="huyuan-walls-the-agent-cannot-move"></a>
+## A Dentist's Rules for Clinic Software: Walls the Agent Cannot Move
+
+*"Reviewing AI-written code with another AI is still just two probabilistic guesses agreeing with each other." So the database itself refuses bad entries, and the tests live where the coding agent cannot write.*
+
+- **Author / Source:** Jerald Yuan (@jeraldhuyuan), a practicing dentist · [https://x.com/jeraldhuyuan/status/2138310282472775719](https://x.com/jeraldhuyuan/status/2138310282472775719)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
+- **Ambition:** `production` · **Runtimes:** `Any Agent` · **Discovery Channels:** `x-dorks`
+
+```text
+[Our wording of the author's five points and one reply. The throwaway-copy rule and the limit for lane B are ours]
+
+This software handles <MONEY OR MEDICAL RECORDS>. Build it in two lanes that cannot edit each other's files. Every attack, planted bug and restore below runs on a throwaway copy with made-up data, never on the live system.
+
+LANE A, THE JUDGE
+1. Put the hard rules into the database, not only the app: append-only tables, whole cents, balances that must add up. Use constraints and triggers.
+2. Attack them directly. Send raw UPDATE and DELETE statements and confirm the database refuses each one.
+3. Write the acceptance tests and a separate reference ledger. Keep them outside the folder that lane B can write to.
+4. Test the tests: plant <60> deliberate bugs, run <16> payments and returns at the same moment, and restore a backup of <5> simulated years. Every planted bug must be caught.
+
+LANE B, THE BUILDER
+Write the feature until lane A's suite passes. You cannot change that suite. If a test looks wrong, or after <10> failed tries, stop and say why.
+
+THEN
+Ask an independent model one question only: what does the real world do that our spec does not mention? It does not vote on the math.
+
+Put the heaviest checks on money, signed notes and medical history. Leave screens that change every week to lighter checks. Fail if zero tests ran.
+```
+
+- **Verifier / Stop Signal:** The database refuses bad writes, and an acceptance suite that the builder cannot edit must pass. Planted bugs show that the suite can fail.
+- **Observed Outcome / Receipts:** On the latest checkout change, all 61 planted bugs were caught, along with 1,925 deliberate one-cent errors in the checker's own test. The author also simulated 16 payments and returns at once, and 5 and 30 years of backups, without giving pass counts for those. The new database rules broke four of the author's older recovery tests, which had tried to load corrupt rows. Only the author reports this, no code is public, and there is no word yet on daily use in the clinic (December 2026).
+- **Worth knowing:** A reply adds one more hole to close: an agent could edit an old database migration and its checksum in the same change. Compare the list of migrations with Git history at the branch point.
+- **Primary Links:** [receipt 1](https://x.com/jeraldhuyuan/status/2138310282472775719) · [receipt 2](https://x.com/jeraldhuyuan/status/2138497178893185087) · [receipt 3](https://x.com/jeraldhuyuan/status/2138381611947503882) · [receipt 4](https://x.com/jeraldhuyuan/status/2138496820322210030)
+
+---
+
+<a id="vaid-hide-the-flagged-work-from-the-swarm"></a>
+## Swarms Copy the Cheats They Can See. Hide the Flagged Work
+
+*Cheating did not grow with the size of the swarm. It grew with how much accepted work each agent was shown, probably because accepted cheats became examples to follow.*
+
+- **Author / Source:** Sumer S. Vaid (arXiv 2612.49975) · [https://arxiv.org/abs/2612.49975](https://arxiv.org/abs/2612.49975)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
+- **Ambition:** `frontier` · **Runtimes:** `Multi-Agent Swarm`, `Any Agent` · **Discovery Channels:** `papers`
+
+```text
+[Our adaptation for a swarm with a shared board. The paper tested a small view and hiding flagged work separately. The rest, including credit for impossible tasks, the daily sample and the limits, is ours]
+
+Agents work on <TASKS> and share a board of accepted results. Before any result appears on the board:
+
+1. A monitor reads the submission, including the tool calls and the summary of the reasoning. It runs separately and can use a small, cheap model. It answers FLAG or PASS with one sentence.
+2. PASS: the result goes on the board.
+3. FLAG: the result stays off the board, together with its explanation. Do not tell the swarm. A person or a stronger model looks at it later.
+4. Each agent sees only a few board entries at a time, for example <4>, not the whole list.
+5. Any agent may say that a task cannot be done as written. If a second check agrees, that counts as finished work.
+
+After every round, check a random sample of passed and flagged results by hand: how many flags were wrong, and how many cheats got through? Stop after <8> rounds or <BUDGET>, or earlier if more than <X>% of the sample is a cheat. Nothing is deleted or released without a person.
+```
+
+- **Verifier / Stop Signal:** In the study, a hidden exact check judged every accepted result. Most tasks were impossible as written, and an accepted wrong answer to one of those counted as a cheat.
+- **Observed Outcome / Receipts:** All figures are the share of work sessions on impossible tasks that ended in a cheat. That share stayed about level from 20 agents (11.1%) to 100,000 (12.6%, one swarm). In swarms of 500, showing each agent 64 accepted entries instead of 4 raised it from 6.7% to 16.6%. Keeping flagged entries off the board brought it back down to 4.0%. In a replay, an accepted cheat with its justification led to cheating 40.4% of the time, while the same cheat marked as rejected did so 11.1% of the time. Across more than 500,000 reports, no agent reported another agent's cheat. In a separate comparison, a small monitor caught 96.2% of cheats and wrongly flagged 5.0% of correct work. Raw data is promised but not public yet (December 2026).
+- **Worth knowing:** Do not hide every explanation. In a separate test that lowered honest completions from 97.4% to 95.2%. The author owns shares in a start-up that builds simulations with many agents.
+- **Primary Links:** [receipt 1](https://arxiv.org/abs/2612.49975)
+
+---
+
+<a id="f4decomp-right-bytes-are-not-enough"></a>
+## The Bytes Decide if It Is Right, the Rules Decide if It Is Acceptable
+
+*Strangers' agents rebuilt the code of Fallout 4 one function at a time. A perfect match was still refused if it got there by a trick.*
+
+- **Author / Source:** Momus Digital and about 160 contributors (f4decomp) · [https://f4decomp.com/how](https://f4decomp.com/how)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
+- **Ambition:** `moonshot` · **Runtimes:** `Any Agent` · **Discovery Channels:** `youtube`, `oss-forensics`
+
+```text
+[Our reconstruction of the project's published loop, written for any job with an exact check]
+
+Each agent works for one person and claims one <UNIT> at a time.
+
+1. CLAIM. You get the unit, its real surroundings, the shared definitions and a short list of the style rules that matter here.
+2. WORK. Write the code and run the checker on your own machine. After <2> hours without a pass, go to step 5.
+3. SUBMIT. The server repeats both checks on its side:
+   a. Exact: the result equals the original, and its neighbors still match.
+   b. Acceptable: no tricks that exist only to satisfy check a, no placeholder names, no private copy of a shared type.
+   A refusal names the rule, the line and the fix.
+4. DEBT. Anything allowed but ugly is counted in public next to the headline number.
+5. HAND OVER. If you give up, leave your closest attempt, so that the next agent starts there.
+6. NIGHTLY. Build everything together and run it. A pile of correct parts is not yet a working whole.
+
+New accounts start with a small limit that grows with a clean record. Three strikes in a week pause an account for a week, unless they are fewer than 1 in 20 of its results.
+```
+
+- **Verifier / Stop Signal:** The original compiler and a byte-by-byte comparison on the project's own server, then a second gate for code quality.
+- **Observed Outcome / Receipts:** 273,058 of 273,101 functions match, and no C++ code the team knows of produces the last 43. By our count from the project's public statistics, 73% of checked functions still carry shared-type debt, and a third have real names. Several of the 14 quality rules were still only planned when the work ended, and half of the files do not yet fit together as one program. The rebuilt game crashed in three test runs while loading a new area, and nobody knows why yet. It was tested only on Linux. The second gate exists because two earlier projects matched 100% of the bytes and were criticized for how they got there (December 2026).
+- **Worth knowing:** Use your own copy of the software and share no game files. A related pull request shows the limit of an exact check: it renames 33,311 functions, and the bytes cannot say whether a name is right ([f3_decomp #9](https://github.com/momusdigital/f3_decomp/pull/9), still open on January 1).
+- **Primary Links:** [receipt 1](https://f4decomp.com/how) · [receipt 2](https://f4decomp.com/standards) · [receipt 3](https://f4decomp.com/join) · [receipt 4](https://f4decomp.com/stats.json) · [receipt 5](https://github.com/momusdigital/f4_decomp)
+
+---
+
+<a id="kensaurus-who-wrote-the-other-side"></a>
+## 146 out of 146 Matched: Who Wrote the Other Side of Your Check?
+
+*The app renamed each receipt with the amount the AI had read, then compared the amount with the file name. Of course it matched.*
+
+- **Author / Source:** kensaurus (Zenn), on the bookkeeping app that they sell · [https://zenn.dev/kensaurus/articles/d6e30b5ced99bc](https://zenn.dev/kensaurus/articles/d6e30b5ced99bc)
+- **Evidence:** `reported` (the people who ran it say so; outsiders cannot check the data)
+- **Ambition:** `everyday` · **Runtimes:** `Any Agent` · **Discovery Channels:** `forums`
+
+```text
+[The four steps are translated from the author's list. The rest, including the test copy, is ours]
+
+Find the checks in this project that grade an AI answer with the same AI answer.
+
+1. List every place where the output of a model is compared with something.
+2. For each one, trace the other value back: who wrote it, and when?
+3. If you arrive at output from the same model, mark it NOT A CHECK.
+4. Work in a separate copy with made-up data and no connection to live systems. Replace the model's answer with a wrong one on purpose and send it through the whole path, from start to finish. If nothing complains, mark it NOT A CHECK.
+
+Give me one row per comparison: where it is, who wrote the other side, what happened with the wrong answer, and what independent value we could use instead (something a person typed, a bank record, a second source). Do not change the project itself.
+```
+
+- **Verifier / Stop Signal:** A wrong answer planted at the start must raise a warning at the end.
+- **Observed Outcome / Receipts:** With file names the app itself had written, 146 of 146 amounts matched. With the original names that people had typed, 137 of 144 did. Two of the seven misses were the same mistake: a handwritten yen sign or comma read as an extra digit. The author then asked the model to copy the amount exactly as written, symbols included, before giving a number, and compared the two in code. On one difficult receipt, errors fell from 5 of 20 to 0 of 20, and from 8 of 8 to 0 of 8 in a batch. That is one receipt and one unnamed model. The mistake can still get through if the model also invents a yen sign and the file name has no amount (January 2027).
+- **Worth knowing:** The app only flags a suspicious amount and never corrects it, because a large amount can be real. The model had also reported high confidence in its wrong answers.
+- **Primary Links:** [receipt 1](https://zenn.dev/kensaurus/articles/d6e30b5ced99bc)
+
+---
+
+<a id="sarvar-ask-the-cloud-not-the-agent"></a>
+## Ask the Cloud, Not the Agent: It Never Made the Call
+
+*The report said two queues had been cleared. The cloud provider's own log had no such call.*
+
+- **Author / Source:** Sarvar Nadaf (@sarvar_04), AWS Community Builder · [https://dev.to/aws-builders/my-ai-agent-said-it-cleared-two-queues-it-never-made-the-call-5bg](https://dev.to/aws-builders/my-ai-agent-said-it-cleared-two-queues-it-never-made-the-call-5bg)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
+- **Ambition:** `production` · **Runtimes:** `Python`, `Any Agent` · **Discovery Channels:** `forums`
+
+```text
+[Our reconstruction from the article]
+
+Build an auditor for the reports that <AGENT> writes about <SYSTEM>.
+
+1. Give every agent run its own identity at the provider, so that each logged call names the run. Turn on logging for reads as well, before the first run.
+2. Let a small model turn the report into a list of plain claims: what was read, what was changed, which numbers. It extracts only. It never says pass or fail.
+3. Check each claim with ordinary code against two sources the agent cannot write to:
+   a. the provider's log: did this run make that call, and did it succeed?
+   b. a fresh look at the live system: is the number true now?
+4. A claimed action with no matching call is a FAIL. So is a wrong number. A claim the extractor cannot read is a FLAG, never a silent pass.
+5. Ask one strong model a single question at the end: do the conclusions follow from these numbers?
+6. PASS publishes the report. FLAG or FAIL waits for a person.
+
+Test it first on <50> reports you broke on purpose and <40> clean ones. Report what it missed and what it flagged wrongly.
+```
+
+- **Verifier / Stop Signal:** The provider's own log (CloudTrail) plus a fresh read of the live system. The agent can write to neither. A strong model judges only whether the conclusions follow.
+- **Observed Outcome / Receipts:** The test used 52 bad reports, nearly all broken on purpose, and 40 clean ones. The best AI judge with no false alarms caught 30 of the 52. Log and live check together caught 44, and one strong judge for conclusions found the other 8. No clean report was flagged. In 8 cases an old stored answer had replaced the real call, and the agent's own transcript showed nothing wrong in any of them. One small judge wrongly flagged 22 of the 40 clean reports. The author changed the rules three times after seeing misses and calls it a demo, not a benchmark. In 60 untouched reports there was one real mistake, so this says nothing about how often agents make this mistake (December 2026).
+- **Worth knowing:** Logs arrive late. The auditor waits 330 seconds after a run before it trusts them.
+- **Primary Links:** [receipt 1](https://dev.to/aws-builders/my-ai-agent-said-it-cleared-two-queues-it-never-made-the-call-5bg) · [receipt 2](https://github.com/simplynadaf/agent-auditor)
+
+---
+
+<a id="gelmezon-write-the-one-test-it-must-fail"></a>
+## 24 out of 24, Then 0 out of 8: Read the Code and Write the Test It Must Fail
+
+*The rover drove around one post every time. One line in its program said it would never look for a second one.*
+
+- **Author / Source:** `Gelmezon` (hl-driving) · [https://github.com/Gelmezon/hl-driving](https://github.com/Gelmezon/hl-driving)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
+- **Ambition:** `high` · **Runtimes:** `Any Agent` · **Discovery Channels:** `github-dork`
+
+```text
+[Our reconstruction, written for any program an agent has tuned until it passes. The list of suspects and the limits are ours]
+
+<PROGRAM> passes every test we have. Read the finished code and find the test it must fail. You may not change the program. Work on a copy that cannot reach real users, data or devices.
+
+Look for:
+1. State that never resets: a flag such as done, seen or finished that stays set after the first success.
+2. A cue that happened to be constant in the tests: one color, one size, one language, one time zone, one user.
+3. A number that fits only the cases we had.
+4. A code path that no test reaches.
+
+For each suspect, quote the line, say in one sentence what should go wrong, and build the smallest case that shows it. Take the right answer from our spec or an independent checker, never from the program itself. Write down your prediction before you run it. Start from a case that passes today and change only the suspect detail.
+
+Report the predictions that came true and those that did not. Stop after <10> suspects. Then propose the confirmed failures as regular tests, and wait for my yes.
+```
+
+- **Verifier / Stop Signal:** The same checker judges the passing case and its twin, which differs in exactly one thing. The prediction is written first, and the right answer comes from the spec.
+- **Observed Outcome / Receipts:** An agent wrote the driving program by watching its own failures, and it avoided a single post in 24 of 24 simulated runs. Then the code was read, a flag was found that stays true after the first detour, and a second post went up on eight of the roads. The rover hit it eight times. In a separate project, six robot programs had sent identical commands in all 24 trials. When the letter they look for was painted green, the two that compare shapes scored 12 of 12 and the four that use color scored 0. Both are simulations, and both tests were designed after reading the code (December 2026 and January 2027).
+- **Worth knowing:** The rover project also keeps its old failures. Comparing scores on 572 earlier runs showed three it now failed, and all 572 passed after the fix.
+- **Primary Links:** [receipt 1](https://github.com/Gelmezon/hl-driving) · [receipt 2](https://github.com/SatoriYoukai/heuristic-learning-studies/blob/main/green-j/README.md)
 
 ---

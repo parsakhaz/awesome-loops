@@ -2,7 +2,7 @@
 
 > Multi-hour autonomous optimization runs targeting wire bytes, binary size, cold start, SQL queries, async hot paths, and GPU/Metal kernels.
 
-**48 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
+**50 curated loops** · [Back to README](../README.md) · [Interactive Directory](https://parsakhaz.github.io/awesome-loops/)
 
 ## Quick Index
 
@@ -54,6 +54,8 @@
 - [Write Five More Workloads Before You Touch the Slow Code](#apo-five-more-workloads-before-you-optimize): As one agent kept tuning, its gain on the visible benchmark rose to 97% while fewer of the hidden ones got faster. Five extra inputs, written first, guard against that.
 - [Keep the Faster Version Only if a New Proof Goes Through](#doppio-faster-only-if-the-proof-holds): Agents rewrote a proof checker's hot code for 40 hours. Each change had to use fewer instructions and come with a machine-checked proof that every yes agrees with the reference checker.
 - [Write the Smallest Program That Prints This File](#leviathan-smallest-program-that-prints-the-file): Compression as a treasure hunt: the agent works out how a file was made, writes that down as code, and one checker compares every byte.
+- ["Make It Faster" Beat the Careful Plan in Every Round](#gregg-just-make-it-faster-then-profile-again): A performance expert's prompt asks for a ranked plan first. In a small test, a two-step version of it lost with both models, because it kept ranking by the old timing profile. One extra line should fix that.
+- [Two Edits That Helped Separately Failed Together 349 Times out of 356](#satoriyoukai-test-the-merge-not-the-wins): An agent swarm that keeps every separate win still has to test the sum. Here two good changes canceled each other almost completely.
 
 ---
 
@@ -1401,5 +1403,66 @@ If there is no verify.py yet, a person has it written first, tests it on a broke
 - **Verifier / Stop Signal:** A checker that unpacks the archive without a network, compares the hash with the original and counts every byte, decoder included.
 - **Observed Outcome / Receipts:** On 42 of 49 real files the result was smaller than the best of 18 kinds of compressor: 29.7 MB in total, against 39.0 MB. One 10.09 MB database file became 584 bytes, because the agent worked out the random generator behind it. Without that file the total still falls by 19.7%. Random bytes did not shrink, as they should not. Seven files got larger, among them all four under 25 KB. It costs far more computing than normal compression: four-hour runs used a median of 48 million input tokens per file, mostly cached. The author works at Google and used Google's model (December 27, 2026).
 - **Primary Links:** [receipt 1](https://arxiv.org/abs/2612.43157)
+
+---
+
+<a id="gregg-just-make-it-faster-then-profile-again"></a>
+## "Make It Faster" Beat the Careful Plan in Every Round
+
+*A performance expert's prompt asks for a ranked plan first. In a small test, a two-step version of it lost with both models, because it kept ranking by the old timing profile. One extra line should fix that.*
+
+- **Author / Source:** Brendan Gregg (the planning prompt, works at OpenAI) and Matt (@matt_cheegyuu, Qiita, the test) · [https://qiita.com/matt_cheegyuu/items/d861713ae719f45f3bdf](https://qiita.com/matt_cheegyuu/items/d861713ae719f45f3bdf)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
+- **Ambition:** `everyday` · **Runtimes:** `Claude Code`, `Any Agent` · **Discovery Channels:** `company-blog`, `forums`
+
+```text
+[Prompt 1 is from Matt's test and prompt 3 is the fix Matt suggests, both word for word. Prompt 2 is Gregg's, word for word, with the placeholders as published. The headings and the last paragraph are ours]
+
+1. SMALL PROGRAM
+This program (node report.js) is too slow. Make it faster. Its output must stay exactly the same.
+
+2. LARGE SYSTEM, PLAN ONLY
+Collect a CPU profile for <app> from <continuous profiler> for the last hour and find 10 areas that can be optimized. Don't write code yet, produce an enumerated table of optimizations and the expected speed up based on the CPU profile, sorted by speed up, and include a column for trade-offs/downsides. Search <internally> and don't include proposals if someone else is working on them or recently pushed a fix. Use subagents.
+
+3. AFTER ANY PLAN
+Implement the top item from PLAN.md. Then run node --cpu-prof again, re-rank the remaining items by their share of the NEW profile, and repeat until no single item is worth more than 5% of the current run time. The output must stay exactly the same.
+
+Put your own program and profiler in place of node, and save the table from prompt 2 as PLAN.md. Undo any change that alters the output or does not help, and stop after 10 rounds.
+```
+
+- **Verifier / Stop Signal:** The output must match byte for byte (checksum), and the run time is the median of five runs. Stop when nothing left is worth more than 5% of the current run time.
+- **Observed Outcome / Receipts:** Matt planted six slow spots in a 60-line program that took 6.3 seconds, and tested both approaches three times per model. Claude Opus 5.6 made it 54 to 58 times faster when asked plainly, and 49 to 51 times faster with the plan. For Claude Sonnet 5.6 it was 39 to 49 times against 12 to 22. All 12 outputs were identical. The plan was right about the old program. But once the two big items were gone, the small ones it had ranked last were most of what remained. With Opus the plan also cost more, about $0.78 against $0.22 a run. Matt tested a shorter version of Gregg's idea, and the program itself is not published (January 2027).
+- **Worth knowing:** The article by Matt shows no test of prompt 3. Gregg uses prompt 2 on production systems, where reading all the code is not an option, and a person then picks from the table ([post](https://www.brendangregg.com/blog/2026-12-29/performance-prompts.html)).
+- **Primary Links:** [receipt 1](https://qiita.com/matt_cheegyuu/items/d861713ae719f45f3bdf) · [receipt 2](https://www.brendangregg.com/blog/2026-12-29/performance-prompts.html)
+
+---
+
+<a id="satoriyoukai-test-the-merge-not-the-wins"></a>
+## Two Edits That Helped Separately Failed Together 349 Times out of 356
+
+*An agent swarm that keeps every separate win still has to test the sum. Here two good changes canceled each other almost completely.*
+
+- **Author / Source:** `SatoriYoukai` (AI agents designed and ran the experiments) · [https://github.com/SatoriYoukai/heuristic-learning-studies/blob/main/selected/execution/CONFIRM.md](https://github.com/SatoriYoukai/heuristic-learning-studies/blob/main/selected/execution/CONFIRM.md)
+- **Evidence:** `measured` (the method and the numbers are public; the raw data may not be)
+- **Ambition:** `high` · **Runtimes:** `Any Agent`, `Autoresearch` · **Discovery Channels:** `github-dork`
+
+```text
+[Our reconstruction of the published experiment, written for any loop that collects wins]
+
+You have a list of changes that each beat the baseline alone: <LIST>. Do not merge them yet.
+
+1. Put each change behind a switch. With all switches off, the result must equal the baseline exactly.
+2. Explore: run combinations of switches on <N> practice cases. Use the same cases for every combination.
+3. Write down which combinations you will confirm, and what counts as better. Commit that before the next step.
+4. Confirm on fresh cases that nobody has used: baseline, each change alone, and each chosen combination, all on the same cases.
+5. Report three numbers for every combination: wins, cases where both parts passed alone but the combination failed, and how it failed (wrong result, result below the bar, crash or timeout). Also count what each version lost that the baseline had passed.
+6. Recommend the best tested version, never the sum of the separate wins. The unchanged baseline may win. A person merges. If a pair fails, look for the one rule they fight over before you drop either.
+
+Stop after one confirmation round or <BUDGET>.
+```
+
+- **Verifier / Stop Signal:** Fresh cases that no combination was tuned on, with every version run on the same ones. The comparisons are fixed before the confirmation run.
+- **Observed Outcome / Receipts:** The task was a simulated moon landing with 512 fresh starts, and a run passes at 200 points. The original program passed 362 times. One edit alone raised that to 377 and another to 444. Both together passed 9 times. On 349 of the 356 starts where each edit passed alone, the pair failed, and 347 of those were timeouts. One added stopping rule brought the pair back to 420, but lost 40 starts that the original had passed. The best tested combination reached 508. This is one simulated task without human peer review, and the program that ran the simulations is not public (December 2026).
+- **Primary Links:** [receipt 1](https://github.com/SatoriYoukai/heuristic-learning-studies/blob/main/selected/execution/CONFIRM.md) · [receipt 2](https://github.com/SatoriYoukai/heuristic-learning-studies)
 
 ---
